@@ -1,14 +1,16 @@
 import { RouteObject } from "react-router-dom";
+import Bildirim from "./pages/bildirim/Bildirim";
+import Home from "./pages/Home";
 
 const routes: RouteObject[] = [
-    {
-        path: "/",
-        element: <Login />, // This is for the root ("/") route
-      },
-      {
-        path: "/login",
-        element: <Login />, // Separate route for "/login"
-      },    
-]
+  {
+    path: "/",
+    element: <Home />,
+  },
+  {
+    path: "/bildirim",
+    element: <Bildirim />,
+  },
+];
 
-export default routes
+export default routes;

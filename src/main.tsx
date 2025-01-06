@@ -1,10 +1,20 @@
 import { StrictMode } from "react";
+import "./assets/styles/app.scss";
 import { createRoot } from "react-dom/client";
+import { ReduxStoreProvider } from "./providers/redux-store-provider.tsx";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { I18nextProvider } from "react-i18next";
+import routes from "./routes.tsx";
+import i18next from "i18next";
 
-import App from "./App.tsx";
+const router = createBrowserRouter(routes);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <ReduxStoreProvider>
+      <I18nextProvider i18n={i18next}>
+        <RouterProvider router={router} />
+      </I18nextProvider>
+    </ReduxStoreProvider>
   </StrictMode>
 );

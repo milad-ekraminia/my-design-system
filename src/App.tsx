@@ -1,9 +1,8 @@
+import "./App.css";
 import "@/assets/styles/app.scss";
 import { ReduxStoreProvider } from "./providers/redux-store-provider";
-import { BrowserRouter as Router, Routes } from "react-router-dom";
+import { BrowserRouter as Router, Routes,  Link } from "react-router-dom";
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
     <ReduxStoreProvider>
       <Router>

@@ -10,6 +10,7 @@
     "paths": {
       "@/*": ["src/*"]
     },
+    "types": ["vitest", "vitest/globals", "@testing-library/jest-dom", "node"],
 
     /* Bundler mode */
     "moduleResolution": "bundler",

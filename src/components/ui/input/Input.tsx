@@ -1,14 +1,14 @@
 import React from "react";
-
+import "./Input.scss";
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
-  label?: string; 
-  error?: string; 
-  leftIcon?: React.ReactNode; 
-  rightIcon?: React.ReactNode; 
-  placeholder?: string; 
+  label?: string;
+  error?: string;
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
+  placeholder?: string;
 }
 
-const Input: React.FC<InputProps> = ({
+export const Input: React.FC<InputProps> = ({
   label,
   error,
   leftIcon,
@@ -38,5 +38,3 @@ const Input: React.FC<InputProps> = ({
     </div>
   );
 };
-
-export default Input;

@@ -1,24 +1,29 @@
 import React from "react";
 import "./Button.scss";
+
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  label: string; // Button text
-  leftIcon?: React.ReactNode; 
-  rightIcon?: React.ReactNode; 
-  onClick?: () => void; 
-  disabled?: boolean; 
+  children: string | React.ReactNode;
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
+  onClick?: () => void;
+  disabled?: boolean;
+  variant?: "primary" | "secondary" | "tertiary";
 }
 
 export const Button: React.FC<ButtonProps> = ({
-  label,
+  children,
   leftIcon,
   rightIcon,
   onClick,
   disabled,
+  variant = "primary",
   ...props
 }) => {
   return (
     <button
-      className={`button moz-left ${disabled ? "button-disabled" : ""}`}
+      className={`button button-${variant} ${
+        disabled ? "button-disabled" : ""
+      }`}
       onClick={onClick}
       disabled={disabled}
       {...props}
@@ -26,12 +31,10 @@ export const Button: React.FC<ButtonProps> = ({
       {leftIcon && (
         <span className="button-icon button-icon-left">{leftIcon}</span>
       )}
-      <span className="button-label">{label}</span>
+      <span className="button-label">{children}</span>
       {rightIcon && (
         <span className="button-icon button-icon-right">{rightIcon}</span>
       )}
     </button>
   );
 };
-
-

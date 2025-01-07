@@ -6,7 +6,7 @@
   gap: 6px;
   align-self: stretch;
   &-label {
-    color: #344054;
+    color: var(--text-secondary-700);
     font-size: 14px;
   }
   &-select {

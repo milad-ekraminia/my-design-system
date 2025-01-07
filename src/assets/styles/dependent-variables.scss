@@ -1,6 +1,25 @@
 @import "./primitives.scss";
 
 :root {
+  // Spacings
+  --spacing-none: var(--space-0);
+  --spacing-xxs: var(--space-0-5);
+  --spacing-xs: var(--space-1);
+  --spacing-sm: var(--space-1-5);
+  --spacing-md: var(--space-2);
+  --spacing-lg: var(--space-3);
+  --spacing-xl: var(--space-4);
+  --spacing-2xl: var(--space-5);
+  --spacing-3xl: var(--space-6);
+  --spacing-4xl: var(--space-8);
+  --spacing-5xl: var(--space-10);
+  --spacing-6xl: var(--space-12);
+  --spacing-7xl: var(--space-16);
+  --spacing-8xl: var(--space-20);
+  --spacing-9xl: var(--space-24);
+  --spacing-10xl: var(--space-32);
+  --spacing-11xl: var(--space-40);
+
   // Light theme (default)
   --text-primary-900: var(--gray-light-900);
   --text-primary-on-brand: var(--base-white);

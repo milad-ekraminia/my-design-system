@@ -138,18 +138,21 @@ const Home = () => {
         error={error}
         placeholder="Enter your username"
       />
-      <Table
-        data={data}
-        columns={columns}
-        rowBgColor="bg-light"
-        headerBgColor="bg-dark"
-        headerTextColor="text-white"
-        hideHeader={false}
-        openmasterdetail={false}
-        isLoading={false}
-        renderLoading={() => <div>Loading...</div>}
-        maxHeight="400px"
-      />
+      <div style={{ padding: "5px", width: "90%", margin: "auto" }}>
+        <Table
+          title="Bildirimlar listesi"
+          data={data}
+          columns={columns}
+          rowBgColor="bg-light"
+          headerBgColor="bg-dark"
+          headerTextColor="text-white"
+          hideHeader={false}
+          openmasterdetail={false}
+          isLoading={false}
+          renderLoading={() => <div>Loading...</div>}
+          maxHeight="400px"
+        />
+      </div>
     </div>
   );
 };

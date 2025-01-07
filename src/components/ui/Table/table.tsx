@@ -12,8 +12,10 @@ import { ITableProps } from "@/types/components/ui/table";
 import TableHeader from "./table-head/tableHead";
 import TableRow from "./table-row/TableRow";
 import "./Table.scss";
+import { Button } from "../button/Button";
 
 const Table = <T,>({
+  title,
   rowBgColor = "bg-white",
   isLoading,
   data,
@@ -22,7 +24,6 @@ const Table = <T,>({
   headerBgColor,
   headerTextColor,
   hideFocusBg,
-  fit,
   hideHeader,
   renderLoading,
   maxHeight,
@@ -62,73 +63,86 @@ const Table = <T,>({
   );
 
   return (
-    <div
-      tabIndex={1}
-      data-testid="table"
-      ref={tableContainerRef}
-      className={`table-container ${fit}`}
-      onMouseLeave={() => {}}
-      onMouseDown={(e) => {
-        console.log(e);
-      }}
-    >
-      <table className="table-x">
-        {!hideHeader && (
-          <TableHeader
-            className={classes?.header}
-            backgroundColor={headerBgColor}
-            color={headerTextColor}
-            columns={columns}
-            headerItemClassName={classes?.headerItem}
-            headerGroups={table.getHeaderGroups()}
-          />
-        )}
-        <tbody
-          className="table-body"
-          style={{
-            maxHeight: maxHeight,
-          }}
-        >
-          {isLoading && (
-            <tr>
-              <td colSpan={columns.length} className="loading-row">
-                {renderLoading?.()}
-              </td>
-            </tr>
+    <div className="table-wrapper">
+      <div className="table-wrapper__header">
+        <span className="table-wrapper__header-title">{title}</span>
+        <div className="table-wrapper__header-actions">
+          <Button onClick={() => {}} variant="secondary">
+            <span className="">Operasyonlar</span>
+          </Button>
+          <Button onClick={() => {}}>
+            <span className="">Aktar</span>
+          </Button>
+        </div>
+      </div>
+      <div
+        tabIndex={1}
+        data-testid="table"
+        ref={tableContainerRef}
+        className={`table-container`}
+        onMouseLeave={() => {}}
+        onMouseDown={(e) => {
+          console.log(e);
+        }}
+      >
+        <table className="table-x">
+          {!hideHeader && (
+            <TableHeader
+              className={classes?.header}
+              backgroundColor={headerBgColor}
+              color={headerTextColor}
+              columns={columns}
+              headerItemClassName={classes?.headerItem}
+              headerGroups={table.getHeaderGroups()}
+            />
           )}
-          {(data?.length || 0) > 0 || (!isLoading && renderNotExist())}
+          <tbody
+            className="table-body"
+            style={{
+              maxHeight: maxHeight,
+            }}
+          >
+            {isLoading && (
+              <tr>
+                <td colSpan={columns.length} className="loading-row">
+                  {renderLoading?.()}
+                </td>
+              </tr>
+            )}
+            {(data?.length || 0) > 0 || (!isLoading && renderNotExist())}
 
-          {rowVirtualizer.getVirtualItems().length > 0 &&
-            data?.length > 0 &&
-            rowVirtualizer.getVirtualItems().map((virtualRow) => {
-              const isFocused = Boolean(!hideFocusBg || classes?.focusedRow);
-              const row = rows[virtualRow.index] as Row<T>;
+            {rowVirtualizer.getVirtualItems().length > 0 &&
+              data?.length > 0 &&
+              rowVirtualizer.getVirtualItems().map((virtualRow) => {
+                const isFocused = Boolean(!hideFocusBg || classes?.focusedRow);
+                const row = rows[virtualRow.index] as Row<T>;
 
-              return (
-                <React.Fragment key={row.id}>
-                  <TableRow
-                    key={virtualRow.index}
-                    rowIndex={virtualRow.index}
-                    data-testid={`row-${virtualRow.index}`}
-                    onClick={() => {}}
-                    isFocused={isFocused}
-                    columns={columns}
-                    classes={{
-                      hoverSection: classes?.hoverSection,
-                      focused: classes?.focusedRow,
-                    }}
-                    openmasterdetail={openmasterdetail}
-                    className={classes?.rowContainer}
-                    hideFocusBg={hideFocusBg}
-                    rowVirtualizer={rowVirtualizer}
-                    virtualRow={virtualRow}
-                    row={row}
-                  />
-                </React.Fragment>
-              );
-            })}
-        </tbody>
-      </table>
+                return (
+                  <React.Fragment key={row.id}>
+                    <TableRow
+                      key={virtualRow.index}
+                      rowIndex={virtualRow.index}
+                      data-testid={`row-${virtualRow.index}`}
+                      onClick={() => {}}
+                      isFocused={isFocused}
+                      columns={columns}
+                      classes={{
+                        hoverSection: classes?.hoverSection,
+                        focused: classes?.focusedRow,
+                      }}
+                      openmasterdetail={openmasterdetail}
+                      className={classes?.rowContainer}
+                      hideFocusBg={hideFocusBg}
+                      rowVirtualizer={rowVirtualizer}
+                      virtualRow={virtualRow}
+                      row={row}
+                    />
+                  </React.Fragment>
+                );
+              })}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };

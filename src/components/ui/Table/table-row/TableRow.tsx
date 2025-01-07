@@ -9,7 +9,6 @@ interface ITableRowProps<T>
       "columns" | "rowBgColor" | "openmasterdetail" | "hideFocusBg"
     >,
     React.HTMLProps<HTMLTableRowElement> {
-  //   tableHookProps: ReturnType<typeof useTable<T>>;
   rowIndex: number;
   isFocused: boolean;
   classes?: { row?: string; hoverSection?: string; focused?: string };
@@ -20,7 +19,6 @@ interface ITableRowProps<T>
 }
 
 const TableRow = <T,>({
-
   rowIndex,
   rowVirtualizer,
   row,
@@ -46,12 +44,11 @@ const TableRow = <T,>({
     <tr
       {...props}
       data-index={rowIndex}
-      className="relative flex  testClassName border-e border-dashed border-black/20 last:border-none  lg:border-none   flex-col gap-[5px] w-max flex-1 min-h-[45px] mx-2.5 my-[5px] px-5 py-[15px] rounded-lg lg:flex-row lg:w-full lg:items-center lg:m-0 lg:px-3.5 lg:py-[5px] lg:rounded-none"
+      className={`table-row ${props.classes?.row}`}
       ref={(node) => rowVirtualizer.measureElement(node)}
-      style={{ flexDirection: "column", alignItems: "flex-start", gap: "8px" }}
       id={`row${rowIndex}`}
     >
-      <div className="w-full  flex border-e border-dashed border-black/20 last:border-none">
+      <div className="table-row__container">
         {row.getVisibleCells().map((cell, cellIndex) => {
           return (
             <td
@@ -64,7 +61,7 @@ const TableRow = <T,>({
               ref={(el) => {
                 spanRefs.current[cellIndex] = el;
               }}
-              className=" overflow-ellipsis whitespace-nowrap overflow-hidden  text-center flex items-center gap-[3px] justify-center"
+              className="table-row__cell"
             >
               {flexRender(cell.column.columnDef.cell, cell.getContext())}
             </td>

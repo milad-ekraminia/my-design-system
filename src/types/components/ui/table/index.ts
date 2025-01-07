@@ -1,4 +1,5 @@
 export interface ITableProps<T> {
+  title?: string;
   columns: any[];
   data: T[];
   className?: string;

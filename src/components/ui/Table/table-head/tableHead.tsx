@@ -21,7 +21,7 @@ const TableHeader = <T,>({
 }: IHeaderProps<T>) => {
   return (
     <thead
-      className="bg-[#256cc4] text-white flex flex-col gap-[5px] text-[length:var(--font-size-md)] px-[15px] py-[29px] rounded-[0_12px_12px_0] lg:flex-row lg:min-h-[49px] lg:px-3.5 lg:py-[5px] lg:rounded-[20px_20px_0_0]"
+      className="table-head"
       onClick={onClick}
       data-testid="header"
       style={{
@@ -30,7 +30,7 @@ const TableHeader = <T,>({
       }}
     >
       {headerGroups.map((headerGroup) => (
-        <tr key={headerGroup.id} className="w-full flex justify-between">
+        <tr key={headerGroup.id} className="table-head__row">
           {headerGroup.headers.map((header) => {
             return (
               <th

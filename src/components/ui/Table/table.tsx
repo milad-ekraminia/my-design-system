@@ -27,7 +27,6 @@ const Table = <T,>({
   hideHeader,
   renderLoading,
   maxHeight,
-
   openmasterdetail = false,
 }: ITableProps<T>) => {
   const tableContainerRef = useRef<HTMLDivElement>(null);
@@ -44,7 +43,6 @@ const Table = <T,>({
     },
     onExpandedChange: setExpanded,
   });
-
   const { rows } = table.getRowModel();
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
@@ -61,7 +59,6 @@ const Table = <T,>({
     ),
     [data?.length, isLoading, rowBgColor]
   );
-
   return (
     <div className="table-wrapper">
       <div className="table-wrapper__header">

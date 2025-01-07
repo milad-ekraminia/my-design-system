@@ -44,7 +44,7 @@ const TableRow = <T,>({
     <tr
       {...props}
       data-index={rowIndex}
-      className={`table-row ${props.classes?.row}`}
+      className={`table-row `}
       ref={(node) => rowVirtualizer.measureElement(node)}
       id={`row${rowIndex}`}
     >

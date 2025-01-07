@@ -1,26 +1,32 @@
 .select-input {
-  width: 200px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: var(--spacing-md);
   align-self: stretch;
   &-label {
     color: var(--text-secondary-700);
-    font-size: 14px;
+    font-size: var(--font-size-text-sm);
+    font-weight: 500;
+    line-height: var(--line-height-text-sm);
   }
   &-select {
-    width: 100%;
+    display: flex;
     padding: 10px 14px;
-    border-radius: 8px;
-    background-color: #ffffff;
-    border: 1px solid #d0d5dd;
-    &:focus {
-      border-color: #007bff;
-      outline: none;
-    }
-  }
-  &-placeholder {
-    background-color: red;
+    align-items: center;
+    gap: var(--spacing-md);
+    align-self: stretch;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-primary);
+    background-color: var(--bg-primary);
+    overflow: hidden;
+    font-size: var(--font-size-text-md);
+    font-weight: 400;
+    line-height: var(--line-height-text-md);
+    color: var(--text-placeholer);
+    // &:focus {
+    //   border-color: #007bff;
+    //   outline: none;
+    // }
   }
 }

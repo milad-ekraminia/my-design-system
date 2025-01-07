@@ -11,7 +11,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { ITableProps } from "@/types/components/ui/table";
 import TableHeader from "./table-head/tableHead";
 import TableRow from "./table-row/TableRow";
-import "./Table.scss";
+import "./table.scss";
 import { Button } from "../button/Button";
 
 const Table = <T,>({

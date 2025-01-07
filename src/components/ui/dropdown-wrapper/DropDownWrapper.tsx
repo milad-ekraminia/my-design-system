@@ -38,7 +38,7 @@ export const DropdownWrapper: React.FC<DropdownProps> = ({
     <div className="dropdown-container " ref={dropdownRef}>
       {toggleBtn && React.isValidElement(toggleBtn)
         ? React.cloneElement(toggleBtn as ReactElement, {
-            onClick: toggleDropdown, // Attach the toggle function
+            onClick: toggleDropdown, 
           })
         : null}
       {isOpen && (

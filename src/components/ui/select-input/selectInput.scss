@@ -4,6 +4,7 @@
   align-items: flex-start;
   gap: var(--spacing-md);
   align-self: stretch;
+  z-index: 20;
   &-label {
     color: var(--text-secondary-700);
     font-size: var(--font-size-text-sm);
@@ -64,5 +65,11 @@
     background-color: var(--bg-active);
     justify-content: space-between;
     border-radius: var(--spacing-md);
+  }
+  &-outside-click {
+    position: fixed;
+    inset: 0px;
+    z-index: 10;
+    opacity: 0;
   }
 }

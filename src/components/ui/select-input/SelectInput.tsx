@@ -71,43 +71,46 @@ const SelectInput = ({
     setValue(option.value);
   };
   return (
-    <div className="select-input">
-      {label && (
-        <label className="select-input-label" htmlFor="dropdown">
-          {label}
-        </label>
-      )}
-      <button
-        id="dropdown"
-        className="select-input-select"
-        onClick={handleOpenDropdown}
-      >
-        {selectedOption
-          ? selectOptions?.find(
-              (option: DropDownOptionsType) => option.value === selectedOption
-            )?.displayName
-          : label}
-        <ChevronDownIcon />
-      </button>
-      {isOpen && (
-        <div className="select-input-dropdown">
-          {selectOptions.map((option: DropDownOptionsType) => (
-            <button
-              key={option.id}
-              className={`select-input-options ${
-                selectedOption === option.value
-                  ? "select-input-selected-option"
-                  : ""
-              }`}
-              onClick={() => handleSelectOption(option)}
-            >
-              {option.displayName}
-              {selectedOption === option.value && <CheckIcon />}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+    <>
+      <div className="select-input">
+        {label && (
+          <label className="select-input-label" htmlFor="dropdown">
+            {label}
+          </label>
+        )}
+        <button
+          id="dropdown"
+          className="select-input-select"
+          onClick={handleOpenDropdown}
+        >
+          {selectedOption
+            ? selectOptions?.find(
+                (option: DropDownOptionsType) => option.value === selectedOption
+              )?.displayName
+            : label}
+          <ChevronDownIcon />
+        </button>
+        {isOpen && (
+          <div className="select-input-dropdown">
+            {selectOptions.map((option: DropDownOptionsType) => (
+              <button
+                key={option.id}
+                className={`select-input-options ${
+                  selectedOption === option.value
+                    ? "select-input-selected-option"
+                    : ""
+                }`}
+                onClick={() => handleSelectOption(option)}
+              >
+                {option.displayName}
+                {selectedOption === option.value && <CheckIcon />}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      {isOpen && <button onClick={() => setIsOpen(!isOpen)} className="select-input-outside-click"></button>}
+    </>
   );
 };
 

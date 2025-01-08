@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input/Input";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import Table from "@/components/ui/Table/table";
+import { DropdownWrapper } from "@/components/ui/dropdown-wrapper/DropDownWrapper";
+import { FilterSvg } from "@/assets/icons/filter-svg";
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -52,45 +54,61 @@ const Home = () => {
       phone: "123-456-7890",
       startDate: "2020-01-15",
       status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
     },
     {
-      id: 2,
-      name: "Jane Smith",
-      age: 34,
-      occupation: "Designer",
-      location: "San Francisco",
-      department: "Design",
-      salary: "$85,000",
-      email: "jane.smith@example.com",
-      phone: "987-654-3210",
-      startDate: "2019-05-22",
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
       status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
     },
     {
-      id: 3,
-      name: "Sam Wilson",
-      age: 23,
-      occupation: "Product Manager",
-      location: "Los Angeles",
-      department: "Product",
-      salary: "$95,000",
-      email: "sam.wilson@example.com",
-      phone: "456-789-0123",
-      startDate: "2021-03-10",
-      status: "Inactive",
-    },
-    {
-      id: 4,
-      name: "Alice Johnson",
-      age: 29,
-      occupation: "Data Scientist",
-      location: "Chicago",
-      department: "Data",
-      salary: "$110,000",
-      email: "alice.johnson@example.com",
-      phone: "321-654-0987",
-      startDate: "2018-09-30",
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
       status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
     },
   ];
 
@@ -106,7 +124,17 @@ const Home = () => {
     { header: "Phone", accessorKey: "phone" },
     { header: "Start Date", accessorKey: "startDate" },
     { header: "Status", accessorKey: "status" },
+    { header: "Status1", accessorKey: "status1" },
+    { header: "Status2", accessorKey: "status2" },
+    { header: "Status3", accessorKey: "status3" },
+    { header: "Status34", accessorKey: "status4" },
   ];
+  const filterContent = (
+    <div className="filter-content">
+      <p>Filter Options Here</p>
+      {/* Add filter options as needed */}
+    </div>
+  );
   return (
     <div className="home-container">
       <SelectInput title="Test" name="test" />
@@ -138,6 +166,13 @@ const Home = () => {
         error={error}
         placeholder="Enter your username"
       />
+      <DropdownWrapper
+        toggleBtn={<FilterSvg />}
+        closeButton={true}
+        bottomButtons={<button>Apply Filter</button>}
+      >
+        {filterContent}
+      </DropdownWrapper>
       <div style={{ padding: "5px", width: "90%", margin: "auto" }}>
         <Table
           title="Bildirimlar listesi"

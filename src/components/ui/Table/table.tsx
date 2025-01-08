@@ -1,9 +1,7 @@
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useRef } from "react";
 import {
   ColumnDef,
-  ExpandedState,
   getCoreRowModel,
-  getExpandedRowModel,
   Row,
   useReactTable,
 } from "@tanstack/react-table";
@@ -13,42 +11,33 @@ import TableHeader from "./table-head/tableHead";
 import TableRow from "./table-row/TableRow";
 import "./table.scss";
 import { Button } from "../button/Button";
+import { ListSvg } from "@/assets/icons/list-svg";
+import { DownloadSvg } from "@/assets/icons/download-svg";
+import { SettingSvg } from "@/assets/icons/setting-svg";
+import { DropdownWrapper } from "../dropdown-wrapper/DropDownWrapper";
+import { Input } from "../input/Input";
+import { SearchSvg } from "@/assets/icons/search-icon";
 
 const Table = <T,>({
   title,
-  rowBgColor = "bg-white",
   isLoading,
   data,
   columns,
-  classes,
-  headerBgColor,
-  headerTextColor,
-  hideFocusBg,
-  hideHeader,
   renderLoading,
   maxHeight,
-  openmasterdetail = false,
 }: ITableProps<T>) => {
   const tableContainerRef = useRef<HTMLDivElement>(null);
-  const [expanded, setExpanded] = useState<ExpandedState>({});
   const table = useReactTable<T>({
     data: data,
     columns: columns as ColumnDef<T>[],
 
     getCoreRowModel: getCoreRowModel(),
-    getRowCanExpand: () => openmasterdetail,
-    getExpandedRowModel: getExpandedRowModel(),
-    state: {
-      expanded: expanded,
-    },
-    onExpandedChange: setExpanded,
   });
   const { rows } = table.getRowModel();
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
     estimateSize: () => 40,
     getScrollElement: () => tableContainerRef.current,
-    measureElement: (element) => element?.getBoundingClientRect().height,
     overscan: 5,
   });
   const renderNotExist = useCallback(
@@ -57,19 +46,44 @@ const Table = <T,>({
         <p>موردی یافت نشد</p>
       </div>
     ),
-    [data?.length, isLoading, rowBgColor]
+    [data?.length, isLoading]
   );
+  const searchContent = (
+    <div className="filter-content">
+      <div className="second-element"></div>
+      <Input leftIcon={<SearchSvg />} placeholder="Arama" />
+      <div className=""></div>
+    </div>
+  );
+
   return (
     <div className="table-wrapper">
       <div className="table-wrapper__header">
         <span className="table-wrapper__header-title">{title}</span>
         <div className="table-wrapper__header-actions">
-          <Button onClick={() => {}} variant="secondary">
+          <Button onClick={() => {}} variant="secondary" leftIcon={<ListSvg />}>
             <span className="">Operasyonlar</span>
           </Button>
-          <Button onClick={() => {}}>
-            <span className="">Aktar</span>
-          </Button>
+          <DropdownWrapper
+            title="Listelenecek Sütunlar"
+            toggleBtn={
+              <Button onClick={() => {}} leftIcon={<DownloadSvg />}>
+                <span className="">Dışa Aktar</span>
+              </Button>
+            }
+            closeButton={true}
+            leftOffset="-70px"
+            bottomButtons={
+              <div>
+                <Button variant="primary">Filtre</Button>
+                <Button variant="secondary">Sil</Button>
+              </div>
+            }
+          >
+            {searchContent}
+          </DropdownWrapper>
+
+          <Button leftIcon={<SettingSvg />} variant="secondary" />
         </div>
       </div>
       <div
@@ -83,16 +97,7 @@ const Table = <T,>({
         }}
       >
         <table className="table-x">
-          {!hideHeader && (
-            <TableHeader
-              className={classes?.header}
-              backgroundColor={headerBgColor}
-              color={headerTextColor}
-              columns={columns}
-              headerItemClassName={classes?.headerItem}
-              headerGroups={table.getHeaderGroups()}
-            />
-          )}
+          <TableHeader headerGroups={table.getHeaderGroups()} />
           <tbody
             className="table-body"
             style={{
@@ -111,7 +116,6 @@ const Table = <T,>({
             {rowVirtualizer.getVirtualItems().length > 0 &&
               data?.length > 0 &&
               rowVirtualizer.getVirtualItems().map((virtualRow) => {
-                const isFocused = Boolean(!hideFocusBg || classes?.focusedRow);
                 const row = rows[virtualRow.index] as Row<T>;
 
                 return (
@@ -121,15 +125,7 @@ const Table = <T,>({
                       rowIndex={virtualRow.index}
                       data-testid={`row-${virtualRow.index}`}
                       onClick={() => {}}
-                      isFocused={isFocused}
                       columns={columns}
-                      classes={{
-                        hoverSection: classes?.hoverSection,
-                        focused: classes?.focusedRow,
-                      }}
-                      openmasterdetail={openmasterdetail}
-                      className={classes?.rowContainer}
-                      hideFocusBg={hideFocusBg}
                       rowVirtualizer={rowVirtualizer}
                       virtualRow={virtualRow}
                       row={row}

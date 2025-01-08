@@ -1,20 +1,26 @@
-import React, { useState, useRef, useEffect, ReactElement } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import "./DropDownWrapper.scss";
+import { CloseSvg } from "@/assets/icons/close-svg";
 
 interface DropdownProps {
+  title?: string;
   children: React.ReactNode;
   closeButton?: boolean;
   bottomButtons?: React.ReactNode;
   toggleBtn?: React.ReactNode;
+  leftOffset?: string;
 }
 
 export const DropdownWrapper: React.FC<DropdownProps> = ({
+  title,
   children,
   closeButton = true,
   bottomButtons,
   toggleBtn,
+  leftOffset = "0px",
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const toggleDropdown = () => setIsOpen(!isOpen);
@@ -33,19 +39,20 @@ export const DropdownWrapper: React.FC<DropdownProps> = ({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-  console.log(isOpen);
+
+  // Set dropdown position based on relativeTo reference
+  const dropdownStyle = leftOffset ? { left: leftOffset } : {};
   return (
-    <div className="dropdown-container " ref={dropdownRef}>
-      {toggleBtn && React.isValidElement(toggleBtn)
-        ? React.cloneElement(toggleBtn as ReactElement, {
-            onClick: toggleDropdown, 
-          })
-        : null}
+    <div className="dropdown-container" ref={dropdownRef}>
+      <div onClick={toggleDropdown} className="">
+        {toggleBtn}
+      </div>
       {isOpen && (
-        <div className="dropdown-content">
+        <div className="dropdown-content" style={dropdownStyle}>
+          {title && <div className="dropdown-title">{title}</div>}
           {closeButton && (
             <button className="dropdown-close" onClick={closeDropdown}>
-              Close
+              <CloseSvg />
             </button>
           )}
           <div className="dropdown-body">

@@ -1,7 +1,8 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { VirtualItem, Virtualizer } from "@tanstack/react-virtual";
 import { ExpandedState, flexRender, Row } from "@tanstack/react-table";
 import { ITableProps } from "@/types/components/ui/table";
+import { Checkbox } from "../../check-box/Checkbox";
 
 interface ITableRowProps<T>
   extends Pick<
@@ -10,20 +11,14 @@ interface ITableRowProps<T>
     >,
     React.HTMLProps<HTMLTableRowElement> {
   rowIndex: number;
-  isFocused: boolean;
-  classes?: { row?: string; hoverSection?: string; focused?: string };
   rowVirtualizer: Virtualizer<HTMLDivElement, Element>;
   virtualRow: VirtualItem;
   row: Row<T>;
   expanded?: ExpandedState;
 }
 
-const TableRow = <T,>({
-  rowIndex,
-  rowVirtualizer,
-  row,
-  ...props
-}: ITableRowProps<T>) => {
+const TableRow = <T,>({ rowIndex, rowVirtualizer, row }: ITableRowProps<T>) => {
+  const [isChecked, setIsChecked] = useState(false);
   const isOverflowing = (element: HTMLElement | null) => {
     return element ? element.scrollWidth > element.clientWidth : false;
   };
@@ -40,15 +35,18 @@ const TableRow = <T,>({
     });
   }, [rowIndex]);
 
+  const handleCheckboxChange = (checked: boolean) => {
+    setIsChecked(checked);
+  };
   return (
     <tr
-      {...props}
       data-index={rowIndex}
       className={`table-row `}
       ref={(node) => rowVirtualizer.measureElement(node)}
       id={`row${rowIndex}`}
     >
       <div className="table-row__container">
+        <Checkbox checked={isChecked} onChange={handleCheckboxChange} />
         {row.getVisibleCells().map((cell, cellIndex) => {
           return (
             <td

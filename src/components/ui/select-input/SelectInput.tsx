@@ -74,15 +74,11 @@ const SelectInput = ({
     <>
       <div className="select-input">
         {label && (
-          <label className="select-input-label" htmlFor="dropdown">
+          <label className="select-label" htmlFor="dropdown">
             {label}
           </label>
         )}
-        <button
-          id="dropdown"
-          className="select-input-select"
-          onClick={handleOpenDropdown}
-        >
+        <button id="dropdown" className="select" onClick={handleOpenDropdown}>
           {selectedOption
             ? selectOptions?.find(
                 (option: DropDownOptionsType) => option.value === selectedOption
@@ -91,22 +87,23 @@ const SelectInput = ({
           <ChevronDownIcon />
         </button>
         {isOpen && (
-          <div className="select-input-dropdown">
+          <ul className="select-dropdown">
             {selectOptions.map((option: DropDownOptionsType) => (
-              <button
-                key={option.id}
-                className={`select-input-options ${
-                  selectedOption === option.value
-                    ? "select-input-selected-option"
-                    : ""
-                }`}
-                onClick={() => handleSelectOption(option)}
-              >
-                {option.displayName}
-                {selectedOption === option.value && <CheckIcon />}
-              </button>
+              <li className="dropdown-item" key={option.id}>
+                <button
+                  className={`dropdown-option ${
+                    selectedOption === option.value
+                      ? "dropdown-option-selected"
+                      : ""
+                  }`}
+                  onClick={() => handleSelectOption(option)}
+                >
+                  {option.displayName}
+                  {selectedOption === option.value && <CheckIcon />}
+                </button>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </div>
       {isOpen && (

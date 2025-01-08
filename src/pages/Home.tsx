@@ -8,6 +8,7 @@ import { CloseSvg } from "@/assets/icons/close-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import Table from "@/components/ui/Table/table";
 import Tabs from "@/components/ui/tabs/Tabs";
+import Card from "@/components/ui/card/Card";
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -110,8 +111,9 @@ const Home = () => {
   ];
   return (
     <div className="home-container">
-      <SelectInput label="Dropdown" setValue={()=> {}} options={[]} />
-      <Tabs />
+      <SelectInput label="Dropdown" setValue={() => {}} options={[]} />
+      <Tabs activeTab="Test 2" onTabClick={() => {}} />
+      <Card />
       <Button onClick={handleOpenModal}>Open Notification Modal</Button>
       <Button variant="primary">primary</Button>
       <Button variant="secondary">secondary</Button>
@@ -139,7 +141,7 @@ const Home = () => {
         error={error}
         placeholder="Enter your username"
       />
-      <div style={{ padding: "5px", width: "90%", margin: "auto" }}>
+      {/* <div style={{ padding: "5px", width: "90%", margin: "auto" }}>
         <Table
           title="Bildirimlar listesi"
           data={data}
@@ -153,7 +155,7 @@ const Home = () => {
           renderLoading={() => <div>Loading...</div>}
           maxHeight="400px"
         />
-      </div>
+      </div> */}
     </div>
   );
 };

@@ -7,8 +7,7 @@ import { Input } from "@/components/ui/input/Input";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import Table from "@/components/ui/Table/table";
-import { DropdownWrapper } from "@/components/ui/dropdown-wrapper/DropDownWrapper";
-import { FilterSvg } from "@/assets/icons/filter-svg";
+import Tabs from "@/components/ui/tabs/Tabs";
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -129,16 +128,14 @@ const Home = () => {
     { header: "Status3", accessorKey: "status3" },
     { header: "Status34", accessorKey: "status4" },
   ];
-  const filterContent = (
-    <div className="filter-content">
-      <p>Filter Options Here</p>
-      {/* Add filter options as needed */}
-    </div>
-  );
+
   return (
     <div className="home-container">
-      <SelectInput title="Test" name="test" />
-      <a href="#">test</a>
+      <SelectInput label="Dropdown" setValue={() => {}} options={[]} />
+      <Tabs
+        activeTab={"0"}
+        onTabClick={(tabIndex) => console.log(`Tab ${tabIndex} clicked`)}
+      />
       <Button onClick={handleOpenModal}>Open Notification Modal</Button>
       <Button variant="primary">primary</Button>
       <Button variant="secondary">secondary</Button>
@@ -166,14 +163,15 @@ const Home = () => {
         error={error}
         placeholder="Enter your username"
       />
-      <DropdownWrapper
-        toggleBtn={<FilterSvg />}
-        closeButton={true}
-        bottomButtons={<button>Apply Filter</button>}
+
+      <div
+        style={{
+          padding: "5px",
+          width: "90%",
+          margin: "auto",
+          gridColumn: "span 3",
+        }}
       >
-        {filterContent}
-      </DropdownWrapper>
-      <div style={{ padding: "5px", width: "90%", margin: "auto" }}>
         <Table
           title="Bildirimlar listesi"
           data={data}

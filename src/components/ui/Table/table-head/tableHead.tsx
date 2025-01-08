@@ -29,7 +29,7 @@ const TableHeader = <T,>({
 
   const filterContent = (
     <div className="filter-content">
-      <SelectInput title="Select City" name="city" />
+      <SelectInput label="Test" options={[]} setValue={() => {}} />
       <div className="second-element"></div>
       <Input placeholder="Değeri Gir" />
     </div>

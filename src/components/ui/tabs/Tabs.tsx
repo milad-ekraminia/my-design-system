@@ -20,6 +20,7 @@ const testTabs: TabsType[] = [
 ];
 
 const Tabs = ({ activeTab = "Test 2", onTabClick, tabs }: TabsProps) => {
+  // TODO: CONSIDER REPLACING TABS WITH DUMMY DATA
   return (
     <ul className="tabs-list">
       {testTabs?.map((tab: TabsType) => (

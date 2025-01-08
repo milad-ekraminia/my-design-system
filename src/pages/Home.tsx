@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input/Input";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import Table from "@/components/ui/Table/table";
+import Tabs from "@/components/ui/tabs/Tabs";
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -109,8 +110,8 @@ const Home = () => {
   ];
   return (
     <div className="home-container">
-      <SelectInput title="Test" name="test" />
-      <a href="#">test</a>
+      <SelectInput label="Dropdown" setValue={()=> {}} options={[]} />
+      <Tabs />
       <Button onClick={handleOpenModal}>Open Notification Modal</Button>
       <Button variant="primary">primary</Button>
       <Button variant="secondary">secondary</Button>

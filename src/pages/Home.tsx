@@ -8,6 +8,7 @@ import { CloseSvg } from "@/assets/icons/close-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import Table from "@/components/ui/Table/table";
 import Tabs from "@/components/ui/tabs/Tabs";
+import Card from "@/components/ui/card/Card";
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -132,6 +133,7 @@ const Home = () => {
   return (
     <div className="home-container">
       <SelectInput label="Dropdown" setValue={() => {}} options={[]} />
+      <Card />
       <Tabs
         activeTab={"0"}
         onTabClick={(tabIndex) => console.log(`Tab ${tabIndex} clicked`)}

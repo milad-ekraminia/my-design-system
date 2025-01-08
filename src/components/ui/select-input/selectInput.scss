@@ -5,6 +5,7 @@
   gap: var(--spacing-md);
   align-self: stretch;
   z-index: 20;
+  position: relative;
   &-label {
     color: var(--text-secondary-700);
     font-size: var(--font-size-text-sm);
@@ -12,7 +13,6 @@
     line-height: var(--line-height-text-sm);
   }
   &-select {
-    position: relative;
     display: flex;
     padding: 10px 14px;
     align-items: center;

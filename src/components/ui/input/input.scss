@@ -17,13 +17,13 @@
 
     .input {
       border: 1px solid #d0d5dd;
-      border-radius: 8px;
+      border-radius: var(--spacing-md);
       width: 100%;
       font-size: 1rem;
       line-height: 1.5rem;
       font-weight: 400;
       color: #667085;
-      padding: 0.62rem 0.87rem;
+      padding: 10px 14px;
       &:focus {
         border-color: #007bff;
         outline: none;

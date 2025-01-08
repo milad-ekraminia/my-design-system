@@ -2,7 +2,7 @@ import React from "react";
 import "./Button.scss";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  children: string | React.ReactNode;
+  children?: string | React.ReactNode;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
   onClick?: () => void;
@@ -19,6 +19,9 @@ export const Button: React.FC<ButtonProps> = ({
   variant = "primary",
   ...props
 }) => {
+  const hasText =
+    typeof children === "string" || React.isValidElement(children);
+
   return (
     <button
       className={`button button-${variant} ${
@@ -28,10 +31,10 @@ export const Button: React.FC<ButtonProps> = ({
       disabled={disabled}
       {...props}
     >
-      {leftIcon && (
+      {(leftIcon ) && (
         <span className="button-icon button-icon-left">{leftIcon}</span>
       )}
-      <span className="button-label">{children}</span>
+      {hasText && <span className="button-label">{children}</span>}
       {rightIcon && (
         <span className="button-icon button-icon-right">{rightIcon}</span>
       )}

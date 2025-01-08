@@ -16,7 +16,7 @@ interface DropDownProps {
   setValue: any;
   disabled?: boolean;
 }
-
+//TODO: CONSIDER ADDING USEWATCH TO CONTROL ACTIVE TITLE AND REPLACE OPTIONS WITH DUMMY DATA
 const SelectInput = ({
   label = "test",
   options,
@@ -43,6 +43,21 @@ const SelectInput = ({
       displayName: "Test 3",
       value: 3,
       id: 3,
+    },
+    {
+      displayName: "Test 4",
+      value: 4,
+      id: 4,
+    },
+    {
+      displayName: "Test 5",
+      value: 5,
+      id: 5,
+    },
+    {
+      displayName: "Test 6",
+      value: 6,
+      id: 6,
     },
   ];
 
@@ -79,7 +94,11 @@ const SelectInput = ({
           {selectOptions.map((option: DropDownOptionsType) => (
             <button
               key={option.id}
-              className={`select-input-options ${selectedOption === option.value ? "select-input-selected-option" : ""}`}
+              className={`select-input-options ${
+                selectedOption === option.value
+                  ? "select-input-selected-option"
+                  : ""
+              }`}
               onClick={() => handleSelectOption(option)}
             >
               {option.displayName}

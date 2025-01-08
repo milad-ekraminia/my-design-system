@@ -17,6 +17,7 @@ import { SettingSvg } from "@/assets/icons/setting-svg";
 import { DropdownWrapper } from "../dropdown-wrapper/DropDownWrapper";
 import { Input } from "../input/Input";
 import { SearchSvg } from "@/assets/icons/search-icon";
+import { Checkbox } from "../check-box/Checkbox";
 
 const Table = <T,>({
   title,
@@ -49,10 +50,31 @@ const Table = <T,>({
     [data?.length, isLoading]
   );
   const searchContent = (
-    <div className="filter-content">
+    <div className="disa-aktar">
       <div className="second-element"></div>
       <Input leftIcon={<SearchSvg />} placeholder="Arama" />
-      <div className=""></div>
+      <div className="disa-aktar__list">
+        <div className="disa-aktar__list-item">
+          <Checkbox checked={false} onChange={() => {}} />
+          <span>Tümünü Seç</span>
+        </div>
+        <div className="disa-aktar__list-item">
+          <Checkbox checked={false} onChange={() => {}} />
+          <span>Tümünü Seç</span>
+        </div>
+        <div className="disa-aktar__list-item">
+          <Checkbox checked={false} onChange={() => {}} />
+          <span>Tümünü Seç</span>
+        </div>
+        <div className="disa-aktar__list-item">
+          <Checkbox checked={false} onChange={() => {}} />
+          <span>Tümünü Seç</span>
+        </div>
+        <div className="disa-aktar__list-item">
+          <Checkbox checked={false} onChange={() => {}} />
+          <span>Tümünü Seç</span>
+        </div>
+      </div>
     </div>
   );
 

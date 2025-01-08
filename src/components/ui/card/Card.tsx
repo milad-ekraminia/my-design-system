@@ -1,23 +1,31 @@
+import { ArrowUpIcon } from "@/assets/icons/arrow-up";
 import "./card.scss";
 
-const Card = () => {
+interface CardProps {
+  title: string;
+  count: number;
+  percent: string;
+  periodicCount: number;
+}
+
+const Card = ({ title, count, percent, periodicCount }: CardProps) => {
   return (
-    <div className="notification-card">
+    <div className="information-card">
+      <h4 className="title">{title}</h4>
       <div className="content">
-        <h4 className="title">Aktif Bildirim Sayısı</h4>
-        <p className="count">360</p>
-        <div className="info">
-          <span className="percentage">
-            <span className="arrow">▲</span> 5%
-          </span>
-          <span className="description">Dün Aynı Saatte 300</span>
+        <div className="info-container">
+          <h1 className="count">{count}</h1>
+          <div className="info">
+            <span className="percentage">
+              <ArrowUpIcon /> {percent}
+            </span>
+            <span className="description">Dün Aynı Saatte {periodicCount}</span>
+          </div>
         </div>
-      </div>
-      <div className="chart">
-        {/* Replace this with your actual chart or SVG */}
+        {/* TODO: CONSIDER ADDING CHART */}
         <svg
-          width="50"
-          height="50"
+          width="70"
+          height="70"
           viewBox="0 0 50 50"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"

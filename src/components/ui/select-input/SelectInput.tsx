@@ -109,7 +109,12 @@ const SelectInput = ({
           </div>
         )}
       </div>
-      {isOpen && <button onClick={() => setIsOpen(!isOpen)} className="select-input-outside-click"></button>}
+      {isOpen && (
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="select-input-outside-click"
+        ></button>
+      )}
     </>
   );
 };

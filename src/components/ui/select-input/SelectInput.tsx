@@ -1,6 +1,33 @@
+import { useState } from "react";
 import "./selectInput.scss";
+import { ChevronDownIcon } from "@/assets/icons/chevron-down";
+import { CheckIcon } from "@/assets/icons/check-icon";
 
-const SelectInput = ({ title, name }: { title: string; name: string }) => {
+interface DropDownOptionsType {
+  displayName: string;
+  value: number;
+  id: number;
+}
+
+interface DropDownProps {
+  label: string;
+  options: DropDownOptionsType[];
+  // Type will be added based RHF types
+  setValue: any;
+  disabled?: boolean;
+}
+
+const SelectInput = ({
+  label = "test",
+  options,
+  setValue,
+  disabled,
+}: DropDownProps) => {
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [selectedOption, setSelectedOption] = useState<number | string | null>(
+    null
+  );
+
   const selectOptions = [
     {
       displayName: "Test 1",
@@ -18,21 +45,49 @@ const SelectInput = ({ title, name }: { title: string; name: string }) => {
       id: 3,
     },
   ];
+
+  const handleOpenDropdown = () => {
+    if (!disabled) setIsOpen(!isOpen);
+  };
+
+  const handleSelectOption = (option: DropDownOptionsType) => {
+    setIsOpen(!isOpen);
+    setSelectedOption(option.value);
+    setValue(option.value);
+  };
   return (
     <div className="select-input">
-      <label className="select-input-label" htmlFor={name}>
-        {title}
-      </label>
-      <select id={name} className="select-input-select">
-        <option className="select-input-placeholder" value="" disabled selected>
-          İlinizi seçin
-        </option>
-        {selectOptions.map((option) => (
-          <option key={option.id} value={option.value}>
-            {option.displayName}
-          </option>
-        ))}
-      </select>
+      {label && (
+        <label className="select-input-label" htmlFor="dropdown">
+          {label}
+        </label>
+      )}
+      <button
+        id="dropdown"
+        className="select-input-select"
+        onClick={handleOpenDropdown}
+      >
+        {selectedOption
+          ? selectOptions?.find(
+              (option: DropDownOptionsType) => option.value === selectedOption
+            )?.displayName
+          : label}
+        <ChevronDownIcon />
+      </button>
+      {isOpen && (
+        <div className="select-input-dropdown">
+          {selectOptions.map((option: DropDownOptionsType) => (
+            <button
+              key={option.id}
+              className={`select-input-options ${selectedOption === option.value ? "select-input-selected-option" : ""}`}
+              onClick={() => handleSelectOption(option)}
+            >
+              {option.displayName}
+              {selectedOption === option.value && <CheckIcon />}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

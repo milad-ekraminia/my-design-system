@@ -9,6 +9,7 @@ import { AlertSvg } from "@/assets/icons/alert-svg";
 import Table from "@/components/ui/Table/table";
 import Tabs from "@/components/ui/tabs/Tabs";
 import Card from "@/components/ui/card/Card";
+import Pagination from "@/components/ui/pagination/Pagination";
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -129,7 +130,13 @@ const Home = () => {
     { header: "Status3", accessorKey: "status3" },
     { header: "Status34", accessorKey: "status4" },
   ];
+  const [currentPage, setCurrentPage] = useState(0);
+  const totalPages = 10; // Example: assume 10 total pages
+  const totalCount = 100; // Example: assume 100 total records
 
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
   return (
     <div className="home-container">
       <SelectInput label="Dropdown" setValue={() => {}} options={[]} />
@@ -174,9 +181,13 @@ const Home = () => {
       <div
         style={{
           padding: "5px",
-          width: "90%",
+          width: "100%",
           margin: "auto",
           gridColumn: "span 3",
+          display: "flex",
+          flexDirection: "column",
+          gap: "0px",
+          alignItems: "center",
         }}
       >
         <Table
@@ -191,6 +202,12 @@ const Home = () => {
           isLoading={false}
           renderLoading={() => <div>Loading...</div>}
           maxHeight="400px"
+        />
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          totalCount={totalCount}
+          onPageChange={handlePageChange} // pass the handler
         />
       </div>
     </div>

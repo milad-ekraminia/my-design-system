@@ -48,9 +48,16 @@ const Table = <T,>({
   });
   const { rows } = table.getRowModel();
   const rowVirtualizer = useVirtualizer({
+    debug: true,
     count: rows.length,
     estimateSize: () => 40,
     getScrollElement: () => tableContainerRef.current,
+    horizontal: true,
+    measureElement:
+      typeof window !== "undefined" &&
+      navigator.userAgent.indexOf("Firefox") === -1
+        ? (element) => element?.getBoundingClientRect().height
+        : undefined,
     overscan: 5,
   });
   const renderNotExist = useCallback(
@@ -59,7 +66,7 @@ const Table = <T,>({
         <p>موردی یافت نشد</p>
       </div>
     ),
-    [data?.length, isLoading]
+    []
   );
   // todo if the dropdown is same in whole project move to component
   const searchContent = (
@@ -160,6 +167,7 @@ const Table = <T,>({
       </div>
     </div>
   );
+
   return (
     <div className="table-wrapper">
       <div className="table-wrapper__header">
@@ -244,7 +252,6 @@ const Table = <T,>({
                       onClick={() => {}}
                       columns={columns}
                       rowVirtualizer={rowVirtualizer}
-                      virtualRow={virtualRow}
                       row={row}
                     />
                   </React.Fragment>

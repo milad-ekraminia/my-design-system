@@ -15,7 +15,7 @@ interface IHeaderProps<T> {
   headerGroups: HeaderGroup<T>[];
 }
 
-const TableHeader = <T,>({
+const TableHeaderMemo = <T,>({
   onClick,
   headerGroups,
   backgroundColor,
@@ -90,5 +90,6 @@ const TableHeader = <T,>({
     </thead>
   );
 };
+const TableHeader = React.memo(TableHeaderMemo);
 
 export default TableHeader;

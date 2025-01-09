@@ -1,20 +1,28 @@
-import React, { useState, useRef, useEffect, ReactElement } from "react";
-import "./DropDownWrapper.scss";
+import React, { useState, useRef, useEffect } from "react";
+import "./dropDownWrapper.scss";
+import { CloseSvg } from "@/assets/icons/close-svg";
 
 interface DropdownProps {
+  title?: string | React.ReactNode;
   children: React.ReactNode;
   closeButton?: boolean;
   bottomButtons?: React.ReactNode;
   toggleBtn?: React.ReactNode;
+  leftOffset?: string;
+  direction?: "left" | "right" | "up" | "down";
 }
 
 export const DropdownWrapper: React.FC<DropdownProps> = ({
+  title,
   children,
   closeButton = true,
   bottomButtons,
   toggleBtn,
+  leftOffset = "0px",
+  direction = "down",
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const toggleDropdown = () => setIsOpen(!isOpen);
@@ -33,27 +41,45 @@ export const DropdownWrapper: React.FC<DropdownProps> = ({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-  console.log(isOpen);
+
+  const dropdownStyle: React.CSSProperties = {
+    left: leftOffset,
+  };
+
+  if (direction === "left") {
+    dropdownStyle.right = "100%";
+    dropdownStyle.left = "auto";
+  } else if (direction === "right") {
+    dropdownStyle.left = "100%";
+  } else if (direction === "up") {
+    dropdownStyle.bottom = "100%";
+    dropdownStyle.top = "auto";
+  } else if (direction === "down") {
+    dropdownStyle.top = "100%";
+  }
+
   return (
-    <div className="dropdown-container " ref={dropdownRef}>
-      {toggleBtn && React.isValidElement(toggleBtn)
-        ? React.cloneElement(toggleBtn as ReactElement, {
-            onClick: toggleDropdown, 
-          })
-        : null}
+    <div className="dropdown-container" ref={dropdownRef}>
+      <div onClick={toggleDropdown}>{toggleBtn}</div>
       {isOpen && (
-        <div className="dropdown-content">
-          {closeButton && (
-            <button className="dropdown-close" onClick={closeDropdown}>
-              Close
-            </button>
+        <div
+          className={`dropdown-content dropdown-${direction}`}
+          style={dropdownStyle}
+        >
+          {(title || closeButton) && (
+            <div className="dropdown-content-header">
+              {title && <div className="dropdown-title">{title}</div>}
+              {closeButton && (
+                <button className="dropdown-close" onClick={closeDropdown}>
+                  <CloseSvg />
+                </button>
+              )}
+            </div>
           )}
-          <div className="dropdown-body">
-            {children}
-            {bottomButtons && (
-              <div className="dropdown-bottom-buttons">{bottomButtons}</div>
-            )}
-          </div>
+          <div className="dropdown-body">{children}</div>
+          {bottomButtons && (
+            <div className="dropdown-bottom-buttons">{bottomButtons}</div>
+          )}
         </div>
       )}
     </div>

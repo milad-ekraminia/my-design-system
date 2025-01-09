@@ -1,5 +1,4 @@
 import SelectInput from "@/components/ui/select-input/SelectInput";
-import "./home.scss";
 import { Button } from "@/components/ui/button/Button";
 import { useState } from "react";
 import { NotificationModal } from "@/components/ui/notification-modal/NotificationModal";
@@ -7,6 +6,10 @@ import { Input } from "@/components/ui/input/Input";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import Table from "@/components/ui/Table/table";
+import Tabs from "@/components/ui/tabs/Tabs";
+import Card from "@/components/ui/card/Card";
+import MainLayout from "@/components/layouts/pages/main-layout";
+import Pagination from "@/components/ui/pagination/Pagination";
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -52,45 +55,282 @@ const Home = () => {
       phone: "123-456-7890",
       startDate: "2020-01-15",
       status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
     },
     {
-      id: 2,
-      name: "Jane Smith",
-      age: 34,
-      occupation: "Designer",
-      location: "San Francisco",
-      department: "Design",
-      salary: "$85,000",
-      email: "jane.smith@example.com",
-      phone: "987-654-3210",
-      startDate: "2019-05-22",
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
       status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
     },
     {
-      id: 3,
-      name: "Sam Wilson",
-      age: 23,
-      occupation: "Product Manager",
-      location: "Los Angeles",
-      department: "Product",
-      salary: "$95,000",
-      email: "sam.wilson@example.com",
-      phone: "456-789-0123",
-      startDate: "2021-03-10",
-      status: "Inactive",
-    },
-    {
-      id: 4,
-      name: "Alice Johnson",
-      age: 29,
-      occupation: "Data Scientist",
-      location: "Chicago",
-      department: "Data",
-      salary: "$110,000",
-      email: "alice.johnson@example.com",
-      phone: "321-654-0987",
-      startDate: "2018-09-30",
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
       status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
     },
   ];
 
@@ -106,11 +346,31 @@ const Home = () => {
     { header: "Phone", accessorKey: "phone" },
     { header: "Start Date", accessorKey: "startDate" },
     { header: "Status", accessorKey: "status" },
+    { header: "Status1", accessorKey: "status1" },
+    { header: "Status2", accessorKey: "status2" },
+    { header: "Status3", accessorKey: "status3" },
+    { header: "Status34", accessorKey: "status4" },
   ];
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = 10;
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+
   return (
-    <div className="home-container">
-      <SelectInput title="Test" name="test" />
-      <a href="#">test</a>
+    <MainLayout title="Home">
+      <SelectInput label="Dropdown" setValue={() => {}} options={[]} />
+      <Card
+        title="Aktif Bildirim Sayısı"
+        count={360}
+        percent="5%"
+        periodicCount={250}
+      />
+      <Tabs
+        activeTab={"Test 2"}
+        onTabClick={(tabIndex) => console.log(`Tab ${tabIndex} clicked`)}
+      />
       <Button onClick={handleOpenModal}>Open Notification Modal</Button>
       <Button variant="primary">primary</Button>
       <Button variant="secondary">secondary</Button>
@@ -138,19 +398,39 @@ const Home = () => {
         error={error}
         placeholder="Enter your username"
       />
-      <Table
-        data={data}
-        columns={columns}
-        rowBgColor="bg-light"
-        headerBgColor="bg-dark"
-        headerTextColor="text-white"
-        hideHeader={false}
-        openmasterdetail={false}
-        isLoading={false}
-        renderLoading={() => <div>Loading...</div>}
-        maxHeight="400px"
-      />
-    </div>
+
+      <div
+        style={{
+          padding: "5px",
+          width: "100%",
+          margin: "auto",
+          gridColumn: "span 3",
+          display: "flex",
+          flexDirection: "column",
+          gap: "0px",
+          alignItems: "center",
+        }}
+      >
+        <Table
+          title="Bildirimlar listesi"
+          data={data}
+          columns={columns}
+          rowBgColor="bg-light"
+          headerBgColor="bg-dark"
+          headerTextColor="text-white"
+          hideHeader={false}
+          openmasterdetail={false}
+          isLoading={false}
+          renderLoading={() => <div>Loading...</div>}
+          maxHeight="400px"
+        />
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={handlePageChange}
+        />
+      </div>
+    </MainLayout>
   );
 };
 

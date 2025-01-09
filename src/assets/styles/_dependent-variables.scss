@@ -1,6 +1,25 @@
 @import "./primitives.scss";
 
 :root {
+  // Spacings
+  --spacing-none: var(--space-0);
+  --spacing-xxs: var(--space-0-5);
+  --spacing-xs: var(--space-1);
+  --spacing-sm: var(--space-1-5);
+  --spacing-md: var(--space-2);
+  --spacing-lg: var(--space-3);
+  --spacing-xl: var(--space-4);
+  --spacing-2xl: var(--space-5);
+  --spacing-3xl: var(--space-6);
+  --spacing-4xl: var(--space-8);
+  --spacing-5xl: var(--space-10);
+  --spacing-6xl: var(--space-12);
+  --spacing-7xl: var(--space-16);
+  --spacing-8xl: var(--space-20);
+  --spacing-9xl: var(--space-24);
+  --spacing-10xl: var(--space-32);
+  --spacing-11xl: var(--space-40);
+
   // Light theme (default)
   --text-primary-900: var(--gray-light-900);
   --text-primary-on-brand: var(--base-white);
@@ -59,7 +78,7 @@
   --fg-success-secondary: var(--success-500);
 
   --bg-primary: var(--base-white);
-  --bg-brand-primary-alt: var(--base-white);
+  --bg-primary-alt: var(--base-white);
   --bg-primary-hover: var(--gray-light-50);
   --bg-primary-solid: var(--gray-light-950);
   --bg-secondary: var(--gray-light-50);
@@ -133,6 +152,21 @@
   --button-tertiary-error-fg-hover: var(--error-800);
   --button-tertiary-error-bg-hover: var(--error-50);
 
+  // Box Shadows
+  --shadow-xs: rgba(16, 24, 40, 0.05);
+  --shadow-sm-01: rgba(16, 24, 40, 0.1);
+  --shadow-sm-02: rgba(16, 24, 40, 0.06);
+  --shadow-md-01: rgba(16, 24, 40, 0.1);
+  --shadow-md-02: rgba(16, 24, 40, 0.06);
+  --shadow-lg-01: rgba(16, 24, 40, 0.08);
+  --shadow-lg-02: rgba(16, 24, 40, 0.03);
+  --shadow-xl-01: rgba(16, 24, 40, 0.08);
+  --shadow-xl-02: rgba(16, 24, 40, 0.03);
+  --shadow-2xl: rgba(16, 24, 40, 0.18);
+  --shadow-3xl: rgba(16, 24, 40, 0.14);
+  --shadow-skeumorphic-inner: rgba(16, 24, 40, 0.05);
+  --shadow-skeumorphic-inner-border: rgba(16, 24, 40, 0.18);
+
   &.dark-theme {
     --text-primary-900: var(--gray-dark-50);
     --text-primary-on-brand: var(--gray-dark-50);
@@ -191,7 +225,7 @@
     --fg-success-secondary: var(--success-400);
 
     --bg-primary: var(--gray-dark-950);
-    --bg-brand-primary-alt: var(--gray-dark-900);
+    --bg-primary-alt: var(--gray-dark-900);
     --bg-primary-hover: var(--gray-dark-800);
     --bg-primary-solid: var(--gray-dark-900);
     --bg-secondary: var(--gray-dark-900);
@@ -264,5 +298,20 @@
     --button-tertiary-error-fg: var(--error-300);
     --button-tertiary-error-fg-hover: var(--error-200);
     --button-tertiary-error-bg-hover: var(--error-900);
+
+    // Box Shadows
+    --shadow-xs: rgba(255, 255, 255, 0);
+    --shadow-sm-01: rgba(255, 255, 255, 0);
+    --shadow-sm-02: rgba(255, 255, 255, 0);
+    --shadow-md-01: rgba(255, 255, 255, 0);
+    --shadow-md-02: rgba(255, 255, 255, 0);
+    --shadow-lg-01: rgba(255, 255, 255, 0);
+    --shadow-lg-02: rgba(255, 255, 255, 0);
+    --shadow-xl-01: rgba(255, 255, 255, 0);
+    --shadow-xl-02: rgba(255, 255, 255, 0);
+    --shadow-2xl: rgba(255, 255, 255, 0);
+    --shadow-3xl: rgba(255, 255, 255, 0);
+    --shadow-skeumorphic-inner: rgba(12, 17, 29, 0.5);
+    --shadow-skeumorphic-inner-border: rgba(12, 17, 29, 0.18);
   }
 }

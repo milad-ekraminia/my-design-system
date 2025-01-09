@@ -7,6 +7,8 @@
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: background-color 0.3s;
+  height: 40px;
+  gap: var(--space-2);
   &.button-secondary {
     border: 1px solid var(--gray-light-300);
     background: var(--base-white);
@@ -62,13 +64,5 @@
   .button-icon {
     display: flex;
     align-items: center;
-
-    &.button-icon-left {
-      margin-right: var(--space-2);
-    }
-
-    &.button-icon-right {
-      margin-left: var(--space-2);
-    }
   }
 }

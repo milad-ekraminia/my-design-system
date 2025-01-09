@@ -1,7 +1,8 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { VirtualItem, Virtualizer } from "@tanstack/react-virtual";
-import { ExpandedState, flexRender, Row } from "@tanstack/react-table";
+import { flexRender, Row } from "@tanstack/react-table";
 import { ITableProps } from "@/types/components/ui/table";
+import { Checkbox } from "../../check-box/Checkbox";
 
 interface ITableRowProps<T>
   extends Pick<
@@ -9,28 +10,24 @@ interface ITableRowProps<T>
       "columns" | "rowBgColor" | "openmasterdetail" | "hideFocusBg"
     >,
     React.HTMLProps<HTMLTableRowElement> {
-  //   tableHookProps: ReturnType<typeof useTable<T>>;
   rowIndex: number;
-  isFocused: boolean;
-  classes?: { row?: string; hoverSection?: string; focused?: string };
   rowVirtualizer: Virtualizer<HTMLDivElement, Element>;
-  virtualRow: VirtualItem;
   row: Row<T>;
-  expanded?: ExpandedState;
+  virtualRow: VirtualItem;
 }
 
-const TableRow = <T,>({
-
+const TableRowMemo = <T,>({
   rowIndex,
   rowVirtualizer,
   row,
-  ...props
+  virtualRow,
 }: ITableRowProps<T>) => {
+  const [isChecked, setIsChecked] = useState(false);
   const isOverflowing = (element: HTMLElement | null) => {
     return element ? element.scrollWidth > element.clientWidth : false;
   };
 
-  const spanRefs = useRef<(HTMLTableCellElement | null)[]>([]);
+  const spanRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     spanRefs.current.forEach((span) => {
@@ -42,19 +39,33 @@ const TableRow = <T,>({
     });
   }, [rowIndex]);
 
+  const handleCheckboxChange = (checked: boolean) => {
+    setIsChecked(checked);
+  };
+
   return (
     <tr
-      {...props}
       data-index={rowIndex}
-      className="relative flex  testClassName border-e border-dashed border-black/20 last:border-none  lg:border-none   flex-col gap-[5px] w-max flex-1 min-h-[45px] mx-2.5 my-[5px] px-5 py-[15px] rounded-lg lg:flex-row lg:w-full lg:items-center lg:m-0 lg:px-3.5 lg:py-[5px] lg:rounded-none"
+      className={`table-row `}
       ref={(node) => rowVirtualizer.measureElement(node)}
-      style={{ flexDirection: "column", alignItems: "flex-start", gap: "8px" }}
       id={`row${rowIndex}`}
+      style={{
+        display: "flex",
+        position: "absolute",
+        transform: `translateY(${virtualRow.start}px)`, //this should always be a `style` as it changes on scroll
+        width: "100%",
+      }}
     >
-      <div className="w-full  flex border-e border-dashed border-black/20 last:border-none">
+      <td
+        className="table-row__container"
+        style={{
+          display: "flex",
+        }}
+      >
+        <Checkbox checked={isChecked} onChange={handleCheckboxChange} />
         {row.getVisibleCells().map((cell, cellIndex) => {
           return (
-            <td
+            <div
               onClick={row.getToggleExpandedHandler()}
               key={cell.id}
               style={{
@@ -64,15 +75,15 @@ const TableRow = <T,>({
               ref={(el) => {
                 spanRefs.current[cellIndex] = el;
               }}
-              className=" overflow-ellipsis whitespace-nowrap overflow-hidden  text-center flex items-center gap-[3px] justify-center"
+              className="table-row__cell"
             >
               {flexRender(cell.column.columnDef.cell, cell.getContext())}
-            </td>
+            </div>
           );
         })}
-      </div>
+      </td>
     </tr>
   );
 };
-
+const TableRow = React.memo(TableRowMemo);
 export default TableRow;

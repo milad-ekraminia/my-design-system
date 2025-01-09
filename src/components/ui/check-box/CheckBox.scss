@@ -1,0 +1,28 @@
+.checkbox {
+  display: flex;
+  align-items: center;
+  margin: 8px 0;
+
+  input[type="checkbox"] {
+    margin-right: 8px;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    border-radius: var(--spacing-xs);
+    border: 1px solid var(--border-primary);
+    &:checked {
+      background: var(--bg-brand-solid);
+      border-color: var(--bg-brand-solid);
+    }
+
+    &:focus {
+      outline: 1px solid var(--bg-brand-solid);
+    }
+  }
+
+  label {
+    font-size: 16px;
+    color: #333;
+    cursor: pointer;
+  }
+}

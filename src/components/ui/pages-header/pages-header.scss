@@ -1,0 +1,20 @@
+.pages-header {
+  display: flex;
+  height: 44px;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  .title {
+    color: var(--text-secondary-700);
+    font-size: var(--font-size-display-xs);
+    font-weight: 600;
+    line-height: var(--line-height-display-xs);
+  }
+  .notification-button {
+    display: flex;
+    padding: 10px;
+    align-items: center;
+    gap: 10px;
+    background-color: inherit;
+  }
+}

@@ -1,42 +1,66 @@
-/* eslint-disable comma-spacing */
-import React from "react";
-import { ColumnDef, flexRender, HeaderGroup } from "@tanstack/react-table";
+import React, { useRef, useState } from "react";
+import { flexRender, HeaderGroup } from "@tanstack/react-table";
+import { Checkbox } from "../../check-box/Checkbox";
+import { FilterSvg } from "@/assets/icons/filter-svg";
+import { SortSvg } from "@/assets/icons/sort-svg";
+import { DropdownWrapper } from "../../dropdown-wrapper/DropDownWrapper";
+import SelectInput from "../../select-input/SelectInput";
+import { Input } from "../../input/Input";
+import { Button } from "../../button/Button";
 
 interface IHeaderProps<T> {
-  className?: string;
   onClick?: React.MouseEventHandler<HTMLDivElement>;
-  columns?: ColumnDef<T>[];
   backgroundColor?: string;
   color?: string;
-  //   tableHookProps: ReturnType<typeof useTable<T>>;
-  headerItemClassName?: string;
   headerGroups: HeaderGroup<T>[];
 }
 
-const TableHeader = <T,>({
+const TableHeaderMemo = <T,>({
   onClick,
   headerGroups,
   backgroundColor,
   color,
 }: IHeaderProps<T>) => {
+  const [isChecked, setIsChecked] = useState(false);
+  const thRef = useRef<HTMLTableCellElement>(null);
+  const handleCheckboxChange = (checked: boolean) => {
+    setIsChecked(checked);
+  };
+
+  const filterContent = (
+    <div className="filter-content">
+      <SelectInput label="Test" options={[]} setValue={() => {}} />
+      <div className="second-element"></div>
+      <Input placeholder="Değeri Gir" />
+    </div>
+  );
+
   return (
     <thead
-      className="bg-[#256cc4] text-white flex flex-col gap-[5px] text-[length:var(--font-size-md)] px-[15px] py-[29px] rounded-[0_12px_12px_0] lg:flex-row lg:min-h-[49px] lg:px-3.5 lg:py-[5px] lg:rounded-[20px_20px_0_0]"
+      className="table-head"
       onClick={onClick}
       data-testid="header"
       style={{
+        display: "grid",
+        position: "sticky",
+        top: 0,
+        zIndex: 1,
         backgroundColor: backgroundColor,
         color: color,
       }}
     >
       {headerGroups.map((headerGroup) => (
-        <tr key={headerGroup.id} className="w-full flex justify-between">
+        <tr key={headerGroup.id} className="table-head__row">
+          <td>
+            <Checkbox checked={isChecked} onChange={handleCheckboxChange} />
+          </td>
           {headerGroup.headers.map((header) => {
             return (
               <th
                 key={header.id}
                 colSpan={header.colSpan}
                 style={{ width: header.getSize() }}
+                ref={thRef}
               >
                 {header.isPlaceholder ? null : (
                   <div>
@@ -46,6 +70,22 @@ const TableHeader = <T,>({
                     )}
                   </div>
                 )}
+                <DropdownWrapper
+                  toggleBtn={<FilterSvg />}
+                  closeButton={false}
+                  leftOffset="-70px"
+                  bottomButtons={
+                    <div>
+                      <Button variant="primary">Filtre</Button>
+                      <Button variant="secondary">Sil</Button>
+                    </div>
+                  }
+                >
+                  {filterContent}
+                </DropdownWrapper>
+                <div onClick={() => {}} className={`sort-icon `}>
+                  <SortSvg />
+                </div>
               </th>
             );
           })}
@@ -54,5 +94,6 @@ const TableHeader = <T,>({
     </thead>
   );
 };
+const TableHeader = React.memo(TableHeaderMemo);
 
 export default TableHeader;

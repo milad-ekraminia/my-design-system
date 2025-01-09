@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Virtualizer } from "@tanstack/react-virtual";
+import { VirtualItem, Virtualizer } from "@tanstack/react-virtual";
 import { flexRender, Row } from "@tanstack/react-table";
 import { ITableProps } from "@/types/components/ui/table";
 import { Checkbox } from "../../check-box/Checkbox";
@@ -13,12 +13,14 @@ interface ITableRowProps<T>
   rowIndex: number;
   rowVirtualizer: Virtualizer<HTMLDivElement, Element>;
   row: Row<T>;
+  virtualRow: VirtualItem;
 }
 
 const TableRowMemo = <T,>({
   rowIndex,
   rowVirtualizer,
   row,
+  virtualRow,
 }: ITableRowProps<T>) => {
   const [isChecked, setIsChecked] = useState(false);
   const isOverflowing = (element: HTMLElement | null) => {
@@ -47,8 +49,19 @@ const TableRowMemo = <T,>({
       className={`table-row `}
       ref={(node) => rowVirtualizer.measureElement(node)}
       id={`row${rowIndex}`}
+      style={{
+        display: "flex",
+        position: "absolute",
+        transform: `translateY(${virtualRow.start}px)`, //this should always be a `style` as it changes on scroll
+        width: "100%",
+      }}
     >
-      <td className="table-row__container">
+      <td
+        className="table-row__container"
+        style={{
+          display: "flex",
+        }}
+      >
         <Checkbox checked={isChecked} onChange={handleCheckboxChange} />
         {row.getVisibleCells().map((cell, cellIndex) => {
           return (

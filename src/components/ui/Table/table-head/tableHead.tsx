@@ -41,6 +41,10 @@ const TableHeaderMemo = <T,>({
       onClick={onClick}
       data-testid="header"
       style={{
+        display: "grid",
+        position: "sticky",
+        top: 0,
+        zIndex: 1,
         backgroundColor: backgroundColor,
         color: color,
       }}

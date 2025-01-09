@@ -9,7 +9,7 @@ const Sidebar = () => {
   const { pathname } = useLocation();
   console.log(pathname);
   return (
-    <div className="sidebar">
+    <nav className="sidebar">
       <div className="navigation-container">
         <div className="logo-container">
           <img className="logo" src={logo} alt="logo" />
@@ -38,7 +38,7 @@ const Sidebar = () => {
         {/* TODO:NEED INFORMATION ABOUT HOW WILL THE PROFILE PICTURE AND BADGE MANAGED */}
         <ProfileButton />
       </div>
-    </div>
+    </nav>
   );
 };
 

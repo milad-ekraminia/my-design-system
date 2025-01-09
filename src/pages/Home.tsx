@@ -9,6 +9,7 @@ import { AlertSvg } from "@/assets/icons/alert-svg";
 import Table from "@/components/ui/Table/table";
 import Tabs from "@/components/ui/tabs/Tabs";
 import Card from "@/components/ui/card/Card";
+import Sidebar from "@/components/layouts/sidebar/Sidebar";
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -132,6 +133,7 @@ const Home = () => {
 
   return (
     <div className="home-container">
+      <Sidebar />
       <SelectInput label="Dropdown" setValue={() => {}} options={[]} />
       <Card
         title="Aktif Bildirim Sayısı"

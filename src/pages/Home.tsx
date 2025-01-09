@@ -133,9 +133,14 @@ const Home = () => {
   return (
     <div className="home-container">
       <SelectInput label="Dropdown" setValue={() => {}} options={[]} />
-      <Card />
+      <Card
+        title="Aktif Bildirim Sayısı"
+        count={360}
+        percent="5%"
+        periodicCount={250}
+      />
       <Tabs
-        activeTab={"0"}
+        activeTab={"Test 2"}
         onTabClick={(tabIndex) => console.log(`Tab ${tabIndex} clicked`)}
       />
       <Button onClick={handleOpenModal}>Open Notification Modal</Button>

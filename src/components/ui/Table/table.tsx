@@ -2,7 +2,6 @@ import React, { useCallback, useRef } from "react";
 import {
   ColumnDef,
   getCoreRowModel,
-  Row,
   useReactTable,
 } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
@@ -94,7 +93,7 @@ const Table = <T,>({
               </Button>
             }
             closeButton={true}
-            leftOffset="-70px"
+            leftOffset="-100px"
             bottomButtons={
               <div>
                 <Button variant="primary">Filtre</Button>
@@ -138,7 +137,7 @@ const Table = <T,>({
             {rowVirtualizer.getVirtualItems().length > 0 &&
               data?.length > 0 &&
               rowVirtualizer.getVirtualItems().map((virtualRow) => {
-                const row = rows[virtualRow.index] as Row<T>;
+                const row = rows[virtualRow.index];
 
                 return (
                   <React.Fragment key={row.id}>

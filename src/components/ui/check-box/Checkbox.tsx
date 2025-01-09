@@ -1,5 +1,5 @@
 import React from "react";
-import "./CheckBox.scss";
+import "./checkBox.scss";
 interface SharedCheckboxProps {
   label?: string;
   checked: boolean;

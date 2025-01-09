@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { VirtualItem, Virtualizer } from "@tanstack/react-virtual";
-import { ExpandedState, flexRender, Row } from "@tanstack/react-table";
+import { flexRender, Row } from "@tanstack/react-table";
 import { ITableProps } from "@/types/components/ui/table";
 import { Checkbox } from "../../check-box/Checkbox";
 
@@ -12,12 +12,16 @@ interface ITableRowProps<T>
     React.HTMLProps<HTMLTableRowElement> {
   rowIndex: number;
   rowVirtualizer: Virtualizer<HTMLDivElement, Element>;
-  virtualRow: VirtualItem;
   row: Row<T>;
-  expanded?: ExpandedState;
+  virtualRow: VirtualItem;
 }
 
-const TableRow = <T,>({ rowIndex, rowVirtualizer, row }: ITableRowProps<T>) => {
+const TableRowMemo = <T,>({
+  rowIndex,
+  rowVirtualizer,
+  row,
+  virtualRow,
+}: ITableRowProps<T>) => {
   const [isChecked, setIsChecked] = useState(false);
   const isOverflowing = (element: HTMLElement | null) => {
     return element ? element.scrollWidth > element.clientWidth : false;
@@ -38,14 +42,26 @@ const TableRow = <T,>({ rowIndex, rowVirtualizer, row }: ITableRowProps<T>) => {
   const handleCheckboxChange = (checked: boolean) => {
     setIsChecked(checked);
   };
+
   return (
     <tr
       data-index={rowIndex}
       className={`table-row `}
       ref={(node) => rowVirtualizer.measureElement(node)}
       id={`row${rowIndex}`}
+      style={{
+        display: "flex",
+        position: "absolute",
+        transform: `translateY(${virtualRow.start}px)`, //this should always be a `style` as it changes on scroll
+        width: "100%",
+      }}
     >
-      <td className="table-row__container">
+      <td
+        className="table-row__container"
+        style={{
+          display: "flex",
+        }}
+      >
         <Checkbox checked={isChecked} onChange={handleCheckboxChange} />
         {row.getVisibleCells().map((cell, cellIndex) => {
           return (
@@ -69,5 +85,5 @@ const TableRow = <T,>({ rowIndex, rowVirtualizer, row }: ITableRowProps<T>) => {
     </tr>
   );
 };
-
+const TableRow = React.memo(TableRowMemo);
 export default TableRow;

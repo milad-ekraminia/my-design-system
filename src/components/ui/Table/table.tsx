@@ -39,18 +39,23 @@ const Table = <T,>({
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen);
   };
-  const tableContainerRef = useRef<HTMLDivElement>(null);
   const table = useReactTable<T>({
     data: data,
     columns: columns as ColumnDef<T>[],
-
     getCoreRowModel: getCoreRowModel(),
   });
   const { rows } = table.getRowModel();
+  const tableContainerRef = useRef<HTMLDivElement>(null);
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
-    estimateSize: () => 40,
+    estimateSize: () => 33, //estimate row height for accurate scrollbar dragging
     getScrollElement: () => tableContainerRef.current,
+    //measure dynamic row height, except in firefox because it measures table border height incorrectly
+    measureElement:
+      typeof window !== "undefined" &&
+      navigator.userAgent.indexOf("Firefox") === -1
+        ? (element) => element?.getBoundingClientRect().height
+        : undefined,
     overscan: 5,
   });
   const renderNotExist = useCallback(
@@ -59,7 +64,7 @@ const Table = <T,>({
         <p>موردی یافت نشد</p>
       </div>
     ),
-    [data?.length, isLoading]
+    []
   );
   // todo if the dropdown is same in whole project move to component
   const searchContent = (
@@ -160,6 +165,7 @@ const Table = <T,>({
       </div>
     </div>
   );
+
   return (
     <div className="table-wrapper">
       <div className="table-wrapper__header">
@@ -206,19 +212,25 @@ const Table = <T,>({
         </div>
       </div>
       <div
-        tabIndex={1}
-        data-testid="table"
         ref={tableContainerRef}
         className={`table-container`}
         onMouseLeave={() => {}}
         onMouseDown={() => {}}
+        style={{
+          overflow: "auto", //our scrollable table container
+          position: "relative", //needed for sticky header
+          height: "400px", //should be a fixed height
+        }}
       >
-        <table className="table-x">
+        <table className="table-x" style={{ display: "grid" }}>
           <TableHeader headerGroups={table.getHeaderGroups()} />
           <tbody
             className="table-body"
             style={{
               maxHeight: maxHeight,
+              display: "grid",
+              height: `${rowVirtualizer.getTotalSize()}px`, //tells scrollbar how big the table is
+              position: "relative", //needed for absolute positioning of rows
             }}
           >
             {isLoading && (

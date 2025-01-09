@@ -8,6 +8,7 @@ interface CardProps {
   periodicCount: number;
 }
 
+// TODO: CONSIDER MODIFYING HEIGHT
 const Card = ({ title, count, percent, periodicCount }: CardProps) => {
   return (
     <div className="information-card">
@@ -17,7 +18,7 @@ const Card = ({ title, count, percent, periodicCount }: CardProps) => {
           <h1 className="count">{count}</h1>
           <div className="info">
             <span className="percentage">
-              <ArrowUpIcon /> {percent}
+              <ArrowUpIcon /> <span>{percent}</span>
             </span>
             <span className="description">Dün Aynı Saatte {periodicCount}</span>
           </div>

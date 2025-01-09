@@ -10,6 +10,7 @@ import Table from "@/components/ui/Table/table";
 import Tabs from "@/components/ui/tabs/Tabs";
 import Card from "@/components/ui/card/Card";
 import Pagination from "@/components/ui/pagination/Pagination";
+import Sidebar from "@/components/layouts/sidebar/Sidebar";
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -111,6 +112,227 @@ const Home = () => {
       status3: "Active",
       status4: "Active",
     },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
   ];
 
   // Column definitions
@@ -130,15 +352,16 @@ const Home = () => {
     { header: "Status3", accessorKey: "status3" },
     { header: "Status34", accessorKey: "status4" },
   ];
-  const [currentPage, setCurrentPage] = useState(0);
-  const totalPages = 10; // Example: assume 10 total pages
-  const totalCount = 100; // Example: assume 100 total records
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = 10;
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
   };
+
   return (
     <div className="home-container">
+      <Sidebar />
       <SelectInput label="Dropdown" setValue={() => {}} options={[]} />
       <Card
         title="Aktif Bildirim Sayısı"
@@ -206,8 +429,7 @@ const Home = () => {
         <Pagination
           currentPage={currentPage}
           totalPages={totalPages}
-          totalCount={totalCount}
-          onPageChange={handlePageChange} // pass the handler
+          onPageChange={handlePageChange}
         />
       </div>
     </div>

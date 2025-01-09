@@ -1,15 +1,11 @@
-interface CheckSvgProps {
-  width?: string;
-  height?: string;
-  fill?: string;
-  stroke?: string;
-}
+import { SvgProps } from "@/types/icons/types";
+
 export const ArrowUpIcon = ({
   width = "20",
   height = "20",
   fill = "none",
   stroke = "#17B26A",
-}: CheckSvgProps) => {
+}: SvgProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -28,5 +24,3 @@ export const ArrowUpIcon = ({
     </svg>
   );
 };
-
-

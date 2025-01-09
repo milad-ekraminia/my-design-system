@@ -1,10 +1,10 @@
 import { memo } from "react";
 import "./pagination.scss";
 import { Button } from "../button/Button";
+import SelectInput from "../select-input/SelectInput";
 type PaginationProps = {
   currentPage: number;
   totalPages: number;
-  totalCount: number;
   onPageChange: (page: number) => void;
 };
 
@@ -16,7 +16,6 @@ const MemoPagination = ({
   const getPageNumbers = () => {
     const pageNumbers: (number | string)[] = [];
     const maxVisible = 5;
-
     if (totalPages <= maxVisible) {
       for (let i = 1; i <= totalPages; i++) {
         pageNumbers.push(i);
@@ -48,7 +47,28 @@ const MemoPagination = ({
   const handlePageChange = (page: number | string) => {
     onPageChange(Number(page));
   };
-
+  const selectOptions = [
+    {
+      displayName: "10",
+      value: 1,
+      id: 1,
+    },
+    {
+      displayName: "20",
+      value: 2,
+      id: 2,
+    },
+    {
+      displayName: "50",
+      value: 3,
+      id: 3,
+    },
+    {
+      displayName: "100",
+      value: 4,
+      id: 4,
+    },
+  ];
   return (
     <div className="pagination-container">
       <div className="pagination-wrapper">
@@ -84,7 +104,13 @@ const MemoPagination = ({
           <span className="">ileri</span>
         </Button>
       </div>
-      <div className="">test</div>
+      <div className="row-select-box">
+        <SelectInput
+          options={selectOptions}
+          setValue={() => {}}
+          openDirection="up"
+        />
+      </div>
     </div>
   );
 };

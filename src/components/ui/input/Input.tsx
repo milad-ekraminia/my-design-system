@@ -1,5 +1,5 @@
 import React from "react";
-import "./input.scss";
+import "./Input.scss";
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;

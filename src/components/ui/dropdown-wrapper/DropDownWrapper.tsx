@@ -66,14 +66,16 @@ export const DropdownWrapper: React.FC<DropdownProps> = ({
           className={`dropdown-content dropdown-${direction}`}
           style={dropdownStyle}
         >
-          <div className="dropdown-content-header">
-            {title && <div className="dropdown-title">{title}</div>}
-            {closeButton && (
-              <button className="dropdown-close" onClick={closeDropdown}>
-                <CloseSvg />
-              </button>
-            )}
-          </div>
+          {(title || closeButton) && (
+            <div className="dropdown-content-header">
+              {title && <div className="dropdown-title">{title}</div>}
+              {closeButton && (
+                <button className="dropdown-close" onClick={closeDropdown}>
+                  <CloseSvg />
+                </button>
+              )}
+            </div>
+          )}
           <div className="dropdown-body">{children}</div>
           {bottomButtons && (
             <div className="dropdown-bottom-buttons">{bottomButtons}</div>

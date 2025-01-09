@@ -48,11 +48,10 @@ const Table = <T,>({
   });
   const { rows } = table.getRowModel();
   const rowVirtualizer = useVirtualizer({
-    debug: true,
     count: rows.length,
     estimateSize: () => 40,
     getScrollElement: () => tableContainerRef.current,
-    horizontal: true,
+    horizontal: false,
     measureElement:
       typeof window !== "undefined" &&
       navigator.userAgent.indexOf("Firefox") === -1

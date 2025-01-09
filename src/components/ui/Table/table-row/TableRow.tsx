@@ -40,6 +40,7 @@ const TableRowMemo = <T,>({
   const handleCheckboxChange = (checked: boolean) => {
     setIsChecked(checked);
   };
+
   return (
     <tr
       data-index={rowIndex}

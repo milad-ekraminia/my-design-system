@@ -31,7 +31,7 @@ export const Button: React.FC<ButtonProps> = ({
       disabled={disabled}
       {...props}
     >
-      {(leftIcon ) && (
+      {leftIcon && (
         <span className="button-icon button-icon-left">{leftIcon}</span>
       )}
       {hasText && <span className="button-label">{children}</span>}

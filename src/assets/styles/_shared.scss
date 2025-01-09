@@ -12,12 +12,16 @@
 // TODO: IMPLEMENT VARIABLES IN ROOT :root {}
 
 a {
-    text-decoration: none;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
 }
 
 ol,
 ul {
   list-style: none;
 }
-
-

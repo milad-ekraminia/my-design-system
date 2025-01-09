@@ -13,12 +13,11 @@
     width: 100%;
     justify-content: space-between;
 
-  
     .page-numbers {
       display: flex;
       align-items: flex-start;
       gap: var(--spacing-xxs);
-
+      background-color: var(--base-white);
       .page-number {
         display: flex;
         width: 40px;
@@ -26,14 +25,13 @@
         justify-content: center;
         align-items: center;
         cursor: pointer;
-        border-radius: var(--radius-md);
-        background: var(--bg-primary-hover);
+        background-color: inherit;
+        color: var(--gray-light-600);
         padding: 0.25rem 0.75rem;
         transition: background-color 0.2s ease, color 0.2s ease;
-
+        border-radius: var(--radius-md);
         &.active {
-          background-color: #3b82f6;
-          color: white;
+          background: var(--bg-primary-hover);
           font-weight: bold;
         }
 
@@ -44,19 +42,22 @@
         }
       }
     }
-
-    .page-range {
-      font-size: 0.75rem;
-      font-weight: 300;
-      color: #4a4a4a;
+    .row-select-box {
       display: flex;
-      gap: 0.25rem;
       align-items: center;
-    }
+      gap: 8px;
 
-    .page-range .record-count {
-      font-weight: 500;
-      color: #3b82f6;
+      .row-select-label {
+        font-size: 14px;
+        color: #333;
+      }
+
+      .row-select-dropdown {
+        padding: 4px 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 14px;
+      }
     }
   }
 }

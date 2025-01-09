@@ -1,0 +1,78 @@
+@import "@/assets/styles/_mixins.scss";
+
+.sidebar {
+  display: flex;
+  width: 80px;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-shrink: 0;
+  align-self: stretch;
+  background-color: var(--bg-primary);
+  z-index: 50;
+  border-right: 1px solid var(--border-primary);
+  // Positioning
+  height: 100dvh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  .navigation-container {
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--spacing-4xl);
+    align-items: center;
+    gap: var(--spacing-3xl);
+    align-self: stretch;
+    .logo-container {
+      //   display: flex;
+      //   flex-direction: column;
+      //   justify-content: center;
+      //   align-items: center;
+      //   align-self: stretch;
+      padding: 0px var(--spacing-2xl) 0px var(--spacing-3xl);
+
+      .logo {
+        width: 48px;
+        height: 52px;
+      }
+    }
+    .navigation {
+      display: flex;
+      padding: 0px var(--spacing-xl);
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacing-md);
+      align-self: stretch;
+      .navigation-item {
+        @include flex-center();
+        width: 48px;
+        height: 48px;
+        padding: var(--spacing-md);
+        background-color: var(--bg-primary);
+        border-radius: var(--radius-sm);
+
+        &-active {
+          background-color: var(--bg-brand-primary);
+        }
+      }
+    }
+  }
+  .profile-info {
+    display: flex;
+    padding: 0px var(--spacing-xl) var(--spacing-3xl) var(--spacing-xl);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-3xl);
+    align-self: stretch;
+    .expand-button {
+      @include flex-center();
+      width: 48px;
+      height: 48px;
+      padding: var(--spacing-md);
+      background-color: var(--bg-primary);
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+    }
+  }
+}

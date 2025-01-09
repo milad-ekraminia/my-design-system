@@ -1,9 +1,0 @@
-.home {
-  &-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
-    padding: var(--spacing-xl);
-    height: 100dvh;
-  }
-}

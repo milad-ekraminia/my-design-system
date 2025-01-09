@@ -28,7 +28,25 @@
     z-index: 1000;
     min-width: 300px;
     max-width: 500px;
+    &.dropdown-down {
+      top: 100%;
+      left: 0;
+    }
 
+    &.dropdown-up {
+      bottom: 100%;
+      left: 0;
+    }
+
+    &.dropdown-left {
+      top: 0;
+      right: 100%;
+    }
+
+    &.dropdown-right {
+      top: 0;
+      left: 100%;
+    }
     &-header {
       padding: var(--spacing-lg);
       display: flex;

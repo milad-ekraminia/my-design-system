@@ -23,7 +23,7 @@ const TableRow = <T,>({ rowIndex, rowVirtualizer, row }: ITableRowProps<T>) => {
     return element ? element.scrollWidth > element.clientWidth : false;
   };
 
-  const spanRefs = useRef<(HTMLTableCellElement | null)[]>([]);
+  const spanRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     spanRefs.current.forEach((span) => {
@@ -45,11 +45,11 @@ const TableRow = <T,>({ rowIndex, rowVirtualizer, row }: ITableRowProps<T>) => {
       ref={(node) => rowVirtualizer.measureElement(node)}
       id={`row${rowIndex}`}
     >
-      <div className="table-row__container">
+      <td className="table-row__container">
         <Checkbox checked={isChecked} onChange={handleCheckboxChange} />
         {row.getVisibleCells().map((cell, cellIndex) => {
           return (
-            <td
+            <div
               onClick={row.getToggleExpandedHandler()}
               key={cell.id}
               style={{
@@ -62,10 +62,10 @@ const TableRow = <T,>({ rowIndex, rowVirtualizer, row }: ITableRowProps<T>) => {
               className="table-row__cell"
             >
               {flexRender(cell.column.columnDef.cell, cell.getContext())}
-            </td>
+            </div>
           );
         })}
-      </div>
+      </td>
     </tr>
   );
 };

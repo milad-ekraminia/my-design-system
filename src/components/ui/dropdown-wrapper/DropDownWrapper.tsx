@@ -3,12 +3,13 @@ import "./DropDownWrapper.scss";
 import { CloseSvg } from "@/assets/icons/close-svg";
 
 interface DropdownProps {
-  title?: string;
+  title?: string | React.ReactNode;
   children: React.ReactNode;
   closeButton?: boolean;
   bottomButtons?: React.ReactNode;
   toggleBtn?: React.ReactNode;
   leftOffset?: string;
+  direction?: "left" | "right" | "up" | "down";
 }
 
 export const DropdownWrapper: React.FC<DropdownProps> = ({
@@ -18,6 +19,7 @@ export const DropdownWrapper: React.FC<DropdownProps> = ({
   bottomButtons,
   toggleBtn,
   leftOffset = "0px",
+  direction = "down",
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -40,15 +42,30 @@ export const DropdownWrapper: React.FC<DropdownProps> = ({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Set dropdown position based on relativeTo reference
-  const dropdownStyle = leftOffset ? { left: leftOffset } : {};
+  const dropdownStyle: React.CSSProperties = {
+    left: leftOffset,
+  };
+
+  if (direction === "left") {
+    dropdownStyle.right = "100%";
+    dropdownStyle.left = "auto";
+  } else if (direction === "right") {
+    dropdownStyle.left = "100%";
+  } else if (direction === "up") {
+    dropdownStyle.bottom = "100%";
+    dropdownStyle.top = "auto";
+  } else if (direction === "down") {
+    dropdownStyle.top = "100%";
+  }
+
   return (
     <div className="dropdown-container" ref={dropdownRef}>
-      <div onClick={toggleDropdown} className="">
-        {toggleBtn}
-      </div>
+      <div onClick={toggleDropdown}>{toggleBtn}</div>
       {isOpen && (
-        <div className="dropdown-content" style={dropdownStyle}>
+        <div
+          className={`dropdown-content dropdown-${direction}`}
+          style={dropdownStyle}
+        >
           <div className="dropdown-content-header">
             {title && <div className="dropdown-title">{title}</div>}
             {closeButton && (

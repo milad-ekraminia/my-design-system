@@ -47,7 +47,9 @@ const TableHeader = <T,>({
     >
       {headerGroups.map((headerGroup) => (
         <tr key={headerGroup.id} className="table-head__row">
-          <Checkbox checked={isChecked} onChange={handleCheckboxChange} />
+          <td>
+            <Checkbox checked={isChecked} onChange={handleCheckboxChange} />
+          </td>
           {headerGroup.headers.map((header) => {
             return (
               <th

@@ -13,15 +13,18 @@
   grid-column: span 3;
   margin-top: auto;
 
-  //TODO: MAKE SOMS PART BOLD
-  h4 {
+  .info {
     color: var(--text-secondary-700);
     font-size: var(--font-size-text-xs);
     font-weight: 500;
     line-height: var(--line-height-text-xs);
+    span {
+      color: var(--text-placeholder);
+      font-weight: 400;
+    }
   }
 
-  h5 {
+  .year {
     color: var(--text-secondary-700);
     font-size: var(--font-size-text-xs);
     font-weight: 500;

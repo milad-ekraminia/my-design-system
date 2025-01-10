@@ -214,23 +214,17 @@ const Table = <T,>({
       <div
         ref={tableContainerRef}
         className={`table-container`}
+        style={{ height: rows.length * 40 }}
         onMouseLeave={() => {}}
         onMouseDown={() => {}}
-        style={{
-          overflow: "auto", //our scrollable table container
-          position: "relative", //needed for sticky header
-          height: "400px", //should be a fixed height
-        }}
       >
-        <table className="table-x" style={{ display: "grid" }}>
+        <table className="table-x">
           <TableHeader headerGroups={table.getHeaderGroups()} />
           <tbody
             className="table-body"
             style={{
               maxHeight: maxHeight,
-              display: "grid",
-              height: `${rowVirtualizer.getTotalSize()}px`, //tells scrollbar how big the table is
-              position: "relative", //needed for absolute positioning of rows
+              height: `${rowVirtualizer.getTotalSize()}px`,
             }}
           >
             {isLoading && (

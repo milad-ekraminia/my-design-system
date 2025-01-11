@@ -27,7 +27,7 @@ const TableRowMemo = <T,>({
     return element ? element.scrollWidth > element.clientWidth : false;
   };
 
-  const spanRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const spanRefs = useRef<(HTMLDivElement | HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
     spanRefs.current.forEach((span) => {
@@ -50,10 +50,7 @@ const TableRowMemo = <T,>({
       ref={(node) => rowVirtualizer.measureElement(node)}
       id={`row${rowIndex}`}
       style={{
-        display: "flex",
-        position: "absolute",
-        transform: `translateY(${virtualRow.start}px)`, //this should always be a `style` as it changes on scroll
-        width: "100%",
+        transform: `translateY(${virtualRow.start}px)`,
       }}
     >
       <td
@@ -65,7 +62,7 @@ const TableRowMemo = <T,>({
         <Checkbox checked={isChecked} onChange={handleCheckboxChange} />
         {row.getVisibleCells().map((cell, cellIndex) => {
           return (
-            <div
+            <button
               onClick={row.getToggleExpandedHandler()}
               key={cell.id}
               style={{
@@ -75,10 +72,10 @@ const TableRowMemo = <T,>({
               ref={(el) => {
                 spanRefs.current[cellIndex] = el;
               }}
-              className="table-row__cell"
+              className="table-row__container-cell"
             >
               {flexRender(cell.column.columnDef.cell, cell.getContext())}
-            </div>
+            </button>
           );
         })}
       </td>

@@ -1,5 +1,4 @@
 import SelectInput from "@/components/ui/select-input/SelectInput";
-import "./home.scss";
 import { Button } from "@/components/ui/button/Button";
 import { useState } from "react";
 import { NotificationModal } from "@/components/ui/notification-modal/NotificationModal";
@@ -9,8 +8,8 @@ import { AlertSvg } from "@/assets/icons/alert-svg";
 import Table from "@/components/ui/Table/table";
 import Tabs from "@/components/ui/tabs/Tabs";
 import Card from "@/components/ui/card/Card";
+import MainLayout from "@/components/layouts/pages/main-layout";
 import Pagination from "@/components/ui/pagination/Pagination";
-import Sidebar from "@/components/layouts/sidebar/Sidebar";
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -360,8 +359,7 @@ const Home = () => {
   };
 
   return (
-    <div className="home-container">
-      <Sidebar />
+    <MainLayout title="Home">
       <SelectInput label="Dropdown" setValue={() => {}} options={[]} />
       <Card
         title="Aktif Bildirim Sayısı"
@@ -432,7 +430,7 @@ const Home = () => {
           onPageChange={handlePageChange}
         />
       </div>
-    </div>
+    </MainLayout>
   );
 };
 

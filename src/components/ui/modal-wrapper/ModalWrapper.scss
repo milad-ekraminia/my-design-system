@@ -13,11 +13,19 @@
 
 .modal-content {
   background-color: white;
-  border-radius: 8px;
+  border-radius: var(--radius-xl);
   position: relative;
-  max-width: 500px;
-  width: 100%;
+  width: fit-content;
+  // max-width: 500px;
+  // width: 100%;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  &-md {
+    max-width: 800px;
+  }
+  &-lg {
+    height: 90%;
+    width: 90%;
+  }
 }
 
 .modal-close {

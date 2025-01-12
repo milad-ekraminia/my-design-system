@@ -10,6 +10,7 @@ import Tabs from "@/components/ui/tabs/Tabs";
 import Card from "@/components/ui/card/Card";
 import MainLayout from "@/components/layouts/pages/main-layout";
 import Pagination from "@/components/ui/pagination/Pagination";
+import CardsWrapper from "@/components/ui/cards-container/cards-wrapper";
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -360,13 +361,27 @@ const Home = () => {
 
   return (
     <MainLayout title="Home">
+      <CardsWrapper>
+        <Card
+          title="Aktif Bildirim Sayısı"
+          count={360}
+          percent="5%"
+          periodicCount={250}
+        />
+        <Card
+          title="Aktif Bildirim Sayısı"
+          count={360}
+          percent="5%"
+          periodicCount={250}
+        />
+        <Card
+          title="Aktif Bildirim Sayısı"
+          count={360}
+          percent="5%"
+          periodicCount={250}
+        />
+      </CardsWrapper>
       <SelectInput label="Dropdown" setValue={() => {}} options={[]} />
-      <Card
-        title="Aktif Bildirim Sayısı"
-        count={360}
-        percent="5%"
-        periodicCount={250}
-      />
       <Tabs
         activeTab={"Test 2"}
         onTabClick={(tabIndex) => console.log(`Tab ${tabIndex} clicked`)}

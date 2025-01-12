@@ -68,6 +68,17 @@ export const DrawerForms = ({ isOpen, onClose, title }: DrawerProps) => {
                 options={[]}
               />
               <Input label="CBS ID" placeholder="CBS ID girin" />
+              <div className="drawer-forms-cotainer__content-adres-dates">
+                <Input type="date" label="Başlangıç Tarihi" />
+                <Input type="date" label="Başlangıç Tarihi" />
+              </div>
+              <SelectInput
+                placeholder="Kesinti nedenini seçin"
+                label="Planlı Kesinti Nedeni"
+                setValue={() => {}}
+                options={[]}
+              />
+              <Input label="Açıklama" textarea={true} />
             </div>
           ) : (
             <div className="drawer-forms-cotainer__content-omp"></div>

@@ -17,5 +17,11 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 50px;
+  gap: var(--spacing-lg);
+  &-dates{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: var(--spacing-lg);
+  }
 }

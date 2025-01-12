@@ -352,12 +352,6 @@ const Home = () => {
     { header: "Status3", accessorKey: "status3" },
     { header: "Status34", accessorKey: "status4" },
   ];
-  const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = 10;
-
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
 
   return (
     <MainLayout title="Home">
@@ -438,11 +432,6 @@ const Home = () => {
           isLoading={false}
           renderLoading={() => <div>Loading...</div>}
           maxHeight="400px"
-        />
-        <Pagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={handlePageChange}
         />
       </div>
     </MainLayout>

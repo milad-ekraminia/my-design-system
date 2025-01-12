@@ -6,7 +6,7 @@
   align-self: stretch;
   z-index: 20;
   position: relative;
-  height: 40px;
+  grid-column: span 5;
 
   .select-label {
     color: var(--text-secondary-700);

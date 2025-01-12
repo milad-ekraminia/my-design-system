@@ -399,7 +399,7 @@ const Home = () => {
         placeholder="Enter your username"
       />
 
-      {/* <div
+      <div
         style={{
           padding: "5px",
           width: "100%",
@@ -429,7 +429,7 @@ const Home = () => {
           totalPages={totalPages}
           onPageChange={handlePageChange}
         />
-      </div> */}
+      </div>
     </MainLayout>
   );
 };

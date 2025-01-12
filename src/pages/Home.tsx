@@ -10,6 +10,7 @@ import Tabs from "@/components/ui/tabs/Tabs";
 import Card from "@/components/ui/card/Card";
 import MainLayout from "@/components/layouts/pages/main-layout";
 import CardsWrapper from "@/components/ui/cards-container/cards-wrapper";
+import { FileUploader } from "@/components/ui/file-uploader/FileUploader";
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -17,7 +18,7 @@ const Home = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInputValue(e.target.value);
-    setError(""); 
+    setError("");
   };
 
   const handleBlur = () => {
@@ -412,10 +413,10 @@ const Home = () => {
           padding: "5px",
           width: "100%",
           margin: "auto",
-          gridColumn: "span 3",
+          gridColumn: "span 12",
           display: "flex",
           flexDirection: "column",
-          gap: "0px",
+          gap: "10px",
           alignItems: "center",
         }}
       >
@@ -432,6 +433,7 @@ const Home = () => {
           renderLoading={() => <div>Loading...</div>}
           maxHeight="400px"
         />
+        <FileUploader />
       </div>
     </MainLayout>
   );

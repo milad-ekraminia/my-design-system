@@ -10,9 +10,12 @@ import Tabs from "@/components/ui/tabs/Tabs";
 import Card from "@/components/ui/card/Card";
 import MainLayout from "@/components/layouts/pages/main-layout";
 import Pagination from "@/components/ui/pagination/Pagination";
-import CardsWrapper from "@/components/ui/cards-container/cards-wrapper";
+import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";
+import TreeChart from "@/components/ui/tree-chart/tree-chart";
+import Modal from "@/components/ui/modal-wrapper/ModalWrapper";
+import TreeChartModal from "@/components/ui/tree-chart/tree-chart-modal/tree-chart-modal";
 const Home = () => {
-  const [isModalOpen, setModalOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [error, setError] = useState("");
 
@@ -375,45 +378,14 @@ const Home = () => {
           periodicCount={250}
         />
       </CardsWrapper>
-      <SelectInput label="Dropdown" setValue={() => {}} options={[]} />
-      <Tabs
-        activeTab={"Test 2"}
-        onTabClick={(tabIndex) => console.log(`Tab ${tabIndex} clicked`)}
-      />
-      <Button onClick={handleOpenModal}>Open Notification Modal</Button>
-      <Button variant="primary">primary</Button>
-      <Button variant="secondary">secondary</Button>
-      <NotificationModal
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
-        title="Action Required"
-        description="Please confirm your action."
-        onConfirm={handleConfirm}
-        onCancel={handleCancel}
-        submitButtonText="Confirm"
-        cancelButtonText="Cancel"
-      >
-        <p>This is an additional message in the modal.</p>
-      </NotificationModal>
-      <Input
-        id="username"
-        name="username"
-        label="Username"
-        value={inputValue}
-        onChange={handleChange}
-        onBlur={handleBlur}
-        leftIcon={<CloseSvg />}
-        rightIcon={<AlertSvg />}
-        error={error}
-        placeholder="Enter your username"
-      />
-
-      <div
+      <button onClick={() => setIsModalOpen(true)}>Open Modal</button>
+      <TreeChartModal isOpen={isModalOpen} setIsOpen={setIsModalOpen} />
+      {/* <div
         style={{
           padding: "5px",
           width: "100%",
           margin: "auto",
-          gridColumn: "span 3",
+          gridColumn: "span 12",
           display: "flex",
           flexDirection: "column",
           gap: "0px",
@@ -433,7 +405,7 @@ const Home = () => {
           renderLoading={() => <div>Loading...</div>}
           maxHeight="400px"
         />
-      </div>
+      </div> */}
     </MainLayout>
   );
 };

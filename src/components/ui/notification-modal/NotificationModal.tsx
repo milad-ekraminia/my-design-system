@@ -1,5 +1,5 @@
 import React from "react";
-import "./notificationModal.scss";
+import "./NotificationModal.scss";
 import { Button } from "@/components/ui/button/Button";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";

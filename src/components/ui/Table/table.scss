@@ -31,8 +31,7 @@
     overflow: auto !important;
     position: relative !important;
     // height: 600px !important;
-    padding-bottom: var(--spacing-md);
-    border-bottom: 1px solid var(--border-secondary);
+
     .table-x {
       position: relative;
       background-color: #fff;
@@ -270,5 +269,9 @@
         }
       }
     }
+  }
+  .pagination-container {
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--border-secondary);
   }
 }

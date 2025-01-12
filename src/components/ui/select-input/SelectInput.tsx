@@ -10,14 +10,16 @@ interface DropDownOptionsType {
 }
 
 interface DropDownProps {
+  placeholder?: string;
   label?: string;
   options: DropDownOptionsType[];
   setValue: any;
   disabled?: boolean;
-  openDirection?: "up" | "down"; 
+  openDirection?: "up" | "down";
 }
 
 const SelectInput = ({
+  placeholder,
   label,
   options,
   setValue,
@@ -51,7 +53,7 @@ const SelectInput = ({
           {selectedOption
             ? options.find((option) => option.value === selectedOption)
                 ?.displayName
-            : label}
+            : placeholder}
           <ChevronDownIcon />
         </button>
         {isOpen && (

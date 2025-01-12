@@ -9,7 +9,6 @@ import Table from "@/components/ui/Table/table";
 import Tabs from "@/components/ui/tabs/Tabs";
 import Card from "@/components/ui/card/Card";
 import MainLayout from "@/components/layouts/pages/main-layout";
-import Pagination from "@/components/ui/pagination/Pagination";
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -17,7 +16,7 @@ const Home = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInputValue(e.target.value);
-    setError(""); // Clear error on change
+    setError(""); 
   };
 
   const handleBlur = () => {

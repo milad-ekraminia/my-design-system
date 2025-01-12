@@ -267,6 +267,7 @@ const Table = <T,>({
         currentPage={currentPage}
         totalPages={totalPages}
         onPageChange={handlePageChange}
+        hasCount={true}
       />
     </div>
   );

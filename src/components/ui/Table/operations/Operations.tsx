@@ -14,6 +14,7 @@ import { NotificationModal } from "../../notification-modal/NotificationModal";
 import { DrawerForms } from "./DrawerForms";
 import "./operations.scss";
 import { DrawerTable } from "./DrawerTable";
+import TreeChartModal from "../../tree-chart/tree-chart-modal/tree-chart-modal";
 const data = [
   {
     id: 1,
@@ -328,6 +329,7 @@ export const Operations = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [tableDrawer, setTableDrawer] = useState(false);
+  const [treeCharModal, setTreeChartModal] = useState(false);
   const [modalValues, setModalValues] = useState({
     title: "",
     description: "",
@@ -378,6 +380,13 @@ export const Operations = () => {
         break;
       case "table":
         setTableDrawer(!tableDrawer);
+        setModalValues({
+          title: "modal title",
+          description: "modal desc",
+        });
+        break;
+      case "tree":
+        setTreeChartModal(!treeCharModal);
         setModalValues({
           title: "modal title",
           description: "modal desc",
@@ -440,14 +449,18 @@ export const Operations = () => {
         }}
       >
         <div className="menu-item-text">
-          {" "}
           <div className="menu-item-text-title">
             <CursurSwipeRightSvg />
             <span>Kesintiden Ayır</span>
           </div>
         </div>
       </div>
-      <div className="menu-item">
+      <div
+        className="menu-item"
+        onClick={() => {
+          optionsHandler("tree");
+        }}
+      >
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <EarthLocationSvg />
@@ -457,7 +470,6 @@ export const Operations = () => {
       </div>
       <div className="menu-item">
         <div className="menu-item-text">
-          {" "}
           <div className="menu-item-text-title">
             <DocumentSvg />
             <span>Bildirimi Detayına Git</span>
@@ -527,6 +539,7 @@ export const Operations = () => {
         data={data}
         columns={columns}
       />
+      <TreeChartModal isOpen={treeCharModal} setIsOpen={setTreeChartModal} />
     </>
   );
 };

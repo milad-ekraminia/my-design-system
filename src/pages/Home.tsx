@@ -1,10 +1,19 @@
+import SelectInput from "@/components/ui/select-input/SelectInput";
+import { Button } from "@/components/ui/button/Button";
 import { useState } from "react";
+import { NotificationModal } from "@/components/ui/notification-modal/NotificationModal";
+import { Input } from "@/components/ui/input/Input";
+import { CloseSvg } from "@/assets/icons/close-svg";
+import { AlertSvg } from "@/assets/icons/alert-svg";
+import Table from "@/components/ui/Table/table";
+import Tabs from "@/components/ui/tabs/Tabs";
 import Card from "@/components/ui/card/Card";
 import MainLayout from "@/components/layouts/pages/main-layout";
+import { FileUploader } from "@/components/ui/file-uploader/FileUploader";
+import Drawer from "@/components/ui/drawer/Drawer";
 import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";
-import TreeChartModal from "@/components/ui/tree-chart/tree-chart-modal/tree-chart-modal";
 const Home = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isModalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [error, setError] = useState("");
 
@@ -367,8 +376,93 @@ const Home = () => {
           periodicCount={250}
         />
       </CardsWrapper>
-      <button onClick={() => setIsModalOpen(true)}>Open Modal</button>
-      <TreeChartModal isOpen={isModalOpen} setIsOpen={setIsModalOpen} />
+      <SelectInput label="Dropdown" setValue={() => {}} options={[]} />
+      <Tabs
+        activeTab={"Test 2"}
+        onTabClick={(tabIndex) => console.log(`Tab ${tabIndex} clicked`)}
+      />
+      <Button onClick={handleOpenModal}>Open Notification Modal</Button>
+      <Button variant="primary">primary</Button>
+      <Button variant="secondary">secondary</Button>
+      <NotificationModal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        title="Action Required"
+        description="Please confirm your action."
+        onConfirm={handleConfirm}
+        onCancel={handleCancel}
+        submitButtonText="Confirm"
+        cancelButtonText="Cancel"
+      >
+        <p>This is an additional message in the modal.</p>
+      </NotificationModal>
+      <Input
+        id="username"
+        name="username"
+        label="Username"
+        value={inputValue}
+        onChange={handleChange}
+        onBlur={handleBlur}
+        leftIcon={<CloseSvg />}
+        rightIcon={<AlertSvg />}
+        error={error}
+        placeholder="Enter your username"
+      />
+
+      <div
+        style={{
+          padding: "5px",
+          width: "100%",
+          margin: "auto",
+          gridColumn: "span 12",
+          display: "flex",
+          flexDirection: "column",
+          gap: "10px",
+          alignItems: "center",
+        }}
+      >
+        <Table
+          title="Bildirimlar listesi"
+          data={data}
+          columns={columns}
+          rowBgColor="bg-light"
+          headerBgColor="bg-dark"
+          headerTextColor="text-white"
+          hideHeader={false}
+          openmasterdetail={false}
+          isLoading={false}
+          renderLoading={() => <div>Loading...</div>}
+          maxHeight="400px"
+        />
+        <FileUploader />
+        <button
+          onClick={() => {
+            setShowSideBarModal(true);
+          }}
+        >
+          open
+        </button>
+        <Drawer
+          isOpen={showSideBarModal}
+          onClose={() => setShowSideBarModal(false)}
+          title="Kesintiye Ata"
+        >
+          <Table
+            title="Bildirimlar listesi"
+            data={data}
+            columns={columns}
+            rowBgColor="bg-light"
+            headerBgColor="bg-dark"
+            headerTextColor="text-white"
+            hideHeader={false}
+            openmasterdetail={false}
+            isLoading={false}
+            renderLoading={() => <div>Loading...</div>}
+            maxHeight="400px"
+            showButtons={false}
+          />
+        </Drawer>
+      </div>
     </MainLayout>
   );
 };

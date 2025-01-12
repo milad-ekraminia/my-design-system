@@ -424,11 +424,11 @@ const Home = () => {
           renderLoading={() => <div>Loading...</div>}
           maxHeight="400px"
         />
-        <Pagination
+        {/* <Pagination
           currentPage={currentPage}
           totalPages={totalPages}
           onPageChange={handlePageChange}
-        />
+        /> */}
       </div>
     </MainLayout>
   );

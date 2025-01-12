@@ -25,6 +25,7 @@ import { DocumentSvg } from "@/assets/icons/document-svg";
 import { FolderCloseSvg } from "@/assets/icons/folder-close";
 import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
 import { AddCalenderSvg } from "@/assets/icons/add-calender-svg";
+import Pagination from "../pagination/Pagination";
 
 const Table = <T,>({
   title,
@@ -35,7 +36,8 @@ const Table = <T,>({
   maxHeight,
 }: ITableProps<T>) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = 10;
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen);
   };
@@ -65,6 +67,9 @@ const Table = <T,>({
     ),
     []
   );
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
   // todo if the dropdown is same in whole project move to component
   const searchContent = (
     <div className="disa-aktar">
@@ -258,6 +263,11 @@ const Table = <T,>({
           </tbody>
         </table>
       </div>
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={handlePageChange}
+      />
     </div>
   );
 };

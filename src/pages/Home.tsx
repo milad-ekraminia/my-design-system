@@ -11,6 +11,7 @@ import Card from "@/components/ui/card/Card";
 import MainLayout from "@/components/layouts/pages/main-layout";
 import CardsWrapper from "@/components/ui/cards-container/cards-wrapper";
 import { FileUploader } from "@/components/ui/file-uploader/FileUploader";
+import Drawer from "@/components/ui/drawer/Drawer";
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -352,7 +353,7 @@ const Home = () => {
     { header: "Status3", accessorKey: "status3" },
     { header: "Status34", accessorKey: "status4" },
   ];
-
+  const [showSideBarModal, setShowSideBarModal] = useState(false);
   return (
     <MainLayout title="Home">
       <CardsWrapper>
@@ -434,6 +435,33 @@ const Home = () => {
           maxHeight="400px"
         />
         <FileUploader />
+        <button
+          onClick={() => {
+            setShowSideBarModal(true);
+          }}
+        >
+          open
+        </button>
+        <Drawer
+          isOpen={showSideBarModal}
+          onClose={() => setShowSideBarModal(false)}
+          title="Kesintiye Ata"
+        >
+          <Table
+            title="Bildirimlar listesi"
+            data={data}
+            columns={columns}
+            rowBgColor="bg-light"
+            headerBgColor="bg-dark"
+            headerTextColor="text-white"
+            hideHeader={false}
+            openmasterdetail={false}
+            isLoading={false}
+            renderLoading={() => <div>Loading...</div>}
+            maxHeight="400px"
+            showButtons={false}
+          />
+        </Drawer>
       </div>
     </MainLayout>
   );

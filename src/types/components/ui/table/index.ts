@@ -14,6 +14,7 @@ export interface ITableProps<T> {
     rowContainer?: string;
     focusedRow?: string;
   };
+  showButtons?: boolean;
   rowHeight?: number;
   masterDetailHeight?: number;
   onRowClick?: (data: T) => void;

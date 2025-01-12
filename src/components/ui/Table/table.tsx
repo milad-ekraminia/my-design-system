@@ -34,6 +34,7 @@ const Table = <T,>({
   columns,
   renderLoading,
   maxHeight,
+  showButtons = true,
 }: ITableProps<T>) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
@@ -174,46 +175,50 @@ const Table = <T,>({
     <div className="table-wrapper">
       <div className="table-wrapper__header">
         <span className="table-wrapper__header-title">{title}</span>
-        <div className="table-wrapper__header-actions">
-          <DropdownWrapper
-            title={
-              <div className="operation-title">
-                <span className="">Operasyonlar</span>
-                <div className="operation-title-amount">6 Bildirim</div>
-              </div>
-            }
-            toggleBtn={
-              <Button
-                onClick={() => {}}
-                variant="secondary"
-                leftIcon={<ListSvg />}
-              >
-                <span className="">Operasyonlar</span>
-              </Button>
-            }
-            closeButton={true}
-            leftOffset="-100px"
-          >
-            {operationns}
-          </DropdownWrapper>
-          <Button onClick={() => {}} leftIcon={<DownloadSvg />}>
-            <span className="">Dışa Aktar</span>
-          </Button>
-          <DropdownWrapper
-            title="Listelenecek Sütunlar"
-            toggleBtn={<Button leftIcon={<SettingSvg />} variant="secondary" />}
-            closeButton={true}
-            leftOffset="-250px"
-            bottomButtons={
-              <div>
-                <Button variant="primary">Filtre</Button>
-                <Button variant="secondary">Sil</Button>
-              </div>
-            }
-          >
-            {searchContent}
-          </DropdownWrapper>
-        </div>
+        {showButtons && (
+          <div className="table-wrapper__header-actions">
+            <DropdownWrapper
+              title={
+                <div className="operation-title">
+                  <span className="">Operasyonlar</span>
+                  <div className="operation-title-amount">6 Bildirim</div>
+                </div>
+              }
+              toggleBtn={
+                <Button
+                  onClick={() => {}}
+                  variant="secondary"
+                  leftIcon={<ListSvg />}
+                >
+                  <span className="">Operasyonlar</span>
+                </Button>
+              }
+              closeButton={true}
+              leftOffset="-100px"
+            >
+              {operationns}
+            </DropdownWrapper>
+            <Button onClick={() => {}} leftIcon={<DownloadSvg />}>
+              <span className="">Dışa Aktar</span>
+            </Button>
+            <DropdownWrapper
+              title="Listelenecek Sütunlar"
+              toggleBtn={
+                <Button leftIcon={<SettingSvg />} variant="secondary" />
+              }
+              closeButton={true}
+              leftOffset="-250px"
+              bottomButtons={
+                <div>
+                  <Button variant="primary">Filtre</Button>
+                  <Button variant="secondary">Sil</Button>
+                </div>
+              }
+            >
+              {searchContent}
+            </DropdownWrapper>
+          </div>
+        )}
       </div>
       <div
         ref={tableContainerRef}

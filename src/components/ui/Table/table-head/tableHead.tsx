@@ -26,10 +26,36 @@ const TableHeaderMemo = <T,>({
   const handleCheckboxChange = (checked: boolean) => {
     setIsChecked(checked);
   };
-
+  const selectOptions = [
+    {
+      displayName: "10",
+      value: 1,
+      id: 1,
+    },
+    {
+      displayName: "20",
+      value: 2,
+      id: 2,
+    },
+    {
+      displayName: "50",
+      value: 3,
+      id: 3,
+    },
+    {
+      displayName: "100",
+      value: 4,
+      id: 4,
+    },
+  ];
   const filterContent = (
     <div className="filter-content">
-      <SelectInput label="Test" options={[]} setValue={() => {}} />
+      <SelectInput
+        placeholder="20"
+        label="Test"
+        options={selectOptions}
+        setValue={() => {}}
+      />
       <div className="second-element"></div>
       <Input placeholder="Değeri Gir" />
     </div>
@@ -69,7 +95,7 @@ const TableHeaderMemo = <T,>({
                 <DropdownWrapper
                   toggleBtn={<FilterSvg />}
                   closeButton={false}
-                  leftOffset="-70px"
+                  leftOffset="-120px"
                   bottomButtons={
                     <div>
                       <Button variant="primary">Filtre</Button>

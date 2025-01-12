@@ -1,18 +1,7 @@
-import SelectInput from "@/components/ui/select-input/SelectInput";
-import { Button } from "@/components/ui/button/Button";
 import { useState } from "react";
-import { NotificationModal } from "@/components/ui/notification-modal/NotificationModal";
-import { Input } from "@/components/ui/input/Input";
-import { CloseSvg } from "@/assets/icons/close-svg";
-import { AlertSvg } from "@/assets/icons/alert-svg";
-import Table from "@/components/ui/Table/table";
-import Tabs from "@/components/ui/tabs/Tabs";
 import Card from "@/components/ui/card/Card";
 import MainLayout from "@/components/layouts/pages/main-layout";
-import Pagination from "@/components/ui/pagination/Pagination";
 import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";
-import TreeChart from "@/components/ui/tree-chart/tree-chart";
-import Modal from "@/components/ui/modal-wrapper/ModalWrapper";
 import TreeChartModal from "@/components/ui/tree-chart/tree-chart-modal/tree-chart-modal";
 const Home = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -21,7 +10,7 @@ const Home = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInputValue(e.target.value);
-    setError(""); // Clear error on change
+    setError("");
   };
 
   const handleBlur = () => {
@@ -355,7 +344,7 @@ const Home = () => {
     { header: "Status3", accessorKey: "status3" },
     { header: "Status34", accessorKey: "status4" },
   ];
-
+  const [showSideBarModal, setShowSideBarModal] = useState(false);
   return (
     <MainLayout title="Home">
       <CardsWrapper>
@@ -380,32 +369,6 @@ const Home = () => {
       </CardsWrapper>
       <button onClick={() => setIsModalOpen(true)}>Open Modal</button>
       <TreeChartModal isOpen={isModalOpen} setIsOpen={setIsModalOpen} />
-      {/* <div
-        style={{
-          padding: "5px",
-          width: "100%",
-          margin: "auto",
-          gridColumn: "span 12",
-          display: "flex",
-          flexDirection: "column",
-          gap: "0px",
-          alignItems: "center",
-        }}
-      >
-        <Table
-          title="Bildirimlar listesi"
-          data={data}
-          columns={columns}
-          rowBgColor="bg-light"
-          headerBgColor="bg-dark"
-          headerTextColor="text-white"
-          hideHeader={false}
-          openmasterdetail={false}
-          isLoading={false}
-          renderLoading={() => <div>Loading...</div>}
-          maxHeight="400px"
-        />
-      </div> */}
     </MainLayout>
   );
 };

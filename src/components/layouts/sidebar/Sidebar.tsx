@@ -2,12 +2,12 @@ import "./sidebar.scss";
 import logo from "@/assets/images/soms-log.png";
 import { IconsProps, NAV_ICONS } from "@/assets/icons";
 import { Link, useLocation } from "react-router-dom";
+import { SibdeBarDropdown } from "./sidebar-dropdown/sidebar-dropdown";
 import { ExpandIcon } from "@/assets/icons/finder-browser-svg";
-import ProfileButton from "@/components/ui/profile-button/profile-button";
 
 const Sidebar = () => {
   const { pathname } = useLocation();
-  console.log(pathname);
+
   return (
     <nav className="sidebar">
       <div className="navigation-container">
@@ -32,11 +32,9 @@ const Sidebar = () => {
         </ul>
       </div>
       <div className="profile-info">
-        <button className="expand-button">
-          <ExpandIcon />
-        </button>
+        <ExpandIcon />
         {/* TODO:NEED INFORMATION ABOUT HOW WILL THE PROFILE PICTURE AND BADGE MANAGED */}
-        <ProfileButton />
+        <SibdeBarDropdown />
       </div>
     </nav>
   );

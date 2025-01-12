@@ -6,12 +6,14 @@ type PaginationProps = {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
+  hasCount?: boolean;
 };
 
 const MemoPagination = ({
   currentPage,
   totalPages,
   onPageChange,
+  hasCount = false,
 }: PaginationProps) => {
   const getPageNumbers = () => {
     const pageNumbers: (number | string)[] = [];
@@ -104,13 +106,16 @@ const MemoPagination = ({
           <span className="">ileri</span>
         </Button>
       </div>
-      <div className="row-select-box">
-        <SelectInput
-          options={selectOptions}
-          setValue={() => {}}
-          openDirection="up"
-        />
-      </div>
+      {hasCount && (
+        <div className="row-select-box">
+          <SelectInput
+            options={selectOptions}
+            setValue={() => {}}
+            openDirection="up"
+            placeholder="10"
+          />
+        </div>
+      )}
     </div>
   );
 };

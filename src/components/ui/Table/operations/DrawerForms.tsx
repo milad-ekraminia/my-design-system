@@ -1,0 +1,79 @@
+import React from "react";
+import Drawer from "../../drawer/Drawer";
+import Tabs from "../../tabs/Tabs";
+import SelectInput from "../../select-input/SelectInput";
+import { Input } from "../../input/Input";
+interface DrawerProps {
+  isOpen: boolean;
+  onClose: () => void;
+  title: string;
+}
+export const DrawerForms = ({ isOpen, onClose, title }: DrawerProps) => {
+  const [activeTab, setActiveTab] = React.useState(0);
+  const tabs = [
+    { id: 0, title: "Adres", active: true },
+    { id: 1, title: "OMP", active: false },
+  ];
+  return (
+    <Drawer isOpen={isOpen} onClose={onClose} title={title}>
+      <div className="drawer-forms-cotainer">
+        <Tabs
+          tabs={tabs}
+          activeTab={"Test 2"}
+          onTabClick={(tabIndex) => setActiveTab(Number(tabIndex))}
+        />
+        <div className="drawer-forms-cotainer__content">
+          {activeTab == 0 ? (
+            <div className="drawer-forms-cotainer__content-adres">
+              <SelectInput
+                placeholder="İlinizi seçin"
+                label="İl"
+                setValue={() => {}}
+                options={[]}
+              />
+              <SelectInput
+                placeholder="İlçenizi seçin"
+                label="İlçe"
+                setValue={() => {}}
+                options={[]}
+              />
+              <SelectInput
+                placeholder="Mahallenizi seçin"
+                label="Mahalle"
+                setValue={() => {}}
+                options={[]}
+              />
+              <SelectInput
+                placeholder="Sokağınızı seçin"
+                label="Sokak"
+                setValue={() => {}}
+                options={[]}
+              />
+              <SelectInput
+                placeholder="İstasyonunuzu girin"
+                label="İstasyon"
+                setValue={() => {}}
+                options={[]}
+              />
+              <SelectInput
+                placeholder="İstasyonunuzu girin"
+                label="İstasyon"
+                setValue={() => {}}
+                options={[]}
+              />
+              <SelectInput
+                placeholder="Hücrenizi seçin"
+                label="Hücre"
+                setValue={() => {}}
+                options={[]}
+              />
+              <Input label="CBS ID" placeholder="CBS ID girin" />
+            </div>
+          ) : (
+            <div className="drawer-forms-cotainer__content-omp"></div>
+          )}
+        </div>
+      </div>
+    </Drawer>
+  );
+};

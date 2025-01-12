@@ -24,10 +24,12 @@ const Drawer: React.FC<DrawerProps> = ({
         className="sideBar-modal-content"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sideBar-modal-content-header">
-          <span className="sideBar-modal-content-header__title">{title}</span>
+        <div className="">
+          <div className="sideBar-modal-content-header">
+            <span className="sideBar-modal-content-header__title">{title}</span>
+          </div>
+          <div className="sideBar-modal-content-body">{children}</div>
         </div>
-        <div className="sideBar-modal-content-body">{children}</div>
         <div className="sideBar-modal-content-footer">
           <Button variant="secondary" onClick={() => {}}>
             İptal Et

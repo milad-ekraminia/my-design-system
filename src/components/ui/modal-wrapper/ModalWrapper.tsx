@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import "./modalWrapper.scss"; // Global or modular SCSS
+import "./ModalWrapper.scss"; // Global or modular SCSS
 
 interface ModalProps {
   isOpen: boolean;

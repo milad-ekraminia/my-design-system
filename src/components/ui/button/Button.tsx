@@ -1,5 +1,5 @@
 import React from "react";
-import "./button.scss";
+import "./Button.scss";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children?: string | React.ReactNode;

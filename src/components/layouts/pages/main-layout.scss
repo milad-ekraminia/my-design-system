@@ -3,7 +3,7 @@
   align-items: center;
   flex-shrink: 0;
   background-color: var(--bg-quaternary);
-  height: 100dvh;
+  min-height: 100dvh;
   .content-container {
     height: 100%;
     width: 100%;

@@ -1,6 +1,7 @@
 .information-card {
   display: flex;
   flex-direction: column;
+  flex: 1 0 0;
   gap: var(--spacing-lg);
   padding: var(--spacing-2xl) var(--spacing-xl);
   align-items: flex-start;

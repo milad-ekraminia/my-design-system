@@ -1,7 +1,7 @@
 @use "/src/assets/styles/mixins" as *;
 .notification-modal {
   background-color: var(--base-white);
-  border-radius: 12px;
+  border-radius: var(--radius-xl);
   max-width: 544px;
   width: 100%;
   padding: var(--spacing-4) 0;
@@ -15,8 +15,8 @@
   &__header {
     @include flex-center(space-between, center);
     z-index: 1;
-    padding: 1.5rem 1.5rem 0.75rem;
-    border-bottom: 1px solid #98a2b3;
+    padding: var(--space-6) var(--space-6) var(--space-3);
+    border-bottom: 1px solid var(--gray-light-400);
     &-pattern {
       position: absolute;
       top: 0;
@@ -26,28 +26,28 @@
     &-icon {
       flex-shrink: 0;
       margin-right: var(--spacing-4);
-      background-color: #fef0c7;
-      padding: 0.75rem;
+      background-color: var(--warning-100);
+      padding: var(--space-3);
       @include flex-center(center, center);
-      border-radius: 0.75rem;
+      border-radius: var(--radius-xl);
     }
 
     &-content {
       flex-grow: 1;
 
       &-title {
-        font-size: 18px;
+        font-size: var(--font-size-text-lg);
         font-weight: 600;
         margin: 0;
-        color: #344054;
-        line-height: 28px;
+        color: var(--gray-light-700);
+        line-height: var(--line-height-text-lg);
       }
 
       &-description {
-        font-size: 14px;
+        font-size: var(--font-size-text-sm);
         color: var(--gray-light-600);
         font-weight: 400;
-        line-height: 20px;
+        line-height: var(--line-height-text-sm);
       }
     }
 
@@ -55,36 +55,32 @@
       background: none;
       border: none;
       cursor: pointer;
-
-      &:hover {
-        color: #374151;
-      }
     }
   }
 
   &__body {
     font-weight: 400;
-    color: #98a2b3;
-    line-height: 24px;
+    color: var(--gray-light-400);
+    line-height: var(--line-height-text-md);
     padding: 0 2rem;
   }
 
   &__footer {
     @include flex-center(space-between, center);
-    padding: 12px 24px 6px 24px;
-    border-top: 1px solid #e4e7ec;
+    padding: var(--space-3) var(--space-6) var(--space-1-5) var(--space-6);
+    border-top: 1px solid var(--gray-light-200);
     label {
       @include flex-center(flex-start, center);
 
-      font-size: 14px;
-      gap: 8px;
+      font-size: var(--font-size-text-sm);
+      gap: var(--space-2);
       font-weight: 500;
-      line-height: 20px;
-      color: #344054;
+      line-height: var(--line-height-text-sm);
+      color: var(--gray-light-700);
     }
     &-buttons {
       @include flex-center(flex-end, center);
-      gap: 0.75rem;
+      gap: var(--space-3);
     }
   }
 }

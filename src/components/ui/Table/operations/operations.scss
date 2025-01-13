@@ -27,7 +27,7 @@
   }
   .info {
     width: 100%;
-    font-size: 1rem;
+    font-size: var(--font-size-text-md);
     display: flex;
     padding: var(--spacing-lg, 12px) 14px var(--spacing-4xl, 32px) 14px;
     align-items: flex-start;
@@ -36,7 +36,7 @@
     align-self: stretch;
     resize: none;
     border: 1px solid var(--border-primary);
-    border-radius: var(--radius-md, 8px);
+    border-radius: var(--radius-md);
     &__text {
       color: var(--text-secondary-700);
       display: flex;

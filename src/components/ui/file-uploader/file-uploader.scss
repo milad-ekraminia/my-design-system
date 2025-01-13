@@ -22,7 +22,7 @@
     @include flex-center(center, center);
     flex-direction: column;
     text-align: center;
-    color: #333;
+    color: var(--gray-dark-700);
     .upload-icon {
       font-size: 2rem;
       margin-bottom: 10px;
@@ -39,7 +39,6 @@
 
       .upload-formats {
         font-size: 0.9rem;
-        color: #666;
       }
     }
   }

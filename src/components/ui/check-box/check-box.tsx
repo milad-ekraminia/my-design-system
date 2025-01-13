@@ -16,7 +16,7 @@ export const Checkbox: React.FC<SharedCheckboxProps> = ({
   };
 
   return (
-    <label className="checkbox">
+    <label className="custom-checkbox">
       <input type="checkbox" checked={checked} onChange={handleChange} />
       {label}
     </label>

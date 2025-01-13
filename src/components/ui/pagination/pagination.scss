@@ -9,21 +9,17 @@
   gap: var(--spacing-lg);
   .pagination-wrapper {
     grid-column: span 11;
-    display: flex;
+    @include flex-center(space-between, flex-start);
     width: 100%;
-    justify-content: space-between;
-
     .page-numbers {
-      display: flex;
-      align-items: flex-start;
+      @include flex-center(flex-start, flex-start);
+
       gap: var(--spacing-xxs);
       background-color: var(--base-white);
       .page-number {
-        display: flex;
+        @include flex-center(center, center);
         width: 40px;
         height: 40px;
-        justify-content: center;
-        align-items: center;
         cursor: pointer;
         background-color: inherit;
         color: var(--gray-light-600);

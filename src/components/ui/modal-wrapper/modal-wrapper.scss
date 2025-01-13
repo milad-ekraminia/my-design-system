@@ -4,20 +4,17 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.6); // Semi-transparent gray overlay
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000; // Ensure it's on top of other elements
+  background-color: rgba(0, 0, 0, 0.6); 
+  @include flex-center(ceenter, center);
+  z-index: 1000;
 }
 
 .modal-content {
-  background-color: white;
+  background-color: var(--base-white);
   border-radius: var(--radius-xl);
   position: relative;
   width: fit-content;
-  // max-width: 500px;
-  // width: 100%;
+
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
   &-md {
     max-width: 800px;

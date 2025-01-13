@@ -1,8 +1,5 @@
 .upload-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
+  @include flex-center(center, center);
   width: 100%;
   max-width: 800px;
   height: 200px;
@@ -21,14 +18,10 @@
   }
 
   .file-upload-label {
-    display: flex;
+    @include flex-center(center, center);
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
     text-align: center;
     color: #333;
-    font-family: Arial, sans-serif;
-
     .upload-icon {
       font-size: 2rem;
       margin-bottom: 10px;

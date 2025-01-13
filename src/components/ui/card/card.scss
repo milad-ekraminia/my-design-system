@@ -1,10 +1,10 @@
 .information-card {
-  display: flex;
+  @include flex-center(flex-start, center);
   flex-direction: column;
   flex: 1 0 0;
   gap: var(--spacing-lg);
   padding: var(--spacing-2xl) var(--spacing-xl);
-  align-items: flex-start;
+
   align-self: stretch;
   border-radius: var(--radius-xl);
   background-color: var(--bg-primary);
@@ -18,16 +18,15 @@
   }
 
   .content {
-    display: flex;
     width: 100%;
-    align-items: flex-end;
+      @include flex-center(flex-start, flex-end);
+
     gap: var(--spacing-md);
 
     .info-container {
       width: 100%;
-      display: flex;
+      @include flex-center(flex-start, center);
       flex-direction: column;
-      align-items: flex-start;
       gap: var(--spacing-xl);
     }
 
@@ -39,15 +38,12 @@
     }
 
     .info {
-      display: flex;
-      align-items: center;
+      @include flex-center(flex-start, center);
       gap: var(--spacing-md);
       align-self: stretch;
 
       .percentage {
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        @include flex-center(center, center);
         gap: var(--spacing-xxs);
         color: var(--text-success-primary-600);
         font-size: var(--font-size-text-sm);
@@ -67,9 +63,7 @@
   }
 
   .chart {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    @include flex-center(center, center);
 
     svg {
       max-width: 100%;

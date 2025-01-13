@@ -1,22 +1,18 @@
 .notification-modal {
-  background-color: #fff;
+  background-color: var(--base-white);
   border-radius: 12px;
   max-width: 544px;
   width: 100%;
-  padding: 16px 0;
+  padding: var(--spacing-4) 0;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   position: relative;
   min-height: 250px;
-  display: flex;
+  @include flex-center(space-between, flex-start);
   flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
+  gap: var(--spacing-4);
 
   &__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
+    @include flex-center(space-between, center);
     z-index: 1;
     padding: 1.5rem 1.5rem 0.75rem;
     border-bottom: 1px solid #98a2b3;
@@ -28,12 +24,10 @@
     }
     &-icon {
       flex-shrink: 0;
-      margin-right: 16px;
+      margin-right: var(--spacing-4);
       background-color: #fef0c7;
       padding: 0.75rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      @include flex-center(center, center);
       border-radius: 0.75rem;
     }
 
@@ -75,15 +69,12 @@
   }
 
   &__footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    @include flex-center(space-between, center);
     padding: 12px 24px 6px 24px;
     border-top: 1px solid #e4e7ec;
-
     label {
-      display: flex;
-      align-items: center;
+      @include flex-center(flex-start, center);
+
       font-size: 14px;
       gap: 8px;
       font-weight: 500;
@@ -91,10 +82,8 @@
       color: #344054;
     }
     &-buttons {
-      display: flex;
+      @include flex-center(flex-end, center);
       gap: 0.75rem;
-      align-items: center;
-      justify-content: flex-end;
     }
   }
 }

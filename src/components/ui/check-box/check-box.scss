@@ -1,6 +1,5 @@
-.checkbox {
-  display: flex;
-  align-items: center;
+.custom-checkbox {
+  @include flex-center(flex-start, center);
   margin: 8px 0;
 
   input[type="checkbox"] {

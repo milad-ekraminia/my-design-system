@@ -11,10 +11,9 @@
 
   .input-wrapper {
     position: relative;
-    display: flex;
-    align-items: center;
+    @include flex-center(flex-start, center);
     width: 100%;
-    background-color: #fff;
+    background-color: var(--base-white);
 
     .input {
       border: 1px solid #d0d5dd;
@@ -59,9 +58,8 @@
     .textarea {
       width: 100%;
       font-size: 1rem;
-      display: flex;
+      @include flex-center(flex-start, flex-start);
       padding: var(--spacing-lg, 12px) 14px var(--spacing-4xl, 32px) 14px;
-      align-items: flex-start;
       gap: var(--spacing-md);
       flex: 1 0 0;
       align-self: stretch;

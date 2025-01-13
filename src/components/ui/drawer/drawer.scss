@@ -5,9 +5,8 @@
   width: 100vw;
   height: 100vh;
   background-color: rgba(0, 0, 0, 0.6);
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  @include flex-center(flex-end, center);
+
   z-index: 1000;
   .sideBar-modal-content {
     background-color: white;
@@ -26,9 +25,8 @@
       width: 70%;
     }
     &-header {
-      display: flex;
+      @include flex-center(flex-start, start);
       flex-direction: column;
-      align-items: start;
       align-self: stretch;
       width: 100%;
       padding: var(--spacing-3xl) var(--spacing-3xl) var(--spacing-2xl)
@@ -48,9 +46,8 @@
     &-footer {
       width: 100%;
       padding: var(--spacing-3xl);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
+      @include flex-center(space-around, center);
+
       gap: var(--spacing-xl);
       button {
         width: 50%;
@@ -67,9 +64,5 @@
     font-size: 1.5rem;
     cursor: pointer;
     color: #333;
-
-    &:hover {
-      color: #007bff;
-    }
   }
 }

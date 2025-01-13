@@ -1,7 +1,7 @@
 import React from "react";
 
-import SelectInput from "../../select-input/select-Input";
-import { Input } from "../../input/Input";
+import SelectInput from "../../select-input/select-input";
+import { Input } from "../../input/input";
 import { TableAlertSvg } from "@/assets/icons/table-alert-svg";
 import Drawer from "../../drawer/drawer";
 import Tabs from "../../tabs/tabs";

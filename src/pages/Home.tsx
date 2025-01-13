@@ -1,8 +1,8 @@
-import SelectInput from "@/components/ui/select-input/select-Input";
+import SelectInput from "@/components/ui/select-input/select-input";
 import { Button } from "@/components/ui/button/button";
 import { useState } from "react";
 import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
-import { Input } from "@/components/ui/input/Input";
+import { Input } from "@/components/ui/input/input";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import Table from "@/components/ui/Table/table";

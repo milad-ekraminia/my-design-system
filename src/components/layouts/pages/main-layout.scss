@@ -11,6 +11,7 @@
     justify-content: start;
     align-items: center;
     .main-container {
+      height: 100%;
       place-self: self-start;
       display: grid;
       grid-template-columns: repeat(12, 1fr);

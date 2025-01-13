@@ -1,0 +1,7 @@
+@use "/src/assets/styles/mixins" as *;
+.card-column__wrapper {
+  grid-column: span 5;
+  height: 100%;
+  @include flex-center(space-between, flex-start);
+  flex-direction: column;
+}

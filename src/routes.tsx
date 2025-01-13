@@ -2,6 +2,7 @@ import { RouteObject } from "react-router-dom";
 import Bildirim from "./pages/bildirim/Bildirim";
 import Home from "./pages/Home";
 import Kesinti from "./pages/kesinti/Kesinti";
+import { Raporlar } from "./pages/raporlar/Raporlar";
 
 const routes: RouteObject[] = [
   {
@@ -15,6 +16,10 @@ const routes: RouteObject[] = [
   {
     path: "/kesinti",
     element: <Kesinti />,
+  },
+  {
+    path: "/raporlar",
+    element: <Raporlar />,
   },
 ];
 

@@ -11,7 +11,7 @@ interface TabsType {
 interface TabsProps {
   tabs?: TabsType[];
   activeTab: string;
-  onTabClick: (tab: string | number) => void;
+  onTabClick: (tab: string) => void;
 }
 
 const testTabs: TabsType[] = [
@@ -28,7 +28,6 @@ const testTabs: TabsType[] = [
     active: false,
   },
 ];
-
 
 const Tabs = ({ activeTab = "Test 2", onTabClick, tabs }: TabsProps) => {
   // TODO: CONSIDER REPLACING TABS WITH DUMMY DATA

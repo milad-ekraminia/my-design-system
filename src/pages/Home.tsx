@@ -372,8 +372,23 @@ const Home = () => {
       id: 3,
     },
   ];
+
+  const testTabs = [
+    {
+      title: "Test 1",
+      id: 1,
+      active: false,
+    },
+    {
+      title: "Test 2",
+      id: 1,
+      active: false,
+    },
+  ];
   const [showSideBarModal, setShowSideBarModal] = useState(false);
   const [isTreeModalOpen, setIsTreeModalOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<string>("Test 1");
+
   return (
     <MainLayout title="Home">
       <CardsWrapper>
@@ -397,13 +412,7 @@ const Home = () => {
         />
       </CardsWrapper>
       <SelectInput label="Dropdown" setValue={() => {}} options={[]} />
-      <Tabs
-        activeTab={"Test 2"}
-        onTabClick={(tabIndex) => console.log(`Tab ${tabIndex} clicked`)}
-      />
-      <Button onClick={handleOpenModal}>Open Notification Modal</Button>
-      <Button variant="primary">primary</Button>
-      <Button variant="secondary">secondary</Button>
+      <Tabs activeTab={activeTab} tabs={testTabs} onTabClick={setActiveTab} />
       <NotificationModal
         isOpen={isModalOpen}
         onClose={handleCloseModal}

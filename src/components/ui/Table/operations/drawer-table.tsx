@@ -1,4 +1,4 @@
-import Drawer from "../../drawer/drawer";
+import Drawer from "@/components/ui/drawer/drawer";
 import Table from "../table";
 interface DrawerProps {
   isOpen: boolean;

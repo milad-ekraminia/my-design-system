@@ -1,33 +1,30 @@
 /* General pagination container */
+@use "/src/assets/styles/mixins" as *;
 .pagination-container {
   position: sticky;
   left: 0;
-  padding: 0.5rem;
+  padding: var(--space-2);
   width: 100%;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: var(--spacing-lg);
   .pagination-wrapper {
     grid-column: span 11;
-    display: flex;
+    @include flex-center(space-between, flex-start);
     width: 100%;
-    justify-content: space-between;
-
     .page-numbers {
-      display: flex;
-      align-items: flex-start;
+      @include flex-center(flex-start, flex-start);
+
       gap: var(--spacing-xxs);
       background-color: var(--base-white);
       .page-number {
-        display: flex;
+        @include flex-center(center, center);
         width: 40px;
         height: 40px;
-        justify-content: center;
-        align-items: center;
         cursor: pointer;
         background-color: inherit;
         color: var(--gray-light-600);
-        padding: 0.25rem 0.75rem;
+        padding: var(--space-1) var(--space-3);
         transition: background-color 0.2s ease, color 0.2s ease;
         border-radius: var(--radius-md);
         &.active {
@@ -45,7 +42,7 @@
     .row-select-box {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--space-2);
 
       .row-select-label {
         font-size: 14px;
@@ -53,10 +50,10 @@
       }
 
       .row-select-dropdown {
-        padding: 4px 8px;
+        padding: var(--space-1) var(--space-2);
         border: 1px solid #ccc;
-        border-radius: 4px;
-        font-size: 14px;
+        border-radius: var(--radius-xs);
+        font-size: var(--font-size-text-sm);
       }
     }
   }

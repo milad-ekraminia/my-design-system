@@ -1,5 +1,6 @@
 import MainLayout from "@/components/layouts/pages/main-layout";
 import Card from "@/components/ui/card/card";
+
 import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";
 import Table from "@/components/ui/Table/table";
 const data = [

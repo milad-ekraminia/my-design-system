@@ -1,12 +1,13 @@
-.checkbox {
-  display: flex;
-  align-items: center;
-  margin: 8px 0;
+@use "/src/assets/styles/mixins" as *;
+
+.custom-checkbox {
+  @include flex-center(flex-start, center);
+  margin: var(--spacing-md) 0;
 
   input[type="checkbox"] {
-    margin-right: 8px;
-    width: 16px;
-    height: 16px;
+    margin-right: var(--spacing-md);
+    width: var(--spacing-xl);
+    height: var(--spacing-xl);
     cursor: pointer;
     border-radius: var(--spacing-xs);
     border: 1px solid var(--border-primary);
@@ -21,8 +22,8 @@
   }
 
   label {
-    font-size: 16px;
-    color: #333;
+    font-size: var(--font-size-text-md);
+    color: var(--gray-dark-700);
     cursor: pointer;
   }
 }

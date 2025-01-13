@@ -1,9 +1,9 @@
-.button {
+@use "/src/assets/styles/mixins" as *;
+
+.custom-button {
+  @include flex-center(center, center);
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
   padding: var(--space-2) var(--space-3);
-  border: 2px solid;
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: background-color 0.3s;
@@ -15,7 +15,7 @@
     box-shadow: 0px 0px 0px 1px var(--shadow-skeumorphic-inner-border) inset,
       0px -2px 0px 0px var(-shadow-skeumorphic-inner) inset,
       0px 1px 2px 0px var(--shadow-x);
-    &.button-disabled {
+    &.disabled {
       pointer-events: none;
     }
     &:hover {
@@ -25,14 +25,14 @@
     &:disabled {
       color: var(--gray-light-400);
     }
-    .button-label {
+    .label {
       font-size: var(--space-4);
     }
   }
   &.button-primary {
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    @include flex-center(center, center);
+
     border: 1px solid;
     border-image-source: linear-gradient(
       180deg,
@@ -42,9 +42,7 @@
 
     background-color: var(--brand-600);
     color: var(--base-white);
-
-    box-shadow: 0px 1px 2px 0px #1018280d;
-    &.button-disabled {
+    &.disabled {
       background-color: var(--gray-light-100);
       color: var(--gray-light-400);
       pointer-events: none;
@@ -56,13 +54,13 @@
     &:disabled {
       background-color: var(--gray-light-100);
     }
-    .button-label {
-      font-size: 1rem;
+    .label {
+      font-size: var(--font-size-text-md);
     }
   }
 
-  .button-icon {
+  .icon {
     display: flex;
-    align-items: center;
+    @include flex-center(flex-start, center);
   }
 }

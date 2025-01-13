@@ -1,3 +1,5 @@
+// CONSIDER IGONRING THE LINT ERRORS SINCE THIS COMPONENT IS NOT
+// FINISHED YET AND HAVE BEEN DEVELOPED FOR TESTING AND ANALYZING PURPOSES
 import "./tree-chart.scss";
 import Tree from "react-d3-tree";
 import { useCenteredTree } from "@/hooks/useCenteredTree";

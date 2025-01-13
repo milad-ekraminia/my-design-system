@@ -1,5 +1,5 @@
 import React from "react";
-import "./Check-box.scss";
+import "./check-box.scss";
 interface SharedCheckboxProps {
   label?: string;
   checked: boolean;
@@ -16,7 +16,7 @@ export const Checkbox: React.FC<SharedCheckboxProps> = ({
   };
 
   return (
-    <label className="checkbox">
+    <label className="custom-checkbox">
       <input type="checkbox" checked={checked} onChange={handleChange} />
       {label}
     </label>

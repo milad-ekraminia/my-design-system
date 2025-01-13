@@ -1,6 +1,6 @@
 import PagesHeader from "@/components/ui/pages-header/pages-header";
-import Footer from "../footer/footer";
-import Sidebar from "../sidebar/Sidebar";
+import Footer from "@/components/layouts/footer/footer";
+import Sidebar from "@/components/layouts/sidebar/sidebar";
 import "./main-layout.scss";
 
 interface MainLayoutProps {

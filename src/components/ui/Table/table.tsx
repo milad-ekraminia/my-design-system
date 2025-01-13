@@ -9,15 +9,15 @@ import { ITableProps } from "@/types/components/ui/table";
 import TableHeader from "./table-head/table-head";
 import TableRow from "./table-row/table-row";
 import "./table.scss";
-import { Button } from "../button/button";
 import { DownloadSvg } from "@/assets/icons/download-svg";
 import { SettingSvg } from "@/assets/icons/setting-svg";
-import { DropdownWrapper } from "../dropdown-wrapper/drop-down-wrapper";
-import { Input } from "../input/input";
+import { DropdownWrapper } from "@/components/ui/dropdown-wrapper/drop-down-wrapper";
 import { SearchSvg } from "@/assets/icons/search-svg";
-import { Checkbox } from "../check-box/check-box";
-import Pagination from "../pagination/pagination";
+import { Checkbox } from "@/components/ui/check-box/check-box";
 import { Operations } from "./operations/operations";
+import { Button } from "@/components/ui/button/button";
+import Pagination from "@/components/ui/pagination/Pagination";
+import { Input } from "@/components/ui/input/Input";
 
 const Table = <T,>({
   title,
@@ -51,8 +51,8 @@ const Table = <T,>({
   });
   const renderNotExist = useCallback(
     () => (
-      <div className="text-center no-data">
-        <p>موردی یافت نشد</p>
+      <div className=" no-data">
+        <p>no element was found</p>
       </div>
     ),
     []
@@ -123,8 +123,6 @@ const Table = <T,>({
         ref={tableContainerRef}
         className={`table-container`}
         style={{ height: rows.length * 40 }}
-        onMouseLeave={() => {}}
-        onMouseDown={() => {}}
       >
         <table className="table-x">
           <TableHeader headerGroups={table.getHeaderGroups()} />

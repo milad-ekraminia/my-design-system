@@ -6,6 +6,7 @@ import { ExpandSvg } from "@/assets/icons/finder-browser-svg";
 import { useState } from "react";
 import { ItemsProps, NAV_ITEMS } from "@/helpers/data/nav-items";
 import { ChevronRightSvg } from "@/assets/icons/chevron-right-svg";
+import { getClassNames } from "@/helpers/get-class-names";
 
 const Sidebar = () => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
@@ -16,14 +17,14 @@ const Sidebar = () => {
   };
 
   return (
-    <nav className={`sidebar ${isExpanded ? "sidebar-expanded" : ""}`}>
+    <nav className={getClassNames("sidebar", [[isExpanded, "expanded"]])}>
       <div className="content-wrapper">
         <div className="navigation-container">
           <div className="logo-container">
             <img className="logo" src={logo} alt="logo" />
           </div>
           <ul
-            className={`navigation ${isExpanded ? "navigation-expanded" : ""}`}
+            className={getClassNames("navigation", [[isExpanded, "expanded"]])}
           >
             {NAV_ITEMS.map(
               ({
@@ -36,12 +37,13 @@ const Sidebar = () => {
               }: ItemsProps) => {
                 return (
                   <li
-                    className={`navigation-item ${
-                      pathname === route ? "navigation-item-active" : ""
-                    }`}
+                    className={getClassNames("navigation-item", [
+                      [pathname === route, "active"],
+                      [isExpanded, "expanded"],
+                    ])}
                     key={id}
                   >
-                    <button className="button">
+                    <button className="nav-button">
                       <span>
                         <Icon {...(pathname === route ? activeProps : {})} />
                       </span>
@@ -55,9 +57,9 @@ const Sidebar = () => {
           </ul>
         </div>
         <div
-          className={`profile-info ${
-            isExpanded ? "profile-info-expanded" : ""
-          }`}
+          className={getClassNames("profile-info", [
+            [isExpanded === true, "expanded"],
+          ])}
         >
           <button className="expand-button" onClick={toggleSidebar}>
             <ExpandSvg />

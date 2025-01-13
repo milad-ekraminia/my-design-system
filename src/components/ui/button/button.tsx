@@ -24,20 +24,16 @@ export const Button: React.FC<ButtonProps> = ({
 
   return (
     <button
-      className={`button button-${variant} ${
-        disabled ? "button-disabled" : ""
+      className={`custom-button button-${variant} ${
+        disabled ? "disabled" : ""
       }`}
       onClick={onClick}
       disabled={disabled}
       {...props}
     >
-      {leftIcon && (
-        <span className="button-icon button-icon-left">{leftIcon}</span>
-      )}
-      {hasText && <span className="button-label">{children}</span>}
-      {rightIcon && (
-        <span className="button-icon button-icon-right">{rightIcon}</span>
-      )}
+      {leftIcon && <span className="icon">{leftIcon}</span>}
+      {hasText && <span className="label">{children}</span>}
+      {rightIcon && <span className="icon">{rightIcon}</span>}
     </button>
   );
 };

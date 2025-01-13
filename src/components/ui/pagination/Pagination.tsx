@@ -1,7 +1,8 @@
 import { memo } from "react";
 import "./pagination.scss";
-import { Button } from "../button/button";
-import SelectInput from "../select-input/select-input";
+import { Button } from "@/components/ui/button/button";
+import SelectInput from "@/components/ui/select-input/select-input";
+
 type PaginationProps = {
   currentPage: number;
   totalPages: number;

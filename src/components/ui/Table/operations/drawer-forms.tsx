@@ -1,10 +1,9 @@
 import React from "react";
-
-import SelectInput from "../../select-input/select-input";
-import { Input } from "../../input/input";
 import { TableAlertSvg } from "@/assets/icons/table-alert-svg";
-import Drawer from "../../drawer/drawer";
-import Tabs from "../../tabs/tabs";
+import Drawer from "@/components/ui/drawer/Drawer";
+import Tabs from "@/components/ui/tabs/tabs";
+import SelectInput from "@/components/ui/select-input/select-input";
+import { Input } from "@/components/ui/input/Input";
 
 interface DrawerProps {
   isOpen: boolean;

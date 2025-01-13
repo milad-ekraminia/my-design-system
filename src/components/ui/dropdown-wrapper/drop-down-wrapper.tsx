@@ -60,7 +60,7 @@ export const DropdownWrapper: React.FC<DropdownProps> = ({
 
   return (
     <div className="dropdown-container" ref={dropdownRef}>
-      <div onClick={toggleDropdown}>{toggleBtn}</div>
+      <button onClick={toggleDropdown}>{toggleBtn}</button>
       {isOpen && (
         <div
           className={`dropdown-content dropdown-${direction}`}

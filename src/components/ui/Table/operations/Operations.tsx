@@ -329,7 +329,7 @@ export const Operations = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [tableDrawer, setTableDrawer] = useState(false);
-  const [treeCharModal, setTreeChartModal] = useState(false);
+  const [treeChartModal, setTreeChartModal] = useState(false);
   const [modalValues, setModalValues] = useState({
     title: "",
     description: "",
@@ -386,7 +386,7 @@ export const Operations = () => {
         });
         break;
       case "tree":
-        setTreeChartModal(!treeCharModal);
+        setTreeChartModal(!treeChartModal);
         setModalValues({
           title: "modal title",
           description: "modal desc",
@@ -408,7 +408,7 @@ export const Operations = () => {
         </div>
         {isDropdownOpen && (
           <div className="dropdown">
-            <div
+            <button
               className="dropdown-item"
               onClick={() => {
                 optionsHandler("Plansız");
@@ -416,8 +416,8 @@ export const Operations = () => {
             >
               <MinusCalenderSvg />
               <span>Plansız Kesinti Oluştur</span>
-            </div>
-            <div
+            </button>
+            <button
               className="dropdown-item disabled"
               onClick={() => {
                 optionsHandler("Planlı");
@@ -425,11 +425,11 @@ export const Operations = () => {
             >
               <AddCalenderSvg />
               <span>Planlı Kesinti Oluştur</span>
-            </div>
+            </button>
           </div>
         )}
       </button>
-      <div
+      <button
         className="menu-item"
         onClick={() => {
           optionsHandler("notif");
@@ -441,8 +441,8 @@ export const Operations = () => {
             <span>Kesintiye Ata</span>
           </div>
         </div>
-      </div>
-      <div
+      </button>
+      <button
         className="menu-item"
         onClick={() => {
           optionsHandler("table");
@@ -454,8 +454,8 @@ export const Operations = () => {
             <span>Kesintiden Ayır</span>
           </div>
         </div>
-      </div>
-      <div
+      </button>
+      <button
         className="menu-item"
         onClick={() => {
           optionsHandler("tree");
@@ -467,16 +467,16 @@ export const Operations = () => {
             <span>Bildirimi Haritada Göster</span>
           </div>
         </div>
-      </div>
-      <div className="menu-item">
+      </button>
+      <button className="menu-item">
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <DocumentSvg />
             <span>Bildirimi Detayına Git</span>
           </div>
         </div>
-      </div>
-      <div
+      </button>
+      <button
         className="menu-item"
         onClick={() => {
           optionsHandler("notif");
@@ -489,7 +489,7 @@ export const Operations = () => {
             <span> Bildirimi İptal Et</span>
           </div>
         </div>
-      </div>
+      </button>
     </div>
   );
   return (
@@ -539,7 +539,7 @@ export const Operations = () => {
         data={data}
         columns={columns}
       />
-      <TreeChartModal isOpen={treeCharModal} setIsOpen={setTreeChartModal} />
+      <TreeChartModal isOpen={treeChartModal} setIsOpen={setTreeChartModal} />
     </>
   );
 };

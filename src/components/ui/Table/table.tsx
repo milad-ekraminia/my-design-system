@@ -51,8 +51,8 @@ const Table = <T,>({
   });
   const renderNotExist = useCallback(
     () => (
-      <div className="text-center no-data">
-        <p>موردی یافت نشد</p>
+      <div className=" no-data">
+        <p>no element was found</p>
       </div>
     ),
     []
@@ -123,8 +123,6 @@ const Table = <T,>({
         ref={tableContainerRef}
         className={`table-container`}
         style={{ height: rows.length * 40 }}
-        onMouseLeave={() => {}}
-        onMouseDown={() => {}}
       >
         <table className="table-x">
           <TableHeader headerGroups={table.getHeaderGroups()} />

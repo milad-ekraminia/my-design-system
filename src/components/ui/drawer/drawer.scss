@@ -8,7 +8,7 @@
   height: 100vh;
   background-color: rgba(0, 0, 0, 0.6);
   @include flex-center(flex-end, center);
-
+  cursor: auto;
   z-index: 1000;
   .sideBar-modal-content {
     background-color: white;
@@ -23,7 +23,7 @@
     justify-content: space-between;
     overflow: auto;
     @media screen and (max-width: 1024px) {
-      overflow: scroll;
+      overflow: auto;
       width: 70%;
     }
     &-header {
@@ -66,5 +66,11 @@
     font-size: var(--font-size-display-xs);
     cursor: pointer;
     color: var(--gray-dark-700);
+  }
+  &-outside-click {
+    position: fixed;
+    inset: 0px;
+    z-index: 10;
+    opacity: 0;
   }
 }

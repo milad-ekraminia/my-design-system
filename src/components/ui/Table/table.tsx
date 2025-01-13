@@ -9,15 +9,15 @@ import { ITableProps } from "@/types/components/ui/table";
 import TableHeader from "./table-head/table-head";
 import TableRow from "./table-row/table-row";
 import "./table.scss";
-import { Button } from "../button/button";
 import { DownloadSvg } from "@/assets/icons/download-svg";
 import { SettingSvg } from "@/assets/icons/setting-svg";
 import { DropdownWrapper } from "../dropdown-wrapper/drop-down-wrapper";
-import { Input } from "../input/input";
 import { SearchSvg } from "@/assets/icons/search-svg";
 import { Checkbox } from "../check-box/check-box";
-import Pagination from "../pagination/pagination";
-import { Operations } from "./operations/operations";
+import { Operations } from "./operations/Operations";
+import { Button } from "../button/button";
+import Pagination from "../pagination/Pagination";
+import { Input } from "../input/Input";
 
 const Table = <T,>({
   title,

@@ -13,22 +13,6 @@ interface TabsProps {
   activeTab: string;
   onTabClick: (tab: string) => void;
 }
-
-const testTabs: TabsType[] = [
-  {
-    title: "Test 1",
-    id: 1,
-    icon: <div>Icon</div>,
-    active: false,
-  },
-  {
-    title: "Test 1",
-    id: 1,
-    icon: <div>Icon</div>,
-    active: false,
-  },
-];
-
 const Tabs = ({ activeTab = "Test 2", onTabClick, tabs }: TabsProps) => {
   // TODO: CONSIDER REPLACING TABS WITH DUMMY DATA
   return (

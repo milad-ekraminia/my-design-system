@@ -1,3 +1,5 @@
+@use "/src/assets/styles/mixins" as *;
+
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -5,7 +7,7 @@
   width: 100vw;
   height: 100vh;
   background-color: rgba(0, 0, 0, 0.6); 
-  @include flex-center(ceenter, center);
+  @include flex-center(center, center);
   z-index: 1000;
 }
 

@@ -1,3 +1,5 @@
+@use "/src/assets/styles/mixins" as *;
+
 .pages-header {
   grid-column: span 12;
   height: 44px;

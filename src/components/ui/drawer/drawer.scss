@@ -1,3 +1,5 @@
+@use "/src/assets/styles/mixins" as *;
+
 .sideBar-modal-overlay {
   position: fixed;
   top: 0;

@@ -1,3 +1,4 @@
+@use "/src/assets/styles/mixins" as *;
 .cards-wrapper {
   grid-column: span 12;
   @include flex-center(flex-start, center);

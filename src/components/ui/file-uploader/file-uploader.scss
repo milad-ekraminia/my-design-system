@@ -1,3 +1,4 @@
+@use "/src/assets/styles/mixins" as *;
 .upload-container {
   @include flex-center(center, center);
   width: 100%;

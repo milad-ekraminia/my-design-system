@@ -1,4 +1,5 @@
 /* General pagination container */
+@use "/src/assets/styles/mixins" as *;
 .pagination-container {
   position: sticky;
   left: 0;

@@ -1,3 +1,5 @@
+@use "/src/assets/styles/mixins" as *;
+
 .custom-checkbox {
   @include flex-center(flex-start, center);
   margin: 8px 0;

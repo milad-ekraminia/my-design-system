@@ -1,3 +1,4 @@
+@use "/src/assets/styles/mixins" as *;
 .information-card {
   @include flex-center(flex-start, center);
   flex-direction: column;

@@ -1,11 +1,10 @@
 import { SvgProps } from "@/types/icons/types";
 
-
 export const DocumentSvg = ({
   width = "24",
   height = "24",
   fill = "none",
-}:SvgProps) => {
+}: SvgProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

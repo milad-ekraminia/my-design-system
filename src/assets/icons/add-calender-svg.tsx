@@ -1,4 +1,5 @@
 import { SvgProps } from "@/types/icons/types";
+
 export const AddCalenderSvg = ({
   width = "24",
   height = "24",

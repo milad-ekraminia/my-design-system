@@ -1,6 +1,5 @@
 import { SvgProps } from "@/types/icons/types";
 
-
 export const CloseSvg= ({
   width = "24",
   height = "24",

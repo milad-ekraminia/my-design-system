@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import "./drawer.scss"; // Global or modular SCSS
-import { Button } from "../button/Button";
+import "./drawer.scss"; 
+import { Button } from "../button/button";
 
 interface DrawerProps {
   isOpen: boolean;

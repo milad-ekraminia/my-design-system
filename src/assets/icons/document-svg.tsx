@@ -1,16 +1,11 @@
-import React from "react";
+import { SvgProps } from "@/types/icons/types";
 
-interface DocumentSvgProps {
-  width?: string;
-  height?: string;
-  fill?: string;
-}
 
-export const DocumentSvg: React.FC<DocumentSvgProps> = ({
+export const DocumentSvg = ({
   width = "24",
   height = "24",
   fill = "none",
-}) => {
+}:SvgProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

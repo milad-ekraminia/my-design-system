@@ -29,6 +29,7 @@ const testTabs: TabsType[] = [
   },
 ];
 
+
 const Tabs = ({ activeTab = "Test 2", onTabClick, tabs }: TabsProps) => {
   // TODO: CONSIDER REPLACING TABS WITH DUMMY DATA
   return (
@@ -39,7 +40,7 @@ const Tabs = ({ activeTab = "Test 2", onTabClick, tabs }: TabsProps) => {
             className={`tab-button ${
               activeTab === tab.title ? "active-tab" : ""
             }`}
-            onClick={() => onTabClick(tab.id)}
+            onClick={() => onTabClick(tab.title)}
           >
             {tab.icon ?? tab.title}
           </button>

@@ -1,9 +1,9 @@
 import React from "react";
-import "./NotificationModal.scss";
-import { Button } from "@/components/ui/button/Button";
+import "./notification-modal.scss";
+import { Button } from "@/components/ui/button/button";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
-import Modal from "../modal-wrapper/ModalWrapper";
+import Modal from "../modal-wrapper/modal-wrapper";
 import { DottedPatternSvg } from "@/assets/icons/dotted-pattern-svg";
 
 interface ModalProps {

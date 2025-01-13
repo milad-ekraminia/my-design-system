@@ -1,10 +1,10 @@
 import { SvgProps } from "@/types/icons/types";
 
-export const ArrowUpIcon = ({
+export const ChevronDownSvg = ({
   width = "20",
   height = "20",
   fill = "none",
-  stroke = "#17B26A",
+  stroke = "#667085",
 }: SvgProps) => {
   return (
     <svg
@@ -15,9 +15,9 @@ export const ArrowUpIcon = ({
       fill={fill}
     >
       <path
-        d="M10 15.8333V4.16667M10 4.16667L4.16667 10M10 4.16667L15.8333 10"
+        d="M5 7.5L10 12.5L15 7.5"
         stroke={stroke}
-        strokeWidth="2"
+        strokeWidth="1.66667"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

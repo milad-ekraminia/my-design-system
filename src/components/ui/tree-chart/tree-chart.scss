@@ -1,0 +1,70 @@
+.tree {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 12;
+  background-color: var(--bg-secondary);
+  height: 100%;
+  border-radius: var(--radius-xl);
+  .tree-title {
+    width: 100%;
+    padding: var(--spacing-2xl) var(--spacing-xl);
+    background-color: var(--bg-primary);
+    color: var(--text-primary-900);
+    font-size: var(--font-size-text-lg);
+    font-weight: 600;
+    line-height: var(--line-height-text-lg);
+    border-top-left-radius: var(--radius-xl);
+    border-top-right-radius: var(--radius-xl);
+  }
+}
+
+.node-box {
+  display: inline-flex;
+  width: 160px;
+  padding: 10px var(--spacing-xl);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-md);
+  border-radius: 8px;
+  border: 1px solid var(--button-secondary-border);
+  box-shadow: 0px 0px 0px 1px rgba(16, 24, 40, 0.18) inset,
+    0px -2px 0px 0px rgba(16, 24, 40, 0.05) inset,
+    0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+  background-color: var(--base-white);
+  // opacity: 0.6;
+  .node-title {
+    color: var(--text-secondary-700);
+    font-size: var(--font-size-text-sm);
+    font-weight: 400;
+    line-height: var(--line-height-text-sm);
+  }
+  .node-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    align-self: stretch;
+    padding: 0px var(--spacing-none);
+  }
+  .node-icon {
+    display: flex;
+    width: 16px;
+    height: 16px;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--radius-full);
+    background-color: var(--bg-success-secondary);
+    &-no-eng {
+      background-color: var(--bg-error-secondary);
+    }
+    &-affected-point {
+      background-color: var(--bg-warning-secondary);
+    }
+    &-no-bg {
+      background-color: inherit;
+    }
+    &-org-bg {
+      background-color: var(--fg-brand-secondary-500);
+    }
+  }
+}

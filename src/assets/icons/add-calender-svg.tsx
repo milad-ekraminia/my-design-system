@@ -1,16 +1,9 @@
-import React from "react";
-
-interface AddCalenderSvgProps {
-  width?: string;
-  height?: string;
-  fill?: string;
-}
-
-export const AddCalenderSvg: React.FC<AddCalenderSvgProps> = ({
+import { SvgProps } from "@/types/icons/types";
+export const AddCalenderSvg = ({
   width = "24",
   height = "24",
   fill = "none",
-}) => {
+}: SvgProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

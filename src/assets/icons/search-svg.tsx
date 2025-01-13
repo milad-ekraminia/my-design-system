@@ -1,15 +1,10 @@
-import React from "react";
+import { SvgProps } from "@/types/icons/types";
 
-interface SearchIconProps {
-  width?: number;
-  height?: number;
-  fill?: string;
-}
-export const SearchSvg: React.FC<SearchIconProps> = ({
-  width = 20,
-  height = 20,
+export const SearchSvg= ({
+  width = '20',
+  height = '20',
   fill = "none",
-}) => {
+}:SvgProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

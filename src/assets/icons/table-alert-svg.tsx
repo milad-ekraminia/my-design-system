@@ -1,13 +1,10 @@
-interface TableAlertSvgProps {
-  width?: number;
-  height?: number;
-  fill?: string;
-}
+import { SvgProps } from "@/types/icons/types";
+
 export const TableAlertSvg = ({
-  width = 20,
-  height = 20,
+  width = '20',
+  height = '20',
   fill = "none",
-}: TableAlertSvgProps) => {
+}: SvgProps) => {
   return (
     <svg
       width={width}

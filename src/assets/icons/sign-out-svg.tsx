@@ -1,13 +1,10 @@
-interface SignOutSvgProps {
-  width?: number;
-  height?: number;
-  fill?: string;
-}
+import { SvgProps } from "@/types/icons/types";
+
 export const SignOutSvg = ({
-  width = 20,
-  height = 20,
+  width = '20',
+  height = '20',
   fill = "none",
-}: SignOutSvgProps) => {
+}: SvgProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

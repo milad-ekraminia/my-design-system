@@ -2,20 +2,29 @@
 
 .sidebar {
   display: flex;
-  width: 80px;
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
   flex-shrink: 0;
   align-self: stretch;
+  width: 80px;
   background-color: var(--bg-primary);
-  z-index: 50;
   border-right: 1px solid var(--border-primary);
-  // Positioning
+  z-index: 50;
   height: 100dvh;
-  position: fixed;
-  top: 0;
-  left: 0;
+  transition: width 0.3s ease-out;
+  &-expanded {
+    width: 280px;
+  }
+  .content-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    align-items: start;
+    // border-right: 1px solid var(--border-primary);
+  }
   .navigation-container {
     display: flex;
     flex-direction: column;
@@ -24,12 +33,8 @@
     gap: var(--spacing-3xl);
     align-self: stretch;
     .logo-container {
-      //   display: flex;
-      //   flex-direction: column;
-      //   justify-content: center;
-      //   align-items: center;
-      //   align-self: stretch;
-      padding: 0px var(--spacing-2xl) 0px var(--spacing-3xl);
+      align-self: start;
+      padding: 0px var(--spacing-2xl) 0px var(--spacing-xl);
 
       .logo {
         width: 48px;
@@ -38,21 +43,45 @@
     }
     .navigation {
       display: flex;
+      width: 100%;
       padding: 0px var(--spacing-xl);
       flex-direction: column;
       align-items: center;
       gap: var(--spacing-md);
       align-self: stretch;
+      &-expanded {
+        align-items: start;
+        gap: var(--spacing-xs);
+      }
       .navigation-item {
-        @include flex-center();
-        width: 48px;
-        height: 48px;
+        @include flex-center(space-between, center);
         padding: var(--spacing-md);
-        background-color: var(--bg-primary);
+        background-color: none;
         border-radius: var(--radius-sm);
+        width: 100%;
 
         &-active {
           background-color: var(--bg-brand-primary);
+        }
+
+        .button {
+          background-color: inherit;
+          display: flex;
+          align-items: start;
+          gap: var(--spacing-lg);
+          span {
+            width: 24px;
+            height: 24px;
+          }
+        }
+
+        .title {
+          color: var(--text-secondary-hover);
+          font-size: var(--font-size-text-md);
+          font-weight: 600;
+          line-height: var(--line-height-text-md);
+          white-space: nowrap;
+          transition: opacity 0.5s ease;
         }
       }
     }
@@ -64,6 +93,9 @@
     align-items: center;
     gap: var(--spacing-3xl);
     align-self: stretch;
+    &-expanded {
+      align-items: start;
+    }
     .expand-button {
       @include flex-center();
       width: 48px;
@@ -78,7 +110,6 @@
       width: 100%;
       background-color: #ffffff;
       border-radius: var(--spacing-md);
-      // padding: var(--spacing-sm) 0;
 
       &-upperside {
         padding: var(--spacing-sm);

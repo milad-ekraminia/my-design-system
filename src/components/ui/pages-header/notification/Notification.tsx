@@ -1,9 +1,9 @@
-import { BellIcon } from "@/assets/icons/bell-svg";
+import { BellSvg } from "@/assets/icons/bell-svg";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { NotifFailSvg } from "@/assets/icons/notif-fail-svg";
 import { NotifSuccessSvg } from "@/assets/icons/notif-success-svg";
 import { NotifWarningSvg } from "@/assets/icons/notif-warning-svg";
-import  { useState } from "react";
+import { useState } from "react";
 const notifications = [
   {
     type: "success",
@@ -17,6 +17,7 @@ const notifications = [
   },
 ];
 export const Notification = () => {
+  console.log("first");
   const [showNotifs, setShowNotifs] = useState(false);
   const handleClick = () => {
     setShowNotifs(!showNotifs);
@@ -37,7 +38,7 @@ export const Notification = () => {
     <>
       <div className="notification-container">
         <button className="notification-button" onClick={handleClick}>
-          <BellIcon />
+          <BellSvg />
         </button>
         <div className="notification-list">
           {showNotifs &&

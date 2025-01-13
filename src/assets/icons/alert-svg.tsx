@@ -1,18 +1,12 @@
-import React from "react";
+import { SvgProps } from "@/types/icons/types";
 
-interface AlertSvgProps {
-  width?: string;
-  height?: string;
-  fill?: string;
-  stroke?: string;
-}
 
-export const AlertSvg: React.FC<AlertSvgProps> = ({
+export const AlertSvg = ({
   width = "24",
   height = "24",
   fill = "none",
   stroke = "#DC6803",
-}) => {
+}: SvgProps) => {
   return (
     <svg
       width={width}

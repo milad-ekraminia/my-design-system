@@ -56,11 +56,36 @@
         right: 0.5rem;
       }
     }
-  }
+    .textarea {
+      width: 100%;
+      font-size: 1rem;
+      display: flex;
+      padding: var(--spacing-lg, 12px) 14px var(--spacing-4xl, 32px) 14px;
+      align-items: flex-start;
+      gap: var(--spacing-md);
+      flex: 1 0 0;
+      align-self: stretch;
+      resize: none;
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-md, 8px);
+      &:focus {
+        outline: none;
+      }
+    }
+    .textarea-error {
+      border-color: red;
+    }
+    .textarea-with-left-icon {
+      padding-left: 2.5rem;
+    }
+    .textarea-with-right-icon {
+      padding-right: 2.5rem;
+    }
 
-  .input-error-message {
-    color: #dc3545;
-    font-size: 0.875rem;
-    margin-top: 0.25rem;
+    .input-error-message {
+      color: #dc3545;
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+    }
   }
 }

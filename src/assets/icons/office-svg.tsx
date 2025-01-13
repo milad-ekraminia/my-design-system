@@ -1,5 +1,5 @@
 import { SvgProps } from "@/types/icons/types";
-export const OfficeIcon = ({
+export const OfficeSvg = ({
   width = "21",
   height = "20",
   fill = "none",

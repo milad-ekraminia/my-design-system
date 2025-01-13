@@ -1,18 +1,12 @@
-import React from "react";
+import { SvgProps } from "@/types/icons/types";
 
-interface CloseSvgProps {
-  width?: string;
-  height?: string;
-  fill?: string;
-  stroke?: string;
-}
 
-export const CloseSvg: React.FC<CloseSvgProps> = ({
+export const CloseSvg= ({
   width = "24",
   height = "24",
   fill = "none",
   stroke = "#98A2B3",
-}) => {
+}:SvgProps) => {
   return (
     <svg
       width={width}

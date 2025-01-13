@@ -1,15 +1,11 @@
-interface ChevronSvgProps {
-  width?: string;
-  height?: string;
-  fill?: string;
-  stroke?: string;
-}
-export const ChevronDownIcon = ({
+import { SvgProps } from "@/types/icons/types";
+
+export const ChevronRightSvg = ({
   width = "20",
   height = "20",
   fill = "none",
-  stroke = "#667085",
-}: ChevronSvgProps) => {
+  stroke = "#98A2B3",
+}: SvgProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,9 +15,9 @@ export const ChevronDownIcon = ({
       fill={fill}
     >
       <path
-        d="M5 7.5L10 12.5L15 7.5"
+        d="M7.5 15L12.5 10L7.5 5"
         stroke={stroke}
-        strokeWidth="1.66667"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

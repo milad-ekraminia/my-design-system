@@ -38,10 +38,10 @@ const Sidebar = () => {
                   <li
                     className={`navigation-item ${
                       pathname === route ? "navigation-item-active" : ""
-                    }`}
+                    } ${isExpanded ? "navigation-item-expanded" : ""}`}
                     key={id}
                   >
-                    <button className="button">
+                    <button className="nav-button">
                       <span>
                         <Icon {...(pathname === route ? activeProps : {})} />
                       </span>

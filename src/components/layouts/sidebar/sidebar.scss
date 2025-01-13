@@ -12,6 +12,8 @@
   border-right: 1px solid var(--border-primary);
   z-index: 50;
   height: 100dvh;
+  position: sticky;
+  top: 0;
   transition: width 0.3s ease-out;
   &-expanded {
     width: 280px;
@@ -54,17 +56,20 @@
         gap: var(--spacing-xs);
       }
       .navigation-item {
-        @include flex-center(space-between, center);
+        @include flex-center(center, center);
         padding: var(--spacing-md);
         background-color: none;
         border-radius: var(--radius-sm);
-        width: 100%;
+        &-expanded {
+          justify-content: space-between;
+          width: 100%;
+        }
 
         &-active {
           background-color: var(--bg-brand-primary);
         }
 
-        .button {
+        .nav-button {
           background-color: inherit;
           display: flex;
           align-items: start;

@@ -14,7 +14,7 @@ import { NotificationModal } from "@/components/ui/notification-modal/notificati
 import { DrawerForms } from "./drawer-forms";
 import "./operations.scss";
 import { DrawerTable } from "./drawer-table";
-import TreeChartModal from "@/components/ui/tree-chart/tree-chart-modal/tree-chart-modal";
+
 const data = [
   {
     id: 1,
@@ -539,7 +539,7 @@ export const Operations = () => {
         data={data}
         columns={columns}
       />
-      <TreeChartModal isOpen={treeChartModal} setIsOpen={setTreeChartModal} />
+      {/* <TreeChartModal isOpen={treeChartModal} setIsOpen={setTreeChartModal} /> */}
     </>
   );
 };

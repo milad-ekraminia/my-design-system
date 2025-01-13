@@ -7,12 +7,12 @@ import Tabs from "@/components/ui/tabs/tabs";
 import MainLayout from "@/components/layouts/pages/main-layout";
 import { FileUploader } from "@/components/ui/file-uploader/file-uploader";
 import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";
-import Card from "@/components/ui/card/card";
-import SelectInput from "@/components/ui/select-input/select-input";
-import { Input } from "@/components/ui/input/Input";
-import Drawer from "@/components/ui/drawer/drawer";
 
 import "./home.scss";
+import Card from "@/components/ui/card/card";
+import { Input } from "@/components/ui/input/Input";
+import Drawer from "@/components/ui/drawer/drawer";
+import SelectInput from "@/components/ui/select-input/select-input";
 const Home = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -28,10 +28,6 @@ const Home = () => {
       setError("This field is required.");
     }
   };
-  const handleOpenModal = () => {
-    setIsModalOpen(true);
-  };
-
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
@@ -505,7 +501,6 @@ const Home = () => {
     },
   ];
   const [showSideBarModal, setShowSideBarModal] = useState(false);
-  const [isTreeModalOpen, setIsTreeModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<string>("Test 1");
 
   return (

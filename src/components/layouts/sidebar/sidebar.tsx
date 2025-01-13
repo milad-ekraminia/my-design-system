@@ -5,7 +5,6 @@ import { SibdeBarDropdown } from "./sidebar-dropdown/sidebar-dropdown";
 import { ExpandSvg } from "@/assets/icons/finder-browser-svg";
 import { useState } from "react";
 import { ItemsProps, NAV_ITEMS } from "@/helpers/data/nav-items";
-import { ChevronRightSvg } from "@/assets/icons/chevron-right-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 
 const Sidebar = () => {
@@ -33,7 +32,6 @@ const Sidebar = () => {
                 route,
                 activeProps,
                 title,
-                subMenu,
               }: ItemsProps) => {
                 return (
                   <li
@@ -47,9 +45,8 @@ const Sidebar = () => {
                       <span>
                         <Icon {...(pathname === route ? activeProps : {})} />
                       </span>
-                      {isExpanded && <h2 className="title">{title}</h2>}
+                      {isExpanded && <h2 className={getClassNames("title", [[isExpanded, "expanded"]])}>{title}</h2>}
                     </button>
-                    {subMenu && isExpanded && <ChevronRightSvg />}
                   </li>
                 );
               }

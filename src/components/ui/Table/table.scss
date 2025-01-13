@@ -1,19 +1,16 @@
+@use "/src/assets/styles/mixins" as *;
 .table-wrapper {
-  display: flex;
+  @include flex-center(center, flex-start);
   flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
   max-width: 100%;
-  border-radius: var(--radius-xl, 12px);
+  border-radius: var(--radius-xl);
   border: 1px solid var(--border-primary);
   background: var(--bg-primary);
   gap: var(--space-4);
   box-shadow: 0px 1px 2px 0px var(--shadow-xs);
   &__header {
     width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    @include flex-center(space-between, center);
     padding: var(--space-3) var(--space-6) var(--space-0) var(--space-6);
     &-title {
       color: var(--text-primary-900);
@@ -33,7 +30,7 @@
 
     .table-x {
       position: relative;
-      background-color: #fff;
+      background-color: var(--base-white);
       white-space: nowrap;
       width: 100%;
       display: grid;
@@ -49,9 +46,9 @@
 
       .table-head {
         background-color: var(--base-white);
-        gap: 5px;
+        gap: var(--space-1);
         font-size: var(--font-size-text-md);
-        padding: 5px 14px;
+        padding: var(--space-1) var(--space-3);
         border-bottom: 1px solid var(--border-secondary);
         display: grid;
         position: sticky;
@@ -60,17 +57,13 @@
 
         &__row {
           width: 100%;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
+          @include flex-center(space-between, center);
           color: var(--text-tertiary-600);
           flex-direction: row;
           min-height: 49px;
-          gap: 40px;
+          gap: 48px;
           th {
-            text-align: center;
-            display: flex;
-            justify-content: start;
+            @include flex-center(flex-start, center);
             align-items: center;
             gap: var(--spacing-xs);
             position: relative;
@@ -82,16 +75,14 @@
         display: grid;
         position: relative;
         flex-direction: column;
-        gap: 5px;
+        gap: var(--space-1);
         font-size: var(--font-size-text-md);
         .table-row {
-          display: flex;
-          justify-content: space-around;
+          @include flex-center(space-around, center);
           min-height: 45px;
           width: 100%;
-          align-items: center;
           border-bottom: 1px solid var(--border-secondary);
-          padding: 5px 14px;
+          padding: var(--space-1) var(--space-3);
           position: absolute;
           &:nth-child(odd) {
             background-color: var(--bg-secondary-alt);
@@ -102,19 +93,15 @@
           }
           .table-row__container {
             width: 100%;
-            display: flex;
+            @include flex-center(space-between, center);
             gap: 0;
-            justify-content: space-between;
             min-height: 45px;
-            align-items: center;
             button {
               background: none;
               padding: 0;
 
               &-cell {
-                display: flex;
-                align-items: start;
-                justify-content: start;
+                @include flex-center(flex-start, flex-start);
                 text-align: center;
                 text-overflow: ellipsis;
                 white-space: nowrap;

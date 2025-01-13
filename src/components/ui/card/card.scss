@@ -21,12 +21,11 @@
   .content {
     width: 100%;
     @include flex-center(flex-start, flex-end);
-
     gap: var(--spacing-md);
 
     .info-container {
       width: 100%;
-      @include flex-center(flex-start, center);
+      @include flex-center(flex-start, flex-start);
       flex-direction: column;
       gap: var(--spacing-xl);
     }

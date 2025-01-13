@@ -7,7 +7,6 @@ import Tabs from "@/components/ui/tabs/tabs";
 import MainLayout from "@/components/layouts/pages/main-layout";
 import { FileUploader } from "@/components/ui/file-uploader/file-uploader";
 import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";
-import TreeChartModal from "@/components/ui/tree-chart/tree-chart-modal/tree-chart-modal";
 import Card from "@/components/ui/card/card";
 import SelectInput from "@/components/ui/select-input/select-input";
 import { Input } from "@/components/ui/input/Input";
@@ -413,7 +412,11 @@ const Home = () => {
         />
       </CardsWrapper>
       <div className="test-classes">
-        <SelectInput label="Dropdown" setValue={() => {}} options={[]} />
+        <SelectInput
+          label="Dropdown"
+          setValue={() => {}}
+          options={selectOptions}
+        />
       </div>
       <div className="test-classes">
         <Tabs activeTab={activeTab} tabs={testTabs} onTabClick={setActiveTab} />
@@ -498,12 +501,14 @@ const Home = () => {
           />
         </Drawer>
       </div>
-      <SelectInput
-        options={selectOptions}
-        setValue={() => {}}
-        label="test-label"
-        placeholder="its up to you"
-      />
+      <div className="test-classes">
+        <SelectInput
+          options={selectOptions}
+          setValue={() => {}}
+          label="test-label"
+          placeholder="test placeholder"
+        />
+      </div>
     </MainLayout>
   );
 };

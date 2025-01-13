@@ -1,9 +1,11 @@
 import React from "react";
-import Drawer from "../../drawer/Drawer";
-import Tabs from "../../tabs/Tabs";
-import SelectInput from "../../select-input/SelectInput";
+
+import SelectInput from "../../select-input/select-Input";
 import { Input } from "../../input/Input";
 import { TableAlertSvg } from "@/assets/icons/table-alert-svg";
+import Drawer from "../../drawer/drawer";
+import Tabs from "../../tabs/taabs";
+
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;

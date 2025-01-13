@@ -1,16 +1,16 @@
-import SelectInput from "@/components/ui/select-input/SelectInput";
-import { Button } from "@/components/ui/button/Button";
+import SelectInput from "@/components/ui/select-input/select-Input";
+import { Button } from "@/components/ui/button/button";
 import { useState } from "react";
-import { NotificationModal } from "@/components/ui/notification-modal/NotificationModal";
+import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
 import { Input } from "@/components/ui/input/Input";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import Table from "@/components/ui/Table/table";
-import Tabs from "@/components/ui/tabs/Tabs";
-import Card from "@/components/ui/card/Card";
+import Tabs from "@/components/ui/tabs/tabs-efsef";
+import Card from "@/components/ui/card/card";
 import MainLayout from "@/components/layouts/pages/main-layout";
-import { FileUploader } from "@/components/ui/file-uploader/FileUploader";
-import Drawer from "@/components/ui/drawer/Drawer";
+import { FileUploader } from "@/components/ui/file-uploader/file-uploader";
+import Drawer from "@/components/ui/drawer/drawer";
 import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);

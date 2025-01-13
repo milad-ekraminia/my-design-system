@@ -1,4 +1,5 @@
-import "./cardsWrapper.scss"
+import "<div className="" />
+<cards-w></cards-w>rapper.scss"
 
 interface CardsWrapperProps {
   children: React.ReactNode

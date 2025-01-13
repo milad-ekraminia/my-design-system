@@ -1,12 +1,12 @@
 import React, { useRef, useState } from "react";
 import { flexRender, HeaderGroup } from "@tanstack/react-table";
-import { Checkbox } from "../../check-box/Checkbox";
+import { Checkbox } from "../../check-box/check-box";
 import { FilterSvg } from "@/assets/icons/filter-svg";
 import { SortSvg } from "@/assets/icons/sort-svg";
-import { DropdownWrapper } from "../../dropdown-wrapper/DropDownWrapper";
-import SelectInput from "../../select-input/SelectInput";
-import { Input } from "../../input/Input";
-import { Button } from "../../button/Button";
+import { DropdownWrapper } from "../../dropdown-wrapper/drop-down-wrapper";
+import SelectInput from "../../select-input/select-input";
+import { Input } from "../../input/input";
+import { Button } from "../../button/button";
 
 interface IHeaderProps<T> {
   onClick?: React.MouseEventHandler<HTMLDivElement>;

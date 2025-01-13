@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./selectInput.scss";
+import "./select-input.scss";
 import { ChevronDownIcon } from "@/assets/icons/chevron-down";
 import { CheckIcon } from "@/assets/icons/check-icon";
 

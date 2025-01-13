@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { VirtualItem, Virtualizer } from "@tanstack/react-virtual";
 import { flexRender, Row } from "@tanstack/react-table";
 import { ITableProps } from "@/types/components/ui/table";
-import { Checkbox } from "../../check-box/Checkbox";
+import { Checkbox } from "../../check-box/check-box";
 
 interface ITableRowProps<T>
   extends Pick<

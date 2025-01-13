@@ -11,16 +11,11 @@
   background-color: var(--bg-primary);
   border-right: 1px solid var(--border-primary);
   z-index: 50;
-  // Positioning
   height: 100dvh;
-  // position: fixed;
-  // top: 0;
-  // left: 0;
   transition: width 0.3s ease-out;
   &-expanded {
     width: 280px;
   }
-  // may need expanded in detail
   .content-wrapper {
     width: 100%;
     display: flex;
@@ -59,11 +54,11 @@
         gap: var(--spacing-xs);
       }
       .navigation-item {
-        @include flex-center();
+        @include flex-center(space-between, center);
         padding: var(--spacing-md);
-        background-color: var(--bg-primary);
+        background-color: none;
         border-radius: var(--radius-sm);
-        gap: var(--spacing-lg);
+        width: 100%;
 
         &-active {
           background-color: var(--bg-brand-primary);
@@ -71,21 +66,22 @@
 
         .button {
           background-color: inherit;
+          display: flex;
+          align-items: start;
+          gap: var(--spacing-lg);
+          span {
+            width: 24px;
+            height: 24px;
+          }
         }
 
         .title {
-          // display: none;
           color: var(--text-secondary-hover);
           font-size: var(--font-size-text-md);
           font-weight: 600;
           line-height: var(--line-height-text-md);
           white-space: nowrap;
-          // opacity: 0;
           transition: opacity 0.5s ease;
-          // &-expanded {
-          //   opacity: 1;
-          //   display: block;
-          // }
         }
       }
     }
@@ -114,7 +110,6 @@
       width: 100%;
       background-color: #ffffff;
       border-radius: var(--spacing-md);
-      // padding: var(--spacing-sm) 0;
 
       &-upperside {
         padding: var(--spacing-sm);

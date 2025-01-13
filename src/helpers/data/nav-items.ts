@@ -8,6 +8,10 @@ import { OfficeIcon } from "@/assets/icons/office-svg";
 import { ServersIcon } from "@/assets/icons/servers-svg";
 import { ServiceIcon } from "@/assets/icons/service-svg";
 import { UserIcon } from "@/assets/icons/user-svg";
+import { WarningSvg } from "@/assets/icons/warning-svg";
+import { MapSvg } from "@/assets/icons/map-svg";
+import { PieChartSvg } from "@/assets/icons/pie-chart-svg";
+import { NetworkSvg } from "@/assets/icons/network-svg";
 
 export interface ItemsProps {
   title: string;
@@ -15,6 +19,9 @@ export interface ItemsProps {
   route: string;
   id: number;
   activeProps: { stroke: string };
+  subMenu:
+    | { title: string; Icon: (props: SvgProps) => JSX.Element; id: number }[]
+    | null;
 }
 
 export const NAV_ITEMS = [
@@ -24,6 +31,7 @@ export const NAV_ITEMS = [
     route: "/",
     id: 1,
     activeProps: { stroke: "#1570EF" },
+    subMenu: null,
   },
   {
     title: "İzleme ve Ölçüm",
@@ -31,6 +39,28 @@ export const NAV_ITEMS = [
     route: "/office",
     id: 2,
     activeProps: { stroke: "#1570EF" },
+    subMenu: [
+      {
+        title: "Organizasyon Takibi",
+        Icon: NetworkSvg,
+        id: 1,
+      },
+      {
+        title: "Harita",
+        Icon: MapSvg,
+        id: 2,
+      },
+      {
+        title: "Grafikler (Trend Analizi)",
+        Icon: PieChartSvg,
+        id: 3,
+      },
+      {
+        title: "Alarmlar",
+        Icon: WarningSvg,
+        id: 4,
+      },
+    ],
   },
   {
     title: "Scada",
@@ -38,6 +68,7 @@ export const NAV_ITEMS = [
     route: "/server",
     id: 3,
     activeProps: { stroke: "#1570EF" },
+    subMenu: null,
   },
   {
     title: "Raporlar",
@@ -45,6 +76,7 @@ export const NAV_ITEMS = [
     route: "/files",
     id: 4,
     activeProps: { stroke: "#1570EF" },
+    subMenu: null,
   },
   {
     title: "Envanter Yönetimi",
@@ -52,6 +84,7 @@ export const NAV_ITEMS = [
     route: "/building",
     id: 5,
     activeProps: { stroke: "#1570EF" },
+    subMenu: null,
   },
   {
     title: "BYS",
@@ -59,6 +92,7 @@ export const NAV_ITEMS = [
     route: "/service",
     id: 6,
     activeProps: { stroke: "#1570EF" },
+    subMenu: null,
   },
   {
     title: "Tanımlamalar",
@@ -66,6 +100,7 @@ export const NAV_ITEMS = [
     route: "/edit",
     id: 7,
     activeProps: { stroke: "#1570EF" },
+    subMenu: null,
   },
   {
     title: "Sistem Yönetimi",
@@ -73,6 +108,7 @@ export const NAV_ITEMS = [
     route: "/user",
     id: 8,
     activeProps: { stroke: "#1570EF" },
+    subMenu: null,
   },
   {
     title: "Yazılım Versiyonları",
@@ -80,5 +116,6 @@ export const NAV_ITEMS = [
     route: "/code",
     id: 9,
     activeProps: { stroke: "#1570EF" },
+    subMenu: null,
   },
 ];

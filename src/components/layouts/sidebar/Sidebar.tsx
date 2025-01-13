@@ -1,13 +1,14 @@
 import "./sidebar.scss";
 import logo from "@/assets/images/soms-log.png";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { SibdeBarDropdown } from "./sidebar-dropdown/sidebar-dropdown";
 import { ExpandIcon } from "@/assets/icons/finder-browser-svg";
 import { useState } from "react";
 import { ItemsProps, NAV_ITEMS } from "@/helpers/data/nav-items";
+import { ChevronRightSvg } from "@/assets/icons/chevron-right-svg";
 
 const Sidebar = () => {
-  const [isExpanded, setIsExpanded] = useState<boolean>(true);
+  const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const { pathname } = useLocation();
 
   const toggleSidebar = () => {
@@ -25,7 +26,14 @@ const Sidebar = () => {
             className={`navigation ${isExpanded ? "navigation-expanded" : ""}`}
           >
             {NAV_ITEMS.map(
-              ({ Icon, id, route, activeProps, title }: ItemsProps) => {
+              ({
+                Icon,
+                id,
+                route,
+                activeProps,
+                title,
+                subMenu,
+              }: ItemsProps) => {
                 return (
                   <li
                     className={`navigation-item ${
@@ -34,16 +42,23 @@ const Sidebar = () => {
                     key={id}
                   >
                     <button className="button">
-                      <Icon {...(pathname === route ? activeProps : {})} />
+                      <span>
+                        <Icon {...(pathname === route ? activeProps : {})} />
+                      </span>
+                      {isExpanded && <h2 className="title">{title}</h2>}
                     </button>
-                    {isExpanded && <h2 className="title">{title}</h2>}
+                    {subMenu && isExpanded && <ChevronRightSvg />}
                   </li>
                 );
               }
             )}
           </ul>
         </div>
-        <div className={`profile-info ${isExpanded ? "profile-info-expanded" : ""}`}>
+        <div
+          className={`profile-info ${
+            isExpanded ? "profile-info-expanded" : ""
+          }`}
+        >
           <button className="expand-button" onClick={toggleSidebar}>
             <ExpandIcon />
           </button>

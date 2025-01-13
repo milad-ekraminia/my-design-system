@@ -1,6 +1,6 @@
 import { SvgProps } from "@/types/icons/types";
 
-export const DbIcon = ({
+export const DbSvg = ({
   width = "24",
   height = "24",
   fill = "none",

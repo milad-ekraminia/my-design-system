@@ -1,6 +1,5 @@
-import "./pages-header.scss";
 import { Notification } from "./notification/Notification";
-
+import "./pages-header.scss";
 const PagesHeader = ({ title }: { title: string }) => {
   return (
     <div className="pages-header">

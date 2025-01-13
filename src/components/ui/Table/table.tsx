@@ -6,19 +6,18 @@ import {
 } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { ITableProps } from "@/types/components/ui/table";
-import TableHeader from "./table-head/tableHead";
-import TableRow from "./table-row/TableRow";
+import TableHeader from "./table-head/table-head";
+import TableRow from "./table-row/table-row";
 import "./table.scss";
-import { Button } from "../button/Button";
 import { DownloadSvg } from "@/assets/icons/download-svg";
 import { SettingSvg } from "@/assets/icons/setting-svg";
-import { DropdownWrapper } from "../dropdown-wrapper/DropDownWrapper";
-import { Input } from "../input/Input";
-import { SearchSvg } from "@/assets/icons/search-icon";
-import { Checkbox } from "../check-box/Checkbox";
-
-import Pagination from "../pagination/Pagination";
+import { DropdownWrapper } from "../dropdown-wrapper/drop-down-wrapper";
+import { SearchSvg } from "@/assets/icons/search-svg";
+import { Checkbox } from "../check-box/check-box";
 import { Operations } from "./operations/Operations";
+import { Button } from "../button/button";
+import Pagination from "../pagination/Pagination";
+import { Input } from "../input/Input";
 
 const Table = <T,>({
   title,

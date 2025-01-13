@@ -1,7 +1,7 @@
 import { useState } from "react";
-import "./selectInput.scss";
-import { ChevronDownIcon } from "@/assets/icons/chevron-down";
-import { CheckIcon } from "@/assets/icons/check-icon";
+import "./select-input.scss";
+import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
+import { CheckIconSvg } from "@/assets/icons/check-svg";
 
 interface DropDownOptionsType {
   displayName: string;
@@ -54,7 +54,7 @@ const SelectInput = ({
             ? options.find((option) => option.value === selectedOption)
                 ?.displayName
             : placeholder}
-          <ChevronDownIcon />
+          <ChevronDownSvg />
         </button>
         {isOpen && (
           <ul
@@ -73,7 +73,7 @@ const SelectInput = ({
                   onClick={() => handleSelectOption(option)}
                 >
                   {option.displayName}
-                  {selectedOption === option.value && <CheckIcon />}
+                  {selectedOption === option.value && <CheckIconSvg />}
                 </button>
               </li>
             ))}

@@ -1,6 +1,6 @@
 import { UploadSvg } from "@/assets/icons/upload-svg";
-import "./fileUploader.scss";
-import { Button } from "../button/Button";
+import "./file-uploader.scss";
+import { Button } from "../button/button";
 
 export const FileUploader = () => {
   return (

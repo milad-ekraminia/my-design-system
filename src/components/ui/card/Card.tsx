@@ -1,4 +1,4 @@
-import { ArrowUpIcon } from "@/assets/icons/arrow-up";
+import { ArrowUpSvg } from "@/assets/icons/arrow-up-svg";
 import "./card.scss";
 
 interface CardProps {
@@ -18,7 +18,7 @@ const Card = ({ title, count, percent, periodicCount }: CardProps) => {
           <h1 className="count">{count}</h1>
           <div className="info">
             <span className="percentage">
-              <ArrowUpIcon /> <span>{percent}</span>
+              <ArrowUpSvg /> <span>{percent}</span>
             </span>
             <span className="description">Dün Aynı Saatte {periodicCount}</span>
           </div>

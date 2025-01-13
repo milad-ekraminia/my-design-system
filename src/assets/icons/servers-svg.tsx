@@ -1,6 +1,6 @@
 import { SvgProps } from "@/types/icons/types";
 
-export const ServersIcon = ({
+export const ServersSvg = ({
   width = "20",
   height = "20",
   fill = "none",

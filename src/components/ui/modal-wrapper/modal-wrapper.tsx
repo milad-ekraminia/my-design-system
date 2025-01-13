@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import "./ModalWrapper.scss"; // Global or modular SCSS
+import "./modal-wrapper.scss"; 
 import { CloseSvg } from "@/assets/icons/close-svg";
 
 interface ModalProps {

@@ -1,6 +1,6 @@
 import { SvgProps } from "@/types/icons/types";
 
-export const ExpandIcon = ({
+export const ExpandSvg = ({
   width = "24",
   height = "24",
   fill = "none",

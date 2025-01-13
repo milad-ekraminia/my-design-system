@@ -1,13 +1,10 @@
-interface SingleUserSvgProps {
-  width?: number;
-  height?: number;
-  fill?: string;
-}
+import { SvgProps } from "@/types/icons/types";
+
 export const SingleUserSvg = ({
-  width = 20,
-  height = 20,
+  width = '20',
+  height = '20',
   fill = "none",
-}: SingleUserSvgProps) => {
+}: SvgProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

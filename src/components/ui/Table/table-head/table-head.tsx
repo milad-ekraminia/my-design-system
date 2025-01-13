@@ -1,18 +1,19 @@
 import React, { useRef, useState } from "react";
 import { flexRender, HeaderGroup } from "@tanstack/react-table";
-import { Checkbox } from "../../check-box/check-box";
+import { Checkbox } from "@/components/ui/check-box/check-box";
 import { FilterSvg } from "@/assets/icons/filter-svg";
 import { SortSvg } from "@/assets/icons/sort-svg";
-import { DropdownWrapper } from "../../dropdown-wrapper/drop-down-wrapper";
-import SelectInput from "../../select-input/select-input";
-import { Input } from "../../input/input";
+import { DropdownWrapper } from "@/components/ui/dropdown-wrapper/drop-down-wrapper";
+
 import { Button } from "../../button/button";
+import SelectInput from "@/components/ui/select-input/select-input";
+import { Input } from "@/components/ui/input/input";
 
 interface IHeaderProps<T> {
   onClick?: React.MouseEventHandler<HTMLDivElement>;
   backgroundColor?: string;
   color?: string;
-  headerGroups: HeaderGroup<T>[];
+  headerGroups: HeaderGroup<any>[];
 }
 
 const TableHeaderMemo = <T,>({

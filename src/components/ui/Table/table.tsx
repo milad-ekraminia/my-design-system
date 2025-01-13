@@ -14,7 +14,7 @@ import { DownloadSvg } from "@/assets/icons/download-svg";
 import { SettingSvg } from "@/assets/icons/setting-svg";
 import { DropdownWrapper } from "../dropdown-wrapper/drop-down-wrapper";
 import { Input } from "../input/input";
-import { SearchSvg } from "@/assets/icons/search-icon";
+import { SearchSvg } from "@/assets/icons/search-svg";
 import { Checkbox } from "../check-box/check-box";
 import Pagination from "../pagination/pagination";
 import { Operations } from "./operations/operations";

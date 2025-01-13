@@ -1,15 +1,11 @@
-interface ChevronSvgProps {
-  width?: string;
-  height?: string;
-  fill?: string;
-  stroke?: string;
-}
-export const ChevronDownIcon = ({
+import { SvgProps } from "@/types/icons/types";
+
+export const ChevronDownSvg = ({
   width = "20",
   height = "20",
   fill = "none",
   stroke = "#667085",
-}: ChevronSvgProps) => {
+}: SvgProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

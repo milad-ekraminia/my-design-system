@@ -1,13 +1,10 @@
-interface NightSvgProps {
-  width?: string;
-  height?: string;
-  fill?: string;
-}
+import { SvgProps } from "@/types/icons/types";
+
 export const NightSvg = ({
   width = "20",
   height = "20",
   fill = "none",
-}: NightSvgProps) => {
+}: SvgProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

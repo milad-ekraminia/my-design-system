@@ -1,13 +1,10 @@
-interface NotifWarningSvgProps {
-  width?: string;
-  height?: string;
-  fill?: string;
-}
+import { SvgProps } from "@/types/icons/types";
+
 export const NotifWarningSvg = ({
   width = "20",
   height = "20",
   fill = "none",
-}: NotifWarningSvgProps) => {
+}: SvgProps) => {
   return (
     <svg
       width={width}

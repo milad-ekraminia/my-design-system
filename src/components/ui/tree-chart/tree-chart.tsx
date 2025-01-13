@@ -1,8 +1,8 @@
 import "./tree-chart.scss";
 import Tree from "react-d3-tree";
 import { useCenteredTree } from "@/hooks/useCenteredTree";
-import { EnergyIcon } from "@/assets/icons/energy-svg";
-import { DbIcon } from "@/assets/icons/db-svg";
+import { EnergySvg } from "@/assets/icons/energy-svg";
+import { DbSvg } from "@/assets/icons/db-svg";
 
 const orgChart = {
   name: "CEO",
@@ -68,7 +68,7 @@ const renderEnergyStatus = (nodeDatum) => {
   return (
     <div className="node-item">
       <span className={`node-icon node-icon-${energyTypeIconClass}`}>
-        <EnergyIcon stroke={energyTypeIconStroke} />
+        <EnergySvg stroke={energyTypeIconStroke} />
       </span>
       <h3 className="node-title">{energyTypeTitle}</h3>
     </div>
@@ -86,7 +86,7 @@ const renderForeignObjectNode = ({
       <button onClick={toggleNode} className="node-box">
         <div className="node-item">
           <span className="node-icon node-icon-no-bg">
-            <DbIcon />
+            <DbSvg />
           </span>
           <h3 className="node-title">{nodeDatum.name}</h3>
         </div>

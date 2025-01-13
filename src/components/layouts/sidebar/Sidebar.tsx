@@ -3,7 +3,7 @@ import logo from "@/assets/images/soms-log.png";
 import { IconsProps, NAV_ICONS } from "@/assets/icons";
 import { Link, useLocation } from "react-router-dom";
 import { SibdeBarDropdown } from "./sidebar-dropdown/sidebar-dropdown";
-import { ExpandIcon } from "@/assets/icons/finder-browser-svg";
+import { ExpandSvg } from "@/assets/icons/finder-browser-svg";
 
 const Sidebar = () => {
   const { pathname } = useLocation();
@@ -32,7 +32,7 @@ const Sidebar = () => {
         </ul>
       </div>
       <div className="profile-info">
-        <ExpandIcon />
+        <ExpandSvg />
         {/* TODO:NEED INFORMATION ABOUT HOW WILL THE PROFILE PICTURE AND BADGE MANAGED */}
         <SibdeBarDropdown />
       </div>

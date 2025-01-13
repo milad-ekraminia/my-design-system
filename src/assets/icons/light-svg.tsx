@@ -1,13 +1,10 @@
-interface LightSvgProps {
-  width?: string;
-  height?: string;
-  fill?: string;
-}
+import { SvgProps } from "@/types/icons/types";
+
 export const LightSvg = ({
   width = "20",
   height = "20",
   fill = "none",
-}: LightSvgProps) => {
+}: SvgProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

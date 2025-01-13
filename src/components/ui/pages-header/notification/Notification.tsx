@@ -1,4 +1,4 @@
-import { BellIcon } from "@/assets/icons/bell-svg";
+import { BellSvg } from "@/assets/icons/bell-svg";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { NotifFailSvg } from "@/assets/icons/notif-fail-svg";
 import { NotifSuccessSvg } from "@/assets/icons/notif-success-svg";
@@ -38,7 +38,7 @@ export const Notification = () => {
     <>
       <div className="notification-container">
         <button className="notification-button" onClick={handleClick}>
-          <BellIcon />
+          <BellSvg />
         </button>
         <div className="notification-list">
           {showNotifs &&

@@ -1,6 +1,6 @@
 import { SvgProps } from "@/types/icons/types";
 
-export const EnergyIcon = ({
+export const EnergySvg = ({
   width = "10",
   height = "10",
   fill = "none",

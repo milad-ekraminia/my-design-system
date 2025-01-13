@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { ChevronDownIcon } from "@/assets/icons/chevron-down";
+import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { NoPowerSvg } from "@/assets/icons/no-power-svg";
 import { CursurSwipeRightSvg } from "@/assets/icons/cursur-swipe-right-svg";
 import { EarthLocationSvg } from "@/assets/icons/earth-location-svg";
 import { DocumentSvg } from "@/assets/icons/document-svg";
-import { FolderCloseSvg } from "@/assets/icons/folder-close";
+import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
 import { AddCalenderSvg } from "@/assets/icons/add-calender-svg";
 import { ListSvg } from "@/assets/icons/list-svg";
@@ -403,7 +403,7 @@ export const Operations = () => {
             <span>Kesintiye Ata</span>
           </div>
           <span className={`icon ${isDropdownOpen ? "open" : ""}`}>
-            <ChevronDownIcon />
+            <ChevronDownSvg />
           </span>
         </div>
         {isDropdownOpen && (

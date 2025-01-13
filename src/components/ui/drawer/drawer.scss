@@ -35,6 +35,11 @@
         var(--spacing-3xl);
       gap: var(--spacing-xl);
       border-bottom: 1px solid var(--border-secondary);
+      color: var(---text-primary-900);
+      font-size: var(--font-size-text-lg);
+      font-style: normal;
+      font-weight: 600;
+      line-height: var(--line-height-text-lg);
     }
     &-body {
       width: 100%;

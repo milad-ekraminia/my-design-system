@@ -1,6 +1,6 @@
 import { SvgProps } from "@/types/icons/types";
 
-export const CodeIcon = ({
+export const CodeSvg = ({
   width = "20",
   height = "20",
   fill = "none",

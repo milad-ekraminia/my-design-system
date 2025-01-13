@@ -12,6 +12,7 @@ import Drawer from "@/components/ui/drawer/drawer";
 import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";
 import SelectInput from "@/components/ui/select-input/select-input";
 import { Input } from "@/components/ui/input/input";
+import TreeChartModal from "@/components/ui/tree-chart/tree-chart-modal/tree-chart-modal";
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -353,7 +354,26 @@ const Home = () => {
     { header: "Status3", accessorKey: "status3" },
     { header: "Status34", accessorKey: "status4" },
   ];
+
+  const selectOptions = [
+    {
+      displayName: "Test 1",
+      value: 1,
+      id: 1,
+    },
+    {
+      displayName: "Test 2",
+      value: 2,
+      id: 2,
+    },
+    {
+      displayName: "Test 3",
+      value: 3,
+      id: 3,
+    },
+  ];
   const [showSideBarModal, setShowSideBarModal] = useState(false);
+  const [isTreeModalOpen, setIsTreeModalOpen] = useState(false);
   return (
     <MainLayout title="Home">
       <CardsWrapper>
@@ -463,6 +483,14 @@ const Home = () => {
           />
         </Drawer>
       </div>
+      <button onClick={() => setIsTreeModalOpen(true)}>Open Modal</button>
+      <TreeChartModal isOpen={isTreeModalOpen} setIsOpen={setIsTreeModalOpen} />
+      <SelectInput
+        options={selectOptions}
+        setValue={() => {}}
+        label="test-label"
+        placeholder="its up to you"
+      />
     </MainLayout>
   );
 };

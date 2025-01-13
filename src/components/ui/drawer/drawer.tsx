@@ -19,12 +19,9 @@ const Drawer: React.FC<DrawerProps> = ({
   if (!isOpen) return null;
 
   return ReactDOM.createPortal(
-    <div className="sideBar-modal-overlay" onClick={onClose}>
-      <div
-        className="sideBar-modal-content"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="">
+    <button className="sideBar-modal-overlay" onClick={onClose}>
+      <div className="sideBar-modal-content">
+        <div>
           <div className="sideBar-modal-content-header">
             <span className="sideBar-modal-content-header__title">{title}</span>
           </div>
@@ -39,7 +36,7 @@ const Drawer: React.FC<DrawerProps> = ({
           </Button>
         </div>
       </div>
-    </div>,
+    </button>,
     document.body
   );
 };

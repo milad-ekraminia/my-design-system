@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import "./modal-wrapper.scss"; 
+import "./modal-wrapper.scss";
 import { CloseSvg } from "@/assets/icons/close-svg";
 
 interface ModalProps {
@@ -21,11 +21,8 @@ const Modal: React.FC<ModalProps> = ({
   if (!isOpen) return null;
 
   return ReactDOM.createPortal(
-    <div className="modal-overlay" onClick={onClose}>
-      <div
-        className={`modal-content modal-content-${modalSize}`}
-        onClick={(e) => e.stopPropagation()}
-      >
+    <button className="modal-overlay" onClick={onClose} role="button">
+      <div className={`modal-content modal-content-${modalSize}`}>
         {hasCloseButton && (
           <button className="modal-close" onClick={onClose}>
             <CloseSvg />
@@ -33,7 +30,7 @@ const Modal: React.FC<ModalProps> = ({
         )}
         {children}
       </div>
-    </div>,
+    </button>,
     document.body
   );
 };

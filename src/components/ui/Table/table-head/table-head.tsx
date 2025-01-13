@@ -7,19 +7,12 @@ import { DropdownWrapper } from "@/components/ui/dropdown-wrapper/drop-down-wrap
 import SelectInput from "@/components/ui/select-input/select-input";
 import { Input } from "@/components/ui/input/Input";
 import { Button } from "@/components/ui/button/button";
-interface IHeaderProps<T> {
-  onClick?: React.MouseEventHandler<HTMLDivElement>;
-  backgroundColor?: string;
-  color?: string;
+interface IHeaderProps {
+  // type will be set after recieving api form
   headerGroups: HeaderGroup<any>[];
 }
 
-const TableHeaderMemo = <T,>({
-  onClick,
-  headerGroups,
-  backgroundColor,
-  color,
-}: IHeaderProps<T>) => {
+const TableHeaderMemo = ({ headerGroups }: IHeaderProps) => {
   const [isChecked, setIsChecked] = useState(false);
   const thRef = useRef<HTMLTableCellElement>(null);
   const handleCheckboxChange = (checked: boolean) => {
@@ -61,15 +54,7 @@ const TableHeaderMemo = <T,>({
   );
 
   return (
-    <thead
-      className="table-head"
-      onClick={onClick}
-      data-testid="header"
-      style={{
-        backgroundColor: backgroundColor,
-        color: color,
-      }}
-    >
+    <thead className="table-head" data-testid="header">
       {headerGroups.map((headerGroup) => (
         <tr key={headerGroup.id} className="table-head__row">
           <td>
@@ -104,7 +89,7 @@ const TableHeaderMemo = <T,>({
                 >
                   {filterContent}
                 </DropdownWrapper>
-                <div onClick={() => {}} className={`sort-icon `}>
+                <div className={`sort-icon `}>
                   <SortSvg />
                 </div>
               </th>

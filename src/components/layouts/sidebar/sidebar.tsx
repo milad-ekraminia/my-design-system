@@ -6,7 +6,7 @@ import { ExpandSvg } from "@/assets/icons/finder-browser-svg";
 import { useState } from "react";
 import { ItemsProps, NAV_ITEMS } from "@/helpers/data/nav-items";
 import { ChevronRightSvg } from "@/assets/icons/chevron-right-svg";
-import { getClassNames } from "@/helpers/get-classnames";
+import { getClassNames } from "@/helpers/get-class-names";
 
 const Sidebar = () => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);

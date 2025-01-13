@@ -8,13 +8,14 @@ import MainLayout from "@/components/layouts/pages/main-layout";
 import { FileUploader } from "@/components/ui/file-uploader/file-uploader";
 import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";
 import TreeChartModal from "@/components/ui/tree-chart/tree-chart-modal/tree-chart-modal";
-import Card from "@/components/ui/card/Card";
+import Card from "@/components/ui/card/card";
 import SelectInput from "@/components/ui/select-input/select-input";
-import { Button } from "@/components/ui/button/button";
 import { Input } from "@/components/ui/input/Input";
-import Drawer from "@/components/ui/drawer/Drawer";
+import Drawer from "@/components/ui/drawer/drawer";
+
+import "./home.scss";
 const Home = () => {
-  const [isModalOpen, setModalOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [error, setError] = useState("");
 
@@ -29,21 +30,21 @@ const Home = () => {
     }
   };
   const handleOpenModal = () => {
-    setModalOpen(true);
+    setIsModalOpen(true);
   };
 
   const handleCloseModal = () => {
-    setModalOpen(false);
+    setIsModalOpen(false);
   };
 
   const handleConfirm = () => {
     console.log("Confirmed!");
-    setModalOpen(false);
+    setIsModalOpen(false);
   };
 
   const handleCancel = () => {
     console.log("Cancelled!");
-    setModalOpen(false);
+    setIsModalOpen(false);
   };
   const data = [
     {
@@ -411,8 +412,12 @@ const Home = () => {
           periodicCount={250}
         />
       </CardsWrapper>
-      <SelectInput label="Dropdown" setValue={() => {}} options={[]} />
-      <Tabs activeTab={activeTab} tabs={testTabs} onTabClick={setActiveTab} />
+      <div className="test-classes">
+        <SelectInput label="Dropdown" setValue={() => {}} options={[]} />
+      </div>
+      <div className="test-classes">
+        <Tabs activeTab={activeTab} tabs={testTabs} onTabClick={setActiveTab} />
+      </div>
       <NotificationModal
         isOpen={isModalOpen}
         onClose={handleCloseModal}
@@ -425,19 +430,20 @@ const Home = () => {
       >
         <p>This is an additional message in the modal.</p>
       </NotificationModal>
-      <Input
-        id="username"
-        name="username"
-        label="Username"
-        value={inputValue}
-        onChange={handleChange}
-        onBlur={handleBlur}
-        leftIcon={<CloseSvg />}
-        rightIcon={<AlertSvg />}
-        error={error}
-        placeholder="Enter your username"
-      />
-
+      <div className="test-classes">
+        <Input
+          id="username"
+          name="username"
+          label="Username"
+          value={inputValue}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          leftIcon={<CloseSvg />}
+          rightIcon={<AlertSvg />}
+          error={error}
+          placeholder="Enter your username"
+        />
+      </div>
       <div
         style={{
           padding: "5px",
@@ -492,8 +498,6 @@ const Home = () => {
           />
         </Drawer>
       </div>
-      <button onClick={() => setIsTreeModalOpen(true)}>Open Modal</button>
-      <TreeChartModal isOpen={isTreeModalOpen} setIsOpen={setIsTreeModalOpen} />
       <SelectInput
         options={selectOptions}
         setValue={() => {}}

@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import "./drawer.scss"; 
+import "./drawer.scss";
 import { Button } from "@/components/ui/button/button";
 
 interface DrawerProps {

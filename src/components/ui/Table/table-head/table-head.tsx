@@ -4,9 +4,9 @@ import { Checkbox } from "@/components/ui/check-box/check-box";
 import { FilterSvg } from "@/assets/icons/filter-svg";
 import { SortSvg } from "@/assets/icons/sort-svg";
 import { DropdownWrapper } from "@/components/ui/dropdown-wrapper/drop-down-wrapper";
-import SelectInput from "../../select-input/select-input";
-import { Input } from "../../input/Input";
-import { Button } from "../../button/button";
+import SelectInput from "@/components/ui/select-input/select-input";
+import { Input } from "@/components/ui/input/Input";
+import { Button } from "@/components/ui/button/button";
 interface IHeaderProps<T> {
   onClick?: React.MouseEventHandler<HTMLDivElement>;
   backgroundColor?: string;

@@ -11,13 +11,13 @@ import TableRow from "./table-row/table-row";
 import "./table.scss";
 import { DownloadSvg } from "@/assets/icons/download-svg";
 import { SettingSvg } from "@/assets/icons/setting-svg";
-import { DropdownWrapper } from "../dropdown-wrapper/drop-down-wrapper";
+import { DropdownWrapper } from "@/components/ui/dropdown-wrapper/drop-down-wrapper";
 import { SearchSvg } from "@/assets/icons/search-svg";
-import { Checkbox } from "../check-box/check-box";
+import { Checkbox } from "@/components/ui/check-box/check-box";
 import { Operations } from "./operations/Operations";
-import { Button } from "../button/button";
-import Pagination from "../pagination/Pagination";
-import { Input } from "../input/Input";
+import { Button } from "@/components/ui/button/button";
+import Pagination from "@/components/ui/pagination/Pagination";
+import { Input } from "@/components/ui/input/Input";
 
 const Table = <T,>({
   title,

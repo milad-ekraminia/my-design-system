@@ -1,4 +1,4 @@
-import Modal from "../../modal-wrapper/modal-wrapper";
+import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 import TreeChart from "../tree-chart";
 
 interface TreeChartModalProps {

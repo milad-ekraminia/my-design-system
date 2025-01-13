@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import "./drawer.scss"; 
-import { Button } from "../button/button";
+import { Button } from "@/components/ui/button/button";
 
 interface DrawerProps {
   isOpen: boolean;

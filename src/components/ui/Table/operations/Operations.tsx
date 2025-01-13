@@ -8,13 +8,13 @@ import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
 import { AddCalenderSvg } from "@/assets/icons/add-calender-svg";
 import { ListSvg } from "@/assets/icons/list-svg";
-import { Button } from "../../button/button";
-import { DropdownWrapper } from "../../dropdown-wrapper/drop-down-wrapper";
-import { NotificationModal } from "../../notification-modal/notification-modal";
+import { Button } from "@/components/ui/button/button";
+import { DropdownWrapper } from "@/components/ui/dropdown-wrapper/drop-down-wrapper";
+import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
 import { DrawerForms } from "./drawer-forms";
 import "./operations.scss";
 import { DrawerTable } from "./drawer-table";
-import TreeChartModal from "../../tree-chart/tree-chart-modal/tree-chart-modal";
+import TreeChartModal from "@/components/ui/tree-chart/tree-chart-modal/tree-chart-modal";
 const data = [
   {
     id: 1,

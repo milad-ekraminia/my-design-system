@@ -1,15 +1,18 @@
-import SelectInput from "@/components/ui/select-input/SelectInput";
-import { Button } from "@/components/ui/button/Button";
+import { Button } from "@/components/ui/button/button";
 import { useState } from "react";
-import { NotificationModal } from "@/components/ui/notification-modal/NotificationModal";
-import { Input } from "@/components/ui/input/Input";
+import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import Table from "@/components/ui/Table/table";
-import Tabs from "@/components/ui/tabs/Tabs";
-import Card from "@/components/ui/card/Card";
+import Tabs from "@/components/ui/tabs/tabs";
+import Card from "@/components/ui/card/card";
 import MainLayout from "@/components/layouts/pages/main-layout";
-import Pagination from "@/components/ui/pagination/Pagination";
+import { FileUploader } from "@/components/ui/file-uploader/file-uploader";
+import Drawer from "@/components/ui/drawer/drawer";
+import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";
+import SelectInput from "@/components/ui/select-input/select-input";
+import { Input } from "@/components/ui/input/input";
+import TreeChartModal from "@/components/ui/tree-chart/tree-chart-modal/tree-chart-modal";
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -17,7 +20,7 @@ const Home = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInputValue(e.target.value);
-    setError(""); // Clear error on change
+    setError("");
   };
 
   const handleBlur = () => {
@@ -470,22 +473,49 @@ const Home = () => {
     { header: "Status3", accessorKey: "status3" },
     { header: "Status34", accessorKey: "status4" },
   ];
-  const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = 10;
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
-
+  const selectOptions = [
+    {
+      displayName: "Test 1",
+      value: 1,
+      id: 1,
+    },
+    {
+      displayName: "Test 2",
+      value: 2,
+      id: 2,
+    },
+    {
+      displayName: "Test 3",
+      value: 3,
+      id: 3,
+    },
+  ];
+  const [showSideBarModal, setShowSideBarModal] = useState(false);
+  const [isTreeModalOpen, setIsTreeModalOpen] = useState(false);
   return (
     <MainLayout title="Home">
+      <CardsWrapper>
+        <Card
+          title="Aktif Bildirim Sayısı"
+          count={360}
+          percent="5%"
+          periodicCount={250}
+        />
+        <Card
+          title="Aktif Bildirim Sayısı"
+          count={360}
+          percent="5%"
+          periodicCount={250}
+        />
+        <Card
+          title="Aktif Bildirim Sayısı"
+          count={360}
+          percent="5%"
+          periodicCount={250}
+        />
+      </CardsWrapper>
       <SelectInput label="Dropdown" setValue={() => {}} options={[]} />
-      <Card
-        title="Aktif Bildirim Sayısı"
-        count={360}
-        percent="5%"
-        periodicCount={250}
-      />
       <Tabs
         activeTab={"Test 2"}
         onTabClick={(tabIndex) => console.log(`Tab ${tabIndex} clicked`)}
@@ -523,10 +553,10 @@ const Home = () => {
           padding: "5px",
           width: "100%",
           margin: "auto",
-          gridColumn: "span 3",
+          gridColumn: "span 12",
           display: "flex",
           flexDirection: "column",
-          gap: "0px",
+          gap: "10px",
           alignItems: "center",
         }}
       >
@@ -543,12 +573,43 @@ const Home = () => {
           renderLoading={() => <div>Loading...</div>}
           maxHeight="400px"
         />
-        <Pagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={handlePageChange}
-        />
+        <FileUploader />
+        <button
+          onClick={() => {
+            setShowSideBarModal(true);
+          }}
+        >
+          open
+        </button>
+        <Drawer
+          isOpen={showSideBarModal}
+          onClose={() => setShowSideBarModal(false)}
+          title="Kesintiye Ata"
+        >
+          <Table
+            title="Bildirimlar listesi"
+            data={data}
+            columns={columns}
+            rowBgColor="bg-light"
+            headerBgColor="bg-dark"
+            headerTextColor="text-white"
+            hideHeader={false}
+            openmasterdetail={false}
+            isLoading={false}
+            renderLoading={() => <div>Loading...</div>}
+            maxHeight="400px"
+            showButtons={false}
+          />
+        </Drawer>
       </div>
+      <button onClick={() => setIsTreeModalOpen(true)}>Open Modal</button>
+      <TreeChartModal isOpen={isTreeModalOpen} setIsOpen={setIsTreeModalOpen} />
+      <SelectInput
+        options={selectOptions}
+        setValue={() => {}}
+        label="test-label"
+        placeholder="its up to you"
+      />
     </MainLayout>
   );
 };

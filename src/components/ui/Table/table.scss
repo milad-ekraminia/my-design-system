@@ -30,14 +30,14 @@
     width: 100%;
     overflow: auto !important;
     position: relative !important;
-    // height: 600px !important;
+
     .table-x {
       position: relative;
       background-color: #fff;
-      // overflow: auto;
       white-space: nowrap;
       width: 100%;
       display: grid;
+
       &:focus {
         border: none;
         outline: none;
@@ -265,6 +265,19 @@
           color: #bbb;
           cursor: not-allowed;
         }
+      }
+    }
+  }
+  .pagination-container {
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--border-secondary);
+  }
+  th {
+    .dropdown-container {
+      .dropdown-content {
+        width: 200px;
+        max-width: unset;
+        min-width: unset;
       }
     }
   }

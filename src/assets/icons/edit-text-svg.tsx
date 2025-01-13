@@ -1,6 +1,6 @@
 import { SvgProps } from "@/types/icons/types";
 
-export const EditTextIcon = ({
+export const EditTextSvg = ({
   width = "24",
   height = "24",
   fill = "none",
@@ -64,8 +64,8 @@ export const EditTextIcon = ({
         strokeLinejoin="round"
       />
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M14 21H5C4.46952 21.0001 3.96073 20.7895 3.58563 20.4144C3.21052 20.0393 2.99985 19.5305 3 19V10C2.99985 9.46952 3.21052 8.96073 3.58563 8.58563C3.96073 8.21052 4.46952 7.99985 5 8H14C14.5305 7.99985 15.0393 8.21052 15.4144 8.58563C15.7895 8.96073 16.0001 9.46952 16 10V19C16.0001 19.5305 15.7895 20.0393 15.4144 20.4144C15.0393 20.7895 14.5305 21.0001 14 21Z"
         stroke={stroke}
         strokeWidth="1.5"

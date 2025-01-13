@@ -4,7 +4,7 @@ import SelectInput from "../../select-input/select-Input";
 import { Input } from "../../input/Input";
 import { TableAlertSvg } from "@/assets/icons/table-alert-svg";
 import Drawer from "../../drawer/drawer";
-import Tabs from "../../tabs/taabs";
+import Tabs from "../../tabs/tabs";
 
 interface DrawerProps {
   isOpen: boolean;

@@ -1,4 +1,4 @@
-import { Notification } from "./notification/Notification";
+import { Notification } from "./notification/notification";
 import "./pages-header.scss";
 const PagesHeader = ({ title }: { title: string }) => {
   return (

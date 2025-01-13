@@ -1,6 +1,6 @@
 import React from "react";
 import { TableAlertSvg } from "@/assets/icons/table-alert-svg";
-import Drawer from "@/components/ui/drawer/Drawer";
+import Drawer from "@/components/ui/drawer/drawer";
 import Tabs from "@/components/ui/tabs/tabs";
 import SelectInput from "@/components/ui/select-input/select-input";
 import { Input } from "@/components/ui/input/Input";

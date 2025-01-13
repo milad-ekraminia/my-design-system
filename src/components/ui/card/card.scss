@@ -1,6 +1,6 @@
 @use "/src/assets/styles/mixins" as *;
 .information-card {
-  @include flex-center(flex-start, flex-start);
+  @include flex-center(center, start);
   flex-direction: column;
   flex: 1 0 0;
   gap: var(--spacing-lg);
@@ -13,9 +13,9 @@
   box-shadow: 0px 1px 2px 0px var(--shadow-xs);
 
   .title {
-    font-size: 0.875rem;
+    font-size: var(--font-size-text-md);
     font-weight: 500;
-    color: #475569;
+    color: var(--text-secondary-700);
   }
 
   .content {
@@ -35,6 +35,7 @@
       font-weight: 600;
       color: var(--text-secondary-700);
       line-height: var(--line-height-display-sm);
+      align-self: stretch;
     }
 
     .info {

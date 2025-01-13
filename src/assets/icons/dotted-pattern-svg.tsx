@@ -1,16 +1,11 @@
-import React from "react";
+import { SvgProps } from "@/types/icons/types";
 
-interface DottedPatternSvgSvgProps {
-  width?: string;
-  height?: string;
-  fill?: string;
-}
 
-export const DottedPatternSvg: React.FC<DottedPatternSvgSvgProps> = ({
+export const DottedPatternSvg = ({
   width = "216",
   height = "216",
   fill = "none",
-}) => {
+}:SvgProps) => {
   return (
     <svg
       width={width}

@@ -1,22 +1,335 @@
 import { useState } from "react";
-import { ChevronDownIcon } from "@/assets/icons/chevron-down";
+import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { NoPowerSvg } from "@/assets/icons/no-power-svg";
 import { CursurSwipeRightSvg } from "@/assets/icons/cursur-swipe-right-svg";
 import { EarthLocationSvg } from "@/assets/icons/earth-location-svg";
 import { DocumentSvg } from "@/assets/icons/document-svg";
-import { FolderCloseSvg } from "@/assets/icons/folder-close";
+import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
 import { AddCalenderSvg } from "@/assets/icons/add-calender-svg";
 import { ListSvg } from "@/assets/icons/list-svg";
-import { Button } from "../../button/Button";
-import { DropdownWrapper } from "../../dropdown-wrapper/DropDownWrapper";
-import { NotificationModal } from "../../notification-modal/NotificationModal";
-import { DrawerForms } from "./DrawerForms";
+import { Button } from "../../button/button";
+import { DropdownWrapper } from "../../dropdown-wrapper/drop-down-wrapper";
+import { NotificationModal } from "../../notification-modal/notification-modal";
+import { DrawerForms } from "./drawer-forms";
 import "./operations.scss";
+import { DrawerTable } from "./drawer-table";
+import TreeChartModal from "../../tree-chart/tree-chart-modal/tree-chart-modal";
+const data = [
+  {
+    id: 1,
+    name: "John Doe",
+    age: 28,
+    occupation: "Software Engineer",
+    location: "New York",
+    department: "Development",
+    salary: "$100,000",
+    email: "john.doe@example.com",
+    phone: "123-456-7890",
+    startDate: "2020-01-15",
+    status: "Active",
+    status1: "Active",
+    status2: "Active",
+    status3: "Active",
+    status4: "Active",
+  },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 28,
+    occupation: "Software Engineer",
+    location: "New York",
+    department: "Development",
+    salary: "$100,000",
+    email: "john.doe@example.com",
+    phone: "123-456-7890",
+    startDate: "2020-01-15",
+    status: "Active",
+    status1: "Active",
+    status2: "Active",
+    status3: "Active",
+    status4: "Active",
+  },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 28,
+    occupation: "Software Engineer",
+    location: "New York",
+    department: "Development",
+    salary: "$100,000",
+    email: "john.doe@example.com",
+    phone: "123-456-7890",
+    startDate: "2020-01-15",
+    status: "Active",
+    status1: "Active",
+    status2: "Active",
+    status3: "Active",
+    status4: "Active",
+  },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 28,
+    occupation: "Software Engineer",
+    location: "New York",
+    department: "Development",
+    salary: "$100,000",
+    email: "john.doe@example.com",
+    phone: "123-456-7890",
+    startDate: "2020-01-15",
+    status: "Active",
+    status1: "Active",
+    status2: "Active",
+    status3: "Active",
+    status4: "Active",
+  },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 28,
+    occupation: "Software Engineer",
+    location: "New York",
+    department: "Development",
+    salary: "$100,000",
+    email: "john.doe@example.com",
+    phone: "123-456-7890",
+    startDate: "2020-01-15",
+    status: "Active",
+    status1: "Active",
+    status2: "Active",
+    status3: "Active",
+    status4: "Active",
+  },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 28,
+    occupation: "Software Engineer",
+    location: "New York",
+    department: "Development",
+    salary: "$100,000",
+    email: "john.doe@example.com",
+    phone: "123-456-7890",
+    startDate: "2020-01-15",
+    status: "Active",
+    status1: "Active",
+    status2: "Active",
+    status3: "Active",
+    status4: "Active",
+  },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 28,
+    occupation: "Software Engineer",
+    location: "New York",
+    department: "Development",
+    salary: "$100,000",
+    email: "john.doe@example.com",
+    phone: "123-456-7890",
+    startDate: "2020-01-15",
+    status: "Active",
+    status1: "Active",
+    status2: "Active",
+    status3: "Active",
+    status4: "Active",
+  },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 28,
+    occupation: "Software Engineer",
+    location: "New York",
+    department: "Development",
+    salary: "$100,000",
+    email: "john.doe@example.com",
+    phone: "123-456-7890",
+    startDate: "2020-01-15",
+    status: "Active",
+    status1: "Active",
+    status2: "Active",
+    status3: "Active",
+    status4: "Active",
+  },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 28,
+    occupation: "Software Engineer",
+    location: "New York",
+    department: "Development",
+    salary: "$100,000",
+    email: "john.doe@example.com",
+    phone: "123-456-7890",
+    startDate: "2020-01-15",
+    status: "Active",
+    status1: "Active",
+    status2: "Active",
+    status3: "Active",
+    status4: "Active",
+  },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 28,
+    occupation: "Software Engineer",
+    location: "New York",
+    department: "Development",
+    salary: "$100,000",
+    email: "john.doe@example.com",
+    phone: "123-456-7890",
+    startDate: "2020-01-15",
+    status: "Active",
+    status1: "Active",
+    status2: "Active",
+    status3: "Active",
+    status4: "Active",
+  },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 28,
+    occupation: "Software Engineer",
+    location: "New York",
+    department: "Development",
+    salary: "$100,000",
+    email: "john.doe@example.com",
+    phone: "123-456-7890",
+    startDate: "2020-01-15",
+    status: "Active",
+    status1: "Active",
+    status2: "Active",
+    status3: "Active",
+    status4: "Active",
+  },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 28,
+    occupation: "Software Engineer",
+    location: "New York",
+    department: "Development",
+    salary: "$100,000",
+    email: "john.doe@example.com",
+    phone: "123-456-7890",
+    startDate: "2020-01-15",
+    status: "Active",
+    status1: "Active",
+    status2: "Active",
+    status3: "Active",
+    status4: "Active",
+  },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 28,
+    occupation: "Software Engineer",
+    location: "New York",
+    department: "Development",
+    salary: "$100,000",
+    email: "john.doe@example.com",
+    phone: "123-456-7890",
+    startDate: "2020-01-15",
+    status: "Active",
+    status1: "Active",
+    status2: "Active",
+    status3: "Active",
+    status4: "Active",
+  },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 28,
+    occupation: "Software Engineer",
+    location: "New York",
+    department: "Development",
+    salary: "$100,000",
+    email: "john.doe@example.com",
+    phone: "123-456-7890",
+    startDate: "2020-01-15",
+    status: "Active",
+    status1: "Active",
+    status2: "Active",
+    status3: "Active",
+    status4: "Active",
+  },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 28,
+    occupation: "Software Engineer",
+    location: "New York",
+    department: "Development",
+    salary: "$100,000",
+    email: "john.doe@example.com",
+    phone: "123-456-7890",
+    startDate: "2020-01-15",
+    status: "Active",
+    status1: "Active",
+    status2: "Active",
+    status3: "Active",
+    status4: "Active",
+  },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 28,
+    occupation: "Software Engineer",
+    location: "New York",
+    department: "Development",
+    salary: "$100,000",
+    email: "john.doe@example.com",
+    phone: "123-456-7890",
+    startDate: "2020-01-15",
+    status: "Active",
+    status1: "Active",
+    status2: "Active",
+    status3: "Active",
+    status4: "Active",
+  },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 28,
+    occupation: "Software Engineer",
+    location: "New York",
+    department: "Development",
+    salary: "$100,000",
+    email: "john.doe@example.com",
+    phone: "123-456-7890",
+    startDate: "2020-01-15",
+    status: "Active",
+    status1: "Active",
+    status2: "Active",
+    status3: "Active",
+    status4: "Active",
+  },
+];
+
+// Column definitions
+const columns = [
+  { header: "Name", accessorKey: "name" },
+  { header: "Age", accessorKey: "age" },
+  { header: "Occupation", accessorKey: "occupation" },
+  { header: "Location", accessorKey: "location" },
+  { header: "Department", accessorKey: "department" },
+  { header: "Salary", accessorKey: "salary" },
+  { header: "Email", accessorKey: "email" },
+  { header: "Phone", accessorKey: "phone" },
+  { header: "Start Date", accessorKey: "startDate" },
+  { header: "Status", accessorKey: "status" },
+  { header: "Status1", accessorKey: "status1" },
+  { header: "Status2", accessorKey: "status2" },
+  { header: "Status3", accessorKey: "status3" },
+  { header: "Status34", accessorKey: "status4" },
+];
 export const Operations = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [tableDrawer, setTableDrawer] = useState(false);
+  const [treeCharModal, setTreeChartModal] = useState(false);
   const [modalValues, setModalValues] = useState({
     title: "",
     description: "",
@@ -65,6 +378,20 @@ export const Operations = () => {
           description: "modal desc",
         });
         break;
+      case "table":
+        setTableDrawer(!tableDrawer);
+        setModalValues({
+          title: "modal title",
+          description: "modal desc",
+        });
+        break;
+      case "tree":
+        setTreeChartModal(!treeCharModal);
+        setModalValues({
+          title: "modal title",
+          description: "modal desc",
+        });
+        break;
     }
   };
   const content = (
@@ -76,7 +403,7 @@ export const Operations = () => {
             <span>Kesintiye Ata</span>
           </div>
           <span className={`icon ${isDropdownOpen ? "open" : ""}`}>
-            <ChevronDownIcon />
+            <ChevronDownSvg />
           </span>
         </div>
         {isDropdownOpen && (
@@ -118,18 +445,22 @@ export const Operations = () => {
       <div
         className="menu-item"
         onClick={() => {
-          optionsHandler("notif");
+          optionsHandler("table");
         }}
       >
         <div className="menu-item-text">
-          {" "}
           <div className="menu-item-text-title">
             <CursurSwipeRightSvg />
             <span>Kesintiden Ayır</span>
           </div>
         </div>
       </div>
-      <div className="menu-item">
+      <div
+        className="menu-item"
+        onClick={() => {
+          optionsHandler("tree");
+        }}
+      >
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <EarthLocationSvg />
@@ -139,7 +470,6 @@ export const Operations = () => {
       </div>
       <div className="menu-item">
         <div className="menu-item-text">
-          {" "}
           <div className="menu-item-text-title">
             <DocumentSvg />
             <span>Bildirimi Detayına Git</span>
@@ -200,6 +530,16 @@ export const Operations = () => {
         }}
         isOpen={isDrawerOpen}
       />
+      <DrawerTable
+        title="Kesintiye Ata"
+        onClose={() => {
+          setTableDrawer(false);
+        }}
+        isOpen={tableDrawer}
+        data={data}
+        columns={columns}
+      />
+      <TreeChartModal isOpen={treeCharModal} setIsOpen={setTreeChartModal} />
     </>
   );
 };

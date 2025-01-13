@@ -1,15 +1,11 @@
-interface CheckSvgProps {
-  width?: string;
-  height?: string;
-  fill?: string;
-  stroke?: string;
-}
-export const CheckIcon = ({
+import { SvgProps } from "@/types/icons/types";
+
+export const CheckIconSvg = ({
   width = "20",
   height = "20",
   fill = "none",
   stroke = "#1570EF",
-}: CheckSvgProps) => {
+}: SvgProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

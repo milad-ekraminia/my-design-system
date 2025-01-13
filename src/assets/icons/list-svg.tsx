@@ -1,15 +1,10 @@
-import React from "react";
+import { SvgProps } from "@/types/icons/types";
 
-interface ListSvgProps {
-  width?: number;
-  height?: number;
-  fill?: string;
-}
-export const ListSvg: React.FC<ListSvgProps> = ({
-  width = 24,
-  height = 24,
+export const ListSvg = ({
+  width = '24',
+  height = '24',
   fill = "none",
-}) => {
+}:SvgProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

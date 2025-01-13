@@ -1,15 +1,11 @@
-import "./cardsWrapper.scss"
+import "./cards-wrapper.scss";
 
 interface CardsWrapperProps {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
-const CardsWrapper = ({children}: CardsWrapperProps) => {
-  return (
-    <div className='cards-wrapper'>
-      {children}
-    </div>
-  )
-}
+const CardsWrapper = ({ children }: CardsWrapperProps) => {
+  return <div className="cards-wrapper">{children}</div>;
+};
 
-export default CardsWrapper
+export default CardsWrapper;

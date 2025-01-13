@@ -1,6 +1,6 @@
 import { SvgProps } from "@/types/icons/types";
 
-export const BellIcon = ({
+export const BellSvg = ({
   width = "24",
   height = "24",
   fill = "none",

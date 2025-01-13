@@ -1,8 +1,11 @@
 import React from "react";
-import Drawer from "../../drawer/Drawer";
-import Tabs from "../../tabs/Tabs";
-import SelectInput from "../../select-input/SelectInput";
-import { Input } from "../../input/Input";
+
+import SelectInput from "../../select-input/select-input";
+import { Input } from "../../input/input";
+import { TableAlertSvg } from "@/assets/icons/table-alert-svg";
+import Drawer from "../../drawer/drawer";
+import Tabs from "../../tabs/tabs";
+
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -68,9 +71,49 @@ export const DrawerForms = ({ isOpen, onClose, title }: DrawerProps) => {
                 options={[]}
               />
               <Input label="CBS ID" placeholder="CBS ID girin" />
+              <div className="drawer-forms-cotainer__content-adres-dates">
+                <Input type="date" label="Başlangıç Tarihi" />
+                <Input type="date" label="Başlangıç Tarihi" />
+              </div>
+              <SelectInput
+                placeholder="Kesinti nedenini seçin"
+                label="Planlı Kesinti Nedeni"
+                setValue={() => {}}
+                options={[]}
+              />
+              <Input label="Açıklama" textarea={true} />
             </div>
           ) : (
-            <div className="drawer-forms-cotainer__content-omp"></div>
+            <div className="drawer-forms-cotainer__content-omp">
+              <Input label="OMP" />
+              <SelectInput
+                placeholder="Şikayet seçin"
+                label="Şikayet Türü"
+                setValue={() => {}}
+                options={[]}
+              />
+              <SelectInput
+                placeholder="Önem derecesi seçin"
+                label="Önem Derecesi"
+                setValue={() => {}}
+                options={[]}
+              />
+              <Input
+                label="Açıklama"
+                textarea={true}
+                placeholder="Metninizi giriniz."
+              />
+              <div className="info">
+                <div className="info__icon">
+                  <TableAlertSvg />
+                </div>
+                <div className="info__text">
+                  <span className="">Şebekenin Son Versiyonuna Göre;</span>
+                  <span className="">-‍Etkilenen Abone Sayısı: 490</span>
+                  <span className="">-Etkilenen Kofre Sayısı:120</span>
+                </div>
+              </div>
+            </div>
           )}
         </div>
       </div>

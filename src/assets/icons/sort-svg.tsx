@@ -1,15 +1,10 @@
-import React from "react";
+import { SvgProps } from "@/types/icons/types";
 
-interface SortSvgProps {
-  width?: number;
-  height?: number;
-  fill?: string;
-}
-export const SortSvg: React.FC<SortSvgProps> = ({
-  width = 11,
-  height = 18,
+export const SortSvg = ({
+  width = '11',
+  height = '18',
   fill = "",
-}) => {
+}:SvgProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

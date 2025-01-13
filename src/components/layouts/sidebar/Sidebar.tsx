@@ -2,7 +2,7 @@ import "./sidebar.scss";
 import logo from "@/assets/images/soms-log.png";
 import { useLocation } from "react-router-dom";
 import { SibdeBarDropdown } from "./sidebar-dropdown/sidebar-dropdown";
-import { ExpandIcon } from "@/assets/icons/finder-browser-svg";
+import { ExpandSvg } from "@/assets/icons/finder-browser-svg";
 import { useState } from "react";
 import { ItemsProps, NAV_ITEMS } from "@/helpers/data/nav-items";
 import { ChevronRightSvg } from "@/assets/icons/chevron-right-svg";
@@ -60,7 +60,7 @@ const Sidebar = () => {
           }`}
         >
           <button className="expand-button" onClick={toggleSidebar}>
-            <ExpandIcon />
+            <ExpandSvg />
           </button>
           {/* TODO:NEED INFORMATION ABOUT HOW WILL THE PROFILE PICTURE AND BADGE MANAGED */}
           <SibdeBarDropdown />

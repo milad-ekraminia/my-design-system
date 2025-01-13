@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import "./DropDownWrapper.scss";
+import "./drop-down-wrapper.scss";
 import { CloseSvg } from "@/assets/icons/close-svg";
 
 interface DropdownProps {

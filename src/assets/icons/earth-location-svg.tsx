@@ -1,14 +1,10 @@
-import React from "react";
-interface EarthLocationSvgProps {
-  width?: number;
-  height?: number;
-  fill?: string;
-}
-export const EarthLocationSvg: React.FC<EarthLocationSvgProps> = ({
-  width = 24,
-  height = 24,
+import { SvgProps } from "@/types/icons/types";
+
+export const EarthLocationSvg = ({
+  width = '24',
+  height = '24',
   fill = "none",
-}) => {
+}:SvgProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

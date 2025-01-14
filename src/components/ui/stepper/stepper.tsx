@@ -13,7 +13,12 @@ const Stepper: React.FC<StepperProps> = ({ steps, activeStep }) => {
         <div className="step" key={step.label}>
           <div className=""></div>
           <div className={`circle ${index <= activeStep ? "active" : ""}`}>
-            <span className="icon">{step.icon}</span>
+            <div className="circle-content">
+              <span className="icon">{step.icon}</span>
+            </div>
+            <div
+              className={`circle-border ${index <= activeStep ? "active" : ""}`}
+            ></div>
           </div>
           <span className="label">{step.label}</span>
         </div>

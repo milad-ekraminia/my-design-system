@@ -1,7 +1,7 @@
 @use "/src/assets/styles/mixins" as *;
 
 .stepper-container {
-  @include flex-center(space-around, center);
+  @include flex-center(space-between, center);
   padding: 20px 0;
   width: 800px;
   margin: auto;
@@ -50,29 +50,105 @@
       font-style: normal;
       font-weight: 700;
       line-height: 18.275px;
-      //   position: absolute;
-      //   top: 0;
-      //   left: 50%;
     }
     &:nth-child(odd) {
       .circle {
-        // &::after {
-        //   position: absolute;
-        //   content: "";
-        //   width: 100%;
-        //   height: 100%;
+        .circle-border {
+          position: absolute;
+          width: 190px;
+          height: 195px;
+          border: 19px solid transparent;
+          border-top-color: var(--gray-light-200);
+          border-right-color: var(--gray-light-200);
+          transform: rotate(-45deg);
+          border-radius: 50%;
+          &.active {
+            border-top-color: #175cd3;
+            border-right-color: #175cd3;
+          }
+        }
 
-        //   border-top: 5px solid red;
-        //   border-radius: 100%;
-        // }
+        &::after {
+          content: "";
+          position: absolute;
+          width: 20px;
+          height: 20px;
+          border-radius: 100%;
+          background-color: var(--gray-light-200);
+          right: -43px;
+          top: 40%;
+          z-index: 10;
+        }
+        &::before {
+          content: "";
+          position: absolute;
+          width: 19px;
+          height: 19px;
+          border-radius: 100%;
+          background-color: var(--gray-light-200);
+          left: -43px;
+          top: 40%;
+        }
+        &.active {
+          &::after {
+            background-color: #175cd3;
+          }
+          &::before {
+            background-color: #175cd3;
+          }
+        }
       }
     }
 
     &:nth-child(even) {
       flex-direction: column-reverse;
-      .label {
-        // bottom: 0;
-        // left: 50%;
+      .circle-border {
+        position: absolute;
+        width: 190px;
+        height: 184px;
+        border: 19px solid transparent;
+        border-bottom-color: var(--gray-light-200);
+        border-left-color: var(--gray-light-200);
+        transform: rotate(-45deg);
+        border-radius: 50%;
+        border-left-width: 19px;
+          &.active {
+            border-bottom-color: #175cd3;
+            border-left-color: #175cd3;
+          }
+      }
+      .circle {
+        // &::after {
+        //   content: "";
+        //   position: absolute;
+        //   width: 20px;
+        //   height: 20px;
+        //   border-radius: 100%;
+        //   background-color: black;
+        //   right: -26px;
+        //   top: 41%;
+        // }
+        // &::before {
+        //   content: "";
+        //   position: absolute;
+        //   width: 20px;
+        //   height: 20px;
+        //   border-radius: 100%;
+        //   background-color: black;
+        //   left: -26px;
+        //   top: 41%;
+        // }
+        // &::after {
+        //   content: "";
+        //   position: absolute;
+        //   width: 153px;
+        //   height: 158px;
+        //   //   border: 20px solid transparent;
+        //   border-bottom-color: black;
+        //   border-left-color: black;
+        //   transform: rotate(-45deg);
+        //   border-radius: 50%;
+        // }
       }
     }
   }

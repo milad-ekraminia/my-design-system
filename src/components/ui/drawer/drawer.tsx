@@ -19,24 +19,31 @@ const Drawer: React.FC<DrawerProps> = ({
   if (!isOpen) return null;
 
   return ReactDOM.createPortal(
-    <button className="sideBar-modal-overlay" onClick={onClose}>
-      <div className="sideBar-modal-content">
-        <div>
-          <div className="sideBar-modal-content-header">
-            <span className="sideBar-modal-content-header__title">{title}</span>
+    <>
+      <div className="sideBar-modal-overlay">
+        <div className="sideBar-modal-content">
+          <div>
+            <div className="sideBar-modal-content-header">
+              <span className="sideBar-modal-content-header__title">
+                {title}
+              </span>
+            </div>
+            <div className="sideBar-modal-content-body">{children}</div>
           </div>
-          <div className="sideBar-modal-content-body">{children}</div>
-        </div>
-        <div className="sideBar-modal-content-footer">
-          <Button variant="secondary" onClick={() => {}}>
-            İptal Et
-          </Button>
-          <Button variant="primary" onClick={() => {}}>
-            Kaydet
-          </Button>
+          <div className="sideBar-modal-content-footer">
+            <Button variant="secondary" onClick={() => {}}>
+              İptal Et
+            </Button>
+            <Button variant="primary" onClick={() => {}}>
+              Kaydet
+            </Button>
+          </div>
         </div>
       </div>
-    </button>,
+      {isOpen && (
+        <button onClick={onClose} className="drawer-outside-click"></button>
+      )}
+    </>,
     document.body
   );
 };

@@ -95,7 +95,7 @@
             width: 100%;
             @include flex-center(space-between, center);
             gap: 0;
-            min-height: 45px;
+            min-height: 40px;
             &-cell {
               background: none;
               padding: 0;

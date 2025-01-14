@@ -49,6 +49,7 @@ export const CardColumn = () => {
           totalPages={5}
           onPageChange={() => {}}
           hasCount={true}
+          isFullWidth={false}
         />
       </div>
     </div>

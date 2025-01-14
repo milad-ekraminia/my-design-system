@@ -13,6 +13,12 @@ import Card from "@/components/ui/card/card";
 import { Input } from "@/components/ui/input/Input";
 import Drawer from "@/components/ui/drawer/drawer";
 import SelectInput from "@/components/ui/select-input/select-input";
+import Stepper from "@/components/ui/stepper/stepper";
+import { BellSvg } from "@/assets/icons/bell-svg";
+import { EarthLocationSvg } from "@/assets/icons/earth-location-svg";
+import { DownloadSvg } from "@/assets/icons/download-svg";
+import { LightSvg } from "@/assets/icons/light-svg";
+import { NightSvg } from "@/assets/icons/night-svg";
 import Accordion from "@/components/ui/accordion/accordion";
 const Home = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -503,7 +509,14 @@ const Home = () => {
   ];
   const [showSideBarModal, setShowSideBarModal] = useState(false);
   const [activeTab, setActiveTab] = useState<string>("Test 1");
-
+  const activeStep = 2;
+  const steps = [
+    { icon: <BellSvg />, label: "Bildirim Detayları" },
+    { icon: <EarthLocationSvg />, label: "Kesinti Detayları" },
+    { icon: <DownloadSvg />, label: "Etkilenen Tesisatlar" },
+    { icon: <LightSvg />, label: "Raporlara Etkisi" },
+    { icon: <NightSvg />, label: "Mutabakat" },
+  ];
   return (
     <MainLayout title="Home">
       <CardsWrapper>
@@ -626,6 +639,20 @@ const Home = () => {
           label="test-label"
           placeholder="test placeholder"
         />
+      </div>
+      <div
+        style={{
+          padding: "5px",
+          width: "100%",
+          margin: "auto",
+          gridColumn: "span 12",
+          display: "flex",
+          flexDirection: "column",
+          gap: "10px",
+          alignItems: "center",
+        }}
+      >
+        <Stepper steps={steps} activeStep={activeStep} />
       </div>
     </MainLayout>
   );

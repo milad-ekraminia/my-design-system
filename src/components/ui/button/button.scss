@@ -1,5 +1,4 @@
 @use "/src/assets/styles/mixins" as *;
-
 .custom-button {
   @include flex-center(center, center);
   display: inline-flex;

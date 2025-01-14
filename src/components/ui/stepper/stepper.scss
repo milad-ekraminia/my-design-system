@@ -1,0 +1,53 @@
+.stepper-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #f5f7fa;
+  padding: 20px 0;
+
+  .step {
+    text-align: center;
+
+    .circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #e6e8eb;
+      margin-bottom: 10px;
+      position: relative;
+
+      &.active {
+        background-color: #007bff;
+        color: #fff;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 100%;
+        width: 50px;
+        height: 4px;
+        background-color: #d0d2d6;
+        transform: translateY(-50%);
+      }
+
+      // Remove the connector for the last step
+      &:last-child::after {
+        content: none;
+      }
+
+      .icon {
+        font-size: 24px;
+      }
+    }
+
+    .label {
+      font-size: 14px;
+      color: #6c757d;
+    }
+  }
+}

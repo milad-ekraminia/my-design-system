@@ -7,12 +7,12 @@ import Tabs from "@/components/ui/tabs/tabs";
 import MainLayout from "@/components/layouts/pages/main-layout";
 import { FileUploader } from "@/components/ui/file-uploader/file-uploader";
 import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";
-import Card from "@/components/ui/card/card";
-import SelectInput from "@/components/ui/select-input/select-input";
-import { Input } from "@/components/ui/input/Input";
-import Drawer from "@/components/ui/drawer/drawer";
 
 import "./home.scss";
+import Card from "@/components/ui/card/card";
+import { Input } from "@/components/ui/input/Input";
+import Drawer from "@/components/ui/drawer/drawer";
+import SelectInput from "@/components/ui/select-input/select-input";
 const Home = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -28,10 +28,6 @@ const Home = () => {
       setError("This field is required.");
     }
   };
-  const handleOpenModal = () => {
-    setIsModalOpen(true);
-  };
-
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
@@ -46,6 +42,125 @@ const Home = () => {
     setIsModalOpen(false);
   };
   const data = [
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
+    {
+      id: 1,
+      name: "John Doe",
+      age: 28,
+      occupation: "Software Engineer",
+      location: "New York",
+      department: "Development",
+      salary: "$100,000",
+      email: "john.doe@example.com",
+      phone: "123-456-7890",
+      startDate: "2020-01-15",
+      status: "Active",
+      status1: "Active",
+      status2: "Active",
+      status3: "Active",
+      status4: "Active",
+    },
     {
       id: 1,
       name: "John Doe",
@@ -386,7 +501,6 @@ const Home = () => {
     },
   ];
   const [showSideBarModal, setShowSideBarModal] = useState(false);
-  const [isTreeModalOpen, setIsTreeModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<string>("Test 1");
 
   return (

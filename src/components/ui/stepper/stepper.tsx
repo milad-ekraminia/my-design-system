@@ -11,7 +11,8 @@ const Stepper: React.FC<StepperProps> = ({ steps, activeStep }) => {
     <div className="stepper-container">
       {steps.map((step, index) => (
         <div className="step" key={step.label}>
-          <div className={`circle ${index === activeStep ? "active" : ""}`}>
+          <div className=""></div>
+          <div className={`circle ${index <= activeStep ? "active" : ""}`}>
             <span className="icon">{step.icon}</span>
           </div>
           <span className="label">{step.label}</span>

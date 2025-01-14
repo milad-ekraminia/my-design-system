@@ -534,7 +534,7 @@ const Home = () => {
         />
       </div>
       <div className="test-classes">
-        <Accordion />
+        <Accordion description="Test Description" title="Test Title" />
       </div>
       <div className="test-classes">
         <Tabs activeTab={activeTab} tabs={testTabs} onTabClick={setActiveTab} />

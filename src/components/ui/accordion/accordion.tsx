@@ -8,7 +8,11 @@ interface DetalisTitlesTypes {
   value: string;
   id: number;
 }
-const Accordion = ({}) => {
+interface AccordionProps {
+  title: string;
+  description: string;
+}
+const Accordion = ({ title, description }: AccordionProps) => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const toggleAccordion = () => {
     setIsExpanded((prev) => !prev);
@@ -23,8 +27,8 @@ const Accordion = ({}) => {
     <button onClick={() => console.log("first")} className="accordion">
       <div className="header">
         <div className="label">
-          <h3 className="title">Title:</h3>
-          <p className="description">Description</p>
+          <h3 className="title">{title}:</h3>
+          <p className="description">{description}</p>
         </div>
         <button
           onClick={toggleAccordion}

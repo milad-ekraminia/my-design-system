@@ -10,11 +10,11 @@ const routes: RouteObject[] = [
     element: <Home />,
   },
   {
-    path: "/bildirim",
+    path: "/bildirimler",
     element: <Bildirim />,
   },
   {
-    path: "/kesinti",
+    path: "/kesintiler",
     element: <Kesinti />,
   },
   {

@@ -13,6 +13,7 @@ import Card from "@/components/ui/card/card";
 import { Input } from "@/components/ui/input/Input";
 import Drawer from "@/components/ui/drawer/drawer";
 import SelectInput from "@/components/ui/select-input/select-input";
+import Accordion from "@/components/ui/accordion/accordion";
 const Home = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -531,6 +532,9 @@ const Home = () => {
           setValue={() => {}}
           options={selectOptions}
         />
+      </div>
+      <div className="test-classes">
+        <Accordion description="Test Description" title="Test Title" />
       </div>
       <div className="test-classes">
         <Tabs activeTab={activeTab} tabs={testTabs} onTabClick={setActiveTab} />

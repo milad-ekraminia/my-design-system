@@ -8,6 +8,7 @@
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: var(--spacing-lg);
+
   .pagination-wrapper {
     grid-column: span 11;
     @include flex-center(space-between, flex-start);
@@ -54,6 +55,21 @@
         border: 1px solid #ccc;
         border-radius: var(--radius-xs);
         font-size: var(--font-size-text-sm);
+      }
+    }
+  }
+  &-minified-pagination {
+    @include flex-center(space-between, center);
+    flex-direction: row-reverse;
+    .pagination-wrapper {
+      @include flex-center(flex-end, center);
+      gap: var(--spacing-md);
+      .page-numbers {
+        color: var(--fg-secondary-700);
+        font-size: var(--font-size-text-sm);
+        font-style: normal;
+        font-weight: 400;
+        line-height: var(--line-height-text-sm);
       }
     }
   }

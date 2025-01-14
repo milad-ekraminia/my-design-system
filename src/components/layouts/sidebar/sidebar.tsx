@@ -32,17 +32,11 @@ const Sidebar = () => {
                   ])}
                   key={id}
                 >
-                  <Link to={route} className={isExpanded ? "nav-button" : ""}>
+                  <Link to={route} className={isExpanded ? "nav-link" : ""}>
                     <span>
                       <Icon {...(pathname === route ? activeProps : {})} />
                     </span>
-                    {isExpanded && (
-                      <h2
-                        className={"title"}
-                      >
-                        {title}
-                      </h2>
-                    )}
+                    {isExpanded && <h2 className={"title"}>{title}</h2>}
                   </Link>
                 </li>
               );

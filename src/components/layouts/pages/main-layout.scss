@@ -12,7 +12,7 @@
     justify-content: start;
     align-items: center;
     .main-container {
-      height: 100%;
+      height: calc(100dvh - 44px);
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       width: 100%;

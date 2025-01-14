@@ -9,24 +9,15 @@ import { ITableProps } from "@/types/components/ui/table";
 import TableHeader from "./table-head/table-head";
 import TableRow from "./table-row/table-row";
 import "./table.scss";
-import { DownloadSvg } from "@/assets/icons/download-svg";
-import { SettingSvg } from "@/assets/icons/setting-svg";
-import { DropdownWrapper } from "@/components/ui/dropdown-wrapper/drop-down-wrapper";
-import { SearchSvg } from "@/assets/icons/search-svg";
-import { Checkbox } from "@/components/ui/check-box/check-box";
-import { Operations } from "./operations/operations";
-import { Button } from "@/components/ui/button/button";
 import Pagination from "@/components/ui/pagination/Pagination";
-import { Input } from "@/components/ui/input/Input";
 
 const Table = <T,>({
-  title,
   isLoading,
   data,
   columns,
   renderLoading,
   maxHeight,
-  showButtons = true,
+  headerChildren,
 }: ITableProps<T>) => {
   const [currentPage, setCurrentPage] = useState(1);
   const totalPages = 10;
@@ -61,38 +52,11 @@ const Table = <T,>({
     setCurrentPage(page);
   };
   // todo if the dropdown is same in whole project move to component
-  const searchContent = (
-    <div className="disa-aktar">
-      <div className="second-element"></div>
-      <Input leftIcon={<SearchSvg />} placeholder="Arama" />
-      <div className="disa-aktar__list">
-        <div className="disa-aktar__list-item">
-          <Checkbox checked={false} onChange={() => {}} />
-          <span>Tümünü Seç</span>
-        </div>
-        <div className="disa-aktar__list-item">
-          <Checkbox checked={false} onChange={() => {}} />
-          <span>Tümünü Seç</span>
-        </div>
-        <div className="disa-aktar__list-item">
-          <Checkbox checked={false} onChange={() => {}} />
-          <span>Tümünü Seç</span>
-        </div>
-        <div className="disa-aktar__list-item">
-          <Checkbox checked={false} onChange={() => {}} />
-          <span>Tümünü Seç</span>
-        </div>
-        <div className="disa-aktar__list-item">
-          <Checkbox checked={false} onChange={() => {}} />
-          <span>Tümünü Seç</span>
-        </div>
-      </div>
-    </div>
-  );
 
   return (
     <div className="table-wrapper">
-      <div className="table-wrapper__header">
+      {headerChildren}
+      {/* <div className="table-wrapper__header">
         <span className="table-wrapper__header-title">{title}</span>
         {showButtons && (
           <div className="table-wrapper__header-actions">
@@ -118,7 +82,7 @@ const Table = <T,>({
             </DropdownWrapper>
           </div>
         )}
-      </div>
+      </div> */}
       <div
         ref={tableContainerRef}
         className={`table-container`}

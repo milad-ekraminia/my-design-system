@@ -2,12 +2,16 @@ import { memo } from "react";
 import "./pagination.scss";
 import { Button } from "@/components/ui/button/button";
 import SelectInput from "@/components/ui/select-input/select-input";
+import { getClassNames } from "@/helpers/get-class-names";
+import { ArrowRightSvg } from "@/assets/icons/arrow-right-svg";
+import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
 
 type PaginationProps = {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
   hasCount?: boolean;
+  isFullWidth?: boolean;
 };
 
 const MemoPagination = ({
@@ -15,6 +19,7 @@ const MemoPagination = ({
   totalPages,
   onPageChange,
   hasCount = false,
+  isFullWidth = true,
 }: PaginationProps) => {
   const getPageNumbers = () => {
     const pageNumbers: (number | string)[] = [];
@@ -73,38 +78,52 @@ const MemoPagination = ({
     },
   ];
   return (
-    <div className="pagination-container">
+    <div
+      className={getClassNames("pagination-container", [
+        [isFullWidth === false, "minified-pagination"],
+      ])}
+    >
       <div className="pagination-wrapper">
         <Button
           variant="secondary"
           disabled={currentPage === 0}
           onClick={() => handlePageChange(currentPage - 1)}
         >
-          <span>Geri</span>
+          {isFullWidth ? <span>Geri</span> : <ArrowLeftSvg />}
         </Button>
-        <div className="page-numbers">
-          {getPageNumbers().map((page, index) => (
-            <button
-              key={index}
-              className={`page-number ${
-                typeof page === "number" && page - 1 === currentPage
-                  ? "active"
-                  : "hover"
-              }`}
-              onClick={() =>
-                handlePageChange(typeof page === "number" ? page - 1 : page)
-              }
-            >
-              {page}
-            </button>
-          ))}
-        </div>
+        {isFullWidth && (
+          <div className="page-numbers">
+            {getPageNumbers().map((page, index) => (
+              <button
+                key={index}
+                className={`page-number ${
+                  typeof page === "number" && page - 1 === currentPage
+                    ? "active"
+                    : "hover"
+                }`}
+                onClick={() =>
+                  handlePageChange(typeof page === "number" ? page - 1 : page)
+                }
+              >
+                {page}
+              </button>
+            ))}
+          </div>
+        )}
+        {!isFullWidth && (
+          <div className="page-numbers">
+            <span className="">
+              sayfa {currentPage} - {totalPages}
+            </span>
+          </div>
+        )}
+
         <Button
           variant="secondary"
           disabled={currentPage === totalPages - 1}
           onClick={() => handlePageChange(currentPage + 1)}
         >
-          <span className="">ileri</span>
+          {isFullWidth ? <span className="">ileri</span> : <ArrowRightSvg />}
         </Button>
       </div>
       {hasCount && (

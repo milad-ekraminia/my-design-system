@@ -61,7 +61,6 @@ const TableRowMemo = <T,>({
               onClick={row.getToggleExpandedHandler()}
               key={cell.id}
               style={{
-                display: "flex",
                 width: cell?.column.getSize(),
               }}
               ref={(el) => {

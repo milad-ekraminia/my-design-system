@@ -64,9 +64,9 @@
           gap: 48px;
           th {
             @include flex-center(flex-start, center);
-            align-items: center;
             gap: var(--spacing-xs);
             position: relative;
+            color: var(--text-tertiary-600);
           }
         }
       }
@@ -96,20 +96,17 @@
             @include flex-center(space-between, center);
             gap: 0;
             min-height: 45px;
-            button {
+            &-cell {
               background: none;
               padding: 0;
+              color: var(--text-tertiary-600);
+              @include flex-center(flex-start, flex-start);
 
-              &-cell {
-                @include flex-center(flex-start, flex-start);
-                text-align: center;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-                overflow: hidden;
-                width: 100%;
-                &:hover {
-                  cursor: pointer;
-                }
+              text-overflow: ellipsis;
+              white-space: nowrap;
+              overflow: hidden;
+              &:hover {
+                cursor: pointer;
               }
             }
           }

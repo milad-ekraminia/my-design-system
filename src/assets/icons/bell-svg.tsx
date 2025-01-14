@@ -4,7 +4,7 @@ export const BellSvg = ({
   width = "24",
   height = "24",
   fill = "none",
-  stroke = "#344054",
+  stroke = "#98A2B3",
 }: SvgProps) => {
   return (
     <svg

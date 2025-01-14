@@ -1,10 +1,6 @@
 import { SvgProps } from "@/types/icons/types";
-import { BuildingSvg } from "@/assets/icons/building-svg";
 import { FilesSvg } from "@/assets/icons/files-svg";
 import { InterfaceSvg } from "@/assets/icons/interface-svg";
-import { OfficeSvg } from "@/assets/icons/office-svg";
-import { ServersSvg } from "@/assets/icons/servers-svg";
-import { ServiceSvg } from "@/assets/icons/service-svg";
 import { BellSvg } from "@/assets/icons/bell-svg";
 import { NetworkSvg } from "@/assets/icons/network-svg";
 import { MapSvg } from "@/assets/icons/map-svg";

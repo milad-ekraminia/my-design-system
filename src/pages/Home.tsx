@@ -19,6 +19,7 @@ import { EarthLocationSvg } from "@/assets/icons/earth-location-svg";
 import { DownloadSvg } from "@/assets/icons/download-svg";
 import { LightSvg } from "@/assets/icons/light-svg";
 import { NightSvg } from "@/assets/icons/night-svg";
+import Accordion from "@/components/ui/accordion/accordion";
 const Home = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -544,6 +545,9 @@ const Home = () => {
           setValue={() => {}}
           options={selectOptions}
         />
+      </div>
+      <div className="test-classes">
+        <Accordion description="Test Description" title="Test Title" />
       </div>
       <div className="test-classes">
         <Tabs activeTab={activeTab} tabs={testTabs} onTabClick={setActiveTab} />

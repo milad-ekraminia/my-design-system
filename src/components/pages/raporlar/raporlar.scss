@@ -18,11 +18,14 @@
   .raporlar-header {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
+    @include flex-center(space-between, center);
     & div {
-      grid-column: span 6;
-      @include flex-center(flex-end, center);
+      @include flex-center(space-between, center);
+      width: 368px;
       gap: 14px;
+      .custom-button {
+        width: 100%;
+      }
     }
   }
 }

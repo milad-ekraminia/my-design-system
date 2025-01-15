@@ -14,9 +14,9 @@
     position: relative;
     @include flex-center(flex-start, center);
     width: 100%;
-    background-color: var(--base-white);
 
     .input {
+      background-color: var(--base-white);
       border: 1px solid var(--gray-light-300);
       border-radius: var(--spacing-md);
       width: 100%;

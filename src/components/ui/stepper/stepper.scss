@@ -23,7 +23,6 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-bottom: 10px;
       position: relative;
       border: 2.437px solid var(--base-white);
       background: var(--base-white);
@@ -33,6 +32,9 @@
       &.active {
         background-color: var(--bg-brand-solid-hover);
         color: var(--brand-50);
+        border: 2.437px solid var(--brand-800);
+        box-shadow: 2.437px 3.046px 12.183px 0.609px rgba(62, 133, 233, 0.5),
+          7.31px 1.218px 17.056px 0px rgba(0, 0, 0, 0.12) inset;
       }
 
       &:last-child::after {
@@ -41,6 +43,7 @@
 
       .icon {
         font-size: 24px;
+        color: white;
       }
     }
     .label {
@@ -55,7 +58,7 @@
       .circle {
         .circle-border {
           position: absolute;
-          width: 190px;
+          width: 195px;
           height: 195px;
           border: 19px solid transparent;
           border-top-color: var(--gray-light-200);
@@ -71,11 +74,11 @@
         &::after {
           content: "";
           position: absolute;
-          width: 20px;
-          height: 20px;
+          width: 19px;
+          height: 19px;
           border-radius: 100%;
           background-color: var(--gray-light-200);
-          right: -43px;
+          right: -44px;
           top: 40%;
           z-index: 10;
         }
@@ -86,15 +89,18 @@
           height: 19px;
           border-radius: 100%;
           background-color: var(--gray-light-200);
-          left: -43px;
+          left: -44px;
           top: 40%;
+          z-index: 10;
         }
         &.active {
           &::after {
             background-color: #175cd3;
+            z-index: 9;
           }
           &::before {
             background-color: #175cd3;
+            z-index: 9;
           }
         }
       }
@@ -104,18 +110,18 @@
       flex-direction: column-reverse;
       .circle-border {
         position: absolute;
-        width: 190px;
-        height: 184px;
+        width: 189px;
+        height: 181px;
         border: 19px solid transparent;
         border-bottom-color: var(--gray-light-200);
         border-left-color: var(--gray-light-200);
         transform: rotate(-45deg);
         border-radius: 50%;
         border-left-width: 19px;
-          &.active {
-            border-bottom-color: #175cd3;
-            border-left-color: #175cd3;
-          }
+        &.active {
+          border-bottom-color: #175cd3;
+          border-left-color: #175cd3;
+        }
       }
       .circle {
         // &::after {

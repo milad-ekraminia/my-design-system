@@ -1,7 +1,7 @@
 import { DownloadSvg } from "@/assets/icons/download-svg";
 import { SearchSvg } from "@/assets/icons/search-svg";
 import { SettingSvg } from "@/assets/icons/setting-svg";
-import MainLayout from "@/components/layouts/pages/main-layout";
+import MainLayout from "@/components/layouts/page-layout/main-layout";
 import { Button } from "@/components/ui/button/button";
 import Card from "@/components/ui/card/card";
 import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";

@@ -8,6 +8,21 @@
   transition: background-color 0.3s;
   height: 40px;
   gap: var(--space-2);
+  // TODO: MILAD CONSIDER CHECKING THIS CLASS
+  &.button-full {
+    border: 1px solid;
+    border-image-source: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-color: var(--brand-600);
+    color: var(--base-white);
+    width: 100%;
+    font-weight: 600;
+    font-size: var(--font-size-text-md);
+    line-height: var(--line-height-text-md);
+  }
   &.button-secondary {
     border: 1px solid var(--gray-light-300);
     background: var(--base-white);

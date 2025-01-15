@@ -382,24 +382,25 @@ const Kesinti = () => {
     <MainLayout title="Kesinti">
       <CardsWrapper>
         <Card
-          title="Aktif Bildirim Sayısı"
+          title="Devam Eden Plansız Kesinti Sayısı"
           count={360}
           percent="5%"
-          periodicCount={250}
+          periodicCount={300}
         />
         <Card
-          title="Aktif Bildirim Sayısı"
-          count={360}
-          percent="5%"
-          periodicCount={250}
+          title="Devam Eden Planlı Kesinti Sayısı"
+          count={12}
+          percent="10%"
+          periodicCount={5}
         />
         <Card
-          title="Aktif Bildirim Sayısı"
-          count={360}
-          percent="5%"
-          periodicCount={250}
+          title="Enerjilendirilen Kesinti Sayısı"
+          count={120}
+          percent="10%"
+          periodicCount={130}
         />
       </CardsWrapper>
+      {/* TODO: CONSIDER REFACTORING TABLE STYLES TO FIT PREVENT ITS OVERFLOW WITH NEW MAIN LAYOUT CHANGES 14JAN */}
       <div style={{ gridColumn: "span 12" }} className="">
         <Table
           data={data}

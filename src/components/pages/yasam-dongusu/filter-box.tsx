@@ -11,6 +11,10 @@ interface kesintiMockDataType {
   kesintiStartDate: string;
   kesintiEndDate: string;
 }
+
+interface FilterBoxProps {
+  setActiveStep: (index: number) => void;
+}
 const kesintiMockData: kesintiMockDataType[] = [
   {
     kesintiNumber: 16744,
@@ -66,7 +70,7 @@ const selectOptions = [
     id: 3,
   },
 ];
-const FilterBox = () => {
+const FilterBox = ({ setActiveStep }: FilterBoxProps) => {
   return (
     <CardColumnWrapper
       title="Rapor Geçmişi"
@@ -75,15 +79,18 @@ const FilterBox = () => {
       onPageChange={() => {}}
     >
       <div className="kesinti-search-box">
-        <SelectInput label="Filtre Seçenekleri" setValue={() => {}} options={selectOptions} placeholder="Kesinti Numarasıyla Ara"  />
+        <SelectInput
+          label="Filtre Seçenekleri"
+          setValue={() => {}}
+          options={selectOptions}
+          placeholder="Kesinti Numarasıyla Ara"
+        />
         <Input label="Kesinti ID" />
-        <Button variant="full">
-            Ara
-        </Button>
+        <Button variant="full">Ara</Button>
       </div>
 
       {kesintiMockData.map((item: kesintiMockDataType) => {
-        return <Accordion data={item} />;
+        return <Accordion setActiveStep={setActiveStep} key={item.kesintiNumber} data={item} />;
       })}
     </CardColumnWrapper>
   );

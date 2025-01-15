@@ -1,4 +1,5 @@
 export interface ITableProps<T> {
+  // todo will add type based on api
   columns: any[];
   data: T[];
   className?: string;

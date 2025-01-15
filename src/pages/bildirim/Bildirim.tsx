@@ -377,7 +377,7 @@ const Bildirim = () => {
     []
   );
   return (
-    <MainLayout title="Bildirim">
+    <MainLayout title="Bildirim" hasNotification={false}>
       <CardsWrapper>
         <Card
           title="Aktif Bildirim Sayısı"

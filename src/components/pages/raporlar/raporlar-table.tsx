@@ -115,7 +115,7 @@ export const RaporlarTable = () => {
           <Button variant="secondary">
             <span className="">E-Mail Gönder</span>
           </Button>
-          <Button variant="primary" >İndir</Button>
+          <Button variant="primary">İndir</Button>
         </div>
       </div>
       <Table

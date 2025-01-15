@@ -6,12 +6,14 @@ interface StepperProps {
   steps: { icon: React.ReactNode; label: string }[];
   activeStep?: number;
   status?: "active" | "completed" | "inactive";
+  onClick: (index: number) => void;
 }
 
 const Stepper: React.FC<StepperProps> = ({
   steps,
   activeStep = -1,
   status = "completed",
+  onClick,
 }) => {
   return (
     <div
@@ -22,7 +24,11 @@ const Stepper: React.FC<StepperProps> = ({
       ])}
     >
       {steps.map((step, index) => (
-        <div className="step" key={step.label}>
+        <button
+          className="step"
+          key={step.label}
+          onClick={() => onClick(index)}
+        >
           <div className=""></div>
           <div
             className={`circle ${index <= activeStep ? "active" : ""} ${
@@ -36,8 +42,12 @@ const Stepper: React.FC<StepperProps> = ({
               className={`circle-border ${index <= activeStep ? "active" : ""}`}
             ></div>
           </div>
-          <span className="label">{step.label}</span>
-        </div>
+          <span
+            className={`label ${index == activeStep ? "label-active" : ""}`}
+          >
+            {step.label}
+          </span>
+        </button>
       ))}
     </div>
   );

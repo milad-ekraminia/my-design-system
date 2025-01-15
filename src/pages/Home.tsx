@@ -14,12 +14,13 @@ import { Input } from "@/components/ui/input/Input";
 import Drawer from "@/components/ui/drawer/drawer";
 import SelectInput from "@/components/ui/select-input/select-input";
 import Stepper from "@/components/ui/stepper/stepper";
-import { BellSvg } from "@/assets/icons/bell-svg";
-import { EarthLocationSvg } from "@/assets/icons/earth-location-svg";
-import { DownloadSvg } from "@/assets/icons/download-svg";
-import { LightSvg } from "@/assets/icons/light-svg";
-import { NightSvg } from "@/assets/icons/night-svg";
+
 import Accordion from "@/components/ui/accordion/accordion";
+import { BellRingingSvg } from "@/assets/icons/bell-ringing-svg";
+import { DatabaseSvg } from "@/assets/icons/database-svg";
+import { StackedServersSvg } from "@/assets/icons/stacked-servers-svg";
+import { TasklistAnalyticsSvg } from "@/assets/icons/tasklist-analytics-svg";
+import { LineChartSvg } from "@/assets/icons/line-chart-svg";
 const Home = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -510,12 +511,13 @@ const Home = () => {
   const [showSideBarModal, setShowSideBarModal] = useState(false);
   const [activeTab, setActiveTab] = useState<string>("Test 1");
   const steps = [
-    { icon: <BellSvg />, label: "Bildirim Detayları" },
-    { icon: <EarthLocationSvg />, label: "Kesinti Detayları" },
-    { icon: <DownloadSvg />, label: "Etkilenen Tesisatlar" },
-    { icon: <LightSvg />, label: "Raporlara Etkisi" },
-    { icon: <NightSvg />, label: "Mutabakat" },
+    { icon: <BellRingingSvg />, label: "Bildirim Detayları" },
+    { icon: <DatabaseSvg />, label: "Kesinti Detayları" },
+    { icon: <StackedServersSvg />, label: "Etkilenen Tesisatlar" },
+    { icon: <TasklistAnalyticsSvg />, label: "Raporlara Etkisi" },
+    { icon: <LineChartSvg />, label: "Mutabakat" },
   ];
+  const [activeStep, setActiveStep] = useState<number>();
   return (
     <MainLayout title="Home">
       <CardsWrapper>
@@ -651,7 +653,12 @@ const Home = () => {
           alignItems: "center",
         }}
       >
-        <Stepper steps={steps} status="completed" />
+        <Stepper
+          steps={steps}
+          status="active"
+          activeStep={activeStep}
+          onClick={(index) => setActiveStep(index)}
+        />
       </div>
     </MainLayout>
   );

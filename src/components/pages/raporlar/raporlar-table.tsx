@@ -1,4 +1,8 @@
-import React, { useCallback } from "react";
+import { AddCalenderSvg } from "@/assets/icons/add-calender-svg";
+import { Button } from "@/components/ui/button/button";
+import SelectInput from "@/components/ui/select-input/select-input";
+import Table from "@/components/ui/Table/table";
+import { useCallback } from "react";
 const data = [
   {
     id: 1,
@@ -68,39 +72,53 @@ const columns = [
   { header: "Status3", accessorKey: "status3" },
   { header: "Status34", accessorKey: "status4" },
 ];
+const selectOptions = [
+  {
+    displayName: "Test 1",
+    value: 1,
+    id: 1,
+  },
+  {
+    displayName: "Test 2",
+    value: 2,
+    id: 2,
+  },
+  {
+    displayName: "Test 3",
+    value: 3,
+    id: 3,
+  },
+];
 export const RaporlarTable = () => {
-  //   const tableHeader = useCallback(
-  //     () => (
-  //       <div className="table-wrapper__header">
-  //         <span className="table-wrapper__header-title">Bildirimlar listesi</span>
-
-  //         <div className="table-wrapper__header-actions">
-  //           <Operations />
-  //           <Button onClick={() => {}} leftIcon={<DownloadSvg />}>
-  //             <span className="">Dışa Aktar</span>
-  //           </Button>
-  //           <DropdownWrapper
-  //             title="Listelenecek Sütunlar"
-  //             toggleBtn={<Button leftIcon={<SettingSvg />} variant="secondary" />}
-  //             closeButton={true}
-  //             leftOffset="-250px"
-  //             bottomButtons={
-  //               <div>
-  //                 <Button variant="primary">Filtre</Button>
-  //                 <Button variant="secondary">Sil</Button>
-  //               </div>
-  //             }
-  //           >
-  //             {searchContent}
-  //           </DropdownWrapper>
-  //         </div>
-  //       </div>
-  //     ),
-  //     []
-  //   );
+  const tableHeader = useCallback(
+    () => (
+      <div className="table-wrapper__header">
+        <span className="table-wrapper__header-title">Rapor Önizleme</span>
+      </div>
+    ),
+    []
+  );
   return (
     <div className="raporlar-table-wrapper">
-      {/* <Table
+      <div className="raporlar-header">
+        <div className="">
+          <SelectInput
+            setValue={() => {}}
+            options={selectOptions}
+            placeholder="Tablo-1"
+          />
+          <Button variant="secondary" leftIcon={<AddCalenderSvg />}>
+            <span className="">Tarih Seçiniz</span>
+          </Button>
+        </div>
+        <div className="">
+          <Button variant="secondary">
+            <span className="">E-Mail Gönder</span>
+          </Button>
+          <Button variant="primary" >İndir</Button>
+        </div>
+      </div>
+      <Table
         data={data}
         columns={columns}
         rowBgColor="bg-light"
@@ -112,7 +130,7 @@ export const RaporlarTable = () => {
         renderLoading={() => <div>Loading...</div>}
         maxHeight="400px"
         headerChildren={tableHeader()}
-      /> */}
+      />
     </div>
   );
 };

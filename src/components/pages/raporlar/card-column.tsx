@@ -3,12 +3,14 @@ import "./raporlar.scss";
 import { CardColumnWrapper } from "@/components/ui/card-column-wrapper/card-column-wrapper";
 export const CardColumn = () => {
   return (
+    <div className="raporlar-card-column">
+
     <CardColumnWrapper
       title="Rapor Geçmişi"
       currentPage={1}
       totalPages={10}
       onPageChange={() => {}}
-    >
+      >
       <>
         {[1, 2, 3, 4].map((item) => (
           <div className="card-column__list-item" key={item}>
@@ -38,5 +40,6 @@ export const CardColumn = () => {
         ))}
       </>
     </CardColumnWrapper>
+        </div>
   );
 };

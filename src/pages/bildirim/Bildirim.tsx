@@ -311,9 +311,9 @@ const columns = [
   { header: "Status3", accessorKey: "status3" },
   { header: "Status34", accessorKey: "status4" },
 ];
-const Bildirim = () => {
+const Bildirim = () => {``
   return (
-    <MainLayout title="Kesinti">
+    <MainLayout title="Bildirim">
       <CardsWrapper>
         <Card
           title="Aktif Bildirim Sayısı"

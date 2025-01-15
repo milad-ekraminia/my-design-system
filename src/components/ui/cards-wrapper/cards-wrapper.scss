@@ -1,8 +1,12 @@
 @use "/src/assets/styles/mixins" as *;
+
 .cards-wrapper {
   grid-column: span 12;
   @include flex-center(flex-start, center);
   align-self: stretch;
   gap: var(--spacing-xl);
   height: 150px;
+  // @include respond-to("lg") {
+  //   flex-direction: column;
+  // }
 }

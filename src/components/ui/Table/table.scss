@@ -11,7 +11,7 @@
   &-borderless {
     border: none;
     .table-container {
-      border-radius: var(--radius-xl) ;
+      border-radius: var(--radius-xl);
     }
   }
   &__header {
@@ -270,6 +270,11 @@
         max-width: unset;
         min-width: unset;
       }
+    }
+  }
+  .dropdown-container {
+    .dropdown-body {
+      overflow: unset;
     }
   }
 }

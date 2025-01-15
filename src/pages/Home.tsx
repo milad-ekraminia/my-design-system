@@ -4,7 +4,7 @@ import { CloseSvg } from "@/assets/icons/close-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import Table from "@/components/ui/Table/table";
 import Tabs from "@/components/ui/tabs/tabs";
-import MainLayout from "@/components/layouts/pages/main-layout";
+import MainLayout from "@/components/layouts/page-layout/main-layout";
 import { FileUploader } from "@/components/ui/file-uploader/file-uploader";
 import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";
 
@@ -509,7 +509,6 @@ const Home = () => {
   ];
   const [showSideBarModal, setShowSideBarModal] = useState(false);
   const [activeTab, setActiveTab] = useState<string>("Test 1");
-  const activeStep = 2;
   const steps = [
     { icon: <BellSvg />, label: "Bildirim Detayları" },
     { icon: <EarthLocationSvg />, label: "Kesinti Detayları" },
@@ -652,7 +651,7 @@ const Home = () => {
           alignItems: "center",
         }}
       >
-        <Stepper steps={steps} activeStep={activeStep} />
+        <Stepper steps={steps} status="completed" />
       </div>
     </MainLayout>
   );

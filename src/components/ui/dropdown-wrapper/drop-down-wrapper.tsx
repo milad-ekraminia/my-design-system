@@ -76,7 +76,10 @@ export const DropdownWrapper: React.FC<DropdownProps> = ({
               )}
             </div>
           )}
-          <div className="dropdown-body">{children}</div>
+
+          <div className="dropdown-body" style={{ position: "relative" }}>
+            {children}
+          </div>
           {bottomButtons && (
             <div className="dropdown-bottom-buttons">{bottomButtons}</div>
           )}

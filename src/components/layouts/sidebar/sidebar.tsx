@@ -36,7 +36,15 @@ const Sidebar = () => {
                     <span>
                       <Icon {...(pathname === route ? activeProps : {})} />
                     </span>
-                    {isExpanded && <h2 className={"title"}>{title}</h2>}
+                    {isExpanded && (
+                      <h2
+                        className={getClassNames("title", [
+                          [pathname === route, "active"],
+                        ])}
+                      >
+                        {title}
+                      </h2>
+                    )}
                   </Link>
                 </li>
               );

@@ -1,4 +1,4 @@
-import MainLayout from "@/components/layouts/pages/main-layout";
+import MainLayout from "@/components/layouts/page-layout/main-layout";
 import { CardColumn } from "@/components/pages/reporlar/card-column";
 
 export const Raporlar = () => {

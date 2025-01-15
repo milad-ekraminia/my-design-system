@@ -44,7 +44,7 @@
       align-self: stretch;
       &-expanded {
         align-items: start;
-        gap: var(--spacing-xs);
+        // gap: var(--spacing-xs);
       }
       .navigation-item {
         @include flex-center(center, center);
@@ -68,20 +68,17 @@
           justify-content: start;
           gap: var(--spacing-lg);
           width: 100%;
-
-          span {
-            @include flex-center(center, center);
-            width: 18px;
-            height: 18px;
-          }
         }
 
         .title {
-          color: var(--text-secondary-hover);
+          color: var(--text-tertiary-600);
           font-size: var(--font-size-text-md);
           font-weight: 600;
           line-height: var(--line-height-text-md);
           white-space: nowrap;
+          &-active {
+            color: var(--fg-brand-primary-600);
+          }
         }
       }
     }

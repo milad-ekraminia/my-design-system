@@ -6,15 +6,16 @@ import "./main-layout.scss";
 interface MainLayoutProps {
   children: React.ReactNode;
   title: string;
+  hasNotification?: boolean;
 }
 
-const MainLayout = ({ children, title }: MainLayoutProps) => {
+const MainLayout = ({ children, title, hasNotification }: MainLayoutProps) => {
   return (
     <div className="layout-container">
       <Sidebar />
       <div className="layout-content">
         <main className="layout-main">
-          <PagesHeader title={title} />
+          <PagesHeader title={title} hasNotification={hasNotification} />
           {children}
         </main>
         <Footer />

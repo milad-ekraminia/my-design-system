@@ -272,4 +272,9 @@
       }
     }
   }
+  .dropdown-container {
+    .dropdown-body {
+      overflow: unset;
+    }
+  }
 }

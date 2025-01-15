@@ -1,7 +1,7 @@
 import { SvgProps } from "@/types/icons/types";
 
 export const FilesSvg = ({
-  width = "18",
+  width = "24",
   height = "20",
   fill = "none",
   stroke = "#98A2B3",

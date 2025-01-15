@@ -1,10 +1,15 @@
 import { Notification } from "./notification/notification";
 import "./pages-header.scss";
-const PagesHeader = ({ title }: { title: string }) => {
+
+interface PagesHeaderProps {
+  title: string;
+  hasNotification?: boolean;
+}
+const PagesHeader = ({ title, hasNotification = true }: PagesHeaderProps) => {
   return (
     <div className="pages-header">
       <h3 className="title">{title}</h3>
-      <Notification />
+      {hasNotification && <Notification />}
     </div>
   );
 };

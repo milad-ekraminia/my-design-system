@@ -7,7 +7,7 @@ interface CardColumnPrps {
   totalPages: number;
   onPageChange: (page: number) => void;
 }
-export const CardColumn = ({
+export const CardColumnWrapper = ({
   children,
   title,
   currentPage,

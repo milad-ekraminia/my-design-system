@@ -1,0 +1,36 @@
+@use "/src/assets/styles/mixins" as *;
+
+.card-column__list-item {
+  width: 100%;
+  padding: var(--spacing-xl);
+  gap: var(--spacing-xl);
+  align-self: stretch;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--border-disabled-subtle);
+  background: var(--bg-secondary-alt);
+  @include flex-center(space-between, flex-start);
+  flex-direction: column;
+  .item-rows {
+    width: 100%;
+    @include flex-center(flex-start, flex-start);
+    flex-direction: column;
+    gap: 11px;
+    .item-row {
+      width: 100%;
+      color: var(--text-secondary-700);
+      font-size: var(--font-size-text-md);
+      font-style: normal;
+      font-weight: 500;
+      line-height: var(--line-height-text-md);
+      @include flex-center(space-between, center);
+    }
+  }
+  .handlers {
+    width: 100%;
+    @include flex-center(space-around, center);
+    gap: var(--space-4);
+    button {
+      width: 100%;
+    }
+  }
+}

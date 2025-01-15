@@ -10,6 +10,7 @@ import TableHeader from "./table-head/table-head";
 import TableRow from "./table-row/table-row";
 import "./table.scss";
 import Pagination from "@/components/ui/pagination/Pagination";
+import { getClassNames } from "@/helpers/get-class-names";
 
 const Table = <T,>({
   isLoading,
@@ -31,7 +32,7 @@ const Table = <T,>({
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
-    estimateSize: () => 33, //estimate row height for accurate scrollbar dragging
+    estimateSize: () => 40, 
     getScrollElement: () => tableContainerRef.current,
     measureElement:
       typeof window !== "undefined" &&
@@ -54,39 +55,16 @@ const Table = <T,>({
   // todo if the dropdown is same in whole project move to component
 
   return (
-    <div className="table-wrapper">
+    <div
+      className={getClassNames("table-wrapper", [
+        [!headerChildren, "borderless"],
+      ])}
+    >
       {headerChildren}
-      {/* <div className="table-wrapper__header">
-        <span className="table-wrapper__header-title">{title}</span>
-        {showButtons && (
-          <div className="table-wrapper__header-actions">
-            <Operations />
-            <Button onClick={() => {}} leftIcon={<DownloadSvg />}>
-              <span className="">Dışa Aktar</span>
-            </Button>
-            <DropdownWrapper
-              title="Listelenecek Sütunlar"
-              toggleBtn={
-                <Button leftIcon={<SettingSvg />} variant="secondary" />
-              }
-              closeButton={true}
-              leftOffset="-250px"
-              bottomButtons={
-                <div>
-                  <Button variant="primary">Filtre</Button>
-                  <Button variant="secondary">Sil</Button>
-                </div>
-              }
-            >
-              {searchContent}
-            </DropdownWrapper>
-          </div>
-        )}
-      </div> */}
       <div
         ref={tableContainerRef}
         className={`table-container`}
-        style={{ height: rows.length * 40 }}
+        // style={{ height: rows.length * 40 }}
       >
         <table className="table-x">
           <TableHeader headerGroups={table.getHeaderGroups()} />

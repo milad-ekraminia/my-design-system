@@ -2,15 +2,16 @@
 
 .custom-checkbox {
   @include flex-center(flex-start, center);
-  margin: var(--spacing-md) 0;
-
+  border: 1px solid var(--border-primary);
+  border-radius: var(--spacing-sm);
+  width: var(--spacing-2xl);
+  height: var(--spacing-2xl);
   input[type="checkbox"] {
-    margin-right: var(--spacing-md);
-    width: var(--spacing-xl);
-    height: var(--spacing-xl);
+    border: none;
     cursor: pointer;
-    border-radius: var(--spacing-xs);
-    border: 1px solid var(--border-primary);
+    width: 100%;
+    height: 100%;
+
     &:checked {
       background: var(--bg-brand-solid);
       border-color: var(--bg-brand-solid);

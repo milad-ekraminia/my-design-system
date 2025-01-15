@@ -30,9 +30,7 @@ export const Input: React.FC<InputProps> = ({
           <textarea
             {...(props as React.TextareaHTMLAttributes<HTMLTextAreaElement>)}
             placeholder={placeholder}
-            className={`textarea ${error ? "textarea-error" : ""} ${
-              leftIcon ? "textarea-with-left-icon" : ""
-            } ${rightIcon ? "textarea-with-right-icon" : ""}`}
+            className={`textarea ${error ? "textarea-error" : ""} `}
           />
         ) : (
           <input

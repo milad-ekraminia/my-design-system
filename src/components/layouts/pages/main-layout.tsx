@@ -10,10 +10,10 @@ interface MainLayoutProps {
 
 const MainLayout = ({ children, title }: MainLayoutProps) => {
   return (
-    <div className="home-container">
+    <div className="layout-container">
       <Sidebar />
-      <div className="content-container">
-        <main className="main-container">
+      <div className="layout-content">
+        <main className="layout-main">
           <PagesHeader title={title} />
           {children}
         </main>

@@ -1,9 +1,9 @@
 export interface ITableProps<T> {
-  title?: string;
   columns: any[];
   data: T[];
   className?: string;
   isFetching?: boolean;
+  headerChildren?: JSX.Element;
   classes?: {
     headerItem?: string;
     rows?: string;
@@ -14,7 +14,6 @@ export interface ITableProps<T> {
     rowContainer?: string;
     focusedRow?: string;
   };
-  showButtons?: boolean;
   rowHeight?: number;
   masterDetailHeight?: number;
   onRowClick?: (data: T) => void;

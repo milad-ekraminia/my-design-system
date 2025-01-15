@@ -21,16 +21,21 @@ const Modal: React.FC<ModalProps> = ({
   if (!isOpen) return null;
 
   return ReactDOM.createPortal(
-    <button className="modal-overlay" onClick={onClose} role="button">
-      <div className={`modal-content modal-content-${modalSize}`}>
-        {hasCloseButton && (
-          <button className="modal-close" onClick={onClose}>
-            <CloseSvg />
-          </button>
-        )}
-        {children}
+    <>
+      <div className="modal-overlay">
+        <div className={`modal-content modal-content-${modalSize}`}>
+          {hasCloseButton && (
+            <button className="modal-close" onClick={onClose}>
+              <CloseSvg />
+            </button>
+          )}
+          {children}
+        </div>
       </div>
-    </button>,
+      {isOpen && (
+        <button onClick={onClose} className="modal-outside-click"></button>
+      )}
+    </>,
     document.body
   );
 };

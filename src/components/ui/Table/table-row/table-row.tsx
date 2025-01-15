@@ -53,12 +53,7 @@ const TableRowMemo = <T,>({
         transform: `translateY(${virtualRow.start}px)`,
       }}
     >
-      <td
-        className="table-row__container"
-        style={{
-          display: "flex",
-        }}
-      >
+      <td className="table-row__container">
         <Checkbox checked={isChecked} onChange={handleCheckboxChange} />
         {row.getVisibleCells().map((cell, cellIndex) => {
           return (
@@ -66,7 +61,6 @@ const TableRowMemo = <T,>({
               onClick={row.getToggleExpandedHandler()}
               key={cell.id}
               style={{
-                display: "flex",
                 width: cell?.column.getSize(),
               }}
               ref={(el) => {

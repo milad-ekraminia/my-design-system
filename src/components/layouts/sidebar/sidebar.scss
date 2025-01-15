@@ -68,10 +68,6 @@
           justify-content: start;
           gap: var(--spacing-lg);
           width: 100%;
-
-          span {
-            // @include flex-center(center, center);
-          }
         }
 
         .title {
@@ -80,6 +76,9 @@
           font-weight: 600;
           line-height: var(--line-height-text-md);
           white-space: nowrap;
+          &-active {
+            color: var(--fg-brand-primary-600);
+          }
         }
       }
     }

@@ -509,7 +509,6 @@ const Home = () => {
   ];
   const [showSideBarModal, setShowSideBarModal] = useState(false);
   const [activeTab, setActiveTab] = useState<string>("Test 1");
-  const activeStep = 2;
   const steps = [
     { icon: <BellSvg />, label: "Bildirim Detayları" },
     { icon: <EarthLocationSvg />, label: "Kesinti Detayları" },
@@ -652,7 +651,7 @@ const Home = () => {
           alignItems: "center",
         }}
       >
-        <Stepper steps={steps} activeStep={activeStep} />
+        <Stepper steps={steps} status="completed" />
       </div>
     </MainLayout>
   );

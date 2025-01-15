@@ -3,6 +3,7 @@
 Soms React is a modern React project designed to ---. This project leverages a robust tech stack for efficient state management, API interactions, form handling, and internationalization, all while maintaining high code quality through testing and linting.
 
 ## Features
+
 - **Vite**: A fast development server and build tool for blazing-fast performance.
 - **React 18**: The latest version of React for building UI components.
 - **TypeScript**: Provides static typing to ensure code robustness.
@@ -20,6 +21,7 @@ Soms React is a modern React project designed to ---. This project leverages a r
 ## Tech Stack
 
 ### Dependencies
+
 - **@reduxjs/toolkit**: Advanced state management with minimal boilerplate.
 - **@tanstack/react-query**: Handles server state with caching.
 - **axios**: For HTTP requests.
@@ -33,6 +35,7 @@ Soms React is a modern React project designed to ---. This project leverages a r
 - **resize-observer-polyfill**: Compatibility for ResizeObserver API.
 
 ### DevDependencies
+
 - **vite**: Build tool and development server.
 - **typescript**: Strongly typed language for JavaScript.
 - **eslint**: Enforces consistent code quality.
@@ -49,20 +52,25 @@ Soms React is a modern React project designed to ---. This project leverages a r
 ## Scripts
 
 ### Development
+
 - `npm run dev`: Starts the development server.
 
 ### Build
+
 - `npm run build`: Compiles the project for production.
 
 ### Testing
+
 - `npm run test`: Runs unit tests.
 - `npm run test:ui`: Launches a UI for testing.
 - `npm run coverage`: Generates test coverage reports.
 
 ### Linting
+
 - `npm run lint`: Lints the codebase.
 
 ### Preview
+
 - `npm run preview`: Previews the production build.
 
 ---
@@ -91,16 +99,19 @@ Soms React is a modern React project designed to ---. This project leverages a r
 ## Getting Started
 
 1. **Install dependencies**:
+
    ```bash
    npm install
    ```
 
 2. **Run the development server**:
+
    ```bash
    npm run dev
    ```
 
 3. **Build the project**:
+
    ```bash
    npm run build
    ```
@@ -111,4 +122,3 @@ Soms React is a modern React project designed to ---. This project leverages a r
    ```
 
 ---
-

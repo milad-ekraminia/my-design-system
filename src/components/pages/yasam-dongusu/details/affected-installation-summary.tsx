@@ -1,8 +1,11 @@
 
 const AffectedInstallationSummary = () => {
-  return (
-    <div>AffectedInstallationSummary</div>
-  )
-}
 
-export default AffectedInstallationSummary
+  return (
+    <div className="affected-installation">
+  
+    </div>
+  );
+};
+
+export default AffectedInstallationSummary;

@@ -1,3 +1,4 @@
+@use "/src/assets/styles/mixins" as *;
 .kesinti-search-box {
   width: 100%;
   display: flex;
@@ -27,4 +28,33 @@
   gap: var(--spacing-3xl);
   flex: 1 0 0;
   align-self: stretch;
+  .details-wrapper {
+    width: 100%;
+    @include flex-center(flex-start, flex-start);
+    gap: var(--spacing-xl);
+    flex-direction: column;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-secondary);
+    background: var(--bg-primary);
+    overflow: auto;
+    &-header {
+      padding: var(--spacing-2xl) var(--spacing-3xl) var(--spacing-2xl)
+        var(--spacing-3xl);
+      color: var(--colors-text-text-primary-900);
+      font-size: var(--font-size-text-lg);
+      font-style: normal;
+      font-weight: 600;
+      line-height: var(--line-height-text-lg);
+    }
+    &-body {
+      width: 100%;
+      @include flex-center(flex-start, center);
+      gap: var(--spacing-xl);
+      flex-direction: column;
+      .tabs-wrapper {
+        padding: 0px var(--spacing-xl);
+        width: 100%;
+      }
+    }
+  }
 }

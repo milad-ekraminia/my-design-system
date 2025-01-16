@@ -272,7 +272,7 @@ export const stepData = [
 //   title: string;
 // }
 
-export const mutabakatData =  {
+export const detailsCardData =  {
   title: "Mutabakat",
   data: {
     details: [

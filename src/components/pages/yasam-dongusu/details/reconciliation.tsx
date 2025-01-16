@@ -1,14 +1,14 @@
+import { detailsCardData } from "@/helpers/data/yasam-dongusu";
 import DetailsCardWrapper from "../details-card-wrapper";
 import { DetailsWrapper } from "../details-wrapper";
-import { mutabakatData } from "@/helpers/data/yasam-dongusu";
 
 const Reconciliation = () => {
-  console.log(mutabakatData.data.details);
+  console.log(detailsCardData.data.details);
   return (
-    <DetailsWrapper title={mutabakatData.title}>
+    <DetailsWrapper title={detailsCardData.title}>
       <div className="details-card-wrapper">
         <DetailsCardWrapper>
-          {mutabakatData.data.details.map((item) => {
+          {detailsCardData.data.details.map((item) => {
             return (
               <li className="details-card-rows" key={item.title}>
                 <span className="key">{item.title}</span>
@@ -18,7 +18,7 @@ const Reconciliation = () => {
           })}
         </DetailsCardWrapper>
         <DetailsCardWrapper>
-          {mutabakatData.data.dates.map((item) => {
+          {detailsCardData.data.dates.map((item) => {
             return (
               <li className="details-card-rows" key={item.title}>
                 <span className="key">{item.title}</span>

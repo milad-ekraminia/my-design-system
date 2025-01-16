@@ -1,6 +1,7 @@
 import { useState } from "react";
+import DetailsCardWrapper from "../details-card-wrapper";
 import { DetailsWrapper } from "../details-wrapper";
-import { stepData } from "@/helpers/data/yasam-dongusu";
+import { detailsCardData, stepData } from "@/helpers/data/yasam-dongusu";
 import Tabs from "@/components/ui/tabs/tabs";
 
 const KesintiDetails = () => {
@@ -15,17 +16,27 @@ const KesintiDetails = () => {
           onTabClick={setActiveTab}
         />
       </div>
-      <div className="kesinti-double-section">
-        {[11, 22].map((item) => (
-          <div className="section" key={item}>
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((item) => (
-              <div className="row" key={item}>
-                <span className="row-key">Kesinti Numarası</span>
-                <span className="row-value">83523</span>
-              </div>
-            ))}
-          </div>
-        ))}
+      <div className="details-card-wrapper">
+        <DetailsCardWrapper>
+          {detailsCardData.data.details.map((item) => {
+            return (
+              <li className="details-card-rows" key={item.title}>
+                <span className="key">{item.title}</span>
+                <span className="value">{item.value}</span>
+              </li>
+            );
+          })}
+        </DetailsCardWrapper>
+        <DetailsCardWrapper>
+          {detailsCardData.data.dates.map((item) => {
+            return (
+              <li className="details-card-rows" key={item.title}>
+                <span className="key">{item.title}</span>
+                <span className="value">{item.value}</span>
+              </li>
+            );
+          })}
+        </DetailsCardWrapper>
       </div>
     </DetailsWrapper>
   );

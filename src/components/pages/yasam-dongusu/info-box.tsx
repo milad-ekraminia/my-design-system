@@ -1,6 +1,7 @@
 import "./yasam-dongusu.scss";
 import Stepper from "@/components/ui/stepper/stepper";
 import { stepperSteps } from "@/helpers/data/stepper-steps";
+import { renderDetails } from "./details-condition";
 
 interface InfoBoxProps {
   activeStep: number;
@@ -8,7 +9,13 @@ interface InfoBoxProps {
   kesintiNumber: number | null;
 }
 
-const InfoBox = ({ activeStep, setActiveStep, kesintiNumber }: InfoBoxProps) => {
+// const renderDetails =
+
+const InfoBox = ({
+  activeStep,
+  setActiveStep,
+  kesintiNumber,
+}: InfoBoxProps) => {
   return (
     <div className="yasam-dongusu-info-wrapper">
       <Stepper
@@ -17,6 +24,7 @@ const InfoBox = ({ activeStep, setActiveStep, kesintiNumber }: InfoBoxProps) => 
         activeStep={activeStep}
         onClick={(index) => setActiveStep(index)}
       />
+      {renderDetails(activeStep)}
     </div>
   );
 };

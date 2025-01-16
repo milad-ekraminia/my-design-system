@@ -5,7 +5,7 @@ import { BellSvg } from "@/assets/icons/bell-svg";
 import { NetworkSvg } from "@/assets/icons/network-svg";
 import { MapSvg } from "@/assets/icons/map-svg";
 import { GearSvg } from "@/assets/icons/gear-svg";
-import { RotateArrowSvg } from "@/assets/icons/rotate-arrow";
+import { RotateArrowSvg } from "@/assets/icons/rotate-arrow-svg";
 
 export interface ItemsProps {
   title: string;
@@ -17,7 +17,7 @@ export interface ItemsProps {
 
 export const NAV_ITEMS = [
   {
-    title: "Dashboard",
+    title: "Ana Syafa",
     Icon: InterfaceSvg,
     route: "/",
     id: 1,

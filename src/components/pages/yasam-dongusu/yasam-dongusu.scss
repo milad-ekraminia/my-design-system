@@ -51,9 +51,38 @@
       @include flex-center(flex-start, center);
       gap: var(--spacing-xl);
       flex-direction: column;
+      overflow: auto;
+      height: 100%;
       .tabs-wrapper {
         padding: 0px var(--spacing-xl);
         width: 100%;
+      }
+      .kesinti-double-section {
+        height: 400px;
+        width: 100%;
+        display: grid;
+        padding: var(--spacing-xl);
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-4);
+        overflow: auto;
+        .section {
+          width: 100%;
+          border-radius: var(--radius-md);
+          border: 1px solid var(--border-disabled);
+          background: var(--bg-secondary-alt);
+          padding: var(--spacing-md);
+          @include flex-center(space-between, flex-start);
+          flex-direction: column;
+          overflow: auto;
+          height: 100%;
+
+          .row {
+            @include flex-center(space-between, center);
+            width: 100%;
+            padding:  var(--spacing-3xl);
+            border-bottom: 1px solid var(--border-secondary);
+          }
+        }
       }
     }
   }

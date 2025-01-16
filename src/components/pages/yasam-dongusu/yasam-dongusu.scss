@@ -58,3 +58,22 @@
     }
   }
 }
+
+.details-card-wrapper {
+  display: flex;
+  padding: 0px var(--spacing-xl);
+  align-items: flex-start;
+  gap: 16px;
+  align-self: stretch;
+
+  .details-card {
+    @include flex-center(space-between, flex-start);
+    flex-direction: column;
+    flex: 1 0 0;
+    align-self: stretch;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-disabled);
+    background-color: var(--bg-secondary-alt);
+  }
+}

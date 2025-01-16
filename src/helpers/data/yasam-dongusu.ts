@@ -266,4 +266,49 @@ export const stepData = [
       { header: "Status34", accessorKey: "status4" },
     ],
   },
+  {
+    title: "Mutabakat",
+    data: {
+      details: [
+        {
+          title: "Kesinti Mütabakat Numarası",
+          value: 1235647,
+        },
+        {
+          title: "SOMS Kesinti Numarası",
+          value: 12345,
+        },
+        {
+          title: "Tesisat Numarası",
+          value: 1174856,
+        },
+        {
+          title: "Kofre Numarası",
+          value: 1254647,
+        },
+        {
+          title: "Toplam Tesisat Adedi",
+          value: 2580,
+        },
+      ],
+      dates: [
+        {
+          title: "Sayaç Kesintisi Başlangıç Zamanı",
+          value: "15.03.2024 15:03",
+        },
+        {
+          title: "Osos Kesintisi Başlangıç Zamanı",
+          value: "15.03.2024 18:09",
+        },
+        {
+          title: "Osos Kesintisi Başlangıç Zaman",
+          value: "15.03.2024 15:05",
+        },
+        {
+          title: "Osos Kesintisi Bitiş Zamanı",
+          value: "15.03.2024 18:10",
+        },
+      ],
+    },
+  },
 ];

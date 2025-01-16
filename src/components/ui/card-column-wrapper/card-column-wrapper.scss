@@ -5,6 +5,7 @@
   @include flex-center(space-between, flex-start);
   flex-direction: column;
   padding: var(--spacing-xl);
+  padding-right: 0px;
   background-color: var(--base-white);
   border-radius: var(--radius-2xl);
   border: 1px solid var(--border-primary);
@@ -20,7 +21,7 @@
     width: 100%;
     border-bottom: 1px solid var(--border-secondary);
     padding-bottom: var(--spacing-lg);
-    overflow: auto;
+    overflow-y: scroll;
     .card-column__title {
       color: var(--text-secondary-700);
       font-size: var(--font-size-text-md);

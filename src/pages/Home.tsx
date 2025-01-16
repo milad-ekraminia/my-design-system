@@ -520,6 +520,7 @@ const Home = () => {
   const [activeStep, setActiveStep] = useState<number>();
   return (
     <MainLayout title="Home">
+      <h1>test</h1>
       <CardsWrapper>
         <Card
           title="Aktif Bildirim Sayısı"

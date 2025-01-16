@@ -1,4 +1,3 @@
-import { useState } from "react";
 import "./yasam-dongusu.scss";
 import Stepper from "@/components/ui/stepper/stepper";
 import { stepperSteps } from "@/helpers/data/stepper-steps";
@@ -6,15 +5,15 @@ import { stepperSteps } from "@/helpers/data/stepper-steps";
 interface InfoBoxProps {
   activeStep: number;
   setActiveStep: (index: number) => void;
-  status: "inactive" | "active" | "completed";
+  kesintiNumber: number | null;
 }
 
-const InfoBox = ({ activeStep, setActiveStep, status }: InfoBoxProps) => {
+const InfoBox = ({ activeStep, setActiveStep, kesintiNumber }: InfoBoxProps) => {
   return (
     <div className="yasam-dongusu-info-wrapper">
       <Stepper
         steps={stepperSteps}
-        status={status}
+        kesintiNumber={kesintiNumber}
         activeStep={activeStep}
         onClick={(index) => setActiveStep(index)}
       />

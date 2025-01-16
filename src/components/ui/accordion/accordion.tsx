@@ -13,19 +13,18 @@ interface kesintiMockDataType {
 
 interface AccordionProps {
   data: kesintiMockDataType;
-  setActiveStep: (index: number) => void;
+  setKesintiNumber: (index: number) => void;
+  isSelected: boolean;
 }
 
-const Accordion = ({ data, setActiveStep }: AccordionProps) => {
+const Accordion = ({ data, setKesintiNumber, isSelected }: AccordionProps) => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
-  const [isSelected, setIsSelected] = useState<boolean>(false);
   const toggleAccordion = () => {
     setIsExpanded((prev) => !prev);
   };
 
   const handleCardSelect = (cardId: number) => {
-    setActiveStep(cardId);
-    setIsSelected((prev) => !prev);
+    setKesintiNumber(cardId);
   };
 
   return (

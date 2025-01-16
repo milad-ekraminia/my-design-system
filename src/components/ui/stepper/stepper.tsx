@@ -5,22 +5,21 @@ import { getClassNames } from "@/helpers/get-class-names";
 interface StepperProps {
   steps: { icon: React.ReactNode; label: string }[];
   activeStep?: number;
-  status?: "active" | "completed" | "inactive";
+  kesintiNumber: number | null;
   onClick: (index: number) => void;
 }
 
 const Stepper: React.FC<StepperProps> = ({
   steps,
   activeStep = -1,
-  status = "completed",
+  kesintiNumber,
   onClick,
 }) => {
   return (
     <div
       className={getClassNames("stepper-container", [
-        [status === "active", "active"],
-        [status === "completed", "completed"],
-        [status === "inactive", "inactive"],
+        [kesintiNumber === null, "active"],
+        [kesintiNumber !== null, "completed"],
       ])}
     >
       {steps.map((step, index) => (

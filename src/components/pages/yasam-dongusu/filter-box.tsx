@@ -13,11 +13,12 @@ interface kesintiMockDataType {
 }
 
 interface FilterBoxProps {
-  setActiveStep: (index: number) => void;
+  setKesintiNumber: (index: number) => void;
+  kesintiNumber: number | null;
 }
 const kesintiMockData: kesintiMockDataType[] = [
   {
-    kesintiNumber: 16744,
+    kesintiNumber: 16792,
     ompId: 156421,
     gisId: 789111,
     kesintiStartDate: "02-02-2024 15:03",
@@ -70,7 +71,7 @@ const selectOptions = [
     id: 3,
   },
 ];
-const FilterBox = ({ setActiveStep }: FilterBoxProps) => {
+const FilterBox = ({ setKesintiNumber, kesintiNumber }: FilterBoxProps) => {
   return (
     <CardColumnWrapper
       title="Rapor Geçmişi"
@@ -90,7 +91,15 @@ const FilterBox = ({ setActiveStep }: FilterBoxProps) => {
       </div>
 
       {kesintiMockData.map((item: kesintiMockDataType) => {
-        return <Accordion setActiveStep={setActiveStep} key={item.kesintiNumber} data={item} />;
+        const isSelected = kesintiNumber === item.kesintiNumber;
+        return (
+          <Accordion
+            setKesintiNumber={setKesintiNumber}
+            key={item.kesintiNumber}
+            data={item}
+            isSelected={isSelected}
+          />
+        );
       })}
     </CardColumnWrapper>
   );

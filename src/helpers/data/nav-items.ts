@@ -17,7 +17,7 @@ export interface ItemsProps {
 
 export const NAV_ITEMS = [
   {
-    title: "Dashboard",
+    title: "Ana Syafa",
     Icon: InterfaceSvg,
     route: "/",
     id: 1,

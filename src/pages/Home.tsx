@@ -4,7 +4,7 @@ import { CloseSvg } from "@/assets/icons/close-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import Table from "@/components/ui/Table/table";
 import Tabs from "@/components/ui/tabs/tabs";
-import MainLayout from "@/components/layouts/pages/main-layout";
+import MainLayout from "@/components/layouts/page-layout/main-layout";
 import { FileUploader } from "@/components/ui/file-uploader/file-uploader";
 import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";
 

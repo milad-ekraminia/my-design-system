@@ -2,7 +2,7 @@ import { SvgProps } from "@/types/icons/types";
 
 export const MapSvg = ({
   width = "24",
-  height = "24",
+  height = "21",
   fill = "none",
   stroke = "#98A2B3",
 }: SvgProps) => {
@@ -11,41 +11,34 @@ export const MapSvg = ({
       xmlns="http://www.w3.org/2000/svg"
       width={width}
       height={height}
-      viewBox="0 0 24 24"
+      viewBox="0 0 20 21"
       fill={fill}
     >
       <path
-        d="M15.9999 13L16.0099 7"
+        d="M10 19C5.02944 19 1 14.9706 1 10C1 5.02944 5.02944 1 10 1C14.9706 1 19 5.02944 19 10"
         stroke={stroke}
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M17.4169 3.60454C18.1937 4.38129 18.1937 5.64066 17.4169 6.41741C16.6402 7.19416 15.3808 7.19416 14.604 6.41741C13.8273 5.64065 13.8273 4.38129 14.604 3.60454C15.3808 2.82778 16.6402 2.82778 17.4169 3.60454"
+        d="M1.51367 12.9999H3.99979C5.10436 12.9999 5.99979 12.1045 5.99979 10.9999V8.99993C5.99979 7.89536 6.89522 6.99993 7.99979 6.99993H9.99979C11.1044 6.99993 11.9998 6.1045 11.9998 4.99993V1.22461"
         stroke={stroke}
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M20.5221 17.568L19.3221 11.568C19.1351 10.633 18.3141 9.95996 17.3611 9.95996H6.6401C5.6871 9.95996 4.8661 10.633 4.6791 11.568L3.4791 17.568C3.2311 18.806 4.1781 19.96 5.4401 19.96H18.5601C19.8221 19.961 20.7691 18.806 20.5221 17.568Z"
+        d="M15.499 15.25C15.3611 15.2506 15.2496 15.3627 15.25 15.5007C15.2504 15.6386 15.3624 15.7502 15.5003 15.75C15.6383 15.7498 15.75 15.6379 15.75 15.5C15.7504 15.4334 15.724 15.3695 15.6768 15.3225C15.6296 15.2755 15.5656 15.2494 15.499 15.25"
         stroke={stroke}
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M4.0498 19.3799L12.5298 14.6699"
-        stroke={stroke}
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M5.54004 10.2998L20 19.3298"
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        d="M12 15.5V15.5C12 13.567 13.567 12 15.5 12V12C17.433 12 19 13.567 19 15.5V15.5C19 17.1385 17.212 18.8888 16.192 19.7544C15.7892 20.0819 15.2118 20.0819 14.809 19.7544C13.788 18.8888 12 17.1385 12 15.5Z"
         stroke={stroke}
         strokeWidth="1.5"
         strokeLinecap="round"

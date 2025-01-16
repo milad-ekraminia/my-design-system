@@ -1,20 +1,35 @@
-import DetailsCardWrapper from '../details-card-wrapper';
-import { DetailsWrapper } from '../details-wrapper'
-import { stepData } from '@/helpers/data/yasam-dongusu';
+import DetailsCardWrapper from "../details-card-wrapper";
+import { DetailsWrapper } from "../details-wrapper";
+import { mutabakatData } from "@/helpers/data/yasam-dongusu";
 
 const Reconciliation = () => {
-  const test = stepData[4];
-  console.log(test.data)
+  console.log(mutabakatData.data.details);
   return (
-    <DetailsWrapper title={test.title}>
-      <div className='details-card-wrapper'>
-      <DetailsCardWrapper>
-        {/* {data.data.details.map} */}
-        <h1>hello</h1>
-      </DetailsCardWrapper>
+    <DetailsWrapper title={mutabakatData.title}>
+      <div className="details-card-wrapper">
+        <DetailsCardWrapper>
+          {mutabakatData.data.details.map((item) => {
+            return (
+              <li className="details-card-rows" key={item.title}>
+                <span className="key">{item.title}</span>
+                <span className="value">{item.value}</span>
+              </li>
+            );
+          })}
+        </DetailsCardWrapper>
+        <DetailsCardWrapper>
+          {mutabakatData.data.dates.map((item) => {
+            return (
+              <li className="details-card-rows" key={item.title}>
+                <span className="key">{item.title}</span>
+                <span className="value">{item.value}</span>
+              </li>
+            );
+          })}
+        </DetailsCardWrapper>
       </div>
     </DetailsWrapper>
-  )
-}
+  );
+};
 
-export default Reconciliation
+export default Reconciliation;

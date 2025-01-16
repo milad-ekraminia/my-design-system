@@ -79,7 +79,7 @@
           .row {
             @include flex-center(space-between, center);
             width: 100%;
-            padding:  var(--spacing-3xl);
+            padding: var(--spacing-3xl);
             border-bottom: 1px solid var(--border-secondary);
           }
         }
@@ -104,5 +104,23 @@
     border-radius: var(--radius-md);
     border: 1px solid var(--border-disabled);
     background-color: var(--bg-secondary-alt);
+    &-rows {
+      @include flex-center(space-between, center);
+      width: 100%;
+      padding: var(--spacing-lg);
+      border-bottom: 1px solid var(--border-secondary);
+      .key {
+        color: var(--text-secondary-700);
+        font-size: var(--font-size-text-sm);
+        font-weight: 500;
+        line-height: var(--line-height-text-sm);
+      }
+      .value {
+        color: var(--text-primary-900);
+        font-size: var(--font-size-text-sm);
+        font-weight: 500;
+        line-height: var(--line-height-text-sm);
+      }
+    }
   }
 }

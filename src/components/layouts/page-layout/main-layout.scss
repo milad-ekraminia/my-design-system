@@ -12,6 +12,9 @@
     flex-direction: column;
     justify-content: start;
     align-items: center;
+    @include respond-to("lg") {
+      margin-left: 80px;
+    }
     .layout-main {
       height: calc(100dvh - 44px);
       display: grid;
@@ -22,6 +25,9 @@
       gap: var(--spacing-xl);
       border-right: 1px solid var(--border-primary);
       overflow-y: auto;
+      @include respond-to("lg") {
+        overflow-x: hidden;
+      }
     }
   }
 }

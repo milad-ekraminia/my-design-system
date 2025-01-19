@@ -21,6 +21,7 @@
         var(--spacing-xl);
       gap: var(--spacing-xl);
       border-right: 1px solid var(--border-primary);
+      overflow-y: auto;
     }
   }
 }

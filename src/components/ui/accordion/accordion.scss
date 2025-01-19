@@ -59,7 +59,7 @@
     transition: max-height 0.2s ease, padding-top 0.2s ease,
       margin-top 0.1s ease;
     &-expanded {
-      border-top: 1px solid black;
+      border-top: 1px solid #d1e9ff;
       max-height: 100dvh;
       margin-top: var(--spacing-xs);
       padding-top: var(--spacing-xs);

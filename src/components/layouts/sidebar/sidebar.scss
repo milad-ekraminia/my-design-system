@@ -12,6 +12,10 @@
   border-right: 1px solid var(--border-primary);
   height: 100dvh;
   transition: width 0.5s ease;
+  @include respond-to("lg") {
+    position: fixed;
+    z-index: 60;
+  }
   &-expanded {
     width: 280px;
   }
@@ -238,5 +242,14 @@
       height: 100% !important;
       max-height: fit-content;
     }
+  }
+}
+.sidebar-outside-click {
+  @include respond-to("lg") {
+    inset: 0px;
+    background-color: black;
+    position: fixed;
+    z-index: 50;
+    opacity: 0.6;
   }
 }

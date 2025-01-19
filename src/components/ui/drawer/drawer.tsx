@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom";
 import "./drawer.scss";
 import { Button } from "@/components/ui/button/button";
+import { getClassNames } from "@/helpers/get-class-names";
 
 interface DrawerProps {
   isOpen: boolean;
@@ -16,11 +17,15 @@ const Drawer: React.FC<DrawerProps> = ({
   children,
   title,
 }) => {
-  if (!isOpen) return null;
+  // if (!isOpen) return null;
 
   return ReactDOM.createPortal(
     <>
-      <div className="sideBar-modal-overlay">
+      <div
+        className={getClassNames("sideBar-modal-overlay", [
+          [isOpen, "expanded"],
+        ])}
+      >
         <div className="sideBar-modal-content">
           <div>
             <div className="sideBar-modal-content-header">

@@ -4,7 +4,7 @@ import { RaporlarTable } from "@/components/pages/raporlar/raporlar-table";
 
 export const Raporlar = () => {
   return (
-    <MainLayout title="Raporlar">
+    <MainLayout hasNotification={false} title="Raporlar">
       <CardColumn />
       <RaporlarTable />
     </MainLayout>

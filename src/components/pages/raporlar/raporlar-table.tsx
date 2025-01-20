@@ -107,9 +107,7 @@ export const RaporlarTable = () => {
             options={selectOptions}
             placeholder="Tablo-1"
           />
-          <Button variant="secondary" leftIcon={<AddCalenderSvg />}>
-            <span className="">Tarih Seçiniz</span>
-          </Button>
+          <input type="date" />
         </div>
         <div className="">
           <Button variant="secondary">

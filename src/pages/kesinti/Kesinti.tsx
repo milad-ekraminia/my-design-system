@@ -401,7 +401,7 @@ const Kesinti = () => {
         />
       </CardsWrapper>
       {/* TODO: CONSIDER REFACTORING TABLE STYLES TO FIT PREVENT ITS OVERFLOW WITH NEW MAIN LAYOUT CHANGES 14JAN */}
-      <div style={{ gridColumn: "span 12"  }} className="">
+      <div style={{ gridColumn: "span 12" }} className="">
         <Table
           data={data}
           columns={columns}

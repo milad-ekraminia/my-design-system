@@ -18,36 +18,45 @@ const Stepper: React.FC<StepperProps> = ({
   return (
     <div
       className={getClassNames("stepper-container", [
-        [kesintiNumber === null, "active"],
-        [kesintiNumber !== null, "completed"],
+        [activeStep > -1, "active"],
+        [kesintiNumber !== null && activeStep == -1, "completed"],
+        [kesintiNumber == null && activeStep < 0, "inactive"],
       ])}
     >
-      {steps.map((step, index) => (
-        <button
-          className="step"
-          key={step.label}
-          onClick={() => onClick(index)}
-        >
-          <div className=""></div>
-          <div
-            className={`circle ${index <= activeStep ? "active" : ""} ${
-              index == activeStep ? "active-tab" : ""
-            }`}
+      <div className="steps">
+        {steps.map((step, index) => (
+          <button
+            className="step"
+            key={step.label}
+            onClick={() => onClick(index)}
+            disabled={kesintiNumber == null && activeStep < 0}
           >
-            <div className="circle-content">
-              <span className="icon">{step.icon}</span>
-            </div>
+            <div className=""></div>
             <div
-              className={`circle-border ${index <= activeStep ? "active" : ""}`}
-            ></div>
-          </div>
-          <span
-            className={`label ${index == activeStep ? "label-active" : ""}`}
-          >
-            {step.label}
-          </span>
-        </button>
-      ))}
+              className={`circle ${index <= activeStep ? "active" : ""} ${
+                index == activeStep ? "active-tab" : ""
+              }`}
+            >
+              <div className="circle-content">
+                <span className="icon">{step.icon}</span>
+              </div>
+              <div
+                className={`circle-border ${
+                  index <= activeStep ? "active" : ""
+                }`}
+              ></div>
+            </div>
+            <span
+              className={`label ${index == activeStep ? "label-active" : ""}`}
+            >
+              {step.label}
+            </span>
+          </button>
+        ))}
+      </div>
+      <span className="inactive-instruction">
+        Lütfen sol taraftan bir kesinti seçiniz.
+      </span>
     </div>
   );
 };

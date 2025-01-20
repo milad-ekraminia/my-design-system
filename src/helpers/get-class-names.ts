@@ -6,6 +6,5 @@ export const getClassNames = (
     .filter(([condition]) => condition)
     .map(([, suffix]) => `${baseClass}-${suffix}`)
     .join(" ");
-  console.log(conditionalClasses);
   return `${baseClass} ${conditionalClasses}`;
 };

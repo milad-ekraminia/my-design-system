@@ -3,32 +3,43 @@ import "./accordion.scss";
 import { getClassNames } from "@/helpers/get-class-names";
 import { useState } from "react";
 
-interface DetalisTitlesTypes {
-  title: string;
-  value: string;
-  id: number;
+interface kesintiMockDataType {
+  kesintiNumber: number;
+  ompId: number;
+  gisId: number;
+  kesintiStartDate: string;
+  kesintiEndDate: string;
 }
+
 interface AccordionProps {
-  title: string;
-  description: string;
+  data: kesintiMockDataType;
+  setKesintiNumber: (index: number) => void;
+  isSelected: boolean;
 }
-const Accordion = ({ title, description }: AccordionProps) => {
+
+const Accordion = ({ data, setKesintiNumber, isSelected }: AccordionProps) => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const toggleAccordion = () => {
     setIsExpanded((prev) => !prev);
   };
-  const detalisTitles: DetalisTitlesTypes[] = [
-    { title: "OMP ID", value: "123456789", id: 1 },
-    { title: "GIS ID", value: "123456789", id: 2 },
-    { title: "Kesinti Başlangıç", value: "123456789", id: 3 },
-    { title: "Kesinti Bitiş", value: "123456789", id: 4 },
-  ];
+
+  const handleCardSelect = (cardId: number) => {
+    setKesintiNumber(cardId);
+  };
+
   return (
-    <button onClick={() => console.log("first")} className="accordion">
+    <button
+      onClick={() => handleCardSelect(data.kesintiNumber)}
+      className={getClassNames("accordion", [[isSelected, "active"]])}
+    >
       <div className="header">
         <div className="label">
-          <h3 className="title">{title}:</h3>
-          <p className="description">{description}</p>
+          <h3 className={getClassNames("title", [[isSelected, "active"]])}>
+            Kesinti Numarası:
+          </h3>
+          <p className={getClassNames("description", [[isSelected, "active"]])}>
+            {data?.kesintiNumber ?? ""}
+          </p>
         </div>
         <button
           onClick={toggleAccordion}
@@ -42,14 +53,54 @@ const Accordion = ({ title, description }: AccordionProps) => {
           [isExpanded, "expanded"],
         ])}
       >
-        {detalisTitles.map((item: DetalisTitlesTypes) => {
-          return (
-            <li key={item.id} className="detail">
-              <h5 className="detail-title">{item.title}</h5>
-              <p className="detail-value">{item.value}</p>
-            </li>
-          );
-        })}
+        <li className="detail">
+          <h5
+            className={getClassNames("detail-title", [[isSelected, "active"]])}
+          >
+            OMP ID
+          </h5>
+          <p
+            className={getClassNames("detail-value", [[isSelected, "active"]])}
+          >
+            {data?.ompId ?? ""}
+          </p>
+        </li>
+        <li className="detail">
+          <h5
+            className={getClassNames("detail-title", [[isSelected, "active"]])}
+          >
+            GIS ID
+          </h5>
+          <p
+            className={getClassNames("detail-value", [[isSelected, "active"]])}
+          >
+            {data?.gisId ?? ""}
+          </p>
+        </li>
+        <li className="detail">
+          <h5
+            className={getClassNames("detail-title", [[isSelected, "active"]])}
+          >
+            Kesinti Başlangıç
+          </h5>
+          <p
+            className={getClassNames("detail-value", [[isSelected, "active"]])}
+          >
+            {data?.kesintiStartDate ?? ""}
+          </p>
+        </li>
+        <li className="detail">
+          <h5
+            className={getClassNames("detail-title", [[isSelected, "active"]])}
+          >
+            Kesinti Bitiş
+          </h5>
+          <p
+            className={getClassNames("detail-value", [[isSelected, "active"]])}
+          >
+            {data?.kesintiEndDate ?? ""}
+          </p>
+        </li>
       </ul>
     </button>
   );

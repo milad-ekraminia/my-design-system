@@ -9,6 +9,9 @@
   border-radius: var(--radius-xl);
   border: 1px solid var(--bg-border-secondary);
   width: 100%;
+  &-active {
+    border: 1px solid var(--border-brand);
+  }
   .header {
     @include flex-center(space-between, center);
     width: 100%;
@@ -21,12 +24,18 @@
         font-size: var(--font-size-text-md);
         font-weight: 500;
         line-height: var(line-height-text-md);
+        &-active {
+          color: var(--text-brand-tertiary-alt);
+        }
       }
       .description {
         color: var(--text-secondary-700);
         font-size: var(--font-size-text-md);
         font-weight: 600;
         line-height: var(--line-height-text-md);
+        &-active {
+          color: var(--text-brand-primary-900);
+        }
       }
     }
     .icon {
@@ -65,12 +74,18 @@
         font-size: var(--font-size-text-md);
         line-height: var(--line-height-text-md);
         font-weight: 500;
+        &-active {
+          color: var(--text-brand-primary-900);
+        }
       }
       &-value {
         color: var(--text-secondary-700);
         font-size: var(--font-size-text-md);
         font-weight: 500;
         line-height: var(--line-height-text-md);
+        &-active {
+          color: var(--text-brand-primary-900);
+        }
       }
     }
   }

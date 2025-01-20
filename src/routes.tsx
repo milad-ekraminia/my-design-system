@@ -3,6 +3,7 @@ import Bildirim from "./pages/bildirim/Bildirim";
 import Home from "./pages/Home";
 import Kesinti from "./pages/kesinti/Kesinti";
 import { Raporlar } from "./pages/raporlar/Raporlar";
+import YasamDongusu from "./pages/yasam-dongusu/YasamDongusu";
 
 const routes: RouteObject[] = [
   {
@@ -20,6 +21,10 @@ const routes: RouteObject[] = [
   {
     path: "/raporlar",
     element: <Raporlar />,
+  },
+  {
+    path: "/yasam-dongusu",
+    element: <YasamDongusu />,
   },
 ];
 

@@ -1,0 +1,99 @@
+@use "/src/assets/styles/mixins" as *;
+.kesinti-search-box {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  padding: var(--spacing-xl);
+  gap: 16px;
+  flex: 1 0 0;
+  align-self: stretch;
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-disabled-subtle);
+}
+
+.yasam-dongusu-info-wrapper {
+  width: 100%;
+  grid-column: span 9;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--border-primary);
+  background: var(--bg-secondary);
+
+  box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+  display: flex;
+  padding: var(--spacing-xl);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-3xl);
+  flex: 1 0 0;
+  align-self: stretch;
+  .details-wrapper {
+    width: 100%;
+    @include flex-center(flex-start, flex-start);
+    gap: var(--spacing-xl);
+    flex-direction: column;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-secondary);
+    background: var(--bg-primary);
+    overflow: auto;
+    &-header {
+      padding: var(--spacing-2xl) var(--spacing-3xl) var(--spacing-2xl)
+        var(--spacing-3xl);
+      color: var(--colors-text-text-primary-900);
+      font-size: var(--font-size-text-lg);
+      font-style: normal;
+      font-weight: 600;
+      line-height: var(--line-height-text-lg);
+    }
+    &-body {
+      width: 100%;
+      @include flex-center(flex-start, center);
+      gap: var(--spacing-xl);
+      flex-direction: column;
+      overflow: auto;
+      height: 100%;
+      .tabs-wrapper {
+        padding: 0px var(--spacing-xl);
+        width: 100%;
+      }
+    }
+  }
+}
+
+.details-card-wrapper {
+  display: flex;
+  padding: 0px var(--spacing-xl);
+  align-items: flex-start;
+  gap: 16px;
+  align-self: stretch;
+
+  .details-card {
+    @include flex-center(space-between, flex-start);
+    flex-direction: column;
+    flex: 1 0 0;
+    align-self: stretch;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-disabled);
+    background-color: var(--bg-secondary-alt);
+    &-rows {
+      @include flex-center(space-between, center);
+      width: 100%;
+      padding: var(--spacing-lg);
+      border-bottom: 1px solid var(--border-secondary);
+      .key {
+        color: var(--text-secondary-700);
+        font-size: var(--font-size-text-sm);
+        font-weight: 500;
+        line-height: var(--line-height-text-sm);
+      }
+      .value {
+        color: var(--text-primary-900);
+        font-size: var(--font-size-text-sm);
+        font-weight: 500;
+        line-height: var(--line-height-text-sm);
+      }
+    }
+  }
+}

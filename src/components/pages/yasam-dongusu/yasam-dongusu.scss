@@ -63,7 +63,7 @@
 
 .details-card-wrapper {
   display: flex;
-  padding: 0px var(--spacing-xl);
+  padding: 0px var(--spacing-xl) var(--spacing-xl) var(--spacing-xl);
   align-items: flex-start;
   gap: 16px;
   align-self: stretch;

@@ -17,6 +17,7 @@
 
     .input {
       background-color: var(--base-white);
+      height: 40px;
       border: 1px solid var(--gray-light-300);
       border-radius: var(--spacing-md);
       width: 100%;
@@ -84,6 +85,7 @@
     }
   }
   .input-error-message {
+    font-size: var(--font-size-text-xs);
     color: #dc3545;
     margin-top: var(--space-1);
   }

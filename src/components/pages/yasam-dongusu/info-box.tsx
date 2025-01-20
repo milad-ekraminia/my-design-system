@@ -9,8 +9,6 @@ interface InfoBoxProps {
   kesintiNumber: number | null;
 }
 
-// const renderDetails =
-
 const InfoBox = ({
   activeStep,
   setActiveStep,

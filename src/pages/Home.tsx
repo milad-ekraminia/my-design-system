@@ -21,6 +21,8 @@ import { DatabaseSvg } from "@/assets/icons/database-svg";
 import { StackedServersSvg } from "@/assets/icons/stacked-servers-svg";
 import { TasklistAnalyticsSvg } from "@/assets/icons/tasklist-analytics-svg";
 import { LineChartSvg } from "@/assets/icons/line-chart-svg";
+import MyResponsiveLine from "@/components/ui/line-chart/line-chart";
+import { ResponsiveLine } from "@nivo/line";
 const Home = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -518,6 +520,33 @@ const Home = () => {
     { icon: <LineChartSvg />, label: "Mutabakat" },
   ];
   const [activeStep, setActiveStep] = useState<number>();
+
+  const lineChartData: Array<{
+    id: string | number;
+    data: Array<{
+      x: number | string | Date;
+      y: number | string | Date;
+    }>;
+  }> = [
+    {
+      id: 1,
+      data: [
+        { x: "2023-01-01", y: 50 },
+        { x: "2023-02-01", y: 75 },
+        { x: "2023-03-01", y: 60 },
+        { x: "2023-04-01", y: 90 },
+      ],
+    },
+    {
+      id: 2,
+      data: [
+        { x: "2023-01-01", y: 40 },
+        { x: "2023-02-01", y: 65 },
+        { x: "2023-03-01", y: 70 },
+        { x: "2023-04-01", y: 85 },
+      ],
+    },
+  ];
   return (
     <MainLayout title="Home">
       <h1>test</h1>
@@ -549,7 +578,79 @@ const Home = () => {
         />
       </div>
       <div className="test-classes">
-        <Accordion description="Test Description" title="Test Title" />
+        <Accordion />
+      </div>
+      <div style={{ width: "900px", height: "500px" }} >
+        <h1>chart</h1>
+        <ResponsiveLine
+              data={lineChartData}
+              margin={{ top: 50, right: 110, bottom: 50, left: 60 }}
+              xScale={{ type: "point" }}
+              yScale={{
+                type: "linear",
+                min: "auto",
+                max: "auto",
+                stacked: true,
+                reverse: false,
+              }}
+              yFormat=" >-.2f"
+              axisTop={null}
+              axisRight={null}
+              axisBottom={{
+                tickSize: 5,
+                tickPadding: 5,
+                tickRotation: 0,
+                legend: "transportation",
+                legendOffset: 36,
+                legendPosition: "middle",
+                truncateTickAt: 0,
+              }}
+              axisLeft={{
+                tickSize: 5,
+                tickPadding: 5,
+                tickRotation: 0,
+                legend: "count",
+                legendOffset: -40,
+                legendPosition: "middle",
+                truncateTickAt: 0,
+              }}
+              enableGridX={false}
+              enablePoints={false}
+              pointSize={20}
+              pointColor={{ theme: "background" }}
+              pointBorderWidth={2}
+              pointBorderColor={{ from: "serieColor" }}
+              pointLabel="data.yFormatted"
+              pointLabelYOffset={-12}
+              enableTouchCrosshair={true}
+              useMesh={true}
+              legends={[
+                {
+                  anchor: "bottom-right",
+                  direction: "column",
+                  justify: false,
+                  translateX: 100,
+                  translateY: 0,
+                  itemsSpacing: 0,
+                  itemDirection: "left-to-right",
+                  itemWidth: 80,
+                  itemHeight: 20,
+                  itemOpacity: 0.75,
+                  symbolSize: 12,
+                  symbolShape: "circle",
+                  symbolBorderColor: "rgba(0, 0, 0, .5)",
+                  effects: [
+                    {
+                      on: "hover",
+                      style: {
+                        itemBackground: "rgba(0, 0, 0, .03)",
+                        itemOpacity: 1,
+                      },
+                    },
+                  ],
+                },
+              ]}
+            />
       </div>
       <div className="test-classes">
         <Tabs activeTab={activeTab} tabs={testTabs} onTabClick={setActiveTab} />

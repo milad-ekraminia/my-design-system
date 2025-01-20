@@ -10,10 +10,13 @@
   &-expanded {
     width: 50vw;
   }
-
   @include flex-center(flex-end, center);
   cursor: auto;
   z-index: 1000;
+  &-expanded {
+    width: 50vw;
+  }
+
   .sideBar-modal-content {
     background-color: white;
     border-radius: var(--radius-md) 0 0 var(--radius-md);

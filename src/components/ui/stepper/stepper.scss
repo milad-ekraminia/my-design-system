@@ -12,6 +12,8 @@
     flex-direction: column;
     gap: 30px;
     position: relative;
+    background: none;
+    padding: 0;
     & div {
       width: 100%;
       height: 20px;
@@ -28,13 +30,22 @@
       background: var(--base-white);
       box-shadow: 2.437px 3.046px 12.183px 0.609px rgba(208, 213, 221, 0.4),
         7.31px 1.218px 17.056px 0px rgba(0, 0, 0, 0.12) inset;
+      cursor: pointer;
 
       &.active-tab {
         background-color: var(--bg-brand-solid-hover);
         color: var(--brand-50);
         border: 2.437px solid var(--brand-800);
+        cursor: unset;
         box-shadow: 2.437px 3.046px 12.183px 0.609px rgba(62, 133, 233, 0.5),
           7.31px 1.218px 17.056px 0px rgba(0, 0, 0, 0.12) inset;
+        .icon {
+          font-size: 24px;
+          svg path,
+          svg rect {
+            stroke: var(--brand-50);
+          }
+        }
       }
 
       &:last-child::after {
@@ -43,7 +54,10 @@
 
       .icon {
         font-size: 24px;
-        color: white;
+        svg path,
+        svg rect {
+          stroke: var(--fg-disabled);
+        }
       }
     }
     .label {
@@ -53,54 +67,57 @@
       font-style: normal;
       font-weight: 700;
       line-height: 18.275px;
+      &-active {
+        color: var(--text-brand-secondary-700);
+      }
     }
     &:nth-child(odd) {
       flex-direction: column-reverse;
       .circle {
         .circle-border {
           position: absolute;
-          width: 195px;
-          height: 195px;
+          width: 11.9rem;
+          height: 11.9rem;
           border: 19px solid transparent;
           border-bottom-color: var(--gray-light-200);
           border-left-color: var(--gray-light-200);
           transform: rotate(-45deg);
           border-radius: 50%;
           &.active {
-            border-bottom-color: #175cd3;
-            border-left-color: #175cd3;
+            border-bottom-color: var(--brand-700);
+            border-left-color: var(--brand-700);
           }
         }
 
         &::after {
           content: "";
           position: absolute;
-          width: 19px;
-          height: 19px;
+          width: 1.1rem;
+          height: 1.1rem;
           border-radius: 100%;
           background-color: var(--gray-light-200);
-          right: -44px;
-          top: 45%;
+          right: -37.3%;
+          top: 40%;
           z-index: 10;
         }
         &::before {
           content: "";
           position: absolute;
-          width: 19px;
-          height: 19px;
+          width: 1.1rem;
+          height: 1.1rem;
           border-radius: 100%;
           background-color: var(--gray-light-200);
-          left: -44px;
-          top: 40%;
+          left: -38%;
+          top: 43%;
           z-index: 10;
         }
         &.active {
           &::after {
-            background-color: #175cd3;
+            background-color: var(--brand-700);
             z-index: 9;
           }
           &::before {
-            background-color: #175cd3;
+            background-color: var(--brand-700);
             z-index: 9;
           }
         }
@@ -110,8 +127,8 @@
     &:nth-child(even) {
       .circle-border {
         position: absolute;
-        width: 189px;
-        height: 181px;
+        width: 12rem;
+        height: 12rem;
         border: 19px solid transparent;
         border-top-color: var(--gray-light-200);
         border-right-color: var(--gray-light-200);
@@ -119,8 +136,8 @@
         border-radius: 50%;
         border-left-width: 19px;
         &.active {
-          border-top-color: #175cd3;
-          border-right-color: #175cd3;
+          border-top-color: var(--brand-700);
+          border-right-color: var(--brand-700);
         }
       }
     }
@@ -136,8 +153,8 @@
             // border: 19px solid transparent;
             // transform: rotate(-45deg);
             // border-radius: 50%;
-            border-bottom-color: #175cd3;
-            border-left-color: #175cd3;
+            border-bottom-color: var(--brand-700);
+            border-left-color: var(--brand-700);
           }
 
           &::after {
@@ -146,7 +163,7 @@
             width: 19px;
             height: 19px;
             border-radius: 100%;
-            background-color: #175cd3;
+            background-color: var(--brand-700);
             right: -44px;
             top: 45%;
             z-index: 10;
@@ -157,7 +174,7 @@
             width: 19px;
             height: 19px;
             border-radius: 100%;
-            background-color: #175cd3;
+            background-color: var(--brand-700);
             left: -44px;
             top: 40%;
             z-index: 10;
@@ -176,8 +193,8 @@
           border-radius: 50%;
           border-left-width: 19px;
 
-          border-top-color: #175cd3;
-          border-right-color: #175cd3;
+          border-top-color: var(--brand-700);
+          border-right-color: var(--brand-700);
         }
       }
       .circle {
@@ -193,10 +210,10 @@
         box-shadow: 2.437px 3.046px 12.183px 0.609px rgba(208, 213, 221, 0.4),
           7.31px 1.218px 17.056px 0px rgba(0, 0, 0, 0.12) inset;
         &::after {
-          background-color: #175cd3;
+          background-color: var(--brand-700);
         }
         &::before {
-          background-color: #175cd3;
+          background-color: var(--brand-700);
         }
       }
     }
@@ -206,12 +223,6 @@
       &:nth-child(odd) {
         .circle {
           .circle-border {
-            // position: absolute;
-            // width: 195px;
-            // height: 195px;
-            // border: 19px solid transparent;
-            // transform: rotate(-45deg);
-            // border-radius: 50%;
             border-bottom-color: var(--gray-light-200);
             border-left-color: var(--gray-light-200);
           }
@@ -269,10 +280,10 @@
         box-shadow: 2.437px 3.046px 12.183px 0.609px rgba(208, 213, 221, 0.4),
           7.31px 1.218px 17.056px 0px rgba(0, 0, 0, 0.12) inset;
         &::after {
-          background-color: #175cd3;
+          background-color: var(--brand-700);
         }
         &::before {
-          background-color: #175cd3;
+          background-color: var(--brand-700);
         }
       }
     }

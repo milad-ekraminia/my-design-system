@@ -32,7 +32,7 @@ const Table = <T,>({
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
-    estimateSize: () => 40, 
+    estimateSize: () => 40,
     getScrollElement: () => tableContainerRef.current,
     measureElement:
       typeof window !== "undefined" &&
@@ -41,6 +41,7 @@ const Table = <T,>({
         : undefined,
     overscan: 5,
   });
+
   const renderNotExist = useCallback(
     () => (
       <div className=" no-data">

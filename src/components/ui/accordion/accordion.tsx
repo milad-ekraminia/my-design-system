@@ -19,7 +19,8 @@ interface AccordionProps {
 
 const Accordion = ({ data, setKesintiNumber, isSelected }: AccordionProps) => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
-  const toggleAccordion = () => {
+  const toggleAccordion = (e: React.MouseEvent) => {
+    e.stopPropagation();
     setIsExpanded((prev) => !prev);
   };
 

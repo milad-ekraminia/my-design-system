@@ -1,0 +1,80 @@
+@use "/src/assets/styles/mixins" as *;
+.custom-button {
+  @include flex-center(center, center);
+  display: inline-flex;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  height: 40px;
+  transition: background-color 0.3s;
+  gap: var(--space-2);
+  // TODO: MILAD CONSIDER CHECKING THIS CLASS
+  &.button-full {
+    border: 1px solid;
+    border-image-source: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-color: var(--brand-600);
+    color: var(--base-white);
+    width: 100%;
+    font-weight: 600;
+    font-size: var(--font-size-text-md);
+    line-height: var(--line-height-text-md);
+  }
+  &.button-secondary {
+    border: 1px solid var(--gray-light-300);
+    background: var(--base-white);
+    box-shadow: 0px 0px 0px 1px var(--shadow-skeumorphic-inner-border) inset,
+      0px -2px 0px 0px var(-shadow-skeumorphic-inner) inset,
+      0px 1px 2px 0px var(--shadow-x);
+    &.disabled {
+      pointer-events: none;
+    }
+    &:hover {
+      background-color: var(--gray-light-50);
+    }
+
+    &:disabled {
+      color: var(--gray-light-400);
+    }
+    .label {
+      font-size: var(--space-4);
+    }
+  }
+  &.button-primary {
+    display: inline-flex;
+    @include flex-center(center, center);
+
+    border: 1px solid;
+    border-image-source: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0) 100%
+    );
+
+    background-color: var(--brand-600);
+    color: var(--base-white);
+    &.disabled {
+      background-color: var(--gray-light-100);
+      color: var(--gray-light-400);
+      pointer-events: none;
+    }
+    &:hover {
+      background-color: var(--brand-700);
+    }
+
+    &:disabled {
+      background-color: var(--gray-light-100);
+    }
+    .label {
+      font-size: var(--font-size-text-md);
+    }
+  }
+
+  .icon {
+    display: flex;
+    @include flex-center(flex-start, center);
+  }
+}

@@ -1,0 +1,121 @@
+import React, { useCallback, useRef, useState } from "react";
+import {
+  ColumnDef,
+  getCoreRowModel,
+  useReactTable,
+} from "@tanstack/react-table";
+import { useVirtualizer } from "@tanstack/react-virtual";
+import { ITableProps } from "@/types/components/ui/table";
+import TableHeader from "./table-head/table-head";
+import TableRow from "./table-row/table-row";
+import "./table.scss";
+import Pagination from "@/components/ui/pagination/Pagination";
+import { getClassNames } from "@/helpers/get-class-names";
+
+const Table = <T,>({
+  isLoading,
+  data,
+  columns,
+  renderLoading,
+  maxHeight,
+  headerChildren,
+}: ITableProps<T>) => {
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = 10;
+
+  const table = useReactTable<T>({
+    data: data,
+    columns: columns as ColumnDef<T>[],
+    getCoreRowModel: getCoreRowModel(),
+  });
+  const { rows } = table.getRowModel();
+  const tableContainerRef = useRef<HTMLDivElement>(null);
+  const rowVirtualizer = useVirtualizer({
+    count: rows.length,
+    estimateSize: () => 40,
+    getScrollElement: () => tableContainerRef.current,
+    measureElement:
+      typeof window !== "undefined" &&
+      navigator.userAgent.indexOf("Firefox") === -1
+        ? (element) => element?.getBoundingClientRect().height
+        : undefined,
+    overscan: 5,
+  });
+
+  const renderNotExist = useCallback(
+    () => (
+      <div className=" no-data">
+        <p>no element was found</p>
+      </div>
+    ),
+    []
+  );
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+  // todo if the dropdown is same in whole project move to component
+
+  return (
+    <div
+      className={getClassNames("table-wrapper", [
+        [!headerChildren, "borderless"],
+      ])}
+    >
+      {headerChildren}
+      <div
+        ref={tableContainerRef}
+        className={`table-container`}
+        // style={{ height: rows.length * 40 }}
+      >
+        <table className="table-x">
+          <TableHeader headerGroups={table.getHeaderGroups()} />
+          <tbody
+            className="table-body"
+            style={{
+              maxHeight: maxHeight,
+              height: `${rowVirtualizer.getTotalSize()}px`,
+            }}
+          >
+            {isLoading && (
+              <tr>
+                <td colSpan={columns.length} className="loading-row">
+                  {renderLoading?.()}
+                </td>
+              </tr>
+            )}
+            {(data?.length || 0) > 0 || (!isLoading && renderNotExist())}
+
+            {rowVirtualizer.getVirtualItems().length > 0 &&
+              data?.length > 0 &&
+              rowVirtualizer.getVirtualItems().map((virtualRow) => {
+                const row = rows[virtualRow.index];
+
+                return (
+                  <React.Fragment key={row.id}>
+                    <TableRow
+                      key={virtualRow.index}
+                      rowIndex={virtualRow.index}
+                      data-testid={`row-${virtualRow.index}`}
+                      onClick={() => {}}
+                      columns={columns}
+                      rowVirtualizer={rowVirtualizer}
+                      virtualRow={virtualRow}
+                      row={row}
+                    />
+                  </React.Fragment>
+                );
+              })}
+          </tbody>
+        </table>
+      </div>
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={handlePageChange}
+        hasCount={true}
+      />
+    </div>
+  );
+};
+
+export default Table;

@@ -1,5 +1,6 @@
 import React from "react";
 import "./check-box.scss";
+import { TikSvg } from "@/assets/icons/tik-svg";
 interface SharedCheckboxProps {
   label?: string;
   checked: boolean;
@@ -18,7 +19,9 @@ export const Checkbox: React.FC<SharedCheckboxProps> = ({
   return (
     <label className="custom-checkbox">
       <input type="checkbox" checked={checked} onChange={handleChange} />
-      <span></span>
+      <span>
+        <TikSvg />
+      </span>
       {label}
     </label>
   );

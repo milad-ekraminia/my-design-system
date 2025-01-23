@@ -73,12 +73,7 @@ const selectOptions = [
 ];
 const FilterBox = ({ setKesintiNumber, kesintiNumber }: FilterBoxProps) => {
   return (
-    <CardColumnWrapper
-      title="Filtre Seçenekleri"
-      currentPage={1}
-      totalPages={10}
-      onPageChange={() => {}}
-    >
+    <CardColumnWrapper currentPage={1} totalPages={10} onPageChange={() => {}}>
       <div className="kesinti-search-box">
         <SelectInput
           label="Filtre Seçenekleri"

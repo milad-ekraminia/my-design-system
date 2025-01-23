@@ -81,7 +81,7 @@ const FilterBox = ({ setKesintiNumber, kesintiNumber }: FilterBoxProps) => {
           options={selectOptions}
           placeholder="Kesinti Numarasıyla Ara"
         />
-        <Input label="Kesinti ID" />
+        <Input label="Kesinti ID" placeholder="Kesinti ID'si girin"/>
         <Button variant="full">Ara</Button>
       </div>
 

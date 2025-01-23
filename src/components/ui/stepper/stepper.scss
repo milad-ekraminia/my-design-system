@@ -84,8 +84,8 @@
       .circle {
         .circle-border {
           position: absolute;
-          width: 11.9rem;
-          height: 11.9rem;
+          width: 11.8rem;
+          height: 11.8rem;
           border: 19px solid transparent;
           transform: rotate(-45deg);
           border-radius: 50%;
@@ -94,8 +94,8 @@
         &::after {
           content: "";
           position: absolute;
-          width: 1.1rem;
-          height: 1.1rem;
+          width: 1.15rem;
+          height: 1.15rem;
           border-radius: 100%;
 
           right: -37.3%;
@@ -105,11 +105,11 @@
         &::before {
           content: "";
           position: absolute;
-          width: 1.1rem;
-          height: 1.1rem;
+          width: 1.15rem;
+          height: 1.15rem;
           border-radius: 100%;
 
-          left: -38%;
+          left: -37%;
           top: 43%;
           z-index: 10;
         }

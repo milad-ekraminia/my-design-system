@@ -74,7 +74,7 @@ const selectOptions = [
 const FilterBox = ({ setKesintiNumber, kesintiNumber }: FilterBoxProps) => {
   return (
     <CardColumnWrapper
-      title="Rapor Geçmişi"
+      title="Filtre Seçenekleri"
       currentPage={1}
       totalPages={10}
       onPageChange={() => {}}

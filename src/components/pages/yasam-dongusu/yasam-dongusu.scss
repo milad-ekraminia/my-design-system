@@ -28,6 +28,9 @@
   gap: var(--spacing-3xl);
   flex: 1 0 0;
   align-self: stretch;
+  @include respond-to("xl") {
+    grid-column: span 8;
+  }
   .details-wrapper {
     width: 100%;
     @include flex-center(flex-start, flex-start);

@@ -15,15 +15,17 @@ const Stepper: React.FC<StepperProps> = ({
   kesintiNumber,
   onClick,
 }) => {
+  console.log("🚀 ~ activeStep:", activeStep, kesintiNumber);
+  
   return (
-    <div
-      className={getClassNames("stepper-container", [
-        [activeStep > -1, "active"],
-        [kesintiNumber !== null && activeStep == -1, "completed"],
-        [kesintiNumber == null && activeStep < 0, "inactive"],
-      ])}
-    >
-      <div className="steps">
+    <div className="stepper-wrapper">
+      <div
+        className={getClassNames("stepper-container", [
+          [activeStep > -1, "active"],
+          [kesintiNumber !== null && activeStep == -1, "completed"],
+          [kesintiNumber == null && activeStep < 0, "inactive"],
+        ])}
+      >
         {steps.map((step, index) => (
           <button
             className="step"
@@ -54,7 +56,11 @@ const Stepper: React.FC<StepperProps> = ({
           </button>
         ))}
       </div>
-      <span className="inactive-instruction">
+      <span
+        className={getClassNames("instruction", [
+          [kesintiNumber == null && activeStep < 0, "inactive"],
+        ])}
+      >
         Lütfen sol taraftan bir kesinti seçiniz.
       </span>
     </div>

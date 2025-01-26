@@ -4,7 +4,7 @@ import InfoBox from "@/components/pages/yasam-dongusu/info-box";
 import { useState } from "react";
 
 const YasamDongusu = () => {
-  const [activeStep, setActiveStep] = useState<number>(-1);
+  const [activeStep, setActiveStep] = useState<number>(3);
   const [kesintiNumber, setKesintiNumber] = useState<number | null>(null);
 
 

@@ -14,7 +14,7 @@
     position: relative;
     background: none;
     padding: 0;
-    & div {
+    & > div {
       width: 100%;
       height: 20px;
     }
@@ -53,7 +53,11 @@
       }
 
       .icon {
-        font-size: 24px;
+        // font-size: 24px;
+        svg {
+          width: 27px;
+          height: 27px;
+        }
         svg path,
         svg rect {
           stroke: var(--fg-disabled);
@@ -71,6 +75,7 @@
         color: var(--text-brand-secondary-700);
       }
     }
+
     &:nth-child(odd) {
       flex-direction: column-reverse;
       .circle {
@@ -92,22 +97,22 @@
         &::after {
           content: "";
           position: absolute;
-          width: 19px;
-          height: 19px;
+          width: 18.3px;
+          height: 18.3px;
           border-radius: 100%;
           background-color: var(--gray-light-200);
           right: -45px;
-          top: 44%;
+          top: 42%;
           z-index: 10;
         }
         &::before {
           content: "";
           position: absolute;
-          width: 19px;
-          height: 19px;
+          width: 17.8px;
+          height: 17.8px;
           border-radius: 100%;
           background-color: var(--gray-light-200);
-          left: -45px;
+          left: -45.2px;
           top: 40%;
           z-index: 10;
         }
@@ -141,6 +146,55 @@
         }
       }
     }
+    &:first-child {
+      .circle {
+        &::before {
+          content: "";
+          left: -41.5%;
+          top: 43%;
+          width: 19.5px;
+          height: 19.8px;
+        }
+        &::after {
+          right: -44px;
+          top: 44%;
+        }
+      }
+    }
+    &:last-child {
+      .circle {
+        &::after {
+          width: 19.3px;
+          height: 19.3px;
+          right: -45px;
+          top: 42%;
+        }
+      }
+    }
+    &:nth-child(4) {
+      .circle {
+        .circle-border {
+          width: 186px;
+          height: 182.2px;
+        }
+      }
+    }
+    &:nth-child(3) {
+      .circle {
+        .circle-border {
+          width: 198px;
+          height: 201px;
+        }
+      }
+    }
+    &:nth-child(5) {
+      .circle {
+        &::before {
+          left: -44.2px;
+          top: 41%;
+        }
+      }
+    }
   }
   &-completed {
     .step {
@@ -156,56 +210,41 @@
             border-bottom-color: #175cd3;
             border-left-color: #175cd3;
           }
-
           &::after {
-            content: "";
-            position: absolute;
-            width: 19px;
-            height: 19px;
             border-radius: 100%;
             background-color: #175cd3;
-            right: -44px;
-            top: 45%;
-            z-index: 10;
           }
           &::before {
-            content: "";
-            position: absolute;
-            width: 19px;
-            height: 19px;
             border-radius: 100%;
             background-color: #175cd3;
-            left: -44px;
-            top: 40%;
-            z-index: 10;
           }
         }
       }
 
       &:nth-child(even) {
         .circle-border {
-          position: absolute;
-          width: 189px;
-          height: 181px;
-          border: 19px solid transparent;
+          // position: absolute;
+          // width: 189px;
+          // height: 181px;
+          // border: 19px solid transparent;
 
-          transform: rotate(-45deg);
-          border-radius: 50%;
-          border-left-width: 19px;
+          // transform: rotate(-45deg);
+          // border-radius: 50%;
+          // border-left-width: 19px;
 
           border-top-color: #175cd3;
           border-right-color: #175cd3;
         }
       }
       .circle {
-        width: 112px;
-        height: 112px;
-        border-radius: 50%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        position: relative;
-        border: 2.437px solid var(--base-white);
+        // width: 112px;
+        // height: 112px;
+        // border-radius: 50%;
+        // display: flex;
+        // justify-content: center;
+        // align-items: center;
+        // position: relative;
+        // border: 2.437px solid var(--base-white);
         background: var(--base-white);
         box-shadow: 2.437px 3.046px 12.183px 0.609px rgba(208, 213, 221, 0.4),
           7.31px 1.218px 17.056px 0px rgba(0, 0, 0, 0.12) inset;

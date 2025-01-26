@@ -1,7 +1,7 @@
 import { SvgProps } from "@/types/icons/types";
 
 export const ArrowRightSvg = ({
-  width = "20",
+  width = "21.82",
   height = "20",
   fill = "none",
 }: SvgProps) => {

@@ -1,9 +1,24 @@
+interface DetailsCardType {
+  title: string;
+  value: number | string;
+}
 interface DetailsCardWrapperProps {
-  children: React.ReactNode;
+  data: DetailsCardType[];
 }
 
-const DetailsCardWrapper = ({ children }: DetailsCardWrapperProps) => {
-  return <ul className="details-card">{children}</ul>;
+const DetailsCardWrapper = ({ data }: DetailsCardWrapperProps) => {
+  return (
+    <ul className="details-card">
+      {data.map((item: DetailsCardType) => {
+        return (
+          <li className={`details-card-cols`} key={item.title}>
+            <span className="key">{item.title}</span>
+            <span className="value">{item.value}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
 };
 
 export default DetailsCardWrapper;

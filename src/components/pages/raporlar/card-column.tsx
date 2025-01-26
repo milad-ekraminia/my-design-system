@@ -21,16 +21,12 @@ export const CardColumn = () => {
                   </span>
                 </div>
                 <div className="item-row">
-                  <span className="row-header">Rapor Adı</span>
-                  <span className="row-value">
-                    Uzun Süreli Kesinti Tazminat
-                  </span>
+                  <span className="row-header">Tarih</span>
+                  <span className="row-value">19.12.2023 - 20.12.2023</span>
                 </div>
                 <div className="item-row">
-                  <span className="row-header">Rapor Adı</span>
-                  <span className="row-value">
-                    Uzun Süreli Kesinti Tazminat
-                  </span>
+                  <span className="row-header">Kullanıcı</span>
+                  <span className="row-value">Ali Veli</span>
                 </div>
               </div>
               <div className="handlers">

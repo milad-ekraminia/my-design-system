@@ -5,7 +5,7 @@ const AffectedInstallationSummary = () => {
   const data = stepData[2];
 
   return (
-    <DetailsWrapper title="Bildirim Detayları">
+    <DetailsWrapper title="Etkilenen Tesisatlar Özetleri">
       <Table
         data={data.data}
         columns={data?.columns ?? []}

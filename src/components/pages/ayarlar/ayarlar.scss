@@ -1,0 +1,21 @@
+@use "/src/assets/styles/mixins" as *;
+.ayarlar-cards-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-3xl);
+  .ayarlar-card-item {
+    padding: var(--spacing-3xl) var(--spacing-3xl) var(--spacing-xl)
+      var(--spacing-3xl);
+    border-radius: var(--radius-xl);
+    @include flex-center(flex-start, flex-start);
+    flex-direction: column;
+    border: 1px solid var(--border-secondary);
+
+    .card-info {
+      @include flex-center(flex-start, flex-start);
+      padding-bottom: var(--spacing-3xl);
+      flex-direction: column;
+      border-bottom: 1px solid var(--border-secondary);
+    }
+  }
+}

@@ -66,36 +66,45 @@
 
 .details-card-wrapper {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   padding: 0px var(--spacing-xl) var(--spacing-xl) var(--spacing-xl);
   align-items: flex-start;
   gap: 16px;
   align-self: stretch;
 
   .details-card {
-    @include flex-center(space-between, flex-start);
-    flex-direction: column;
-    flex: 1 0 0;
+    @include flex-center(space-between, center);
     align-self: stretch;
-    padding: var(--spacing-md);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-disabled);
+    padding: var(--spacing-xl);
+    border-radius: 8px;
+    border: 1px solid var(--border-secondary);
     background-color: var(--bg-secondary-alt);
-    &-rows {
-      @include flex-center(space-between, center);
+    overflow-x: auto;
+    &-cols {
+      @include flex-center(center, center);
+      flex-direction: column;
       width: 100%;
-      padding: var(--spacing-lg);
-      border-bottom: 1px solid var(--border-secondary);
       .key {
-        color: var(--text-secondary-700);
+        padding: var(--spacing-md) var(--spacing-3xl);
+        width: 100%;
+        color: var(--text-tertiary-600);
         font-size: var(--font-size-text-sm);
         font-weight: 500;
         line-height: var(--line-height-text-sm);
+        align-self: flex-start;
+        border-bottom: 1px solid var(--border-secondary);
+        text-wrap: nowrap;
       }
       .value {
+        padding: var(--spacing-md) var(--spacing-3xl);
+        width: 100%;
         color: var(--text-primary-900);
         font-size: var(--font-size-text-sm);
         font-weight: 500;
         line-height: var(--line-height-text-sm);
+        align-self: flex-start;
+        text-wrap: nowrap;
       }
     }
   }

@@ -2,18 +2,10 @@
 
 .stepper-container {
   @include flex-center(space-between, center);
-  flex-direction: column;
   padding: 20px 0;
   width: 800px;
   margin: auto;
-  gap: var(--spacing-2xl);
-  .inactive-instruction {
-    display: none;
-  }
-  .steps {
-    width: 100%;
-    @include flex-center(space-between, center);
-  }
+
   .step {
     text-align: center;
     @include flex-center(space-between, center);
@@ -90,9 +82,11 @@
       .circle {
         .circle-border {
           position: absolute;
-          width: 11.8rem;
-          height: 11.8rem;
+          width: 199px;
+          height: 196px;
           border: 19px solid transparent;
+          border-bottom-color: var(--gray-light-200);
+          border-left-color: var(--gray-light-200);
           transform: rotate(-45deg);
           border-radius: 50%;
           transition: all 0.3s ease-in-out;
@@ -126,26 +120,27 @@
           z-index: 10;
           transition: all 0.3s ease-in-out;
         }
-        // &.active {
-        //   &::after {
-        //     background-color: var(--brand-700);
-        //     z-index: 9;
-        //   }
-        //   &::before {
-        //     background-color: var(--brand-700);
-        //     z-index: 9;
-        //   }
-        // }
+        &.active {
+          &::after {
+            background-color: #175cd3;
+            z-index: 9;
+          }
+          &::before {
+            background-color: #175cd3;
+            z-index: 9;
+          }
+        }
       }
     }
 
     &:nth-child(even) {
       .circle-border {
         position: absolute;
-        width: 12rem;
-        height: 12rem;
+        width: 187px;
+        height: 181px;
         border: 19px solid transparent;
-
+        border-top-color: var(--gray-light-200);
+        border-right-color: var(--gray-light-200);
         transform: rotate(-45deg);
         border-radius: 50%;
         border-left-width: 19px;
@@ -206,10 +201,9 @@
       }
     }
   }
-  &.stepper-container-active {
+  &-completed {
     .step {
       &:nth-child(odd) {
-        flex-direction: column-reverse;
         .circle {
           .circle-border {
             // position: absolute;
@@ -281,70 +275,46 @@
             // border-radius: 50%;
             border-bottom-color: var(--gray-light-200);
             border-left-color: var(--gray-light-200);
-
-            &.active {
-              border-bottom-color: var(--brand-700);
-              border-left-color: var(--brand-700);
-            }
           }
 
           &::after {
             content: "";
             position: absolute;
+            width: 19px;
+            height: 19px;
+            border-radius: 100%;
             background-color: var(--gray-light-200);
+            right: -44px;
+            top: 45%;
+            z-index: 10;
           }
           &::before {
             content: "";
             position: absolute;
+            width: 19px;
+            height: 19px;
+            border-radius: 100%;
             background-color: var(--gray-light-200);
-          }
-          &.active {
-            &::after {
-              background-color: var(--brand-700);
-              z-index: 9;
-            }
-            &::before {
-              background-color: var(--brand-700);
-              z-index: 9;
-            }
+            left: -44px;
+            top: 40%;
+            z-index: 10;
           }
         }
       }
 
       &:nth-child(even) {
         .circle-border {
+          position: absolute;
+          width: 189px;
+          height: 181px;
+          border: 19px solid transparent;
+
+          transform: rotate(-45deg);
+          border-radius: 50%;
+          border-left-width: 19px;
+
           border-top-color: var(--gray-light-200);
           border-right-color: var(--gray-light-200);
-          &.active {
-            border-top-color: var(--brand-700);
-            border-right-color: var(--brand-700);
-          }
-        }
-      }
-    }
-  }
-  &.stepper-container-completed {
-    .step {
-      &:nth-child(odd) {
-        .circle {
-          .circle-border {
-            border-bottom-color: var(--brand-700);
-            border-left-color: var(--brand-700);
-          }
-
-          &::after {
-            background-color: var(--brand-700);
-          }
-          &::before {
-            background-color: var(--brand-700);
-          }
-        }
-      }
-
-      &:nth-child(even) {
-        .circle-border {
-          border-top-color: var(--brand-700);
-          border-right-color: var(--brand-700);
         }
       }
       .circle {
@@ -360,58 +330,10 @@
         box-shadow: 2.437px 3.046px 12.183px 0.609px rgba(208, 213, 221, 0.4),
           7.31px 1.218px 17.056px 0px rgba(0, 0, 0, 0.12) inset;
         &::after {
-          background-color: var(--brand-700);
+          background-color: #175cd3;
         }
         &::before {
-          background-color: var(--brand-700);
-        }
-      }
-    }
-  }
-  &.stepper-container-inactive {
-    .inactive-instruction {
-      display: block;
-    }
-    .step {
-      .label {
-        visibility: hidden;
-      }
-      .circle {
-        background-color: var(--gray-light-100);
-        border: 1px dashed var(--border-secondary);
-        box-shadow: none;
-        cursor: initial;
-        &-content {
-          display: none;
-        }
-      }
-    }
-    .step {
-      &:nth-child(odd) {
-        .circle {
-          .circle-border {
-            border-bottom-color: var(--gray-light-100);
-            border-left-color: var(--gray-light-100);
-          }
-
-          &::after {
-            background-color: var(--gray-light-100);
-            right: -35.3%;
-            top: 40%;
-          }
-          &::before {
-            content: "";
-            left: -36%;
-            top: 43%;
-            background-color: var(--gray-light-100);
-          }
-        }
-      }
-
-      &:nth-child(even) {
-        .circle-border {
-          border-top-color: var(--gray-light-100);
-          border-right-color: var(--gray-light-100);
+          background-color: #175cd3;
         }
       }
     }

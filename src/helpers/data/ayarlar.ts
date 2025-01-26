@@ -21,20 +21,13 @@ export const ayarlarTopCards = [
 export const ayarlarBotCards = [
   {
     title: "Kullanıcı Ayarları",
-    deescription: "Şablonları",
-    btnText: "Şablonları Görüntüle",
+    primaryBtnText: "Yönetim",
+    secondaryBtnText: "Ayarları Görüntüle",
     id: 0,
   },
   {
     title: "Rol ve Yetki Ayarları ",
-    deescription: "Şablonları",
-    btnText: "Şablonları Görüntüle",
+    secondaryBtnText: "Rol ve Yetkileri Görüntüle",
     id: 1,
-  },
-  {
-    title: "KVKK Ayarları",
-    deescription: "Şablonları",
-    btnText: "Şablonları Görüntüle",
-    id: 2,
   },
 ];

@@ -8,7 +8,7 @@ const ReportsEffects = () => {
   const [activeTab, setActiveTab] = useState<string>(data.tabs[0].title);
 
   return (
-    <DetailsWrapper title="Bildirim Detayları">
+    <DetailsWrapper title="Raporlara etkisi">
       <div className="tabs-wrapper">
         <Tabs
           activeTab={activeTab}

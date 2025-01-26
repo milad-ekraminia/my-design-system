@@ -17,26 +17,8 @@ const KesintiDetails = () => {
         />
       </div>
       <div className="details-card-wrapper">
-        <DetailsCardWrapper>
-          {detailsCardData.data.details.map((item) => {
-            return (
-              <li className="details-card-rows" key={item.title}>
-                <span className="key">{item.title}</span>
-                <span className="value">{item.value}</span>
-              </li>
-            );
-          })}
-        </DetailsCardWrapper>
-        <DetailsCardWrapper>
-          {detailsCardData.data.dates.map((item) => {
-            return (
-              <li className="details-card-rows" key={item.title}>
-                <span className="key">{item.title}</span>
-                <span className="value">{item.value}</span>
-              </li>
-            );
-          })}
-        </DetailsCardWrapper>
+        <DetailsCardWrapper data={detailsCardData.data.details} />
+        <DetailsCardWrapper data={detailsCardData.data.dates} />
       </div>
     </DetailsWrapper>
   );

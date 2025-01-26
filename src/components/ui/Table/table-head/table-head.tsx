@@ -20,31 +20,45 @@ const TableHeaderMemo = ({ headerGroups }: IHeaderProps) => {
   };
   const selectOptions = [
     {
-      displayName: "10",
+      displayName: "Eşittir",
       value: 1,
       id: 1,
     },
     {
-      displayName: "20",
+      displayName: "Eşit Değildir",
       value: 2,
       id: 2,
     },
     {
-      displayName: "50",
+      displayName: "Büyük veya Eşittir",
       value: 3,
       id: 3,
     },
     {
-      displayName: "100",
+      displayName: "Daha Küçük",
       value: 4,
       id: 4,
+    },
+    {
+      displayName: "Küçük veya Eşittir",
+      value: 5,
+      id: 5,
+    },
+    {
+      displayName: "Boş",
+      value: 6,
+      id: 6,
+    },
+    {
+      displayName: "Dolu",
+      value: 7,
+      id: 7,
     },
   ];
   const filterContent = (
     <div className="filter-content">
       <SelectInput
-        placeholder="20"
-        label="Test"
+        placeholder="Eşittir"
         options={selectOptions}
         setValue={() => {}}
       />

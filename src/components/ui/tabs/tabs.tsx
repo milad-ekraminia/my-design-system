@@ -5,7 +5,6 @@ interface TabsType {
   title: string;
   id: number;
   icon?: ReactNode;
-  active: boolean;
 }
 
 interface TabsProps {
@@ -13,7 +12,7 @@ interface TabsProps {
   activeTab: string;
   onTabClick: (tab: string) => void;
 }
-const Tabs = ({ activeTab = "Test 2", onTabClick, tabs }: TabsProps) => {
+const Tabs = ({ activeTab, onTabClick, tabs }: TabsProps) => {
   // TODO: CONSIDER REPLACING TABS WITH DUMMY DATA
   return (
     <ul className="tabs-list">

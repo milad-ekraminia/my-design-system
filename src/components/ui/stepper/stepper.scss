@@ -31,6 +31,7 @@
       box-shadow: 2.437px 3.046px 12.183px 0.609px rgba(208, 213, 221, 0.4),
         7.31px 1.218px 17.056px 0px rgba(0, 0, 0, 0.12) inset;
       cursor: pointer;
+      transition: all 0.5s ease-in-out;
 
       &.active-tab {
         background-color: var(--bg-brand-solid-hover);
@@ -88,6 +89,7 @@
           border-left-color: var(--gray-light-200);
           transform: rotate(-45deg);
           border-radius: 50%;
+          transition: all 0.3s ease-in-out;
           &.active {
             border-bottom-color: #175cd3;
             border-left-color: #175cd3;
@@ -104,6 +106,7 @@
           right: -45px;
           top: 42%;
           z-index: 10;
+          transition: all 0.3s ease-in-out;
         }
         &::before {
           content: "";
@@ -115,6 +118,7 @@
           left: -45.2px;
           top: 40%;
           z-index: 10;
+          transition: all 0.3s ease-in-out;
         }
         &.active {
           &::after {
@@ -140,6 +144,7 @@
         transform: rotate(-45deg);
         border-radius: 50%;
         border-left-width: 19px;
+        transition: all 0.3s ease-in-out;
         &.active {
           border-top-color: #175cd3;
           border-right-color: #175cd3;

@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button/button";
+import DateInput from "@/components/ui/date-input/date-input";
 import SelectInput from "@/components/ui/select-input/select-input";
 import Table from "@/components/ui/Table/table";
 import { useCallback } from "react";
@@ -100,13 +101,13 @@ export const RaporlarTable = () => {
   return (
     <div className="raporlar-table-wrapper">
       <div className="raporlar-header">
-        <div className="">
+        <div className="first-box">
           <SelectInput
             setValue={() => {}}
             options={selectOptions}
             placeholder="Tablo-1"
           />
-          <input type="date" />
+      <DateInput />
         </div>
         <div className="">
           <Button variant="secondary">

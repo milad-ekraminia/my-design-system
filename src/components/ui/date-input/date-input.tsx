@@ -1,7 +1,7 @@
 import DatePicker from "react-multi-date-picker";
 import InputIcon from "react-multi-date-picker/components/input_icon";
 import TimePicker from "react-multi-date-picker/plugins/time_picker";
-import "./date-input.scss"
+import "./date-input.scss";
 
 const DateInput = ({
   periodType,

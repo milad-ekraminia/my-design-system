@@ -1,21 +1,55 @@
 @use "/src/assets/styles/mixins" as *;
-.ayarlar-cards-wrapper {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+.ayarlar-container {
+  grid-column: span 12;
+  display: flex;
+  padding: var(--spacing-xl);
+  flex-direction: column;
+  align-items: center;
   gap: var(--spacing-3xl);
-  .ayarlar-card-item {
-    padding: var(--spacing-3xl) var(--spacing-3xl) var(--spacing-xl)
-      var(--spacing-3xl);
-    border-radius: var(--radius-xl);
-    @include flex-center(flex-start, flex-start);
-    flex-direction: column;
-    border: 1px solid var(--border-secondary);
-
-    .card-info {
-      @include flex-center(flex-start, flex-start);
-      padding-bottom: var(--spacing-3xl);
-      flex-direction: column;
-      border-bottom: 1px solid var(--border-secondary);
+  flex: 1 0 0;
+  align-self: stretch;
+  border-radius: var(--radius-2xl);
+  background: var(--bg-secondary);
+  .cards-wrapper {
+    height: 176px;
+    .ayarlar-top-cards-wrapper {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-3xl);
+      height: 176px;
+      .ayarlar-card-item {
+        padding: var(--spacing-3xl) var(--spacing-3xl) var(--spacing-xl)
+          var(--spacing-3xl);
+        border-radius: var(--radius-xl);
+        @include flex-center(flex-start, flex-start);
+        flex-direction: column;
+        border: 1px solid var(--border-secondary);
+        display: flex;
+        justify-content: center;
+        align-items: start;
+        flex: 1 0 0;
+        gap: var(--spacing-lg);
+        align-self: stretch;
+        background-color: var(--bg-primary);
+        box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+        .card-info {
+          width: 100%;
+          @include flex-center(flex-start, flex-start);
+          gap: var(--spacing-md);
+          padding-bottom: var(--spacing-3xl);
+          flex-direction: column;
+          border-bottom: 1px solid var(--border-secondary);
+        }
+        .custom-button.button-secondary {
+          align-self: end;
+        }
+      }
     }
+  }
+  .ayarlar-bot-wrapper {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
   }
 }

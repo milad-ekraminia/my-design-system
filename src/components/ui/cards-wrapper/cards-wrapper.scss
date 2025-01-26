@@ -6,7 +6,7 @@
   align-self: stretch;
   gap: var(--spacing-xl);
   height: 150px;
-  // @include respond-to("lg") {
-  //   flex-direction: column;
-  // }
+  &-dashboard {
+    grid-column: span 9;
+  }
 }

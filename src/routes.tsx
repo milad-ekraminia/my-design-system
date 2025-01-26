@@ -1,14 +1,14 @@
 import { RouteObject } from "react-router-dom";
 import Bildirim from "./pages/bildirim/Bildirim";
-import Home from "./pages/Home";
 import Kesinti from "./pages/kesinti/Kesinti";
 import { Raporlar } from "./pages/raporlar/Raporlar";
 import YasamDongusu from "./pages/yasam-dongusu/YasamDongusu";
+import Dashboard from "./pages/dashboard/Dashboard";
 
 const routes: RouteObject[] = [
   {
     path: "/",
-    element: <Home />,
+    element: <Dashboard />,
   },
   {
     path: "/bildirimler",

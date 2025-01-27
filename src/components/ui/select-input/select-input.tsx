@@ -14,9 +14,10 @@ interface DropDownProps {
   label?: string;
   options: DropDownOptionsType[];
   // WILL BE ADDED WHEN IMPLEMENTING REACT HOOK FORM
-  setValue: any;
+  setValue?: any;
   disabled?: boolean;
   openDirection?: "up" | "down";
+  selected?: number;
 }
 
 const SelectInput = ({
@@ -26,12 +27,12 @@ const SelectInput = ({
   setValue,
   disabled,
   openDirection = "down",
+  selected = undefined,
 }: DropDownProps) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [selectedOption, setSelectedOption] = useState<number | string | null>(
-    null
+  const [selectedOption, setSelectedOption] = useState<number | undefined>(
+    selected
   );
-
   const handleOpenDropdown = () => {
     if (!disabled) setIsOpen(!isOpen);
   };

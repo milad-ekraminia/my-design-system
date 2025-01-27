@@ -1,11 +1,21 @@
 import { ayarlarBotCards } from "@/helpers/data/ayarlar";
 import "./ayarlar.scss";
 import { Button } from "@/components/ui/button/button";
-export const AyarLarBotCards = () => {
+import { MultiUsersSvg } from "@/assets/icons/multi-users-svg";
+import { RoleSvg } from "@/assets/icons/role-svg";
+interface ayarlarBotCardsProps {
+  handleSectionClick: (section: string) => void;
+}
+export const AyarLarBotCards = ({
+  handleSectionClick,
+}: ayarlarBotCardsProps) => {
   return (
     <div className="ayarlar-bot-wrapper">
       <div className="ayarlar-card-item">
-        <h2 className="card-title">{ayarlarBotCards[0].title}</h2>
+        <h2 className="card-title">
+          <MultiUsersSvg />
+          <span className="">{ayarlarBotCards[0].title}</span>
+        </h2>
         <div className="card-actions">
           <Button variant="secondary">
             {ayarlarBotCards[0].secondaryBtnText}
@@ -15,7 +25,10 @@ export const AyarLarBotCards = () => {
       </div>
       <div className="ayarlar-card-item">
         <div className="card-info">
-          <h2 className="card-title">{ayarlarBotCards[1].title}</h2>
+          <h2 className="card-title">
+            <RoleSvg />
+            <span className="">{ayarlarBotCards[1].title}</span>
+          </h2>
         </div>
         <Button variant="secondary">
           {ayarlarBotCards[1].secondaryBtnText}

@@ -31,3 +31,47 @@ export const ayarlarBotCards = [
     id: 1,
   },
 ];
+export const ayarlarSmsTabs = [
+  {
+    title: "Planlandı",
+    id: 0,
+  },
+  {
+    title: "Başladı",
+    id: 1,
+  },
+  {
+    title: "Tamamlandı",
+    id: 2,
+  },
+  {
+    title: "Güncellendi",
+    id: 3,
+  },
+  {
+    title: "İptal Edildi",
+    id: 4,
+  },
+];
+export const ayarlarMessagesList = [
+  {
+    id: 0,
+    text: "Değerli müşterimiz, bölgenizde etkileneceğiniz kesinti planlanmıştır.",
+  },
+  {
+    id: 1,
+    text: "Sayın abonemiz, bölgenizde etkileneceğiniz kesinti planlanmıştır.",
+  },
+  {
+    id: 2,
+    text: "Sayın abonemiz, bölgenizde 18:00 - 20:00 saatleri arası etkileneceğiniz kesinti planlanmıştır.",
+  },
+  {
+    id: 3,
+    text: "Sayın abonemiz, bölgenizde 15 Kasım 18:00 - 20:00 saatleri arası etkileneceğiniz kesinti planlanmıştır. İyi günler.",
+  },
+  {
+    id: 4,
+    text: "Sayın abonemiz, bölgenizde 15 Kasım 18:00 - 20:00 saatleri arası 2 saat etkileneceğiniz kesinti kapsamında kesinti planlanmıştır. İyi günler.",
+  },
+];

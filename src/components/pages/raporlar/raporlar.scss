@@ -20,20 +20,11 @@
   }
   .raporlar-header {
     width: 100%;
-    // display: grid;
     @include flex-center(space-between, center);
-    .first-box {
+    div {
       @include flex-center(space-between, flex-start);
       gap: var(--spacing-md);
     }
-    // & div {
-    //   @include flex-center(space-between, center);
-    //   // width: 368px;
-    //   gap: 14px;
-    //   .custom-button {
-    //     width: 100%;
-    //   }
-    // }
     input[type="date"] {
       padding: var(--space-2) var(--space-3);
       border-radius: var(--radius-md);

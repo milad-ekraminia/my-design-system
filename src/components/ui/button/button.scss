@@ -7,7 +7,7 @@
   cursor: pointer;
   height: 40px;
   transition: background-color 0.3s;
-  gap: var(--space-2);
+  gap: var(--spacing-xs);
   // TODO: MILAD CONSIDER CHECKING THIS CLASS
   &.button-full {
     border: 1px solid;

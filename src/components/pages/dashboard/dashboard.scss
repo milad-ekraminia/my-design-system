@@ -3,6 +3,45 @@
   grid-row: span 2;
   display: flex;
   flex-direction: column;
+  gap: var(--spacing-lg);
+  border-left: 1px solid var(--border-primary);
+  padding-left: var(--spacing-xl);
+  .line {
+    border-bottom: 1px solid var(--border-primary);
+  }
+  .chart-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    padding: var(--spacing-xl);
+    align-items: center;
+    align-self: stretch;
+    // height: 410px;
+
+    background: var(--bg-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      align-self: stretch;
+      h3 {
+        color: var(--text-secondary-700);
+        font-size: var(--font-size-text-md);
+        line-height: var(--line-height-text-md);
+      }
+      p {
+        color: var(--text-placeholder);
+        /* Text xs/Regular */
+        font-size: var(--font-size-text-xs);
+        font-weight: 400;
+        line-height: var(--Line-height-text-xs, 18px);
+      }
+    }
+  }
 }
 
 .dashboard-content {
@@ -157,6 +196,56 @@
           line-height: var(--line-height-text-sm);
         }
       }
+    }
+  }
+}
+
+.custom-legend-container {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-xl);
+  gap: var(--spacing-lg);
+  align-self: stretch;
+
+  border: 1px solid var(--border-secondary);
+  border-radius: 8px;
+  background-color: var(--bg-primary-hover);
+
+  h3 {
+    color: var(--text-secondary-700);
+    font-size: var(--font-size-text-md);
+    line-height: var(--line-height-text-md);
+  }
+
+  .custom-legend-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    .custom-legend-marker {
+      display: flex; /* Ensures correct positioning */
+      align-items: center;
+    }
+
+    .custom-legend-marker {
+      display: inline-block;
+      width: 20px;
+      height: 8px;
+      border-radius: 999px; /* Rounded marker */
+      background-color: inherit; /* Uses parent element's background color */
+    }
+
+    .custom-legend-text {
+      font-size: 14px;
+    }
+
+    .dashes {
+      // flex-1 border-b border-dashed border-gray-500 mx-2
+      // width: 5rem;
+      flex: 1 0 0;
+      border-bottom: 2px dashed var(--border-secondary);
+      // background-color: red;
+      margin: 0 var(--spacing-md);
     }
   }
 }

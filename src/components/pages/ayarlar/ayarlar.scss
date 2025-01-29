@@ -263,4 +263,12 @@
       }
     }
   }
+  .table-wrapper__header {
+    width: 100%;
+    @include flex-center(space-between, center);
+    &-actions {
+      width: fit-content;
+      @include flex-center(space-between, center);
+    }
+  }
 }

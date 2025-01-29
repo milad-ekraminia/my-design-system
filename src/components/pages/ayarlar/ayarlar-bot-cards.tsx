@@ -11,7 +11,10 @@ export const AyarLarBotCards = ({
 }: ayarlarBotCardsProps) => {
   return (
     <div className="ayarlar-bot-wrapper">
-      <div className="ayarlar-card-item">
+      <button
+        className="ayarlar-card-item"
+        onClick={() => handleSectionClick("ayarlar-table")}
+      >
         <h2 className="card-title">
           <MultiUsersSvg />
           <span className="">{ayarlarBotCards[0].title}</span>
@@ -22,8 +25,11 @@ export const AyarLarBotCards = ({
           </Button>
           <Button variant="primary">{ayarlarBotCards[0].primaryBtnText}</Button>
         </div>
-      </div>
-      <div className="ayarlar-card-item">
+      </button>
+      <button
+        className="ayarlar-card-item"
+        onClick={() => handleSectionClick("roles-table")}
+      >
         <div className="card-info">
           <h2 className="card-title">
             <RoleSvg />
@@ -33,7 +39,7 @@ export const AyarLarBotCards = ({
         <Button variant="secondary">
           {ayarlarBotCards[1].secondaryBtnText}
         </Button>
-      </div>
+      </button>
     </div>
   );
 };

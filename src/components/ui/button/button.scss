@@ -75,6 +75,13 @@
       font-size: var(--font-size-text-md);
     }
   }
+  &.button-danger {
+    border-radius: var(--radius-md);
+    border: 2px solid #ffffff1f;
+    background: var(--button-primary-error-bg);
+    color: var(--fg-white);
+    padding: var(--spacing-xl);
+  }
 
   .icon {
     display: flex;

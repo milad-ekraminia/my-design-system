@@ -5,6 +5,7 @@ import SideChartContainer from "./charts/side-chart-container";
 import SelectInput from "@/components/ui/select-input/select-input";
 import Toggle from "@/components/ui/toggle-button/Toggle";
 import { useState } from "react";
+import TreeMap from "@/components/ui/charts/tree-map";
 const DashboardAside = () => {
   const [isBildirim, setIsBildirim] = useState<boolean>(false);
   return (
@@ -22,7 +23,7 @@ const DashboardAside = () => {
         desc="30 dakika önce güncellendi"
         options={<SelectInput options={[]} placeholder="Diyarbakir" />}
       >
-        <ColumnChart />
+        <TreeMap />
       </SideChartContainer>
     </div>
   );

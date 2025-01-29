@@ -7,8 +7,15 @@ const DashboardCards = () => {
     <CardsWrapper>
       {dashboardCards.map((card) => {
         return (
-            <Card chartStatus={card.chartStatus} count={card.count} key={card.id} percent={card.percent} title={card.title} periodicCount={card.periodicCount}/>
-        )
+          <Card
+            chartStatus={card.chartStatus}
+            count={card.count}
+            key={card.id}
+            percent={card.percent}
+            title={card.title}
+            periodicCount={card.periodicCount}
+          />
+        );
       })}
     </CardsWrapper>
   );

@@ -3,8 +3,11 @@ import "./charts.scss";
 import { ApexOptions } from "apexcharts";
 import Chart from "react-apexcharts";
 
-const DonutChart = () => {
-  const series = [60, 80, 20];
+interface DonutChartProps {
+  series: number[];
+}
+
+const DonutChart = ({ series }: DonutChartProps) => {
   const options: ApexOptions = {
     chart: {
       type: "donut",
@@ -34,6 +37,18 @@ const DonutChart = () => {
         filter: {
           type: "none",
         },
+      },
+    },
+    tooltip: {
+      custom: function ({ series, seriesIndex, w }) {
+        const value = series?.[seriesIndex]; // Get the value
+        const label = w.config.labels?.[seriesIndex]; // Get the corresponding label
+
+        return `
+          <div class="donut-tooltip">
+            <span>${label}: ${value ?? "No Data"}</span>
+          </div>
+        `;
       },
     },
 

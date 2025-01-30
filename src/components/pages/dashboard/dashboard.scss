@@ -31,7 +31,7 @@
       h3 {
         color: var(--text-secondary-700);
         font-size: var(--font-size-text-md);
-        line-height: var(--line-height-text-md);
+        line-height: var(--line-height-text-lg);
       }
       p {
         color: var(--text-placeholder);
@@ -89,6 +89,97 @@
     }
   }
 
+  .outage-rate-card {
+    display: flex;
+    padding: var(--spacing-xl);
+    justify-content: space-between;
+    flex: 1 0 0;
+    align-self: stretch;
+    height: 12rem;
+
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-xl);
+    background-color: var(--base-white);
+    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    .content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      .header {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xxs);
+        h1 {
+          font-size: var(--font-size-text-lg);
+          font-weight: 600;
+          color: var(--text-secondary-700);
+          line-height: var(--line-height-text-lg);
+        }
+        p {
+          color: var(--text-disabled);
+          font-size: var(--font-size-text-xs);
+          font-weight: 400;
+          line-height: var(--line-height-text-xs);
+        }
+      }
+      .extra-info {
+        display: flex;
+        flex-direction: column;
+        align-self: stretch;
+        gap: var(--spacing-xs);
+        .piechart-legend {
+          display: flex;
+          align-items: center;
+          gap: var(--spacing-lg);
+          li {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            .legend-point {
+              width: 14px;
+              height: 14px;
+              border-radius: var(--radius-full);
+            }
+            p {
+              color: var(--text-secondary-700);
+              font-size: var(--font-size-text-sm);
+              font-weight: 600;
+              line-height: var(--line-height-text-sm);
+            }
+          }
+        }
+        .subs-container {
+          display: flex;
+          align-items: center;
+          gap: var(--spacing-md);
+          .subs-info {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            p {
+              color: var(--text-quaternary-500);
+              font-size: var(--font-size-text-sm);
+              font-weight: 400;
+              line-height: var(--line-height-text-sm);
+            }
+            .percent {
+              color: var(--text-success-primary-600);
+              font-size: var(--font-size-text-sm);
+              font-weight: 500;
+              line-height: var(--line-height-text-sm);
+            }
+          }
+        }
+      }
+    }
+    .chart {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30%;
+    }
+  }
+
   .subscriber-count-card {
     display: flex;
     flex-direction: column;
@@ -96,7 +187,7 @@
     gap: var(--spacing-xl);
     flex: 1 0 0;
     align-self: stretch;
-    height: fit-content;
+    height: 12rem;
 
     border: 1px solid var(--border-primary);
     border-radius: var(--radius-xl);

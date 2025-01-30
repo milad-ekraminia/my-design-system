@@ -1,61 +1,33 @@
 import { ApexOptions } from "apexcharts";
 import Chart from "react-apexcharts";
 
-const TreeMap = ({ data, labels }: any) => {
+const TreeMap = ({ data }: any) => {
   const series = [
     {
       data: [
         {
-          x: "New Delhi",
-          y: 218,
+          x: "Diyarbakır(8k)",
+          y: 600,
         },
         {
-          x: "Kolkata",
+          x: "Batman(120)",
           y: 149,
         },
         {
-          x: "Mumbai",
+          x: "Siirt(100)",
           y: 184,
         },
         {
-          x: "Ahmedabad",
+          x: "Şırnak(8k)",
           y: 55,
         },
         {
-          x: "Bangaluru",
+          x: "Mardin(2k)",
           y: 84,
         },
         {
-          x: "Pune",
+          x: "Şanlıurfa(2k)",
           y: 31,
-        },
-        {
-          x: "Chennai",
-          y: 70,
-        },
-        {
-          x: "Jaipur",
-          y: 30,
-        },
-        {
-          x: "Surat",
-          y: 44,
-        },
-        {
-          x: "Hyderabad",
-          y: 68,
-        },
-        {
-          x: "Lucknow",
-          y: 28,
-        },
-        {
-          x: "Indore",
-          y: 19,
-        },
-        {
-          x: "Kanpur",
-          y: 29,
         },
       ],
     },
@@ -67,7 +39,6 @@ const TreeMap = ({ data, labels }: any) => {
         show: false,
       },
     },
-    // labels: ["Team A", "Team B", "Team C", "Team D", "Team E"],
     legend: {
       show: false,
     },
@@ -115,7 +86,7 @@ const TreeMap = ({ data, labels }: any) => {
             },
             {
               from: 200,
-              to: 300,
+              to: 800,
               color: "#1849A9",
             },
           ],
@@ -130,7 +101,14 @@ const TreeMap = ({ data, labels }: any) => {
   };
 
   return (
-    <Chart options={chartOptions} series={series} type="treemap" height={230} />
+    <div>
+      <Chart
+        options={chartOptions}
+        series={series}
+        type="treemap"
+        height={230}
+      />
+    </div>
   );
 };
 

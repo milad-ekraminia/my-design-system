@@ -1,32 +1,55 @@
 import { ApexOptions } from "apexcharts";
 import Chart from "react-apexcharts";
 
-const PieChart = ({ data, labels }: any) => {
+interface PieChartProps {
+  series: number[];
+  labels: string[];
+}
+
+const PieChart = ({ series, labels }: PieChartProps) => {
   const chartOptions: ApexOptions = {
     chart: {
-      width: 400,
+      type: "pie",
       //   animations: animationConfig,
     },
-    labels: ["Team A", "Team B", "Team C", "Team D", "Team E"],
+    labels,
     legend: {
-      position: "bottom",
-      // offsetY: 10
+      show: false,
     },
-    colors: ["#5596e6", "#59e2c4", "#64748B"], // colors for Offline, Online, Passive
+    colors: ["#2E90FA", "#B2DDFF"], // colors for Offline, Online, Passive
     dataLabels: {
-      style: {
-        fontSize: "16px",
+      enabled: false,
+    },
+    tooltip: {
+      custom: function ({ series, seriesIndex, w }) {
+        const value = series?.[seriesIndex]; // Get the value
+        const label = w.config.labels?.[seriesIndex]; // Get the corresponding label
+
+        return `
+          <div class="donut-tooltip">
+            <span>${label}: ${value ?? "No Data"}</span>
+          </div>
+        `;
+      },
+    },
+    states: {
+      hover: {
+        filter: {
+          type: "none",
+        },
+      },
+      active: {
+        filter: {
+          type: "none",
+        },
       },
     },
   };
 
   return (
-    <Chart
-      options={chartOptions}
-      series={[44, 55, 13, 43, 22]}
-      type="pie"
-      height={230}
-    />
+    <div>
+      <Chart options={chartOptions} series={series} type="pie" height={170} />
+    </div>
   );
 };
 

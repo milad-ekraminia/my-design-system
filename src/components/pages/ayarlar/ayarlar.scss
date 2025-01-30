@@ -272,3 +272,23 @@
     }
   }
 }
+.add-new-user-wrapper {
+  // max-height: 400px;
+  width: 100%;
+  overflow: auto;
+  &__form {
+    height: 100%;
+    width: 100%;
+    @include flex-center(flex-start, flex-start);
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    .row-inputs {
+      width: 100%;
+      @include flex-center(space-between, center);
+      gap: var(--spacing-xl);
+    }
+    .select-input{
+      width: 100%;
+    }
+  }
+}

@@ -9,6 +9,7 @@ import { NotificationModal } from "@/components/ui/notification-modal/notificati
 import Table from "@/components/ui/Table/table";
 import { ayarlarTableData } from "@/helpers/data/ayarlar";
 import { useState } from "react";
+import { AddNewUser } from "./add-new-user";
 
 const ayarlarTableColumn = [
   {
@@ -97,16 +98,27 @@ const ayarlarTableColumn = [
   },
 ];
 export const AyarlarTables = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [addUserModalOpen, setAddUserModalOpen] = useState(false);
+  const handleCloseDeleteModal = () => {
+    setIsDeleteModalOpen(false);
   };
-  const handleCancel = () => {
-    setIsModalOpen(false);
+  const handleDeleteCancel = () => {
+    setIsDeleteModalOpen(false);
   };
 
-  const handleConfirm = () => {
-    setIsModalOpen(false);
+  const handleDeleteConfirm = () => {
+    setIsDeleteModalOpen(false);
+  };
+  const handleAddUserCloseModal = () => {
+    setAddUserModalOpen(false);
+  };
+  const handleAddUserCancel = () => {
+    setAddUserModalOpen(false);
+  };
+
+  const handleAddUserConfirm = () => {
+    setAddUserModalOpen(false);
   };
   const tableHeader = () => {
     return (
@@ -115,7 +127,13 @@ export const AyarlarTables = () => {
           <Input leftIcon={<SearchSvg />} placeholder="Kullanıcı arama ..." />
         </div>
         <div className="table-wrapper__header-actions">
-          <Button variant="primary" leftIcon={<AddPlusSvg />}>
+          <Button
+            variant="primary"
+            leftIcon={<AddPlusSvg />}
+            onClick={() => {
+              setAddUserModalOpen(true);
+            }}
+          >
             Kullanıcı Ekle
           </Button>
           <Button
@@ -129,7 +147,7 @@ export const AyarlarTables = () => {
             leftIcon={<TrashSvg />}
             // disabled
             onClick={() => {
-              setIsModalOpen(true);
+              setIsDeleteModalOpen(true);
             }}
           >
             Sil
@@ -155,11 +173,11 @@ export const AyarlarTables = () => {
         headerChildren={tableHeader()}
       />
       <NotificationModal
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
+        isOpen={isDeleteModalOpen}
+        onClose={handleCloseDeleteModal}
         title={"UYARI"}
-        onConfirm={handleConfirm}
-        onCancel={handleCancel}
+        onConfirm={handleDeleteConfirm}
+        onCancel={handleDeleteCancel}
         submitButtonText="Sil"
         cancelButtonText="Vazgeç"
         footerType="confirmationError"
@@ -167,6 +185,20 @@ export const AyarlarTables = () => {
         icon={<DangerSvg />}
       >
         <p>Kullanıcı Mehmet Aslan’i silmek istediğinizden emin misiniz?</p>
+      </NotificationModal>
+      <NotificationModal
+        isOpen={addUserModalOpen}
+        onClose={handleAddUserCloseModal}
+        title={"UYARI"}
+        onConfirm={handleAddUserConfirm}
+        onCancel={handleAddUserCancel}
+        submitButtonText="Sil"
+        cancelButtonText="Vazgeç"
+        footerType="confirmationError"
+        hasCheckBox={false}
+        icon={<DangerSvg />}
+      >
+        <AddNewUser />
       </NotificationModal>
     </>
   );

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button/button";
 import { Input } from "@/components/ui/input/Input";
 import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
 import Table from "@/components/ui/Table/table";
-import { ayarlarTableData } from "@/helpers/data/ayarlar";
+import { ayarlarUsersTableData } from "@/helpers/data/ayarlar";
 import { useState } from "react";
 import { AddNewUser } from "./add-new-user";
 
@@ -97,7 +97,7 @@ const ayarlarTableColumn = [
     size: 150,
   },
 ];
-export const AyarlarTables = () => {
+export const AyarlarUsersTable = () => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [addUserModalOpen, setAddUserModalOpen] = useState(false);
   const handleCloseDeleteModal = () => {
@@ -123,10 +123,13 @@ export const AyarlarTables = () => {
   const tableHeader = () => {
     return (
       <div className="table-wrapper__header">
-        <div className="table-wrapper__header-search">
-          <Input leftIcon={<SearchSvg />} placeholder="Kullanıcı arama ..." />
+        <div className="table-wrapper__header-title">
+          <span className="">Kullanıcı Ayarları</span>
         </div>
         <div className="table-wrapper__header-actions">
+          <div className="table-wrapper__header-search">
+            <Input leftIcon={<SearchSvg />} placeholder="Kullanıcı arama ..." />
+          </div>
           <Button
             variant="primary"
             leftIcon={<AddPlusSvg />}
@@ -160,7 +163,7 @@ export const AyarlarTables = () => {
   return (
     <>
       <Table
-        data={ayarlarTableData}
+        data={ayarlarUsersTableData}
         columns={ayarlarTableColumn}
         rowBgColor="bg-light"
         headerBgColor="bg-dark"
@@ -184,7 +187,9 @@ export const AyarlarTables = () => {
         hasCheckBox={false}
         icon={<DangerSvg />}
       >
-        <p>Kullanıcı Mehmet Aslan’i silmek istediğinizden emin misiniz?</p>
+        <p className="ayarlar-rol-alert-notification-body">
+          Kullanıcı Mehmet Aslan’i silmek istediğinizden emin misiniz?
+        </p>
       </NotificationModal>
       <NotificationModal
         isOpen={addUserModalOpen}

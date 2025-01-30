@@ -76,7 +76,7 @@ export const ayarlarMessagesList = [
   },
 ];
 
-export const ayarlarTableData = [
+export const ayarlarUsersTableData = [
   {
     adi: "Ceylan",
     soyadı: "Kaçmaz",
@@ -136,5 +136,79 @@ export const ayarlarTableData = [
     statü: "Aktif",
     sistemKayıtTarihi: "2024-10-22",
     lastText: "Güncelle",
+  },
+];
+export const ayarlarAddNewUserRegions = [
+  {
+    displayName: "Batman",
+    value: 1,
+    id: 1,
+    childrens: [
+      { displayName: "Yenişehir", value: 1, id: 1 },
+      { displayName: "Yenişehir1", value: 2, id: 2 },
+      { displayName: "Yenişehir2", value: 3, id: 3 },
+    ],
+  },
+  {
+    displayName: "Diyarbakır",
+    value: 2,
+    id: 2,
+    childrens: [
+      { displayName: "Yenişehir", value: 1, id: 1 },
+      { displayName: "Yenişehir1", value: 2, id: 2 },
+      { displayName: "Yenişehir2", value: 3, id: 3 },
+    ],
+  },
+  {
+    displayName: "Mardin",
+    value: 3,
+    id: 3,
+    childrens: [
+      { displayName: "Yenişehir", value: 1, id: 1 },
+      { displayName: "Yenişehir1", value: 2, id: 2 },
+      { displayName: "Yenişehir2", value: 3, id: 3 },
+    ],
+  },
+];
+export const ayarlarRolesTableData = [
+  {
+    adi: "Sistem Yönetici",
+    soyadı: "128",
+    kullanıcıAdı: "2",
+    ePosta: " 2024-10-22",
+
+    statü: "Pasif",
+  },
+  {
+    adi: "Sistem Yönetici",
+    soyadı: "128",
+    kullanıcıAdı: "2",
+    ePosta: " 2024-10-22",
+
+    statü: "Pasif",
+  },
+  {
+    adi: "Sistem Yönetici",
+    soyadı: "128",
+    kullanıcıAdı: "2",
+    ePosta: " 2024-10-22",
+
+    statü: "Pasif",
+  },
+  {
+    adi: "Sistem Yönetici",
+    soyadı: "128",
+    kullanıcıAdı: "2",
+    ePosta: " 2024-10-22",
+
+    statü: "Pasif",
+  },
+  {
+    adi: "Sistem Yönetici",
+    soyadı: "128",
+    kullanıcıAdı: "2",
+    ePosta: " 2024-10-22",
+
+    statü: "Pasif",
   },
 ];

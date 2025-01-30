@@ -1,11 +1,14 @@
 import MainLayout from "@/components/layouts/page-layout/main-layout";
 import { AyarLarCards } from "@/components/pages/ayarlar/ayarlar-cards";
-import { AyarlarTables } from "@/components/pages/ayarlar/ayarlar-tables";
+import { AyarlarRolesTable } from "@/components/pages/ayarlar/ayarlar-roles-table";
+import { AyarlarUsersTable } from "@/components/pages/ayarlar/ayarlar-users-table";
 import { SmsSection } from "@/components/pages/ayarlar/sms-section";
 import { useState } from "react";
 
 export const Ayarlar = () => {
-  const [activeSection, setActiveSection] = useState<string>("ayarlar-table");
+  const [activeSection, setActiveSection] = useState<string>(
+    "ayarlar-roles-table"
+  );
   const handleSectionClick = (section: string) => {
     setActiveSection(section);
   };
@@ -20,7 +23,8 @@ export const Ayarlar = () => {
           />
         )}
         {activeSection == "sms" && <SmsSection />}
-        {activeSection == "ayarlar-table" && <AyarlarTables />}
+        {activeSection == "ayarlar-users-table" && <AyarlarUsersTable />}
+        {activeSection == "ayarlar-roles-table" && <AyarlarRolesTable />}
       </div>
     </MainLayout>
   );

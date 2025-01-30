@@ -70,7 +70,9 @@
     font-weight: 400;
     color: var(--gray-light-400);
     line-height: var(--line-height-text-md);
-    padding: 0 2rem;
+    // padding: 0 2rem;
+    overflow: auto;
+    max-height: 400px;
   }
 
   &__footer {

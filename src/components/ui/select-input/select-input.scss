@@ -15,7 +15,7 @@
   .select {
     @include flex-center(space-between, center);
     height: 40px;
-    padding: 10px 14px;
+    padding: var(--spacing-md) var(--spacing-lg);
     gap: var(--spacing-md);
     align-self: stretch;
     border-radius: var(--radius-md);

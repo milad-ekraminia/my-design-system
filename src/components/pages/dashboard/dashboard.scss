@@ -222,29 +222,28 @@
     align-items: center;
     justify-content: space-between;
     font-size: 14px;
-    .custom-legend-marker {
-      display: flex; /* Ensures correct positioning */
+    .marker {
+      display: flex;
       align-items: center;
-    }
+      gap: 6px;
+      .custom-legend-marker {
+        display: inline-block;
+        width: 20px;
+        height: 8px;
+        border-radius: 999px;
+        background-color: inherit;
+      }
 
-    .custom-legend-marker {
-      display: inline-block;
-      width: 20px;
-      height: 8px;
-      border-radius: 999px; /* Rounded marker */
-      background-color: inherit; /* Uses parent element's background color */
-    }
-
-    .custom-legend-text {
-      font-size: 14px;
+      .custom-legend-label {
+        color: var(--text-secondary-700);
+        font-weight: 500;
+        line-height: var(--line-height-text-sm);
+      }
     }
 
     .dashes {
-      // flex-1 border-b border-dashed border-gray-500 mx-2
-      // width: 5rem;
       flex: 1 0 0;
       border-bottom: 2px dashed var(--border-secondary);
-      // background-color: red;
       margin: 0 var(--spacing-md);
     }
   }

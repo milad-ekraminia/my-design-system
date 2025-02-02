@@ -1,39 +1,22 @@
 import "./dashboard.scss";
-import ColumnChart from "@/components/ui/charts/column-chart";
-import DonutChart from "@/components/ui/charts/donut-chart";
-import SideChartContainer from "./charts/side-chart-container";
-import SelectInput from "@/components/ui/select-input/select-input";
-import Toggle from "@/components/ui/toggle-button/Toggle";
-import { useState } from "react";
-import TreeMap from "@/components/ui/charts/tree-map";
-import AreaChart from "@/components/ui/charts/area-chart";
+import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
+
+import { TabComponentsTypes } from "@/types/components/dashboard";
+import OverviewAside from "./aside/tab-based/overview-aside";
+import OutagesAside from "./aside/tab-based/outages-aside";
+import NotificationsAside from "./aside/tab-based/notifications-aside";
+
 const DashboardAside = () => {
-  const [isBildirim, setIsBildirim] = useState<boolean>(false);
+  const { activeTab } = useTabContext() ?? { activeTab: "overview" };
+  const validTab = activeTab as keyof TabComponentsTypes;
 
-  const donutChartSeries = isBildirim ? [330, 400, 120] : [100, 30, 20];
+  const tabComponents: TabComponentsTypes = {
+    overview: <OverviewAside />,
+    outages: <OutagesAside />,
+    notifications: <NotificationsAside />,
+  };
 
-  const areaChartTitle = isBildirim
-    ? "Bildirim Kaynak Sistem Sayisi"
-    : "Kesinti Kaynak Sistem Oranı";
-  return (
-    <div className="dashboard-aside">
-      <SideChartContainer
-        title={areaChartTitle}
-        desc="30 dakika önce güncellendi"
-        options={<Toggle isOn={isBildirim} setIsOn={setIsBildirim} />}
-      >
-        <DonutChart series={donutChartSeries} />
-      </SideChartContainer>
-      <div className="line"></div>
-      <SideChartContainer
-        title="Saatlere Göre kesinti Sayisı"
-        desc="30 dakika önce güncellendi"
-        options={<SelectInput options={[]} placeholder="Diyarbakir" />}
-      >
-        <ColumnChart />
-      </SideChartContainer>
-    </div>
-  );
+  return <aside className="dashboard-aside">{tabComponents[validTab]}</aside>;
 };
 
 export default DashboardAside;

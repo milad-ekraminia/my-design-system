@@ -4,11 +4,13 @@ export const stepData = [
     tabs: [
       {
         title: "Doğrulanmış Bildirimler",
-        id: 0,
+        value: "VerifiedNotifications",
+        id: 1,
       },
       {
         title: "Asılsız Bildirimler",
-        id: 1,
+        value: "FalseNotifications",
+        id: 2,
       },
     ],
     data: [
@@ -86,11 +88,13 @@ export const stepData = [
     tabs: [
       {
         title: "Kesinti Bilgileri",
-        id: 0,
+        value: "Outage Information",
+        id: 1,
       },
       {
         title: "Otomatik Birleşme",
-        id: 1,
+        value: "AutomaticMerge",
+        id: 2,
       },
     ],
     data: [
@@ -178,19 +182,23 @@ export const stepData = [
     tabs: [
       {
         title: "Tablo - 1",
-        id: 0,
+        value: "Table-1",
+        id: 1,
       },
       {
         title: "Tablo - 5",
-        id: 1,
+        value: "Table-5",
+        id: 2,
       },
       {
         title: "Tablo 3-4",
-        id: 1,
+        value: "Table-3-4",
+        id: 3,
       },
       {
         title: "Tazminat Raporları",
-        id: 1,
+        value: "CompensationReports",
+        id: 4,
       },
     ],
     data: [

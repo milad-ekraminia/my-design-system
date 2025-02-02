@@ -1,14 +1,17 @@
 export const dashboardTabs = [
   {
     title: "Genel Bakış",
+    value: "overview",
     id: 1,
   },
   {
     title: "Kesintiler",
+    value: "outages",
     id: 2,
   },
   {
     title: "Bildirimler",
+    value: "notifications",
     id: 3,
   },
 ];
@@ -83,5 +86,11 @@ export const dashboardCards: MockCardProps[] = [
 export const dashboardSubscriptionData = {
   time: 30,
   subCount: 260,
-  totalCount: 2500
-}
+  totalCount: 2500,
+};
+
+export const dashboardOutageRateData = {
+  planned: 22,
+  unPlanned: 78,
+  time: 78,
+};

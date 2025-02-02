@@ -13,8 +13,8 @@ import { SignOutSvg } from "@/assets/icons/sign-out-svg";
 export const SibdeBarDropdown = () => {
   const [activeWorkspace, setActiveWorkspace] = useState(0);
   const tabs = [
-    { id: 0, icon: <LightSvg />, title: "Light", active: true },
-    { id: 1, icon: <NightSvg />, title: "night", active: false },
+    { id: 0, icon: <LightSvg />, title: "Light", active: true, value: "light" },
+    { id: 1, icon: <NightSvg />, title: "night", active: false, value: "dark" },
   ];
   const linkItems = [
     {

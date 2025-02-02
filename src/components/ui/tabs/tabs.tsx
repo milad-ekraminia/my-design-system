@@ -3,6 +3,7 @@ import "./tabs.scss";
 
 interface TabsType {
   title: string;
+  value: string;
   id: number;
   icon?: ReactNode;
 }
@@ -13,16 +14,15 @@ interface TabsProps {
   onTabClick: (tab: string) => void;
 }
 const Tabs = ({ activeTab, onTabClick, tabs }: TabsProps) => {
-  // TODO: CONSIDER REPLACING TABS WITH DUMMY DATA
   return (
     <ul className="tabs-list">
       {tabs?.map((tab: TabsType) => (
         <li key={tab.title} className="tab-item">
           <button
             className={`tab-button ${
-              activeTab === tab.title ? "active-tab" : ""
+              activeTab === tab.value ? "active-tab" : ""
             }`}
-            onClick={() => onTabClick(tab.title)}
+            onClick={() => onTabClick(tab.value)}
           >
             {tab.icon ?? tab.title}
           </button>

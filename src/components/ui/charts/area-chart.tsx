@@ -61,7 +61,7 @@ const AreaChart = () => {
   };
 
   return (
-    <div className="donut-chart-container">
+    <div className="chart-wrapper">
       <Chart options={options} series={series} type="area" height={310} />
     </div>
   );

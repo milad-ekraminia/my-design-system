@@ -1,6 +1,8 @@
 import { ApexOptions } from "apexcharts";
 import Chart from "react-apexcharts";
+import "./charts.scss"
 
+// TODO: Implement types here
 const TreeMap = ({ data }: any) => {
   const series = [
     {
@@ -101,12 +103,12 @@ const TreeMap = ({ data }: any) => {
   };
 
   return (
-    <div>
+    <div className="chart-wrapper">
       <Chart
         options={chartOptions}
         series={series}
         type="treemap"
-        height={230}
+        height={310}
       />
     </div>
   );

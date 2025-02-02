@@ -45,7 +45,7 @@ const ColumnChart = () => {
   };
 
   return (
-    <div className="donut-chart-container">
+    <div className="chart-wrapper">
       <Chart options={options} series={series} type="bar" height={322} />
     </div>
   );

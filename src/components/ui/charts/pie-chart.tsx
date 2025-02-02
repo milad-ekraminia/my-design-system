@@ -4,9 +4,10 @@ import Chart from "react-apexcharts";
 interface PieChartProps {
   series: number[];
   labels: string[];
+  height: number;
 }
 
-const PieChart = ({ series, labels }: PieChartProps) => {
+const PieChart = ({ series, labels, height }: PieChartProps) => {
   const chartOptions: ApexOptions = {
     chart: {
       type: "pie",
@@ -47,8 +48,13 @@ const PieChart = ({ series, labels }: PieChartProps) => {
   };
 
   return (
-    <div>
-      <Chart options={chartOptions} series={series} type="pie" height={170} />
+    <div className="chart-wrapper">
+      <Chart
+        options={chartOptions}
+        series={series}
+        type="pie"
+        height={height}
+      />
     </div>
   );
 };

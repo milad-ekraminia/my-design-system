@@ -55,7 +55,7 @@
     flex-direction: column;
     align-items: center;
     align-self: stretch;
-    // height: 530px;
+    height: 400px;
     padding: var(--spacing-xl);
     gap: var(--spacing-3xl);
     flex-shrink: 0;
@@ -287,6 +287,19 @@
           line-height: var(--line-height-text-sm);
         }
       }
+    }
+  }
+  &-table-header {
+    width: 100%;
+    display: flex;
+    padding: var(--spacing-xl);
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch;
+    .options-wrapper {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
     }
   }
 }

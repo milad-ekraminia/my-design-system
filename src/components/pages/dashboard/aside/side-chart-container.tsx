@@ -1,7 +1,6 @@
-
 interface SideChartContainerProps {
   children: React.ReactNode;
-  options: React.ReactNode;
+  options?: React.ReactNode;
   title: string;
   desc: string;
 }

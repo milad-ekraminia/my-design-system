@@ -271,12 +271,140 @@
       @include flex-center(space-between, center);
     }
   }
+  .add-new-role-wrapper {
+    width: 100%;
+    height: 100%;
+
+    .column-action {
+      @include flex-center(flex-start, center);
+      gap: var(--spacing-xs);
+      button {
+        background-color: unset;
+      }
+    }
+  }
+}
+.role-modal-wrapper {
+  width: 600px;
+  // padding: var(--spacing-xl, --spacing-3xl);
+  @include flex-center(space-between, flex-start);
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+  .header {
+    width: 100%;
+    padding: var(--spacing-xl) var(--spacing-3xl);
+    border-bottom: 1px solid var(--border-secondary);
+  }
+  .body {
+    width: 100%;
+    padding: 0 var(--spacing-3xl) var(--spacing-xl) var(--spacing-3xl);
+    @include flex-center(flex-start, flex-start);
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    .input-section {
+      width: 100%;
+      @include flex-center(flex-start, flex-start);
+      flex-direction: column;
+      gap: var(--spacing-lg);
+    }
+    .permission-section {
+      width: 100%;
+      @include flex-center(flex-start, flex-start);
+      flex-direction: column;
+      gap: var(--spacing-xl);
+      .section-header {
+        width: 100%;
+        @include flex-center(space-between, center);
+        .checkbox-section {
+          @include flex-center(flex-start, flex-start);
+          gap: var(--spacing-md);
+        }
+      }
+      .permission-section-content {
+        width: 100%;
+        @include flex-center(flex-start, flex-start);
+        flex-direction: column;
+        gap: var(--spacing-lg);
+        .permission-item {
+          width: 100%;
+          @include flex-center(space-between, center);
+          flex-direction: column;
+          gap: var(--spacing-sm);
+          border-radius: var(--radius-md);
+          border: 1px solid var(--border-tertiary);
+          background: var(--bg-secondary-alt);
+          padding: var(--spacing-lg);
+          .item-header {
+            width: 100%;
+            @include flex-center(space-between, center);
+
+            .title {
+              width: fit-content;
+              @include flex-center(flex-start, center);
+              gap: var(--spacing-md);
+            }
+            .action {
+              width: fit-content;
+              @include flex-center(space-between, center);
+              gap: var(--spacing-3xl);
+              .active-count {
+                border-radius: var(--radius-full);
+                border: 1px solid #e4e7ec;
+                background: #f9fafb;
+                padding: var(--spacing-xxs) var(--spacing-md);
+                color: #344054;
+                text-align: center;
+                font-size: var(--font-size-text-xs);
+                font-style: normal;
+                font-weight: 500;
+                line-height: var(--line-height-text-xs);
+              }
+            }
+          }
+          .dropdown-sub-items {
+            width: 100%;
+            @include flex-center(flex-start, flex-start);
+            flex-direction: column;
+            gap: var(--spacing-lg);
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+            &-expanded {
+              max-height: 400px; /* Adjust as needed */
+              opacity: 1;
+            }
+            .sub-items {
+              width: 100%;
+              @include flex-center(flex-start, flex-start);
+              flex-direction: column;
+              gap: var(--spacing-lg);
+              // padding: 0 var(--spacing-lg);
+              .sub-item {
+                border-radius: var(--radius-md);
+                background: var(--bg-primary);
+                width: 100%;
+                @include flex-center(space-between, flex-start);
+                padding: var(--spacing-md, 8px) var(--spacing-xl);
+                .title {
+                  color: var(--text-secondary-700);
+                  font-size: var(--font-size-text-sm);
+                  font-style: normal;
+                  font-weight: 400;
+                  line-height: var(--line-height-text-sm);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }
 .ayarlar-rol-alert-notification-body {
   padding: var(--spacing-3xl, --spacing-xl);
 }
 .add-new-user-wrapper {
-  // max-height: 400px;
   width: 100%;
   padding: 0px var(--spacing-xl);
   overflow: auto;

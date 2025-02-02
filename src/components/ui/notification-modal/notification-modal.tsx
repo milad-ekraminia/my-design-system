@@ -37,6 +37,7 @@ export const NotificationModal: React.FC<ModalProps> = ({
   footerType = "confirmationNotif",
   icon = <AlertSvg fill="#FEF0C7" />,
 }) => {
+  console.log("🚀 ~ footerType:", footerType);
   if (!isOpen) return null;
   const footerSection = () => {
     return (
@@ -85,7 +86,7 @@ export const NotificationModal: React.FC<ModalProps> = ({
       <div className="notification-modal">
         <div className="notification-modal__header">
           <div className="notification-modal__header-pattern">
-            {footerType != "confirmationNotif" ? (
+            {footerType == 'confirmationNotif' ? (
               <DottedPatternSvg width="160" height="160" />
             ) : (
               <CircularPatternSvg width="160" height="160" />

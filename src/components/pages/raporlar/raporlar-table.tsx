@@ -107,7 +107,7 @@ export const RaporlarTable = () => {
             options={selectOptions}
             placeholder="Tablo-1"
           />
-      <DateInput />
+          <DateInput />
         </div>
         <div className="">
           <Button variant="secondary">

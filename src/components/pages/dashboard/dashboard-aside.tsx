@@ -5,6 +5,7 @@ import { TabComponentsTypes } from "@/types/components/dashboard";
 import OverviewAside from "./aside/tab-based/overview-aside";
 import OutagesAside from "./aside/tab-based/outages-aside";
 import NotificationsAside from "./aside/tab-based/notifications-aside";
+import { dashboardNotificationsRateData } from "@/helpers/data/dashboard";
 
 const DashboardAside = () => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
@@ -13,7 +14,7 @@ const DashboardAside = () => {
   const tabComponents: TabComponentsTypes = {
     overview: <OverviewAside />,
     outages: <OutagesAside />,
-    notifications: <NotificationsAside />,
+    notifications: <NotificationsAside data={dashboardNotificationsRateData} />,
   };
 
   return <aside className="dashboard-aside">{tabComponents[validTab]}</aside>;

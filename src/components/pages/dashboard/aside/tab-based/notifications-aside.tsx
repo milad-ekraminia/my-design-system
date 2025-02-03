@@ -3,13 +3,19 @@ import SideChartContainer from "../side-chart-container";
 import SelectInput from "@/components/ui/select-input/select-input";
 import PieChart from "@/components/ui/charts/pie-chart";
 
-const NotificationsAside = () => {
-  const series = [420, 1500];
+interface NotificationsAsideProps {
+  tesisatlı: number;
+  tesisatsız: number;
+  time: number;
+}
+
+const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
+  const series = [1500, 420];
   return (
     <>
       <SideChartContainer
         title="Gunlere Göre kesinti Sayısı"
-        desc="30 dakika önce güncellendi"
+        desc={`${data.time} dakika önce güncellendi`}
         options={<SelectInput options={[]} placeholder="Oca 10 - Oca 17" />}
       >
         <TreeMap />
@@ -34,19 +40,20 @@ const NotificationsAside = () => {
                     backgroundColor: index == 0 ? "#2E90FA" : "#B2DDFF",
                   }}
                 ></span>
-                <p>{serie}%</p>
+                <span className="legend-label">Tesisatli</span>
+                <p>{serie}</p>
               </li>
             );
           })}
         </ul>
         <ul className="subs-container">
           <li className="subs-info">
-            <p>Dün Aynı Saatte 8</p>
-            <span className="percent">{data.planned}K</span>
+            <p>Dün Aynı Saatte 90</p>
+            <span className="percent">10%</span>
           </li>
           <li className="subs-info">
-            <p>Dün Aynı Saatte 90</p>
-            <span className="percent">{data.unPlanned}K</span>
+            <p>Dün Aynı Saatte 8</p>
+            <span className="percent">12%</span>
           </li>
         </ul>
       </SideChartContainer>

@@ -1,22 +1,74 @@
-import { BellRingingSvg } from "@/assets/icons/bell-ringing-svg";
 import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { Checkbox } from "@/components/ui/check-box/check-box";
 import { getClassNames } from "@/helpers/get-class-names";
+import { PermissionCategory } from "@/types/components/pages/ayarlar";
 import { useState } from "react";
-
-export const PermissionItem = () => {
+interface PermissionItemProps {
+  //api type
+  data: PermissionCategory;
+  toggleFullCategoryControl: (categoryId: number, enabled: boolean) => void;
+  togglePermission: (categoryId: number, permissionId: number) => void;
+}
+export const PermissionItem = ({
+  data,
+  toggleFullCategoryControl,
+  togglePermission,
+}: PermissionItemProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
+  const checkCategoryStatus = () => {
+    const total = data.permissions.length;
+    const activeCount = data.permissions.filter((p) => p.enabled).length;
+
+    if (activeCount === total) return "active";
+    if (activeCount === 0) return "deactive";
+    return "semi";
+  };
+  const activeChecker = () => {
+    if (checkCategoryStatus() == "active" || checkCategoryStatus() == "semi") {
+      return false;
+    } else {
+      return true;
+    }
+  };
+  const countChecker = () => {
+    const count = data.permissions.filter((p) => p.enabled).length;
+    return count;
+  };
+  const Icon = data?.Icon;
   return (
     <div className="permission-item">
       <div className="item-header">
         <div className="title">
-          <BellRingingSvg stroke="#1570EF" />
-          <span className="">Bildirimler</span>
+          <Icon stroke="#1570EF" />
+          <span>{data?.name}</span>
         </div>
         <div className="action">
-          <div className="active-count">5/5 Yetki</div>
-          <Checkbox onChange={() => {}} checked={false} />
-          <button onClick={() => setIsExpanded(!isExpanded)}>
+          <div
+            className={getClassNames("active-count", [
+              [countChecker() == data?.permissions?.length, "full"],
+            ])}
+          >
+            <span>{countChecker()}</span>
+            <span>/</span>
+            <span>{data?.permissions?.length}</span>
+            <span>Yetki</span>
+          </div>
+          <Checkbox
+            onChange={() =>
+              toggleFullCategoryControl(Number(data?.id), activeChecker())
+            }
+            checked={
+              checkCategoryStatus() == "active" ||
+              checkCategoryStatus() == "semi"
+            }
+            status={checkCategoryStatus()}
+          />
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className={getClassNames("dropdown-btn", [
+              [isExpanded, "expanded"],
+            ])}
+          >
             <ChevronDownSvg />
           </button>
         </div>
@@ -27,18 +79,17 @@ export const PermissionItem = () => {
         ])}
       >
         <div className="sub-items">
-          <div className="sub-item">
-            <span className="title">Bildirimleri listele</span>
-            <Checkbox onChange={() => {}} checked={false} />
-          </div>
-          <div className="sub-item">
-            <span className="title">Bildirimleri listele</span>
-            <Checkbox onChange={() => {}} checked={false} />
-          </div>
-          <div className="sub-item">
-            <span className="title">Bildirimleri listele</span>
-            <Checkbox onChange={() => {}} checked={false} />
-          </div>
+          {data?.permissions?.map((item) => (
+            <div className="sub-item" key={item?.id}>
+              <span className="title">{item?.name}</span>
+              <Checkbox
+                onChange={() => {
+                  togglePermission(Number(data?.id), Number(item?.id));
+                }}
+                checked={item?.enabled}
+              />
+            </div>
+          ))}
         </div>
       </div>
     </div>

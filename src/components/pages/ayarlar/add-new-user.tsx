@@ -21,7 +21,7 @@ export const AddNewUser = () => {
   const [chosenRegionList, setChosenRegionList] = useState<
     { region: number; regionChildren: number }[]
   >([]);
-  const selectInputHandler = (data, type: string) => {
+  const selectInputHandler = (data: any, type: string) => {
     setValues((prev) => {
       return {
         ...prev,

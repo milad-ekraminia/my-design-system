@@ -2,8 +2,10 @@ import { useState } from "react";
 import { ListMessages } from "./list-messages";
 import { ShownMessagesSection } from "./shown-messages-section";
 import { Message, Messages } from "@/types/components/pages/ayarlar";
-
-export const SmsSection = () => {
+interface SmsSectionProps {
+  handlebackClick: (section: string) => void;
+}
+export const SmsSection = ({ handlebackClick }: SmsSectionProps) => {
   // will add type after api
   const [chosenSms, setChosenSms] = useState<Messages>({});
   const handleChosenSms = (sms: Message, section: string) => {
@@ -14,7 +16,10 @@ export const SmsSection = () => {
   };
   return (
     <div className="sms-section-wrapper">
-      <ShownMessagesSection chosenSms={chosenSms} />
+      <ShownMessagesSection
+        chosenSms={chosenSms}
+        handlebackClick={handlebackClick}
+      />
       <ListMessages handleChosenSms={handleChosenSms} chosenSms={chosenSms} />
     </div>
   );

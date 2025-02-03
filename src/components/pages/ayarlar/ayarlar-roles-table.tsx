@@ -4,13 +4,32 @@ import { TrashSvg } from "@/assets/icons/trash-svg";
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
 import Table from "@/components/ui/Table/table";
-import { ayarlarRolesTableData } from "@/helpers/data/ayarlar";
+import { ayarlarRolesTableData, rolesData } from "@/helpers/data/ayarlar";
 import { useState } from "react";
 import { RoleModal } from "./role-modal";
+import { Button } from "@/components/ui/button/button";
+import { SearchSvg } from "@/assets/icons/search-svg";
+import { Input } from "@/components/ui/input/Input";
+import { AddPlusSvg } from "@/assets/icons/add-plus-svg";
+import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
+type RowType = {
+  adi: string;
+  soyadı: string;
+  kullanıcıAdı: string;
+  ePosta: string;
+  statü: "Aktif" | "Deaktif"; 
+  actions?: unknown;
+};
 
-export const AyarlarRolesTable = () => {
+interface AyarlarRolesTableProps {
+  handlebackClick: (section: string) => void;
+}
+export const AyarlarRolesTable = ({
+  handlebackClick,
+}: AyarlarRolesTableProps) => {
   const [isNotifModalOpen, setIsNotifModalOpen] = useState(false);
   const [roleModalOpen, setRoleModalOpen] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const ayarlarTableColumn = [
     {
       header: "Rol Adı",
@@ -43,7 +62,7 @@ export const AyarlarRolesTable = () => {
       flex: "unset",
       size: 150,
       // will fix after api
-      cell: ({ row }) => (
+      cell: ({ row }: { row: { original: RowType } }) => (
         <span
           style={{
             fontSize: "14px",
@@ -72,12 +91,10 @@ export const AyarlarRolesTable = () => {
       size: 150,
       cell: () => {
         const handleEdit = () => {
-          // console.log("Edit clicked for:", row.original);
           setRoleModalOpen(true);
         };
 
         const handleDelete = () => {
-          // console.log("Delete clicked for:", row.original);
           setIsNotifModalOpen(true);
         };
 
@@ -94,9 +111,57 @@ export const AyarlarRolesTable = () => {
       },
     },
   ];
+  const handleDeleteCancel = () => {
+    setIsDeleteModalOpen(false);
+  };
 
+  const handleDeleteConfirm = () => {
+    setIsDeleteModalOpen(false);
+  };
   const handleMotifModal = () => {
     setIsNotifModalOpen(false);
+  };
+  const handleCloseDeleteModal = () => {
+    setIsDeleteModalOpen(false);
+  };
+  const tableHeader = () => {
+    return (
+      <div className="table-wrapper__header">
+        <div className="table-wrapper__header-title">
+          <Button
+            leftIcon={<ArrowLeftSvg />}
+            variant="secondary"
+            onClick={() => handlebackClick("")}
+          ></Button>
+          <span className="">Roller listi</span>
+        </div>
+        <div className="table-wrapper__header-actions">
+          <div className="table-wrapper__header-search">
+            <Input leftIcon={<SearchSvg />} placeholder="Kullanıcı arama ..." />
+          </div>
+          <Button
+            variant="primary"
+            leftIcon={<AddPlusSvg />}
+            onClick={() => {
+              setRoleModalOpen(true);
+            }}
+          >
+            Yeni rolle
+          </Button>
+
+          <Button
+            variant="secondary"
+            leftIcon={<TrashSvg />}
+            // disabled
+            onClick={() => {
+              setIsDeleteModalOpen(true);
+            }}
+          >
+            Sil
+          </Button>
+        </div>
+      </div>
+    );
   };
   return (
     <div className="add-new-role-wrapper">
@@ -111,6 +176,7 @@ export const AyarlarRolesTable = () => {
         isLoading={false}
         renderLoading={() => <div>Loading...</div>}
         maxHeight="400px"
+        headerChildren={tableHeader()}
       />
 
       <NotificationModal
@@ -121,11 +187,25 @@ export const AyarlarRolesTable = () => {
         onCancel={handleMotifModal}
         cancelButtonText="Tamam"
         footerType="fullNotif"
-        hasCheckBox={false}
         icon={<DangerSvg />}
       >
         <p className="ayarlar-rol-alert-notification-body">
           Rolü silebilmek için kullanıcı sayısı 0 olmalıdır.{" "}
+        </p>
+      </NotificationModal>
+      <NotificationModal
+        isOpen={isDeleteModalOpen}
+        onClose={handleCloseDeleteModal}
+        title={"UYARI"}
+        onConfirm={handleDeleteConfirm}
+        onCancel={handleDeleteCancel}
+        submitButtonText="Sil"
+        cancelButtonText="Vazgeç"
+        footerType="confirmationError"
+        icon={<DangerSvg />}
+      >
+        <p className="ayarlar-rol-alert-notification-body">
+          Kullanıcı Mehmet Aslan’i silmek istediğinizden emin misiniz?
         </p>
       </NotificationModal>
       <Modal
@@ -133,7 +213,7 @@ export const AyarlarRolesTable = () => {
         isOpen={roleModalOpen}
         onClose={() => setRoleModalOpen(false)}
       >
-        <RoleModal />
+        <RoleModal data={rolesData} />
       </Modal>
     </div>
   );

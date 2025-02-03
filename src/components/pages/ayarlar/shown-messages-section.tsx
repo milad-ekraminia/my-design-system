@@ -3,16 +3,24 @@ import { Button } from "@/components/ui/button/button";
 import IphoneMockUp from "@/assets/images/iPhone mockup.svg";
 import { Messages } from "@/types/components/pages/ayarlar";
 import { MessageShape } from "@/assets/icons/messagee-shape";
+import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
 // will add type after api
 interface ShownMessagesSectionProps {
   chosenSms: Messages;
+  handlebackClick: (section: string) => void;
 }
 export const ShownMessagesSection = ({
   chosenSms,
+  handlebackClick,
 }: ShownMessagesSectionProps) => {
   return (
     <div className="mock-up">
       <div className="header">
+        <Button
+          leftIcon={<ArrowLeftSvg />}
+          variant="secondary"
+          onClick={() => handlebackClick("")}
+        ></Button>
         <h3 className="title">Şablon Önizleme</h3>
         <Button variant="secondary" leftIcon={<SaveSvg />}>
           Kaydet

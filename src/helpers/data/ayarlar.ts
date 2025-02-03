@@ -1,3 +1,8 @@
+import { FilesSvg } from "@/assets/icons/files-svg";
+import { BellSvg } from "@/assets/icons/bell-svg";
+import { NetworkSvg } from "@/assets/icons/network-svg";
+import { MapSvg } from "@/assets/icons/map-svg";
+import { RotateArrowSvg } from "@/assets/icons/rotate-arrow-svg";
 export const ayarlarTopCards = [
   {
     title: "Planlı SMS Ayarları",
@@ -212,3 +217,63 @@ export const ayarlarRolesTableData = [
     statü: "Pasif",
   },
 ];
+export const rolesData = {
+  categories: [
+    {
+      id: "1",
+      Icon: BellSvg,
+      name: "Bildirmler",
+      permissions: [
+        { id: "1", name: "Bildirmleri listele", enabled: true },
+        { id: "2", name: "Bildirmleri kesintiye ata", enabled: false },
+        { id: "3", name: "Bildirmleri listele", enabled: false },
+        { id: "4", name: "Bildirmleri kesintiye ata", enabled: true },
+      ],
+    },
+    {
+      id: "2",
+      name: "Kesintiler",
+      Icon: NetworkSvg,
+      permissions: [
+        { id: "1", name: "Kesintiler listele", enabled: true },
+        { id: "2", name: "Kesintiler kesintiye ata", enabled: false },
+        { id: "3", name: "Kesintiler listele", enabled: false },
+        { id: "4", name: "Kesintiler kesintiye ata", enabled: true },
+      ],
+    },
+    {
+      id: "3",
+      name: "Harita",
+      Icon: MapSvg,
+      permissions: [
+        { id: "1", name: "Harita listele", enabled: true },
+        { id: "2", name: "Harita kesintiye ata", enabled: false },
+        { id: "3", name: "Harita listele", enabled: false },
+        { id: "4", name: "Harita kesintiye ata", enabled: true },
+      ],
+    },
+    {
+      id: "4",
+      name: "Raporlar",
+      Icon: FilesSvg,
+      permissions: [
+        { id: "1", name: "Raporlar listele", enabled: true },
+        { id: "2", name: "Raporlar kesintiye ata", enabled: false },
+        { id: "3", name: "Raporlar listele", enabled: false },
+        { id: "4", name: "Raporlar kesintiye ata", enabled: true },
+      ],
+    },
+    {
+      id: "5",
+      name: "Yaşam Döngüsü",
+      Icon: RotateArrowSvg,
+      permissions: [
+        { id: "1", name: "Yaşam Döngüsü listele", enabled: true },
+        { id: "2", name: "Yaşam Döngüsü kesintiye ata", enabled: false },
+        { id: "3", name: "Yaşam Döngüsü listele", enabled: false },
+        { id: "4", name: "Yaşam Döngüsü kesintiye ata", enabled: true },
+      ],
+    },
+  ],
+  fullControl: false,
+};

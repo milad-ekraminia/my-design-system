@@ -10,6 +10,20 @@ import Table from "@/components/ui/Table/table";
 import { ayarlarUsersTableData } from "@/helpers/data/ayarlar";
 import { useState } from "react";
 import { AddNewUser } from "./add-new-user";
+import { TextEditorSvg } from "@/assets/icons/text-editor-svg";
+import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
+interface UserData {
+  adi: string;
+  soyadı: string;
+  kullanıcıAdı: string;
+  ePosta: string;
+  iletişimNumarası: string;
+  birim: string;
+  roller: string;
+  statü: "Aktif" | "Pasif";
+  sistemKayıtTarihi: string;
+  lastText?: string;
+}
 
 const ayarlarTableColumn = [
   {
@@ -61,14 +75,15 @@ const ayarlarTableColumn = [
     flex: "unset",
     size: 150,
     // will fix after api
-    cell: ({ row }) => (
+    cell: ({ row }: { row: { original: UserData } }) => (
       <span
         style={{
-          fontSize: "14px",
+          fontSize: "12px",
           padding: "2px 8px",
           borderRadius: "16px",
           width: "55px",
           height: "22px",
+
           backgroundColor:
             row.original.statü === "Aktif" ? "#ECFDF3" : "#FEF3F2",
           color: row.original.statü === "Aktif" ? "#067647" : "#B42318",
@@ -97,7 +112,12 @@ const ayarlarTableColumn = [
     size: 150,
   },
 ];
-export const AyarlarUsersTable = () => {
+interface AyarlarUsersTableProps {
+  handlebackClick: (section: string) => void;
+}
+export const AyarlarUsersTable = ({
+  handlebackClick,
+}: AyarlarUsersTableProps) => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [addUserModalOpen, setAddUserModalOpen] = useState(false);
   const handleCloseDeleteModal = () => {
@@ -124,6 +144,11 @@ export const AyarlarUsersTable = () => {
     return (
       <div className="table-wrapper__header">
         <div className="table-wrapper__header-title">
+          <Button
+            leftIcon={<ArrowLeftSvg />}
+            variant="secondary"
+            onClick={() => handlebackClick("")}
+          ></Button>
           <span className="">Kullanıcı Ayarları</span>
         </div>
         <div className="table-wrapper__header-actions">
@@ -184,7 +209,6 @@ export const AyarlarUsersTable = () => {
         submitButtonText="Sil"
         cancelButtonText="Vazgeç"
         footerType="confirmationError"
-        hasCheckBox={false}
         icon={<DangerSvg />}
       >
         <p className="ayarlar-rol-alert-notification-body">
@@ -194,14 +218,13 @@ export const AyarlarUsersTable = () => {
       <NotificationModal
         isOpen={addUserModalOpen}
         onClose={handleAddUserCloseModal}
-        title={"UYARI"}
+        title={"Yeni Kullanıcı Ekleme"}
         onConfirm={handleAddUserConfirm}
         onCancel={handleAddUserCancel}
-        submitButtonText="Sil"
+        submitButtonText="Kaydet"
         cancelButtonText="Vazgeç"
-        footerType="confirmationError"
-        hasCheckBox={false}
-        icon={<DangerSvg />}
+        footerType="addNotif"
+        icon={<TextEditorSvg />}
       >
         <AddNewUser />
       </NotificationModal>

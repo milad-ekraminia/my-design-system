@@ -18,8 +18,12 @@ interface ModalProps {
   onCancel: () => void;
   submitButtonText?: string;
   cancelButtonText?: string;
-  hasCheckBox?: boolean;
-  footerType?: "confirmationNotif" | "confirmationError" | "fullNotif";
+
+  footerType?:
+    | "confirmationNotif"
+    | "confirmationError"
+    | "fullNotif"
+    | "addNotif";
   icon?: React.ReactNode;
 }
 
@@ -33,35 +37,30 @@ export const NotificationModal: React.FC<ModalProps> = ({
   onCancel,
   submitButtonText = "Confirm",
   cancelButtonText = "Cancel",
-  hasCheckBox = true,
+
   footerType = "confirmationNotif",
   icon = <AlertSvg fill="#FEF0C7" />,
 }) => {
-  console.log("🚀 ~ footerType:", footerType);
   if (!isOpen) return null;
   const footerSection = () => {
     return (
-      <>
-        {hasCheckBox && (
-          <label>
-            <input type="checkbox" /> Bir daha gösterme
-          </label>
-        )}
+     
         <div
           className={getClassNames("notification-modal__footer-buttons", [
-            [footerType != "confirmationNotif" && !hasCheckBox, "full-width"],
+            [footerType != "confirmationNotif" , "full-width"],
           ])}
         >
-          {footerType == "confirmationNotif" && (
-            <>
-              <Button variant="secondary" onClick={onCancel}>
-                {cancelButtonText}
-              </Button>
-              <Button variant="primary" onClick={onConfirm}>
-                {submitButtonText}
-              </Button>
-            </>
-          )}
+          {footerType == "confirmationNotif" ||
+            (footerType == "addNotif" && (
+              <>
+                <Button variant="secondary" onClick={onCancel}>
+                  {cancelButtonText}
+                </Button>
+                <Button variant="primary" onClick={onConfirm}>
+                  {submitButtonText}
+                </Button>
+              </>
+            ))}
           {footerType == "confirmationError" && (
             <>
               <Button variant="secondary" onClick={onClose}>
@@ -78,7 +77,6 @@ export const NotificationModal: React.FC<ModalProps> = ({
             </Button>
           )}
         </div>
-      </>
     );
   };
   return (
@@ -86,7 +84,7 @@ export const NotificationModal: React.FC<ModalProps> = ({
       <div className="notification-modal">
         <div className="notification-modal__header">
           <div className="notification-modal__header-pattern">
-            {footerType == 'confirmationNotif' ? (
+            {footerType == "confirmationNotif" ? (
               <DottedPatternSvg width="160" height="160" />
             ) : (
               <CircularPatternSvg width="160" height="160" />
@@ -94,7 +92,11 @@ export const NotificationModal: React.FC<ModalProps> = ({
           </div>
           <div
             className={getClassNames("notification-modal__header-icon", [
-              [footerType != "confirmationNotif", "danger"],
+              [
+                footerType != "confirmationNotif" && footerType != "addNotif",
+                "danger",
+              ],
+              [footerType == "addNotif", "add"],
             ])}
           >
             {icon}

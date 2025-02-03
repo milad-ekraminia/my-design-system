@@ -8,6 +8,9 @@ import { Message, Messages } from "@/types/components/pages/ayarlar";
 import { useState } from "react";
 import { MessagesTabSection } from "./messages-tab-section";
 import { getClassNames } from "@/helpers/get-class-names";
+import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
+import { TextEditorSvg } from "@/assets/icons/text-editor-svg";
+import { AddMessageModal } from "./add-message-modal";
 // will add type after api
 interface ListMessagesProps {
   handleChosenSms: (sms: Message, section: string) => void;
@@ -18,47 +21,75 @@ export const ListMessages = ({
   chosenSms,
 }: ListMessagesProps) => {
   const [activeTab, setActiveTab] = useState<string>(ayarlarSmsTabs[0].title);
+  const [showAddNewMsg, setShowAddNewMsg] = useState<boolean>(false);
+  const handleAddUserCancel = () => {
+    setShowAddNewMsg(false);
+  };
 
+  const handleAddUserConfirm = () => {
+    setShowAddNewMsg(false);
+  };
   return (
-    <div className="list-messages-wrapper">
-      <div className="header">
-        <div className="info">
-          <h3 className="title">Planlı SMS Ayarları</h3>
-          <span className="description">Şablonları</span>
-        </div>
-        <div
-          className={getClassNames("actions", [
-            [!!chosenSms[activeTab], "active"],
-          ])}
-        >
-          <Button
-            variant="secondary"
-            disabled={!chosenSms[activeTab]}
-            leftIcon={
-              <TrashSvg stroke={chosenSms[activeTab] ? "#fff" : "#98A2B3"} />
-            }
+    <>
+      <div className="list-messages-wrapper">
+        <div className="header">
+          <div className="info">
+            <h3 className="title">Planlı SMS Ayarları</h3>
+            <span className="description">Şablonları</span>
+          </div>
+          <div
+            className={getClassNames("actions", [
+              [!!chosenSms[activeTab], "active"],
+            ])}
           >
-            Sil
-          </Button>
-          <Button variant="primary" leftIcon={<AddPlusSvg />}>
-            Yeni Şablon
-          </Button>
+            <Button
+              variant="secondary"
+              disabled={!chosenSms[activeTab]}
+              leftIcon={
+                <TrashSvg stroke={chosenSms[activeTab] ? "#fff" : "#98A2B3"} />
+              }
+            >
+              Sil
+            </Button>
+            <Button
+              variant="primary"
+              leftIcon={<AddPlusSvg />}
+              onClick={() => setShowAddNewMsg(true)}
+            >
+              Yeni Şablon
+            </Button>
+          </div>
+        </div>
+        <div className="tabs-wrapper">
+          <Tabs
+            activeTab={activeTab}
+            tabs={ayarlarSmsTabs}
+            onTabClick={setActiveTab}
+          />
+        </div>
+        <div className="list-messages">
+          <MessagesTabSection
+            chosenSms={chosenSms}
+            handleChosenSms={handleChosenSms}
+            activeTab={activeTab}
+          />
         </div>
       </div>
-      <div className="tabs-wrapper">
-        <Tabs
-          activeTab={activeTab}
-          tabs={ayarlarSmsTabs}
-          onTabClick={setActiveTab}
-        />
-      </div>
-      <div className="list-messages">
-        <MessagesTabSection
-          chosenSms={chosenSms}
-          handleChosenSms={handleChosenSms}
-          activeTab={activeTab}
-        />
-      </div>
-    </div>
+      <NotificationModal
+        isOpen={showAddNewMsg}
+        onClose={() => {
+          setShowAddNewMsg(false);
+        }}
+        title={"Yeni Kullanıcı Ekleme"}
+        onConfirm={handleAddUserConfirm}
+        onCancel={handleAddUserCancel}
+        submitButtonText="Kaydet"
+        cancelButtonText="Vazgeç"
+        footerType="addNotif"
+        icon={<TextEditorSvg />}
+      >
+        <AddMessageModal />
+      </NotificationModal>
+    </>
   );
 };

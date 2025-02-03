@@ -6,9 +6,7 @@ import { SmsSection } from "@/components/pages/ayarlar/sms-section";
 import { useState } from "react";
 
 export const Ayarlar = () => {
-  const [activeSection, setActiveSection] = useState<string>(
-    "ayarlar-roles-table"
-  );
+  const [activeSection, setActiveSection] = useState<string>("");
   const handleSectionClick = (section: string) => {
     setActiveSection(section);
   };
@@ -22,9 +20,15 @@ export const Ayarlar = () => {
             }
           />
         )}
-        {activeSection == "sms" && <SmsSection />}
-        {activeSection == "ayarlar-users-table" && <AyarlarUsersTable />}
-        {activeSection == "ayarlar-roles-table" && <AyarlarRolesTable />}
+        {activeSection == "sms" && (
+          <SmsSection handlebackClick={handleSectionClick} />
+        )}
+        {activeSection == "users-table" && (
+          <AyarlarUsersTable handlebackClick={handleSectionClick} />
+        )}
+        {activeSection == "roles-table" && (
+          <AyarlarRolesTable handlebackClick={handleSectionClick} />
+        )}
       </div>
     </MainLayout>
   );

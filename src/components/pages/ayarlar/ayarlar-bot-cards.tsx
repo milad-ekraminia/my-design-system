@@ -13,7 +13,7 @@ export const AyarLarBotCards = ({
     <div className="ayarlar-bot-wrapper">
       <button
         className="ayarlar-card-item"
-        onClick={() => handleSectionClick("ayarlar-table")}
+        onClick={() => handleSectionClick("users-table")}
       >
         <h2 className="card-title">
           <MultiUsersSvg />

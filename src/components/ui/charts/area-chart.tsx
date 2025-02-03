@@ -62,7 +62,7 @@ const AreaChart = () => {
 
   return (
     <div className="chart-wrapper">
-      <Chart options={options} series={series} type="area" height={310} />
+      <Chart options={options} series={series} type="area" height={300} />
     </div>
   );
 };

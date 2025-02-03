@@ -108,7 +108,7 @@ const TreeMap = ({ data }: any) => {
         options={chartOptions}
         series={series}
         type="treemap"
-        height={310}
+        height={300}
       />
     </div>
   );

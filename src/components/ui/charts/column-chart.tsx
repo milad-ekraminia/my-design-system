@@ -46,7 +46,7 @@ const ColumnChart = () => {
 
   return (
     <div className="chart-wrapper">
-      <Chart options={options} series={series} type="bar" height={322} />
+      <Chart options={options} series={series} type="bar" height={300} />
     </div>
   );
 };

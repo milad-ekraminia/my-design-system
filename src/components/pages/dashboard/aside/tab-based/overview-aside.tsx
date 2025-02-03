@@ -13,6 +13,8 @@ const OverviewAside = () => {
   const areaChartTitle = isBildirim
     ? "Bildirim Kaynak Sistem Sayisi"
     : "Kesinti Kaynak Sistem Oranı";
+
+  const legendTitle = isBildirim ? "Bildirim Sayisı" : "Kesinti Sayisı";
   return (
     <>
       <SideChartContainer
@@ -20,7 +22,7 @@ const OverviewAside = () => {
         desc="30 dakika önce güncellendi"
         options={<Toggle isOn={isBildirim} setIsOn={setIsBildirim} />}
       >
-        <DonutChart series={donutChartSeries} />
+        <DonutChart series={donutChartSeries} title={legendTitle} />
       </SideChartContainer>
       <div className="line"></div>
       <SideChartContainer

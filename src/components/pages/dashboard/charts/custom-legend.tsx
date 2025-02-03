@@ -1,14 +1,16 @@
 import "../dashboard.scss";
 
-// TODO: Implement types here
-const CustomLegend = ({ series }) => {
+interface CustomLegendProps {
+  series: number[];
+  title: string;
+}
+const CustomLegend = ({ series, title }: CustomLegendProps) => {
   const colors = ["#175CD3", "#FEC84B", "#2E90FA"];
   const labels = ["CRM", "OSOS", "SCADA"];
   return (
     <div className="custom-legend-container">
-      <h3>test</h3>
+      <h3>{title}</h3>
       {series.map((serie, index) => {
-        console.log(serie);
         return (
           <div key={serie} className="custom-legend-item">
             <div className="marker">

@@ -2,6 +2,10 @@
   width: 100%;
 }
 
+.apexcharts-tooltip {
+  overflow: visible !important;
+}
+
 .donut-tooltip {
   background-color: var(--base-black);
   padding: var(--spacing-md) var(--spacing-lg);
@@ -11,10 +15,10 @@
 .donut-tooltip::after {
   content: "";
   position: absolute;
-  bottom: -5px;
+  bottom: -12px;
   left: 50%;
   transform: translateX(-50%);
   border-width: 6px;
   border-style: solid;
-  border-color: var(--base-white) transparent transparent transparent;
+  border-color: var(--base-black) transparent transparent transparent;
 }

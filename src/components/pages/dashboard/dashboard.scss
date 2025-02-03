@@ -360,7 +360,7 @@
   display: flex;
   flex-direction: column;
   padding: var(--spacing-xl);
-  gap: var(--spacing-lg);
+  gap: var(--spacing-xl);
   align-self: stretch;
 
   border: 1px solid var(--border-secondary);
@@ -373,34 +373,38 @@
     line-height: var(--line-height-text-md);
   }
 
-  .custom-legend-item {
+  .custom-legend-item-wrapper {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    font-size: 14px;
-    .marker {
+    .custom-legend-item {
       display: flex;
       align-items: center;
-      gap: 6px;
-      .custom-legend-marker {
-        display: inline-block;
-        width: 20px;
-        height: 8px;
-        border-radius: 999px;
-        background-color: inherit;
-      }
+      gap: var(--spacing-md);
+      font-size: 14px;
+      .marker {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        .custom-legend-marker {
+          display: inline-block;
+          width: 20px;
+          height: 8px;
+          border-radius: 999px;
+        }
 
-      .custom-legend-label {
+        .custom-legend-label {
+          color: var(--text-secondary-700);
+          font-weight: 500;
+          font-size: var(--font-size-text-sm);
+          line-height: var(--line-height-text-sm);
+        }
+      }
+      .custom-legend-value {
         color: var(--text-secondary-700);
-        font-weight: 500;
+        font-size: var(--font-size-text-sm);
+        font-weight: 600;
         line-height: var(--line-height-text-sm);
       }
-    }
-
-    .dashes {
-      flex: 1 0 0;
-      border-bottom: 2px dashed var(--border-secondary);
-      margin: 0 var(--spacing-md);
     }
   }
 }

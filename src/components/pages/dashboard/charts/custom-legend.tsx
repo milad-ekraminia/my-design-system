@@ -10,6 +10,7 @@ const CustomLegend = ({ series, title }: CustomLegendProps) => {
   return (
     <div className="custom-legend-container">
       <h3>{title}</h3>
+      <div className="custom-legend-item-wrapper">
       {series.map((serie, index) => {
         return (
           <div key={serie} className="custom-legend-item">
@@ -22,11 +23,11 @@ const CustomLegend = ({ series, title }: CustomLegendProps) => {
               ></span>
               <span className="custom-legend-label">{labels[index]}</span>
             </div>
-            <div className="dashes"></div>
-            <div>{serie}</div>
+            <p className="custom-legend-value">{serie}%</p>
           </div>
         );
       })}
+      </div>
     </div>
   );
 };

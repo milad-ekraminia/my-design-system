@@ -95,6 +95,12 @@ export const dashboardOutageRateData = {
   time: 78,
 };
 
+export const dashboardNotificationsRateData = {
+  tesisatlı: 1500,
+  tesisatsız: 420,
+  time: 78,
+};
+
 export const outagesCountMockaData = [
   {
     id: 1,

@@ -5,9 +5,10 @@ import Chart from "react-apexcharts";
 
 interface DonutChartProps {
   series: number[];
+  title: string;
 }
 
-const DonutChart = ({ series }: DonutChartProps) => {
+const DonutChart = ({ series, title }: DonutChartProps) => {
   const options: ApexOptions = {
     chart: {
       type: "donut",
@@ -41,9 +42,8 @@ const DonutChart = ({ series }: DonutChartProps) => {
     },
     tooltip: {
       custom: function ({ series, seriesIndex, w }) {
-        const value = series?.[seriesIndex]; // Get the value
-        const label = w.config.labels?.[seriesIndex]; // Get the corresponding label
-
+        const value = series?.[seriesIndex]; 
+        const label = w.config.labels?.[seriesIndex];
         return `
           <div class="donut-tooltip">
             <span>${label}: ${value ?? "No Data"}</span>
@@ -69,8 +69,8 @@ const DonutChart = ({ series }: DonutChartProps) => {
 
   return (
     <div className="chart-wrapper">
-      <Chart options={options} series={series} type="donut" height={230} />
-      <CustomLegend series={series} />
+      <Chart options={options} series={series} type="donut" height={158} />
+      <CustomLegend series={series} title={title} />
     </div>
   );
 };

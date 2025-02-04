@@ -20,7 +20,7 @@ export const ListMessages = ({
   handleChosenSms,
   chosenSms,
 }: ListMessagesProps) => {
-  const [activeTab, setActiveTab] = useState<string>(ayarlarSmsTabs[0].title);
+  const [activeTab, setActiveTab] = useState<string>(ayarlarSmsTabs[0].value);
   const [showAddNewMsg, setShowAddNewMsg] = useState<boolean>(false);
   const handleAddUserCancel = () => {
     setShowAddNewMsg(false);

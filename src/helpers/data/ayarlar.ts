@@ -39,22 +39,27 @@ export const ayarlarBotCards = [
 export const ayarlarSmsTabs = [
   {
     title: "Planlandı",
+    value: "planned",
     id: 0,
   },
   {
     title: "Başladı",
+    value: "started",
     id: 1,
   },
   {
     title: "Tamamlandı",
+    value: "done",
     id: 2,
   },
   {
     title: "Güncellendi",
+    value: "updated",
     id: 3,
   },
   {
     title: "İptal Edildi",
+    value: "rejected",
     id: 4,
   },
 ];

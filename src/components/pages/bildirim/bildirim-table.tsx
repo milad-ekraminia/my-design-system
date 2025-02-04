@@ -1,0 +1,89 @@
+import { DownloadSvg } from "@/assets/icons/download-svg";
+import { SearchSvg } from "@/assets/icons/search-svg";
+import { SettingSvg } from "@/assets/icons/setting-svg";
+import { Button } from "@/components/ui/button/button";
+import { Checkbox } from "@/components/ui/check-box/check-box";
+import { DropdownWrapper } from "@/components/ui/dropdown-wrapper/drop-down-wrapper";
+import { Input } from "@/components/ui/input/Input";
+import { Operations } from "@/components/ui/Table/operations/operations";
+import Table from "@/components/ui/Table/table";
+import { bildrimColumns, bildrimData } from "@/helpers/data/bildrim";
+import { useCallback } from "react";
+const searchContent = (
+  <div className="disa-aktar">
+    <div className="second-element"></div>
+    <Input leftIcon={<SearchSvg />} placeholder="Arama" />
+    <div className="disa-aktar__list">
+      <div className="disa-aktar__list-item">
+        <Checkbox checked={false} onChange={() => {}} />
+        <span>Tümünü Seç</span>
+      </div>
+      <div className="disa-aktar__list-item">
+        <Checkbox checked={false} onChange={() => {}} />
+        <span>Tümünü Seç</span>
+      </div>
+      <div className="disa-aktar__list-item">
+        <Checkbox checked={false} onChange={() => {}} />
+        <span>Tümünü Seç</span>
+      </div>
+      <div className="disa-aktar__list-item">
+        <Checkbox checked={false} onChange={() => {}} />
+        <span>Tümünü Seç</span>
+      </div>
+      <div className="disa-aktar__list-item">
+        <Checkbox checked={false} onChange={() => {}} />
+        <span>Tümünü Seç</span>
+      </div>
+    </div>
+  </div>
+);
+const BildirimTable = () => {
+  const tableHeader = useCallback(
+    () => (
+      <div className="table-wrapper__header">
+        <span className="table-wrapper__header-title">Bildirimlar listesi</span>
+
+        <div className="table-wrapper__header-actions">
+          <Operations />
+          <Button onClick={() => {}} leftIcon={<DownloadSvg />}>
+            <span className="">Dışa Aktar</span>
+          </Button>
+          <DropdownWrapper
+            title="Listelenecek Sütunlar"
+            toggleBtn={<Button leftIcon={<SettingSvg />} variant="secondary" />}
+            closeButton={true}
+            leftOffset="-250px"
+            bottomButtons={
+              <div>
+                <Button variant="primary">Filtre</Button>
+                <Button variant="secondary">Sil</Button>
+              </div>
+            }
+          >
+            {searchContent}
+          </DropdownWrapper>
+        </div>
+      </div>
+    ),
+    []
+  );
+  return (
+    <div style={{ gridColumn: "span 12" }} className="">
+      <Table
+        data={bildrimData}
+        columns={bildrimColumns}
+        rowBgColor="bg-light"
+        headerBgColor="bg-dark"
+        headerTextColor="text-white"
+        hideHeader={false}
+        openmasterdetail={false}
+        isLoading={false}
+        renderLoading={() => <div>Loading...</div>}
+        maxHeight="400px"
+        headerChildren={tableHeader()}
+      />
+    </div>
+  );
+};
+
+export default BildirimTable;

@@ -23,7 +23,7 @@ import { TasklistAnalyticsSvg } from "@/assets/icons/tasklist-analytics-svg";
 import { LineChartSvg } from "@/assets/icons/line-chart-svg";
 import MyResponsiveLine from "@/components/ui/line-chart/line-chart";
 import { ResponsiveLine } from "@nivo/line";
-import { AddNewUser } from "@/components/pages/ayarlar/add-new-user";
+import { AddNewUser } from "@/components/pages/ayarlar/modals/add-new-user";
 import { Checkbox } from "@/components/ui/check-box/check-box";
 const Home = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);

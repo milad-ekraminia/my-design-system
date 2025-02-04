@@ -9,7 +9,7 @@ import { NotificationModal } from "@/components/ui/notification-modal/notificati
 import Table from "@/components/ui/Table/table";
 import { ayarlarUsersTableData } from "@/helpers/data/ayarlar";
 import { useState } from "react";
-import { AddNewUser } from "./add-new-user";
+import { AddNewUser } from "./modals/add-new-user";
 import { TextEditorSvg } from "@/assets/icons/text-editor-svg";
 import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
 interface UserData {

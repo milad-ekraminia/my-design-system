@@ -1,9 +1,9 @@
 import { Checkbox } from "@/components/ui/check-box/check-box";
 import { Input } from "@/components/ui/input/Input";
-import { PermissionItem } from "./permission-item";
 import { useEffect, useState } from "react";
 import { PermissionCategory } from "@/types/components/pages/ayarlar";
 import { Button } from "@/components/ui/button/button";
+import { PermissionItem } from "./permission-item";
 
 interface RoleModalProps {
   data?: {

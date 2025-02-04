@@ -10,7 +10,7 @@ import { MessagesTabSection } from "./messages-tab-section";
 import { getClassNames } from "@/helpers/get-class-names";
 import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
 import { TextEditorSvg } from "@/assets/icons/text-editor-svg";
-import { AddMessageModal } from "./add-message-modal";
+import { AddMessageModal } from "../modals/add-message-modal";
 // will add type after api
 interface ListMessagesProps {
   handleChosenSms: (sms: Message, section: string) => void;

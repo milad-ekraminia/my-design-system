@@ -1,14 +1,14 @@
 import { ayarlarBotCards } from "@/helpers/data/ayarlar";
-import "./ayarlar.scss";
+import "../ayarlar.scss";
 import { Button } from "@/components/ui/button/button";
 import { MultiUsersSvg } from "@/assets/icons/multi-users-svg";
 import { RoleSvg } from "@/assets/icons/role-svg";
-interface ayarlarBotCardsProps {
+interface AyarlarBotCardsProps {
   handleSectionClick: (section: string) => void;
 }
 export const AyarLarBotCards = ({
   handleSectionClick,
-}: ayarlarBotCardsProps) => {
+}: AyarlarBotCardsProps) => {
   return (
     <div className="ayarlar-bot-wrapper">
       <button

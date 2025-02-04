@@ -73,7 +73,7 @@ const Bildirim = () => {
   );
   return (
     <MainLayout title="Bildirim" hasNotification={false}>
-      <CardsWrapper>
+      <CardsWrapper variant="bildirim-kesinti">
         <Card
           title="Aktif Bildirim Sayısı"
           count={360}

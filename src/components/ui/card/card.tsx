@@ -25,24 +25,27 @@ const Card = ({
       <h4 className="title">{title}</h4>
       <div className="content">
         <div className="info-container">
-          <h1 className="count">{count}</h1>
+          <div className="chart-container">
+            <h1 className="count">{count}</h1>
+            {chartStatus === "ascending" ? (
+          <DescendingChartSvg />
+        ) : (
+          <AscendingChartSvg />
+        )}
+          </div>
           <div className="info">
             <span
               className={getClassNames("percentage", [
                 [chartStatus === "descending", "desc"],
               ])}
             >
-              {chartStatus === "ascending" ? <ArrowUpSvg /> : <ArrowDownSvg />}{" "}
+              {chartStatus === "ascending" ? <ArrowUpSvg /> : <ArrowDownSvg />}
               <span>{percent}</span>
             </span>
             <span className="description">Dün Aynı Saatte {periodicCount}</span>
           </div>
         </div>
-        {chartStatus === "ascending" ? (
-          <DescendingChartSvg />
-        ) : (
-          <AscendingChartSvg />
-        )}
+
       </div>
     </div>
   );

@@ -1,7 +1,8 @@
 @use "/src/assets/styles/mixins" as *;
 .information-card {
-  @include flex-center(center, start);
+  display: flex;
   flex-direction: column;
+  min-height: fit-content;
   flex: 1 0 0;
   gap: var(--spacing-lg);
   padding: var(--spacing-xl) var(--spacing-lg);
@@ -28,6 +29,12 @@
       @include flex-center(flex-start, flex-start);
       flex-direction: column;
       gap: var(--spacing-xl);
+      .chart-container {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        align-items: center;
+      }
     }
 
     .count {
@@ -57,6 +64,7 @@
 
       .description {
         overflow: hidden;
+        // text-wrap: nowrap;
         text-overflow: ellipsis;
         font-size: var(--font-size-text-sm);
         font-weight: 500;

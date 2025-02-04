@@ -2,10 +2,11 @@ import "./cards-wrapper.scss";
 
 interface CardsWrapperProps {
   children: React.ReactNode;
+  variant?: string;
 }
 
-const CardsWrapper = ({ children }: CardsWrapperProps) => {
-  return <div className="cards-wrapper">{children}</div>;
+const CardsWrapper = ({ variant = "default", children }: CardsWrapperProps) => {
+  return <div className={`cards-wrapper cards-wrapper-${variant}`}>{children}</div>;
 };
 
 export default CardsWrapper;

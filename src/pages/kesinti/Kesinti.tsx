@@ -75,7 +75,7 @@ const Kesinti = () => {
   );
   return (
     <MainLayout title="Kesinti">
-      <CardsWrapper>
+      <CardsWrapper variant="bildirim-kesinti">
         <Card
           title="Devam Eden Plansız Kesinti Sayısı"
           count={360}

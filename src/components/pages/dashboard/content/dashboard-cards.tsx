@@ -4,7 +4,7 @@ import { dashboardCards } from "@/helpers/data/dashboard";
 
 const DashboardCards = () => {
   return (
-    <CardsWrapper>
+    <CardsWrapper variant="dashboard">
       {dashboardCards.map((card) => {
         return (
           <Card

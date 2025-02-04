@@ -8,7 +8,7 @@ import OutageRateCard from "../chart-cards/outage-rate-card";
 
 const DashboardChartCards = () => {
   return (
-    <CardsWrapper>
+    <CardsWrapper variant="subs">
       <SubscribersCountCard data={dashboardSubscriptionData} />
       <OutageRateCard data={dashboardOutageRateData} />
     </CardsWrapper>

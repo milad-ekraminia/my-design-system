@@ -5,7 +5,7 @@ $breakpoints: (
   "md": 768px,
   "lg": 1024px,
   "xl": 1280px,
-  "2xl": 1536px,
+  "2xl": 1420px,
 );
 
 @mixin flex-center($justify: center, $align: center) {
@@ -17,5 +17,15 @@ $breakpoints: (
 @mixin respond-to($breakpoint) {
   @media (max-width: map.get($breakpoints, $breakpoint)) {
     @content;
+  }
+}
+
+@mixin grid-layout($columns, $breakpoint: null, $responsive-columns: null) {
+  grid-template-columns: repeat($columns, 1fr);
+
+  @if $breakpoint and $responsive-columns {
+    @include respond-to($breakpoint) {
+      grid-template-columns: repeat($responsive-columns, 1fr);
+    }
   }
 }

@@ -1,12 +1,12 @@
 import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";
-import SubscribersCountCard from "../chart-cards/subscribers-count-card";
+import SubscribersCountCard from "../sub-cards/subscribers-count-card";
 import {
   dashboardOutageRateData,
   dashboardSubscriptionData,
 } from "@/helpers/data/dashboard";
-import OutageRateCard from "../chart-cards/outage-rate-card";
+import OutageRateCard from "../sub-cards/outage-rate-card";
 
-const DashboardChartCards = () => {
+const DashboardSubCards = () => {
   return (
     <CardsWrapper variant="subs">
       <SubscribersCountCard data={dashboardSubscriptionData} />
@@ -15,4 +15,4 @@ const DashboardChartCards = () => {
   );
 };
 
-export default DashboardChartCards;
+export default DashboardSubCards;

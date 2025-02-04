@@ -1,14 +1,12 @@
-import "../dashboard.scss";
-
 interface CustomLegendProps {
   series: number[];
   title: string;
 }
-const CustomLegend = ({ series, title }: CustomLegendProps) => {
+const DonutCustomLegend = ({ series, title }: CustomLegendProps) => {
   const colors = ["#175CD3", "#FEC84B", "#2E90FA"];
   const labels = ["CRM", "OSOS", "SCADA"];
   return (
-    <div className="custom-legend-container">
+    <div className="donut-legend-container">
       <h3>{title}</h3>
       <div className="custom-legend-item-wrapper">
       {series.map((serie, index) => {
@@ -32,4 +30,4 @@ const CustomLegend = ({ series, title }: CustomLegendProps) => {
   );
 };
 
-export default CustomLegend;
+export default DonutCustomLegend;

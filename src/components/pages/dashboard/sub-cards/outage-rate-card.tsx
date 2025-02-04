@@ -1,3 +1,4 @@
+import PieChartCustomLegend from "@/components/ui/charts/custom-legends/pie-chart-custom-legend";
 import PieChart from "@/components/ui/charts/pie-chart";
 
 interface OutageRateCardProps {
@@ -17,21 +18,7 @@ const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
           <p>{data.time} dakika önce güncellendi</p>
         </div>
         <div className="extra-info">
-          <ul className="piechart-legend">
-            {series.map((serie, index) => {
-              return (
-                <li key={serie}>
-                  <span
-                    className="legend-point"
-                    style={{
-                      backgroundColor: index == 0 ? "#2E90FA" : "#B2DDFF",
-                    }}
-                  ></span>
-                  <p>{serie}%</p>
-                </li>
-              );
-            })}
-          </ul>
+          <PieChartCustomLegend series={series} hasPercent={true} />
           <ul className="subs-container">
             <li className="subs-info">
               <p>Dün Aynı Saatte 8</p>
@@ -45,7 +32,7 @@ const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
         </div>
       </div>
       <div className="chart">
-        <PieChart series={series} labels={labels} height={169}/>
+        <PieChart series={series} labels={labels} height={169} />
       </div>
     </div>
   );

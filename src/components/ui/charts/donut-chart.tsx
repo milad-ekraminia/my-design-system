@@ -1,7 +1,7 @@
-import CustomLegend from "@/components/pages/dashboard/charts/custom-legend";
 import "./charts.scss";
 import { ApexOptions } from "apexcharts";
 import Chart from "react-apexcharts";
+import DonutCustomLegend from "@/components/ui/charts/custom-legends/donut-custom-legend";
 
 interface DonutChartProps {
   series: number[];
@@ -70,7 +70,7 @@ const DonutChart = ({ series, title }: DonutChartProps) => {
   return (
     <div className="chart-wrapper">
       <Chart options={options} series={series} type="donut" height={220} />
-      <CustomLegend series={series} title={title} />
+      <DonutCustomLegend series={series} title={title} />
     </div>
   );
 };

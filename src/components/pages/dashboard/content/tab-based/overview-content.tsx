@@ -1,13 +1,13 @@
 import DashboardCards from "../dashboard-cards";
 import DashboardMap from "../dashboard-map";
-import DashboardChartCards from "../dashboard-chart-cards";
+import DashboardSubCards from "../dashboard-sub-cards";
 
 const OverviewContent = () => {
   return (
     <>
       <DashboardCards />
       <DashboardMap />
-      <DashboardChartCards />
+      <DashboardSubCards />
     </>
   );
 };

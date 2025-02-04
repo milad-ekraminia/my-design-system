@@ -109,7 +109,7 @@ export const RaporlarTable = () => {
           />
           <DateInput />
         </div>
-        <div className="">
+        <div className="sceond-box">
           <Button variant="secondary">
             <span className="">E-Mail Gönder</span>
           </Button>

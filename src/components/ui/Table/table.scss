@@ -3,6 +3,7 @@
   @include flex-center(center, flex-start);
   flex-direction: column;
   max-width: 100%;
+  width: 100%;
   border-radius: var(--radius-xl);
   border: 1px solid var(--border-primary);
   background: var(--bg-primary);

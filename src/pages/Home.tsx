@@ -23,6 +23,8 @@ import { TasklistAnalyticsSvg } from "@/assets/icons/tasklist-analytics-svg";
 import { LineChartSvg } from "@/assets/icons/line-chart-svg";
 import MyResponsiveLine from "@/components/ui/line-chart/line-chart";
 import { ResponsiveLine } from "@nivo/line";
+import { AddNewUser } from "@/components/pages/ayarlar/add-new-user";
+import { Checkbox } from "@/components/ui/check-box/check-box";
 const Home = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -578,6 +580,36 @@ const Home = () => {
           setValue={() => {}}
           options={selectOptions}
         />
+      </div>
+      <div
+        style={{
+          padding: "5px",
+          width: "100%",
+          margin: "auto",
+          gridColumn: "span 12",
+          display: "flex",
+          flexDirection: "column",
+          gap: "10px",
+          alignItems: "center",
+          backgroundColor: "#fff",
+        }}
+      >
+        <AddNewUser />
+      </div>
+      <div
+        style={{
+          padding: "5px",
+          width: "100%",
+          margin: "auto",
+          gridColumn: "span 12",
+          display: "flex",
+          flexDirection: "column",
+          gap: "10px",
+          alignItems: "center",
+          backgroundColor: "#fff",
+        }}
+      >
+        <Checkbox label="Tam Kontrol" onChange={() => {}} checked={false} />
       </div>
       <div className="test-classes">
         <Accordion />

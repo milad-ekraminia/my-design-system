@@ -5,17 +5,26 @@ import { CloseSvg } from "@/assets/icons/close-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 import { DottedPatternSvg } from "@/assets/icons/dotted-pattern-svg";
+import { getClassNames } from "@/helpers/get-class-names";
+import { CircularPatternSvg } from "@/assets/icons/circular-pattern-svg";
 
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   title: string;
-  description: string;
+  description?: string;
   children: React.ReactNode;
   onConfirm: () => void;
   onCancel: () => void;
   submitButtonText?: string;
   cancelButtonText?: string;
+
+  footerType?:
+    | "confirmationNotif"
+    | "confirmationError"
+    | "fullNotif"
+    | "addNotif";
+  icon?: React.ReactNode;
 }
 
 export const NotificationModal: React.FC<ModalProps> = ({
@@ -28,18 +37,69 @@ export const NotificationModal: React.FC<ModalProps> = ({
   onCancel,
   submitButtonText = "Confirm",
   cancelButtonText = "Cancel",
+
+  footerType = "confirmationNotif",
+  icon = <AlertSvg fill="#FEF0C7" />,
 }) => {
   if (!isOpen) return null;
-
+  const footerSection = () => {
+    return (
+     
+        <div
+          className={getClassNames("notification-modal__footer-buttons", [
+            [footerType != "confirmationNotif" , "full-width"],
+          ])}
+        >
+          {footerType == "confirmationNotif" ||
+            (footerType == "addNotif" && (
+              <>
+                <Button variant="secondary" onClick={onCancel}>
+                  {cancelButtonText}
+                </Button>
+                <Button variant="primary" onClick={onConfirm}>
+                  {submitButtonText}
+                </Button>
+              </>
+            ))}
+          {footerType == "confirmationError" && (
+            <>
+              <Button variant="secondary" onClick={onClose}>
+                {cancelButtonText}
+              </Button>
+              <Button variant="danger" onClick={onConfirm}>
+                {submitButtonText}
+              </Button>
+            </>
+          )}
+          {footerType == "fullNotif" && (
+            <Button variant="secondary" onClick={onClose}>
+              {cancelButtonText}
+            </Button>
+          )}
+        </div>
+    );
+  };
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
       <div className="notification-modal">
         <div className="notification-modal__header">
           <div className="notification-modal__header-pattern">
-            <DottedPatternSvg />
+            {footerType == "confirmationNotif" ? (
+              <DottedPatternSvg width="160" height="160" />
+            ) : (
+              <CircularPatternSvg width="160" height="160" />
+            )}
           </div>
-          <div className="notification-modal__header-icon">
-            <AlertSvg fill="#FEF0C7" />
+          <div
+            className={getClassNames("notification-modal__header-icon", [
+              [
+                footerType != "confirmationNotif" && footerType != "addNotif",
+                "danger",
+              ],
+              [footerType == "addNotif", "add"],
+            ])}
+          >
+            {icon}
           </div>
           <div className="notification-modal__header-content">
             <h2
@@ -64,18 +124,12 @@ export const NotificationModal: React.FC<ModalProps> = ({
           </button>
         </div>
         <div className="notification-modal__body">{children}</div>
-        <div className="notification-modal__footer">
-          <label>
-            <input type="checkbox" /> Bir daha gösterme
-          </label>
-          <div className="notification-modal__footer-buttons">
-            <Button variant="secondary" onClick={onCancel}>
-              {cancelButtonText}
-            </Button>
-            <Button variant="primary" onClick={onConfirm}>
-              {submitButtonText}
-            </Button>
-          </div>
+        <div
+          className={getClassNames("notification-modal__footer", [
+            [footerType != "confirmationNotif", "full"],
+          ])}
+        >
+          {footerSection()}
         </div>
       </div>
     </Modal>

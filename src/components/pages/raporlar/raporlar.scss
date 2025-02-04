@@ -21,8 +21,9 @@
   .raporlar-header {
     width: 100%;
     @include flex-center(space-between, center);
-    div {
-      @include flex-center(space-between, flex-start);
+    &-box {
+      display: flex;
+      align-items: center;
       gap: var(--spacing-md);
     }
     input[type="date"] {

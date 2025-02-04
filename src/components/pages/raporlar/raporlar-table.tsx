@@ -101,7 +101,7 @@ export const RaporlarTable = () => {
   return (
     <div className="raporlar-table-wrapper">
       <div className="raporlar-header">
-        <div className="first-box">
+        <div className="raporlar-header-box">
           <SelectInput
             setValue={() => {}}
             options={selectOptions}
@@ -109,7 +109,7 @@ export const RaporlarTable = () => {
           />
           <DateInput />
         </div>
-        <div className="sceond-box">
+        <div className="raporlar-header-box">
           <Button variant="secondary">
             <span className="">E-Mail Gönder</span>
           </Button>

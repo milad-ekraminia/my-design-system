@@ -41,6 +41,20 @@
           padding-bottom: var(--spacing-3xl);
           flex-direction: column;
           border-bottom: 1px solid var(--border-secondary);
+          .card-title {
+            color: var(--text-primary-900);
+            font-size: var(--font-size-display-xs);
+            font-style: normal;
+            font-weight: 600;
+            line-height: var(--line-height-display-xs);
+          }
+          .card-desscription {
+            color: var(--text-tertiary-600);
+            font-size: var(--font-size-text-sm);
+            font-style: normal;
+            font-weight: 500;
+            line-height: var(--line-height-text-sm);
+          }
         }
         .custom-button.button-secondary {
           align-self: end;
@@ -66,13 +80,17 @@
       .card-title {
         @include flex-center(flex-start, center);
         gap: var(--spacing-md);
+        color: var(--text-secondary-700);
+        font-size: var(--font-size-display-xs);
+        font-style: normal;
+        font-weight: 500;
+        line-height: var(--line-height-display-xs);
       }
       .card-actions {
-        @include flex-center(flex-start, center);
+        @include flex-center(flex-end, center);
         gap: var(--spacing-md);
-        width: 37%;
+        width: 50%;
         .custom-button {
-          width: 100%;
           font-size: 14px;
         }
       }
@@ -203,19 +221,19 @@
         height: 100%;
         padding: 1rem;
         .mock-up-img-wrapper {
-          height: 690px;
+          height: 680px;
           width: fit-content;
           @include flex-center(center, center);
           position: relative;
           .mock-up-img {
-            height: fit-content;
+            height: inherit;
           }
           .sms-texts {
             position: absolute;
             @include flex-center(flex-end, flex-start);
             flex-direction: column;
             width: 60%;
-            bottom: 17%;
+            bottom: 22%;
             left: 13%;
             gap: var(--spacing-md);
             .date {
@@ -284,6 +302,8 @@
       gap: var(--spacing-xs);
       button {
         background-color: unset;
+        padding: var(--spacing-md);
+        padding-left: 0;
       }
     }
   }
@@ -469,4 +489,14 @@
   @include flex-center(flex-start, flex-start);
   flex-direction: column;
   gap: var(--spacing-xl);
+  .input-wrapper {
+    .textarea {
+      color: var(--text-placeholder);
+
+      font-size: var(--font-size-text-md);
+      font-style: normal;
+      font-weight: 400;
+      line-height: var(--line-height-text-md);
+    }
+  }
 }

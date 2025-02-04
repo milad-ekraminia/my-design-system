@@ -1,7 +1,7 @@
 import { dashboardTabs, dashboardTabsOverall } from "@/helpers/data/dashboard";
-import SelectInput from "../select-input/select-input";
-import Tabs from "../tabs/tabs";
-import { Notification } from "./notification/notification";
+import SelectInput from "../../../ui/select-input/select-input";
+import Tabs from "../../../ui/tabs/tabs";
+import { Notification } from "../../../ui/notification/notification";
 import "./pages-header.scss";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import { getClassNames } from "@/helpers/get-class-names";

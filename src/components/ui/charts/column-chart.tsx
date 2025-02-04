@@ -4,7 +4,7 @@ import Chart from "react-apexcharts";
 const ColumnChart = () => {
   const series = [
     {
-      name: "Kesinti Sayisi",
+      name: "Kesinti Sayısi",
       data: [44, 55, 57, 56, 61, 58, 63, 60, 66],
     },
   ];

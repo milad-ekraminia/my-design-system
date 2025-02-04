@@ -50,7 +50,7 @@ interface MockCardProps {
 
 export const dashboardCards: MockCardProps[] = [
   {
-    title: "Devam Eden Plansız Kesinti Sayısı",
+    title: "Devam Eden Plansız Kesinti",
     count: 360,
     percent: "5%",
     periodicCount: 300,
@@ -58,7 +58,7 @@ export const dashboardCards: MockCardProps[] = [
     id: 1,
   },
   {
-    title: "Devam Eden Planlı Kesinti Sayısı",
+    title: "Devam Eden Planlı Kesinti",
     count: 12,
     percent: "10%",
     periodicCount: 5,
@@ -66,7 +66,7 @@ export const dashboardCards: MockCardProps[] = [
     id: 2,
   },
   {
-    title: "Enerjilendirilen Kesinti Sayısı",
+    title: "Enerjilendirilen Kesinti",
     count: 120,
     percent: "10%",
     periodicCount: 130,
@@ -74,7 +74,7 @@ export const dashboardCards: MockCardProps[] = [
     id: 3,
   },
   {
-    title: "Aktif Bildirim Sayısı",
+    title: "Aktif Bildirim",
     count: 120,
     percent: "10%",
     periodicCount: 130,

@@ -14,7 +14,7 @@ const OutagesAside = () => {
       </SideChartContainer>
       <div className="line"></div>
       <SideChartContainer
-        title="Saatlere Göre kesinti Sayisı"
+        title="Saatlere Göre kesinti Sayısı"
         desc="30 dakika önce güncellendi"
         options={<SelectInput options={[]} placeholder="Diyarbakir" />}
       >

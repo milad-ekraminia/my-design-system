@@ -11,10 +11,10 @@ const OverviewAside = () => {
   const donutChartSeries = isBildirim ? [330, 400, 120] : [100, 30, 20];
 
   const areaChartTitle = isBildirim
-    ? "Bildirim Kaynak Sistem Sayisi"
+    ? "Bildirim Kaynak Sistem Sayısi"
     : "Kesinti Kaynak Sistem Oranı";
 
-  const legendTitle = isBildirim ? "Bildirim Sayisı" : "Kesinti Sayisı";
+  const legendTitle = isBildirim ? "Bildirim Sayısı" : "Kesinti Sayısı";
   return (
     <>
       <SideChartContainer
@@ -26,7 +26,7 @@ const OverviewAside = () => {
       </SideChartContainer>
       <div className="line"></div>
       <SideChartContainer
-        title="Saatlere Göre kesinti Sayisı"
+        title="Saatlere Göre kesinti Sayısı"
         desc="30 dakika önce güncellendi"
         options={<SelectInput options={[]} placeholder="Diyarbakir" />}
       >

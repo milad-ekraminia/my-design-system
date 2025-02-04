@@ -15,7 +15,7 @@ const SubscribersCountCard = ({
   return (
     <div className="subscriber-count-card">
       <div className="header">
-        <h1>Enerjisiz Abone Sayisı</h1>
+        <h1>Enerjisiz Abone Sayısı</h1>
         <p>{data.time} dakika önce güncellendi</p>
       </div>
       <div className="progress-bar-container">
@@ -36,11 +36,11 @@ const SubscribersCountCard = ({
       </div>
       <div className="extra-info">
         <div>
-          <p>Enerjisiz Abone Sayisı</p>
+          <p>Enerjisiz Abone Sayısı</p>
           <span>{data.subCount}K</span>
         </div>
         <div>
-          <p>Toplam Abone Sayisı</p>
+          <p>Toplam Abone Sayısı</p>
           <span>{data.totalCount}K</span>
         </div>
       </div>

@@ -22,7 +22,7 @@ const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
       </SideChartContainer>
       <div className="line"></div>
       <SideChartContainer
-        title="Saatlere Göre kesinti Sayisı"
+        title="Saatlere Göre kesinti Sayısı"
         desc="30 dakika önce güncellendi"
       >
         <PieChart

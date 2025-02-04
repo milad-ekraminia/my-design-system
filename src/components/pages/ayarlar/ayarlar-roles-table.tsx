@@ -6,18 +6,18 @@ import { NotificationModal } from "@/components/ui/notification-modal/notificati
 import Table from "@/components/ui/Table/table";
 import { ayarlarRolesTableData, rolesData } from "@/helpers/data/ayarlar";
 import { useState } from "react";
-import { RoleModal } from "./role-modal";
 import { Button } from "@/components/ui/button/button";
 import { SearchSvg } from "@/assets/icons/search-svg";
 import { Input } from "@/components/ui/input/Input";
 import { AddPlusSvg } from "@/assets/icons/add-plus-svg";
 import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
+import { RoleModal } from "./modals/role-modal";
 type RowType = {
   adi: string;
   soyadı: string;
   kullanıcıAdı: string;
   ePosta: string;
-  statü: "Aktif" | "Deaktif"; 
+  statü: "Aktif" | "Deaktif";
   actions?: unknown;
 };
 

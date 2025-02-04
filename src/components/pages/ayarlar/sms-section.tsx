@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ListMessages } from "./list-messages";
-import { ShownMessagesSection } from "./shown-messages-section";
+import { ListMessages } from "./messages/list-messages";
+import { ShownMessagesSection } from "./messages/shown-messages-section";
 import { Message, Messages } from "@/types/components/pages/ayarlar";
 interface SmsSectionProps {
   handlebackClick: (section: string) => void;

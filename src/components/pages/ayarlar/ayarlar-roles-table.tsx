@@ -209,7 +209,6 @@ export const AyarlarRolesTable = ({
         </p>
       </NotificationModal>
       <Modal
-        hasCloseButton={true}
         isOpen={roleModalOpen}
         onClose={() => setRoleModalOpen(false)}
       >

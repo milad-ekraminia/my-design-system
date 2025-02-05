@@ -7,13 +7,12 @@
   position: relative;
 
   .select-label {
-    color: var(--text-secondary-700);
-    font-size: var(--font-size-text-sm);
-    font-weight: 500;
-    line-height: var(--line-height-text-sm);
+    @include text-style(gray-light-700, text-sm, 500, text-sm);
   }
   .select {
     @include flex-center(space-between, center);
+    @include text-style(text-primary-900, text-md, 500, text-md);
+
     height: 40px;
     padding: var(--spacing-md) var(--spacing-lg);
     gap: var(--spacing-md);
@@ -25,10 +24,6 @@
     box-shadow: 0px 1px 2px 0px var(--shadow-xs);
     text-overflow: ellipsis;
     text-wrap: nowrap;
-    font-size: var(--font-size-text-md);
-    font-weight: 500;
-    line-height: var(--line-height-text-md);
-    color: var(--text-primary-900);
   }
 
   .select-dropdown {
@@ -63,6 +58,8 @@
       width: 100%;
 
       .dropdown-option {
+        @include text-style(text-primary-900, text-md, 500, text-md);
+
         display: flex;
         align-items: center;
         background-color: var(--bg-primary);
@@ -70,10 +67,6 @@
         width: 100%;
         padding: 10px 10px 10px var(--spacing-md);
         border: none;
-        color: var(--text-primary-900);
-        font-weight: 500;
-        line-height: var(--line-height-text-md);
-        font-size: var(--font-size-text-md);
 
         &-selected {
           background-color: var(--bg-active);

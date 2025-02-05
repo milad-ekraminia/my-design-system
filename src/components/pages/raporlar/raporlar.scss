@@ -61,12 +61,9 @@
       flex-direction: column;
       gap: 11px;
       .item-row {
+        @include text-style(text-secondary-700, text-md, 500, text-md);
+
         width: 100%;
-        color: var(--text-secondary-700);
-        font-size: var(--font-size-text-md);
-        font-style: normal;
-        font-weight: 500;
-        line-height: var(--line-height-text-md);
         @include flex-center(space-between, center);
       }
     }

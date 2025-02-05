@@ -20,19 +20,15 @@
       align-items: center;
       gap: var(--spacing-xs);
       .title {
-        color: var(--text-quaternary-500);
-        font-size: var(--font-size-text-md);
-        font-weight: 500;
-        line-height: var(line-height-text-md);
+        @include text-style(text-quaternary-500, text-md, 500, text-md);
+
         &-active {
           color: var(--text-brand-tertiary-alt);
         }
       }
       .description {
-        color: var(--text-secondary-700);
-        font-size: var(--font-size-text-md);
-        font-weight: 600;
-        line-height: var(--line-height-text-md);
+        @include text-style(text-secondary-700, text-md, 600, text-md);
+
         &-active {
           color: var(--text-brand-primary-900);
         }
@@ -70,19 +66,15 @@
       align-items: center;
       align-self: stretch;
       &-title {
-        color: var(--text-secondary-700);
-        font-size: var(--font-size-text-md);
-        line-height: var(--line-height-text-md);
-        font-weight: 500;
+        @include text-style(text-secondary-700, text-md, 500, text-md);
+
         &-active {
           color: var(--text-brand-primary-900);
         }
       }
       &-value {
-        color: var(--text-secondary-700);
-        font-size: var(--font-size-text-md);
-        font-weight: 500;
-        line-height: var(--line-height-text-md);
+        @include text-style(text-secondary-700, text-md, 500, text-md);
+
         &-active {
           color: var(--text-brand-primary-900);
         }

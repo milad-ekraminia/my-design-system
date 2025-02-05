@@ -26,11 +26,7 @@
     padding-bottom: var(--spacing-lg);
     overflow-y: scroll;
     .card-column__title {
-      color: var(--text-secondary-700);
-      font-size: var(--font-size-text-md);
-      font-style: normal;
-      font-weight: 600;
-      line-height: var(--line-height-text-md);
+      @include text-style(text-secondary-700, text-md, 600, text-md);
     }
     .card-column__list {
       @include flex-center(flex-start, center);

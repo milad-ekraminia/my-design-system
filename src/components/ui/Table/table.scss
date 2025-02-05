@@ -12,7 +12,7 @@
   &-borderless {
     border: none;
     .table-container {
-      border-radius: var(--radius-xl) ;
+      border-radius: var(--radius-xl);
     }
   }
   &__header {
@@ -20,9 +20,7 @@
     @include flex-center(space-between, center);
     padding: var(--space-3) var(--space-6) var(--space-0) var(--space-6);
     &-title {
-      color: var(--text-primary-900);
-      font-weight: 600;
-      font-size: var(--font-size-text-lg);
+      @include text-style(text-primary-900, text-lg, 600, text-lg);
     }
     &-actions {
       display: flex;
@@ -64,8 +62,8 @@
         z-index: 1;
 
         &__row {
-          width: 100%;
           @include flex-center(space-between, center);
+          width: 100%;
           color: var(--text-tertiary-600);
           flex-direction: row;
           min-height: 49px;
@@ -151,29 +149,23 @@
       gap: var(--spacing-md);
 
       &-item {
+        @include text-style(text-primary-900, text-sm, 400, text-sm);
+
         padding: var(--spacing-xl) 0;
         border-bottom: 1px solid var(--border-secondary);
         display: flex;
         justify-content: flex-start;
         gap: var(--spacing-sm);
         align-items: center;
-        color: var(--gray-light-900);
-        font-size: var(--font-size-text-sm);
-        font-style: normal;
-        font-weight: 400;
-        line-height: var(--Line-height-text-sm);
       }
     }
   }
   .operation-title {
+    @include text-style(text-secondary-700, text-xs, 500, text-xs);
+
     display: flex;
     gap: var(--spacing-xs);
     align-items: center;
-    color: var(--gray-light-900);
-    font-size: var(--font-size-text-lg);
-    font-style: normal;
-    font-weight: 600;
-    line-height: var(--line-height-text-lg);
     &-amount {
       display: flex;
       padding: var(--spacing-xxs) var(--spacing-md);
@@ -181,12 +173,7 @@
       border-radius: var(--radius-full, 9999px);
       border: 1px solid var(--border-secondary);
       background: var(--gray-light-50);
-      color: var(--gray-light-700);
       text-align: center;
-      font-size: var(--font-size-text-xs);
-      font-style: normal;
-      font-weight: 500;
-      line-height: var(--line-height-text-xs);
     }
   }
   .menu-container {
@@ -205,6 +192,8 @@
         border: none;
       }
       &-text {
+        @include text-style(text-secondary-hover, text-md, 500, text-md);
+
         width: 100%;
         display: flex;
         padding: var(--spacing-md) var(--spacing-lg);
@@ -212,12 +201,6 @@
         align-items: flex-center;
         justify-content: space-between;
         border-radius: var(--radius-sm, 6px);
-        color: var(--text-secondary-hover);
-
-        font-size: var(--font-size-text-md);
-        font-style: normal;
-        font-weight: 500;
-        line-height: var(--line-height-text-md);
         &.active {
           background: var(--bg-secondary-alt);
         }

@@ -73,10 +73,7 @@
         }
 
         .title {
-          color: var(--text-tertiary-600);
-          font-size: var(--font-size-text-md);
-          font-weight: 600;
-          line-height: var(--line-height-text-md);
+          @include text-style(text-tertiary-600, text-md, 600, text-md);
           white-space: nowrap;
           &-active {
             color: var(--fg-brand-primary-600);
@@ -153,12 +150,7 @@
         align-items: flex-start;
 
         &-title {
-          color: var(--text-tertiary-600);
-
-          font-size: var(--font-size-text-xs, 12px);
-          font-style: normal;
-          font-weight: 600;
-          line-height: var(--line-height-text-xs);
+          @include text-style(text-tertiary-600, text-xs, 600, text-xs);
           padding: var(--spacing-sm) 0;
         }
 

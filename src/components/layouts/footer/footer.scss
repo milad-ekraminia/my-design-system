@@ -1,3 +1,5 @@
+@use "/src/assets/styles/mixins" as *;
+
 .footer {
   display: flex;
   width: 100%;
@@ -13,20 +15,13 @@
   margin-top: auto;
 
   .info {
-    color: var(--text-secondary-700);
-    font-size: var(--font-size-text-xs);
-    font-weight: 500;
-    line-height: var(--line-height-text-xs);
+    @include text-style(text-secondary-700, text-xs, 500, text-xs);
     span {
-      color: var(--text-placeholder);
-      font-weight: 400;
+      @include text-style(text-placeholder, text-xs, 400, text-xs);
     }
   }
 
   .year {
-    color: var(--text-secondary-700);
-    font-size: var(--font-size-text-xs);
-    font-weight: 500;
-    line-height: var(--line-height-text-xs);
+    @include text-style(text-secondary-700, text-xs, 500, text-xs);
   }
 }

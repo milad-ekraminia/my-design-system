@@ -30,11 +30,7 @@
 
     .upload-text {
       .upload-click {
-        color: var(--button-tertiary-color-fg);
-        font-size: var(--font-size-text-sm);
-        font-style: normal;
-        font-weight: 600;
-        line-height: var(--line-height-text-sm);
+        @include text-style(button-tertiary-color-fg, text-sm, 600, text-sm);
       }
 
       .upload-formats {

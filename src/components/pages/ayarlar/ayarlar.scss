@@ -42,18 +42,10 @@
           flex-direction: column;
           border-bottom: 1px solid var(--border-secondary);
           .card-title {
-            color: var(--text-primary-900);
-            font-size: var(--font-size-display-xs);
-            font-style: normal;
-            font-weight: 600;
-            line-height: var(--line-height-display-xs);
+            @include text-style(text-primary-900, display-xs, 600, display-xs);
           }
           .card-desscription {
-            color: var(--text-tertiary-600);
-            font-size: var(--font-size-text-sm);
-            font-style: normal;
-            font-weight: 500;
-            line-height: var(--line-height-text-sm);
+            @include text-style(text-tertiary-600, text-sm, 500, text-sm);
           }
         }
         .custom-button.button-secondary {
@@ -79,12 +71,9 @@
       align-self: stretch;
       .card-title {
         @include flex-center(flex-start, center);
+        @include text-style(text-secondary-700, display-xs, 500, display-xs);
+
         gap: var(--spacing-md);
-        color: var(--text-secondary-700);
-        font-size: var(--font-size-display-xs);
-        font-style: normal;
-        font-weight: 500;
-        line-height: var(--line-height-display-xs);
       }
       .card-actions {
         @include flex-center(flex-end, center);
@@ -121,11 +110,7 @@
           flex-direction: column;
           gap: var(--spacing-md);
           .description {
-            color: var(--text-tertiary-600);
-            font-size: var(--font-size-text-sm, 14px);
-            font-style: normal;
-            font-weight: 500;
-            line-height: var(--line-height-text-sm);
+            @include text-style(text-tertiary-600, text-sm, 500, text-sm);
           }
         }
         .actions {
@@ -164,11 +149,7 @@
         padding: var(--spacing-xl) var(--spacing-3xl) var(--spacing-xl)
           var(--spacing-xl);
         .title {
-          color: var(--text-secondary-700);
-          font-size: var(--font-size-text-sm);
-          font-style: normal;
-          font-weight: 500;
-          line-height: var(--line-height-text-sm);
+          @include text-style(text-secondary-700, text-sm, 500, text-sm);
         }
         .message-item {
           display: flex;
@@ -207,11 +188,7 @@
         border-bottom: 1px solid var(--border-secondary);
 
         .title {
-          color: var(--primary-900);
-          font-size: var(--font-size-display-xs);
-          font-style: normal;
-          font-weight: 600;
-          line-height: var(--line-height-display-xs);
+          @include text-style(primary-900, display-xs, 600, display-xs);
         }
       }
 
@@ -301,6 +278,7 @@
       @include flex-center(flex-start, center);
       gap: var(--spacing-xs);
       button {
+        //TODO: change this
         background-color: unset;
         padding: var(--spacing-md);
         padding-left: 0;
@@ -428,11 +406,12 @@
                 @include flex-center(space-between, flex-start);
                 padding: var(--spacing-md, 8px) var(--spacing-xl);
                 .title {
-                  color: var(--text-secondary-700);
-                  font-size: var(--font-size-text-sm);
-                  font-style: normal;
-                  font-weight: 400;
-                  line-height: var(--line-height-text-sm);
+                  @include text-style(
+                    text-secondary-700,
+                    text-sm,
+                    400,
+                    text-sm
+                  );
                 }
               }
             }
@@ -491,12 +470,7 @@
   gap: var(--spacing-xl);
   .input-wrapper {
     .textarea {
-      color: var(--text-placeholder);
-
-      font-size: var(--font-size-text-md);
-      font-style: normal;
-      font-weight: 400;
-      line-height: var(--line-height-text-md);
+      @include text-style(text-placeholder, text-md, 400, text-md);
     }
   }
 }

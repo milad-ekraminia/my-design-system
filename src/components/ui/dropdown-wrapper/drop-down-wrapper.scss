@@ -1,3 +1,5 @@
+@use "/src/assets/styles/mixins" as *;
+
 .dropdown-container {
   position: relative;
   display: inline-block;
@@ -49,6 +51,9 @@
       justify-content: space-between;
       align-items: center;
       .dropdown-title {
+        // TODO: WRONG VARIABLE USE
+        // @include text-style(text-primary-900, text-lg, 600, text-lg);
+
         color: var(--text-primary-900);
         font-size: var(--spacing-xl);
         font-style: normal;

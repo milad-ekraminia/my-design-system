@@ -500,16 +500,18 @@ const Home = () => {
     {
       title: "Test 1",
       id: 1,
+      value: "Test-1",
       active: false,
     },
     {
       title: "Test 2",
+      value: "Test-2",
       id: 1,
       active: false,
     },
   ];
   const [showSideBarModal, setShowSideBarModal] = useState(false);
-  const [activeTab, setActiveTab] = useState<string>("Test 1");
+  const [activeTab, setActiveTab] = useState<string>("Test-1");
   const steps = [
     { icon: <BellRingingSvg />, label: "Bildirim Detayları" },
     { icon: <DatabaseSvg />, label: "Kesinti Detayları" },
@@ -574,6 +576,36 @@ const Home = () => {
           setValue={() => {}}
           options={selectOptions}
         />
+      </div>
+      <div
+        style={{
+          padding: "5px",
+          width: "100%",
+          margin: "auto",
+          gridColumn: "span 12",
+          display: "flex",
+          flexDirection: "column",
+          gap: "10px",
+          alignItems: "center",
+          backgroundColor: "#fff",
+        }}
+      >
+        <AddNewUser />
+      </div>
+      <div
+        style={{
+          padding: "5px",
+          width: "100%",
+          margin: "auto",
+          gridColumn: "span 12",
+          display: "flex",
+          flexDirection: "column",
+          gap: "10px",
+          alignItems: "center",
+          backgroundColor: "#fff",
+        }}
+      >
+        <Checkbox label="Tam Kontrol" onChange={() => {}} checked={false} />
       </div>
       <div className="test-classes">
         <Accordion />

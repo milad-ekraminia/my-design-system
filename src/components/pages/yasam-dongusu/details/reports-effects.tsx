@@ -5,7 +5,7 @@ import { useState } from "react";
 import { DetailsWrapper } from "../details-wrapper";
 const ReportsEffects = () => {
   const data = stepData[3];
-  const [activeTab, setActiveTab] = useState<string>(data.tabs[0].title);
+  const [activeTab, setActiveTab] = useState<string>(data.tabs[0].value);
 
   return (
     <DetailsWrapper title="Raporlara etkisi">

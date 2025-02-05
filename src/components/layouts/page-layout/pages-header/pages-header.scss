@@ -1,15 +1,27 @@
 @use "/src/assets/styles/mixins" as *;
 
 .pages-header {
+  @include flex-center(space-between, center);
   grid-column: span 12;
   height: 44px;
-  @include flex-center(space-between, center);
   align-self: stretch;
+  &-small {
+    grid-column: span 9;
+  }
   .title {
     color: var(--text-secondary-700);
     font-size: var(--font-size-display-xs);
     font-weight: 600;
     line-height: var(--line-height-display-xs);
+  }
+  .dashboard-header-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 60%;
+    .select-container {
+      min-width: 24%;
+    }
   }
   .notification-container {
     position: relative;

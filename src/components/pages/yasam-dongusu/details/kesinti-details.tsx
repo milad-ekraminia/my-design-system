@@ -6,7 +6,7 @@ import Tabs from "@/components/ui/tabs/tabs";
 
 const KesintiDetails = () => {
   const data = stepData[1];
-  const [activeTab, setActiveTab] = useState<string>(data.tabs[0].title);
+  const [activeTab, setActiveTab] = useState<string>(data.tabs[0].value);
   return (
     <DetailsWrapper title="Kesinti Detayları">
       <div className="tabs-wrapper">

@@ -5,7 +5,6 @@
   gap: var(--spacing-md);
   align-self: stretch;
   position: relative;
-  grid-column: span 5;
 
   .select-label {
     color: var(--text-secondary-700);
@@ -16,7 +15,7 @@
   .select {
     @include flex-center(space-between, center);
     height: 40px;
-    padding: 10px 14px;
+    padding: var(--spacing-md) var(--spacing-lg);
     gap: var(--spacing-md);
     align-self: stretch;
     border-radius: var(--radius-md);
@@ -25,6 +24,7 @@
     overflow: hidden;
     box-shadow: 0px 1px 2px 0px var(--shadow-xs);
     text-overflow: ellipsis;
+    text-wrap: nowrap;
     font-size: var(--font-size-text-md);
     font-weight: 500;
     line-height: var(--line-height-text-md);

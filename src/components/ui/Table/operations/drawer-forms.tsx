@@ -13,8 +13,8 @@ interface DrawerProps {
 export const DrawerForms = ({ isOpen, onClose, title }: DrawerProps) => {
   const [activeTab, setActiveTab] = React.useState(0);
   const tabs = [
-    { id: 0, title: "Adres", active: true },
-    { id: 1, title: "OMP", active: false },
+    { id: 0, title: "Adres", active: true, value: "Address" },
+    { id: 1, title: "OMP", active: false, value: "OMP" },
   ];
   return (
     <Drawer isOpen={isOpen} onClose={onClose} title={title}>

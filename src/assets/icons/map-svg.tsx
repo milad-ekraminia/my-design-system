@@ -36,8 +36,8 @@ export const MapSvg = ({
         strokeLinejoin="round"
       />
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M12 15.5V15.5C12 13.567 13.567 12 15.5 12V12C17.433 12 19 13.567 19 15.5V15.5C19 17.1385 17.212 18.8888 16.192 19.7544C15.7892 20.0819 15.2118 20.0819 14.809 19.7544C13.788 18.8888 12 17.1385 12 15.5Z"
         stroke={stroke}
         strokeWidth="1.5"

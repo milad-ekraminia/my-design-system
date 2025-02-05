@@ -1,4 +1,4 @@
-import PagesHeader from "@/components/ui/pages-header/pages-header";
+import PagesHeader from "@/components/layouts/page-layout/pages-header/pages-header";
 import Footer from "@/components/layouts/footer/footer";
 import Sidebar from "@/components/layouts/sidebar/sidebar";
 import "./main-layout.scss";

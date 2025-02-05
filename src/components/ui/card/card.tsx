@@ -1,44 +1,51 @@
 import { ArrowUpSvg } from "@/assets/icons/arrow-up-svg";
 import "./card.scss";
+import { DescendingChartSvg } from "@/assets/icons/descending-chart-svg";
+import { AscendingChartSvg } from "@/assets/icons/ascending-chart-svg";
+import { getClassNames } from "@/helpers/get-class-names";
+import { ArrowDownSvg } from "@/assets/icons/arrow-down-svg";
 
 interface CardProps {
   title: string;
   count: number;
   percent: string;
   periodicCount: number;
+  chartStatus: "ascending" | "descending";
 }
 
-// TODO: CONSIDER MODIFYING HEIGHT
-const Card = ({ title, count, percent, periodicCount }: CardProps) => {
+const Card = ({
+  title,
+  count,
+  percent,
+  periodicCount,
+  chartStatus,
+}: CardProps) => {
   return (
     <div className="information-card">
       <h4 className="title">{title}</h4>
       <div className="content">
         <div className="info-container">
-          <h1 className="count">{count}</h1>
+          <div className="chart-container">
+            <h1 className="count">{count}</h1>
+            {chartStatus === "ascending" ? (
+          <DescendingChartSvg />
+        ) : (
+          <AscendingChartSvg />
+        )}
+          </div>
           <div className="info">
-            <span className="percentage">
-              <ArrowUpSvg /> <span>{percent}</span>
+            <span
+              className={getClassNames("percentage", [
+                [chartStatus === "descending", "desc"],
+              ])}
+            >
+              {chartStatus === "ascending" ? <ArrowUpSvg /> : <ArrowDownSvg />}
+              <span>{percent}</span>
             </span>
             <span className="description">Dün Aynı Saatte {periodicCount}</span>
           </div>
         </div>
-        {/* TODO: CONSIDER ADDING CHART */}
-        <svg
-          width="70"
-          height="70"
-          viewBox="0 0 50 50"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M5 40C15 30 25 35 35 20C40 12 45 20 50 15"
-            stroke="#22C55E"
-            strokeWidth="2"
-            fill="none"
-          />
-          <circle cx="40" cy="20" r="2.5" fill="#22C55E" />
-        </svg>
+
       </div>
     </div>
   );

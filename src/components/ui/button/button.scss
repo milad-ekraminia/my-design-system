@@ -7,7 +7,7 @@
   cursor: pointer;
   height: 40px;
   transition: background-color 0.3s;
-  gap: var(--space-2);
+  gap: var(--spacing-xs);
   // TODO: MILAD CONSIDER CHECKING THIS CLASS
   &.button-full {
     border: 1px solid;
@@ -74,6 +74,13 @@
     .label {
       font-size: var(--font-size-text-md);
     }
+  }
+  &.button-danger {
+    border-radius: var(--radius-md);
+    border: 2px solid #ffffff1f;
+    background: var(--button-primary-error-bg);
+    color: var(--fg-white);
+    padding: var(--spacing-xl);
   }
 
   .icon {

@@ -110,6 +110,8 @@ export const kesintiColumns = [
     accessorKey: "BildirimNumarası",
     flex: "unset",
     size: 150,
+    
+
   },
   {
     header: "Durum Statü",

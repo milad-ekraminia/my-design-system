@@ -1,0 +1,220 @@
+export const dashboardTabs = [
+  {
+    title: "Genel Bakış",
+    value: "overview",
+    id: 1,
+  },
+  {
+    title: "Kesintiler",
+    value: "outages",
+    id: 2,
+  },
+  {
+    title: "Bildirimler",
+    value: "notifications",
+    id: 3,
+  },
+];
+
+export const dashboardTabsOverall = [
+  {
+    displayName: "Anlık",
+    value: 1,
+    id: 1,
+  },
+  {
+    displayName: "Gunluk",
+    value: 2,
+    id: 2,
+  },
+  {
+    displayName: "Aylık",
+    value: 3,
+    id: 3,
+  },
+  {
+    displayName: "Yıllık",
+    value: 4,
+    id: 4,
+  },
+];
+
+interface MockCardProps {
+  title: string;
+  count: number;
+  percent: string;
+  periodicCount: number;
+  chartStatus: "ascending" | "descending";
+  id: number;
+}
+
+export const dashboardCards: MockCardProps[] = [
+  {
+    title: "Devam Eden Plansız Kesinti",
+    count: 360,
+    percent: "5%",
+    periodicCount: 300,
+    chartStatus: "ascending",
+    id: 1,
+  },
+  {
+    title: "Devam Eden Planlı Kesinti",
+    count: 12,
+    percent: "10%",
+    periodicCount: 5,
+    chartStatus: "ascending",
+    id: 2,
+  },
+  {
+    title: "Enerjilendirilen Kesinti",
+    count: 120,
+    percent: "10%",
+    periodicCount: 130,
+    chartStatus: "ascending",
+    id: 3,
+  },
+  {
+    title: "Aktif Bildirim",
+    count: 120,
+    percent: "10%",
+    periodicCount: 130,
+    chartStatus: "descending",
+    id: 4,
+  },
+];
+
+export const dashboardSubscriptionData = {
+  time: 30,
+  subCount: 260,
+  totalCount: 2500,
+};
+
+export const dashboardOutageRateData = {
+  planned: 22,
+  unPlanned: 78,
+  time: 78,
+};
+
+export const dashboardNotificationsRateData = {
+  tesisatlı: 1500,
+  tesisatsız: 420,
+  time: 78,
+};
+
+export const outagesCountMockaData = [
+  {
+    id: 1,
+    name: "Diyarbakır",
+    period0: 87,
+    period1: 70,
+    period2: 24,
+    period5: 10,
+    period10: 3,
+  },
+  {
+    id: 2,
+    name: "Kulp",
+    period0: 7,
+    period1: 30,
+    period2: 77,
+    period5: 69,
+    period10: 20,
+  },
+  {
+    id: 3,
+    name: "Lice",
+    period0: 10,
+    period1: 87,
+    period2: 93,
+    period5: 56,
+    period10: 44,
+  },
+  {
+    id: 4,
+    name: "Hani",
+    period0: 15,
+    period1: 34,
+    period2: 67,
+    period5: 100,
+    period10: 15,
+  },
+  {
+    id: 5,
+    name: "Dicle",
+    period0: 5,
+    period1: 69,
+    period2: 29,
+    period5: 96,
+    period10: 78,
+  },
+  {
+    id: 6,
+    name: "Merkez",
+    period0: 2,
+    period1: 34,
+    period2: 67,
+    period5: 100,
+    period10: 15,
+  },
+];
+
+export const outagesCountColumns = [
+  { header: "İl", accessorKey: "name" },
+  { header: "0-1 saat", accessorKey: "period0" },
+  { header: "1-2 saat", accessorKey: "period1" },
+  { header: "2-5 saat", accessorKey: "period2" },
+  { header: "5-10 saat", accessorKey: "period5" },
+  { header: "10+ saat", accessorKey: "period10" },
+];
+
+export const notificationCountMockaData = [
+  {
+    id: 1,
+    name: "Diyarbakır",
+    CRM: 87,
+    OSOS: 70,
+    SCADA: 24,
+  },
+  {
+    id: 2,
+    name: "Kulp",
+    CRM: 7,
+    OSOS: 30,
+    SCADA: 77,
+  },
+  {
+    id: 3,
+    name: "Lice",
+    CRM: 10,
+    OSOS: 87,
+    SCADA: 93,
+  },
+  {
+    id: 4,
+    name: "Hani",
+    CRM: 15,
+    OSOS: 34,
+    SCADA: 67,
+  },
+  {
+    id: 5,
+    name: "Dicle",
+    CRM: 5,
+    OSOS: 69,
+    SCADA: 29,
+  },
+  {
+    id: 6,
+    name: "Merkez",
+    CRM: 2,
+    OSOS: 34,
+    SCADA: 67,
+  },
+];
+
+export const notificationCountColumns = [
+  { header: "İl", accessorKey: "name" },
+  { header: "CRM", accessorKey: "CRM" },
+  { header: "OSOS", accessorKey: "OSOS" },
+  { header: "SCADA", accessorKey: "SCADA" },
+];

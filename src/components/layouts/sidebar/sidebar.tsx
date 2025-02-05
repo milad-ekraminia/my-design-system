@@ -63,7 +63,6 @@ const Sidebar = () => {
           <button className="expand-button" onClick={toggleSidebar}>
             <ExpandSvg />
           </button>
-          {/* TODO:NEED INFORMATION ABOUT HOW WILL THE PROFILE PICTURE AND BADGE MANAGED */}
           <SibdeBarDropdown />
         </div>
       </nav>

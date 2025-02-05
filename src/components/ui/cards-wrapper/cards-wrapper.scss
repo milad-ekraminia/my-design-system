@@ -17,4 +17,7 @@
   &-subs {
     @include grid-layout(2, "xl", 1);
   }
+  &-ayarlar {
+    @include grid-layout(3, "xl", 2);
+  }
 }

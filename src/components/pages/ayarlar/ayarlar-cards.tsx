@@ -7,7 +7,7 @@ interface AyarlarCardsProps {
 export const AyarLarCards = ({ handleSectionClick }: AyarlarCardsProps) => {
   return (
     <>
-      <CardsWrapper>
+      <CardsWrapper variant="ayarlar">
         <AyarLarTopCards handleSectionClick={handleSectionClick} />
       </CardsWrapper>
       <AyarLarBotCards handleSectionClick={handleSectionClick} />

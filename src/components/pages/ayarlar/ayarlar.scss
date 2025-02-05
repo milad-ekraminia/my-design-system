@@ -12,13 +12,13 @@
   background: var(--bg-secondary);
   min-height: calc(100dvh - 152px);
   .cards-wrapper {
-    height: 176px;
+    // height: 176px;
     .ayarlar-top-cards-wrapper {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--spacing-3xl);
-      height: 176px;
+      // width: 100%;
+      // display: grid;
+      // grid-template-columns: repeat(3, 1fr);
+      // gap: var(--spacing-3xl);
+      // height: 176px;
       .ayarlar-card-item {
         padding: var(--spacing-3xl) var(--spacing-3xl) var(--spacing-xl)
           var(--spacing-3xl);

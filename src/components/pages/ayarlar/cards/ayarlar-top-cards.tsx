@@ -9,16 +9,17 @@ export const AyarLarTopCards = ({
 }: AyarlarTopCardsProps) => {
   return ayarlarTopCards.map((item) => (
     <div className="ayarlar-top-cards-wrapper" key={item.id}>
-      <button
-        className="ayarlar-card-item"
-        onClick={() => handleSectionClick("sms")}
-      >
+      <div className="ayarlar-card-item">
         <div className="card-info">
           <h2 className="card-title">{item.title}</h2>
           <p className="card-desscription">{item.deescription}</p>
         </div>
-        <Button variant="secondary">{item.btnText}</Button>
-      </button>
+        <div className="card-actions">
+          <Button variant="secondary" onClick={() => handleSectionClick("sms")}>
+            {item.btnText}
+          </Button>
+        </div>
+      </div>
     </div>
   ));
 };

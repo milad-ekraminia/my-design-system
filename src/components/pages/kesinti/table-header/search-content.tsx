@@ -1,5 +1,5 @@
+import { DotsGridSvg } from "@/assets/icons/dots-grid-svg";
 import { SearchSvg } from "@/assets/icons/search-svg";
-import { Checkbox } from "@/components/ui/check-box/check-box";
 import { Input } from "@/components/ui/input/Input";
 
 const SearchContent = () => {
@@ -9,23 +9,27 @@ const SearchContent = () => {
       <Input leftIcon={<SearchSvg />} placeholder="Arama" />
       <div className="disa-aktar__list">
         <div className="disa-aktar__list-item">
-          <Checkbox checked={false} onChange={() => {}} />
+          <DotsGridSvg />
           <span>Tümünü Seç</span>
         </div>
         <div className="disa-aktar__list-item">
-          <Checkbox checked={false} onChange={() => {}} />
+          <DotsGridSvg />
           <span>Tümünü Seç</span>
         </div>
         <div className="disa-aktar__list-item">
-          <Checkbox checked={false} onChange={() => {}} />
+          <DotsGridSvg />
           <span>Tümünü Seç</span>
         </div>
         <div className="disa-aktar__list-item">
-          <Checkbox checked={false} onChange={() => {}} />
+          <DotsGridSvg />
           <span>Tümünü Seç</span>
         </div>
         <div className="disa-aktar__list-item">
-          <Checkbox checked={false} onChange={() => {}} />
+          <DotsGridSvg />
+          <span>Tümünü Seç</span>
+        </div>
+        <div className="disa-aktar__list-item">
+          <DotsGridSvg />
           <span>Tümünü Seç</span>
         </div>
       </div>

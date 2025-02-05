@@ -135,7 +135,8 @@
     &__list {
       display: flex;
       flex-direction: column;
-      gap: var(--spacing-md);
+      overflow: auto;
+      max-height: 250px;
 
       &-item {
         padding: var(--spacing-xl) 0;
@@ -148,7 +149,7 @@
         font-size: var(--font-size-text-sm);
         font-style: normal;
         font-weight: 400;
-        line-height: var(--Line-height-text-sm);
+        line-height: var(--line-height-text-sm);
       }
     }
   }

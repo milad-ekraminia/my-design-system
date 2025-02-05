@@ -22,7 +22,7 @@ const OutagesContent = () => {
         renderLoading={() => <div>Loading...</div>}
         maxHeight="150px"
         headerChildren={
-          <DashboardTableHeader title="İllere Göre kesinti Sayısı" />
+          <DashboardTableHeader title="İllere Göre Kesinti Sayısı" />
         }
       />
     </>

@@ -26,9 +26,9 @@ const OverviewAside = () => {
       </SideChartContainer>
       <div className="line"></div>
       <SideChartContainer
-        title="Saatlere Göre kesinti Sayısı"
+        title="Saatlere Göre Kesinti Sayısı"
         desc="30 dakika önce güncellendi"
-        options={<SelectInput options={[]} placeholder="Diyarbakir" />}
+        options={<SelectInput options={[]} placeholder="Diyarbakır" />}
       >
         <ColumnChart />
       </SideChartContainer>

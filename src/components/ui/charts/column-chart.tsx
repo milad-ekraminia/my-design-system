@@ -28,15 +28,15 @@ const ColumnChart = () => {
     legend: { show: false },
     xaxis: {
       categories: [
-        "Feb",
+        "Şub",
         "Mar",
-        "Apr",
+        "Nis",
         "May",
-        "Jun",
-        "Jul",
-        "Aug",
-        "Sep",
-        "Oct",
+        "Haz",
+        "Tem",
+        "Ağu",
+        "Eyl",
+        "Eki",
       ],
     },
     fill: {

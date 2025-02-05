@@ -34,7 +34,6 @@ export const Operations = () => {
     description: "",
   });
   const handleCancel = () => {
-    console.log("Cancelled!");
     setIsModalOpen(false);
   };
 
@@ -44,7 +43,6 @@ export const Operations = () => {
   };
 
   const handleConfirm = () => {
-    console.log("Confirmed!");
     setIsModalOpen(false);
   };
   const toggleDropdown = () => {

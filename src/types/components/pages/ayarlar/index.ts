@@ -25,3 +25,23 @@ export interface PermissionsState {
   toggleCategory: (categoryId: string) => void;
   toggleFullControl: (categoryId: string, enabled: boolean) => void;
 }
+export interface RoleTableRowType {
+  adi: string;
+  soyadı: string;
+  kullanıcıAdı: string;
+  ePosta: string;
+  statü: "Aktif" | "Deaktif";
+  actions?: unknown;
+}
+export interface  ayarlarUserDataType {
+  adi: string;
+  soyadı: string;
+  kullanıcıAdı: string;
+  ePosta: string;
+  iletişimNumarası: string;
+  birim: string;
+  roller: string;
+  statü: "Aktif" | "Pasif";
+  sistemKayıtTarihi: string;
+  lastText?: string;
+}

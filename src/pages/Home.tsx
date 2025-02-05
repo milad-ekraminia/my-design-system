@@ -41,12 +41,10 @@ const Home = () => {
   };
 
   const handleConfirm = () => {
-    console.log("Confirmed!");
     setIsModalOpen(false);
   };
 
   const handleCancel = () => {
-    console.log("Cancelled!");
     setIsModalOpen(false);
   };
   const data = [

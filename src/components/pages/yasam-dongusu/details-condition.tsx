@@ -1,8 +1,9 @@
-import AffectedInstallationSummary from "./details/affected-installation-summary";
-import BildirimDetails from "./details/bildirim-details";
-import KesintiDetails from "./details/kesinti-details";
-import Reconciliation from "./details/reconciliation";
-import ReportsEffects from "./details/reports-effects";
+import BildirimDetails from "./sections/bildirim-details/bildirim-details";
+import AffectedInstallationSummary from "./sections/installation-summary/affected-installation-summary";
+import KesintiDetails from "./sections/kesinti-details/kesinti-details";
+
+import Reconciliation from "./sections/reconciliation/reconciliation";
+import ReportsEffects from "./sections/reports-eeffects/reports-effects";
 
 export const renderDetails = (activeStep: number) => {
   switch (activeStep) {

@@ -9,7 +9,7 @@ export const AyarLarTopCards = ({
 }: AyarlarTopCardsProps) => {
   return ayarlarTopCards.map((item) => (
     <div className="ayarlar-top-cards-wrapper" key={item.id}>
-      <div
+      <button
         className="ayarlar-card-item"
         onClick={() => handleSectionClick("sms")}
       >
@@ -18,7 +18,7 @@ export const AyarLarTopCards = ({
           <p className="card-desscription">{item.deescription}</p>
         </div>
         <Button variant="secondary">{item.btnText}</Button>
-      </div>
+      </button>
     </div>
   ));
 };

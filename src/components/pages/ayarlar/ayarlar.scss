@@ -14,11 +14,7 @@
   .cards-wrapper {
     // height: 176px;
     .ayarlar-top-cards-wrapper {
-      // width: 100%;
-      // display: grid;
-      // grid-template-columns: repeat(3, 1fr);
-      // gap: var(--spacing-3xl);
-      // height: 176px;
+
       .ayarlar-card-item {
         padding: var(--spacing-3xl) var(--spacing-3xl) var(--spacing-xl)
           var(--spacing-3xl);
@@ -34,6 +30,7 @@
         align-self: stretch;
         background-color: var(--bg-primary);
         box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+        width: 100%;
         .card-info {
           width: 100%;
           @include flex-center(flex-start, flex-start);

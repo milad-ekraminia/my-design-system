@@ -609,7 +609,7 @@ const Home = () => {
       </div>
       <div className="test-classes">
         <Accordion />
-      </div>        
+      </div>
       <div className="test-classes">
         <Tabs activeTab={activeTab} tabs={testTabs} onTabClick={setActiveTab} />
       </div>
@@ -652,7 +652,7 @@ const Home = () => {
         }}
       >
         <Table
-          title="Bildirimlar listesi"
+          title="Bildirimler listesi"
           data={data}
           columns={columns}
           rowBgColor="bg-light"
@@ -678,7 +678,7 @@ const Home = () => {
           title="Kesintiye Ata"
         >
           <Table
-            title="Bildirimlar listesi"
+            title="Bildirimler listesi"
             data={data}
             columns={columns}
             rowBgColor="bg-light"

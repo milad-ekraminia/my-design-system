@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input/Input";
 import { Operations } from "@/components/ui/Table/operations/operations";
 import Table from "@/components/ui/Table/table";
 import { kesintiColumns, kesintiData } from "@/helpers/data/kesinti";
-import  { useCallback } from "react";
+import { useCallback } from "react";
 const searchContent = (
   <div className="disa-aktar">
     <div className="second-element"></div>
@@ -41,7 +41,7 @@ const KesintiTable = () => {
   const tableHeader = useCallback(
     () => (
       <div className="table-wrapper__header">
-        <span className="table-wrapper__header-title">Bildirimlar listesi</span>
+        <span className="table-wrapper__header-title">Bildirimler listesi</span>
 
         <div className="table-wrapper__header-actions">
           <Operations />

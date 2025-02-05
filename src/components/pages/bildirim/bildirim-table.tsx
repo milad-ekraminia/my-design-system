@@ -41,7 +41,7 @@ const BildirimTable = () => {
   const tableHeader = useCallback(
     () => (
       <div className="table-wrapper__header">
-        <span className="table-wrapper__header-title">Bildirimlar listesi</span>
+        <span className="table-wrapper__header-title">Bildirimler listesi</span>
 
         <div className="table-wrapper__header-actions">
           <Operations />

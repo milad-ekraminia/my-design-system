@@ -11,7 +11,7 @@ const OverviewAside = () => {
   const donutChartSeries = isBildirim ? [330, 400, 120] : [100, 30, 20];
 
   const areaChartTitle = isBildirim
-    ? "Bildirim Kaynak Sistem Sayısi"
+    ? "Bildirim Kaynak Sistem Sayısı"
     : "Kesinti Kaynak Sistem Oranı";
 
   const legendTitle = isBildirim ? "Bildirim Sayısı" : "Kesinti Sayısı";

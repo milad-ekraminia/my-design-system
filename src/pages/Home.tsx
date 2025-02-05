@@ -21,6 +21,10 @@ import { DatabaseSvg } from "@/assets/icons/database-svg";
 import { StackedServersSvg } from "@/assets/icons/stacked-servers-svg";
 import { TasklistAnalyticsSvg } from "@/assets/icons/tasklist-analytics-svg";
 import { LineChartSvg } from "@/assets/icons/line-chart-svg";
+import { DropdownWrapperPortal } from "@/components/ui/dropdown-wrapper-portal/dropdown-wrapper-portal";
+import { SettingSvg } from "@/assets/icons/setting-svg";
+import { Button } from "@/components/ui/button/button";
+import { Checkbox } from "@/components/ui/check-box/check-box";
 const Home = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -569,6 +573,22 @@ const Home = () => {
         />
       </CardsWrapper>
       <div className="test-classes">
+        <DropdownWrapperPortal
+          title="Listelenecek Sütunlar"
+          toggleBtn={<Button leftIcon={<SettingSvg />} variant="secondary" />}
+          closeButton={true}
+          leftOffset={0}
+          bottomButtons={
+            <div>
+              <Button variant="primary">Filtre</Button>
+              <Button variant="secondary">Sil</Button>
+            </div>
+          }
+        >
+          <div className="">heloooooo</div>
+        </DropdownWrapperPortal>
+      </div>
+      <div className="test-classes">
         <SelectInput
           label="Dropdown"
           setValue={() => {}}
@@ -588,7 +608,7 @@ const Home = () => {
           backgroundColor: "#fff",
         }}
       >
-        <AddNewUser />
+        {/* <AddNewUser /> */}
       </div>
       <div
         style={{
@@ -607,7 +627,7 @@ const Home = () => {
       </div>
       <div className="test-classes">
         <Accordion />
-      </div>        
+      </div>
       <div className="test-classes">
         <Tabs activeTab={activeTab} tabs={testTabs} onTabClick={setActiveTab} />
       </div>

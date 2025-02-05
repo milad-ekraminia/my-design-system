@@ -73,12 +73,7 @@ const selectOptions = [
 ];
 const FilterBox = ({ setKesintiNumber, kesintiNumber }: FilterBoxProps) => {
   return (
-    <CardColumnWrapper
-      title="Rapor Geçmişi"
-      currentPage={1}
-      totalPages={10}
-      onPageChange={() => {}}
-    >
+    <CardColumnWrapper currentPage={1} totalPages={10} onPageChange={() => {}}>
       <div className="kesinti-search-box">
         <SelectInput
           label="Filtre Seçenekleri"
@@ -86,7 +81,7 @@ const FilterBox = ({ setKesintiNumber, kesintiNumber }: FilterBoxProps) => {
           options={selectOptions}
           placeholder="Kesinti Numarasıyla Ara"
         />
-        <Input label="Kesinti ID" />
+        <Input label="Kesinti ID" placeholder="Kesinti ID'si girin" />
         <Button variant="full">Ara</Button>
       </div>
 

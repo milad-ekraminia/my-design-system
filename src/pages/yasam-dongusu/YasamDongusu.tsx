@@ -7,7 +7,6 @@ const YasamDongusu = () => {
   const [activeStep, setActiveStep] = useState<number>(-1);
   const [kesintiNumber, setKesintiNumber] = useState<number | null>(null);
 
-
   return (
     <MainLayout title="Yaşam Döngüsü" hasNotification={false}>
       <FilterBox

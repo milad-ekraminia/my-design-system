@@ -1,55 +1,55 @@
-import { AddCalenderSvg } from "@/assets/icons/add-calender-svg";
 import { Button } from "@/components/ui/button/button";
+import DateInput from "@/components/ui/date-input/date-input";
 import SelectInput from "@/components/ui/select-input/select-input";
 import Table from "@/components/ui/Table/table";
 import { useCallback } from "react";
 const data = [
   {
     id: 1,
-    name: "John Doe",
-    age: 28,
-    occupation: "Software Engineer",
-    location: "New York",
-    department: "Development",
-    salary: "$100,000",
-    email: "john.doe@example.com",
-    phone: "123-456-7890",
-    startDate: "2020-01-15",
-    status: "Active",
+    name: "12345",
+    age: 1,
+    occupation: "Diyarbakır",
+    location: "Kayapınar",
+    department: "DM-KÖK",
+    salary: "56658-DM/KÖK",
+    email: "Dağıtım",
+    phone: "Uzun",
+    startDate: "Dışsal",
+    status: "Dışsal",
     status1: "Active",
     status2: "Active",
     status3: "Active",
     status4: "Active",
   },
   {
-    id: 1,
-    name: "John Doe",
-    age: 28,
-    occupation: "Software Engineer",
-    location: "New York",
-    department: "Development",
-    salary: "$100,000",
-    email: "john.doe@example.com",
-    phone: "123-456-7890",
-    startDate: "2020-01-15",
-    status: "Active",
+    id: 2,
+    name: "12345",
+    age: 2,
+    occupation: "Diyarbakır",
+    location: "Kayapınar",
+    department: "DM-KÖK",
+    salary: "56658-DM/KÖK",
+    email: "Dağıtım",
+    phone: "Uzun",
+    startDate: "Dışsal",
+    status: "Hayir",
     status1: "Active",
     status2: "Active",
     status3: "Active",
     status4: "Active",
   },
   {
-    id: 1,
-    name: "John Doe",
-    age: 28,
-    occupation: "Software Engineer",
-    location: "New York",
-    department: "Development",
-    salary: "$100,000",
-    email: "john.doe@example.com",
-    phone: "123-456-7890",
-    startDate: "2020-01-15",
-    status: "Active",
+    id: 3,
+    name: "12345",
+    age: 1,
+    occupation: "Diyarbakır",
+    location: "Kayapınar",
+    department: "DM-KÖK",
+    salary: "56658-DM/KÖK",
+    email: "Dağıtım",
+    phone: "Uzun",
+    startDate: "Dışsal",
+    status: "Dışsal",
     status1: "Active",
     status2: "Active",
     status3: "Active",
@@ -57,16 +57,16 @@ const data = [
   },
 ];
 const columns = [
-  { header: "Name", accessorKey: "name" },
-  { header: "Age", accessorKey: "age" },
-  { header: "Occupation", accessorKey: "occupation" },
-  { header: "Location", accessorKey: "location" },
+  { header: "Kesinti Kodu", accessorKey: "name" },
+  { header: "Kademe", accessorKey: "age" },
+  { header: "İl", accessorKey: "occupation" },
+  { header: "İlçe", accessorKey: "location" },
   { header: "Department", accessorKey: "department" },
-  { header: "Salary", accessorKey: "salary" },
-  { header: "Email", accessorKey: "email" },
-  { header: "Phone", accessorKey: "phone" },
-  { header: "Start Date", accessorKey: "startDate" },
-  { header: "Status", accessorKey: "status" },
+  { header: "Şebeke Unsuru Kodu", accessorKey: "salary" },
+  { header: "Kaynağa Göre", accessorKey: "email" },
+  { header: "Süreye Göre", accessorKey: "phone" },
+  { header: "Sebebe Göre", accessorKey: "startDate" },
+  { header: "Süreye Göre", accessorKey: "status" },
   { header: "Status1", accessorKey: "status1" },
   { header: "Status2", accessorKey: "status2" },
   { header: "Status3", accessorKey: "status3" },
@@ -101,15 +101,15 @@ export const RaporlarTable = () => {
   return (
     <div className="raporlar-table-wrapper">
       <div className="raporlar-header">
-        <div className="">
+        <div className="raporlar-header-box">
           <SelectInput
             setValue={() => {}}
             options={selectOptions}
             placeholder="Tablo-1"
           />
-          <input type="date" />
+          <DateInput />
         </div>
-        <div className="">
+        <div className="raporlar-header-box">
           <Button variant="secondary">
             <span className="">E-Mail Gönder</span>
           </Button>

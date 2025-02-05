@@ -31,9 +31,7 @@
   padding: var(--spacing-xl);
   gap: var(--spacing-xl);
   align-self: stretch;
-
-  border: 1px solid var(--border-secondary);
-  border-radius: 8px;
+  @include border-style(var(--border-secondary), var(--radius-md));
   background-color: var(--bg-primary-hover);
 
   h3 {

@@ -8,9 +8,10 @@
   padding: var(--spacing-xl) var(--spacing-lg);
 
   align-self: stretch;
-  border-radius: var(--radius-xl);
+
+  @include border-style(var(--border-primary), var(--radius-xl));
+
   background-color: var(--bg-primary);
-  border: 1px solid var(--border-primary);
   box-shadow: 0px 1px 2px 0px var(--shadow-xs);
 
   .title {

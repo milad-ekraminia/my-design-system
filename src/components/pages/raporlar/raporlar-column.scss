@@ -11,8 +11,8 @@
     padding: var(--spacing-xl);
     gap: var(--spacing-xl);
     align-self: stretch;
-    border-radius: var(--radius-2xl);
-    border: 1px solid var(--border-disabled-subtle);
+
+    @include border-style(var(--border-disabled-subtle), var(--radius-2xl));
     background: var(--bg-secondary-alt);
     @include flex-center(space-between, flex-start);
     flex-direction: column;

@@ -40,4 +40,7 @@ $breakpoints: (
   font-weight: $weight;
   line-height: var(--line-height-#{$line-height-key});
 }
-
+@mixin border-style($color, $radius) {
+  border: solid 1px $color;
+  border-radius: $radius;
+}

@@ -6,8 +6,7 @@
   padding: var(--spacing-xl);
   align-self: stretch;
   background-color: var(--bg-primary-hover);
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--bg-border-secondary);
+  @include border-style(var(--border-secondary), var(--radius-xl));
   width: 100%;
   &-active {
     border: 1px solid var(--border-brand);

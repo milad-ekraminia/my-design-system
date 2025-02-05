@@ -37,8 +37,9 @@
     flex: 1 0 0;
     align-self: stretch;
     resize: none;
-    border: 1px solid var(--border-primary);
-    border-radius: var(--radius-md);
+
+    @include border-style(var(--border-primary), var(--radius-md));
+
     &__text {
       @include text-style(text-secondary-700, text-sm, 500, text-sm);
 

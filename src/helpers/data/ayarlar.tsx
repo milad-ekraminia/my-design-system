@@ -3,6 +3,9 @@ import { BellSvg } from "@/assets/icons/bell-svg";
 import { NetworkSvg } from "@/assets/icons/network-svg";
 import { MapSvg } from "@/assets/icons/map-svg";
 import { RotateArrowSvg } from "@/assets/icons/rotate-arrow-svg";
+import { TrashSvg } from "@/assets/icons/trash-svg";
+import { EditSvg } from "@/assets/icons/edit-svg";
+import { ayarlarUserDataType, RoleTableRowType } from "@/types/components/pages/ayarlar";
 export const ayarlarTopCards = [
   {
     title: "Planlı SMS Ayarları",
@@ -282,3 +285,162 @@ export const rolesData = {
   ],
   fullControl: false,
 };
+export const UserTableColumn = [
+  {
+    header: "Adi",
+    accessorKey: "adi",
+    flex: "unset",
+    size: 150,
+  },
+
+  {
+    header: "Soyadı ",
+    accessorKey: "soyadı",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Kullanıcı Adı",
+    accessorKey: "kullanıcıAdı",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "E-Posta",
+    accessorKey: "ePosta",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "İletişim Numarası",
+    accessorKey: "iletişimNumarası",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Birim ",
+    accessorKey: "birim",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Roller",
+    accessorKey: "roller",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Statü",
+    accessorKey: "statü",
+    flex: "unset",
+    size: 150,
+    // will fix after api
+    cell: ({ row }: { row: { original: ayarlarUserDataType } }) => (
+      <span
+        style={{
+          fontSize: "12px",
+          padding: "2px 8px",
+          borderRadius: "16px",
+          width: "55px",
+          height: "22px",
+
+          backgroundColor:
+            row.original.statü === "Aktif" ? "#ECFDF3" : "#FEF3F2",
+          color: row.original.statü === "Aktif" ? "#067647" : "#B42318",
+          border:
+            row.original.statü === "Aktif"
+              ? "1px solid #ABEFC6 "
+              : "1px solid #FECDCA ",
+          fontWeight: "500",
+        }}
+      >
+        {row.original.statü}
+      </span>
+    ),
+  },
+
+  {
+    header: "Son Giriş Tarihi",
+    accessorKey: "sistemKayıtTarihi",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "",
+    accessorKey: "lastText",
+    flex: "unset",
+    size: 150,
+  },
+];
+export const createTableColumns = (
+  handleDelete: () => void,
+  handleEdit: () => void
+) => [
+  {
+    header: "Rol Adı",
+    accessorKey: "adi",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Yetki Sayısı ",
+    accessorKey: "soyadı",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Kullanıcı Sayısı",
+    accessorKey: "kullanıcıAdı",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Oluşturma Tarihi",
+    accessorKey: "ePosta",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Statü",
+    accessorKey: "statü",
+    flex: "unset",
+    size: 150,
+    cell: ({ row }: { row: { original: RoleTableRowType } }) => (
+      <span
+        style={{
+          fontSize: "14px",
+          padding: "2px 8px",
+          borderRadius: "16px",
+          width: "55px",
+          height: "22px",
+          backgroundColor:
+            row.original.statü === "Aktif" ? "#ECFDF3" : "#FEF3F2",
+          color: row.original.statü === "Aktif" ? "#067647" : "#B42318",
+          border:
+            row.original.statü === "Aktif"
+              ? "1px solid #ABEFC6 "
+              : "1px solid #FECDCA ",
+          fontWeight: "500",
+        }}
+      >
+        {row.original.statü}
+      </span>
+    ),
+  },
+  {
+    header: "Güncelle",
+    accessorKey: "actions",
+    flex: "unset",
+    size: 150,
+    cell: () => (
+      <div className="column-action">
+        <button onClick={handleDelete}>
+          <TrashSvg stroke="#D92D20" />
+        </button>
+        <button onClick={handleEdit}>
+          <EditSvg />
+        </button>
+      </div>
+    ),
+  },
+];

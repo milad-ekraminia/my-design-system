@@ -3,10 +3,10 @@ import { flexRender, HeaderGroup } from "@tanstack/react-table";
 import { Checkbox } from "@/components/ui/check-box/check-box";
 import { FilterSvg } from "@/assets/icons/filter-svg";
 import { SortSvg } from "@/assets/icons/sort-svg";
-import { DropdownWrapper } from "@/components/ui/dropdown-wrapper/drop-down-wrapper";
 import SelectInput from "@/components/ui/select-input/select-input";
 import { Input } from "@/components/ui/input/Input";
 import { Button } from "@/components/ui/button/button";
+import { DropdownWrapperPortal } from "../../dropdown-wrapper-portal/dropdown-wrapper-portal";
 interface IHeaderProps {
   // type will be set after recieving api form
   headerGroups: HeaderGroup<any>[];
@@ -56,7 +56,7 @@ const TableHeaderMemo = ({ headerGroups }: IHeaderProps) => {
     },
   ];
   const filterContent = (
-    <div className="filter-content">
+    <div className="table-header-filter-content">
       <SelectInput
         placeholder="Eşittir"
         options={selectOptions}
@@ -90,10 +90,10 @@ const TableHeaderMemo = ({ headerGroups }: IHeaderProps) => {
                     )}
                   </div>
                 )}
-                <DropdownWrapper
+                <DropdownWrapperPortal
                   toggleBtn={<FilterSvg />}
                   closeButton={false}
-                  leftOffset="-120px"
+                  leftOffset={-170}
                   bottomButtons={
                     <div>
                       <Button variant="primary">Filtre</Button>
@@ -102,7 +102,7 @@ const TableHeaderMemo = ({ headerGroups }: IHeaderProps) => {
                   }
                 >
                   {filterContent}
-                </DropdownWrapper>
+                </DropdownWrapperPortal>
                 <div className={`sort-icon `}>
                   <SortSvg />
                 </div>

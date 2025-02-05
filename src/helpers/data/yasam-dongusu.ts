@@ -1,3 +1,5 @@
+import { KesintiMockDataType } from "@/types/components/pages/yasam-dongusu";
+
 export const stepData = [
   {
     title: "Bildirim Detayları",
@@ -276,3 +278,40 @@ export const detailsCardData = {
     ],
   },
 };
+export const kesintiMockData: KesintiMockDataType[] = [
+  {
+    kesintiNumber: 16792,
+    ompId: 156421,
+    gisId: 789111,
+    kesintiStartDate: "02-02-2024 15:03",
+    kesintiEndDate: "02-06-2024 15:03",
+  },
+  {
+    kesintiNumber: 1964,
+    ompId: 558421,
+    gisId: 78331,
+    kesintiStartDate: "02-10-2024 15:03",
+    kesintiEndDate: "02-10-2024 15:03",
+  },
+  {
+    kesintiNumber: 16744,
+    ompId: 156421,
+    gisId: 789111,
+    kesintiStartDate: "26-01-2024 15:03",
+    kesintiEndDate: "16-11-2024 15:03",
+  },
+  {
+    kesintiNumber: 5548,
+    ompId: 65659,
+    gisId: 789325,
+    kesintiStartDate: "30-02-2024 15:03",
+    kesintiEndDate: "22-06-2024 15:03",
+  },
+  {
+    kesintiNumber: 55241,
+    ompId: 77481,
+    gisId: 33251,
+    kesintiStartDate: "20-07-2024 15:03",
+    kesintiEndDate: "21-08-2024 15:03",
+  },
+];

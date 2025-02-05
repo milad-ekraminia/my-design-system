@@ -23,7 +23,7 @@ export const dashboardTabsOverall = [
     id: 1,
   },
   {
-    displayName: "Gunluk",
+    displayName: "Günlük",
     value: 2,
     id: 2,
   },

@@ -29,6 +29,11 @@
     font-weight: 500;
     line-height: var(--line-height-text-md);
     color: var(--text-primary-900);
+    //todo placeholder mixin
+    &-placeholder {
+      font-weight: 400;
+      color: var(--gray-light-500);
+    }
   }
 
   .select-dropdown {

@@ -17,7 +17,6 @@ const notifications = [
   },
 ];
 export const Notification = () => {
-  console.log("first");
   const [showNotifs, setShowNotifs] = useState(false);
   const handleClick = () => {
     setShowNotifs(!showNotifs);

@@ -16,7 +16,7 @@ const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
   return (
     <>
       <SideChartContainer
-        title="Gunlere Göre kesinti Sayısı"
+        title="Günlere Göre Kesinti Sayısı"
         desc={`${data.time} dakika önce güncellendi`}
         options={<SelectInput options={[]} placeholder="Oca 10 - Oca 17" />}
       >
@@ -24,7 +24,7 @@ const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
       </SideChartContainer>
       <div className="line"></div>
       <SideChartContainer
-        title="Saatlere Göre kesinti Sayısı"
+        title="Saatlere Göre Kesinti Sayısı"
         desc="30 dakika önce güncellendi"
       >
         <PieChart series={series} labels={labels} height={240} />

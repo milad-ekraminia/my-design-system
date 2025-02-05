@@ -34,7 +34,6 @@ export const AddMessageModal = () => {
       };
     });
   };
-  console.log(values);
   return (
     <div className="add-message-modal-wrapper">
       <SelectInput

@@ -8,7 +8,6 @@ interface ModalProps {
   onClose: () => void;
   children: React.ReactNode;
   modalSize?: "sm" | "md" | "lg";
-  hasCloseButton?: boolean;
 }
 
 const Modal: React.FC<ModalProps> = ({
@@ -16,7 +15,6 @@ const Modal: React.FC<ModalProps> = ({
   onClose,
   children,
   modalSize = "sm",
-  hasCloseButton = false,
 }) => {
   if (!isOpen) return null;
 
@@ -24,11 +22,11 @@ const Modal: React.FC<ModalProps> = ({
     <>
       <div className="modal-overlay">
         <div className={`modal-content modal-content-${modalSize}`}>
-          {hasCloseButton && (
+      
             <button className="modal-close" onClick={onClose}>
               <CloseSvg />
             </button>
-          )}
+         
           {children}
         </div>
       </div>

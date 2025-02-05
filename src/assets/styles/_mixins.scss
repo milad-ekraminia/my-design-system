@@ -21,11 +21,15 @@ $breakpoints: (
 }
 
 @mixin grid-layout($columns, $breakpoint: null, $responsive-columns: null) {
-  grid-template-columns: repeat($columns, 1fr);
+  & {
+    grid-template-columns: repeat($columns, 1fr);
+  }
 
   @if $breakpoint and $responsive-columns {
     @include respond-to($breakpoint) {
-      grid-template-columns: repeat($responsive-columns, 1fr);
+      & {
+        grid-template-columns: repeat($responsive-columns, 1fr);
+      }
     }
   }
 }

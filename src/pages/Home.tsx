@@ -670,7 +670,7 @@ const Home = () => {
         }}
       >
         <Table
-          title="Bildirimlar listesi"
+          title="Bildirimler listesi"
           data={data}
           columns={columns}
           rowBgColor="bg-light"
@@ -696,7 +696,7 @@ const Home = () => {
           title="Kesintiye Ata"
         >
           <Table
-            title="Bildirimlar listesi"
+            title="Bildirimler listesi"
             data={data}
             columns={columns}
             rowBgColor="bg-light"

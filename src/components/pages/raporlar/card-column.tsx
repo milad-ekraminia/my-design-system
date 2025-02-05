@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button/button";
-import "./raporlar.scss";
+import "./raporlar-column.scss";
 import { CardColumnWrapper } from "@/components/ui/card-column-wrapper/card-column-wrapper";
 export const CardColumn = () => {
   return (

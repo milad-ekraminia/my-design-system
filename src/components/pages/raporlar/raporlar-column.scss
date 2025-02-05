@@ -1,0 +1,40 @@
+@use "/src/assets/styles/mixins" as *;
+
+.raporlar-card-column {
+  grid-column: span 3;
+  overflow: auto;
+  @include respond-to("2xl") {
+    grid-column: span 4;
+  }
+  .card-column__list-item {
+    width: 100%;
+    padding: var(--spacing-xl);
+    gap: var(--spacing-xl);
+    align-self: stretch;
+    border-radius: var(--radius-2xl);
+    border: 1px solid var(--border-disabled-subtle);
+    background: var(--bg-secondary-alt);
+    @include flex-center(space-between, flex-start);
+    flex-direction: column;
+    .item-rows {
+      width: 100%;
+      @include flex-center(flex-start, flex-start);
+      flex-direction: column;
+      gap: 11px;
+      .item-row {
+        @include text-style(text-secondary-700, text-md, 500, text-md);
+
+        width: 100%;
+        @include flex-center(space-between, center);
+      }
+    }
+    .handlers {
+      width: 100%;
+      @include flex-center(space-around, center);
+      gap: var(--space-4);
+      button {
+        width: 100%;
+      }
+    }
+  }
+}

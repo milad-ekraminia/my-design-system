@@ -1,6 +1,5 @@
-import "./dashboard.scss";
+import "./dashboard-aside.scss"
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
-
 import { TabComponentsTypes } from "@/types/components/pages/dashboard";
 import OverviewAside from "./aside/tab-based/overview-aside";
 import OutagesAside from "./aside/tab-based/outages-aside";

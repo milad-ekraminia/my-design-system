@@ -1,65 +1,7 @@
 @use "/src/assets/styles/mixins" as *;
 
-.dashboard-aside {
-  grid-column: span 3;
-  grid-row: span 2;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-lg);
-  border-left: 1px solid var(--border-primary);
-  padding-left: var(--spacing-xl);
-  .line {
-    border-bottom: 1px solid var(--border-primary);
-  }
-  .chart-container {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xl);
-    padding: var(--spacing-xl);
-    align-items: center;
-    align-self: stretch;
-    // height: 410px;
-
-    background: var(--bg-primary);
-    border: 1px solid var(--border-primary);
-    border-radius: var(--radius-xl);
-    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      align-self: stretch;
-      h3 {
-        @include text-style(text-secondary-700, text-md, 600, text-md);
-      }
-      p {
-        @include text-style(text-placeholder, text-xs, 400, text-xs);
-      }
-    }
-    .subs-container {
-      display: flex;
-      align-items: center;
-      gap: var(--spacing-md);
-      width: 100%;
-      .subs-info {
-        display: flex;
-        align-items: center;
-        gap: var(--spacing-md);
-        p {
-          @include text-style(text-quaternary-500, text-sm, 400, text-sm);
-        }
-        .percent {
-          @include text-style(text-success-primary-600, text-sm, 500, text-sm);
-        }
-      }
-    }
-  }
-}
-
 .dashboard-content {
   grid-column: span 9;
-  // height: 100dvh;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xl);

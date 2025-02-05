@@ -44,39 +44,37 @@ export const NotificationModal: React.FC<ModalProps> = ({
   if (!isOpen) return null;
   const footerSection = () => {
     return (
-     
-        <div
-          className={getClassNames("notification-modal__footer-buttons", [
-            [footerType != "confirmationNotif" , "full-width"],
-          ])}
-        >
-          {footerType == "confirmationNotif" ||
-            (footerType == "addNotif" && (
-              <>
-                <Button variant="secondary" onClick={onCancel}>
-                  {cancelButtonText}
-                </Button>
-                <Button variant="primary" onClick={onConfirm}>
-                  {submitButtonText}
-                </Button>
-              </>
-            ))}
-          {footerType == "confirmationError" && (
-            <>
-              <Button variant="secondary" onClick={onClose}>
-                {cancelButtonText}
-              </Button>
-              <Button variant="danger" onClick={onConfirm}>
-                {submitButtonText}
-              </Button>
-            </>
-          )}
-          {footerType == "fullNotif" && (
+      <div
+        className={getClassNames("notification-modal__footer-buttons", [
+          [footerType != "confirmationNotif", "full-width"],
+        ])}
+      >
+        {(footerType == "confirmationNotif" || footerType == "addNotif") && (
+          <>
+            <Button variant="secondary" onClick={onCancel}>
+              {cancelButtonText}
+            </Button>
+            <Button variant="primary" onClick={onConfirm}>
+              {submitButtonText}
+            </Button>
+          </>
+        )}
+        {footerType == "confirmationError" && (
+          <>
             <Button variant="secondary" onClick={onClose}>
               {cancelButtonText}
             </Button>
-          )}
-        </div>
+            <Button variant="danger" onClick={onConfirm}>
+              {submitButtonText}
+            </Button>
+          </>
+        )}
+        {footerType == "fullNotif" && (
+          <Button variant="secondary" onClick={onClose}>
+            {cancelButtonText}
+          </Button>
+        )}
+      </div>
     );
   };
   return (

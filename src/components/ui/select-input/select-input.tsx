@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./select-input.scss";
 import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { CheckIconSvg } from "@/assets/icons/check-svg";
+import { getClassNames } from "@/helpers/get-class-names";
 
 interface DropDownOptionsType {
   displayName: string;
@@ -51,7 +52,13 @@ const SelectInput = ({
             {label}
           </label>
         )}
-        <button id="dropdown" className="select" onClick={handleOpenDropdown}>
+        <button
+          id="dropdown"
+          className={getClassNames("select", [
+            [!selectedOption, "placeholder"],
+          ])}
+          onClick={handleOpenDropdown}
+        >
           {selectedOption
             ? options.find((option) => option.value === selectedOption)
                 ?.displayName

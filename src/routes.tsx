@@ -5,6 +5,7 @@ import { Raporlar } from "./pages/raporlar/Raporlar";
 import YasamDongusu from "./pages/yasam-dongusu/YasamDongusu";
 import Dashboard from "./pages/dashboard/Dashboard";
 import { Ayarlar } from "./pages/ayarlar/Ayarlar";
+import Home from "./pages/Home";
 
 const routes: RouteObject[] = [
   {
@@ -30,6 +31,10 @@ const routes: RouteObject[] = [
   {
     path: "/ayarlar",
     element: <Ayarlar />,
+  },
+  {
+    path: "/home",
+    element: <Home />,
   },
 ];
 

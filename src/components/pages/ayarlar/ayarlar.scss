@@ -12,33 +12,21 @@
   background: var(--bg-secondary);
   min-height: calc(100dvh - 152px);
   .cards-wrapper {
-    // height: 176px;
     .ayarlar-top-cards-wrapper {
-      // width: 100%;
-      // display: grid;
-      // grid-template-columns: repeat(3, 1fr);
-      // gap: var(--spacing-3xl);
-      // height: 176px;
       .ayarlar-card-item {
-        padding: var(--spacing-3xl) var(--spacing-3xl) var(--spacing-xl)
-          var(--spacing-3xl);
         border-radius: var(--radius-xl);
-        @include flex-center(flex-start, flex-start);
+        @include flex-center(center, flex-start);
         flex-direction: column;
         border: 1px solid var(--border-secondary);
-        display: flex;
-        justify-content: center;
-        align-items: start;
-        flex: 1 0 0;
-        gap: var(--spacing-lg);
-        align-self: stretch;
         background-color: var(--bg-primary);
         box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+        width: 100%;
         .card-info {
+          padding: var(--spacing-3xl) var(--spacing-3xl) var(--spacing-xl)
+            var(--spacing-3xl);
           width: 100%;
           @include flex-center(flex-start, flex-start);
           gap: var(--spacing-md);
-          padding-bottom: var(--spacing-3xl);
           flex-direction: column;
           border-bottom: 1px solid var(--border-secondary);
           .card-title {
@@ -47,6 +35,12 @@
           .card-desscription {
             @include text-style(text-tertiary-600, text-sm, 500, text-sm);
           }
+        }
+        .card-actions {
+          width: 100%;
+          padding: var(--spacing-xl) var(--spacing-3xl) var(--spacing-xl)
+            var(--spacing-xl);
+          @include flex-center(flex-end, flex-end);
         }
         .custom-button.button-secondary {
           align-self: end;
@@ -437,7 +431,7 @@
 .add-new-user-wrapper {
   width: 100%;
   padding: 0px var(--spacing-xl);
-  overflow: auto;
+  // overflow: auto;
   &__form {
     height: 100%;
     width: 100%;

@@ -34,7 +34,6 @@ export const Operations = () => {
     description: "",
   });
   const handleCancel = () => {
-    console.log("Cancelled!");
     setIsModalOpen(false);
   };
 
@@ -44,7 +43,6 @@ export const Operations = () => {
   };
 
   const handleConfirm = () => {
-    console.log("Confirmed!");
     setIsModalOpen(false);
   };
   const toggleDropdown = () => {
@@ -213,10 +211,14 @@ export const Operations = () => {
         description={modalValues.description}
         onConfirm={handleConfirm}
         onCancel={handleCancel}
-        submitButtonText="Confirm"
-        cancelButtonText="Cancel"
+        submitButtonText="Devam Et"
+        cancelButtonText="Vazgeç"
+        footerType="confirmationNotif"
       >
-        <p>This is an additional message in the modal.</p>
+        <p className="operation-notif-body">
+          Seçtiğiniz 1234 numaralı bildirim 3456 numaralı kesinti ile
+          eşleştirilecektir. Onaylıyor musunuz?
+        </p>
       </NotificationModal>
       <DrawerForms
         title={drawerValues.title}

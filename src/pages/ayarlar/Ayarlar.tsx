@@ -6,7 +6,7 @@ import { SmsSection } from "@/components/pages/ayarlar/sms-section";
 import { useState } from "react";
 
 export const Ayarlar = () => {
-  const [activeSection, setActiveSection] = useState<string>("");
+  const [activeSection, setActiveSection] = useState<string>("users-table");
   const handleSectionClick = (section: string) => {
     setActiveSection(section);
   };

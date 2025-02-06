@@ -3,7 +3,6 @@ import DetailsCardWrapper from "../details-card-wrapper";
 import { DetailsWrapper } from "../details-wrapper";
 
 const Reconciliation = () => {
-  console.log(detailsCardData.data.details);
   return (
     <DetailsWrapper title={detailsCardData.title}>
       <div className="details-card-wrapper">

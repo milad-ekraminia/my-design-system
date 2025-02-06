@@ -15,7 +15,6 @@ const Stepper: React.FC<StepperProps> = ({
   kesintiNumber,
   onClick,
 }) => {
-  console.log("🚀 ~ activeStep:", activeStep, kesintiNumber);
   
   return (
     <div className="stepper-wrapper">

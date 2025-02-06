@@ -29,7 +29,7 @@
     }
     &-icon {
       flex-shrink: 0;
-      margin-right: var(--space-4);
+      // margin-right: var(--space-4);
       background-color: var(--warning-100);
       padding: var(--space-3);
       @include flex-center(center, center);
@@ -78,6 +78,7 @@
     overflow: auto;
     max-height: 400px;
     width: 100%;
+    z-index: 1;
   }
 
   &__footer {
@@ -97,6 +98,7 @@
     &-buttons {
       @include flex-center(flex-end, center);
       gap: var(--space-3);
+      width: 100%;
       &-full-width {
         width: 100%;
         & .custom-button {

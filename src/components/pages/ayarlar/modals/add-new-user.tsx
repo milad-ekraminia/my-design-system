@@ -53,7 +53,6 @@ export const AddNewUser = () => {
       { region: values.region, regionChildren: values.regionChildren },
     ]);
   };
-  console.log(chosenRegionList);
   return (
     <div className="add-new-user-wrapper">
       <div className="add-new-user-wrapper__form">

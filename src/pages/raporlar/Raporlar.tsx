@@ -1,12 +1,12 @@
 import MainLayout from "@/components/layouts/page-layout/main-layout";
-import { CardColumn } from "@/components/pages/raporlar/card-column";
-import { RaporlarTable } from "@/components/pages/raporlar/raporlar-table";
+import { CardColumn } from "@/components/pages/reports/card-column";
+import { ReportsTable } from "@/components/pages/reports/reports-table";
 
 export const Raporlar = () => {
   return (
     <MainLayout hasNotification={false} title="Raporlar">
       <CardColumn />
-      <RaporlarTable />
+      <ReportsTable />
     </MainLayout>
   );
 };

@@ -1,6 +1,6 @@
 import { DownloadSvg } from "@/assets/icons/download-svg";
 import { Button } from "@/components/ui/button/button";
-import SelectInput from "@/components/ui/select-input/select-input";
+import SelectInput from "@/components/ui/input/select-input/select-input";
 
 interface DashboardTableHeaderProps {
   title: string;

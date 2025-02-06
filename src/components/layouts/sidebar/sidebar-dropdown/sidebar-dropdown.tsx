@@ -2,7 +2,7 @@ import { LightSvg } from "@/assets/icons/light-svg";
 import { NightSvg } from "@/assets/icons/night-svg";
 import { SettingSvg } from "@/assets/icons/setting-svg";
 import { SingleUserSvg } from "@/assets/icons/single-user-svg";
-import { DropdownWrapper } from "@/components/ui/dropdown-wrapper/drop-down-wrapper";
+import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
 import Tabs from "@/components/ui/tabs/tabs";
 import { Link } from "react-router-dom";
 import Somms from "@/assets/images/soms.png";

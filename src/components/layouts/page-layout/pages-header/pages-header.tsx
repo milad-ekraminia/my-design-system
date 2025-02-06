@@ -4,7 +4,7 @@ import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import { getClassNames } from "@/helpers/get-class-names";
 import { Notification } from "@/components/ui/notification/notification";
 import Tabs from "@/components/ui/tabs/tabs";
-import SelectInput from "@/components/ui/select-input/select-input";
+import SelectInput from "@/components/ui/input/select-input/select-input";
 
 interface PagesHeaderProps {
   title: string;

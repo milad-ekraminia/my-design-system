@@ -7,7 +7,6 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
   placeholder?: string;
-  textarea?: boolean; // New prop to switch between input and textarea
 }
 
 export const Input: React.FC<InputProps> = ({
@@ -16,7 +15,6 @@ export const Input: React.FC<InputProps> = ({
   leftIcon,
   rightIcon,
   placeholder,
-  textarea,
   ...props
 }) => {
   return (
@@ -26,21 +24,13 @@ export const Input: React.FC<InputProps> = ({
         {leftIcon && (
           <span className="input-icon input-icon-left">{leftIcon}</span>
         )}
-        {textarea ? (
-          <textarea
-            {...(props as React.TextareaHTMLAttributes<HTMLTextAreaElement>)}
-            placeholder={placeholder}
-            className={`textarea ${error ? "textarea-error" : ""} `}
-          />
-        ) : (
-          <input
-            {...props}
-            placeholder={placeholder}
-            className={`input ${error ? "input-error" : ""} ${
-              leftIcon ? "input-with-left-icon" : ""
-            } ${rightIcon ? "input-with-right-icon" : ""}`}
-          />
-        )}
+        <input
+          {...props}
+          placeholder={placeholder}
+          className={`input ${error ? "input-error" : ""} ${
+            leftIcon ? "input-with-left-icon" : ""
+          } ${rightIcon ? "input-with-right-icon" : ""}`}
+        />
         {rightIcon && (
           <span className="input-icon input-icon-right">{rightIcon}</span>
         )}

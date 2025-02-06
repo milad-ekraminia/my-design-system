@@ -8,8 +8,8 @@ import { Link } from "react-router-dom";
 import Somms from "@/assets/images/soms.png";
 import Swem from "@/assets/images/swem.png";
 import { useState } from "react";
-import ProfileButton from "@/components/ui/profile-button/profile-button";
 import { SignOutSvg } from "@/assets/icons/sign-out-svg";
+import UserAvatar from "@/components/ui/user-avatar/user-avatar";
 export const SibdeBarDropdown = () => {
   const [activeWorkspace, setActiveWorkspace] = useState(0);
   const tabs = [
@@ -117,7 +117,7 @@ export const SibdeBarDropdown = () => {
   return (
     <button className="expand-button">
       <DropdownWrapper
-        toggleBtn={<ProfileButton />}
+        toggleBtn={<UserAvatar />}
         closeButton={false}
         direction="right"
       >

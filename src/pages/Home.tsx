@@ -21,7 +21,7 @@ import { DatabaseSvg } from "@/assets/icons/database-svg";
 import { StackedServersSvg } from "@/assets/icons/stacked-servers-svg";
 import { TasklistAnalyticsSvg } from "@/assets/icons/tasklist-analytics-svg";
 import { LineChartSvg } from "@/assets/icons/line-chart-svg";
-import { DropdownWrapperPortal } from "@/components/ui/portal-dropdown-wrapper/portal-dropdown-wrapper";
+import { DropdownWrapperPortal, PortalDropdownWrapper } from "@/components/ui/portal-dropdown-wrapper/portal-dropdown-wrapper";
 import { SettingSvg } from "@/assets/icons/setting-svg";
 import { Button } from "@/components/ui/button/button";
 import { Checkbox } from "@/components/ui/check-box/check-box";
@@ -573,7 +573,7 @@ const Home = () => {
         />
       </CardsWrapper>
       <div className="test-classes">
-        <DropdownWrapperPortal
+        <PortalDropdownWrapper
           title="Listelenecek Sütunlar"
           toggleBtn={<Button leftIcon={<SettingSvg />} variant="secondary" />}
           closeButton={true}
@@ -586,7 +586,7 @@ const Home = () => {
           }
         >
           <div className="">heloooooo</div>
-        </DropdownWrapperPortal>
+        </PortalDropdownWrapper>
       </div>
       <div className="test-classes">
         <SelectInput

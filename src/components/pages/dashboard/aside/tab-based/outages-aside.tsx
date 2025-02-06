@@ -1,4 +1,4 @@
-import SelectInput from "@/components/ui/select-input/select-input";
+import SelectInput from "@/components/ui/input/select-input/select-input";
 import ColumnChart from "@/components/ui/charts/column-chart";
 import AreaChart from "@/components/ui/charts/area-chart";
 import SideChartContainer from "../side-chart-container";

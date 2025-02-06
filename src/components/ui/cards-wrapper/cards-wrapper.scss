@@ -7,7 +7,7 @@
   grid-column: span 12;
   @include grid-layout(4);
 
-  &-bildirim-kesinti {
+  &-notification-outage {
     @include grid-layout(3, "lg", 1);
   }
   &-dashboard {
@@ -17,7 +17,7 @@
   &-subs {
     @include grid-layout(2, "xl", 1);
   }
-  &-ayarlar {
+  &-settings {
     @include grid-layout(3, "xl", 2);
   }
 }

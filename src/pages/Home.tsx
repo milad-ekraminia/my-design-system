@@ -21,7 +21,7 @@ import { DatabaseSvg } from "@/assets/icons/database-svg";
 import { StackedServersSvg } from "@/assets/icons/stacked-servers-svg";
 import { TasklistAnalyticsSvg } from "@/assets/icons/tasklist-analytics-svg";
 import { LineChartSvg } from "@/assets/icons/line-chart-svg";
-import { DropdownWrapperPortal } from "@/components/ui/dropdown-wrapper-portal/dropdown-wrapper-portal";
+import { DropdownWrapperPortal } from "@/components/ui/portal-dropdown-wrapper/portal-dropdown-wrapper";
 import { SettingSvg } from "@/assets/icons/setting-svg";
 import { Button } from "@/components/ui/button/button";
 import { Checkbox } from "@/components/ui/check-box/check-box";

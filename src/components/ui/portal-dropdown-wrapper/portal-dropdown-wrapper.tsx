@@ -1,6 +1,6 @@
 import React, { useState, useRef, useLayoutEffect } from "react";
 import ReactDOM from "react-dom";
-import "./dropdown-wrapper-portal.scss";
+import "./portal-dropdown-wrapper.scss";
 import { CloseSvg } from "@/assets/icons/close-svg";
 
 interface PortalDropdownProps {
@@ -13,7 +13,7 @@ interface PortalDropdownProps {
   direction?: "left" | "right" | "up" | "down";
 }
 
-export const DropdownWrapperPortal: React.FC<PortalDropdownProps> = ({
+export const PortalDropdownWrapper: React.FC<PortalDropdownProps> = ({
   title,
   children,
   closeButton = true,
@@ -38,7 +38,6 @@ export const DropdownWrapperPortal: React.FC<PortalDropdownProps> = ({
     setPosition(null); // Reset position when closing
   };
 
-  // Use useLayoutEffect to calculate position before rendering
   useLayoutEffect(() => {
     if (isOpen && buttonRef.current) {
       const buttonRect = buttonRef.current.getBoundingClientRect();

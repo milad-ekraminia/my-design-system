@@ -20,7 +20,7 @@ const Modal: React.FC<ModalProps> = ({
 
   return ReactDOM.createPortal(
     <>
-      <div className="modal-overlay">
+      {/* <div className="modal-overlay"> */}
         <div className={`modal-content modal-content-${modalSize}`}>
       
             <button className="modal-close" onClick={onClose}>
@@ -29,7 +29,7 @@ const Modal: React.FC<ModalProps> = ({
          
           {children}
         </div>
-      </div>
+      {/* </div> */}
       {isOpen && (
         <button onClick={onClose} className="modal-outside-click"></button>
       )}

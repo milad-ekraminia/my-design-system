@@ -6,7 +6,7 @@ import { SortSvg } from "@/assets/icons/sort-svg";
 import SelectInput from "@/components/ui/select-input/select-input";
 import { Input } from "@/components/ui/input/Input";
 import { Button } from "@/components/ui/button/button";
-import { DropdownWrapperPortal } from "../../dropdown-wrapper-portal/dropdown-wrapper-portal";
+import { PortalDropdownWrapper } from "@/components/ui/portal-dropdown-wrapper/portal-dropdown-wrapper";
 interface IHeaderProps {
   // type will be set after recieving api form
   headerGroups: HeaderGroup<any>[];
@@ -90,7 +90,7 @@ const TableHeaderMemo = ({ headerGroups }: IHeaderProps) => {
                     )}
                   </div>
                 )}
-                <DropdownWrapperPortal
+                <PortalDropdownWrapper
                   toggleBtn={<FilterSvg />}
                   closeButton={false}
                   leftOffset={-170}
@@ -102,7 +102,7 @@ const TableHeaderMemo = ({ headerGroups }: IHeaderProps) => {
                   }
                 >
                   {filterContent}
-                </DropdownWrapperPortal>
+                </PortalDropdownWrapper>
                 <div className={`sort-icon `}>
                   <SortSvg />
                 </div>

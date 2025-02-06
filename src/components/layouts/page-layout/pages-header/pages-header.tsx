@@ -1,10 +1,10 @@
 import { dashboardTabs, dashboardTabsOverall } from "@/helpers/data/dashboard";
-import SelectInput from "../../../ui/select-input/select-input";
-import Tabs from "../../../ui/tabs/tabs";
-import { Notification } from "../../../ui/notification/notification";
 import "./pages-header.scss";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import { getClassNames } from "@/helpers/get-class-names";
+import { Notification } from "@/components/ui/notification/notification";
+import Tabs from "@/components/ui/tabs/tabs";
+import SelectInput from "@/components/ui/select-input/select-input";
 
 interface PagesHeaderProps {
   title: string;

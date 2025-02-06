@@ -463,6 +463,21 @@
       width: 100%;
       @include flex-center(space-between, flex-end);
       gap: var(--spacing-xl);
+      .selected-regions {
+        width: 100%;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-primary);
+        background: var(--bg-primary);
+        padding: 10px 14px;
+        box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+        overflow: hidden;
+        color: var(--text-primary-900);
+        text-overflow: ellipsis;
+        font-size: var(--font-size-text-md);
+        font-style: normal;
+        font-weight: 400;
+        line-height: var(--line-height-text-md);
+      }
       .icon-wrapper {
         border-radius: var(--radius-md, 8px);
         border: 1px solid var(--button-secondary-border);

@@ -47,12 +47,20 @@ export const AddNewUser = () => {
     },
   ];
   const addRegionHandler = () => {
-    if (!values.region || !values.regionChildren) return;
+    console.log(values);
+    if (values.region < 0 || values.regionChildren < 0) return;
     setChosenRegionList([
       ...chosenRegionList,
       { region: values.region, regionChildren: values.regionChildren },
     ]);
   };
+  const removeChosenRegion = (index: number) => {
+    console.log(index);
+    const newList = [...chosenRegionList];
+    newList.splice(index, 1);
+    setChosenRegionList(newList);
+  };
+  console.log(chosenRegionList);
   return (
     <div className="add-new-user-wrapper">
       <div className="add-new-user-wrapper__form">
@@ -94,13 +102,13 @@ export const AddNewUser = () => {
         <h4 className="">Birim</h4>
         <div className="row-inputs">
           <SelectInput
-            placeholder="Diyarbakır"
+            placeholder="il secin "
             label="İl"
             setValue={(e: HTMLInputElement) => selectInputHandler(e, "region")}
             options={ayarlarAddNewUserRegions}
           />
           <SelectInput
-            placeholder="İlçe"
+            placeholder="İlçe secin"
             label="Yenişehir"
             setValue={(e: HTMLInputElement) =>
               selectInputHandler(e, "regionChildren")
@@ -119,9 +127,9 @@ export const AddNewUser = () => {
           />
         </div>
         {chosenRegionList.length > 0 &&
-          chosenRegionList?.map((region) => (
-            <div className="row-inputs" key={region["region"]}>
-              <div className="">
+          chosenRegionList?.map((region, index) => (
+            <div className="row-inputs" key={index}>
+              <div className="selected-regions">
                 <span className="">
                   {
                     ayarlarAddNewUserRegions.find(
@@ -142,6 +150,9 @@ export const AddNewUser = () => {
               <Button
                 variant="secondary"
                 leftIcon={<TrashSvg stroke="#344054" />}
+                onClick={() => {
+                  removeChosenRegion(index);
+                }}
               />
             </div>
           ))}

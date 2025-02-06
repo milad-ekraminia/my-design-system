@@ -6,6 +6,8 @@ import { useCenteredTree } from "@/hooks/useCenteredTree";
 import { EnergySvg } from "@/assets/icons/energy-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import { useEffect, useRef } from "react";
+import { Button } from "../button/button";
+import { ArrowUpSvg } from "@/assets/icons/arrow-up-svg";
 
 const orgChart = {
   name: "BABH3",
@@ -184,7 +186,20 @@ const renderForeignObjectNode = ({
 //   }
 // };
 
-const TreeChart = () => {
+const generateElbowPath = ({
+  source,
+  target,
+}: {
+  source: any;
+  target: any;
+}) => {
+  return `M ${source.x},${source.y} 
+          V ${(source.y + target.y) / 2} 
+          H ${target.x} 
+          V ${target.y}`;
+};
+
+const TreeChart = ({ title }: any) => {
   const [translate, containerRef] = useCenteredTree();
   const treeContainerRef = useRef<HTMLDivElement | null>(null);
   const nodeSize = { x: 200, y: 200 };
@@ -215,7 +230,20 @@ const TreeChart = () => {
 
   return (
     <div className="tree" ref={containerRef}>
-      <h3 className="tree-title">Tek Hat Gösterimi</h3>
+      <div className="tree-header">
+        <h3 className="tree-header__title">{title}</h3>
+        <div className="tree-header__actions">
+          <Button variant="secondary" leftIcon={<ArrowUpSvg />}>
+            <span className="">Bir Üste Çık</span>
+          </Button>
+          <Button variant="secondary" leftIcon={<ArrowUpSvg />}>
+            <span className="">Yatay Göster</span>
+          </Button>
+          <Button variant="secondary" leftIcon={<ArrowUpSvg />}>
+            <span className="">Tam Ekran</span>
+          </Button>
+        </div>
+      </div>
 
       <Tree
         data={orgChart}
@@ -225,8 +253,8 @@ const TreeChart = () => {
           renderForeignObjectNode({ ...rd3tProps, foreignObjectProps })
         }
         orientation="vertical"
-        pathFunc={"step"}
-        // pathFunc={generateCurvePath}
+        // pathFunc={"step"}
+        pathFunc={generateElbowPath}
         initialDepth={200}
         pathClassFunc={() => "rd3t-link"}
       />

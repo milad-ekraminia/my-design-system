@@ -1,10 +1,9 @@
 import MainLayout from "@/components/layouts/page-layout/main-layout";
 import FilterBox from "@/components/pages/yasam-dongusu/filter-box";
-import InfoBox from "@/components/pages/yasam-dongusu/info-box";
+import TreeChart from "@/components/ui/tree-chart/tree-chart";
 import { useState } from "react";
 
 const TreePage = () => {
-  const [activeStep, setActiveStep] = useState<number>(-1);
   const [kesintiNumber, setKesintiNumber] = useState<number | null>(null);
 
   return (
@@ -13,11 +12,7 @@ const TreePage = () => {
         kesintiNumber={kesintiNumber}
         setKesintiNumber={setKesintiNumber}
       />
-      <InfoBox
-        kesintiNumber={kesintiNumber}
-        activeStep={activeStep}
-        setActiveStep={setActiveStep}
-      />
+      <TreeChart title="TCA423" />
     </MainLayout>
   );
 };

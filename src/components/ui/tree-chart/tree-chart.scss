@@ -1,21 +1,33 @@
+@use "/src/assets/styles/mixins" as *;
 .tree {
   display: flex;
   flex-direction: column;
-  grid-column: span 12;
+  grid-column: span 9;
   background-color: var(--bg-secondary);
   height: 100%;
   border-radius: var(--radius-xl);
-  .tree-title {
+  &-header {
     width: 100%;
+    @include flex-center(space-between, center);
     padding: var(--spacing-2xl) var(--spacing-xl);
     background-color: var(--bg-primary);
-    color: var(--text-primary-900);
-    font-size: var(--font-size-text-lg);
-    font-weight: 600;
-    line-height: var(--line-height-text-lg);
     border-top-left-radius: var(--radius-xl);
     border-top-right-radius: var(--radius-xl);
+    &__title {
+      width: 100%;
+
+      color: var(--text-primary-900);
+      font-size: var(--font-size-text-lg);
+      font-weight: 600;
+      line-height: var(--line-height-text-lg);
+    }
+    &__actions {
+      width: 100%;
+      @include flex-center(flex-end, center);
+      gap: var(--spacing-xl);
+    }
   }
+
   .rd3t-link {
     stroke: #98a2b3;
     stroke-width: 2px;

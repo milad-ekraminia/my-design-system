@@ -1,5 +1,5 @@
 import MainLayout from "@/components/layouts/page-layout/main-layout";
-import FilterBox from "@/components/pages/yasam-dongusu/filter-box";
+import TreeFilterBox from "@/components/pages/tree/filter-box";
 import TreeChart from "@/components/ui/tree-chart/tree-chart";
 import { useState } from "react";
 
@@ -8,7 +8,7 @@ const TreePage = () => {
 
   return (
     <MainLayout title="Yaşam Döngüsü" hasNotification={false}>
-      <FilterBox
+      <TreeFilterBox
         kesintiNumber={kesintiNumber}
         setKesintiNumber={setKesintiNumber}
       />

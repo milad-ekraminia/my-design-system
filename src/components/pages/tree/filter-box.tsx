@@ -1,11 +1,12 @@
 import Accordion from "@/components/ui/accordion/accordion";
 import { CardColumnWrapper } from "@/components/ui/card-column-wrapper/card-column-wrapper";
-import "./yasam-dongusu.scss";
-import SelectInput from "@/components/ui/select-input/select-input";
+//todo MIlad : fix this later
+// import "./yasam-dongusu.scss";
 import { Input } from "@/components/ui/input/Input";
 import { Button } from "@/components/ui/button/button";
-import { kesintiMockData } from "@/helpers/data/yasam-dongusu";
-import { KesintiMockDataType } from "@/types/components/pages/yasam-dongusu";
+import SelectInput from "@/components/ui/input/select-input/select-input";
+import { outageMockData } from "@/helpers/data/life-cycle";
+import { OutageTableMockDataType } from "@/types/components/pages/life-cycle";
 
 interface FilterBoxProps {
   setKesintiNumber: (index: number) => void;
@@ -42,12 +43,12 @@ const TreeFilterBox = ({ setKesintiNumber, kesintiNumber }: FilterBoxProps) => {
         <Button variant="full">Ara</Button>
       </div>
 
-      {kesintiMockData.map((item: KesintiMockDataType) => {
-        const isSelected = kesintiNumber === item.kesintiNumber;
+      {outageMockData.map((item: OutageTableMockDataType) => {
+        const isSelected = kesintiNumber === item.outageNumber;
         return (
           <Accordion
-            setKesintiNumber={setKesintiNumber}
-            key={item.kesintiNumber}
+            setOutageNumber={setKesintiNumber}
+            key={item.outageNumber}
             data={item}
             isSelected={isSelected}
           />

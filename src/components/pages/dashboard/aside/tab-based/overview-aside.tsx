@@ -11,7 +11,7 @@ const OverviewAside = () => {
   const donutChartSeries = isBildirim ? [330, 400, 120] : [100, 30, 20];
 
   const areaChartTitle = isBildirim
-    ? "Bildirim Kaynak Sistem Sayısi"
+    ? "Bildirim Kaynak Sistem Sayısı"
     : "Kesinti Kaynak Sistem Oranı";
 
   const legendTitle = isBildirim ? "Bildirim Sayısı" : "Kesinti Sayısı";
@@ -26,9 +26,9 @@ const OverviewAside = () => {
       </SideChartContainer>
       <div className="line"></div>
       <SideChartContainer
-        title="Saatlere Göre kesinti Sayısı"
+        title="Saatlere Göre Kesinti Sayısı"
         desc="30 dakika önce güncellendi"
-        options={<SelectInput options={[]} placeholder="Diyarbakir" />}
+        options={<SelectInput options={[]} placeholder="Diyarbakır" />}
       >
         <ColumnChart />
       </SideChartContainer>

@@ -22,7 +22,7 @@ const NotificationsContent = () => {
         renderLoading={() => <div>Loading...</div>}
         maxHeight="150px"
         headerChildren={
-          <DashboardTableHeader title="Bildirim Kaynak Sistem Sayısi" />
+          <DashboardTableHeader title="Bildirim Kaynak Sistem Sayısı" />
         }
       />
     </>

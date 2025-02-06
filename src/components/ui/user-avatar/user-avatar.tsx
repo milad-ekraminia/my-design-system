@@ -1,6 +1,4 @@
-// TODO: REMOVE
-
-import "./profile-button.scss";
+import "./user-avatar.scss";
 
 const UserAvatar = () => {
   return <button className="user-avatar"></button>;

@@ -6,6 +6,7 @@ import YasamDongusu from "./pages/yasam-dongusu/YasamDongusu";
 import Dashboard from "./pages/dashboard/Dashboard";
 import { Ayarlar } from "./pages/ayarlar/Ayarlar";
 import Home from "./pages/Home";
+import Harita from "./pages/harita/Harita";
 
 const routes: RouteObject[] = [
   {
@@ -19,6 +20,10 @@ const routes: RouteObject[] = [
   {
     path: "/kesintiler",
     element: <Kesinti />,
+  },
+  {
+    path: "/harita",
+    element: <Harita />,
   },
   {
     path: "/raporlar",

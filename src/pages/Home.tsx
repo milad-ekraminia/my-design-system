@@ -21,9 +21,7 @@ import { DatabaseSvg } from "@/assets/icons/database-svg";
 import { StackedServersSvg } from "@/assets/icons/stacked-servers-svg";
 import { TasklistAnalyticsSvg } from "@/assets/icons/tasklist-analytics-svg";
 import { LineChartSvg } from "@/assets/icons/line-chart-svg";
-import {
-  PortalDropdownWrapper,
-} from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
+import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
 import { SettingSvg } from "@/assets/icons/setting-svg";
 import { Button } from "@/components/ui/button/button";
 import { Checkbox } from "@/components/ui/check-box/check-box";
@@ -612,7 +610,11 @@ const Home = () => {
         >
           tree chart
         </Button>
-        <TreeChartModal isOpen={treeChartModal} setIsOpen={setTreeChartModal} />
+        <TreeChartModal
+          isOpen={treeChartModal}
+          setIsOpen={setTreeChartModal}
+          title="TCA423"
+        />
       </div>
       <div
         style={{

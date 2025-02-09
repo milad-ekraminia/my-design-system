@@ -1,13 +1,15 @@
-// CONSIDER IGONRING THE LINT ERRORS SINCE THIS COMPONENT IS NOT
+// CONSIDER IGNORING THE LINT ERRORS SINCE THIS COMPONENT IS NOT
 // FINISHED YET AND HAVE BEEN DEVELOPED FOR TESTING AND ANALYZING PURPOSES
 import "./tree-chart.scss";
 import Tree from "react-d3-tree";
 import { useCenteredTree } from "@/hooks/useCenteredTree";
 import { EnergySvg } from "@/assets/icons/energy-svg";
 import { getClassNames } from "@/helpers/get-class-names";
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "../button/button";
-import { ArrowUpSvg } from "@/assets/icons/arrow-up-svg";
+import FullScreenSvg from "@/assets/icons/full-screen-svg";
+import RotateSvg from "@/assets/icons/rotate-svg";
+import CircledArrowTopSvg from "@/assets/icons/circled-arrow-top-svg";
 
 const orgChart = {
   name: "BABH3",
@@ -148,12 +150,12 @@ const renderForeignObjectNode = ({
 }: any) => (
   <g>
     {/* `foreignObject` requires width & height to be explicitly set. */}
-    <foreignObject className="" {...foreignObjectProps}>
+    <foreignObject {...foreignObjectProps}>
       <button onClick={toggleNode} className="node-box">
-        <div className="node-item ">
+        <div className="node-item">
           <span
             className={`${getClassNames("node-icon-name", [
-              [nodeDatum?.type && nodeDatum?.type == "secondary", "secondary"],
+              [nodeDatum?.type && nodeDatum?.type === "secondary", "secondary"],
             ])} node-icon`}
           >
             {nodeDatum?.typeName}
@@ -169,39 +171,17 @@ const renderForeignObjectNode = ({
     </foreignObject>
   </g>
 );
-// const generateCurvePath = (linkData: any) => {
-//   const { source, target } = linkData;
-//   const isJunction = source.children && source.children.length > 1;
 
-//   if (isJunction) {
-//     // Apply curve only at junctions
-//     const midX = (source.x + target.x) / 2;
-//     const midY = (source.y + target.y) / 2;
-//     return `M ${source.x},${source.y}
-//             Q ${midX},${source.y} ${midX},${midY}
-//             T ${target.x},${target.y}`;
-//   } else {
-//     // Keep straight lines for normal connections
-//     return `M ${source.x},${source.y} L ${target.x},${target.y}`;
-//   }
-// };
+interface TreeChartProps {
+  title: string;
+  modalSizeHanlder: () => void;
+}
 
-const generateElbowPath = ({
-  source,
-  target,
-}: {
-  source: any;
-  target: any;
-}) => {
-  return `M ${source.x},${source.y} 
-          V ${(source.y + target.y) / 2} 
-          H ${target.x} 
-          V ${target.y}`;
-};
-
-const TreeChart = ({ title }: any) => {
+const TreeChart = ({ title, modalSizeHanlder }: TreeChartProps) => {
+  // Use the hook to get a centered translate and container ref.
   const [translate, containerRef] = useCenteredTree();
-  const treeContainerRef = useRef<HTMLDivElement | null>(null);
+  const [orientation, setOrientation] = useState("vertical");
+  const [zoomLevel, setZoomLevel] = useState(1);
   const nodeSize = { x: 200, y: 200 };
   const foreignObjectProps = {
     width: nodeSize.x,
@@ -209,53 +189,81 @@ const TreeChart = ({ title }: any) => {
     x: -80,
     y: -80,
   };
+
+  // Add arrow marker definitions to the SVG.
   useEffect(() => {
-    if (treeContainerRef.current) {
-      const svg = treeContainerRef.current.querySelector("svg");
+    if (containerRef.current) {
+      const svg = containerRef.current.querySelector("svg");
       if (!svg) return;
 
-      const defs = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "defs"
-      );
-      defs.innerHTML = `
-        <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5"
-          markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#98a2b3"/>
-        </marker>
-      `;
-      svg.prepend(defs);
+      // Only add the marker if it doesn't exist.
+      if (!svg.querySelector("defs")) {
+        const defs = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "defs"
+        );
+        defs.innerHTML = `
+          <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#98a2b3"/>
+          </marker>
+        `;
+        svg.prepend(defs);
+      }
     }
-  }, []);
+  }, [containerRef]);
+
+  const rotateHandler = () => {
+    setOrientation((prev) => (prev === "vertical" ? "horizontal" : "vertical"));
+  };
+
+  const handleZoomIn = () => setZoomLevel((prev) => Math.min(prev + 0.7, 5));
+  const handleZoomOut = () => setZoomLevel((prev) => Math.max(prev - 0.4, 0.2));
 
   return (
     <div className="tree" ref={containerRef}>
       <div className="tree-header">
         <h3 className="tree-header__title">{title}</h3>
         <div className="tree-header__actions">
-          <Button variant="secondary" leftIcon={<ArrowUpSvg />}>
-            <span className="">Bir Üste Çık</span>
+          <Button variant="secondary" leftIcon={<CircledArrowTopSvg />}>
+            <span>Bir Üste Çık</span>
           </Button>
-          <Button variant="secondary" leftIcon={<ArrowUpSvg />}>
-            <span className="">Yatay Göster</span>
+          <Button
+            variant="secondary"
+            leftIcon={<RotateSvg />}
+            onClick={rotateHandler}
+          >
+            <span>Yatay Göster</span>
           </Button>
-          <Button variant="secondary" leftIcon={<ArrowUpSvg />}>
-            <span className="">Tam Ekran</span>
+          <Button
+            variant="secondary"
+            leftIcon={<FullScreenSvg />}
+            onClick={modalSizeHanlder}
+          >
+            <span>Tam Ekran</span>
           </Button>
+          {/* <Button variant="secondary" onClick={handleZoomIn}>
+            <span>🔍 Zoom In</span>
+          </Button>
+          <Button variant="secondary" onClick={handleZoomOut}>
+            <span>🔎 Zoom Out</span>
+          </Button> */}
         </div>
       </div>
 
       <Tree
+        key={zoomLevel} // Changing the key forces the Tree to re-render when zoom changes.
         data={orgChart}
         translate={translate}
         nodeSize={nodeSize}
         renderCustomNodeElement={(rd3tProps) =>
           renderForeignObjectNode({ ...rd3tProps, foreignObjectProps })
         }
-        orientation="vertical"
-        // pathFunc={"step"}
-        pathFunc={generateElbowPath}
+        orientation={orientation}
+        pathFunc={"step"}
+        zoom={zoomLevel}
         initialDepth={200}
+        
         pathClassFunc={() => "rd3t-link"}
       />
     </div>

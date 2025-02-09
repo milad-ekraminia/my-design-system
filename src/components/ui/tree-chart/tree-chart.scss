@@ -9,7 +9,7 @@
   &-header {
     width: 100%;
     @include flex-center(space-between, center);
-    padding: var(--spacing-2xl) var(--spacing-xl);
+    padding: var(--spacing-xl) var(--spacing-xl);
     background-color: var(--bg-primary);
     border-top-left-radius: var(--radius-xl);
     border-top-right-radius: var(--radius-xl);
@@ -25,6 +25,7 @@
       width: 100%;
       @include flex-center(flex-end, center);
       gap: var(--spacing-xl);
+      margin-right: var(--spacing-5xl);
     }
   }
 

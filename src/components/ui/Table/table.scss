@@ -189,6 +189,9 @@
       border-bottom: 1px solid var(--border-secondary);
       cursor: pointer;
       background: none;
+      &-disabled {
+        opacity: 0.2;
+      }
       &:last-child {
         border: none;
       }

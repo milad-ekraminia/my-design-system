@@ -1,5 +1,5 @@
 import React from "react";
-import "./input.scss";
+import "./textarea.scss";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -7,7 +7,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   placeholder?: string;
 }
 
-export const Input: React.FC<InputProps> = ({
+export const TextArea: React.FC<InputProps> = ({
   label,
   error,
   placeholder,

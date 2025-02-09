@@ -18,8 +18,10 @@ import {
   outageOperationColumns,
   outageOperationData,
 } from "@/helpers/data/outage";
-
-export const Operations = () => {
+interface OperationsProps {
+  selectedRows?: number[];
+}
+export const Operations = ({ selectedRows = [] }: OperationsProps) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);

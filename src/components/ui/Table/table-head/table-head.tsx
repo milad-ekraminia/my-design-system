@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import { flexRender, HeaderGroup } from "@tanstack/react-table";
 import { Checkbox } from "@/components/ui/check-box/check-box";
 import { FilterSvg } from "@/assets/icons/filter-svg";
@@ -10,14 +10,21 @@ import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-
 interface IHeaderProps {
   // type will be set after recieving api form
   headerGroups: HeaderGroup<any>[];
+  data: any;
+  selectRowsHandler?: (id: number, isAll?: boolean) => void;
+  hasCheckbox: boolean;
+  selectedRows?: number[];
 }
 
-const TableHeaderMemo = ({ headerGroups }: IHeaderProps) => {
-  const [isChecked, setIsChecked] = useState(false);
+const TableHeaderMemo = ({
+  headerGroups,
+  selectRowsHandler,
+  hasCheckbox,
+  selectedRows,
+  data,
+}: IHeaderProps) => {
   const thRef = useRef<HTMLTableCellElement>(null);
-  const handleCheckboxChange = (checked: boolean) => {
-    setIsChecked(checked);
-  };
+
   const selectOptions = [
     {
       displayName: "Eşittir",
@@ -66,14 +73,34 @@ const TableHeaderMemo = ({ headerGroups }: IHeaderProps) => {
       <Input placeholder="Değeri Gir" />
     </div>
   );
+  const checkCategoryStatus = () => {
+    const total = data.length;
+    const activeCount = selectedRows?.length;
 
+    if (activeCount === total) return "active";
+    if (activeCount === 0) return "deactive";
+    return "semi";
+  };
   return (
     <thead className="table-head" data-testid="header">
       {headerGroups.map((headerGroup) => (
         <tr key={headerGroup.id} className="table-head__row">
-          <td>
-            <Checkbox checked={isChecked} onChange={handleCheckboxChange} />
-          </td>
+          {hasCheckbox ? (
+            <td>
+              <Checkbox
+                onChange={() => {
+                  if (hasCheckbox && selectRowsHandler) {
+                    selectRowsHandler(-1, true);
+                  }
+                }}
+                checked={
+                  checkCategoryStatus() == "active" ||
+                  checkCategoryStatus() == "semi"
+                }
+                status={checkCategoryStatus()}
+              />
+            </td>
+          ) : null}
           {headerGroup.headers.map((header) => {
             return (
               <th

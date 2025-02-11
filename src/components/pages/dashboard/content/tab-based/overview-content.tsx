@@ -1,5 +1,5 @@
 import DashboardCards from "../dashboard-cards";
-import DashboardMap from "../dashboard-map";
+import DashboardMap from "../../map-graph/dashboard-map";
 import DashboardSubCards from "../dashboard-sub-cards";
 
 const OverviewContent = () => {

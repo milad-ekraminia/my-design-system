@@ -1,3 +1,5 @@
+@use "/src/assets/styles/mixins" as *;
+
 .chart-wrapper {
   width: 100%;
 }
@@ -103,6 +105,27 @@
       font-size: var(--font-size-text-sm);
       font-weight: 600;
       line-height: var(--line-height-text-sm);
+    }
+  }
+}
+
+.map-graph-custom-legend {
+  width: 100%;
+  @include flex-center(flex-start, center);
+  gap: 18px;
+  //TODO: CHECK THIS CLASS
+  margin-top: auto;
+  li {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    .legend-point {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-full);
+    }
+    p {
+      
     }
   }
 }

@@ -4,7 +4,7 @@ import {
   outagesCountMockaData,
 } from "@/helpers/data/dashboard";
 import DashboardTableHeader from "../dashboard-table-header";
-import DashboardMap from "../dashboard-map";
+import DashboardMap from "../../map-graph/dashboard-map";
 
 const OutagesContent = () => {
   return (

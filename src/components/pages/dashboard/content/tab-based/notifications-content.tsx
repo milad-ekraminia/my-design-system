@@ -3,7 +3,7 @@ import {
   notificationCountMockaData,
 } from "@/helpers/data/dashboard";
 import DashboardTableHeader from "../dashboard-table-header";
-import DashboardMap from "../dashboard-map";
+import DashboardMap from "../../map-graph/dashboard-map";
 import Table from "@/components/ui/Table/table";
 
 const NotificationsContent = () => {

@@ -1,6 +1,6 @@
 import TreeMap from "@/components/ui/charts/tree-map";
 import SideChartContainer from "../side-chart-container";
-import SelectInput from "@/components/ui/select-input/select-input";
+import SelectInput from "@/components/ui/input/select-input/select-input";
 import PieChart from "@/components/ui/charts/pie-chart";
 import PieChartCustomLegend from "@/components/ui/charts/custom-legends/pie-chart-custom-legend";
 

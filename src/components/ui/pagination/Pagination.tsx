@@ -1,7 +1,7 @@
 import { memo } from "react";
 import "./pagination.scss";
 import { Button } from "@/components/ui/button/button";
-import SelectInput from "@/components/ui/select-input/select-input";
+import SelectInput from "@/components/ui/input/select-input/select-input";
 import { getClassNames } from "@/helpers/get-class-names";
 import { ArrowRightSvg } from "@/assets/icons/arrow-right-svg";
 import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";

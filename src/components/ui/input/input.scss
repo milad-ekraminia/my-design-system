@@ -62,25 +62,6 @@
         @include flex-center(center, center);
       }
     }
-    .textarea {
-      width: 100%;
-      font-size: 1rem;
-      @include flex-center(flex-start, flex-start);
-      padding: var(--spacing-lg) 14px var(--spacing-4xl) 14px;
-      gap: var(--spacing-md);
-      flex: 1 0 0;
-      align-self: stretch;
-      resize: none;
-      border: 1px solid var(--border-primary);
-      border-radius: var(--radius-md);
-      &:focus {
-        outline: none;
-      }
-    }
-    .textarea-error {
-      border-color: red;
-    }
-
     .input-error-message {
       color: #dc3545;
       font-size: var(--font-size-text-sm);

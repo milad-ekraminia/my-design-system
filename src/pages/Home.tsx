@@ -12,7 +12,7 @@ import "./home.scss";
 import Card from "@/components/ui/card/card";
 import { Input } from "@/components/ui/input/Input";
 import Drawer from "@/components/ui/drawer/drawer";
-import SelectInput from "@/components/ui/select-input/select-input";
+import SelectInput from "@/components/ui/input/select-input/select-input";
 import Stepper from "@/components/ui/stepper/stepper";
 
 import Accordion from "@/components/ui/accordion/accordion";
@@ -21,10 +21,13 @@ import { DatabaseSvg } from "@/assets/icons/database-svg";
 import { StackedServersSvg } from "@/assets/icons/stacked-servers-svg";
 import { TasklistAnalyticsSvg } from "@/assets/icons/tasklist-analytics-svg";
 import { LineChartSvg } from "@/assets/icons/line-chart-svg";
-import { DropdownWrapperPortal } from "@/components/ui/portal-dropdown-wrapper/portal-dropdown-wrapper";
+import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
 import { SettingSvg } from "@/assets/icons/setting-svg";
 import { Button } from "@/components/ui/button/button";
 import { Checkbox } from "@/components/ui/check-box/check-box";
+import { CheckIconSvg } from "@/assets/icons/check-svg";
+import { TikSvg } from "@/assets/icons/tik-svg";
+import TreeChartModal from "@/components/ui/tree-chart/tree-chart-modal/tree-chart-modal";
 const Home = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -549,9 +552,12 @@ const Home = () => {
       ],
     },
   ];
+  const [treeChartModal, setTreeChartModal] = useState(false);
   return (
     <MainLayout title="Home">
       <h1>test</h1>
+      <CheckIconSvg />
+      <TikSvg />
       <CardsWrapper>
         <Card
           title="Aktif Bildirim Sayısı"
@@ -573,7 +579,7 @@ const Home = () => {
         />
       </CardsWrapper>
       <div className="test-classes">
-        <DropdownWrapperPortal
+        <PortalDropdownWrapper
           title="Listelenecek Sütunlar"
           toggleBtn={<Button leftIcon={<SettingSvg />} variant="secondary" />}
           closeButton={true}
@@ -586,13 +592,28 @@ const Home = () => {
           }
         >
           <div className="">heloooooo</div>
-        </DropdownWrapperPortal>
+        </PortalDropdownWrapper>
       </div>
       <div className="test-classes">
         <SelectInput
           label="Dropdown"
           setValue={() => {}}
           options={selectOptions}
+        />
+      </div>
+      <div className="test-classes">
+        <Button
+          variant="primary"
+          onClick={() => {
+            setTreeChartModal(true);
+          }}
+        >
+          tree chart
+        </Button>
+        <TreeChartModal
+          isOpen={treeChartModal}
+          setIsOpen={setTreeChartModal}
+          title="TCA423"
         />
       </div>
       <div

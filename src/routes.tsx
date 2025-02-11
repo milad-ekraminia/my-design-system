@@ -7,6 +7,7 @@ import Dashboard from "./pages/dashboard/Dashboard";
 import { Ayarlar } from "./pages/ayarlar/Ayarlar";
 import Home from "./pages/Home";
 import Harita from "./pages/harita/Harita";
+import TreePage from "./pages/tree/TreePage";
 
 const routes: RouteObject[] = [
   {
@@ -40,6 +41,10 @@ const routes: RouteObject[] = [
   {
     path: "/home",
     element: <Home />,
+  },
+  {
+    path: "/tree",
+    element: <TreePage />,
   },
 ];
 

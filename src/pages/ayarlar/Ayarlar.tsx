@@ -1,8 +1,8 @@
 import MainLayout from "@/components/layouts/page-layout/main-layout";
-import { AyarLarCards } from "@/components/pages/ayarlar/ayarlar-cards";
-import { AyarlarRolesTable } from "@/components/pages/ayarlar/ayarlar-roles-table";
-import { AyarlarUsersTable } from "@/components/pages/ayarlar/ayarlar-users-table";
-import { SmsSection } from "@/components/pages/ayarlar/sms-section";
+import { SettingsCards } from "@/components/pages/settings/settings-cards";
+import { SettingsRolesTable } from "@/components/pages/settings/settings-roles-table";
+import { SettingsUsersTable } from "@/components/pages/settings/settings-users-table";
+import { SmsSection } from "@/components/pages/settings/sms-section";
 import { useState } from "react";
 
 export const Ayarlar = () => {
@@ -12,9 +12,9 @@ export const Ayarlar = () => {
   };
   return (
     <MainLayout title="Ayarlar" hasNotification={false}>
-      <div className="ayarlar-container">
+      <div className="settings-container">
         {!activeSection && (
-          <AyarLarCards
+          <SettingsCards
             handleSectionClick={(section: string) =>
               handleSectionClick(section)
             }
@@ -24,10 +24,10 @@ export const Ayarlar = () => {
           <SmsSection handlebackClick={handleSectionClick} />
         )}
         {activeSection == "users-table" && (
-          <AyarlarUsersTable handlebackClick={handleSectionClick} />
+          <SettingsUsersTable handlebackClick={handleSectionClick} />
         )}
         {activeSection == "roles-table" && (
-          <AyarlarRolesTable handlebackClick={handleSectionClick} />
+          <SettingsRolesTable handlebackClick={handleSectionClick} />
         )}
       </div>
     </MainLayout>

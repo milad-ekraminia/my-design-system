@@ -3,10 +3,10 @@ import { flexRender, HeaderGroup } from "@tanstack/react-table";
 import { Checkbox } from "@/components/ui/check-box/check-box";
 import { FilterSvg } from "@/assets/icons/filter-svg";
 import { SortSvg } from "@/assets/icons/sort-svg";
-import SelectInput from "@/components/ui/select-input/select-input";
+import SelectInput from "@/components/ui/input/select-input/select-input";
 import { Input } from "@/components/ui/input/Input";
 import { Button } from "@/components/ui/button/button";
-import { PortalDropdownWrapper } from "@/components/ui/portal-dropdown-wrapper/portal-dropdown-wrapper";
+import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
 interface IHeaderProps {
   // type will be set after recieving api form
   headerGroups: HeaderGroup<any>[];

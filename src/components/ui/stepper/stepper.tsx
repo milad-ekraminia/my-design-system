@@ -5,24 +5,23 @@ import { getClassNames } from "@/helpers/get-class-names";
 interface StepperProps {
   steps: { icon: React.ReactNode; label: string }[];
   activeStep?: number;
-  kesintiNumber: number | null;
+  outageNumber: number | null;
   onClick: (index: number) => void;
 }
 
 const Stepper: React.FC<StepperProps> = ({
   steps,
   activeStep = -1,
-  kesintiNumber,
+  outageNumber,
   onClick,
 }) => {
-  
   return (
     <div className="stepper-wrapper">
       <div
         className={getClassNames("stepper-container", [
           [activeStep > -1, "active"],
-          [kesintiNumber !== null && activeStep == -1, "completed"],
-          [kesintiNumber == null && activeStep < 0, "inactive"],
+          [outageNumber !== null && activeStep == -1, "completed"],
+          [outageNumber == null && activeStep < 0, "inactive"],
         ])}
       >
         {steps.map((step, index) => (
@@ -30,7 +29,7 @@ const Stepper: React.FC<StepperProps> = ({
             className="step"
             key={step.label}
             onClick={() => onClick(index)}
-            disabled={kesintiNumber == null && activeStep < 0}
+            disabled={outageNumber == null && activeStep < 0}
           >
             <div className=""></div>
             <div
@@ -57,7 +56,7 @@ const Stepper: React.FC<StepperProps> = ({
       </div>
       <span
         className={getClassNames("instruction", [
-          [kesintiNumber == null && activeStep < 0, "inactive"],
+          [outageNumber == null && activeStep < 0, "inactive"],
         ])}
       >
         Lütfen sol taraftan bir kesinti seçiniz.

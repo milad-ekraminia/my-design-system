@@ -15,13 +15,19 @@ import {
   outageOperationColumns,
   outageOperationData,
 } from "@/helpers/data/outage";
+import { DrawerForms } from "./drawer-forms";
 interface OperationsProps {
   selectedRows?: number[];
 }
 export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [tableDrawer, setTableDrawer] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
+  const [drawerValues, setDrawerValues] = useState({
+    title: "",
+    type: "",
+  });
   const [modalValues, setModalValues] = useState({
     title: "",
     description: "",
@@ -61,7 +67,11 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
   };
   const content = (
     <div className="menu-container">
-      <AssignToInterruption />
+      <AssignToInterruption
+        setDrawerValues={setDrawerValues}
+        setIsDrawerOpen={setIsDrawerOpen}
+        isDrawerOpen={isDrawerOpen}
+      />
       <OutageTree selectedRows={selectedRows} />
       <CreateLevel
         selectedRows={selectedRows}
@@ -167,6 +177,13 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         isOpen={tableDrawer}
         data={outageOperationData}
         columns={outageOperationColumns}
+      />
+      <DrawerForms
+        drawerValues={drawerValues}
+        onClose={() => {
+          setIsDrawerOpen(false);
+        }}
+        isOpen={isDrawerOpen}
       />
     </>
   );

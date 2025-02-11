@@ -3,16 +3,23 @@ import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
 import { NoPowerSvg } from "@/assets/icons/no-power-svg";
 import { useState } from "react";
-import { DrawerForms } from "../drawer-forms";
-
-const AssignToInterruption = () => {
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+interface AssignToInterruptionProps {
+  setIsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setDrawerValues: React.Dispatch<
+    React.SetStateAction<{
+      title: string;
+      type: string;
+    }>
+  >;
+  isDrawerOpen: boolean;
+}
+const AssignToInterruption = ({
+  setDrawerValues,
+  setIsDrawerOpen,
+  isDrawerOpen,
+}: AssignToInterruptionProps) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(true);
 
-  const [drawerValues, setDrawerValues] = useState({
-    title: "",
-    type: "",
-  });
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen);
   };
@@ -35,48 +42,39 @@ const AssignToInterruption = () => {
     }
   };
   return (
-    <>
-      <button className="menu-item" onClick={toggleDropdown}>
-        <div className={`menu-item-text ${isDropdownOpen ? "active" : ""}`}>
-          <div className="menu-item-text-title">
-            <NoPowerSvg />
-            <span>Kesintiye Ata</span>
-          </div>
-          <span className={`icon ${isDropdownOpen ? "open" : ""}`}>
-            <ChevronDownSvg />
-          </span>
+    <button className="menu-item" onClick={toggleDropdown}>
+      <div className={`menu-item-text ${isDropdownOpen ? "active" : ""}`}>
+        <div className="menu-item-text-title">
+          <NoPowerSvg />
+          <span>Kesintiye Ata</span>
         </div>
-        {isDropdownOpen && (
-          <div className="dropdown">
-            <button
-              className="dropdown-item"
-              onClick={() => {
-                optionsHandler("Plansız");
-              }}
-            >
-              <MinusCalenderSvg />
-              <span>Plansız Kesinti Oluştur</span>
-            </button>
-            <button
-              className="dropdown-item "
-              onClick={() => {
-                optionsHandler("Planlı");
-              }}
-            >
-              <AddCalenderSvg stroke="#475467" />
-              <span>Planlı Kesinti Oluştur</span>
-            </button>
-          </div>
-        )}
-      </button>
-      <DrawerForms
-        drawerValues={drawerValues}
-        onClose={() => {
-          setIsDrawerOpen(false);
-        }}
-        isOpen={isDrawerOpen}
-      />
-    </>
+        <span className={`icon ${isDropdownOpen ? "open" : ""}`}>
+          <ChevronDownSvg />
+        </span>
+      </div>
+      {isDropdownOpen && (
+        <div className="dropdown">
+          <button
+            className="dropdown-item"
+            onClick={() => {
+              optionsHandler("Plansız");
+            }}
+          >
+            <MinusCalenderSvg />
+            <span>Plansız Kesinti Oluştur</span>
+          </button>
+          <button
+            className="dropdown-item "
+            onClick={() => {
+              optionsHandler("Planlı");
+            }}
+          >
+            <AddCalenderSvg stroke="#475467" />
+            <span>Planlı Kesinti Oluştur</span>
+          </button>
+        </div>
+      )}
+    </button>
   );
 };
 

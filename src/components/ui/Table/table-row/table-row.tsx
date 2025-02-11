@@ -48,7 +48,6 @@ const TableRowMemo = <T,>({
   }, [rowIndex]);
   const isChecked = selectedRows.includes(Number(row?.original?.id));
 
-  console.log("🚀 ~ virtualRow:", row);
   return (
     <tr
       data-index={rowIndex}

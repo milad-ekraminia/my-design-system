@@ -36,7 +36,6 @@ const TableHeaderMemo = ({
   const onFilterChange = (id: number, value: number | string) => {
     console.log(id, value);
   };
-  console.log("🚀 ~ onFilterChange ~ headerGroups:", headerGroups);
   return (
     <thead className="table-head" data-testid="header">
       {headerGroups.map((headerGroup) => (

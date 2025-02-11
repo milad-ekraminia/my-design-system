@@ -167,7 +167,6 @@ export const NotificationOperations = ({
         }}
       >
         <div className="menu-item-text">
-          {" "}
           <div className="menu-item-text-title">
             <FolderCloseSvg />
             <span> Bildirimi İptal Et</span>
@@ -229,7 +228,6 @@ export const NotificationOperations = ({
         data={outageOperationData}
         columns={outageOperationColumns}
       />
-      {/* <TreeChartModal isOpen={treeChartModal} setIsOpen={setTreeChartModal} /> */}
  
     </>
   );

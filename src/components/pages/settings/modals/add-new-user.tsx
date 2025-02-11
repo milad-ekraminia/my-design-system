@@ -47,7 +47,6 @@ export const AddNewUser = () => {
     },
   ];
   const addRegionHandler = () => {
-    console.log(values);
     if (values.region < 0 || values.regionChildren < 0) return;
     setChosenRegionList([
       ...chosenRegionList,
@@ -55,12 +54,10 @@ export const AddNewUser = () => {
     ]);
   };
   const removeChosenRegion = (index: number) => {
-    console.log(index);
     const newList = [...chosenRegionList];
     newList.splice(index, 1);
     setChosenRegionList(newList);
   };
-  console.log(chosenRegionList);
   return (
     <div className="add-new-user-wrapper">
       <div className="add-new-user-wrapper__form">

@@ -101,7 +101,6 @@ const Table = <T,>({
               data?.length > 0 &&
               rowVirtualizer.getVirtualItems().map((virtualRow) => {
                 const row = rows[virtualRow.index];
-                console.log("🚀 ~ rowIndex:", row);
 
                 return (
                   <React.Fragment key={row.index}>

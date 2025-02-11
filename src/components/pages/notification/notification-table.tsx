@@ -1,11 +1,9 @@
 import Table from "@/components/ui/Table/table";
-import {
-  notificationColumns,
-  notificationData,
-} from "@/helpers/data/notification";
+
 import NotificationTableHeader from "./table-header/notification-table-header";
 import { useState } from "react";
 import './notification.scss'
+import { notificationColumns, notificationData } from "@/helpers/data/notification";
 const NotificationTable = () => {
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
 

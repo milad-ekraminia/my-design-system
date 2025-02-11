@@ -13,7 +13,9 @@
   &-expanded {
     width: 50vw;
   }
-
+  &-full {
+    width: 100vw;
+  }
   .sideBar-modal-content {
     background-color: white;
     border-radius: var(--radius-md) 0 0 var(--radius-md);
@@ -55,7 +57,6 @@
       width: 100%;
       padding: var(--spacing-3xl);
       @include flex-center(space-around, center);
-
       gap: var(--spacing-xl);
       button {
         width: 50%;

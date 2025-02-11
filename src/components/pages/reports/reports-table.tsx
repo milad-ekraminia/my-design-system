@@ -44,11 +44,6 @@ export const ReportsTable = () => {
       <Table
         data={reportsData}
         columns={reportsColumns}
-        rowBgColor="bg-light"
-        headerBgColor="bg-dark"
-        headerTextColor="text-white"
-        hideHeader={false}
-        openmasterdetail={false}
         isLoading={false}
         renderLoading={() => <div>Loading...</div>}
         maxHeight="400px"

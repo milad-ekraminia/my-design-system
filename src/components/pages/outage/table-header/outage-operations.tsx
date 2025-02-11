@@ -10,10 +10,7 @@ import { ListSvg } from "@/assets/icons/list-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
 import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
-import {
-  outageOperationColumns,
-  outageOperationData,
-} from "@/helpers/data/outage";
+
 import { DrawerForms } from "./drawer-forms";
 import { DrawerTable } from "./drawer-table";
 import { getClassNames } from "@/helpers/get-class-names";
@@ -21,6 +18,10 @@ import { NetworkSvg } from "@/assets/icons/network-svg";
 import { FolderCheckMarkSvg } from "@/assets/icons/folder-check-mark-svg";
 import Drawer from "@/components/ui/drawer/drawer";
 import TreeChart from "@/components/ui/tree-chart/tree-chart";
+import {
+  outageOperationColumns,
+  outageOperationData,
+} from "@/helpers/data/outage";
 interface OperationsProps {
   selectedRows?: number[];
 }
@@ -30,9 +31,9 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [tableDrawer, setTableDrawer] = useState(false);
   const [treeChartModal, setTreeChartModal] = useState(false);
-  const [modalSize, setModalSize] = useState<"lg" | "full" | "sm" | "md">("lg");
+  const [modalSize, setModalSize] = useState<"" | "full">("");
   const modalSizeHanlder = () => {
-    setModalSize(modalSize === "lg" ? "full" : "lg");
+    setModalSize(modalSize == "" ? "full" : "");
   };
   const closeDrawer = () => {
     setTreeChartModal(false);
@@ -274,7 +275,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         isOpen={treeChartModal}
         onClose={closeDrawer}
         hasFooter={false}
-        isFull={modalSize == "full" ? true : false}
+        isFull={modalSize}
       >
         <TreeChart
           title="Tek Hat Gösterimi"

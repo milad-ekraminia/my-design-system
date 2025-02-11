@@ -14,10 +14,8 @@ import { NotificationModal } from "@/components/ui/notification-modal/notificati
 import { DrawerForms } from "./drawer-forms";
 import "./operations.scss";
 import { DrawerTable } from "./drawer-table";
-import {
-  outageOperationColumns,
-  outageOperationData,
-} from "@/helpers/data/outage";
+import { outageOperationColumns, outageOperationData } from "@/helpers/data/outage";
+
 interface OperationsProps {
   selectedRows?: number[];
 }

@@ -1,8 +1,8 @@
 import Table from "@/components/ui/Table/table";
-import { outageColumns, outageData } from "@/helpers/data/outage";
 import OutageTableHeader from "./table-header/outage-table-header";
 import { useState } from "react";
 import "./outage.scss";
+import { outageColumns, outageData } from "@/helpers/data/outage";
 const OutageTable = () => {
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
 

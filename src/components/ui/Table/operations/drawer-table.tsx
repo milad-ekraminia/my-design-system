@@ -13,25 +13,17 @@ interface DrawerProps {
 export const DrawerTable = ({
   data,
   columns,
-  title,
   isOpen,
   onClose,
 }: DrawerProps) => {
   return (
     <Drawer isOpen={isOpen} onClose={onClose} title="Kesintiye Ata">
       <Table
-        title={title}
         data={data}
         columns={columns}
-        rowBgColor="bg-light"
-        headerBgColor="bg-dark"
-        headerTextColor="text-white"
-        hideHeader={false}
-        openmasterdetail={false}
         isLoading={false}
         renderLoading={() => <div>Loading...</div>}
         maxHeight="400px"
-        showButtons={false}
       />
     </Drawer>
   );

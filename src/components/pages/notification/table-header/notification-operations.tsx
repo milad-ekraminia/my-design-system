@@ -9,10 +9,7 @@ import { ListSvg } from "@/assets/icons/list-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
 import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
-import {
-  outageOperationColumns,
-  outageOperationData,
-} from "@/helpers/data/outage";
+
 
 import Drawer from "@/components/ui/drawer/drawer";
 import TreeChart from "@/components/ui/tree-chart/tree-chart";
@@ -20,6 +17,7 @@ import { DrawerForms } from "./drawer-forms";
 import { DrawerTable } from "./drawer-table";
 import { CursurSwipeRightSvg } from "@/assets/icons/cursur-swipe-right-svg";
 import { getClassNames } from "@/helpers/get-class-names";
+import { outageOperationColumns, outageOperationData } from "@/helpers/data/outage";
 
 interface OperationsProps {
   selectedRows?: number[];

@@ -242,12 +242,12 @@ const TreeChart = ({ title, modalSizeHanlder }: TreeChartProps) => {
           >
             <span>Tam Ekran</span>
           </Button>
-          <Button variant="secondary" onClick={handleZoomIn}>
+          {/* <Button variant="secondary" onClick={handleZoomIn}>
             <span>🔍 Zoom In</span>
           </Button>
           <Button variant="secondary" onClick={handleZoomOut}>
             <span>🔎 Zoom Out</span>
-          </Button>
+          </Button> */}
         </div>
       </div>
 

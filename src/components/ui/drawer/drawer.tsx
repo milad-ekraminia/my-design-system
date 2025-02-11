@@ -10,7 +10,7 @@ interface DrawerProps {
   children: React.ReactNode;
   title?: string;
   hasFooter?: boolean;
-  isFull?: boolean;
+  isFull?: "full" | "";
   onSubmit?: () => void;
 }
 
@@ -20,7 +20,7 @@ const Drawer: React.FC<DrawerProps> = ({
   children,
   title,
   hasFooter = true,
-  isFull = false,
+  isFull = "",
   onSubmit = () => {},
 }) => {
   // if (!isOpen) return null;
@@ -30,11 +30,10 @@ const Drawer: React.FC<DrawerProps> = ({
       <div
         className={getClassNames("sideBar-modal-overlay", [
           [isOpen, "expanded"],
+          [isFull == "full", "full"],
         ])}
       >
-        <div
-          className={getClassNames("sideBar-modal-content", [[isFull, "full"]])}
-        >
+        <div className="sideBar-modal-content">
           {title ? (
             <div className="sideBar-modal-content-header">
               <span className="sideBar-modal-content-header__title">

@@ -190,28 +190,38 @@ const TreeChart = ({ title, modalSizeHanlder }: TreeChartProps) => {
     y: -80,
   };
 
-  // Add arrow marker definitions to the SVG.
+  // Use a MutationObserver to wait for the SVG to be rendered and then inject the marker
   useEffect(() => {
     if (containerRef.current) {
-      const svg = containerRef.current.querySelector("svg");
-      if (!svg) return;
-
-      // Only add the marker if it doesn't exist.
-      if (!svg.querySelector("defs")) {
-        const defs = document.createElementNS(
-          "http://www.w3.org/2000/svg",
-          "defs"
-        );
-        defs.innerHTML = `
-          <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5"
-            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#98a2b3"/>
-          </marker>
-        `;
-        svg.prepend(defs);
-      }
+      const observer = new MutationObserver(() => {
+        const svg = containerRef.current?.querySelector("svg");
+        if (svg) {
+          let defs = svg.querySelector("defs");
+          if (!defs) {
+            defs = document.createElementNS(
+              "http://www.w3.org/2000/svg",
+              "defs"
+            );
+            svg.prepend(defs);
+          }
+          if (!svg.querySelector("#arrow")) {
+            defs.innerHTML += `
+              <marker id="arrow" viewBox="0 0 10 10" refX="12" refY="5"
+                markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+                <path d="M0 0 L10 5 L0 10 Z" fill="#98a2b3" />
+              </marker>
+            `;
+          }
+          observer.disconnect();
+        }
+      });
+      observer.observe(containerRef.current, {
+        childList: true,
+        subtree: true,
+      });
+      return () => observer.disconnect();
     }
-  }, [containerRef]);
+  }, [containerRef, orientation, zoomLevel]);
 
   const rotateHandler = () => {
     setOrientation((prev) => (prev === "vertical" ? "horizontal" : "vertical"));
@@ -242,17 +252,11 @@ const TreeChart = ({ title, modalSizeHanlder }: TreeChartProps) => {
           >
             <span>Tam Ekran</span>
           </Button>
-          {/* <Button variant="secondary" onClick={handleZoomIn}>
-            <span>🔍 Zoom In</span>
-          </Button>
-          <Button variant="secondary" onClick={handleZoomOut}>
-            <span>🔎 Zoom Out</span>
-          </Button> */}
         </div>
       </div>
 
       <Tree
-        key={zoomLevel} // Changing the key forces the Tree to re-render when zoom changes.
+        key={zoomLevel} // Forces re-render when zoom changes
         data={orgChart}
         translate={translate}
         nodeSize={nodeSize}
@@ -263,8 +267,7 @@ const TreeChart = ({ title, modalSizeHanlder }: TreeChartProps) => {
         pathFunc={"step"}
         zoom={zoomLevel}
         initialDepth={200}
-        
-        pathClassFunc={() => "rd3t-link"}
+        pathClassFunc={() => "rd3t-link"} // Your SCSS should define marker-end: url("#arrow")
       />
     </div>
   );

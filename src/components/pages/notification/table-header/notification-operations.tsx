@@ -10,9 +10,6 @@ import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
 import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
 
-
-import Drawer from "@/components/ui/drawer/drawer";
-import TreeChart from "@/components/ui/tree-chart/tree-chart";
 import { DrawerForms } from "./drawer-forms";
 import { DrawerTable } from "./drawer-table";
 import { CursurSwipeRightSvg } from "@/assets/icons/cursur-swipe-right-svg";
@@ -29,14 +26,7 @@ export const NotificationOperations = ({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [tableDrawer, setTableDrawer] = useState(false);
-  const [treeChartModal, setTreeChartModal] = useState(false);
-  const [modalSize, setModalSize] = useState<"lg" | "full" | "sm" | "md">("lg");
-  const modalSizeHanlder = () => {
-    setModalSize(modalSize === "lg" ? "full" : "lg");
-  };
-  const closeDrawer = () => {
-    setTreeChartModal(false);
-  };
+
   const IsMultiple = selectedRows.length > 1;
   const [modalValues, setModalValues] = useState({
     title: "",
@@ -91,13 +81,7 @@ export const NotificationOperations = ({
           description: "modal desc",
         });
         break;
-      case "tree":
-        setTreeChartModal(!treeChartModal);
-        setModalValues({
-          title: "modal title",
-          description: "modal desc",
-        });
-        break;
+   
     }
   };
   const content = (
@@ -155,7 +139,7 @@ export const NotificationOperations = ({
       <button
         className="menu-item"
         onClick={() => {
-          optionsHandler("tree");
+          optionsHandler("map");
         }}
       >
         <div className="menu-item-text">
@@ -246,17 +230,7 @@ export const NotificationOperations = ({
         columns={outageOperationColumns}
       />
       {/* <TreeChartModal isOpen={treeChartModal} setIsOpen={setTreeChartModal} /> */}
-      <Drawer
-        isOpen={treeChartModal}
-        onClose={closeDrawer}
-        hasFooter={false}
-        isFull={modalSize == "full" ? true : false}
-      >
-        <TreeChart
-          title="Tek Hat Gösterimi"
-          modalSizeHanlder={modalSizeHanlder}
-        />
-      </Drawer>
+ 
     </>
   );
 };

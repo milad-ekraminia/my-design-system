@@ -28,14 +28,14 @@
       margin-right: var(--spacing-5xl);
     }
   }
-
-  .rd3t-link {
-    stroke: #98a2b3;
-    stroke-width: 2px;
-    fill: none;
-    marker-end: url(#arrow);
-  }
 }
+.rd3t-link {
+  stroke: #98a2b3;
+  stroke-width: 2px;
+  fill: none;
+  marker-end: url("#arrow");
+}
+
 
 .node-box {
   display: inline-flex;

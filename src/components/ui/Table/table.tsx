@@ -79,6 +79,7 @@ const Table = <T,>({
             hasCheckbox={hasCheckbox}
             selectedRows={selectedRows}
             data={data}
+            hasRadio={hasRadio}
           />
           <tbody
             className="table-body"

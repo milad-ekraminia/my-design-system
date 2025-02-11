@@ -110,6 +110,13 @@ export const outageColumns = [
     accessorKey: "outageNumber",
     flex: "unset",
     size: 150,
+    sortType: "numeric", // Sort behavior
+    // filterComponent: (onFilterChange: (value: string) => void) => (
+    //   <Input
+    //     placeholder="Numara Girin"
+    //     onChange={(e) => onFilterChange(e.target.value)}
+    //   />
+    // ),
   },
   {
     header: "Durum Statü",
@@ -136,6 +143,59 @@ export const outageColumns = [
   { header: "Arıza Tipi", accessorKey: "faultType", flex: "unset" },
   { header: "Tesisat No", accessorKey: "installationNo" },
 ];
+// export const outageColumns = [
+//   {
+//     header: "Kesinti Numarası",
+//     accessorKey: "outageNumber",
+//     flex: "unset",
+//     size: 150,
+//     sortType: "numeric", // Sort behavior
+//     filterComponent: (onFilterChange: (value: string) => void) => (
+//       <Input
+//         placeholder="Numara Girin"
+//         onChange={(e) => onFilterChange(e.target.value)}
+//       />
+//     ),
+//   },
+//   {
+//     header: "Kesinti Başlangıç Zamanı",
+//     accessorKey: "outageStartTime",
+//     flex: "unset",
+//     size: 250,
+//     sortType: "datetime",
+//     filterComponent: (onFilterChange: (value: string) => void) => (
+//       <div className="filter-container">
+//         <Input
+//           type="date"
+//           placeholder="Başlangıç"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//         <Input
+//           type="date"
+//           placeholder="Bitiş"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Arıza Tipi",
+//     accessorKey: "faultType",
+//     flex: "unset",
+//     size: 200,
+//     sortType: "alphabetical",
+//     filterComponent: (onFilterChange: (value: number) => void) => (
+//       <SelectInput
+//         placeholder="Seçiniz"
+//         options={[
+//           { id: 1, displayName: "Elektrik Kesintisi", value: 1 },
+//           { id: 2, displayName: "Su Kesintisi", value: 2 },
+//         ]}
+//         setValue={(value: number) => onFilterChange(value)}
+//       />
+//     ),
+//   },
+// ];
 
 export const outageOperationColumns = [
   {

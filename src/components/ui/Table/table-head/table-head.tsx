@@ -14,6 +14,7 @@ interface IHeaderProps {
   selectRowsHandler?: (id: number, isAll?: boolean) => void;
   hasCheckbox: boolean;
   selectedRows?: number[];
+  hasRadio: boolean;
 }
 
 const TableHeaderMemo = ({
@@ -22,6 +23,7 @@ const TableHeaderMemo = ({
   hasCheckbox,
   selectedRows,
   data,
+  hasRadio,
 }: IHeaderProps) => {
   const thRef = useRef<HTMLTableCellElement>(null);
 
@@ -101,6 +103,7 @@ const TableHeaderMemo = ({
               />
             </td>
           ) : null}
+          {hasRadio ? <td></td> : null}
           {headerGroup.headers.map((header) => {
             return (
               <th
@@ -144,3 +147,90 @@ const TableHeaderMemo = ({
 const TableHeader = React.memo(TableHeaderMemo);
 
 export default TableHeader;
+// todo fix this into upper code to get filter dropdowns dynamically
+// const TableHeaderMemo = ({
+//   headerGroups,
+//   selectRowsHandler,
+//   hasCheckbox,
+//   selectedRows,
+//   data,
+//   onFilterChange,
+//   onSortChange,
+// }: IHeaderProps) => {
+//   return (
+//     <thead className="table-head" data-testid="header">
+//       {headerGroups.map((headerGroup) => (
+//         <tr key={headerGroup.id} className="table-head__row">
+//           {hasCheckbox && (
+//             <td>
+//               <Checkbox
+//                 onChange={() => {
+//                   if (hasCheckbox && selectRowsHandler) {
+//                     selectRowsHandler(-1, true);
+//                   }
+//                 }}
+//                 checked={selectedRows?.length === data.length}
+//                 status={
+//                   selectedRows?.length === data.length ? "active" : "semi"
+//                 }
+//               />
+//             </td>
+//           )}
+//           {headerGroup.headers.map((header) => {
+//             const column = outageColumns.find(
+//               (col) => col.accessorKey === header.column.id
+//             );
+
+//             return (
+//               <th
+//                 key={header.id}
+//                 colSpan={header.colSpan}
+//                 style={{ width: header.getSize() }}
+//               >
+//                 {header.isPlaceholder ? null : (
+//                   <div>
+//                     {flexRender(
+//                       header.column.columnDef.header,
+//                       header.getContext()
+//                     )}
+//                   </div>
+//                 )}
+
+//                 {/* SORTING */}
+//                 {column?.sortType && (
+//                   <div
+//                     className="sort-icon"
+//                     onClick={() =>
+//                       onSortChange(header.column.id, column.sortType)
+//                     }
+//                   >
+//                     <SortSvg />
+//                   </div>
+//                 )}
+
+//                 {/* FILTER DROPDOWN */}
+//                 {column?.filterComponent && (
+//                   <PortalDropdownWrapper
+//                     toggleBtn={<FilterSvg />}
+//                     closeButton={false}
+//                     leftOffset={-170}
+//                     bottomButtons={
+//                       <div>
+//                         <Button variant="primary">Filtre</Button>
+//                         <Button variant="secondary">Sil</Button>
+//                       </div>
+//                     }
+//                   >
+//                     {column.filterComponent((value) =>
+//                       onFilterChange(header.column.id, value)
+//                     )}
+//                   </PortalDropdownWrapper>
+//                 )}
+//               </th>
+//             );
+//           })}
+//         </tr>
+//       ))}
+//     </thead>
+//   );
+// };

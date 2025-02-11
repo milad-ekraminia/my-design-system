@@ -1,4 +1,4 @@
-import "./raporlar-table.scss";
+import "./reports.scss";
 import { Button } from "@/components/ui/button/button";
 import DateInput from "@/components/ui/date-input/date-input";
 import SelectInput from "@/components/ui/input/select-input/select-input";

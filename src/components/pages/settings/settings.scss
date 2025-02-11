@@ -2,10 +2,10 @@
 .settings-container {
   grid-column: span 12;
   display: flex;
-  padding: var(--spacing-xl);
-  flex-direction: column;
   align-items: center;
+  flex-direction: column;
   gap: var(--spacing-3xl);
+  padding: var(--spacing-xl);
   flex: 1 0 0;
   align-self: stretch;
   border-radius: var(--radius-2xl);
@@ -14,10 +14,9 @@
   .cards-wrapper {
     .settings-top-cards-wrapper {
       .settings-card-item {
-        border-radius: var(--radius-xl);
+        @include border-style(var(--border-secondary), var(--radius-xl));
         @include flex-center(center, flex-start);
         flex-direction: column;
-        border: 1px solid var(--border-secondary);
         background-color: var(--bg-primary);
         box-shadow: 0px 1px 2px 0px var(--shadow-xs);
         width: 100%;
@@ -30,18 +29,10 @@
           flex-direction: column;
           border-bottom: 1px solid var(--border-secondary);
           .card-title {
-            color: var(--text-primary-900);
-            font-size: var(--font-size-display-xs);
-            font-style: normal;
-            font-weight: 600;
-            line-height: var(--line-height-display-xs);
+            @include text-style(text-primary-900, display-xs, 600, display-xs);
           }
           .card-desscription {
-            color: var(--text-tertiary-600);
-            font-size: var(--font-size-text-sm);
-            font-style: normal;
-            font-weight: 500;
-            line-height: var(--line-height-text-sm);
+            @include text-style(text-tertiary-600, text-sm, 500, text-sm);
           }
         }
         .card-actions {
@@ -64,8 +55,7 @@
     .settings-card-item {
       width: 100%;
       @include flex-center(space-between, center);
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-secondary);
+      @include border-style(var(--border-secondary), var(--radius-xl));
       background: var(--bg-primary);
       box-shadow: 0px 1px 2px 0px var(---shadow-xs);
       padding: var(--spacing-3xl);
@@ -73,12 +63,8 @@
       align-self: stretch;
       .card-title {
         @include flex-center(flex-start, center);
+        @include text-style(text-secondary-700, display-xs, 500, display-xs);
         gap: var(--spacing-md);
-        color: var(--text-secondary-700);
-        font-size: var(--font-size-display-xs);
-        font-style: normal;
-        font-weight: 500;
-        line-height: var(--line-height-display-xs);
       }
       .card-actions {
         @include flex-center(flex-end, center);
@@ -101,8 +87,7 @@
       @include flex-center(flex-start, flex-start);
       flex-direction: column;
       height: 100%;
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-secondary);
+      @include border-style(var(--border-secondary), var(--radius-xl));
       background: var(--bg-primary);
       overflow: auto;
       .header {
@@ -115,11 +100,7 @@
           flex-direction: column;
           gap: var(--spacing-md);
           .description {
-            color: var(--text-tertiary-600);
-            font-size: var(--font-size-text-sm, 14px);
-            font-style: normal;
-            font-weight: 500;
-            line-height: var(--line-height-text-sm);
+            @include text-style(text-tertiary-600, text-sm, 500, text-sm);
           }
         }
         .actions {
@@ -153,16 +134,11 @@
         flex-direction: column;
         gap: var(--spacing-xl);
         height: 100%;
-
         overflow: auto;
         padding: var(--spacing-xl) var(--spacing-3xl) var(--spacing-xl)
           var(--spacing-xl);
         .title {
-          color: var(--text-secondary-700);
-          font-size: var(--font-size-text-sm);
-          font-style: normal;
-          font-weight: 500;
-          line-height: var(--line-height-text-sm);
+          @include text-style(text-secondary-700, text-sm, 500, text-sm);
         }
         .message-item {
           display: flex;
@@ -172,8 +148,7 @@
           align-items: flex-start;
           gap: var(--spacing-md, 8px);
           align-self: stretch;
-          border-radius: var(--radius-xl, 12px);
-          border: 1px solid var(--border-tertiary);
+          @include border-style(var(--border-tertiary), var(--radius-xl));
           background: var(--bg-secondary-alt);
           .message-text {
             text-align: start;
@@ -190,8 +165,7 @@
       @include flex-center(flex-start, flex-start);
       flex-direction: column;
       height: 100%;
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-secondary);
+      @include border-style(var(--border-secondary), var(--radius-xl));
       background: var(--bg-primary);
       .header {
         width: 100%;
@@ -201,11 +175,7 @@
         border-bottom: 1px solid var(--border-secondary);
 
         .title {
-          color: var(--primary-900);
-          font-size: var(--font-size-display-xs);
-          font-style: normal;
-          font-weight: 600;
-          line-height: var(--line-height-display-xs);
+          @include text-style(primary-900, display-xs, 600, display-xs);
         }
       }
 
@@ -295,6 +265,7 @@
       @include flex-center(flex-start, center);
       gap: var(--spacing-xs);
       button {
+        //TODO: change this
         background-color: unset;
         padding: var(--spacing-md);
         padding-left: 0;
@@ -348,9 +319,7 @@
           width: 100%;
           @include flex-center(space-between, center);
           flex-direction: column;
-
-          border-radius: var(--radius-md);
-          border: 1px solid var(--border-tertiary);
+          @include border-style(var(--border-tertiary), var(--radius-md));
           background: var(--bg-secondary-alt);
           padding: var(--spacing-lg);
           .item-header {
@@ -369,8 +338,7 @@
               .active-count {
                 @include flex-center(center, center);
                 gap: var(--spacing-xxs);
-                border-radius: var(--radius-full);
-                border: 1px solid #e4e7ec;
+                @include border-style(#e4e7ec, var(--radius-full));
                 background: #f9fafb;
                 padding: var(--spacing-xxs) var(--spacing-md);
                 color: #344054;
@@ -422,11 +390,12 @@
                 @include flex-center(space-between, flex-start);
                 padding: var(--spacing-md, 8px) var(--spacing-xl);
                 .title {
-                  color: var(--text-secondary-700);
-                  font-size: var(--font-size-text-sm);
-                  font-style: normal;
-                  font-weight: 400;
-                  line-height: var(--line-height-text-sm);
+                  @include text-style(
+                    text-secondary-700,
+                    text-sm,
+                    400,
+                    text-sm
+                  );
                 }
               }
             }
@@ -479,8 +448,7 @@
         line-height: var(--line-height-text-md);
       }
       .icon-wrapper {
-        border-radius: var(--radius-md, 8px);
-        border: 1px solid var(--button-secondary-border);
+        @include border-style(var(--button-secondary-border), var(--radius-md));
         background: var(--button-secondary-bg);
         box-shadow: 0px 0px 0px 1px var(--shadow-skeumorphic-inner-border) inset,
           0px -2px 0px 0px var(--shadow-skeumorphic-inner) inset,
@@ -500,12 +468,7 @@
   gap: var(--spacing-xl);
   .input-wrapper {
     .textarea {
-      color: var(--text-placeholder);
-
-      font-size: var(--font-size-text-md);
-      font-style: normal;
-      font-weight: 400;
-      line-height: var(--line-height-text-md);
+      @include text-style(text-placeholder, text-md, 400, text-md);
     }
   }
 }

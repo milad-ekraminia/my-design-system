@@ -316,13 +316,11 @@
   .instruction {
     display: none;
     &-inactive {
+      // TODO: MODIFICATION NEEDED HERE
+      @include text-style(secondary-700, text-sm, 500, text-sm);
+
       display: block;
-      color: var(--secondary-700);
       text-align: center;
-      font-size: var(--font-size-text-sm, 14px);
-      font-style: normal;
-      font-weight: 500;
-      line-height: var(--line-height-text-sm);
     }
   }
 }

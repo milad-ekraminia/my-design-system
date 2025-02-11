@@ -10,15 +10,16 @@
   flex: 1 0 0;
   align-self: stretch;
   background-color: var(--bg-secondary);
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--border-disabled-subtle);
+
+  @include border-style(var(--border-disabled-subtle), var(--radius-xl));
 }
 
 .life-cycle-info-wrapper {
   width: 100%;
   grid-column: span 9;
-  border-radius: var(--radius-2xl);
-  border: 1px solid var(--border-primary);
+
+  @include border-style(var(--border-primary), var(--radius-2xl));
+
   background: var(--bg-secondary);
 
   box-shadow: 0px 1px 2px 0px var(--shadow-xs);
@@ -37,18 +38,14 @@
     @include flex-center(flex-start, flex-start);
     gap: var(--spacing-xl);
     flex-direction: column;
-    border-radius: var(--radius-xl);
-    border: 1px solid var(--border-secondary);
+    @include border-style(var(--border-secondary), var(--radius-xl));
     background: var(--bg-primary);
     overflow: auto;
     &-header {
+      @include text-style(text-primary-900, text-lg, 600, text-lg);
+
       padding: var(--spacing-2xl) var(--spacing-3xl) var(--spacing-2xl)
         var(--spacing-3xl);
-      color: var(--colors-text-text-primary-900);
-      font-size: var(--font-size-text-lg);
-      font-style: normal;
-      font-weight: 600;
-      line-height: var(--line-height-text-lg);
     }
     &-body {
       width: 100%;
@@ -70,7 +67,6 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 0px var(--spacing-xl) var(--spacing-xl) var(--spacing-xl);
-  align-items: flex-start;
   gap: 16px;
   align-self: stretch;
 
@@ -78,8 +74,9 @@
     @include flex-center(space-between, center);
     align-self: stretch;
     padding: var(--spacing-xl);
-    border-radius: 8px;
-    border: 1px solid var(--border-secondary);
+
+    @include border-style(var(--border-secondary), var(--radius-md));
+
     background-color: var(--bg-secondary-alt);
     overflow-x: auto;
     &-cols {
@@ -87,23 +84,19 @@
       flex-direction: column;
       width: 100%;
       .key {
+        @include text-style(text-tertiary-600, text-sm, 500, text-sm);
+
         padding: var(--spacing-md) var(--spacing-3xl);
         width: 100%;
-        color: var(--text-tertiary-600);
-        font-size: var(--font-size-text-sm);
-        font-weight: 500;
-        line-height: var(--line-height-text-sm);
         align-self: flex-start;
         border-bottom: 1px solid var(--border-secondary);
         text-wrap: nowrap;
       }
       .value {
+        @include text-style(text-primary-900, text-sm, 500, text-sm);
+
         padding: var(--spacing-md) var(--spacing-3xl);
         width: 100%;
-        color: var(--text-primary-900);
-        font-size: var(--font-size-text-sm);
-        font-weight: 500;
-        line-height: var(--line-height-text-sm);
         align-self: flex-start;
         text-wrap: nowrap;
       }

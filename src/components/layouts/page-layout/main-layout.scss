@@ -8,10 +8,8 @@
   .layout-content {
     min-height: 100dvh;
     width: 100%;
-    display: flex;
+    @include flex-center(flex-start, center);
     flex-direction: column;
-    justify-content: start;
-    align-items: center;
     @include respond-to("lg") {
       margin-left: 80px;
     }
@@ -22,7 +20,7 @@
       grid-template-rows: 44px auto;
       width: 100%;
       padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-xl)
-      var(--spacing-xl);
+        var(--spacing-xl);
       gap: var(--spacing-xl);
       border-right: 1px solid var(--border-primary);
       overflow-y: auto;

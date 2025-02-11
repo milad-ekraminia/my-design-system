@@ -52,8 +52,7 @@
 
       .row-select-dropdown {
         padding: var(--space-1) var(--space-2);
-        border: 1px solid #ccc;
-        border-radius: var(--radius-xs);
+        @include border-style(#ccc, var(--radius-xs));
         font-size: var(--font-size-text-sm);
       }
     }
@@ -64,6 +63,7 @@
     .pagination-wrapper {
       @include flex-center(flex-end, center);
       gap: var(--spacing-md);
+      // todo mixin text
       .page-numbers {
         color: var(--fg-secondary-700);
         font-size: var(--font-size-text-sm);

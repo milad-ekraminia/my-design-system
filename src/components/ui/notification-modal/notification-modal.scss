@@ -48,18 +48,12 @@
       flex-grow: 1;
 
       &-title {
-        font-size: var(--font-size-text-lg);
-        font-weight: 600;
+        @include text-style(gray-light-700, text-lg, 600, text-lg);
         margin: 0;
-        color: var(--gray-light-700);
-        line-height: var(--line-height-text-lg);
       }
 
       &-description {
-        font-size: var(--font-size-text-sm);
-        color: var(--gray-light-600);
-        font-weight: 400;
-        line-height: var(--line-height-text-sm);
+        @include text-style(gray-light-600, text-sm, 400, text-sm);
       }
     }
 
@@ -71,10 +65,8 @@
   }
 
   &__body {
-    font-weight: 400;
-    color: var(--gray-light-400);
-    line-height: var(--line-height-text-md);
-    // padding: 0 2rem;
+    @include text-style(gray-light-400, text-md, 400, text-md);
+
     overflow: auto;
     max-height: 400px;
     width: 100%;
@@ -88,12 +80,8 @@
     width: 100%;
     label {
       @include flex-center(flex-start, center);
-
-      font-size: var(--font-size-text-sm);
+      @include text-style(gray-light-700, text-sm, 500, text-sm);
       gap: var(--space-2);
-      font-weight: 500;
-      line-height: var(--line-height-text-sm);
-      color: var(--gray-light-700);
     }
     &-buttons {
       @include flex-center(flex-end, center);

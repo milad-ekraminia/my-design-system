@@ -31,15 +31,11 @@
   padding: var(--spacing-xl);
   gap: var(--spacing-xl);
   align-self: stretch;
-
-  border: 1px solid var(--border-secondary);
-  border-radius: 8px;
+  @include border-style(var(--border-secondary), var(--radius-md));
   background-color: var(--bg-primary-hover);
 
   h3 {
-    color: var(--text-secondary-700);
-    font-size: var(--font-size-text-md);
-    line-height: var(--line-height-text-md);
+    @include text-style(text-secondary-700, text-md, 600, text-md);
   }
 
   .custom-legend-item-wrapper {
@@ -64,17 +60,11 @@
         }
 
         .custom-legend-label {
-          color: var(--text-secondary-700);
-          font-weight: 500;
-          font-size: var(--font-size-text-sm);
-          line-height: var(--line-height-text-sm);
+          @include text-style(text-secondary-700, text-sm, 500, text-sm);
         }
       }
       .custom-legend-value {
-        color: var(--text-secondary-700);
-        font-size: var(--font-size-text-sm);
-        font-weight: 600;
-        line-height: var(--line-height-text-sm);
+        @include text-style(text-secondary-700, text-sm, 600, text-sm);
       }
     }
   }
@@ -95,16 +85,10 @@
       border-radius: var(--radius-full);
     }
     .legend-label {
-      color: var(--text-secondary-700);
-      font-size: var(--font-size-text-sm);
-      font-weight: 400;
-      line-height: var(--line-height-text-sm);
+      @include text-style(text-secondary-700, text-sm, 400, text-sm);
     }
     p {
-      color: var(--text-secondary-700);
-      font-size: var(--font-size-text-sm);
-      font-weight: 600;
-      line-height: var(--line-height-text-sm);
+      @include text-style(text-secondary-700, text-sm, 600, text-sm);
     }
   }
 }

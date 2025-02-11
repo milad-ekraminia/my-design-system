@@ -1,5 +1,5 @@
-import { StrictMode } from "react";
 import "./assets/styles/app.scss";
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ReduxStoreProvider } from "./providers/redux-store-provider.tsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";

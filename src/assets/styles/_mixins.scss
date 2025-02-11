@@ -33,3 +33,14 @@ $breakpoints: (
     }
   }
 }
+
+@mixin text-style($color-key, $size-key, $weight, $line-height-key) {
+  color: var(--#{$color-key});
+  font-size: var(--font-size-#{$size-key});
+  font-weight: $weight;
+  line-height: var(--line-height-#{$line-height-key});
+}
+@mixin border-style($color, $radius) {
+  border: solid 1px $color;
+  border-radius: $radius;
+}

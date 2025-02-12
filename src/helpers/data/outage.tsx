@@ -422,7 +422,6 @@ export const outageColumns = [
   },
 ];
 
-
 export const outageOperationColumns = [
   {
     header: "Kesinti Numarası",
@@ -499,5 +498,62 @@ export const outageOperationData = [
     district: "Uludere",
     neighbourhood: "Aktepe",
     street: "Sumbül Sk",
+  },
+];
+export const drawerFormsSelectOptions = [
+  {
+    il: [
+      { displayName: "Diyarbakır", value: 1, id: 1 },
+      { displayName: "Şırnak", value: 2, id: 2 },
+      { displayName: "Batman", value: 3, id: 3 },
+    ],
+    ilce: [
+      { displayName: "Kayapınar", value: 1, id: 1 },
+      { displayName: "İdlib", value: 2, id: 2 },
+      { displayName: "Gercüş", value: 3, id: 3 },
+    ],
+    mahale: [
+      { displayName: "Acıbadem", value: 1, id: 1 },
+      { displayName: "Bahçelievler", value: 2, id: 2 },
+      { displayName: "Alsancak", value: 3, id: 3 },
+    ],
+    sokak: [
+      { displayName: "Bağdat Caddesi", value: 1, id: 1 },
+      { displayName: "Atatürk Bulvarı", value: 2, id: 2 },
+      { displayName: "Kıbrıs Şehitleri Caddesi ", value: 3, id: 3 },
+    ],
+    istasyon: [
+      { displayName: "A1", value: 1, id: 1 },
+      { displayName: "A34", value: 2, id: 2 },
+      { displayName: "Z22", value: 3, id: 3 },
+    ],
+    hucre: [
+      { displayName: "H1", value: 1, id: 1 },
+      { displayName: "B12", value: 2, id: 2 },
+      { displayName: "C23", value: 3, id: 3 },
+    ],
+    cbs: [
+      { displayName: "200", value: 1, id: 1 },
+      { displayName: "BAH1", value: 2, id: 2 },
+      { displayName: "XYZ", value: 3, id: 3 },
+    ],
+  },
+  {
+    sikayat: [
+      { displayName: "YER ALTI KABLOLARI PATLAMIŞ", value: 1, id: 1 },
+      { displayName: "TRAFODAN ATEŞ ÇIKIYOR", value: 2, id: 2 },
+      { displayName: "MAHALLEDE ELEKTRİK YOK", value: 3, id: 3 },
+    ],
+    onem: [
+      { displayName: "Acil", value: 1, id: 1 },
+      { displayName: "Önemli", value: 2, id: 2 },
+      { displayName: "Acil Değil", value: 3, id: 3 },
+      { displayName: "Önemsiz", value: 4, id: 4 },
+    ],
+    kesinti: [
+      { displayName: "Mütaahit Çalışması", value: 1, id: 1 },
+      { displayName: "Bakım Çalışması", value: 2, id: 2 },
+      { displayName: "Tesis Yapım İşi", value: 3, id: 3 },
+    ],
   },
 ];

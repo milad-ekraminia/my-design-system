@@ -264,7 +264,7 @@ const TreeChart = ({ title, modalSizeHanlder }: TreeChartProps) => {
           renderForeignObjectNode({ ...rd3tProps, foreignObjectProps })
         }
         orientation={orientation}
-        pathFunc={"step"}
+        pathFunc={"diagonal"}
         zoom={zoomLevel}
         initialDepth={200}
         pathClassFunc={() => "rd3t-link"} // Your SCSS should define marker-end: url("#arrow")

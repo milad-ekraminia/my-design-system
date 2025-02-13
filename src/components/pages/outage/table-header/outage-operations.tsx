@@ -16,6 +16,9 @@ import {
   outageOperationData,
 } from "@/helpers/data/outage";
 import { DrawerForms } from "./drawer-forms";
+import CancelNotification from "./operations/cancel-notification";
+import Drawer from "@/components/ui/drawer/drawer";
+import DetailsDrawer from "./operations/details-drawer";
 interface OperationsProps {
   selectedRows?: number[];
 }
@@ -27,10 +30,12 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
   const [drawerValues, setDrawerValues] = useState({
     title: "",
     type: "",
+    formType: "",
   });
   const [modalValues, setModalValues] = useState({
     title: "",
     description: "",
+    type: "",
   });
 
   const IsMultiple = selectedRows.length > 1;
@@ -40,7 +45,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
-    setModalValues({ title: "", description: "" });
+    setModalValues({ title: "", description: "", type: "" });
   };
 
   const handleConfirm = () => {
@@ -49,20 +54,30 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
 
   const optionsHandler = (option: string) => {
     switch (option) {
-      case "notif":
+      case "cancel-notif":
         setIsModalOpen(!isModalOpen);
         setModalValues({
-          title: "modal title",
-          description: "modal desc",
+          title: "UYARI",
+          description: "",
+          type: "cancel-notif",
         });
         break;
-      // case "table":
-      //   setTableDrawer(!tableDrawer);
-      //   setModalValues({
-      //     title: "modal title",
-      //     description: "modal desc",
-      //   });
-      //   break;
+      case "archive-notif":
+        setIsModalOpen(!isModalOpen);
+        setModalValues({
+          title: "UYARI",
+          description: "",
+          type: "archive-notif",
+        });
+        break;
+      case "data":
+        setIsDrawerOpen(!isDrawerOpen);
+        setDrawerValues({
+          title: "TBC524",
+          type: "data",
+          formType: "",
+        });
+        break;
     }
   };
   const content = (
@@ -82,7 +97,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         className={getClassNames("menu-item", [[IsMultiple, "disabled"]])}
         disabled={IsMultiple}
         onClick={() => {
-          optionsHandler("tree");
+          optionsHandler("data");
         }}
       >
         <div className="menu-item-text">
@@ -104,7 +119,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
       <button
         className="menu-item"
         onClick={() => {
-          optionsHandler("notif");
+          optionsHandler("cancel-notif");
         }}
       >
         <div className="menu-item-text">
@@ -118,7 +133,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
       <button
         className="menu-item"
         onClick={() => {
-          optionsHandler("notif");
+          optionsHandler("archive-notif");
         }}
       >
         <div className="menu-item-text">
@@ -163,10 +178,13 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         cancelButtonText="Vazgeç"
         footerType="confirmationNotif"
       >
-        <p className="operation-notif-body">
-          Seçtiğiniz 1234 numaralı bildirim 3456 numaralı kesinti ile
-          eşleştirilecektir. Onaylıyor musunuz?
-        </p>
+        {modalValues?.type == "cancel-notif" ? (
+          <CancelNotification itemAmount={selectedRows.length} />
+        ) : (
+          <p className="operation-notif-body">
+            XX numaralı Kesinti arşivlenecektir. Onaylıyor musunuz?
+          </p>
+        )}
       </NotificationModal>
 
       <DrawerTable
@@ -178,13 +196,19 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         data={outageOperationData}
         columns={outageOperationColumns}
       />
-      <DrawerForms
-        drawerValues={drawerValues}
+      <Drawer
+        isOpen={isDrawerOpen}
         onClose={() => {
           setIsDrawerOpen(false);
         }}
-        isOpen={isDrawerOpen}
-      />
+        title={drawerValues?.title}
+      >
+        {drawerValues?.type == "data" ? (
+          <DetailsDrawer />
+        ) : (
+          <DrawerForms drawerValues={drawerValues} />
+        )}
+      </Drawer>
     </>
   );
 };

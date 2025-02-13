@@ -5,7 +5,7 @@ import Tree from "react-d3-tree";
 import { useCenteredTree } from "@/hooks/useCenteredTree";
 import { EnergySvg } from "@/assets/icons/energy-svg";
 import { getClassNames } from "@/helpers/get-class-names";
-import { useEffect, useState } from "react";
+import {  useState } from "react";
 import { Button } from "../button/button";
 import FullScreenSvg from "@/assets/icons/full-screen-svg";
 import RotateSvg from "@/assets/icons/rotate-svg";
@@ -151,7 +151,12 @@ const renderForeignObjectNode = ({
   <g>
     {/* `foreignObject` requires width & height to be explicitly set. */}
     <foreignObject {...foreignObjectProps}>
-      <button onClick={toggleNode} className="node-box">
+      <button
+        onClick={toggleNode}
+        className={getClassNames("node-box", [
+          [nodeDatum?.typeName === "AG", "ag"],
+        ])}
+      >
         <div className="node-item">
           <span
             className={`${getClassNames("node-icon-name", [
@@ -190,46 +195,18 @@ const TreeChart = ({ title, modalSizeHanlder }: TreeChartProps) => {
     y: -80,
   };
 
-  // Use a MutationObserver to wait for the SVG to be rendered and then inject the marker
-  useEffect(() => {
-    if (containerRef.current) {
-      const observer = new MutationObserver(() => {
-        const svg = containerRef.current?.querySelector("svg");
-        if (svg) {
-          let defs = svg.querySelector("defs");
-          if (!defs) {
-            defs = document.createElementNS(
-              "http://www.w3.org/2000/svg",
-              "defs"
-            );
-            svg.prepend(defs);
-          }
-          if (!svg.querySelector("#arrow")) {
-            defs.innerHTML += `
-              <marker id="arrow" viewBox="0 0 10 10" refX="12" refY="5"
-                markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
-                <path d="M0 0 L10 5 L0 10 Z" fill="#98a2b3" />
-              </marker>
-            `;
-          }
-          observer.disconnect();
-        }
-      });
-      observer.observe(containerRef.current, {
-        childList: true,
-        subtree: true,
-      });
-      return () => observer.disconnect();
-    }
-  }, [containerRef, orientation, zoomLevel]);
-
   const rotateHandler = () => {
     setOrientation((prev) => (prev === "vertical" ? "horizontal" : "vertical"));
   };
 
   const handleZoomIn = () => setZoomLevel((prev) => Math.min(prev + 0.7, 5));
   const handleZoomOut = () => setZoomLevel((prev) => Math.max(prev - 0.4, 0.2));
-
+  const getDynamicPathClass = ({ target }) => {
+    if (target?.data?.typeName == "AG") {
+      return "link__ag";
+    }
+    return "link__og";
+  };
   return (
     <div className="tree" ref={containerRef}>
       <div className="tree-header">
@@ -256,7 +233,7 @@ const TreeChart = ({ title, modalSizeHanlder }: TreeChartProps) => {
       </div>
 
       <Tree
-        key={zoomLevel} // Forces re-render when zoom changes
+        key={zoomLevel}
         data={orgChart}
         translate={translate}
         nodeSize={nodeSize}
@@ -267,7 +244,7 @@ const TreeChart = ({ title, modalSizeHanlder }: TreeChartProps) => {
         pathFunc={"diagonal"}
         zoom={zoomLevel}
         initialDepth={200}
-        pathClassFunc={() => "rd3t-link"} // Your SCSS should define marker-end: url("#arrow")
+        pathClassFunc={getDynamicPathClass}
       />
     </div>
   );

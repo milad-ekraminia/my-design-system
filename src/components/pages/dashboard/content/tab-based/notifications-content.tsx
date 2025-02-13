@@ -13,11 +13,6 @@ const NotificationsContent = () => {
       <Table
         data={notificationCountMockaData}
         columns={notificationCountColumns}
-        rowBgColor="bg-light"
-        headerBgColor="bg-dark"
-        headerTextColor="text-white"
-        hideHeader={false}
-        openmasterdetail={false}
         isLoading={false}
         renderLoading={() => <div>Loading...</div>}
         maxHeight="150px"

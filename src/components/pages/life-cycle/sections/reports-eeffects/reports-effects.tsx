@@ -19,11 +19,6 @@ const ReportsEffects = () => {
       <Table
         data={data.data}
         columns={data?.columns ?? []}
-        rowBgColor="bg-light"
-        headerBgColor="bg-dark"
-        headerTextColor="text-white"
-        hideHeader={false}
-        openmasterdetail={false}
         isLoading={false}
         renderLoading={() => <div>Loading...</div>}
         maxHeight="400px"

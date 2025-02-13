@@ -1,3 +1,4 @@
+import { CloseSvg } from "@/assets/icons/close-svg";
 import DateInput from "@/components/ui/date-input/date-input";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
@@ -108,6 +109,7 @@ export const outageData = [
     installationNo: "5678901234",
   },
 ];
+
 const outageNumberSelectOptions = [
   {
     displayName: "Eşittir",
@@ -555,5 +557,168 @@ export const drawerFormsSelectOptions = [
       { displayName: "Bakım Çalışması", value: 2, id: 2 },
       { displayName: "Tesis Yapım İşi", value: 3, id: 3 },
     ],
+  },
+];
+export const CancelNotificationData = [
+  {
+    id: 1,
+    kesintiNumarası: "56525583",
+    mevcutDurum: "Kesinti Durumu",
+  },
+  {
+    id: 2,
+    kesintiNumarası: "56525583",
+    mevcutDurum: "2024-10-22 18:00",
+  },
+  {
+    id: 3,
+    kesintiNumarası: "56525583",
+    mevcutDurum: "2024-10-22 18:00",
+  },
+];
+
+export const CancelNotificationColumn = [
+  {
+    header: "Kesinti Numarası",
+    accessorKey: "kesintiNumarası",
+    flex: "unset",
+    size: 150,
+  },
+
+  {
+    header: "Mevcut Durum ",
+    accessorKey: "mevcutDurum",
+    flex: "unset",
+    size: 150,
+  },
+
+  {
+    header: "Statü",
+    accessorKey: "status",
+    flex: "unset",
+    size: 150,
+    // will fix after api
+    cell: ({
+      onCancle,
+      onConfirm,
+    }: {
+      onCancle: () => void;
+      onConfirm: () => void;
+    }) => (
+      <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+        <button
+          onClick={onCancle}
+          style={{ padding: "16px 8px", background: "none" }}
+        >
+          <CloseSvg stroke="#B42318" />
+        </button>
+        <button
+          onClick={onConfirm}
+          style={{ padding: "16px 8px", color: "#175CD3", background: "none" }}
+        >
+          Onayla{" "}
+        </button>
+      </div>
+    ),
+  },
+];
+export const outageDetailsTabs = [
+  {
+    title: "DETAY",
+    value: "data",
+    id: 1,
+  },
+  {
+    title: "BİRLEŞTİRİLMİŞ KESİNTİLER",
+    value: "interruptions",
+    id: 2,
+  },
+  {
+    title: "BİLDİRİMLER",
+    value: "notifications",
+    id: 3,
+  },
+  {
+    title: "İZLEYEN CİHAZLAR",
+    value: "devices",
+    id: 4,
+  },
+  {
+    title: "KADEMELER LİSTESİ",
+    value: "levels",
+    id: 5,
+  },
+  {
+    title: "DOKÜMANLAR LİSTESİ",
+    value: "documents",
+    id: 6,
+  },
+  {
+    title: "LOG DETAYI",
+    value: "logs",
+    id: 7,
+  },
+];
+export const outageDetailsUploadData = [
+  {
+    id: 1,
+    documentId: "56525583",
+    documentName: "Açık ",
+    documentType: "foto ",
+    documentSize: "12mb",
+    createDate: "2024-10-22 18:00",
+    creator: "Şırnak",
+  },
+  {
+    id: 2,
+    documentId: "56525583",
+    documentName: "Açık ",
+    documentType: "foto ",
+    documentSize: "12mb",
+    createDate: "2024-10-22 18:00",
+    creator: "Şırnak",
+  },
+  {
+    id: 3,
+    documentId: "56525583",
+    documentName: "Açık ",
+    documentType: "foto ",
+    documentSize: "12mb",
+    createDate: "2024-10-22 18:00",
+    creator: "Şırnak",
+  },
+  {
+    id: 4,
+    documentId: "56525583",
+    documentName: "Açık ",
+    documentType: "foto ",
+    documentSize: "12mb",
+    createDate: "2024-10-22 18:00",
+    creator: "Şırnak",
+  },
+];
+export const outageDetailsColumns = [
+  {
+    header: "Doküman Id",
+    accessorKey: "documentId",
+    flex: "unset",
+    size: 150,
+  },
+  { header: "Doküman Adı", accessorKey: "documentName", flex: "unset" },
+  { header: "Doküman Tipi", accessorKey: "documentType", flex: "unset" },
+  { header: "Doküman Boyutu", accessorKey: "documentSize", flex: "unset" },
+  { header: "Oluşturulma Tarihi", accessorKey: "createDate", flex: "unset" },
+  { header: "Dokümanı Oluşturan", accessorKey: "creator", flex: "unset" },
+  {
+    header: "",
+    accessorKey: "actions",
+    flex: "unset",
+    size: 150,
+    cell: () => (
+      <div className="column-action">
+        <button>Sil</button>
+        <button>İndir</button>
+      </div>
+    ),
   },
 ];

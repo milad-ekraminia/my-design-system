@@ -35,8 +35,10 @@
   fill: none;
   marker-end: url("#arrow");
 }
-
-
+.link__ag {
+  stroke-dasharray: 4;
+  stroke: #c15300 !important;
+}
 .node-box {
   display: inline-flex;
   width: 160px;
@@ -51,6 +53,9 @@
     0px -2px 0px 0px rgba(16, 24, 40, 0.05) inset,
     0px 1px 2px 0px rgba(16, 24, 40, 0.05);
   background-color: var(--base-white);
+  &-ag {
+    border: 1px dashed #c15300;
+  }
   .node-item {
     display: flex;
     align-items: center;

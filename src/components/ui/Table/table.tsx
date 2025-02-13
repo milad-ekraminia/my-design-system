@@ -25,6 +25,7 @@ const Table = <T,>({
   selectedItem,
   hasCheckbox = false,
   selectedRows = [],
+  hasPagination = true,
 }: ITableProps<T>) => {
   const [currentPage, setCurrentPage] = useState(1);
   const totalPages = 10;
@@ -126,12 +127,14 @@ const Table = <T,>({
           </tbody>
         </table>
       </div>
-      <Pagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={handlePageChange}
-        hasCount={true}
-      />
+      {hasPagination ? (
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={handlePageChange}
+          hasCount={true}
+        />
+      ) : null}
     </div>
   );
 };

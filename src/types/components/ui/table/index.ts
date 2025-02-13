@@ -26,4 +26,5 @@ export interface ITableProps<T> {
   selectedItem?: number;
   setRadioSelect?: (id: number) => void;
   selectedRows?: number[];
+  hasPagination?: boolean;
 }

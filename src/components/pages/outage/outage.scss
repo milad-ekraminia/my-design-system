@@ -1,3 +1,4 @@
+@use "/src/assets/styles/mixins" as *;
 .drawer-forms-cotainer {
   height: 100%;
   display: flex;
@@ -62,4 +63,30 @@
 }
 .operation-notif-body {
   padding: 0 var(--spacing-4xl);
+}
+.multiple-cancel-notification {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-5xl) 16px 0;
+  gap: var(--spacing-5xl);
+}
+.outage-details-drawer {
+  width: 100%;
+  @include flex-center(center, center);
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+  .tabs-list {
+    width: 100%;
+  }
+}
+.detailsUploadHeader {
+  width: 100%;
+  @include flex-center(space-between, center);
+  padding: var(--spacing-2xl) var(--spacing-3xl);
+  border-bottom: 1px solid var(--border-secondary);
+  .actions {
+    @include flex-center(flex-start, center);
+    gap: var(--spacing-md);
+  }
 }

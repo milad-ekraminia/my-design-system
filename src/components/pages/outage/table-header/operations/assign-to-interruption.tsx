@@ -9,6 +9,8 @@ interface AssignToInterruptionProps {
     React.SetStateAction<{
       title: string;
       type: string;
+      formType: string;
+      description?: string;
     }>
   >;
   isDrawerOpen: boolean;
@@ -29,14 +31,16 @@ const AssignToInterruption = ({
         setIsDrawerOpen(!isDrawerOpen);
         setDrawerValues({
           title: "Plansız Kesinti Oluştur",
-          type: "plansız",
+          formType: "plansız",
+          type: "form",
         });
         break;
       case "Planlı":
         setIsDrawerOpen(!isDrawerOpen);
         setDrawerValues({
           title: "Planlı Kesinti Oluştur",
-          type: "planlı",
+          formType: "planlı",
+          type: "form",
         });
         break;
     }

@@ -7,7 +7,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   rightIcon?: React.ReactNode;
   onClick?: () => void;
   disabled?: boolean;
-  variant?: "primary" | "secondary" | "tertiary" | "full" | "danger";
+  variant?: "primary" | "secondary" | "tertiary" | "full" | "danger" | "rounded";
 }
 
 export const Button: React.FC<ButtonProps> = ({

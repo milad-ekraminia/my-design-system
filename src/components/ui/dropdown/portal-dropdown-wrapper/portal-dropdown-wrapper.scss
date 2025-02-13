@@ -1,3 +1,4 @@
+@use "/src/assets/styles/mixins" as *;
 .dropdown-container {
   position: relative;
   display: inline-block;
@@ -17,8 +18,8 @@
 .portal-dropdown-content {
   position: absolute;
   background-color: var(--base-white);
-  border: 1px solid var(--border-secondary);
-  border-radius: var(--radius-md);
+
+  @include border-style(var(--border-secondary), var(--radius-md));
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
   padding: var(--space-2);
   margin-top: var(--space-2);

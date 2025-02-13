@@ -1,75 +1,7 @@
-.dashboard-aside {
-  grid-column: span 3;
-  grid-row: span 2;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-lg);
-  border-left: 1px solid var(--border-primary);
-  padding-left: var(--spacing-xl);
-  .line {
-    border-bottom: 1px solid var(--border-primary);
-  }
-  .chart-container {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xl);
-    padding: var(--spacing-xl);
-    align-items: center;
-    align-self: stretch;
-    // height: 410px;
-
-    background: var(--bg-primary);
-    border: 1px solid var(--border-primary);
-    border-radius: var(--radius-xl);
-    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      align-self: stretch;
-      h3 {
-        color: var(--text-secondary-700);
-        font-size: var(--font-size-text-md);
-        line-height: var(--line-height-text-lg);
-      }
-      p {
-        color: var(--text-placeholder);
-        /* Text xs/Regular */
-        font-size: var(--font-size-text-xs);
-        font-weight: 400;
-        line-height: var(--Line-height-text-xs, 18px);
-      }
-    }
-    .subs-container {
-      display: flex;
-      align-items: center;
-      gap: var(--spacing-md);
-      width: 100%;
-      .subs-info {
-        display: flex;
-        align-items: center;
-        gap: var(--spacing-md);
-        p {
-          color: var(--text-quaternary-500);
-          font-size: var(--font-size-text-sm);
-          font-weight: 400;
-          line-height: var(--line-height-text-sm);
-        }
-        .percent {
-          color: var(--text-success-primary-600);
-          font-size: var(--font-size-text-sm);
-          font-weight: 500;
-          line-height: var(--line-height-text-sm);
-        }
-      }
-    }
-  }
-}
+@use "/src/assets/styles/mixins" as *;
 
 .dashboard-content {
   grid-column: span 9;
-  // height: 100dvh;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xl);
@@ -83,8 +15,7 @@
     gap: var(--spacing-3xl);
     flex-shrink: 0;
 
-    border: 1px solid var(--border-primary);
-    border-radius: var(--radius-xl);
+    @include border-style(var(--border-primary), var(--radius-xl));
     background-color: var(--bg-primary);
     box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
     .header {
@@ -94,19 +25,13 @@
       width: 100%;
       gap: var(--spacing-xxs);
       h1 {
-        color: var(--text-secondary-700);
-        font-size: var(--font-size-text-md);
-        font-weight: 600;
-        line-height: var(--line-height-text-md);
+        @include text-style(text-secondary-700, text-md, 600, text-md);
       }
       p {
-        color: var(--text-placeholder);
-        font-size: var(--font-size-text-xs);
-        line-height: var(--line-height-text-xs);
+        @include text-style(text-placeholder, text-xs, 400, text-xs);
       }
     }
     .map-container {
-      // background-color: red;
       width: 100%;
       height: 510px;
     }
@@ -119,9 +44,7 @@
     flex: 1 0 0;
     align-self: stretch;
     height: 12rem;
-
-    border: 1px solid var(--border-primary);
-    border-radius: var(--radius-xl);
+@include border-style(var(--border-primary), var(--radius-xl));
     background-color: var(--base-white);
     box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
     .content {
@@ -133,16 +56,10 @@
         flex-direction: column;
         gap: var(--spacing-xxs);
         h1 {
-          font-size: var(--font-size-text-lg);
-          font-weight: 600;
-          color: var(--text-secondary-700);
-          line-height: var(--line-height-text-lg);
+          @include text-style(text-secondary-700, text-lg, 600, text-lg);
         }
         p {
-          color: var(--text-disabled);
-          font-size: var(--font-size-text-xs);
-          font-weight: 400;
-          line-height: var(--line-height-text-xs);
+          @include text-style(text-disabled, text-xs, 400, text-xs);
         }
       }
       .extra-info {
@@ -159,16 +76,15 @@
             align-items: center;
             gap: var(--spacing-md);
             p {
-              color: var(--text-quaternary-500);
-              font-size: var(--font-size-text-sm);
-              font-weight: 400;
-              line-height: var(--line-height-text-sm);
+              @include text-style(text-quaternary-500, text-sm, 400, text-sm);
             }
             .percent {
-              color: var(--text-success-primary-600);
-              font-size: var(--font-size-text-sm);
-              font-weight: 500;
-              line-height: var(--line-height-text-sm);
+              @include text-style(
+                text-success-primary-600,
+                text-sm,
+                500,
+                text-sm
+              );
             }
           }
         }
@@ -191,8 +107,7 @@
     align-self: stretch;
     height: 12rem;
 
-    border: 1px solid var(--border-primary);
-    border-radius: var(--radius-xl);
+  @include border-style(var(--border-primary), var(--radius-xl));
     background-color: var(--base-white);
     box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
     .header {
@@ -200,16 +115,10 @@
       flex-direction: column;
       gap: var(--spacing-xxs);
       h1 {
-        font-size: var(--font-size-text-lg);
-        font-weight: 600;
-        color: var(--text-secondary-700);
-        line-height: var(--line-height-text-lg);
+        @include text-style(text-secondary-700, text-lg, 600, text-lg);
       }
       p {
-        color: var(--text-disabled);
-        font-size: var(--font-size-text-xs);
-        font-weight: 400;
-        line-height: var(--line-height-text-xs);
+        @include text-style(text-disabled, text-xs, 400, text-xs);
       }
     }
     .progress-bar-container {
@@ -232,10 +141,7 @@
           border-radius: var(--radius-sm);
           align-items: center;
           justify-content: flex-end;
-          color: var(--text-brand-primary-900);
-          font-weight: 500;
-          font-size: var(--font-size-text-xs);
-          line-height: var(--line-height-text-xs);
+          @include text-style(text-brand-primary-900, text-xs, 500, text-xs);
         }
       }
       .color-indicator {
@@ -278,15 +184,10 @@
         align-items: center;
         gap: var(--spacing-md);
         p {
-          color: var(--text-secondary-700);
-          font-size: var(--font-size-text-sm);
-          line-height: var(--line-height-text-sm);
+          @include text-style(text-secondary-700, text-sm, 400, text-sm);
         }
         span {
-          color: var(--text-brand-primary-900);
-          font-size: var(--font-size-text-sm);
-          font-weight: 600;
-          line-height: var(--line-height-text-sm);
+          @include text-style(text-brand-primary-900, text-sm, 600, text-sm);
         }
       }
     }

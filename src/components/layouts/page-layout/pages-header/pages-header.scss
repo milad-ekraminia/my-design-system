@@ -9,10 +9,7 @@
     grid-column: span 9;
   }
   .title {
-    color: var(--text-secondary-700);
-    font-size: var(--font-size-display-xs);
-    font-weight: 600;
-    line-height: var(--line-height-display-xs);
+    @include text-style(text-secondary-700, display-xs, 600, display-xs);
   }
   .dashboard-header-tabs {
     display: flex;
@@ -63,12 +60,7 @@
         align-items: center;
         gap: var(--spacing-xl);
         p {
-          color: var(--fg-secondary-700);
-          font-size: var(--font-size-text-sm);
-          font-style: normal;
-          font-weight: 400;
-          line-height: var(--line-height-text-sm);
-
+          @include text-style(fg-secondary-700, text-sm, 400, text-sm);
           text-overflow: ellipsis;
           width: 280px;
         }

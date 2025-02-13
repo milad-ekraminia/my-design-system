@@ -1,4 +1,6 @@
-import { TabComponentsTypes } from "@/types/components/dashboard";
+import "./dashboard-content.scss"
+
+import { TabComponentsTypes } from "@/types/components/pages/dashboard";
 import OverviewContent from "./content/tab-based/overview-content";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import OutagesContent from "./content/tab-based/outages-content";

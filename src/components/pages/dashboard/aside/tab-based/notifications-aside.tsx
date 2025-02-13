@@ -29,22 +29,6 @@ const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
       >
         <PieChart series={series} labels={labels} height={240} />
         <PieChartCustomLegend series={series} labels={labels} />
-        {/* <ul className="piechart-legend">
-          {series.map((serie, index) => {
-            return (
-              <li key={serie}>
-                <span
-                  className="legend-point"
-                  style={{
-                    backgroundColor: index == 0 ? "#2E90FA" : "#B2DDFF",
-                  }}
-                ></span>
-                <span className="legend-label">Tesisatli</span>
-                <p>{serie}</p>
-              </li>
-            );
-          })}
-        </ul> */}
         <ul className="subs-container">
           <li className="subs-info">
             <p>Dün Aynı Saatte 90</p>

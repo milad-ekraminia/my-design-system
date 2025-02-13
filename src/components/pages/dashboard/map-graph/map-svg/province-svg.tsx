@@ -1,14 +1,25 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import MapTooltip from "../tooltip/map-tooltip";
+import { overViewMapMockData } from "@/helpers/data/dashboard";
 
 interface ProvinceSvgProps {
   scale: number;
+}
+
+interface TooltipData {
+  areaName: string;
+  outageRate: number;
+  activeOutage: number;
+  notificationCount: number;
+  unplannedOutage: number;
+  plannedOutage: number;
 }
 
 export const ProvinceSvg = ({ scale }: ProvinceSvgProps) => {
   const [tooltip, setTooltip] = useState<{
     x: number;
     y: number;
-    text: string;
+    info: TooltipData;
   } | null>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const dragging = useRef(false);
@@ -70,7 +81,11 @@ export const ProvinceSvg = ({ scale }: ProvinceSvgProps) => {
             fill="#D1E9FF"
             stroke="#2E90FA"
             onMouseEnter={(e) =>
-              setTooltip({ x: e.clientX, y: e.clientY, text: "sanliurfa" })
+              setTooltip({
+                x: e.clientX,
+                y: e.clientY,
+                info: overViewMapMockData[0],
+              })
             }
             onMouseLeave={() => setTooltip(null)}
           />
@@ -79,7 +94,7 @@ export const ProvinceSvg = ({ scale }: ProvinceSvgProps) => {
             fill="#E4E7EC"
             stroke="#2E90FA"
             onMouseEnter={(e) =>
-              setTooltip({ x: e.clientX, y: e.clientY, text: "diyarbakir" })
+              setTooltip({ x: e.clientX, y: e.clientY, info: "diyarbakir" })
             }
             onMouseLeave={() => setTooltip(null)}
           />
@@ -88,7 +103,7 @@ export const ProvinceSvg = ({ scale }: ProvinceSvgProps) => {
             fill="#2E90FA"
             stroke="#2E90FA"
             onMouseEnter={(e) =>
-              setTooltip({ x: e.clientX, y: e.clientY, text: "mardin" })
+              setTooltip({ x: e.clientX, y: e.clientY, info: "mardin" })
             }
             onMouseLeave={() => setTooltip(null)}
           />
@@ -97,7 +112,7 @@ export const ProvinceSvg = ({ scale }: ProvinceSvgProps) => {
             fill="#2E90FA"
             stroke="#2E90FA"
             onMouseEnter={(e) =>
-              setTooltip({ x: e.clientX, y: e.clientY, text: "batman" })
+              setTooltip({ x: e.clientX, y: e.clientY, info: "batman" })
             }
             onMouseLeave={() => setTooltip(null)}
           />
@@ -106,7 +121,7 @@ export const ProvinceSvg = ({ scale }: ProvinceSvgProps) => {
             fill="#D1E9FF"
             stroke="#2E90FA"
             onMouseEnter={(e) =>
-              setTooltip({ x: e.clientX, y: e.clientY, text: "siirt" })
+              setTooltip({ x: e.clientX, y: e.clientY, info: "siirt" })
             }
             onMouseLeave={() => setTooltip(null)}
           />
@@ -115,30 +130,13 @@ export const ProvinceSvg = ({ scale }: ProvinceSvgProps) => {
             fill="#D1E9FF"
             stroke="#2E90FA"
             onMouseEnter={(e) =>
-              setTooltip({ x: e.clientX, y: e.clientY, text: "sirnak" })
+              setTooltip({ x: e.clientX, y: e.clientY, info: "sirnak" })
             }
             onMouseLeave={() => setTooltip(null)}
           />
         </svg>
       </div>
-      {tooltip && (
-        <div
-          style={{
-            position: "absolute",
-            left: tooltip.x - 350,
-            top: tooltip.y - 350,
-            backgroundColor: "black",
-            color: "white",
-            padding: "4px 8px",
-            borderRadius: "4px",
-            fontSize: "14px",
-            pointerEvents: "none",
-            whiteSpace: "nowrap",
-          }}
-        >
-          {tooltip.text}
-        </div>
-      )}
+      {tooltip && <MapTooltip data={tooltip} />}
     </div>
   );
 };

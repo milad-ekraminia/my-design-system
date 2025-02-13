@@ -10,7 +10,6 @@
     flex-direction: column;
     align-items: center;
     align-self: stretch;
-    min-height: 600px;
     padding: var(--spacing-xl);
     gap: var(--spacing-3xl);
     flex-shrink: 0;
@@ -18,23 +17,83 @@
     @include border-style(var(--border-primary), var(--radius-xl));
     background-color: var(--bg-primary);
     box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
-    &__header {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      width: 100%;
-      gap: var(--spacing-xxs);
-      h1 {
-        @include text-style(text-secondary-700, text-md, 600, text-md);
-      }
-      p {
-        @include text-style(text-placeholder, text-xs, 400, text-xs);
-      }
-    }
-    &__map-container {
+    &__main {
       @include flex-center(center, center);
+      flex-direction: column;
       width: 100%;
       padding: 10px;
+
+      &__header {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: var(--spacing-xxs);
+        h1 {
+          @include text-style(text-secondary-700, text-md, 600, text-md);
+        }
+        p {
+          @include text-style(text-placeholder, text-xs, 400, text-xs);
+        }
+      }
+      .map-tooltip {
+        @include flex-center(flex-start, flex-start);
+        flex-direction: column;
+        padding: var(--spacing-xl);
+        gap: var(--spacing-lg);
+
+        background-color: var(--base-white);
+        @include border-style(var(--border-primary), 8px);
+        box-shadow: 0px 0px 0px 1px
+            var(
+              --Colors-Effects-Shadows-shadow-skeumorphic-inner-border,
+              rgba(16, 24, 40, 0.18)
+            )
+            inset,
+          0px -2px 0px 0px rgba(16, 24, 40, 0.05) inset,
+          0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+        // width: 228px;
+
+        position: absolute;
+        pointer-events: none;
+        white-space: nowrap;
+        h3 {
+          @include text-style(text-primary-900, text-md, 600, text-md);
+        }
+        &__info {
+          @include flex-center(flex-start, flex-start);
+          flex-direction: column;
+          gap: var(--spacing-md);
+          .item {
+            // background-color: red;
+            @include flex-center(flex-start, center);
+            gap: var(--spacing-md);
+            .title {
+              @include text-style(text-secondary-700, text-sm, 500, text-sm);
+            }
+            .active {
+              @include flex-center(flex-start, center);
+              @include border-style(
+                var(--button-secondary-error-fg),
+                var(--radius-full)
+              );
+              gap: var(--spacing-md);
+              padding: var(--spacing-xxs) var(--spacing-md) var(--spacing-xxs)
+                var(--spacing-sm);
+
+              background-color: var(--bg-error-primary);
+              span {
+                @include text-style(
+                  button-secondary-error-fg,
+                  text-xs,
+                  600,
+                  text-xs
+                );
+              }
+            }
+          }
+        }
+      }
     }
   }
 

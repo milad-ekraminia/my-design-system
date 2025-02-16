@@ -222,7 +222,7 @@ export const notificationCountColumns = [
 export const overViewMapMockData = [
   {
     areaName: "Şanlıurfa",
-    outageRate: 60,
+    outageRate: 1200,
     activeOutage: 35,
     notificationCount: 20,
     unplannedOutage: 26,

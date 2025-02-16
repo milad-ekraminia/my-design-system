@@ -106,17 +106,13 @@
       align-items: center;
       gap: 4px;
       .legend-point {
-        width: 8px;
-        height: 8px;
-        border-radius: var(--radius-full);
+        width: 34px;
+        height: 12px;
+        border-radius: var(--radius-xxs);
       }
       p {
         @include text-style(text-secondary-700, text-sm, 500, text-sm);
       }
     }
-  }
-  &__zoom-wrapper {
-    @include flex-center(flex-start, center);
-    gap: 8px;
   }
 }

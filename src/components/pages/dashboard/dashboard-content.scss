@@ -5,13 +5,13 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xl);
-  .dashboard-map {
+  .dashboard-map-container {
     display: flex;
     flex-direction: column;
     align-items: center;
     align-self: stretch;
     padding: var(--spacing-xl);
-    gap: var(--spacing-3xl);
+    gap: var(--spacing-md);
     flex-shrink: 0;
 
     @include border-style(var(--border-primary), var(--radius-xl));
@@ -21,79 +21,119 @@
       @include flex-center(center, center);
       flex-direction: column;
       width: 100%;
-      padding: 10px;
-
-      &__header {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        width: 100%;
-        gap: var(--spacing-xxs);
-        h1 {
-          @include text-style(text-secondary-700, text-md, 600, text-md);
-        }
-        p {
-          @include text-style(text-placeholder, text-xs, 400, text-xs);
-        }
+      position: relative;
+    }
+    &__header {
+      @include flex-center(space-between, center);
+      align-self: stretch;
+    }
+    &__subject {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      gap: var(--spacing-xxs);
+      h1 {
+        @include text-style(text-secondary-700, text-md, 600, text-md);
       }
-      .map-tooltip {
-        @include flex-center(flex-start, flex-start);
-        flex-direction: column;
-        padding: var(--spacing-xl);
-        gap: var(--spacing-lg);
+      p {
+        @include text-style(text-placeholder, text-xs, 400, text-xs);
+      }
+    }
+    &__select {
+      width: 14%;
+    }
+  }
 
-        background-color: var(--base-white);
-        @include border-style(var(--border-primary), 8px);
-        box-shadow: 0px 0px 0px 1px
-            var(
-              --Colors-Effects-Shadows-shadow-skeumorphic-inner-border,
-              rgba(16, 24, 40, 0.18)
-            )
-            inset,
-          0px -2px 0px 0px rgba(16, 24, 40, 0.05) inset,
-          0px 1px 2px 0px rgba(16, 24, 40, 0.05);
-        // width: 228px;
+  .map-graph {
+    width: 100%;
+    overflow: hidden;
+    &__svg {
+      transform-origin: center;
+    }
+    &__zoom-controls {
+      @include flex-center(flex-start, center);
+      flex-direction: column;
+      gap: 8px;
+      position: absolute;
+      right: 0;
+      bottom: -40px;
+    }
+  }
 
-        position: absolute;
-        pointer-events: none;
-        white-space: nowrap;
-        h3 {
-          @include text-style(text-primary-900, text-md, 600, text-md);
+  .overview-map-tooltip {
+    @include flex-center(flex-start, flex-start);
+    flex-direction: column;
+    padding: var(--spacing-lg);
+    gap: var(--spacing-lg);
+
+    background-color: var(--base-white);
+    @include border-style(var(--border-primary), 8px);
+    box-shadow: 0px 0px 0px 1px rgba(16, 24, 40, 0.18) inset,
+      0px -2px 0px 0px rgba(16, 24, 40, 0.05) inset,
+      0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+
+    position: absolute;
+    pointer-events: none;
+    white-space: nowrap;
+    user-select: none;
+    h3 {
+      @include text-style(text-primary-900, text-sm, 600, text-sm);
+    }
+    &__info {
+      @include flex-center(flex-start, flex-start);
+      flex-direction: column;
+      gap: var(--spacing-md);
+      .item {
+        // background-color: red;
+        @include flex-center(flex-start, center);
+        gap: var(--spacing-md);
+        .title {
+          @include text-style(text-secondary-700, text-xs, 500, text-xs);
         }
-        &__info {
-          @include flex-center(flex-start, flex-start);
-          flex-direction: column;
+        .value {
+          @include text-style(text-secondary-700, text-xs, 600, text-xs);
+        }
+        .active {
+          @include flex-center(flex-start, center);
+          @include border-style(
+            var(--button-secondary-error-fg),
+            var(--radius-full)
+          );
           gap: var(--spacing-md);
-          .item {
-            // background-color: red;
-            @include flex-center(flex-start, center);
-            gap: var(--spacing-md);
-            .title {
-              @include text-style(text-secondary-700, text-sm, 500, text-sm);
-            }
-            .active {
-              @include flex-center(flex-start, center);
-              @include border-style(
-                var(--button-secondary-error-fg),
-                var(--radius-full)
-              );
-              gap: var(--spacing-md);
-              padding: var(--spacing-xxs) var(--spacing-md) var(--spacing-xxs)
-                var(--spacing-sm);
+          padding: var(--spacing-xxs) var(--spacing-md) var(--spacing-xxs)
+            var(--spacing-sm);
 
-              background-color: var(--bg-error-primary);
-              span {
-                @include text-style(
-                  button-secondary-error-fg,
-                  text-xs,
-                  600,
-                  text-xs
-                );
-              }
-            }
+          background-color: var(--bg-error-primary);
+          span {
+            @include text-style(
+              button-secondary-error-fg,
+              text-xxs,
+              600,
+              text-xxs
+            );
           }
         }
       }
+    }
+  }
+
+  .general-map-tooltip {
+    @include flex-center(flex-start, center);
+    padding: var(--spacing-md) var(--spacing-lg);
+    @include border-style(var(--border-primary), var(--radius-md));
+    background-color: var(--bg-primary-hover);
+    gap: 2px;
+
+    position: absolute;
+    pointer-events: none;
+    white-space: nowrap;
+    user-select: none;
+    p {
+      @include text-style(text-secondary-700, text-sm, 500, text-sm);
+    }
+    span {
+      @include text-style(text-secondary-700, text-sm, 600, text-sm);
     }
   }
 
@@ -252,6 +292,7 @@
       }
     }
   }
+
   &-table-header {
     width: 100%;
     display: flex;

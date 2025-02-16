@@ -18,7 +18,8 @@ interface DropDownProps {
   setValue?: any;
   disabled?: boolean;
   openDirection?: "up" | "down";
-  selected?: number;
+  selectedOption: number | undefined;
+  setSelectedOption: React.Dispatch<React.SetStateAction<number | undefined>>;
 }
 
 const SelectInput = ({
@@ -28,13 +29,11 @@ const SelectInput = ({
   setValue,
   disabled,
   openDirection = "down",
-  selected = undefined,
+  selectedOption,
+  setSelectedOption,
 }: DropDownProps) => {
   const selectRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [selectedOption, setSelectedOption] = useState<number | undefined>(
-    selected
-  );
   const handleOpenDropdown = () => {
     if (!disabled) setIsOpen(!isOpen);
   };

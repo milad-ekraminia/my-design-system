@@ -7,6 +7,9 @@ import { useState } from "react";
 
 const OverviewAside = () => {
   const [isNotification, setIsNotification] = useState<boolean>(false);
+  const [SelectedCity, setSelectedCity] = useState<number | undefined>(
+    undefined
+  );
 
   const donutChartSeries = isNotification ? [330, 400, 120] : [100, 30, 20];
 
@@ -28,7 +31,14 @@ const OverviewAside = () => {
       <SideChartContainer
         title="Saatlere Göre Kesinti Sayısı"
         desc="30 dakika önce güncellendi"
-        options={<SelectInput options={[]} placeholder="Diyarbakır" />}
+        options={
+          <SelectInput
+            selectedOption={SelectedCity}
+            setSelectedOption={setSelectedCity}
+            options={[]}
+            placeholder="Diyarbakır"
+          />
+        }
       >
         <ColumnChart />
       </SideChartContainer>

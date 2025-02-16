@@ -8,8 +8,8 @@ export const SiirtSvg = () => {
   } | null>(null);
   return (
     <svg
-      width="1007"
-      height="561"
+      width="100%"
+      height="287"
       viewBox="0 0 1007 561"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

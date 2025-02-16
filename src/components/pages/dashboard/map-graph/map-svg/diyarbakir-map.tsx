@@ -8,8 +8,8 @@ export const DiyarbakirSvg = () => {
   } | null>(null);
   return (
     <svg
-      width="846"
-      height="574"
+      width="100%"
+      height="287"
       viewBox="0 0 846 574"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

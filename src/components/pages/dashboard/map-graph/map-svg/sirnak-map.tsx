@@ -8,8 +8,8 @@ export const SirnakSvg = () => {
   } | null>(null);
   return (
     <svg
-      width="956"
-      height="417"
+      width="100%"
+      height="287"
       viewBox="0 0 956 417"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

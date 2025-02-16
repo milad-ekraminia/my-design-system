@@ -4,12 +4,28 @@ export interface TabComponentsTypes {
   notifications: JSX.Element;
 }
 
-export interface MapComponentsTypes {
-  province: JSX.Element;
-  sanliurfa: JSX.Element;
-  diyarbakir: JSX.Element;
-  mardin: JSX.Element;
-  batman: JSX.Element;
-  siirt: JSX.Element;
-  sirnak: JSX.Element;
+export interface TooltipInfoType {
+  areaName: string;
+  outageRate: number;
+  activeOutage: number;
+  notificationCount: number;
+  unplannedOutage: number;
+  plannedOutage: number;
+}
+
+export interface OverviewTooltipDataType {
+  x: number;
+  y: number;
+  info: TooltipInfoType;
+}
+
+export interface GeneralTooltipDataType {
+  x: number;
+  y: number;
+  info: string | number;
+}
+
+export interface MapGraphCustomLegendItemsProps {
+  label: string;
+  color: string;
 }

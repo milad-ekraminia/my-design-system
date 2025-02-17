@@ -1,11 +1,10 @@
 import { useState } from "react";
+import GeneralMapTooltip from "../tooltip/general-map-tooltip";
+import { GeneralTooltipDataType } from "@/types/components/pages/dashboard";
 
 export const BatmanSvg = () => {
-  const [tooltip, setTooltip] = useState<{
-    x: number;
-    y: number;
-    text: string;
-  } | null>(null);
+  // Implement as sanliurfa-map.tsx
+  const [tooltip, setTooltip] = useState<GeneralTooltipDataType | null>(null);
   return (
     <svg
       width="100%"
@@ -110,28 +109,7 @@ export const BatmanSvg = () => {
         stroke-width="1.2296"
         stroke-miterlimit="10"
       />
-      {tooltip && (
-        <foreignObject
-          x={tooltip.x - 350}
-          y={tooltip.y - 350}
-          width="100"
-          height="250"
-        >
-          <div
-            style={{
-              backgroundColor: "black",
-              color: "white",
-              padding: "4px 8px",
-              borderRadius: "4px",
-              fontSize: "14px",
-              pointerEvents: "none",
-              height: "100px",
-            }}
-          >
-            {tooltip.text}
-          </div>
-        </foreignObject>
-      )}
+      {tooltip && tooltip && <GeneralMapTooltip data={tooltip} />}
     </svg>
   );
 };

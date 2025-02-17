@@ -63,7 +63,7 @@ const renderForeignObjectNode = ({
     <foreignObject {...foreignObjectProps}>
       <button
         onClick={toggleNode}
-        className={getClassNames("node-box", [
+        className={getClassNames("tree__node-box", [
           [nodeDatum?.typeName === "AG", "ag"],
         ])}
       >
@@ -138,9 +138,9 @@ const TreeChart = ({
 
   return (
     <div className="tree" ref={containerRef}>
-      <div className="tree-header">
-        <h3 className="tree-header__title">{title}</h3>
-        <div className="tree-header__actions">
+      <div className="tree__header">
+        <h3 className="tree__header-title">{title}</h3>
+        <div className="tree__header-actions">
           <Button variant="secondary" leftIcon={<CircledArrowTopSvg />}>
             <span>Bir Üste Çık</span>
           </Button>
@@ -176,7 +176,7 @@ const TreeChart = ({
         pathClassFunc={getDynamicPathClass}
       />
       {showZoom ? (
-        <div className="zoom-icons">
+        <div className="tree__zoom-icons">
           <Button variant="secondary" onClick={handleZoomIn}>
             +
           </Button>

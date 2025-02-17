@@ -59,25 +59,6 @@ const TableRowMemo = <T,>({
       }}
     >
       <td className="table-row__container">
-        {hasCheckbox ? (
-          <Checkbox
-            checked={isChecked}
-            onChange={() => {
-              if (selectRowsHandler) {
-                selectRowsHandler(Number(row?.original?.id));
-              }
-            }}
-          />
-        ) : null}
-        {hasRadio ? (
-          <input
-            type="radio"
-            checked={selectedItem == row?.original?.id}
-            onChange={() => {
-              setRadioSelect(row?.original?.id);
-            }}
-          />
-        ) : null}
         {row.getVisibleCells().map((cell, cellIndex) => {
           return (
             <button
@@ -91,6 +72,25 @@ const TableRowMemo = <T,>({
               }}
               className="table-row__container-cell"
             >
+              {hasCheckbox && cellIndex == 0 ? (
+                <Checkbox
+                  checked={isChecked}
+                  onChange={() => {
+                    if (selectRowsHandler) {
+                      selectRowsHandler(Number(row?.original?.id));
+                    }
+                  }}
+                />
+              ) : null}
+              {hasRadio && cellIndex == 0 ? (
+                <input
+                  type="radio"
+                  checked={selectedItem == row?.original?.id}
+                  onChange={() => {
+                    setRadioSelect(row?.original?.id);
+                  }}
+                />
+              ) : null}
               {flexRender(cell.column.columnDef.cell, cell.getContext())}
             </button>
           );

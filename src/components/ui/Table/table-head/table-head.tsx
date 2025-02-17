@@ -1,10 +1,10 @@
 import React, { useRef } from "react";
 import { flexRender, HeaderGroup } from "@tanstack/react-table";
-import { Checkbox } from "@/components/ui/input/check-box/check-box";
 import { FilterSvg } from "@/assets/icons/filter-svg";
 import { SortSvg } from "@/assets/icons/sort-svg";
 import { Button } from "@/components/ui/button/button";
 import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
+import { Checkbox } from "@/components/ui/input/check-box/check-box";
 interface IHeaderProps {
   // type will be set after recieving api form
   headerGroups: HeaderGroup<any>[];
@@ -40,25 +40,9 @@ const TableHeaderMemo = ({
     <thead className="table-head" data-testid="header">
       {headerGroups.map((headerGroup) => (
         <tr key={headerGroup.id} className="table-head__row">
-          {hasCheckbox ? (
-            <td>
-              <Checkbox
-                onChange={() => {
-                  if (hasCheckbox && selectRowsHandler) {
-                    selectRowsHandler(-1, true);
-                  }
-                }}
-                checked={
-                  checkCategoryStatus() == "active" ||
-                  checkCategoryStatus() == "semi"
-                }
-                status={checkCategoryStatus()}
-              />
-            </td>
-          ) : null}
-          {hasRadio ? <td></td> : null}
-          {headerGroup.headers.map((header) => {
-            const filterComponent = (header?.column?.columnDef as any)?.filterComponent || null;
+          {headerGroup.headers.map((header, index) => {
+            const filterComponent =
+              (header?.column?.columnDef as any)?.filterComponent || null;
             return (
               <th
                 key={header.id}
@@ -67,7 +51,31 @@ const TableHeaderMemo = ({
                 ref={thRef}
               >
                 {header.isPlaceholder ? null : (
-                  <div>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "flex-start",
+                      gap: "10px",
+                    }}
+                  >
+                    {hasCheckbox && index == 0 ? (
+                      <td>
+                        <Checkbox
+                          onChange={() => {
+                            if (hasCheckbox && selectRowsHandler) {
+                              selectRowsHandler(-1, true);
+                            }
+                          }}
+                          checked={
+                            checkCategoryStatus() == "active" ||
+                            checkCategoryStatus() == "semi"
+                          }
+                          status={checkCategoryStatus()}
+                        />
+                      </td>
+                    ) : null}
+                    {hasRadio && index == 0 ? <td></td> : null}
                     {flexRender(
                       header.column.columnDef.header,
                       header.getContext()

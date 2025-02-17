@@ -253,7 +253,7 @@ export const outageColumns = [
     header: "Kesinti Numarası",
     accessorKey: "outageNumber",
     flex: "unset",
-    size: 150,
+    size: 200,
     sortType: "numeric", // Sort behavior
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">

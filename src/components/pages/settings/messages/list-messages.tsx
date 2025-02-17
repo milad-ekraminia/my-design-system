@@ -8,7 +8,7 @@ import { Message, Messages } from "@/types/components/pages/settings";
 import { useState } from "react";
 import { MessagesTabSection } from "./messages-tab-section";
 import { getClassNames } from "@/helpers/get-class-names";
-import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
+import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { TextEditorSvg } from "@/assets/icons/text-editor-svg";
 import { AddMessageModal } from "../modals/add-message-modal";
 interface ListMessagesProps {

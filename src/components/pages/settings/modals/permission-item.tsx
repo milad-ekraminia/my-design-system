@@ -1,5 +1,5 @@
 import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
-import { Checkbox } from "@/components/ui/check-box/check-box";
+import { Checkbox } from "@/components/ui/input/check-box/check-box";
 import { getClassNames } from "@/helpers/get-class-names";
 import { PermissionCategory } from "@/types/components/pages/settings";
 import { useState } from "react";

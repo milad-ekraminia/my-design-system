@@ -1,15 +1,15 @@
 import { useState } from "react";
-import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
+import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import Table from "@/components/ui/Table/table";
 import Tabs from "@/components/ui/tabs/tabs";
 import MainLayout from "@/components/layouts/page-layout/main-layout";
-import { FileUploader } from "@/components/ui/file-uploader/file-uploader";
-import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";
+import { FileUploader } from "@/components/ui/input/file-uploader/file-uploader";
+import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
 
 import "./home.scss";
-import Card from "@/components/ui/card/card";
+import Card from "@/components/ui/cards/card";
 import { Input } from "@/components/ui/input/Input";
 import Drawer from "@/components/ui/drawer/drawer";
 import SelectInput from "@/components/ui/input/select-input/select-input";
@@ -24,7 +24,7 @@ import { LineChartSvg } from "@/assets/icons/line-chart-svg";
 import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
 import { SettingSvg } from "@/assets/icons/setting-svg";
 import { Button } from "@/components/ui/button/button";
-import { Checkbox } from "@/components/ui/check-box/check-box";
+import { Checkbox } from "@/components/ui/input/check-box/check-box";
 import { CheckIconSvg } from "@/assets/icons/check-svg";
 import { TikSvg } from "@/assets/icons/tik-svg";
 import TreeChartModal from "@/components/ui/tree-chart/tree-chart-modal/tree-chart-modal";

@@ -9,7 +9,7 @@ import { ITableProps } from "@/types/components/ui/table";
 import TableHeader from "./table-head/table-head";
 import TableRow from "./table-row/table-row";
 import "./table.scss";
-import Pagination from "@/components/ui/pagination/Pagination";
+import Pagination from "@/components/ui/Table/pagination/Pagination";
 import { getClassNames } from "@/helpers/get-class-names";
 
 const Table = <T,>({

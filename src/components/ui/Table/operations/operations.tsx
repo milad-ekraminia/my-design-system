@@ -10,7 +10,7 @@ import { AddCalenderSvg } from "@/assets/icons/add-calender-svg";
 import { ListSvg } from "@/assets/icons/list-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
-import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
+import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { DrawerForms } from "./drawer-forms";
 import "./operations.scss";
 import { DrawerTable } from "./drawer-table";

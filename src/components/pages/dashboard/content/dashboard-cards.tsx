@@ -1,5 +1,5 @@
-import Card from "@/components/ui/card/card";
-import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";
+import Card from "@/components/ui/cards/card";
+import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
 import { dashboardCards } from "@/helpers/data/dashboard";
 
 const DashboardCards = () => {

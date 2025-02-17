@@ -1,4 +1,4 @@
-import { Checkbox } from "@/components/ui/check-box/check-box";
+import { Checkbox } from "@/components/ui/input/check-box/check-box";
 import { Input } from "@/components/ui/input/Input";
 import { useEffect, useState } from "react";
 import { PermissionCategory } from "@/types/components/pages/settings";

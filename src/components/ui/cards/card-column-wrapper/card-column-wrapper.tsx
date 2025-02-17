@@ -1,4 +1,4 @@
-import Pagination from "@/components/ui/pagination/Pagination";
+import Pagination from "@/components/ui/Table/pagination/Pagination";
 import "./card-column-wrapper.scss";
 interface CardColumnPrps {
   children: React.ReactNode;

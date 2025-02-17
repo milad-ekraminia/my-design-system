@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button/button";
 import "./reports.scss";
-import { CardColumnWrapper } from "@/components/ui/card-column-wrapper/card-column-wrapper";
+import { CardColumnWrapper } from "@/components/ui/cards/card-column-wrapper/card-column-wrapper";
 import { reportsCards } from "@/helpers/data/reports";
 export const CardColumn = () => {
   return (

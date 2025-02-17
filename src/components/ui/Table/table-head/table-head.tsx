@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { flexRender, HeaderGroup } from "@tanstack/react-table";
-import { Checkbox } from "@/components/ui/check-box/check-box";
+import { Checkbox } from "@/components/ui/input/check-box/check-box";
 import { FilterSvg } from "@/assets/icons/filter-svg";
 import { SortSvg } from "@/assets/icons/sort-svg";
 import SelectInput from "@/components/ui/input/select-input/select-input";

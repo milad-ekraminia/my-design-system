@@ -1,5 +1,5 @@
 import Accordion from "@/components/ui/accordion/accordion";
-import { CardColumnWrapper } from "@/components/ui/card-column-wrapper/card-column-wrapper";
+import { CardColumnWrapper } from "@/components/ui/cards/card-column-wrapper/card-column-wrapper";
 //todo MIlad : fix this later
 // import "./yasam-dongusu.scss";
 import { Input } from "@/components/ui/input/Input";

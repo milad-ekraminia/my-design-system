@@ -1,6 +1,6 @@
 import "./reports.scss";
 import { Button } from "@/components/ui/button/button";
-import DateInput from "@/components/ui/date-input/date-input";
+import DateInput from "@/components/ui/cards/date-input/date-input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import Table from "@/components/ui/Table/table";
 import TableHeader from "./table-header";

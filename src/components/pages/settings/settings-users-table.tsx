@@ -1,6 +1,6 @@
 import { DangerSvg } from "@/assets/icons/danger-svg";
 
-import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
+import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 
 import { useState } from "react";
 import { AddNewUser } from "./modals/add-new-user";

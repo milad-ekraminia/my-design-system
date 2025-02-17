@@ -202,6 +202,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           setIsDrawerOpen(false);
         }}
         title={drawerValues?.title}
+        hasFooter={drawerValues?.type !== "data"}
       >
         {drawerValues?.type == "data" ? (
           <DetailsDrawer />

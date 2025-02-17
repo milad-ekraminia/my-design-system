@@ -9,11 +9,11 @@ import {
 import { useState } from "react";
 import Table from "@/components/ui/Table/table";
 import DetailsUploadTableHeader from "./details/details-upload-table-header";
+import DataDetails from "./details/data-details";
 
 const DetailsDrawer = () => {
   const [activeTab, setActiveTab] = useState("data");
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
-  console.log("🚀 ~ DetailsDrawer ~ selectedRows:", selectedRows)
 
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
@@ -50,10 +50,6 @@ const DetailsDrawer = () => {
   // todo will add type after api
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const tabContent: Record<string, { data: any[]; column: any[] }> = {
-    data: {
-      data: [...outageData],
-      column: [...outageColumns],
-    },
     interruptions: {
       data: [...outageData],
       column: [...outageColumns],
@@ -88,21 +84,25 @@ const DetailsDrawer = () => {
         onTabClick={setActiveTab}
       />
 
-      <Table
-        data={tabContent[activeTab]?.data}
-        columns={tabContent[activeTab]?.column}
-        isLoading={false}
-        renderLoading={() => <div>Loading...</div>}
-        maxHeight="400px"
-        selectRowsHandler={selectRowsHandler}
-        hasCheckbox
-        selectedRows={selectedRows}
-        headerChildren={
-          activeTab === "documents" ? (
-            <DetailsUploadTableHeader selectedRows={selectedRows} />
-          ) : undefined
-        }
-      />
+      {activeTab == "data" ? (
+        <DataDetails />
+      ) : (
+        <Table
+          data={tabContent[activeTab]?.data}
+          columns={tabContent[activeTab]?.column}
+          isLoading={false}
+          renderLoading={() => <div>Loading...</div>}
+          maxHeight="400px"
+          selectRowsHandler={selectRowsHandler}
+          hasCheckbox
+          selectedRows={selectedRows}
+          headerChildren={
+            activeTab === "documents" ? (
+              <DetailsUploadTableHeader selectedRows={selectedRows} />
+            ) : undefined
+          }
+        />
+      )}
     </div>
   );
 };

@@ -145,7 +145,12 @@
         @include flex-center(flex-start, center);
         gap: var(--spacing-sm);
         & > span {
-          @include text-style(button-tertiary-color-fg, text-sm, 600, text-sm);
+          @include text-style(
+            button-tertiary-color-fg,
+            text-sm,
+            600,
+            text-sm
+          );
         }
       }
       & > span {
@@ -208,9 +213,60 @@
             }
             .percentage {
               @include text-style(text-secondary-700, text-sm, 500, text-sm);
-              
             }
           }
+        }
+      }
+    }
+  }
+}
+.data-details {
+  @include flex-center(flex-start, center);
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  width: 100%;
+  &__item {
+    @include flex-center(flex-start, center);
+    @include border-style(var(--border-secondary), var(--radius-md));
+    flex-direction: column;
+    width: 100%;
+
+    &-header {
+      @include flex-center(flex-start, center);
+      gap: var(--spacing-md);
+      width: 100%;
+      padding: var(--spacing-lg) var(--spacing-xl);
+      border-bottom: 1px solid var(--border-secondary);
+      @include text-style(text-secondary-700, text-lg, 500, text-lg);
+      .icon {
+        background-color: var(--bg-brand-secondary);
+        border-radius: 100%;
+        width: 40px;
+        height: 40px;
+        @include flex-center(center, center);
+      }
+    }
+    &-body {
+      width: 100%;
+      background-color: var(--bg-secondary-alt);
+      padding: var(--spacing-xl);
+      @include flex-center(flex-start, center);
+      gap: var(--spacing-xl);
+      flex-wrap: wrap;
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      .item {
+        @include border-style(var(--border-secondary), var(--radius-xs));
+        @include flex-center(flex-start, flex-start);
+        flex-direction: column;
+        background: var(--bg-primary);
+        padding: var(--spacing-lg) var(--spacing-xl);
+        gap: var(--spacing-sm);
+        min-width: 130px;
+        .title {
+          @include text-style(text-secondary-700, text-sm, 500, text-sm);
+        }
+        .value {
+          @include text-style(text-secondary-700, text-md, 400, text-md);
         }
       }
     }

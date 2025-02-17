@@ -1,3 +1,4 @@
+import { BrokenCheckSvg } from "@/assets/icons/broken-check-svg";
 import { CheckIconSvg } from "@/assets/icons/check-svg";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { PdfFileSvg } from "@/assets/icons/pdf-file-svg";
@@ -747,7 +748,7 @@ export const outageDetailDocumentDownloadList = [
     img: <PdfFileSvg />,
     title: "requirements.pdf",
     size: "200 KB",
-    icon: <CheckIconSvg />,
+    icon: <BrokenCheckSvg />,
     complition: 30,
   },
   {
@@ -755,7 +756,7 @@ export const outageDetailDocumentDownloadList = [
     img: <PdfFileSvg />,
     title: "requirements.pdf",
     size: "200 KB",
-    icon: <CheckIconSvg />,
+    icon: <BrokenCheckSvg />,
     complition: 80,
   },
   {
@@ -765,5 +766,106 @@ export const outageDetailDocumentDownloadList = [
     size: "200 KB",
     icon: <TrashSvg stroke="#475467" />,
     complition: 50,
+  },
+];
+export const detailsOutageData = [
+  {
+    id: 1,
+    title: "Kesinti Numarası",
+    value: "24215852",
+  },
+  {
+    id: 2,
+    title: "İstasyon ID",
+    value: "TBC524",
+  },
+  {
+    id: 3,
+    title: "Hücre ID",
+    value: "H3",
+  },
+  {
+    id: 4,
+    title: "Seviye",
+    value: "57",
+  },
+  {
+    id: 5,
+    title: "İzlenme Durumu",
+    value: "1",
+  },
+  {
+    id: 6,
+    title: "Üst İstasyon Adı",
+    value: "TAD593",
+  },
+  {
+    id: 7,
+    title: "Üst Hücresi",
+    value: "H1",
+  },
+];
+export const detailsLocationData = [
+  {
+    id: 1,
+    title: "İl",
+    value: "Diyarbakır",
+  },
+  {
+    id: 2,
+    title: "İlçe",
+    value: "Kayapınar",
+  },
+  {
+    id: 3,
+    title: "Mahalle",
+    value: "Peyas",
+  },
+  {
+    id: 4,
+    title: "Cadde",
+    value: "Kayapınar",
+  },
+  {
+    id: 5,
+    title: "Sokak",
+    value: "470",
+  },
+  {
+    id: 6,
+    title: "Bina No",
+    value: "10",
+  },
+  {
+    id: 7,
+    title: "Açık Adres",
+    value: "Peyas Mah. 470. Sk. XX Market yanı Kayapınar/Diyarbakır",
+  },
+];
+export const detailsCompletionData = [
+  {
+    id: 1,
+    title: "Şebeke Unsuru",
+    value: "TM",
+  },
+  {
+    id: 2,
+    title: "Kesinti Sebebi",
+    value: "Dışsal",
+  },
+  {
+    id: 3,
+    title: "Kesinti Tipi",
+    value: "Bildirimsiz",
+  },
+  {
+    id: 4,
+    title: "Kesinti Kaynağı",
+    value: "İletim",
+  },
+  {
+    id: 5,
+    title: "Kesintinin Nesne Türü",
+    value: "Kesici",
   },
 ];

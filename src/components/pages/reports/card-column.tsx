@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button/button";
-import "./raporlar-column.scss";
+import "./reports.scss";
 import { CardColumnWrapper } from "@/components/ui/card-column-wrapper/card-column-wrapper";
 import { reportsCards } from "@/helpers/data/reports";
 export const CardColumn = () => {

@@ -35,10 +35,9 @@
       overflow: auto;
       width: 70%;
     }
-    &-header {
+    &__header {
       @include flex-center(flex-start, start);
       @include text-style(text-primary-900, text-lg, 600, text-lg);
-
       flex-direction: column;
       align-self: stretch;
       width: 100%;
@@ -47,13 +46,13 @@
       gap: var(--spacing-xl);
       border-bottom: 1px solid var(--border-secondary);
     }
-    &-body {
+    &__body {
       width: 100%;
       padding: var(--spacing-xl) var(--spacing-3xl);
       height: 100%;
       overflow: auto;
     }
-    &-footer {
+    &__footer {
       width: 100%;
       padding: var(--spacing-3xl);
       @include flex-center(space-around, center);

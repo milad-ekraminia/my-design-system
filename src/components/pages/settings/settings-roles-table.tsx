@@ -30,7 +30,7 @@ export const SettingsRolesTable = ({
   };
 
   return (
-    <div className="add-new-role-wrapper">
+    <div className="add-new-role">
       <RolesTable
         handlebackClick={handlebackClick}
         setIsDeleteModalOpen={setIsDeleteModalOpen}

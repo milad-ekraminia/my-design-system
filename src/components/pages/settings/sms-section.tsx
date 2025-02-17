@@ -15,7 +15,7 @@ export const SmsSection = ({ handlebackClick }: SmsSectionProps) => {
     }));
   };
   return (
-    <div className="sms-section-wrapper">
+    <div className="sms-section">
       <ShownMessagesSection
         chosenSms={chosenSms}
         handlebackClick={handlebackClick}

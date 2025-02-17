@@ -30,8 +30,8 @@ export const ListMessages = ({
   };
   return (
     <>
-      <div className="list-messages-wrapper">
-        <div className="header">
+      <div className="sms-section__list-messages">
+        <div className="sms-section__list-messages-header">
           <div className="info">
             <h3 className="title">Planlı SMS Ayarları</h3>
             <span className="description">Şablonları</span>
@@ -59,14 +59,14 @@ export const ListMessages = ({
             </Button>
           </div>
         </div>
-        <div className="tabs-wrapper">
+        <div className="sms-section__list-messages-tabs">
           <Tabs
             activeTab={activeTab}
             tabs={settingsSmsTabs}
             onTabClick={setActiveTab}
           />
         </div>
-        <div className="list-messages">
+        <div className="sms-section__list-messages-content">
           <MessagesTabSection
             chosenSms={chosenSms}
             handleChosenSms={handleChosenSms}

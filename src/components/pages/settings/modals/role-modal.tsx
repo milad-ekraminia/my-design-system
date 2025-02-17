@@ -84,10 +84,10 @@ export const RoleModal = ({ data }: RoleModalProps) => {
   // Usage Example
   const allEnabled = areAllPermissionsEnabled();
   return (
-    <div className="role-modal-wrapper">
-      <span className="header">Rol Düzenle</span>
-      <div className="body">
-        <div className="input-section">
+    <div className="role-modal">
+      <span className="role-modal__header">Rol Düzenle</span>
+      <div className="role-modal__body">
+        <div className="role-modal__body-input-section">
           <Input
             placeholder="Rol Adı girin"
             label="Rol Adı"
@@ -99,8 +99,8 @@ export const RoleModal = ({ data }: RoleModalProps) => {
             onChange={() => {}}
           />
         </div>
-        <div className="permission-section">
-          <div className="section-header">
+        <div className="role-modal__body-permission-section">
+          <div className="role-modal__body-permission-section-header">
             <span className="">Yetkiler</span>
             <div className="checkbox-section">
               <Checkbox
@@ -110,7 +110,7 @@ export const RoleModal = ({ data }: RoleModalProps) => {
               <span className="">Tam Kontrol</span>
             </div>
           </div>
-          <div className="permission-section-content">
+          <div className="role-modal__body-permission-section-content">
             {roles.categories.map((category) => (
               <PermissionItem
                 key={category.id}
@@ -122,7 +122,7 @@ export const RoleModal = ({ data }: RoleModalProps) => {
           </div>
         </div>
       </div>
-      <div className="role-modal-wrapper-footer">
+      <div className="role-modal__footer">
         <Button variant="secondary">
           <span>İptal Et</span>
         </Button>

@@ -23,7 +23,6 @@ const Drawer: React.FC<DrawerProps> = ({
   size = "md",
   onSubmit = () => {},
 }) => {
-
   return ReactDOM.createPortal(
     <>
       <div
@@ -35,15 +34,15 @@ const Drawer: React.FC<DrawerProps> = ({
       >
         <div className="sideBar-modal-content">
           {title ? (
-            <div className="sideBar-modal-content-header">
+            <div className="sideBar-modal-content__header">
               <span className="sideBar-modal-content-header__title">
                 {title}
               </span>
             </div>
           ) : null}
-          <div className="sideBar-modal-content-body">{children}</div>
+          <div className="sideBar-modal-content__body">{children}</div>
           {hasFooter ? (
-            <div className="sideBar-modal-content-footer">
+            <div className="sideBar-modal-content__footer">
               <Button variant="secondary" onClick={onClose}>
                 İptal Et
               </Button>

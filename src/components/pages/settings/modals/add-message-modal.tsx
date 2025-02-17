@@ -35,7 +35,7 @@ export const AddMessageModal = () => {
     });
   };
   return (
-    <div className="add-message-modal-wrapper">
+    <div className="add-message-modal">
       <SelectInput
         placeholder="Şablon seçin"
         label="Şablon"

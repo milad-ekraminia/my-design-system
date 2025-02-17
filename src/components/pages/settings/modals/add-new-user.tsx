@@ -59,8 +59,8 @@ export const AddNewUser = () => {
     setChosenRegionList(newList);
   };
   return (
-    <div className="add-new-user-wrapper">
-      <div className="add-new-user-wrapper__form">
+    <div className="add-new-user">
+      <div className="add-new-user__form">
         <div className="row-inputs">
           <Input
             label="Adı"

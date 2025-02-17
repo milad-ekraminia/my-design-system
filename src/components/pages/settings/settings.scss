@@ -11,48 +11,46 @@
   border-radius: var(--radius-2xl);
   background: var(--bg-secondary);
   min-height: calc(100dvh - 152px);
-  .cards-wrapper {
-    .settings-top-cards-wrapper {
-      .settings-card-item {
-        @include border-style(var(--border-secondary), var(--radius-xl));
-        @include flex-center(center, flex-start);
-        flex-direction: column;
-        background-color: var(--bg-primary);
-        box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+  .settings-top-cards {
+    &__item {
+      @include border-style(var(--border-secondary), var(--radius-xl));
+      @include flex-center(center, flex-start);
+      flex-direction: column;
+      background-color: var(--bg-primary);
+      box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+      width: 100%;
+      &-info {
+        padding: var(--spacing-3xl) var(--spacing-3xl) var(--spacing-xl)
+          var(--spacing-3xl);
         width: 100%;
-        .card-info {
-          padding: var(--spacing-3xl) var(--spacing-3xl) var(--spacing-xl)
-            var(--spacing-3xl);
-          width: 100%;
-          @include flex-center(flex-start, flex-start);
-          gap: var(--spacing-md);
-          flex-direction: column;
-          border-bottom: 1px solid var(--border-secondary);
-          .card-title {
-            @include text-style(text-primary-900, display-xs, 600, display-xs);
-          }
-          .card-desscription {
-            @include text-style(text-tertiary-600, text-sm, 500, text-sm);
-          }
+        @include flex-center(flex-start, flex-start);
+        gap: var(--spacing-md);
+        flex-direction: column;
+        border-bottom: 1px solid var(--border-secondary);
+        .card-title {
+          @include text-style(text-primary-900, display-xs, 600, display-xs);
         }
-        .card-actions {
-          width: 100%;
-          padding: var(--spacing-xl) var(--spacing-3xl) var(--spacing-xl)
-            var(--spacing-xl);
-          @include flex-center(flex-end, flex-end);
+        .card-desscription {
+          @include text-style(text-tertiary-600, text-sm, 500, text-sm);
         }
-        .custom-button.button-secondary {
-          align-self: end;
-        }
+      }
+      &-actions {
+        width: 100%;
+        padding: var(--spacing-xl) var(--spacing-3xl) var(--spacing-xl)
+          var(--spacing-xl);
+        @include flex-center(flex-end, flex-end);
+      }
+      .custom-button.button-secondary {
+        align-self: end;
       }
     }
   }
-  .settings-bot-wrapper {
+  .settings-bot-cards {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--spacing-md);
-    .settings-card-item {
+    &__item {
       width: 100%;
       @include flex-center(space-between, center);
       @include border-style(var(--border-secondary), var(--radius-xl));
@@ -61,12 +59,12 @@
       padding: var(--spacing-3xl);
       gap: var(--spacing-2xl);
       align-self: stretch;
-      .card-title {
+      &-title {
         @include flex-center(flex-start, center);
         @include text-style(text-secondary-700, display-xs, 500, display-xs);
         gap: var(--spacing-md);
       }
-      .card-actions {
+      &-actions {
         @include flex-center(flex-end, center);
         gap: var(--spacing-md);
         width: 50%;
@@ -76,13 +74,13 @@
       }
     }
   }
-  .sms-section-wrapper {
+  .sms-section {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     gap: var(--spacing-3xl);
     height: 100%;
-    .list-messages-wrapper {
+    &__list-messages {
       grid-column: span 5;
       @include flex-center(flex-start, flex-start);
       flex-direction: column;
@@ -90,7 +88,7 @@
       @include border-style(var(--border-secondary), var(--radius-xl));
       background: var(--bg-primary);
       overflow: auto;
-      .header {
+      &-header {
         width: 100%;
         @include flex-center(space-between, flex-start);
         padding: var(--spacing-3xl);
@@ -123,13 +121,13 @@
           }
         }
       }
-      .tabs-wrapper {
+      &-tabs {
         width: 100%;
         padding: var(--spacing-md);
         border-top: 1px solid var(--border-secondary);
         border-bottom: 1px solid var(--border-secondary);
       }
-      .list-messages {
+      &-content {
         @include flex-center(flex-start, flex-start);
         flex-direction: column;
         gap: var(--spacing-xl);
@@ -167,24 +165,24 @@
       height: 100%;
       @include border-style(var(--border-secondary), var(--radius-xl));
       background: var(--bg-primary);
-      .header {
+      &__header {
         width: 100%;
         @include flex-center(space-between, center);
         padding: var(--spacing-3xl);
         gap: var(--spacing-2xl);
         border-bottom: 1px solid var(--border-secondary);
 
-        .title {
+        &-title {
           @include text-style(primary-900, display-xs, 600, display-xs);
         }
       }
 
-      .content {
+      &__content {
         width: 100%;
         @include flex-center(center, center);
         height: 100%;
         padding: 1rem;
-        .mock-up-img-wrapper {
+        &-img-wrapper {
           height: 680px;
           width: fit-content;
           @include flex-center(center, center);
@@ -257,10 +255,9 @@
       gap: var(--spacing-xl);
     }
   }
-  .add-new-role-wrapper {
+  .add-new-role {
     width: 100%;
     height: 100%;
-
     .column-action {
       @include flex-center(flex-start, center);
       gap: var(--spacing-xs);
@@ -278,29 +275,29 @@
   @include flex-center(space-between, flex-start);
   flex-direction: column;
   gap: var(--spacing-2xl);
-  .header {
+  &__header {
     width: 100%;
     padding: var(--spacing-xl) var(--spacing-3xl);
     border-bottom: 1px solid var(--border-secondary);
   }
-  .body {
+  &__body {
     width: 100%;
     padding: 0 var(--spacing-3xl) 0 var(--spacing-3xl);
     @include flex-center(flex-start, flex-start);
     flex-direction: column;
     gap: var(--spacing-xl);
-    .input-section {
+    &-input-section {
       width: 100%;
       @include flex-center(flex-start, flex-start);
       flex-direction: column;
       gap: var(--spacing-lg);
     }
-    .permission-section {
+    &-permission-section {
       width: 100%;
       @include flex-center(flex-start, flex-start);
       flex-direction: column;
       gap: var(--spacing-xl);
-      .section-header {
+      &-header {
         width: 100%;
         @include flex-center(space-between, center);
         .checkbox-section {
@@ -308,7 +305,7 @@
           gap: var(--spacing-md);
         }
       }
-      .permission-section-content {
+      &-content {
         width: 100%;
         @include flex-center(flex-start, flex-start);
         flex-direction: column;
@@ -404,7 +401,7 @@
       }
     }
   }
-  &-footer {
+  &__footer {
     width: 100%;
     padding: var(--spacing-2xl) var(--spacing-3xl);
     @include flex-center(center, center);
@@ -418,10 +415,9 @@
 .settings-rol-alert-notification-body {
   padding: var(--spacing-3xl, --spacing-xl);
 }
-.add-new-user-wrapper {
+.add-new-user {
   width: 100%;
   padding: 0px var(--spacing-xl);
-  // overflow: auto;
   &__form {
     height: 100%;
     width: 100%;
@@ -460,7 +456,7 @@
     }
   }
 }
-.add-message-modal-wrapper {
+.add-message-modal {
   width: 100%;
   padding: var(--spacing-4xl) var(--spacing-xl);
   @include flex-center(flex-start, flex-start);

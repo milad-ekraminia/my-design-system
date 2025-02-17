@@ -15,19 +15,19 @@ export const ShownMessagesSection = ({
 }: ShownMessagesSectionProps) => {
   return (
     <div className="mock-up">
-      <div className="header">
+      <div className="mock-up__header">
         <Button
           leftIcon={<ArrowLeftSvg />}
           variant="secondary"
           onClick={() => handlebackClick("")}
         ></Button>
-        <h3 className="title">Şablon Önizleme</h3>
+        <h3 className="mock-up__header-title">Şablon Önizleme</h3>
         <Button variant="secondary" leftIcon={<SaveSvg />}>
           Kaydet
         </Button>
       </div>
-      <div className="content">
-        <div className="mock-up-img-wrapper">
+      <div className="mock-up__content">
+        <div className="mock-up__content-img-wrapper">
           <img src={IphoneMockUp} alt="mock-up" className="mock-up-img" />
           {chosenSms && (
             <div className="sms-texts">

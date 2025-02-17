@@ -8,13 +8,13 @@ export const SettingsTopCards = ({
   handleSectionClick,
 }: SettingsTopCardsProps) => {
   return settingsTopCards.map((item) => (
-    <div className="settings-top-cards-wrapper" key={item.id}>
-      <div className="settings-card-item">
-        <div className="card-info">
+    <div className="settings-top-cards" key={item.id}>
+      <div className="settings-top-cards__item">
+        <div className="settings-top-cards__item-info">
           <h2 className="card-title">{item.title}</h2>
           <p className="card-desscription">{item.deescription}</p>
         </div>
-        <div className="card-actions">
+        <div className="settings-top-cards__item-actions">
           <Button variant="secondary" onClick={() => handleSectionClick("sms")}>
             {item.btnText}
           </Button>

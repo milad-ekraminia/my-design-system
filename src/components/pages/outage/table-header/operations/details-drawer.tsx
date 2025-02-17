@@ -1,8 +1,8 @@
 import Tabs from "@/components/ui/tabs/tabs";
 import {
+  getOutageDetailsColumns,
   outageColumns,
   outageData,
-  outageDetailsColumns,
   outageDetailsTabs,
   outageDetailsUploadData,
 } from "@/helpers/data/outage";
@@ -13,6 +13,7 @@ import DetailsUploadTableHeader from "./details/details-upload-table-header";
 const DetailsDrawer = () => {
   const [activeTab, setActiveTab] = useState("data");
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
+  console.log("🚀 ~ DetailsDrawer ~ selectedRows:", selectedRows)
 
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
@@ -35,6 +36,17 @@ const DetailsDrawer = () => {
   const deselectAllRows = () => {
     setSelectedRows([]);
   };
+  const handleDelete = (id: number) => {
+    console.log("Deleting document with ID:", id);
+  };
+
+  const handleDownload = (id: number) => {
+    console.log("Downloading document with ID:", id);
+  };
+  const columns = getOutageDetailsColumns({
+    onDelete: handleDelete,
+    onDownload: handleDownload,
+  });
   // todo will add type after api
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const tabContent: Record<string, { data: any[]; column: any[] }> = {
@@ -59,12 +71,12 @@ const DetailsDrawer = () => {
       column: [...outageColumns],
     },
     documents: {
-      data: [...outageData],
-      column: [...outageColumns],
+      data: [...outageDetailsUploadData],
+      column: [...columns],
     },
     logs: {
-      data: [...outageDetailsUploadData],
-      column: [...outageDetailsColumns],
+      data: [...outageData],
+      column: [...outageColumns],
     },
   };
 
@@ -86,7 +98,7 @@ const DetailsDrawer = () => {
         hasCheckbox
         selectedRows={selectedRows}
         headerChildren={
-          activeTab === "logs" ? (
+          activeTab === "documents" ? (
             <DetailsUploadTableHeader selectedRows={selectedRows} />
           ) : undefined
         }

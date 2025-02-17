@@ -1,4 +1,7 @@
+import { CheckIconSvg } from "@/assets/icons/check-svg";
 import { CloseSvg } from "@/assets/icons/close-svg";
+import { PdfFileSvg } from "@/assets/icons/pdf-file-svg";
+import { TrashSvg } from "@/assets/icons/trash-svg";
 import DateInput from "@/components/ui/date-input/date-input";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
@@ -697,12 +700,24 @@ export const outageDetailsUploadData = [
     creator: "Şırnak",
   },
 ];
-export const outageDetailsColumns = [
+export const getOutageDetailsColumns = ({
+  onDelete,
+  onDownload,
+}: {
+  onDelete: (id: number) => void;
+  onDownload: (id: number) => void;
+}) => [
   {
     header: "Doküman Id",
     accessorKey: "documentId",
     flex: "unset",
     size: 150,
+    cell: ({ getValue }) => (
+      <div className="outage-document-cell">
+        <PdfFileSvg />
+        <span>{getValue()}</span>
+      </div>
+    ),
   },
   { header: "Doküman Adı", accessorKey: "documentName", flex: "unset" },
   { header: "Doküman Tipi", accessorKey: "documentType", flex: "unset" },
@@ -710,15 +725,45 @@ export const outageDetailsColumns = [
   { header: "Oluşturulma Tarihi", accessorKey: "createDate", flex: "unset" },
   { header: "Dokümanı Oluşturan", accessorKey: "creator", flex: "unset" },
   {
-    header: "",
+    header: "İşlemler",
     accessorKey: "actions",
     flex: "unset",
     size: 150,
-    cell: () => (
-      <div className="column-action">
-        <button>Sil</button>
-        <button>İndir</button>
+    cell: ({ row }) => (
+      <div className="outage-document-column-action">
+        <button className="delete" onClick={() => onDelete(row.original.id)}>
+          Sil
+        </button>
+        <button className="submit" onClick={() => onDownload(row.original.id)}>
+          İndir
+        </button>
       </div>
     ),
+  },
+];
+export const outageDetailDocumentDownloadList = [
+  {
+    id: 1,
+    img: <PdfFileSvg />,
+    title: "requirements.pdf",
+    size: "200 KB",
+    icon: <CheckIconSvg />,
+    complition: 30,
+  },
+  {
+    id: 2,
+    img: <PdfFileSvg />,
+    title: "requirements.pdf",
+    size: "200 KB",
+    icon: <CheckIconSvg />,
+    complition: 80,
+  },
+  {
+    id: 3,
+    img: <PdfFileSvg />,
+    title: "requirements.pdf",
+    size: "200 KB",
+    icon: <TrashSvg stroke="#475467" />,
+    complition: 50,
   },
 ];

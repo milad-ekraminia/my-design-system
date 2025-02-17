@@ -21,7 +21,7 @@ export const DrawerTable = ({
   const [chosenValue, setChosenValue] = useState<number>();
   const [showNotification, setShowNotification] = useState(false);
   const submitHandler = () => {
-    onClose();
+    // onClose();
     setShowNotification(true);
   };
 

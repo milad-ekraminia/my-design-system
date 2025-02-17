@@ -7,17 +7,17 @@ import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
 import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
 import { getClassNames } from "@/helpers/get-class-names";
-import AssignToInterruption from "./operations/assign-to-interruption";
-import CreateLevel from "./operations/create-level";
+import AssignToInterruption from "./assign-to-interruption";
+import CreateLevel from "./create-level";
 import { DrawerTable } from "./drawer-table";
 import {
   outageOperationColumns,
   outageOperationData,
 } from "@/helpers/data/outage";
 import { DrawerForms } from "./drawer-forms";
-import CancelNotification from "./operations/cancel-notification";
+import CancelNotification from "./cancel-notification";
 import Drawer from "@/components/ui/drawer/drawer";
-import DetailsDrawer from "./operations/details-drawer";
+import DetailsDrawer from "./details-drawer";
 import { NetworkSvg } from "@/assets/icons/network-svg";
 import TreeChart from "@/components/ui/tree-chart/tree-chart";
 interface OperationsProps {
@@ -204,6 +204,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         submitButtonText="Devam Et"
         cancelButtonText="Vazgeç"
         footerType="confirmationNotif"
+        modalSize="md"
       >
         {modalValues?.type == "cancel-notif" ? (
           <CancelNotification itemAmount={selectedRows.length} />

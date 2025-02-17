@@ -1,5 +1,4 @@
 import { BrokenCheckSvg } from "@/assets/icons/broken-check-svg";
-import { CheckIconSvg } from "@/assets/icons/check-svg";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { PdfFileSvg } from "@/assets/icons/pdf-file-svg";
 import { TrashSvg } from "@/assets/icons/trash-svg";

@@ -3,14 +3,14 @@ import { SettingSvg } from "@/assets/icons/setting-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
 import SearchContent from "./search-content";
-import { OutageOperations } from "./outage-operations";
+import { OutageOperations } from "./operations/outage-operations";
 interface OutageTableHeaderProps {
   selectedRows: number[];
 }
 const OutageTableHeader = ({ selectedRows }: OutageTableHeaderProps) => {
   return (
     <div className="table-wrapper__header">
-      <span className="table-wrapper__header-title">Bildirimlar listesi</span>
+      <span className="table-wrapper__header-title">Kesinti listesi</span>
 
       <div className="table-wrapper__header-actions">
         <OutageOperations selectedRows={selectedRows} />

@@ -41,6 +41,18 @@ const ColumnChart = () => {
     fill: {
       colors: ["#D1E9FF"],
     },
+    states: {
+      hover: {
+        filter: {
+          type: "none",
+        },
+      },
+      active: {
+        filter: {
+          type: "none",
+        },
+      },
+    },
   };
 
   return (

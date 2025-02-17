@@ -3,7 +3,7 @@ import { SettingSvg } from "@/assets/icons/setting-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
 import SearchContent from "./search-content";
-import { NotificationOperations } from "./notification-operations";
+import { NotificationOperations } from "./operations/notification-operations";
 
 interface NotificationTableHeaderProps {
   selectedRows: number[];

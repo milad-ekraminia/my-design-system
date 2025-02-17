@@ -14,7 +14,10 @@ import { DrawerForms } from "./drawer-forms";
 import { DrawerTable } from "./drawer-table";
 import { CursurSwipeRightSvg } from "@/assets/icons/cursur-swipe-right-svg";
 import { getClassNames } from "@/helpers/get-class-names";
-import { outageOperationColumns, outageOperationData } from "@/helpers/data/outage";
+import {
+  outageOperationColumns,
+  outageOperationData,
+} from "@/helpers/data/outage";
 
 interface OperationsProps {
   selectedRows?: number[];
@@ -81,7 +84,6 @@ export const NotificationOperations = ({
           description: "modal desc",
         });
         break;
-   
     }
   };
   const content = (
@@ -228,7 +230,6 @@ export const NotificationOperations = ({
         data={outageOperationData}
         columns={outageOperationColumns}
       />
- 
     </>
   );
 };

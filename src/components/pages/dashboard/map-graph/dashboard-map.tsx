@@ -38,7 +38,7 @@ const DashboardMap = ({ title, legendItems }: DashboardMapProps) => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
 
   const [selectedMap, setSelectedMap] = useState<number | undefined>(1);
-
+console.log(selectedMap)
   return (
     <div className="dashboard-map-container">
       <div className="dashboard-map-container__main">
@@ -50,8 +50,8 @@ const DashboardMap = ({ title, legendItems }: DashboardMapProps) => {
           {activeTab !== "overview" && (
             <div className="dashboard-map-container__select">
               <SelectInput
-                selectedOption={selectedMap}
-                setSelectedOption={setSelectedMap}
+                // selected={selectedMap}
+                dummySet={setSelectedMap}
                 options={options}
                 placeholder="Diyarbakır"
               />

@@ -5,7 +5,6 @@ import SelectInput from "@/components/ui/input/select-input/select-input";
 import Table from "@/components/ui/Table/table";
 import TableHeader from "./table-header";
 import { reportsColumns, reportsData } from "@/helpers/data/reports";
-import { useState } from "react";
 
 const selectOptions = [
   {
@@ -25,19 +24,16 @@ const selectOptions = [
   },
 ];
 export const ReportsTable = () => {
-  const [selectTable, setSelectTable] = useState<number | undefined>(undefined);
   return (
     <div className="reports-table">
       <div className="reports-table__header">
         <div className="box">
           <SelectInput
-            selectedOption={selectTable}
-            setSelectedOption={setSelectTable}
             setValue={() => {}}
             options={selectOptions}
             placeholder="Tablo-1"
           />
-          <DateInput />
+          <DateInput onChange={() => {}} />
         </div>
         <div className="box">
           <Button variant="secondary">

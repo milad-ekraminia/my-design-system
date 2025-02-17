@@ -35,37 +35,37 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
                 placeholder="İl seçin"
                 label="İl"
                 setValue={() => {}}
-                options={addressSelectOptions.il}
+                options={addressSelectOptions.il ?? []}
               />
               <SelectInput
                 placeholder="İlçenizi seçin"
                 label="İlçe"
                 setValue={() => {}}
-                options={addressSelectOptions.ilce}
+                options={addressSelectOptions.ilce ?? []}
               />
               <SelectInput
                 placeholder="Mahallenizi seçin"
                 label="Mahalle"
                 setValue={() => {}}
-                options={addressSelectOptions.mahale}
+                options={addressSelectOptions.mahale ?? []}
               />
               <SelectInput
                 placeholder="Sokağınızı seçin"
                 label="Sokak"
                 setValue={() => {}}
-                options={addressSelectOptions.sokak}
+                options={addressSelectOptions.sokak ?? []}
               />
               <SelectInput
                 placeholder="İstasyonunuzu girin"
                 label="İstasyon"
                 setValue={() => {}}
-                options={addressSelectOptions.istasyon}
+                options={addressSelectOptions.istasyon ?? []}
               />
               <SelectInput
                 placeholder="Hücrenizi seçin"
                 label="Hücre"
                 setValue={() => {}}
-                options={addressSelectOptions.hucre}
+                options={addressSelectOptions.hucre ?? []}
               />
               <Input label="CBS ID" placeholder="CBS ID girin" />
               <div className="drawer-forms-cotainer__content-adres-dates">
@@ -76,7 +76,7 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
                 placeholder="Kesinti nedenini seçin"
                 label="Planlı Kesinti Nedeni"
                 setValue={() => {}}
-                options={ompSelectOptions?.kesinti}
+                options={ompSelectOptions?.kesinti ?? []}
               />
               <TextArea label="Açıklama" />
             </div>
@@ -87,13 +87,13 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
                 placeholder="Şikayet seçin"
                 label="Şikayet Türü"
                 setValue={() => {}}
-                options={ompSelectOptions?.sikayat}
+                options={ompSelectOptions?.sikayat ?? []}
               />
               <SelectInput
                 placeholder="Önem derecesi seçin"
                 label="Önem Derecesi"
                 setValue={() => {}}
-                options={ompSelectOptions?.onem}
+                options={ompSelectOptions?.onem ?? []}
               />
               <TextArea label="Açıklama" placeholder="Metninizi giriniz." />
               <div className="info">

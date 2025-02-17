@@ -39,13 +39,13 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
     type: "",
   });
   const [treeChartModal, setTreeChartModal] = useState(false);
-  const [modalSize, setModalSize] = useState<"" | "full">("");
+  const [modalSize, setModalSize] = useState<"lg" | "full">("lg");
 
   const closeDrawer = () => {
     setTreeChartModal(false);
   };
   const modalSizeHanlder = () => {
-    setModalSize(modalSize == "" ? "full" : "");
+    setModalSize(modalSize == "lg" ? "full" : "lg");
   };
 
   const IsMultiple = selectedRows.length > 1;
@@ -231,6 +231,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         }}
         title={drawerValues?.title}
         hasFooter={drawerValues?.type !== "data"}
+        size={drawerValues?.type == "data" ? "lg" : "md"}
       >
         {drawerValues?.type == "data" ? (
           <DetailsDrawer />
@@ -242,7 +243,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         isOpen={treeChartModal}
         onClose={closeDrawer}
         hasFooter={false}
-        isFull={modalSize}
+        size={modalSize}
       >
         <TreeChart
           title="Tek Hat Gösterimi"

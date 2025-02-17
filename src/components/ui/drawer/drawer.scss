@@ -11,10 +11,13 @@
   cursor: auto;
   z-index: 1000;
   &-expanded {
-    width: 75vw;
-  }
-  &-full {
-    width: 100vw;
+    width: 45vw;
+    &-lg {
+      width: 75vw;
+    }
+    &-full {
+      width: 100vw;
+    }
   }
   .sideBar-modal-content {
     background-color: white;

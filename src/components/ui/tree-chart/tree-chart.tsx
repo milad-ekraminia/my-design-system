@@ -98,7 +98,8 @@ const TreeChart = ({
   showZoom = true,
 }: TreeChartProps) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [translate, setTranslate] = useState({ x: 0, y: 0 });
+  const [translate, setTranslate] = useState({ x: 696, y: 200 });
+  console.log("🚀 ~ translate:", translate)
   const [orientation, setOrientation] = useState<Orientation>("vertical");
   const [zoomLevel, setZoomLevel] = useState(1);
   const nodeSize = { x: 200, y: 200 };
@@ -108,12 +109,17 @@ const TreeChart = ({
     x: -80,
     y: -80,
   };
-  useEffect(() => {
-    if (containerRef.current) {
-      const { width, height } = containerRef.current.getBoundingClientRect();
-      setTranslate({ x: width / 2, y: height / 2 });
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (containerRef.current) {
+  //     const { width, height } = containerRef.current.getBoundingClientRect();
+  //     setTranslate({
+  //       x: width / 2, 
+  //       y: nodeSize.y, 
+  //     });
+  //   }
+  //   return () => {};
+  // }, []);
+
   const rotateHandler = () => {
     setOrientation(
       (prev) => (prev === "vertical" ? "horizontal" : "vertical") as Orientation

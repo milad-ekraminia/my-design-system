@@ -76,7 +76,7 @@
   @include flex-center(center, center);
   flex-direction: column;
   gap: var(--spacing-2xl);
-  .tabs-list {
+  .tabs {
     width: 100%;
   }
   .details-document-header {

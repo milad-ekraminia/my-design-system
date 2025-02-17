@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { DotsGridSvg } from "@/assets/icons/dots-grid-svg";
 import { SearchSvg } from "@/assets/icons/search-svg";
-import { Checkbox } from "@/components/ui/check-box/check-box";
 import { Input } from "@/components/ui/input/Input";
 import { notificationColumns } from "@/helpers/data/notification";
+import { Checkbox } from "@/components/ui/input/check-box/check-box";
 
 const SearchContent = () => {
   // Manage checked states for each column

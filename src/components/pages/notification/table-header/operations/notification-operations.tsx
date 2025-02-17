@@ -8,7 +8,6 @@ import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
 import { ListSvg } from "@/assets/icons/list-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
-import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
 
 import { DrawerForms } from "./drawer-forms";
 import { DrawerTable } from "./drawer-table";
@@ -18,6 +17,7 @@ import {
   outageOperationColumns,
   outageOperationData,
 } from "@/helpers/data/outage";
+import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 
 interface OperationsProps {
   selectedRows?: number[];

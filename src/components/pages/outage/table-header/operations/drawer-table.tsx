@@ -1,5 +1,5 @@
 import Drawer from "@/components/ui/drawer/drawer";
-import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
+import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import Table from "@/components/ui/Table/table";
 import { useState } from "react";
 interface DrawerProps {

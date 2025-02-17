@@ -5,7 +5,6 @@ import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { ListSvg } from "@/assets/icons/list-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
-import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
 import { getClassNames } from "@/helpers/get-class-names";
 import AssignToInterruption from "./assign-to-interruption";
 import CreateLevel from "./create-level";
@@ -20,6 +19,7 @@ import Drawer from "@/components/ui/drawer/drawer";
 import DetailsDrawer from "./details-drawer";
 import { NetworkSvg } from "@/assets/icons/network-svg";
 import TreeChart from "@/components/ui/tree-chart/tree-chart";
+import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 interface OperationsProps {
   selectedRows?: number[];
 }

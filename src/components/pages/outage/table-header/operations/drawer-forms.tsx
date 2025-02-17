@@ -3,8 +3,8 @@ import { TableAlertSvg } from "@/assets/icons/table-alert-svg";
 import Tabs from "@/components/ui/tabs/tabs";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { Input } from "@/components/ui/input/Input";
-import { TextArea } from "@/components/ui/textarea/textarea";
 import { drawerFormsSelectOptions } from "@/helpers/data/outage";
+import { TextArea } from "@/components/ui/input/textarea/textarea";
 
 interface DrawerProps {
   drawerValues: {

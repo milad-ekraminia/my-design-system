@@ -9,7 +9,7 @@ export const DiyarbakirSvg = () => {
   return (
     <svg
       width="100%"
-      height="287"
+      height="285"
       viewBox="0 0 846 574"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

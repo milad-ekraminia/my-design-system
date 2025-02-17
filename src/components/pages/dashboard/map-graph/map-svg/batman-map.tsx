@@ -8,8 +8,8 @@ export const BatmanSvg = () => {
   } | null>(null);
   return (
     <svg
-      width="455"
-      height="573"
+      width="100%"
+      height="285"
       viewBox="0 0 455 573"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

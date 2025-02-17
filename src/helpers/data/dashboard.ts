@@ -92,7 +92,7 @@ export const dashboardSubscriptionData = {
 export const dashboardOutageRateData = {
   planned: 22,
   unPlanned: 78,
-  time: 78,
+  time: 30,
 };
 
 export const dashboardNotificationsRateData = {

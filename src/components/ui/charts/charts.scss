@@ -2,6 +2,7 @@
 
 .chart-wrapper {
   width: 100%;
+  flex-grow: 1;
 }
 
 .apexcharts-tooltip {
@@ -40,7 +41,9 @@
 
   .custom-legend-item-wrapper {
     display: flex;
-    gap: var(--spacing-xl);
+    // gap: var(--spacing-xl);
+    justify-content: space-between;
+
     flex-wrap: wrap;
 
     .custom-legend-item {

@@ -12,7 +12,6 @@ const ColumnChart = () => {
   const options: ApexOptions = {
     chart: {
       type: "bar",
-      height: 300,
       toolbar: { show: false },
     },
     plotOptions: {
@@ -46,7 +45,7 @@ const ColumnChart = () => {
 
   return (
     <div className="chart-wrapper">
-      <Chart options={options} series={series} type="bar" height={310} />
+      <Chart options={options} series={series} type="bar" height={300} />
     </div>
   );
 };

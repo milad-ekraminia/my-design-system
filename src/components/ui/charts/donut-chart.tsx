@@ -42,7 +42,7 @@ const DonutChart = ({ series, title }: DonutChartProps) => {
     },
     tooltip: {
       custom: function ({ series, seriesIndex, w }) {
-        const value = series?.[seriesIndex]; 
+        const value = series?.[seriesIndex];
         const label = w.config.labels?.[seriesIndex];
         return `
           <div class="donut-tooltip">
@@ -68,10 +68,12 @@ const DonutChart = ({ series, title }: DonutChartProps) => {
   };
 
   return (
-    <div className="chart-wrapper">
-      <Chart options={options} series={series} type="donut" height={220} />
+    <>
+      <div className="chart-wrapper">
+        <Chart options={options} series={series} type="donut" height={210} />
+      </div>
       <DonutCustomLegend series={series} title={title} />
-    </div>
+    </>
   );
 };
 

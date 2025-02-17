@@ -70,7 +70,7 @@ export const ProvinceMap = () => {
       >
         <svg
           width="100%"
-          height="292"
+          height="290"
           viewBox="0 0 846 390"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"

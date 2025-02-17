@@ -2,7 +2,7 @@ import "./tree-chart.scss";
 import Tree, { Orientation, TreeLinkDatum, TreeNodeDatum } from "react-d3-tree";
 import { EnergySvg } from "@/assets/icons/energy-svg";
 import { getClassNames } from "@/helpers/get-class-names";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "../button/button";
 import FullScreenSvg from "@/assets/icons/full-screen-svg";
 import RotateSvg from "@/assets/icons/rotate-svg";

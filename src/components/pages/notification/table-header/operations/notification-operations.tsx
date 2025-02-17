@@ -222,7 +222,6 @@ export const NotificationOperations = ({
         isOpen={isDrawerOpen}
       />
       <DrawerTable
-        title="Kesintiye Ata"
         onClose={() => {
           setTableDrawer(false);
         }}

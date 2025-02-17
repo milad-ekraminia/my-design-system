@@ -4,6 +4,7 @@ import Drawer from "@/components/ui/drawer/drawer";
 import Tabs from "@/components/ui/tabs/tabs";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { Input } from "@/components/ui/input/Input";
+import { TextArea } from "../../input/textarea/textarea";
 
 interface DrawerProps {
   isOpen: boolean;
@@ -80,7 +81,7 @@ export const DrawerForms = ({ isOpen, onClose, title }: DrawerProps) => {
                 setValue={() => {}}
                 options={[]}
               />
-              <Input label="Açıklama" textarea={true} />
+              <TextArea label="Açıklama" />
             </div>
           ) : (
             <div className="drawer-forms-cotainer__content-omp">
@@ -97,11 +98,7 @@ export const DrawerForms = ({ isOpen, onClose, title }: DrawerProps) => {
                 setValue={() => {}}
                 options={[]}
               />
-              <Input
-                label="Açıklama"
-                textarea={true}
-                placeholder="Metninizi giriniz."
-              />
+              <TextArea label="Açıklama" placeholder="Metninizi giriniz." />
               <div className="info">
                 <div className="info__icon">
                   <TableAlertSvg />

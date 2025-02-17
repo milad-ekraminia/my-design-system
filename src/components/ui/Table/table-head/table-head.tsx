@@ -58,7 +58,8 @@ const TableHeaderMemo = ({
           ) : null}
           {hasRadio ? <td></td> : null}
           {headerGroup.headers.map((header) => {
-            const filterComponent = (header?.column?.columnDef as any)?.filterComponent || null;
+            const filterComponent =
+              (header?.column?.columnDef as any)?.filterComponent || null;
             return (
               <th
                 key={header.id}

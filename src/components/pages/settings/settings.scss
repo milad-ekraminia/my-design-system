@@ -12,8 +12,8 @@
   background: var(--bg-secondary);
   min-height: calc(100dvh - 152px);
   .cards-wrapper {
-    .ayarlar-top-cards-wrapper {
-      .ayarlar-card-item {
+    .settings-top-cards-wrapper {
+      .settings-card-item {
         @include border-style(var(--border-secondary), var(--radius-xl));
         @include flex-center(center, flex-start);
         flex-direction: column;

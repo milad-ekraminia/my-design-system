@@ -13,9 +13,9 @@ const DetailsUploadTableHeader = ({
   const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      <div className="detailsUploadHeader">
+      <div className="details-document-header">
         <h2 className="title">Dokümanlar Listesi</h2>
-        <div className="actions">
+        <div className="details-document-header__actions">
           <Button
             disabled={selectedRows?.length < 1}
             variant="danger"
@@ -33,7 +33,7 @@ const DetailsUploadTableHeader = ({
           </Button>
         </div>
       </div>
-      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} >
+      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
         <DownloadModal />
       </Modal>
     </>

@@ -19,8 +19,8 @@ const DataDetails = () => {
         <div className="data-details__item-body">
           {detailsOutageData?.map((item) => (
             <div className="item" key={item?.id}>
-              <span className="">{item?.title}</span>
-              <span className="">{item?.value}</span>
+              <span className="title">{item?.title}</span>
+              <span className="value">{item?.value}</span>
             </div>
           ))}
         </div>
@@ -51,8 +51,8 @@ const DataDetails = () => {
         <div className="data-details__item-body">
           {detailsCompletionData?.map((item) => (
             <div className="item" key={item?.id}>
-              <span className="">{item?.title}</span>
-              <span className="">{item?.value}</span>
+              <span className="title">{item?.title}</span>
+              <span className="value">{item?.value}</span>
             </div>
           ))}
         </div>

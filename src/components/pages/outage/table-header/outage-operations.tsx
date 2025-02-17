@@ -8,7 +8,6 @@ import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-
 import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
 import { getClassNames } from "@/helpers/get-class-names";
 import AssignToInterruption from "./operations/assign-to-interruption";
-import OutageTree from "./operations/outage-tree";
 import CreateLevel from "./operations/create-level";
 import { DrawerTable } from "./drawer-table";
 import {
@@ -19,6 +18,8 @@ import { DrawerForms } from "./drawer-forms";
 import CancelNotification from "./operations/cancel-notification";
 import Drawer from "@/components/ui/drawer/drawer";
 import DetailsDrawer from "./operations/details-drawer";
+import { NetworkSvg } from "@/assets/icons/network-svg";
+import TreeChart from "@/components/ui/tree-chart/tree-chart";
 interface OperationsProps {
   selectedRows?: number[];
 }
@@ -37,6 +38,15 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
     description: "",
     type: "",
   });
+  const [treeChartModal, setTreeChartModal] = useState(false);
+  const [modalSize, setModalSize] = useState<"" | "full">("");
+
+  const closeDrawer = () => {
+    setTreeChartModal(false);
+  };
+  const modalSizeHanlder = () => {
+    setModalSize(modalSize == "" ? "full" : "");
+  };
 
   const IsMultiple = selectedRows.length > 1;
   const handleCancel = () => {
@@ -70,6 +80,9 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           type: "archive-notif",
         });
         break;
+      case "tree":
+        setTreeChartModal(!treeChartModal);
+        break;
       case "data":
         setIsDrawerOpen(!isDrawerOpen);
         setDrawerValues({
@@ -87,7 +100,21 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         setIsDrawerOpen={setIsDrawerOpen}
         isDrawerOpen={isDrawerOpen}
       />
-      <OutageTree selectedRows={selectedRows} />
+      <button
+        className={getClassNames("menu-item", [[IsMultiple, "disabled"]])}
+        disabled={IsMultiple}
+        onClick={() => {
+          optionsHandler("tree");
+        }}
+      >
+        <div className="menu-item-text">
+          <div className="menu-item-text-title">
+            <NetworkSvg stroke="#475467" />
+            <span>Kesintiyi Ağaçta Göster</span>
+          </div>
+        </div>
+      </button>
+      {/* <OutageTree selectedRows={selectedRows} /> */}
       <CreateLevel
         selectedRows={selectedRows}
         setTableDrawer={setTableDrawer}
@@ -209,6 +236,18 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         ) : (
           <DrawerForms drawerValues={drawerValues} />
         )}
+      </Drawer>
+      <Drawer
+        isOpen={treeChartModal}
+        onClose={closeDrawer}
+        hasFooter={false}
+        isFull={modalSize}
+      >
+        <TreeChart
+          title="Tek Hat Gösterimi"
+          modalSizeHanlder={modalSizeHanlder}
+          showZoom={false}
+        />
       </Drawer>
     </>
   );

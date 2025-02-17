@@ -90,8 +90,13 @@ const renderForeignObjectNode = ({
 interface TreeChartProps {
   title: string;
   modalSizeHanlder: () => void;
+  showZoom?: boolean;
 }
-const TreeChart = ({ title, modalSizeHanlder }: TreeChartProps) => {
+const TreeChart = ({
+  title,
+  modalSizeHanlder,
+  showZoom = true,
+}: TreeChartProps) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate, setTranslate] = useState({ x: 0, y: 0 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
@@ -164,14 +169,16 @@ const TreeChart = ({ title, modalSizeHanlder }: TreeChartProps) => {
         pathFunc={"diagonal"}
         pathClassFunc={getDynamicPathClass}
       />
-      <div className="zoom-icons">
-        <Button variant="secondary" onClick={handleZoomIn}>
-          +
-        </Button>
-        <Button variant="secondary" onClick={handleZoomOut}>
-          -
-        </Button>
-      </div>
+      {showZoom ? (
+        <div className="zoom-icons">
+          <Button variant="secondary" onClick={handleZoomIn}>
+            +
+          </Button>
+          <Button variant="secondary" onClick={handleZoomOut}>
+            -
+          </Button>
+        </div>
+      ) : null}
     </div>
   );
 };

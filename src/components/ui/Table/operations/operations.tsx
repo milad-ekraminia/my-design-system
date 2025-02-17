@@ -14,12 +14,12 @@ import { NotificationModal } from "@/components/ui/notification/notification-mod
 import { DrawerForms } from "./drawer-forms";
 import "./operations.scss";
 import { DrawerTable } from "./drawer-table";
-import {
-  outageOperationColumns,
-  outageOperationData,
-} from "@/helpers/data/outage";
+import { outageOperationColumns, outageOperationData } from "@/helpers/data/outage";
 
-export const Operations = () => {
+interface OperationsProps {
+  selectedRows?: number[];
+}
+export const Operations = ({ selectedRows = [] }: OperationsProps) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);

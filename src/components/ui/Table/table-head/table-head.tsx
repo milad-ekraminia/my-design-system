@@ -1,80 +1,64 @@
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import { flexRender, HeaderGroup } from "@tanstack/react-table";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
 import { FilterSvg } from "@/assets/icons/filter-svg";
 import { SortSvg } from "@/assets/icons/sort-svg";
-import SelectInput from "@/components/ui/input/select-input/select-input";
-import { Input } from "@/components/ui/input/Input";
 import { Button } from "@/components/ui/button/button";
 import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
 interface IHeaderProps {
   // type will be set after recieving api form
   headerGroups: HeaderGroup<any>[];
+  data: any;
+  selectRowsHandler?: (id: number, isAll?: boolean) => void;
+  hasCheckbox: boolean;
+  selectedRows?: number[];
+  hasRadio: boolean;
 }
 
-const TableHeaderMemo = ({ headerGroups }: IHeaderProps) => {
-  const [isChecked, setIsChecked] = useState(false);
+const TableHeaderMemo = ({
+  headerGroups,
+  selectRowsHandler,
+  hasCheckbox,
+  selectedRows,
+  data,
+  hasRadio,
+}: IHeaderProps) => {
   const thRef = useRef<HTMLTableCellElement>(null);
-  const handleCheckboxChange = (checked: boolean) => {
-    setIsChecked(checked);
-  };
-  const selectOptions = [
-    {
-      displayName: "Eşittir",
-      value: 1,
-      id: 1,
-    },
-    {
-      displayName: "Eşit Değildir",
-      value: 2,
-      id: 2,
-    },
-    {
-      displayName: "Büyük veya Eşittir",
-      value: 3,
-      id: 3,
-    },
-    {
-      displayName: "Daha Küçük",
-      value: 4,
-      id: 4,
-    },
-    {
-      displayName: "Küçük veya Eşittir",
-      value: 5,
-      id: 5,
-    },
-    {
-      displayName: "Boş",
-      value: 6,
-      id: 6,
-    },
-    {
-      displayName: "Dolu",
-      value: 7,
-      id: 7,
-    },
-  ];
-  const filterContent = (
-    <div className="table-header-filter-content">
-      <SelectInput
-        placeholder="Eşittir"
-        options={selectOptions}
-        setValue={() => {}}
-      />
-      <div className="second-element"></div>
-      <Input placeholder="Değeri Gir" />
-    </div>
-  );
 
+  const checkCategoryStatus = () => {
+    const total = data.length;
+    const activeCount = selectedRows?.length;
+
+    if (activeCount === total) return "active";
+    if (activeCount === 0) return "deactive";
+    return "semi";
+  };
+  const onFilterChange = (id: number, value: number | string) => {
+    console.log(id, value);
+  };
   return (
     <thead className="table-head" data-testid="header">
       {headerGroups.map((headerGroup) => (
         <tr key={headerGroup.id} className="table-head__row">
-          <td>
-            <Checkbox checked={isChecked} onChange={handleCheckboxChange} />
-          </td>
+          {hasCheckbox ? (
+            <td>
+              <Checkbox
+                onChange={() => {
+                  if (hasCheckbox && selectRowsHandler) {
+                    selectRowsHandler(-1, true);
+                  }
+                }}
+                checked={
+                  checkCategoryStatus() == "active" ||
+                  checkCategoryStatus() == "semi"
+                }
+                status={checkCategoryStatus()}
+              />
+            </td>
+          ) : null}
+          {hasRadio ? <td></td> : null}
           {headerGroup.headers.map((header) => {
+            const filterComponent = (header?.column?.columnDef as any)?.filterComponent || null;
             return (
               <th
                 key={header.id}
@@ -90,19 +74,23 @@ const TableHeaderMemo = ({ headerGroups }: IHeaderProps) => {
                     )}
                   </div>
                 )}
-                <PortalDropdownWrapper
-                  toggleBtn={<FilterSvg />}
-                  closeButton={false}
-                  leftOffset={-170}
-                  bottomButtons={
-                    <div>
-                      <Button variant="primary">Filtre</Button>
-                      <Button variant="secondary">Sil</Button>
-                    </div>
-                  }
-                >
-                  {filterContent}
-                </PortalDropdownWrapper>
+                {filterComponent && (
+                  <PortalDropdownWrapper
+                    toggleBtn={<FilterSvg />}
+                    closeButton={false}
+                    leftOffset={-170}
+                    bottomButtons={
+                      <div>
+                        <Button variant="primary">Filtre</Button>
+                        <Button variant="secondary">Sil</Button>
+                      </div>
+                    }
+                  >
+                    {filterComponent((value: string | number) =>
+                      onFilterChange(Number(header.column.id), value)
+                    )}
+                  </PortalDropdownWrapper>
+                )}
                 <div className={`sort-icon `}>
                   <SortSvg />
                 </div>

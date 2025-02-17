@@ -2,16 +2,21 @@ import { DownloadSvg } from "@/assets/icons/download-svg";
 import { SettingSvg } from "@/assets/icons/setting-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
-import { Operations } from "@/components/ui/Table/operations/operations";
 import SearchContent from "./search-content";
+import { NotificationOperations } from "./operations/notification-operations";
 
-const NotificationTableHeader = () => {
+interface NotificationTableHeaderProps {
+  selectedRows: number[];
+}
+const NotificationTableHeader = ({
+  selectedRows,
+}: NotificationTableHeaderProps) => {
   return (
     <div className="table-wrapper__header">
       <span className="table-wrapper__header-title">Bildirimlar listesi</span>
 
       <div className="table-wrapper__header-actions">
-        <Operations />
+        <NotificationOperations selectedRows={selectedRows} />
         <Button onClick={() => {}} leftIcon={<DownloadSvg />}>
           <span className="">Dışa Aktar</span>
         </Button>

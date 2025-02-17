@@ -19,6 +19,13 @@ const Table = <T,>({
   renderLoading,
   maxHeight,
   headerChildren,
+  selectRowsHandler,
+  hasRadio = false,
+  setRadioSelect = () => {},
+  selectedItem,
+  hasCheckbox = false,
+  selectedRows = [],
+  hasPagination = true,
 }: ITableProps<T>) => {
   const [currentPage, setCurrentPage] = useState(1);
   const totalPages = 10;
@@ -53,7 +60,6 @@ const Table = <T,>({
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
   };
-  // todo if the dropdown is same in whole project move to component
 
   return (
     <div
@@ -68,7 +74,14 @@ const Table = <T,>({
         // style={{ height: rows.length * 40 }}
       >
         <table className="table-x">
-          <TableHeader headerGroups={table.getHeaderGroups()} />
+          <TableHeader
+            headerGroups={table.getHeaderGroups()}
+            selectRowsHandler={selectRowsHandler}
+            hasCheckbox={hasCheckbox}
+            selectedRows={selectedRows}
+            data={data}
+            hasRadio={hasRadio}
+          />
           <tbody
             className="table-body"
             style={{
@@ -91,7 +104,7 @@ const Table = <T,>({
                 const row = rows[virtualRow.index];
 
                 return (
-                  <React.Fragment key={row.id}>
+                  <React.Fragment key={row.index}>
                     <TableRow
                       key={virtualRow.index}
                       rowIndex={virtualRow.index}
@@ -101,6 +114,12 @@ const Table = <T,>({
                       rowVirtualizer={rowVirtualizer}
                       virtualRow={virtualRow}
                       row={row}
+                      selectRowsHandler={selectRowsHandler}
+                      hasCheckbox={hasCheckbox}
+                      selectedRows={selectedRows}
+                      hasRadio={hasRadio}
+                      setRadioSelect={setRadioSelect}
+                      selectedItem={selectedItem}
                     />
                   </React.Fragment>
                 );
@@ -108,12 +127,14 @@ const Table = <T,>({
           </tbody>
         </table>
       </div>
-      <Pagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={handlePageChange}
-        hasCount={true}
-      />
+      {hasPagination ? (
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={handlePageChange}
+          hasCount={true}
+        />
+      ) : null}
     </div>
   );
 };

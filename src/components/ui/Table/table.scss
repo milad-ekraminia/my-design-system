@@ -10,6 +10,7 @@
   background: var(--bg-primary);
   gap: var(--space-4);
   box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+  
   &-borderless {
     border: none;
     .table-container {
@@ -178,6 +179,9 @@
       border-bottom: 1px solid var(--border-secondary);
       cursor: pointer;
       background: none;
+      &-disabled {
+        opacity: 0.2;
+      }
       &:last-child {
         border: none;
       }

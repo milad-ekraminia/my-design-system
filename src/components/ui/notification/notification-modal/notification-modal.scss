@@ -2,7 +2,7 @@
 .notification-modal {
   background-color: var(--base-white);
   border-radius: var(--radius-xl);
-  max-width: 544px;
+  max-width: 650px;
   width: 100%;
   padding: var(--space-4) 0;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -29,7 +29,6 @@
     }
     &-icon {
       flex-shrink: 0;
-      // margin-right: var(--space-4);
       background-color: var(--warning-100);
       padding: var(--space-3);
       @include flex-center(center, center);
@@ -43,27 +42,22 @@
         border-radius: var(--radius-full);
       }
     }
-
     &-content {
       flex-grow: 1;
-
       &-title {
         @include text-style(gray-light-700, text-lg, 600, text-lg);
         margin: 0;
       }
-
       &-description {
         @include text-style(gray-light-600, text-sm, 400, text-sm);
       }
     }
-
     &-close {
       background: none;
       border: none;
       cursor: pointer;
     }
   }
-
   &__body {
     @include text-style(gray-light-400, text-md, 400, text-md);
 
@@ -72,7 +66,6 @@
     width: 100%;
     z-index: 1;
   }
-
   &__footer {
     @include flex-center(space-between, center);
     padding: var(--space-3) var(--space-6) var(--space-1-5) var(--space-6);

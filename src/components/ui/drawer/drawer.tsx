@@ -9,6 +9,9 @@ interface DrawerProps {
   onClose: () => void;
   children: React.ReactNode;
   title?: string;
+  hasFooter?: boolean;
+  size?: "full" | "lg" | "md";
+  onSubmit?: () => void;
 }
 
 const Drawer: React.FC<DrawerProps> = ({
@@ -16,6 +19,9 @@ const Drawer: React.FC<DrawerProps> = ({
   onClose,
   children,
   title,
+  hasFooter = true,
+  size = "md",
+  onSubmit = () => {},
 }) => {
 
   return ReactDOM.createPortal(
@@ -23,25 +29,29 @@ const Drawer: React.FC<DrawerProps> = ({
       <div
         className={getClassNames("sideBar-modal-overlay", [
           [isOpen, "expanded"],
+          [isOpen && size == "full", "expanded-full"],
+          [isOpen && size == "lg", "expanded-lg"],
         ])}
       >
         <div className="sideBar-modal-content">
-          <div>
+          {title ? (
             <div className="sideBar-modal-content-header">
               <span className="sideBar-modal-content-header__title">
                 {title}
               </span>
             </div>
-            <div className="sideBar-modal-content-body">{children}</div>
-          </div>
-          <div className="sideBar-modal-content-footer">
-            <Button variant="secondary" onClick={() => {}}>
-              İptal Et
-            </Button>
-            <Button variant="primary" onClick={() => {}}>
-              Kaydet
-            </Button>
-          </div>
+          ) : null}
+          <div className="sideBar-modal-content-body">{children}</div>
+          {hasFooter ? (
+            <div className="sideBar-modal-content-footer">
+              <Button variant="secondary" onClick={onClose}>
+                İptal Et
+              </Button>
+              <Button variant="primary" onClick={onSubmit}>
+                Kaydet
+              </Button>
+            </div>
+          ) : null}
         </div>
       </div>
       {isOpen && (

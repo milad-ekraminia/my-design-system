@@ -18,7 +18,7 @@ interface ModalProps {
   onCancel: () => void;
   submitButtonText?: string;
   cancelButtonText?: string;
-
+  modalSize?: "sm" | "md" | "lg" | "full";
   footerType?:
     | "confirmationNotif"
     | "confirmationError"
@@ -37,9 +37,9 @@ export const NotificationModal: React.FC<ModalProps> = ({
   onCancel,
   submitButtonText = "Confirm",
   cancelButtonText = "Cancel",
-
   footerType = "confirmationNotif",
   icon = <AlertSvg fill="#FEF0C7" />,
+  modalSize = "sm",
 }) => {
   if (!isOpen) return null;
   const footerSection = () => {
@@ -78,7 +78,7 @@ export const NotificationModal: React.FC<ModalProps> = ({
     );
   };
   return (
-    <Modal isOpen={isOpen} onClose={onClose}>
+    <Modal isOpen={isOpen} onClose={onClose} modalSize={modalSize}>
       <div className="notification-modal">
         <div className="notification-modal__header">
           <div className="notification-modal__header-pattern">

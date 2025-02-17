@@ -11,9 +11,14 @@
   cursor: auto;
   z-index: 1000;
   &-expanded {
-    width: 50vw;
+    width: 45vw;
+    &-lg {
+      width: 75vw;
+    }
+    &-full {
+      width: 100vw;
+    }
   }
-
   .sideBar-modal-content {
     background-color: white;
     border-radius: var(--radius-md) 0 0 var(--radius-md);
@@ -45,12 +50,13 @@
     &-body {
       width: 100%;
       padding: var(--spacing-xl) var(--spacing-3xl);
+      height: 100%;
+      overflow: auto;
     }
     &-footer {
       width: 100%;
       padding: var(--spacing-3xl);
       @include flex-center(space-around, center);
-
       gap: var(--spacing-xl);
       button {
         width: 50%;

@@ -18,11 +18,6 @@ const UsersTable = ({
     <Table
       data={settingsUsersTableData}
       columns={userTableColumn}
-      rowBgColor="bg-light"
-      headerBgColor="bg-dark"
-      headerTextColor="text-white"
-      hideHeader={false}
-      openmasterdetail={false}
       isLoading={false}
       renderLoading={() => <div>Loading...</div>}
       maxHeight="400px"

@@ -4,7 +4,7 @@ import TimePicker from "react-multi-date-picker/plugins/time_picker";
 import "./date-input.scss";
 
 const DateInput = ({
-  periodType,
+  periodType ='',
   dateFormat,
   label,
   minDate = new Date("1900-01-01"),
@@ -15,12 +15,12 @@ const DateInput = ({
   hasMax = false,
   disableDayPicker = false,
 }: {
-  periodType: string;
-  dateFormat: string;
+  periodType?: string;
+  dateFormat?: string;
   label?: string;
   minDate?: Date;
-  value: Date | string;
-  name: string;
+  value?: Date | string;
+  name?: string;
   onChange: (e: any) => void;
   hasAllOption?: boolean;
   hasMax?: boolean;

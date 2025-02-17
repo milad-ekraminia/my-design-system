@@ -24,7 +24,6 @@ const Modal: React.FC<ModalProps> = ({
         <button className="modal-close" onClick={onClose}>
           <CloseSvg />
         </button>
-
         {children}
       </div>
       {isOpen && (

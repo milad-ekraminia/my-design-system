@@ -1,116 +1,23 @@
-// CONSIDER IGNORING THE LINT ERRORS SINCE THIS COMPONENT IS NOT
-// FINISHED YET AND HAVE BEEN DEVELOPED FOR TESTING AND ANALYZING PURPOSES
 import "./tree-chart.scss";
-import Tree from "react-d3-tree";
-import { useCenteredTree } from "@/hooks/useCenteredTree";
+import Tree, { Orientation, TreeLinkDatum, TreeNodeDatum } from "react-d3-tree";
 import { EnergySvg } from "@/assets/icons/energy-svg";
 import { getClassNames } from "@/helpers/get-class-names";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "../button/button";
 import FullScreenSvg from "@/assets/icons/full-screen-svg";
 import RotateSvg from "@/assets/icons/rotate-svg";
 import CircledArrowTopSvg from "@/assets/icons/circled-arrow-top-svg";
+import { orgChart } from "@/helpers/data/tree-map";
 
-const orgChart = {
-  name: "BABH3",
-  type: "primary",
-  typeName: "OG",
-  attributes: {
-    orgStatus: "active",
-    energyType: "pending",
-  },
-  children: [
-    {
-      name: "BABH2",
-      type: "primary",
-      typeName: "OG",
-      attributes: {
-        orgStatus: "active",
-        energyType: "on",
-      },
-      children: [
-        {
-          name: "BABH2",
-          type: "primary",
-          typeName: "OG",
-          attributes: {
-            orgStatus: "active",
-            energyType: "pending",
-          },
-        },
-        {
-          name: "BABH2",
-          type: "primary",
-          typeName: "OG",
-          attributes: {
-            orgStatus: "active",
-            energyType: "pending",
-          },
-        },
-      ],
-    },
-    {
-      name: "BABH1",
-      type: "primary",
-      typeName: "OG",
-      attributes: {
-        orgStatus: "active",
-        energyType: "pending",
-      },
-    },
-    {
-      name: "BABH3",
-      type: "primary",
-      typeName: "OG",
-      attributes: {
-        orgStatus: "active",
-        energyType: "pending",
-      },
-    },
-    {
-      name: "BABH6",
-      type: "primary",
-      typeName: "OG",
-      attributes: {
-        orgStatus: "deactive",
-        energyType: "pending",
-      },
-      children: [
-        {
-          name: "TAD593H3",
-          type: "secondary",
-          typeName: "AG",
-          attributes: {
-            orgStatus: "active",
-            energyType: "on",
-          },
-        },
-      ],
-    },
-    {
-      name: "BABH4",
-      type: "primary",
-      typeName: "OG",
-      attributes: {
-        orgStatus: "deactive",
-        energyType: "pending",
-      },
-      children: [
-        {
-          name: "BABH4",
-          type: "primary",
-          typeName: "OG",
-          attributes: {
-            orgStatus: "active",
-            energyType: "on",
-          },
-        },
-      ],
-    },
-  ],
-};
+interface CustomTreeNodeDatum extends TreeNodeDatum {
+  typeName?: string;
+  type?: string;
+  attributes?: {
+    energyType?: "on" | "off" | "pending";
+  };
+}
 
-const renderEnergyStatus = (nodeDatum: any) => {
+const renderEnergyStatus = (nodeDatum: CustomTreeNodeDatum) => {
   let energyTypeTitle = "Enerji Var";
   let energyTypeIconStroke = "#079455";
   let energyTypeIconClass = "";
@@ -147,15 +54,23 @@ const renderForeignObjectNode = ({
   nodeDatum,
   toggleNode,
   foreignObjectProps,
-}: any) => (
+}: {
+  nodeDatum: CustomTreeNodeDatum;
+  toggleNode: () => void;
+  foreignObjectProps: any;
+}) => (
   <g>
-    {/* `foreignObject` requires width & height to be explicitly set. */}
     <foreignObject {...foreignObjectProps}>
-      <button onClick={toggleNode} className="node-box">
+      <button
+        onClick={toggleNode}
+        className={getClassNames("node-box", [
+          [nodeDatum?.typeName === "AG", "ag"],
+        ])}
+      >
         <div className="node-item">
           <span
             className={`${getClassNames("node-icon-name", [
-              [nodeDatum?.type && nodeDatum?.type === "secondary", "secondary"],
+              [nodeDatum?.type === "secondary", "secondary"],
             ])} node-icon`}
           >
             {nodeDatum?.typeName}
@@ -175,12 +90,17 @@ const renderForeignObjectNode = ({
 interface TreeChartProps {
   title: string;
   modalSizeHanlder: () => void;
+  showZoom?: boolean;
 }
-
-const TreeChart = ({ title, modalSizeHanlder }: TreeChartProps) => {
-  // Use the hook to get a centered translate and container ref.
-  const [translate, containerRef] = useCenteredTree();
-  const [orientation, setOrientation] = useState("vertical");
+const TreeChart = ({
+  title,
+  modalSizeHanlder,
+  showZoom = true,
+}: TreeChartProps) => {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [translate, setTranslate] = useState({ x: 696, y: 200 });
+  console.log("🚀 ~ translate:", translate)
+  const [orientation, setOrientation] = useState<Orientation>("vertical");
   const [zoomLevel, setZoomLevel] = useState(1);
   const nodeSize = { x: 200, y: 200 };
   const foreignObjectProps = {
@@ -189,36 +109,32 @@ const TreeChart = ({ title, modalSizeHanlder }: TreeChartProps) => {
     x: -80,
     y: -80,
   };
-
-  // Add arrow marker definitions to the SVG.
-  useEffect(() => {
-    if (containerRef.current) {
-      const svg = containerRef.current.querySelector("svg");
-      if (!svg) return;
-
-      // Only add the marker if it doesn't exist.
-      if (!svg.querySelector("defs")) {
-        const defs = document.createElementNS(
-          "http://www.w3.org/2000/svg",
-          "defs"
-        );
-        defs.innerHTML = `
-          <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5"
-            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#98a2b3"/>
-          </marker>
-        `;
-        svg.prepend(defs);
-      }
-    }
-  }, [containerRef]);
+  // useEffect(() => {
+  //   if (containerRef.current) {
+  //     const { width, height } = containerRef.current.getBoundingClientRect();
+  //     setTranslate({
+  //       x: width / 2, 
+  //       y: nodeSize.y, 
+  //     });
+  //   }
+  //   return () => {};
+  // }, []);
 
   const rotateHandler = () => {
-    setOrientation((prev) => (prev === "vertical" ? "horizontal" : "vertical"));
+    setOrientation(
+      (prev) => (prev === "vertical" ? "horizontal" : "vertical") as Orientation
+    );
   };
+  const handleZoomIn = () => setZoomLevel((prev) => Math.min(prev + 0.5, 2));
+  const handleZoomOut = () => setZoomLevel((prev) => Math.max(prev - 0.5, 0.2));
+  const getDynamicPathClass = (link: TreeLinkDatum) => {
+    const targetNode = link.target.data as CustomTreeNodeDatum;
 
-  const handleZoomIn = () => setZoomLevel((prev) => Math.min(prev + 0.7, 5));
-  const handleZoomOut = () => setZoomLevel((prev) => Math.max(prev - 0.4, 0.2));
+    if (targetNode.typeName === "AG") {
+      return "link__ag";
+    }
+    return "link__og";
+  };
 
   return (
     <div className="tree" ref={containerRef}>
@@ -242,17 +158,13 @@ const TreeChart = ({ title, modalSizeHanlder }: TreeChartProps) => {
           >
             <span>Tam Ekran</span>
           </Button>
-          {/* <Button variant="secondary" onClick={handleZoomIn}>
-            <span>🔍 Zoom In</span>
-          </Button>
-          <Button variant="secondary" onClick={handleZoomOut}>
-            <span>🔎 Zoom Out</span>
-          </Button> */}
         </div>
       </div>
 
       <Tree
-        key={zoomLevel} // Changing the key forces the Tree to re-render when zoom changes.
+        zoom={zoomLevel}
+        zoomable={true}
+        key={zoomLevel}
         data={orgChart}
         translate={translate}
         nodeSize={nodeSize}
@@ -260,11 +172,19 @@ const TreeChart = ({ title, modalSizeHanlder }: TreeChartProps) => {
           renderForeignObjectNode({ ...rd3tProps, foreignObjectProps })
         }
         orientation={orientation}
-        pathFunc={"step"}
-        zoom={zoomLevel}
-        initialDepth={200}
-        pathClassFunc={() => "rd3t-link"}
+        pathFunc={"diagonal"}
+        pathClassFunc={getDynamicPathClass}
       />
+      {showZoom ? (
+        <div className="zoom-icons">
+          <Button variant="secondary" onClick={handleZoomIn}>
+            +
+          </Button>
+          <Button variant="secondary" onClick={handleZoomOut}>
+            -
+          </Button>
+        </div>
+      ) : null}
     </div>
   );
 };

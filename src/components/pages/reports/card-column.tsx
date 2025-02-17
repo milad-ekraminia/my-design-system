@@ -11,34 +11,32 @@ export const CardColumn = () => {
         totalPages={10}
         onPageChange={() => {}}
       >
-        <>
-          {reportsCards.map((item) => (
-            <div className="card-column__list-item" key={item?.id}>
-              <div className="item-rows">
-                <div className="item-row">
-                  <span className="row-header">Rapor Adı</span>
-                  <span className="row-value">{item?.reportName}</span>
-                </div>
-                <div className="item-row">
-                  <span className="row-header">Tarih</span>
-                  <span className="row-value">{item?.date}</span>
-                </div>
-                <div className="item-row">
-                  <span className="row-header">Kullanıcı</span>
-                  <span className="row-value">{item?.user}</span>
-                </div>
+        {reportsCards.map((item) => (
+          <div className="reports-card-column__list-item" key={item?.id}>
+            <div className="item-rows">
+              <div className="item-row">
+                <span className="row-header">Rapor Adı</span>
+                <span className="row-value">{item?.reportName}</span>
               </div>
-              <div className="handlers">
-                <Button variant="primary">
-                  <span className="">Tarih Değiştir</span>
-                </Button>
-                <Button variant="secondary">
-                  <span className="">Oluştur</span>
-                </Button>
+              <div className="item-row">
+                <span className="row-header">Tarih</span>
+                <span className="row-value">{item?.date}</span>
+              </div>
+              <div className="item-row">
+                <span className="row-header">Kullanıcı</span>
+                <span className="row-value">{item?.user}</span>
               </div>
             </div>
-          ))}
-        </>
+            <div className="handlers">
+              <Button variant="primary">
+                <span className="">Tarih Değiştir</span>
+              </Button>
+              <Button variant="secondary">
+                <span className="">Oluştur</span>
+              </Button>
+            </div>
+          </div>
+        ))}
       </CardColumnWrapper>
     </div>
   );

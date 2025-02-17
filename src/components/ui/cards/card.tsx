@@ -21,17 +21,17 @@ const Card = ({
   chartStatus,
 }: CardProps) => {
   return (
-    <div className="information-card">
-      <h4 className="title">{title}</h4>
-      <div className="content">
+    <div className="information-cards">
+      <h4 className="information-cards__title">{title}</h4>
+      <div className="information-cards__content">
         <div className="info-container">
           <div className="chart-container">
             <h1 className="count">{count}</h1>
             {chartStatus === "ascending" ? (
-          <DescendingChartSvg />
-        ) : (
-          <AscendingChartSvg />
-        )}
+              <DescendingChartSvg />
+            ) : (
+              <AscendingChartSvg />
+            )}
           </div>
           <div className="info">
             <span
@@ -45,7 +45,6 @@ const Card = ({
             <span className="description">Dün Aynı Saatte {periodicCount}</span>
           </div>
         </div>
-
       </div>
     </div>
   );

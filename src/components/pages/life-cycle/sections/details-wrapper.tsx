@@ -1,15 +1,15 @@
 import React from "react";
-interface DetailsWrapperProps {
+interface StepperDataWrapperProps {
   title: string;
   children: React.ReactNode;
 }
-export const DetailsWrapper = ({ title, children }: DetailsWrapperProps) => {
+export const StepperDataWrapper = ({ title, children }: StepperDataWrapperProps) => {
   return (
-    <div className="details-wrapper">
-      <div className="details-wrapper-header">
+    <div className="stepper-data">
+      <div className="stepper-data__header">
         <span className="title">{title}</span>
       </div>
-      <div className="details-wrapper-body">{children}</div>
+      <div className="stepper-data__body">{children}</div>
     </div>
   );
 };

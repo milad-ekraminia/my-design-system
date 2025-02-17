@@ -1,8 +1,8 @@
-.date-input-container {
+.date-input {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  .date-input-label {
+  &__label {
     width: 100%;
     text-align: start;
     font-size: var(--font-size-text-sm);

@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/button/button";
 
 export const FileUploader = () => {
   return (
-    <div className="upload-container">
-      <input type="file" id="file-upload" className="file-upload-input" />
-      <label htmlFor="file-upload" className="file-upload-label">
+    <div className="file-upload">
+      <input type="file" id="file-upload" className="file-upload__input" />
+      <label htmlFor="file-upload" className="file-upload__label">
         <div className="upload-icon">
           <Button variant="secondary">
             <UploadSvg />

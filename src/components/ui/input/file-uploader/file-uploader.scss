@@ -1,5 +1,5 @@
 @use "/src/assets/styles/mixins" as *;
-.upload-container {
+.file-upload {
   @include flex-center(center, center);
   width: 100%;
   max-width: 800px;
@@ -14,11 +14,11 @@
   @include border-style(var(--border-secondary), var(--radius-xl));
   background: var(--bg-primary);
 
-  .file-upload-input {
+  &__input {
     display: none;
   }
 
-  .file-upload-label {
+  &__label {
     @include flex-center(center, center);
     flex-direction: column;
     text-align: center;

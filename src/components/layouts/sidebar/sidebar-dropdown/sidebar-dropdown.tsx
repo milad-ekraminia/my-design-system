@@ -60,11 +60,11 @@ export const SibdeBarDropdown = () => {
           onTabClick={(tabIndex) => console.log(`Tab ${tabIndex} clicked`)}
         />
       </div>
-      <div className="profile-info__dropdown--lowerside">
-        <span className="profile-info__dropdown--lowerside-title">
+      <div className="profile-info__dropdown-lowerside">
+        <span className="profile-info__dropdown-lowerside-title">
           Switch workspace
         </span>
-        <div className="profile-info__dropdown--lowerside-workspace">
+        <div className="profile-info__dropdown-lowerside-workspace">
           <button
             className={`workspace-item`}
             onClick={() => {

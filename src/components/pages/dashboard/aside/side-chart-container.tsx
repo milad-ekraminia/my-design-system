@@ -11,7 +11,7 @@ const SideChartContainer = ({
   options,
 }: SideChartContainerProps) => {
   return (
-    <div className="chart-container">
+    <div className="dashboard-aside__chart-box">
       <div className="header">
         <div className="title">
           <h3>{title}</h3>

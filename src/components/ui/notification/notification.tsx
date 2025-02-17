@@ -1,3 +1,4 @@
+import "./notification.scss";
 import { BellSvg } from "@/assets/icons/bell-svg";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { NotifFailSvg } from "@/assets/icons/notif-fail-svg";
@@ -36,13 +37,16 @@ export const Notification = () => {
   return (
     <>
       <div className="notification-container">
-        <button className="notification-button" onClick={handleClick}>
+        <button
+          className="notification-container__button"
+          onClick={handleClick}
+        >
           <BellSvg />
         </button>
-        <div className="notification-list">
+        <div className="notification-container__list">
           {showNotifs &&
             notifications.map((item, index) => (
-              <div className="notification-card" key={index}>
+              <div className="notification-container__card" key={index}>
                 <div className="notification-card-content">
                   {getIcon(item.type)}
                   <p>{item.message}</p>

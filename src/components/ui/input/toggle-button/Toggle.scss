@@ -10,7 +10,7 @@
     height: 0;
   }
 
-  .slider {
+  &__slider {
     position: absolute;
     cursor: pointer;
     top: 0;
@@ -36,7 +36,7 @@
     }
   }
 
-  &.active .slider {
+  &.active &__slider {
     background-color: var(--bg-brand-solid);
 
     &::before {

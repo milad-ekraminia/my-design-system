@@ -17,7 +17,8 @@
   &-expanded {
     width: 280px;
   }
-  .navigation-container {
+
+  &__navigation {
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -25,57 +26,60 @@
     align-items: center;
     gap: var(--spacing-3xl);
     align-self: stretch;
-    .logo-container {
-      align-self: start;
-      padding: 0px var(--spacing-2xl) 0px var(--spacing-xl);
-      .logo {
-        width: 48px;
-        height: 52px;
-      }
+  }
+
+  &__logo {
+    align-self: start;
+    padding: 0px var(--spacing-2xl) 0px var(--spacing-xl);
+    .pic {
+      width: 48px;
+      height: 52px;
     }
-    .navigation {
-      display: flex;
+  }
+
+  &__menu {
+    display: flex;
+    width: 100%;
+    padding: 0px var(--spacing-xl);
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    align-self: stretch;
+    &-expanded {
+      align-items: start;
+    }
+    &__item {
+      @include flex-center(center, center);
+      padding: var(--spacing-md);
+      background-color: none;
+      border-radius: var(--radius-sm);
       width: 100%;
-      padding: 0px var(--spacing-xl);
-      flex-direction: column;
-      align-items: center;
-      gap: var(--spacing-md);
-      align-self: stretch;
       &-expanded {
-        align-items: start;
+        align-items: center;
+        justify-content: start;
+        padding: var(--spacing-md) var(--spacing-lg);
       }
-      .navigation-item {
-        @include flex-center(center, center);
-        padding: var(--spacing-md);
-        background-color: none;
-        border-radius: var(--radius-sm);
+
+      &-active {
+        background-color: var(--bg-brand-primary);
+      }
+
+      .nav-link {
+        @include flex-center(flex-start, center);
+        gap: var(--spacing-lg);
         width: 100%;
-        &-expanded {
-          align-items: center;
-          justify-content: start;
-          padding: var(--spacing-md) var(--spacing-lg);
-        }
+      }
 
+      .title {
+        @include text-style(text-tertiary-600, text-md, 600, text-md);
+        white-space: nowrap;
         &-active {
-          background-color: var(--bg-brand-primary);
-        }
-
-        .nav-link {
-          @include flex-center(flex-start, center);
-          gap: var(--spacing-lg);
-          width: 100%;
-        }
-
-        .title {
-          @include text-style(text-tertiary-600, text-md, 600, text-md);
-          white-space: nowrap;
-          &-active {
-            color: var(--fg-brand-primary-600);
-          }
+          color: var(--fg-brand-primary-600);
         }
       }
     }
   }
+
   .profile-info {
     display: flex;
     padding: 0px var(--spacing-xl) var(--spacing-3xl) var(--spacing-xl);
@@ -86,7 +90,7 @@
     &-expanded {
       align-items: start;
     }
-    .expand-button {
+    &__expand {
       @include flex-center();
       width: 48px;
       height: 48px;
@@ -133,7 +137,7 @@
         }
       }
 
-      &--lowerside {
+      &-lowerside {
         border-top: 1px solid #e0e0e0;
         border-bottom: 1px solid #e0e0e0;
         border-radius: 0 0 var(--radius-md) var(--radius-md);

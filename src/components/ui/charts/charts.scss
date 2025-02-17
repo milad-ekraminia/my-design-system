@@ -38,37 +38,36 @@
   h3 {
     @include text-style(text-secondary-700, text-md, 600, text-md);
   }
+}
 
-  .custom-legend-item-wrapper {
+.donut-custom-legends {
+  display: flex;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  &__item {
     display: flex;
-    // gap: var(--spacing-xl);
-    justify-content: space-between;
-
-    flex-wrap: wrap;
-
-    .custom-legend-item {
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 14px;
+    .marker {
       display: flex;
       align-items: center;
-      gap: var(--spacing-xs);
-      font-size: 14px;
-      .marker {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        .custom-legend-marker {
-          display: inline-block;
-          width: 20px;
-          height: 8px;
-          border-radius: 999px;
-        }
+      gap: 6px;
+      .custom-legend-marker {
+        display: inline-block;
+        width: 20px;
+        height: 8px;
+        border-radius: 999px;
+      }
 
-        .custom-legend-label {
-          @include text-style(text-secondary-700, text-sm, 500, text-sm);
-        }
+      .custom-legend-label {
+        @include text-style(text-secondary-700, text-sm, 500, text-sm);
       }
-      .custom-legend-value {
-        @include text-style(text-secondary-700, text-sm, 600, text-sm);
-      }
+    }
+    .custom-legend-value {
+      @include text-style(text-secondary-700, text-sm, 600, text-sm);
     }
   }
 }
@@ -96,10 +95,10 @@
   }
 }
 
-.map-graph-custom-footer {
+.map-graph-footer {
   width: 100%;
   @include flex-center(space-between, center);
-  &__legend {
+  &__custom-legend {
     width: 100%;
     @include flex-center(flex-start, center);
     gap: 18px;

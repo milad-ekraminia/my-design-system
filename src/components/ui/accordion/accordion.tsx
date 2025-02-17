@@ -33,7 +33,7 @@ const Accordion = ({ data, setOutageNumber, isSelected }: AccordionProps) => {
       onClick={() => handleCardSelect(data.outageNumber)}
       className={getClassNames("accordion", [[isSelected, "active"]])}
     >
-      <div className="header">
+      <div className="accordion__header">
         <div className="label">
           <h3 className={getClassNames("title", [[isSelected, "active"]])}>
             Kesinti Numarası:
@@ -50,7 +50,7 @@ const Accordion = ({ data, setOutageNumber, isSelected }: AccordionProps) => {
         </button>
       </div>
       <ul
-        className={getClassNames("details-container", [
+        className={getClassNames("accordion__details", [
           [isExpanded, "expanded"],
         ])}
       >

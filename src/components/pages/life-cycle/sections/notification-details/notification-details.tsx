@@ -2,12 +2,12 @@ import Table from "@/components/ui/Table/table";
 import Tabs from "@/components/ui/tabs/tabs";
 import { stepData } from "@/helpers/data/life-cycle";
 import { useState } from "react";
-import { DetailsWrapper } from "../details-wrapper";
+import { StepperDataWrapper } from "../details-wrapper";
 const NotificationDetails = () => {
   const data = stepData[0];
   const [activeTab, setActiveTab] = useState<string>(data.tabs[0].value);
   return (
-    <DetailsWrapper title="Bildirim Detayları">
+    <StepperDataWrapper title="Bildirim Detayları">
       <div className="tabs-wrapper">
         <Tabs
           activeTab={activeTab}
@@ -27,7 +27,7 @@ const NotificationDetails = () => {
         renderLoading={() => <div>Loading...</div>}
         maxHeight="400px"
       />
-    </DetailsWrapper>
+    </StepperDataWrapper>
   );
 };
 

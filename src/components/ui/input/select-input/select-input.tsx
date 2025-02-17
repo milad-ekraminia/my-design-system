@@ -60,13 +60,15 @@ const SelectInput = ({
   return (
     <div className="select-input" ref={selectRef}>
       {label && (
-        <label className="select-label" htmlFor="dropdown">
+        <label className="select__label" htmlFor="dropdown">
           {label}
         </label>
       )}
       <button
         id="dropdown"
-        className={getClassNames("select", [[!selectedOption, "placeholder"]])}
+        className={getClassNames("select-input__select", [
+          [!selectedOption, "placeholder"],
+        ])}
         onClick={handleOpenDropdown}
       >
         {selectedOption
@@ -77,7 +79,7 @@ const SelectInput = ({
       </button>
       {isOpen && (
         <ul
-          className={`select-dropdown ${
+          className={`select-input__dropdown ${
             openDirection === "up" ? "dropdown-up" : "dropdown-down"
           }`}
         >

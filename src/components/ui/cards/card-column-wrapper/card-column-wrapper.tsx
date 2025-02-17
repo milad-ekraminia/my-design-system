@@ -15,16 +15,16 @@ export const CardColumnWrapper = ({
   onPageChange,
 }: CardColumnPrps) => {
   return (
-    <div className="card-column__wrapper">
-      <div className="card-column-body">
+    <div className="card-column">
+      <div className="card-column__body">
         {title && (
-          <div className="card-column__title">
+          <div className="title">
             <span>{title}</span>
           </div>
         )}
-        <div className="card-column__list">{children}</div>
+        <div className="list">{children}</div>
       </div>
-      <div className="card-column__wrapper-footer">
+      <div className="card-column__footer">
         <Pagination
           currentPage={currentPage}
           totalPages={totalPages}

@@ -8,10 +8,10 @@ const DonutCustomLegend = ({ series, title }: CustomLegendProps) => {
   return (
     <div className="donut-legend-container">
       <h3>{title}</h3>
-      <div className="custom-legend-item-wrapper">
+      <div className="donut-custom-legends">
       {series.map((serie, index) => {
         return (
-          <div key={serie} className="custom-legend-item">
+          <div key={serie} className="donut-custom-legends__item">
             <div className="marker">
               <span
                 className="custom-legend-marker"

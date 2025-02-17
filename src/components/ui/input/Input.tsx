@@ -18,9 +18,9 @@ export const Input: React.FC<InputProps> = ({
   ...props
 }) => {
   return (
-    <div className="input-container">
+    <div className="main-input">
       {label && <label htmlFor={props.id ?? props.name}>{label}</label>}
-      <div className="input-wrapper">
+      <div className="main-input__wrapper">
         {leftIcon && (
           <span className="input-icon input-icon-left">{leftIcon}</span>
         )}
@@ -35,7 +35,7 @@ export const Input: React.FC<InputProps> = ({
           <span className="input-icon input-icon-right">{rightIcon}</span>
         )}
       </div>
-      {error && <span className="input-error-message">{error}</span>}
+      {error && <span className="main-input__error-message">{error}</span>}
     </div>
   );
 };

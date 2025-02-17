@@ -6,7 +6,9 @@ interface CardsWrapperProps {
 }
 
 const CardsWrapper = ({ variant = "default", children }: CardsWrapperProps) => {
-  return <div className={`cards-wrapper cards-wrapper-${variant}`}>{children}</div>;
+  return (
+    <div className={`cards-wrapper cards-wrapper-${variant}`}>{children}</div>
+  );
 };
 
 export default CardsWrapper;

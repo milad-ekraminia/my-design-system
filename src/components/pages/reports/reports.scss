@@ -1,6 +1,6 @@
 @use "/src/assets/styles/mixins" as *;
 
-.reports-table-wrapper {
+.reports-table {
   width: 100%;
   grid-column: span 9;
   border-radius: var(--radius-2xl);
@@ -18,10 +18,10 @@
   @include respond-to("2xl") {
     grid-column: span 8;
   }
-  .reports-header {
+  &__header {
     width: 100%;
     @include flex-center(space-between, center);
-    &-box {
+    .box {
       display: flex;
       align-items: center;
       gap: var(--spacing-md);
@@ -45,7 +45,7 @@
   @include respond-to("2xl") {
     grid-column: span 4;
   }
-  .card-column__list-item {
+  &__list-item {
     width: 100%;
     padding: var(--spacing-xl);
     gap: var(--spacing-xl);

@@ -18,18 +18,18 @@ const Sidebar = () => {
   return (
     <>
       <nav className={getClassNames("sidebar", [[isExpanded, "expanded"]])}>
-        <div className="navigation-container">
-          <div className="logo-container">
-            <img className="logo" src={logo} alt="logo" />
+        <div className="sidebar__navigation">
+          <div className="sidebar__logo">
+            <img className="pic" src={logo} alt="logo" />
           </div>
           <ul
-            className={getClassNames("navigation", [[isExpanded, "expanded"]])}
+            className={getClassNames("sidebar__menu", [[isExpanded, "expanded"]])}
           >
             {NAV_ITEMS.map(
               ({ Icon, id, route, activeProps, title }: ItemsProps) => {
                 return (
                   <li
-                    className={getClassNames("navigation-item", [
+                    className={getClassNames("sidebar__menu__item", [
                       [pathname === route, "active"],
                       [isExpanded, "expanded"],
                     ])}
@@ -60,7 +60,7 @@ const Sidebar = () => {
             [isExpanded === true, "expanded"],
           ])}
         >
-          <button className="expand-button" onClick={toggleSidebar}>
+          <button className="profile-info__expand" onClick={toggleSidebar}>
             <ExpandSvg />
           </button>
           <SibdeBarDropdown />

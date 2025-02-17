@@ -8,10 +8,10 @@
   gap: var(--spacing-lg);
   border-left: 1px solid var(--border-primary);
   padding-left: var(--spacing-xl);
-  .line {
+  &__line {
     border-bottom: 1px solid var(--border-primary);
   }
-  .chart-container {
+  &__chart-box {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-xl);
@@ -20,7 +20,7 @@
     flex-grow: 1;
     max-height: 450px;
 
-    background: var(--bg-primary);
+    background-color: var(--bg-primary);
     @include border-style(var(--border-primary), var(--radius-xl));
     box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
 

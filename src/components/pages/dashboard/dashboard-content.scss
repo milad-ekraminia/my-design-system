@@ -80,39 +80,40 @@
     h3 {
       @include text-style(text-primary-900, text-sm, 600, text-sm);
     }
+
     &__info {
       @include flex-center(flex-start, flex-start);
       flex-direction: column;
       gap: var(--spacing-md);
-      .item {
-        // background-color: red;
-        @include flex-center(flex-start, center);
-        gap: var(--spacing-md);
-        .title {
-          @include text-style(text-secondary-700, text-xs, 500, text-xs);
-        }
-        .value {
-          @include text-style(text-secondary-700, text-xs, 600, text-xs);
-        }
-        .active {
-          @include flex-center(flex-start, center);
-          @include border-style(
-            var(--button-secondary-error-fg),
-            var(--radius-full)
-          );
-          gap: var(--spacing-md);
-          padding: var(--spacing-xxs) var(--spacing-md) var(--spacing-xxs)
-            var(--spacing-sm);
+    }
 
-          background-color: var(--bg-error-primary);
-          span {
-            @include text-style(
-              button-secondary-error-fg,
-              text-xxs,
-              600,
-              text-xxs
-            );
-          }
+    &__rows {
+      @include flex-center(flex-start, center);
+      gap: var(--spacing-md);
+      .title {
+        @include text-style(text-secondary-700, text-xs, 500, text-xs);
+      }
+      .value {
+        @include text-style(text-secondary-700, text-xs, 600, text-xs);
+      }
+      .active {
+        @include flex-center(flex-start, center);
+        @include border-style(
+          var(--button-secondary-error-fg),
+          var(--radius-full)
+        );
+        gap: var(--spacing-md);
+        padding: var(--spacing-xxs) var(--spacing-md) var(--spacing-xxs)
+          var(--spacing-sm);
+
+        background-color: var(--bg-error-primary);
+        span {
+          @include text-style(
+            button-secondary-error-fg,
+            text-xxs,
+            600,
+            text-xxs
+          );
         }
       }
     }

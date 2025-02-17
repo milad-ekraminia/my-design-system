@@ -33,73 +33,73 @@
   @include respond-to("xl") {
     grid-column: span 8;
   }
-  .details-wrapper {
+}
+
+.stepper-data {
+  width: 100%;
+  @include flex-center(flex-start, flex-start);
+  gap: var(--spacing-xl);
+  flex-direction: column;
+  @include border-style(var(--border-secondary), var(--radius-xl));
+  background-color: var(--bg-primary);
+  overflow: auto;
+  &__header {
+    @include text-style(text-primary-900, text-lg, 600, text-lg);
+
+    padding: var(--spacing-2xl) var(--spacing-3xl) var(--spacing-2xl)
+      var(--spacing-3xl);
+  }
+  &__body {
     width: 100%;
-    @include flex-center(flex-start, flex-start);
+    @include flex-center(flex-start, center);
     gap: var(--spacing-xl);
     flex-direction: column;
-    @include border-style(var(--border-secondary), var(--radius-xl));
-    background: var(--bg-primary);
     overflow: auto;
-    &-header {
-      @include text-style(text-primary-900, text-lg, 600, text-lg);
-
-      padding: var(--spacing-2xl) var(--spacing-3xl) var(--spacing-2xl)
-        var(--spacing-3xl);
-    }
-    &-body {
+    height: 100%;
+    .tabs-wrapper {
+      padding: 0px var(--spacing-xl);
       width: 100%;
-      @include flex-center(flex-start, center);
-      gap: var(--spacing-xl);
-      flex-direction: column;
-      overflow: auto;
-      height: 100%;
-      .tabs-wrapper {
-        padding: 0px var(--spacing-xl);
-        width: 100%;
-      }
     }
   }
 }
 
-.details-card-wrapper {
+.life-cycle-card-wrapper {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   padding: 0px var(--spacing-xl) var(--spacing-xl) var(--spacing-xl);
   gap: 16px;
   align-self: stretch;
+}
 
-  .details-card {
-    @include flex-center(space-between, center);
-    align-self: stretch;
-    padding: var(--spacing-xl);
+.life-cycle-card {
+  @include flex-center(space-between, center);
+  align-self: stretch;
+  padding: var(--spacing-xl);
 
-    @include border-style(var(--border-secondary), var(--radius-md));
+  @include border-style(var(--border-secondary), var(--radius-md));
 
-    background-color: var(--bg-secondary-alt);
-    overflow-x: auto;
-    &-cols {
-      @include flex-center(center, center);
-      flex-direction: column;
+  background-color: var(--bg-secondary-alt);
+  overflow-x: auto;
+  &__cols {
+    @include flex-center(center, center);
+    flex-direction: column;
+    width: 100%;
+    .key {
+      @include text-style(text-tertiary-600, text-sm, 500, text-sm);
+
+      padding: var(--spacing-md) var(--spacing-3xl);
       width: 100%;
-      .key {
-        @include text-style(text-tertiary-600, text-sm, 500, text-sm);
-
-        padding: var(--spacing-md) var(--spacing-3xl);
-        width: 100%;
-        align-self: flex-start;
-        border-bottom: 1px solid var(--border-secondary);
-        text-wrap: nowrap;
-      }
-      .value {
-        @include text-style(text-primary-900, text-sm, 500, text-sm);
-
-        padding: var(--spacing-md) var(--spacing-3xl);
-        width: 100%;
-        align-self: flex-start;
-        text-wrap: nowrap;
-      }
+      align-self: flex-start;
+      border-bottom: 1px solid var(--border-secondary);
+      text-wrap: nowrap;
+    }
+    .value {
+      @include text-style(text-primary-900, text-sm, 500, text-sm);
+      padding: var(--spacing-md) var(--spacing-3xl);
+      width: 100%;
+      align-self: flex-start;
+      text-wrap: nowrap;
     }
   }
 }

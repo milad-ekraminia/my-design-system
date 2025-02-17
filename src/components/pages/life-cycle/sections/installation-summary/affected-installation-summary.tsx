@@ -1,11 +1,11 @@
 import Table from "@/components/ui/Table/table";
 import { stepData } from "@/helpers/data/life-cycle";
-import { DetailsWrapper } from "../details-wrapper";
+import { StepperDataWrapper } from "../details-wrapper";
 const AffectedInstallationSummary = () => {
   const data = stepData[2];
 
   return (
-    <DetailsWrapper title="Etkilenen Tesisatlar Özetleri">
+    <StepperDataWrapper title="Etkilenen Tesisatlar Özetleri">
       <Table
         data={data.data}
         columns={data?.columns ?? []}
@@ -18,7 +18,7 @@ const AffectedInstallationSummary = () => {
         renderLoading={() => <div>Loading...</div>}
         maxHeight="400px"
       />
-    </DetailsWrapper>
+    </StepperDataWrapper>
   );
 };
 

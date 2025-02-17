@@ -263,7 +263,6 @@ const TreeChart = ({ title, modalSizeHanlder }: TreeChartProps) => {
         pathFunc={"step"}
         zoom={zoomLevel}
         initialDepth={200}
-        
         pathClassFunc={() => "rd3t-link"}
       />
     </div>

@@ -21,16 +21,16 @@ const PagesHeader = ({ title, hasNotification = true }: PagesHeaderProps) => {
         [context !== undefined, "small"],
       ])}
     >
-      <h3 className="title">{title}</h3>
+      <h3 className="pages-header__title">{title}</h3>
       {hasNotification && <Notification />}
       {context && (
-        <div className="dashboard-header-tabs">
+        <div className="dashboard-header">
           <Tabs
             tabs={dashboardTabs}
             activeTab={context.activeTab}
             onTabClick={context.setActiveTab}
           />
-          <div className="select-container">
+          <div className="dashboard-header-container">
             <SelectInput
               selectedOption={selectedPeriod}
               setSelectedOption={setSelectedPeriod}

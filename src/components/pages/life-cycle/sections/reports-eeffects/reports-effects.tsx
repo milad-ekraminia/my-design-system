@@ -2,13 +2,13 @@ import Table from "@/components/ui/Table/table";
 import Tabs from "@/components/ui/tabs/tabs";
 import { stepData } from "@/helpers/data/life-cycle";
 import { useState } from "react";
-import { DetailsWrapper } from "../details-wrapper";
+import { StepperDataWrapper } from "../details-wrapper";
 const ReportsEffects = () => {
   const data = stepData[3];
   const [activeTab, setActiveTab] = useState<string>(data.tabs[0].value);
 
   return (
-    <DetailsWrapper title="Raporlara etkisi">
+    <StepperDataWrapper title="Raporlara etkisi">
       <div className="tabs-wrapper">
         <Tabs
           activeTab={activeTab}
@@ -28,7 +28,7 @@ const ReportsEffects = () => {
         renderLoading={() => <div>Loading...</div>}
         maxHeight="400px"
       />
-    </DetailsWrapper>
+    </StepperDataWrapper>
   );
 };
 

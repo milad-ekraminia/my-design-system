@@ -6,10 +6,10 @@
   align-self: stretch;
   position: relative;
 
-  .select-label {
+  &__label {
     @include text-style(gray-light-700, text-sm, 500, text-sm);
   }
-  .select {
+  &__select {
     @include flex-center(space-between, center);
     @include text-style(text-primary-900, text-md, 500, text-md);
 
@@ -30,7 +30,7 @@
     }
   }
 
-  .select-dropdown {
+  &__dropdown {
     position: absolute;
     width: 100%;
     height: 153px;

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import DetailsCardWrapper from "../details-card-wrapper";
-import { DetailsWrapper } from "../details-wrapper";
+import { StepperDataWrapper } from "../details-wrapper";
 import { detailsCardData, stepData } from "@/helpers/data/life-cycle";
 import Tabs from "@/components/ui/tabs/tabs";
 
@@ -8,7 +8,7 @@ const OutageDetails = () => {
   const data = stepData[1];
   const [activeTab, setActiveTab] = useState<string>(data.tabs[0].value);
   return (
-    <DetailsWrapper title="Kesinti Detayları">
+    <StepperDataWrapper title="Kesinti Detayları">
       <div className="tabs-wrapper">
         <Tabs
           activeTab={activeTab}
@@ -16,11 +16,11 @@ const OutageDetails = () => {
           onTabClick={setActiveTab}
         />
       </div>
-      <div className="details-card-wrapper">
+      <div className="life-cycle-card-wrapper">
         <DetailsCardWrapper data={detailsCardData.data.details} />
         <DetailsCardWrapper data={detailsCardData.data.dates} />
       </div>
-    </DetailsWrapper>
+    </StepperDataWrapper>
   );
 };
 

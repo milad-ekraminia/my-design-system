@@ -17,7 +17,6 @@ const Drawer: React.FC<DrawerProps> = ({
   children,
   title,
 }) => {
-  // if (!isOpen) return null;
 
   return ReactDOM.createPortal(
     <>

@@ -8,10 +8,10 @@ interface DetailsCardWrapperProps {
 
 const DetailsCardWrapper = ({ data }: DetailsCardWrapperProps) => {
   return (
-    <ul className="details-card">
+    <ul className="life-cycle-card">
       {data.map((item: DetailsCardType) => {
         return (
-          <li className={`details-card-cols`} key={item.title}>
+          <li className={`life-cycle-card__cols`} key={item.title}>
             <span className="key">{item.title}</span>
             <span className="value">{item.value}</span>
           </li>

@@ -6,8 +6,8 @@ const MapGraphCustomLegend = ({
   items: MapGraphCustomLegendItemsProps[];
 }) => {
   return (
-    <div className="map-graph-custom-footer">
-      <ul className="map-graph-custom-footer__legend">
+    <div className="map-graph-footer">
+      <ul className="map-graph-footer__custom-legend">
         {items.map(({ label, color }, index) => (
           <li key={index}>
             <span

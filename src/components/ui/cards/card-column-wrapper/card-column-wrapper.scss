@@ -1,5 +1,5 @@
 @use "/src/assets/styles/mixins" as *;
-.card-column__wrapper {
+.card-column {
   grid-column: span 3;
   height: 100%;
   @include flex-center(space-between, flex-start);
@@ -17,7 +17,7 @@
     grid-column: span 4;
   }
 
-  .card-column-body {
+  &__body {
     height: 100%;
     @include flex-center(flex-start, flex-start);
     flex-direction: column;
@@ -26,17 +26,17 @@
     border-bottom: 1px solid var(--border-secondary);
     padding-bottom: var(--spacing-lg);
     overflow-y: scroll;
-    .card-column__title {
+    .title {
       @include text-style(text-secondary-700, text-md, 600, text-md);
     }
-    .card-column__list {
+    .list {
       @include flex-center(flex-start, center);
       flex-direction: column;
       gap: 14px;
       width: 100%;
     }
   }
-  .card-column__wrapper-footer {
+  &__footer {
     width: 100%;
   }
 }

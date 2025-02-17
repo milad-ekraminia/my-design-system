@@ -11,7 +11,7 @@
   &-active {
     border: 1px solid var(--border-brand);
   }
-  .header {
+  &__header {
     @include flex-center(space-between, center);
     width: 100%;
     .label {
@@ -43,7 +43,7 @@
     }
   }
   // TODO: UNSELECTED STATUS COLORS NEEDED
-  .details-container {
+  &__details {
     display: flex;
     flex-direction: column;
     align-items: flex-start;

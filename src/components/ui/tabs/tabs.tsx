@@ -15,9 +15,9 @@ interface TabsProps {
 }
 const Tabs = ({ activeTab, onTabClick, tabs }: TabsProps) => {
   return (
-    <ul className="tabs-list">
+    <ul className="tabs">
       {tabs?.map((tab: TabsType) => (
-        <li key={tab.title} className="tab-item">
+        <li key={tab.title} className="tabs__item">
           <button
             className={`tab-button ${
               activeTab === tab.value ? "active-tab" : ""

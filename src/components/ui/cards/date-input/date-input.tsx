@@ -60,9 +60,9 @@ const DateInput = ({
   };
 
   return (
-    <div className="date-input-container">
+    <div className="date-input">
       {label && (
-        <label htmlFor={name} className="date-input-label">
+        <label htmlFor={name} className="date-input__label">
           {label}
         </label>
       )}

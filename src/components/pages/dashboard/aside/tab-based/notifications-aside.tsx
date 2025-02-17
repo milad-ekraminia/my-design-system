@@ -33,7 +33,7 @@ const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
       >
         <TreeMap />
       </SideChartContainer>
-      <div className="line"></div>
+      <div className="dashboard-aside__line"></div>
       <SideChartContainer
         title="Saatlere Göre Kesinti Sayısı"
         desc="30 dakika önce güncellendi"

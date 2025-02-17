@@ -8,6 +8,7 @@
   gap: var(--spacing-lg);
   border-left: 1px solid var(--border-primary);
   padding-left: var(--spacing-xl);
+
   &__line {
     border-bottom: 1px solid var(--border-primary);
   }
@@ -18,7 +19,7 @@
     padding: var(--spacing-xl);
     align-items: center;
     flex-grow: 1;
-    max-height: 450px;
+    // max-height: 100%;
 
     background-color: var(--bg-primary);
     @include border-style(var(--border-primary), var(--radius-xl));

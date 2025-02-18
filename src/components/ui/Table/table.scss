@@ -168,11 +168,12 @@
     }
   }
   .menu-container {
-    display: flex;
+    @include flex-center(flex-start, flex-start);
     flex-direction: column;
-    align-items: flex-start;
     gap: var(--spacing-xs);
     width: 100%;
+    height: 100%;
+    overflow: auto;
     .menu-item {
       width: 100%;
       border: none;
@@ -187,20 +188,18 @@
       }
       &-text {
         @include text-style(text-secondary-hover, text-md, 500, text-md);
-
         width: 100%;
         display: flex;
         padding: var(--spacing-md) var(--spacing-lg);
         gap: var(--spacing-md);
-        align-items: flex-center;
-        justify-content: space-between;
-        border-radius: var(--radius-sm, 6px);
+        @include flex-center(space-between, flex-start);
+        border-radius: var(--radius-sm);
+        text-align: start;
         &.active {
           background: var(--bg-secondary-alt);
         }
         &-title {
-          display: flex;
-          align-items: center;
+          @include flex-center(flex-start, flex-start);
           gap: var(--spacing-xs);
         }
       }

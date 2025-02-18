@@ -10,15 +10,16 @@ const CreateLevel = ({
   tableDrawer,
   setTableDrawer,
 }: CreateLevelProps) => {
-  const IsMultiple = selectedRows.length > 1;
 
   const optionsHandler = () => {
     setTableDrawer(!tableDrawer);
   };
   return (
     <button
-      className={getClassNames("menu-item", [[IsMultiple, "disabled"]])}
-      disabled={IsMultiple}
+      className={getClassNames("menu-item", [
+        [selectedRows?.length != 1, "disabled"],
+      ])}
+      disabled={selectedRows?.length != 1}
       onClick={() => {
         optionsHandler();
       }}

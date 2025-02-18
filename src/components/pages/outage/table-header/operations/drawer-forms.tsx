@@ -81,9 +81,9 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
               </>
             ) : (
               <>
-                <div className="drawer-forms-cotainer__content-adres-dates">
-                  <Input type="date" label="Başlangıç Tarihi" />
-                  <Input type="date" label="Başlangıç Tarihi" />
+                <div className="outage-drawer-forms-cotainer__content-adress-dates">
+                  <Input type="date" label="Planlanan Bitiş Zamanı" />
+                  <Input type="date" label="Planlanan Başlangıç Zamanı" />
                 </div>
                 <SelectInput
                   placeholder="Kesinti nedenini seçin"
@@ -125,9 +125,9 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
               </>
             ) : (
               <>
-                <div className="drawer-forms-cotainer__content-adres-dates">
-                  <Input type="date" label="Başlangıç Tarihi" />
-                  <Input type="date" label="Başlangıç Tarihi" />
+                <div className="outage-drawer-forms-cotainer__content-adress-dates">
+                  <Input type="date" label="Planlanan Bitiş Zamanı" />
+                  <Input type="date" label="Planlanan Başlangıç Zamanı" />
                 </div>
                 <SelectInput
                   placeholder="Kesinti nedenini seçin"

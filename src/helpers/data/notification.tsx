@@ -247,7 +247,7 @@ export const notificationColumns = [
     header: "Bildirim Numarası",
     accessorKey: "notificationNumber",
     flex: "unset",
-    size: 150,
+    size: 170,
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput

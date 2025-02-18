@@ -1,0 +1,51 @@
+import { AlertSvg } from "@/assets/icons/alert-svg";
+import SelectInput from "@/components/ui/input/select-input/select-input";
+import { redirectOutage } from "@/helpers/data/outage";
+
+const RedirectOutage = () => {
+  return (
+    <div className="redirect-outage">
+      <div className="redirect-outage__unit">
+        <div className="redirect-outage__unit-header">
+          <div className="icon">
+            <AlertSvg stroke="#1570EF" />
+          </div>
+          <span className="title">Kayıtlı Operasyon Birimi</span>
+        </div>
+        <div className="redirect-outage__unit-body">
+          {redirectOutage?.map((item) => (
+            <div className="item" key={item?.title}>
+              <span className="title">{item?.title}</span>
+              <span className="value">{item?.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="redirect-outage__redirecting">
+        <div className="redirect-outage__redirecting-header">
+          <span className="title">Yönlendirilecek Birim</span>
+          <p className="description">
+            84832 nolu bildirim seçtiğiniz operasyon birimine
+            yönlendirilecektir.
+          </p>
+        </div>
+        <div className="redirect-outage__redirecting-body">
+          <SelectInput
+            placeholder="Seçiniziz"
+            label="İl"
+            setValue={() => {}}
+            options={[]}
+          />
+          <SelectInput
+            placeholder="Seçiniziz"
+            label="İlçe"
+            setValue={() => {}}
+            options={[]}
+          />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default RedirectOutage;

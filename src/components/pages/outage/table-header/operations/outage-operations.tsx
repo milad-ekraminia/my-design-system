@@ -20,6 +20,13 @@ import DetailsDrawer from "./details-drawer";
 import { NetworkSvg } from "@/assets/icons/network-svg";
 import TreeChart from "@/components/ui/tree-chart/tree-chart";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
+import { FolderArchiveSvg } from "@/assets/icons/folder-archive-svg";
+import { OutageEnergySvg } from "@/assets/icons/outage-energy-svg";
+import { CheckIconSvg } from "@/assets/icons/check-svg";
+import { EmailSvg } from "@/assets/icons/email-svg";
+import { NavigationSvg } from "@/assets/icons/navigation-svg";
+import EnergyDrawer from "./energy-drawer";
+import RedirectOutage from "./redirect-outage";
 interface OperationsProps {
   selectedRows?: number[];
 }
@@ -37,6 +44,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
     title: "",
     description: "",
     type: "",
+    text: "",
   });
   const [treeChartModal, setTreeChartModal] = useState(false);
   const [modalSize, setModalSize] = useState<"lg" | "full">("lg");
@@ -48,14 +56,13 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
     setModalSize(modalSize == "lg" ? "full" : "lg");
   };
 
-  const IsMultiple = selectedRows.length > 1;
   const handleCancel = () => {
     setIsModalOpen(false);
   };
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
-    setModalValues({ title: "", description: "", type: "" });
+    setModalValues({ title: "", description: "", type: "", text: "" });
   };
 
   const handleConfirm = () => {
@@ -67,17 +74,25 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
       case "cancel-notif":
         setIsModalOpen(!isModalOpen);
         setModalValues({
-          title: "UYARI",
-          description: "",
+          title: "Kesinti İptali",
+          description:
+            selectedRows?.length > 1
+              ? "Seçili kesinti veya kesintiler iptal edilecektir. Bu kesintilere bağlı bildirimler açığa çıkacaktır.Onaylıyor musunuz?"
+              : "",
           type: "cancel-notif",
+          text: "84832 numaralı kesinti iptal edilecektir. Onaylıyor musunuz?",
         });
         break;
       case "archive-notif":
         setIsModalOpen(!isModalOpen);
         setModalValues({
-          title: "UYARI",
-          description: "",
+          title: "Kesintiyi Arşivle",
+          description:
+            selectedRows?.length > 1
+              ? "Seçtiğiniz kesintiler arşivlenecektir. Onaylıyor musunuz?"
+              : "",
           type: "archive-notif",
+          text: "Seçtiğiniz 12345 numaralı kesinti arşivlenecektir.Onaylıyor musunuz?",
         });
         break;
       case "tree":
@@ -91,6 +106,43 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           formType: "",
         });
         break;
+      case "energy":
+        setIsDrawerOpen(!isDrawerOpen);
+        setDrawerValues({
+          title: "Kesintiye Enerji Ver",
+          type: "energy",
+          formType: "",
+        });
+        break;
+      case "redirect-outage":
+        setIsDrawerOpen(!isDrawerOpen);
+        setDrawerValues({
+          title: "Kesintiyi Farklı Birime Yönlendir",
+          type: "redirect-outage",
+          formType: "",
+        });
+        break;
+      case "planned-outage":
+        setIsModalOpen(!isModalOpen);
+        setModalValues({
+          title: "Planlı Kesintiyi Onayla",
+          description:
+            selectedRows?.length > 1
+              ? "Seçtiğiniz planlı kesintiler onaylanacaktır. Onaylıyor musunuz?"
+              : "",
+          type: "planned-outage",
+          text: "Seçtiğiniz 12345 numaralı planlı kesinti onaylanacaktır.Onaylıyor musunuz?",
+        });
+        break;
+      case "sms":
+        setIsModalOpen(!isModalOpen);
+        setModalValues({
+          title: "Manuel SMS Gönder",
+          description: "",
+          type: "sms",
+          text: "Seçtiğiniz 12345 numaralı kesinti için manuel SMS gönderilecektir.Onaylıyor musunuz?",
+        });
+        break;
     }
   };
   const content = (
@@ -101,8 +153,10 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         isDrawerOpen={isDrawerOpen}
       />
       <button
-        className={getClassNames("menu-item", [[IsMultiple, "disabled"]])}
-        disabled={IsMultiple}
+        className={getClassNames("menu-item", [
+          [selectedRows?.length != 1, "disabled"],
+        ])}
+        disabled={selectedRows?.length != 1}
         onClick={() => {
           optionsHandler("tree");
         }}
@@ -114,15 +168,32 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           </div>
         </div>
       </button>
-      {/* <OutageTree selectedRows={selectedRows} /> */}
       <CreateLevel
         selectedRows={selectedRows}
         setTableDrawer={setTableDrawer}
         tableDrawer={tableDrawer}
       />
       <button
-        className={getClassNames("menu-item", [[IsMultiple, "disabled"]])}
-        disabled={IsMultiple}
+        className={getClassNames("menu-item", [
+          [selectedRows?.length != 1, "disabled"],
+        ])}
+        disabled={selectedRows?.length != 1}
+        onClick={() => {
+          optionsHandler("energy");
+        }}
+      >
+        <div className="menu-item-text">
+          <div className="menu-item-text-title">
+            <OutageEnergySvg />
+            <span> Kesintiye Enerji Ver</span>
+          </div>
+        </div>
+      </button>
+      <button
+        className={getClassNames("menu-item", [
+          [selectedRows?.length != 1, "disabled"],
+        ])}
+        disabled={selectedRows?.length != 1}
         onClick={() => {
           optionsHandler("data");
         }}
@@ -130,12 +201,16 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <DocumentSvg />
-
             <span>Kesintinin Detayına Git</span>
           </div>
         </div>
       </button>
-      <button className="menu-item">
+      <button
+        className={getClassNames("menu-item", [
+          [selectedRows?.length < 1, "disabled"],
+        ])}
+        disabled={selectedRows.length < 1}
+      >
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <EarthLocationSvg />
@@ -144,29 +219,82 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         </div>
       </button>
       <button
-        className="menu-item"
+        className={getClassNames("menu-item", [
+          [selectedRows?.length < 1, "disabled"],
+        ])}
+        disabled={selectedRows.length < 1}
         onClick={() => {
           optionsHandler("cancel-notif");
         }}
       >
         <div className="menu-item-text">
-          {" "}
           <div className="menu-item-text-title">
             <FolderCloseSvg />
             <span> Kesintiyi İptal Et</span>
           </div>
         </div>
       </button>
+
       <button
-        className="menu-item"
+        className={getClassNames("menu-item", [
+          [selectedRows?.length != 1, "disabled"],
+        ])}
+        disabled={selectedRows?.length != 1}
+        onClick={() => {
+          optionsHandler("redirect-outage");
+        }}
+      >
+        <div className="menu-item-text">
+          <div className="menu-item-text-title">
+            <NavigationSvg />
+            <span> Kesintiyi Farklı Birime Yönlendir</span>
+          </div>
+        </div>
+      </button>
+      <button
+        className={getClassNames("menu-item", [
+          [selectedRows?.length < 1, "disabled"],
+        ])}
+        disabled={selectedRows?.length < 1}
+        onClick={() => {
+          optionsHandler("planned-outage");
+        }}
+      >
+        <div className="menu-item-text">
+          <div className="menu-item-text-title">
+            <CheckIconSvg stroke="#475467" />
+            <span> Planlı Kesintiyi Onayla</span>
+          </div>
+        </div>
+      </button>
+      <button
+        className={getClassNames("menu-item", [
+          [selectedRows?.length != 1, "disabled"],
+        ])}
+        disabled={selectedRows?.length != 1}
+        onClick={() => {
+          optionsHandler("sms");
+        }}
+      >
+        <div className="menu-item-text">
+          <div className="menu-item-text-title">
+            <EmailSvg />
+            <span> Manuel SMS Gönder</span>
+          </div>
+        </div>
+      </button>
+      <button
+        className={getClassNames("menu-item", [
+          [selectedRows?.length < 1, "disabled"],
+        ])}
+        disabled={selectedRows?.length < 1}
         onClick={() => {
           optionsHandler("archive-notif");
         }}
       >
         <div className="menu-item-text">
-          {" "}
           <div className="menu-item-text-title">
-            <FolderCloseSvg />
+            <FolderArchiveSvg />
             <span> Kesintiyi Arşivle</span>
           </div>
         </div>
@@ -201,18 +329,17 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         description={modalValues.description}
         onConfirm={handleConfirm}
         onCancel={handleCancel}
-        submitButtonText="Devam Et"
+        submitButtonText={
+          modalValues?.type == "cancel-notif" ? "İptal Et" : "Onayla"
+        }
         cancelButtonText="Vazgeç"
         footerType="confirmationNotif"
         modalSize="md"
       >
-        {modalValues?.type == "cancel-notif" ? (
-          <CancelNotification itemAmount={selectedRows.length} />
-        ) : (
-          <p className="operation-notif-body">
-            XX numaralı Kesinti arşivlenecektir. Onaylıyor musunuz?
-          </p>
-        )}
+        <CancelNotification
+          itemAmount={selectedRows.length}
+          notificationText={modalValues?.text}
+        />
       </NotificationModal>
 
       <DrawerTable
@@ -232,12 +359,19 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         title={drawerValues?.title}
         hasFooter={drawerValues?.type !== "data"}
         size={drawerValues?.type == "data" ? "lg" : "md"}
+        closeBtnText={drawerValues?.type == "energy" ? "Kaydet" : undefined}
+        submitBtnText={
+          drawerValues?.type == "energy" ? "Enerji Ver" : undefined
+        }
       >
-        {drawerValues?.type == "data" ? (
-          <DetailsDrawer />
-        ) : (
+        {drawerValues?.type == "data" ? <DetailsDrawer /> : null}
+        {drawerValues?.type == "energy" ? <EnergyDrawer /> : null}
+        {drawerValues?.type == "redirect-outage" ? <RedirectOutage /> : null}
+        {drawerValues?.type != "data" &&
+        drawerValues?.type != "energy" &&
+        drawerValues?.type != "redirect-outage" ? (
           <DrawerForms drawerValues={drawerValues} />
-        )}
+        ) : null}
       </Drawer>
       <Drawer
         isOpen={treeChartModal}

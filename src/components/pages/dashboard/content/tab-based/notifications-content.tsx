@@ -18,7 +18,7 @@ const NotificationsContent = () => {
   return (
     <>
       <DashboardMap
-        title="Toplam Bildirim Sayısı"
+        title="Toplam Bildirim"
         legendItems={outageLegendItems}
       />
       <Table

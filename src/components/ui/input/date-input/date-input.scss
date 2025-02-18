@@ -9,8 +9,9 @@
     color: var(--text-primary-900);
   }
   input {
+    width: 60%;
     height: 40px;
-    padding: 10px var(--spacing-xl) 10px var(--spacing-4xl);
+    padding: 10px var(--spacing-md) 10px var(--spacing-4xl);
     border-radius: var(--radius-md);
     border-color: var(--border-primary);
     margin: 0;

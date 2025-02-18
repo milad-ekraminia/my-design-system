@@ -5,6 +5,9 @@ import { TrashSvg } from "@/assets/icons/trash-svg";
 import DateInput from "@/components/ui/input/date-input/date-input";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
+import { getTodayDate } from "../get-today-date";
+
+const todayDate = getTodayDate();
 
 export const outageData = [
   {
@@ -299,7 +302,10 @@ export const outageColumns = [
           setValue={(value: number) => onFilterChange(value)}
         />
         <div className="second-element"></div>
-        <DateInput onChange={(e) => onFilterChange(e.target.value)} />
+        <DateInput
+          value={todayDate}
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
       </div>
     ),
   },
@@ -316,7 +322,10 @@ export const outageColumns = [
           setValue={(value: number) => onFilterChange(value)}
         />
         <div className="second-element"></div>
-        <DateInput onChange={(e) => onFilterChange(e.target.value)} />
+        <DateInput
+          value={todayDate}
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
       </div>
     ),
   },

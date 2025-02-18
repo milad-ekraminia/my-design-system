@@ -1,18 +1,15 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { overViewMapMockData } from "@/helpers/data/dashboard";
 import { OverviewTooltipDataType } from "@/types/components/pages/dashboard";
-import { Button } from "@/components/ui/button/button";
-import { MagnifierMinusSvg } from "@/assets/icons/magnifier-minuns-svg";
-import { MagnifierPlusSvg } from "@/assets/icons/magnifier-plus-svg";
 import OverviewMapTooltip from "../tooltip/overview-map-tooltip";
 
 export const ProvinceMap = () => {
   const [tooltip, setTooltip] = useState<OverviewTooltipDataType | null>(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [scale, setScale] = useState(1);
+  // const [position, setPosition] = useState({ x: 0, y: 0 });
+  // const [scale, setScale] = useState(1);
 
-  const dragging = useRef(false);
-  const lastPosition = useRef({ x: 0, y: 0 });
+  // const dragging = useRef(false);
+  // const lastPosition = useRef({ x: 0, y: 0 });
 
   const getColorByOutageRate = (index: number): string => {
     const outageRate = overViewMapMockData[index].outageRate;
@@ -21,52 +18,52 @@ export const ProvinceMap = () => {
     return "#2E90FA";
   };
 
-  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    setTooltip(null);
-    dragging.current = true;
-    lastPosition.current = {
-      x: e.clientX - position.x,
-      y: e.clientY - position.y,
-    };
-  };
+  // const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+  //   setTooltip(null);
+  //   dragging.current = true;
+  //   lastPosition.current = {
+  //     x: e.clientX - position.x,
+  //     y: e.clientY - position.y,
+  //   };
+  // };
 
-  const handleMouseMove = useCallback((e: MouseEvent) => {
-    if (!dragging.current) return;
+  // const handleMouseMove = useCallback((e: MouseEvent) => {
+  //   if (!dragging.current) return;
 
-    setPosition({
-      x: e.clientX - lastPosition.current.x,
-      y: e.clientY - lastPosition.current.y,
-    });
-  }, []);
+  //   setPosition({
+  //     x: e.clientX - lastPosition.current.x,
+  //     y: e.clientY - lastPosition.current.y,
+  //   });
+  // }, []);
 
-  const handleMouseUp = () => {
-    dragging.current = false;
-  };
+  // const handleMouseUp = () => {
+  //   dragging.current = false;
+  // };
 
-  useEffect(() => {
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseup", handleMouseUp);
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
-    };
-  }, [handleMouseMove]);
+  // useEffect(() => {
+  //   window.addEventListener("mousemove", handleMouseMove);
+  //   window.addEventListener("mouseup", handleMouseUp);
+  //   return () => {
+  //     window.removeEventListener("mousemove", handleMouseMove);
+  //     window.removeEventListener("mouseup", handleMouseUp);
+  //   };
+  // }, [handleMouseMove]);
 
-  const handleZoom = (zoomIn: boolean) => {
-    setScale((prevScale: number) => {
-      return zoomIn ? prevScale * 1.2 : prevScale / 1.2;
-    });
-  };
+  // const handleZoom = (zoomIn: boolean) => {
+  //   setScale((prevScale: number) => {
+  //     return zoomIn ? prevScale * 1.2 : prevScale / 1.2;
+  //   });
+  // };
 
   return (
     <div className="map-graph">
       <div
         className="map-graph__svg"
-        style={{
-          transform: `translate(${position.x}px, ${position.y}px) scale(${scale})`,
-          transition: dragging.current ? "none" : "transform 0.2s ease-out",
-        }}
-        onMouseDown={handleMouseDown}
+        // style={{
+        //   transform: `translate(${position.x}px, ${position.y}px) scale(${scale})`,
+        //   transition: dragging.current ? "none" : "transform 0.2s ease-out",
+        // }}
+        // onMouseDown={handleMouseDown}
       >
         <svg
           width="100%"
@@ -156,7 +153,9 @@ export const ProvinceMap = () => {
         </svg>
       </div>
       <OverviewMapTooltip data={tooltip} />
-      <div className="map-graph__zoom-controls">
+      {/* ZOOM CONTROLLERS IN CASE OF NEED */}
+
+      {/* <div className="map-graph__zoom-controls">
         <Button
           onClick={() => handleZoom(true)}
           variant="rounded"
@@ -167,7 +166,7 @@ export const ProvinceMap = () => {
           variant="rounded"
           leftIcon={<MagnifierMinusSvg />}
         ></Button>
-      </div>
+      </div> */}
     </div>
   );
 };

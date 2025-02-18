@@ -188,11 +188,22 @@
               width: 16px;
               height: 16px;
               border-radius: 50%;
-              background-color: #d1d5db; /* Inactive icon color */
+              background-color: #d1d5db;
+              position: relative;
               transition: background-color 0.2s;
 
               &.active {
-                background-color: #2563eb; /* Active icon color (blue) */
+                background-color: #2563eb;
+              }
+              &.active::before {
+                content: "";
+                position: absolute;
+                top: 5px;
+                left: 5px;
+                width: 5px;
+                height: 6px;
+                border-radius: 50%;
+                background-color: #fff;
               }
             }
           }

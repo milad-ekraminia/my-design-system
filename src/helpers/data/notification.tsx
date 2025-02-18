@@ -1,6 +1,9 @@
 import DateInput from "@/components/ui/input/date-input/date-input";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
+import { getTodayDate } from "../get-today-date";
+const todayDate = getTodayDate();
+
 const outageNumberSelectOptions = [
   {
     displayName: "Eşittir",
@@ -292,7 +295,10 @@ export const notificationColumns = [
           setValue={(value: number) => onFilterChange(value)}
         />
         <div className="second-element"></div>
-        <DateInput onChange={(e) => onFilterChange(e.target.value)} />
+        <DateInput
+          value={todayDate}
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
       </div>
     ),
   },
@@ -309,7 +315,10 @@ export const notificationColumns = [
           setValue={(value: number) => onFilterChange(value)}
         />
         <div className="second-element"></div>
-        <DateInput onChange={(e) => onFilterChange(e.target.value)} />
+        <DateInput
+          value={todayDate}
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
       </div>
     ),
   },

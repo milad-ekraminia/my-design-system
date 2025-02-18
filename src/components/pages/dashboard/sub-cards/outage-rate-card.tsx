@@ -9,12 +9,12 @@ interface OutageRateCardProps {
 
 const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
   const series = [22, 78];
-  const labels = ["Planli", "Plansiz"];
+  const labels = ["Planlı", "Plansız"];
   return (
     <div className="outage-rate-card">
       <div className="content">
         <div className="header">
-          <h1>Planlı Kesinti Orano</h1>
+          <h1>Planlı Kesinti Oranı</h1>
           <p>{data.time} dakika önce güncellendi</p>
         </div>
         <div className="extra-info">

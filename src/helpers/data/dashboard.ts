@@ -278,3 +278,35 @@ export const overViewMapMockData = [
     plannedOutage: 14,
   },
 ];
+
+export const sanliurfaOutageMapMockData = {
+  akcakale: { value: 5 },
+  birecik: { value: 0 },
+  bozova: { value: 0.5 },
+  ceylanpinar: { value: 0 },
+  eyyubiye: { value: 5 },
+  halfeti: { value: 11 },
+  haliliye: { value: 3 },
+  harran: { value: 1 },
+  hilvan: { value: 8 },
+  karakopru: { value: 0 },
+  siverek: { value: 12 },
+  suruc: { value: 20 },
+  viransehir: { value: 0 },
+};
+
+export const sanliurfaNotificationMockData = {
+  akcakale: { value: 0 },
+  birecik: { value: 0 },
+  bozova: { value: 800 },
+  ceylanpinar: { value: 1200 },
+  eyyubiye: { value: 1800 },
+  halfeti: { value: 2200 },
+  haliliye: { value: 0 },
+  harran: { value: 600 },
+  hilvan: { value: 2000 },
+  karakopru: { value: 950 },
+  siverek: { value: 0 },
+  suruc: { value: 150 },
+  viransehir: { value: 400 },
+};

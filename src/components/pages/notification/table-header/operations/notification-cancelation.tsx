@@ -1,0 +1,87 @@
+import SelectInput from "@/components/ui/input/select-input/select-input";
+import { TextArea } from "@/components/ui/input/textarea/textarea";
+import Table from "@/components/ui/Table/table";
+import {
+  cancelationReasonsOptions,
+  interuptionsNotificationColumn,
+  interuptionsNotificationData,
+  notificationCancelationColumn,
+  notificationCancelationData,
+} from "@/helpers/data/notification";
+import { useState } from "react";
+interface NotificationCancelationProps {
+  selectedRows: number[];
+  cancelationStep: number;
+}
+const NotificationCancelation = ({
+  selectedRows,
+  cancelationStep,
+}: NotificationCancelationProps) => {
+  const [chosenRows, setChosenRows] = useState<number[]>([]);
+
+  const selectRowsHandler = (id: number, isAll = false) => {
+    if (isAll) {
+      if (chosenRows.length === notificationCancelationData.length) {
+        deselectAllRows();
+      } else {
+        selectAllRows();
+      }
+    } else {
+      if (chosenRows.includes(id)) {
+        setChosenRows(chosenRows.filter((rowId) => rowId !== id));
+      } else {
+        setChosenRows([...chosenRows, id]);
+      }
+    }
+  };
+  const selectAllRows = () => {
+    setChosenRows(notificationCancelationData.map((row) => row.id));
+  };
+  const deselectAllRows = () => {
+    setChosenRows([]);
+  };
+  return (
+    <div className="notification-cancelation">
+      {cancelationStep === 0 ? (
+        <>
+          <p className="notification-cancelation__description">
+            Seçtiğiniz 1234 nolu bildirimin iptal edilmesi durumunda aşağida
+            belirtilen bilgiler değişecektır. Onalıyor musunuz?
+          </p>
+          <Table
+            data={interuptionsNotificationData}
+            columns={interuptionsNotificationColumn}
+            hasPagination={false}
+          />
+          {selectedRows?.length > 1 ? (
+            <div className="notification-cancelation__list">
+              <span className="notification-cancelation__list-title">
+                Bildirim Listesi
+              </span>
+              <Table
+                data={notificationCancelationData}
+                columns={notificationCancelationColumn}
+                hasPagination={false}
+                hasCheckbox={true}
+                selectRowsHandler={selectRowsHandler}
+                selectedRows={chosenRows}
+              />
+            </div>
+          ) : null}
+        </>
+      ) : (
+        <div className="notification-cancelation__reason">
+          <SelectInput
+            placeholder="İptal Nedeni Seçinizz"
+            label="İptal Nedeni"
+            setValue={() => {}}
+            options={cancelationReasonsOptions ?? []}
+          />
+          <TextArea label="Açıklama" placeholder="Metninizi giriniz." />
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default NotificationCancelation;

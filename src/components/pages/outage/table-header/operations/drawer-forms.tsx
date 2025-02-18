@@ -21,11 +21,11 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
   const addressSelectOptions = drawerFormsSelectOptions[0];
   const ompSelectOptions = drawerFormsSelectOptions[1];
   return (
-    <div className="drawer-forms-cotainer">
+    <div className="outage-drawer-forms-cotainer">
       <Tabs tabs={tabs} activeTab={activeTab} onTabClick={setActiveTab} />
-      <div className="drawer-forms-cotainer__content">
+      <div className="outage-drawer-forms-cotainer__content">
         {activeTab == "Address" ? (
-          <div className="drawer-forms-cotainer__content-adres">
+          <div className="outage-drawer-forms-cotainer__content-adress">
             <SelectInput
               placeholder="İl seçin"
               label="İl"
@@ -106,7 +106,7 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
             </div>
           </div>
         ) : (
-          <div className="drawer-forms-cotainer__content-omp">
+          <div className="outage-drawer-forms-cotainer__content-omp">
             <Input label="OMP" />
             {drawerValues.type == "plansız" ? (
               <>

@@ -1,5 +1,8 @@
 import Drawer from "@/components/ui/drawer/drawer";
+import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import Table from "@/components/ui/Table/table";
+import { useState } from "react";
+import InteruptionsNotification from "./interuptions-notification";
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -7,6 +10,10 @@ interface DrawerProps {
   data: any;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   columns: any;
+  drawerValues?: {
+    title: string;
+    type: string;
+  };
 }
 
 export const DrawerTable = ({
@@ -14,16 +21,63 @@ export const DrawerTable = ({
   columns,
   isOpen,
   onClose,
+  drawerValues = {
+    title: "",
+    type: "",
+  },
 }: DrawerProps) => {
+  const [chosenValue, setChosenValue] = useState<number>();
+  const [showNotificationModal, setShowNotificationModal] = useState(false);
+  const submitHandler = () => {
+    setShowNotificationModal(true);
+  };
+  const handleCancel = () => {
+    setShowNotificationModal(false);
+  };
+
+  const handleCloseModal = () => {
+    setShowNotificationModal(false);
+  };
+
+  const handleConfirm = () => {
+    setShowNotificationModal(false);
+  };
   return (
-    <Drawer isOpen={isOpen} onClose={onClose} title="Kesintiye Ata">
-      <Table
-        data={data}
-        columns={columns}
-        isLoading={false}
-        renderLoading={() => <div>Loading...</div>}
-        maxHeight="400px"
-      />
-    </Drawer>
+    <>
+      <Drawer
+        isOpen={isOpen}
+        onClose={onClose}
+        onSubmit={submitHandler}
+        title={drawerValues?.title}
+      >
+        <div className="notification-interuptions-drawer-table">
+          <span className="notification-interuptions-drawer-table__title">
+            Aktif Kesintiler
+          </span>
+          <Table
+            data={data}
+            columns={columns}
+            isLoading={false}
+            renderLoading={() => <div>Loading...</div>}
+            maxHeight="400px"
+            hasRadio
+            selectedItem={chosenValue}
+            setRadioSelect={setChosenValue}
+          />
+        </div>
+      </Drawer>
+      <NotificationModal
+        isOpen={showNotificationModal}
+        onClose={handleCloseModal}
+        title={"Kesintiden Ata"}
+        onConfirm={handleConfirm}
+        onCancel={handleCancel}
+        submitButtonText="Onayla"
+        cancelButtonText="Vazgeç"
+        footerType="confirmationNotif"
+      >
+        <InteruptionsNotification />
+      </NotificationModal>
+    </>
   );
 };

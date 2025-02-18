@@ -25,12 +25,12 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
   const ompSelectOptions = drawerFormsSelectOptions[1];
   return (
     <Drawer isOpen={isOpen} onClose={onClose} title={drawerValues?.title}>
-      <div className="drawer-forms-cotainer">
+      <div className="notification-drawer-forms-cotainer">
         <Tabs tabs={tabs} activeTab={activeTab} onTabClick={setActiveTab} />
 
-        <div className="drawer-forms-cotainer__content">
+        <div className="notification-drawer-forms-cotainer__content">
           {activeTab == "Address" ? (
-            <div className="drawer-forms-cotainer__content-adres">
+            <div className="notification-drawer-forms-cotainer__content-adress">
               <SelectInput
                 placeholder="İl seçin"
                 label="İl"
@@ -68,20 +68,33 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
                 options={addressSelectOptions.hucre ?? []}
               />
               <Input label="CBS ID" placeholder="CBS ID girin" />
-              <div className="drawer-forms-cotainer__content-adres-dates">
-                <Input type="date" label="Başlangıç Tarihi" />
-                <Input type="date" label="Başlangıç Tarihi" />
-              </div>
               <SelectInput
-                placeholder="Kesinti nedenini seçin"
-                label="Planlı Kesinti Nedeni"
+                placeholder="Şikayet türü seçiniz"
+                label="Şikayet Türü"
                 setValue={() => {}}
-                options={ompSelectOptions?.kesinti ?? []}
+                options={addressSelectOptions.hucre ?? []}
               />
-              <TextArea label="Açıklama" />
+              <SelectInput
+                placeholder="Önem derecesi seçiniz"
+                label="Önem Derecesi"
+                setValue={() => {}}
+                options={addressSelectOptions.hucre ?? []}
+              />
+
+              <TextArea label="Açıklama" placeholder="Metninizi giriniz." />
+              <div className="info">
+                <div className="info__icon">
+                  <TableAlertSvg />
+                </div>
+                <div className="info__text">
+                  <span className="">Şebekenin Son Versiyonuna Göre;</span>
+                  <span className="">-‍Etkilenen Abone Sayısı: 490</span>
+                  <span className="">-Etkilenen Kofre Sayısı:120</span>
+                </div>
+              </div>
             </div>
           ) : (
-            <div className="drawer-forms-cotainer__content-omp">
+            <div className="notification-drawer-forms-cotainer__content-omp">
               <Input label="OMP" />
               <SelectInput
                 placeholder="Şikayet seçin"
@@ -90,7 +103,7 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
                 options={ompSelectOptions?.sikayat ?? []}
               />
               <SelectInput
-                placeholder="Önem derecesi seçin"
+                placeholder="Önem derecesi seçiniz"
                 label="Önem Derecesi"
                 setValue={() => {}}
                 options={ompSelectOptions?.onem ?? []}

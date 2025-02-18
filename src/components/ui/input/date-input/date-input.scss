@@ -10,12 +10,13 @@
   }
   input {
     height: 40px;
-    padding: 10px var(--spacing-xl);
+    padding: 10px var(--spacing-xl) 10px var(--spacing-4xl);
     border-radius: var(--radius-md);
-    border-color: #d0d5dd;
+    border-color: var(--border-primary);
     margin: 0;
+    color: var(--text-tertiary-600);
   }
   svg {
-    right: 8px !important;
+    left: 8px !important;
   }
 }

@@ -1,4 +1,4 @@
-import DateInput from "@/components/ui/cards/date-input/date-input";
+import DateInput from "@/components/ui/input/date-input/date-input";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 const outageNumberSelectOptions = [

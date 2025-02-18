@@ -12,7 +12,7 @@
 
     padding: var(--spacing-xl);
     flex-grow: 1;
-    max-height: 500px;
+    max-height: 430px;
 
     @include border-style(var(--border-primary), var(--radius-xl));
     background-color: var(--bg-primary);
@@ -77,6 +77,11 @@
     pointer-events: none;
     white-space: nowrap;
     user-select: none;
+    opacity: 0;
+    transition: opacity 0.3s, left 0.3s, top 0.3s;
+    &-visible {
+      opacity: 1;
+    }
     h3 {
       @include text-style(text-primary-900, text-sm, 600, text-sm);
     }
@@ -130,6 +135,11 @@
     pointer-events: none;
     white-space: nowrap;
     user-select: none;
+    opacity: 0;
+    transition: opacity 0.3s, left 0.3s, top 0.3s;
+    &-visible {
+      opacity: 1;
+    }
     p {
       @include text-style(text-secondary-700, text-sm, 500, text-sm);
     }

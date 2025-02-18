@@ -1,20 +1,29 @@
+import { getClassNames } from "@/helpers/get-class-names";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import { GeneralTooltipDataType } from "@/types/components/pages/dashboard";
 
-const GeneralMapTooltip = ({ data }: { data: GeneralTooltipDataType }) => {
+const GeneralMapTooltip = ({
+  data,
+}: {
+  data: GeneralTooltipDataType | null;
+}) => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
+  const isVisible = data !== null;
+  const position = isVisible
+    ? { left: data.x - 90, top: data.y - 100 }
+    : { left: 250, top: 20 };
 
   return (
     <div
-      style={{ left: data.x - 90, top: data.y - 100 }}
-      className="general-map-tooltip"
+      className={getClassNames("general-map-tooltip", [[isVisible, "visible"]])}
+      style={position}
     >
       <p>
         {activeTab === "outages"
           ? "kesinti süresi (Saat):"
           : "Bildirim Sayısı:"}
       </p>
-      <span>{data.info}</span>
+      <span>{data?.info}</span>
     </div>
   );
 };

@@ -5,7 +5,6 @@ import { getClassNames } from "@/helpers/get-class-names";
 import { Notification } from "@/components/ui/notification/notification";
 import Tabs from "@/components/ui/tabs/tabs";
 import SelectInput from "@/components/ui/input/select-input/select-input";
-import { useState } from "react";
 
 interface PagesHeaderProps {
   title: string;
@@ -13,7 +12,6 @@ interface PagesHeaderProps {
 }
 const PagesHeader = ({ title, hasNotification = true }: PagesHeaderProps) => {
   const context = useTabContext();
-  const [selectedPeriod, setSelectedPeriod] = useState<number | undefined>(1);
 
   return (
     <div
@@ -30,12 +28,8 @@ const PagesHeader = ({ title, hasNotification = true }: PagesHeaderProps) => {
             activeTab={context.activeTab}
             onTabClick={context.setActiveTab}
           />
-          <div className="dashboard-header-container">
-            <SelectInput
-              selectedOption={selectedPeriod}
-              setSelectedOption={setSelectedPeriod}
-              options={dashboardTabsOverall}
-            />
+          <div className="dashboard-header__select-container">
+            <SelectInput selected={1} options={dashboardTabsOverall} />
           </div>
         </div>
       )}

@@ -155,7 +155,7 @@ export const ProvinceMap = () => {
           />
         </svg>
       </div>
-      {tooltip && <OverviewMapTooltip data={tooltip} />}
+      <OverviewMapTooltip data={tooltip} />
       <div className="map-graph__zoom-controls">
         <Button
           onClick={() => handleZoom(true)}

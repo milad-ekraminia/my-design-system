@@ -575,17 +575,30 @@ export const CancelNotificationData = [
   {
     id: 1,
     kesintiNumarası: "56525583",
-    mevcutDurum: "Kesinti Durumu",
+    province: "Diyarbakır",
+    district: "Sur",
+    neighbourhood: "Diyarbakır",
   },
   {
     id: 2,
     kesintiNumarası: "56525583",
-    mevcutDurum: "2024-10-22 18:00",
+    province: "Diyarbakır",
+    district: "Sur",
+    neighbourhood: "Diyarbakır",
   },
   {
     id: 3,
     kesintiNumarası: "56525583",
-    mevcutDurum: "2024-10-22 18:00",
+    province: "Diyarbakır",
+    district: "Sur",
+    neighbourhood: "Diyarbakır",
+  },
+  {
+    id: 4,
+    kesintiNumarası: "56525583",
+    province: "Diyarbakır",
+    district: "Sur",
+    neighbourhood: "Diyarbakır",
   },
 ];
 
@@ -598,40 +611,23 @@ export const CancelNotificationColumn = [
   },
 
   {
-    header: "Mevcut Durum ",
-    accessorKey: "mevcutDurum",
+    header: "İl",
+    accessorKey: "province",
     flex: "unset",
-    size: 150,
+    size: 100,
   },
 
   {
-    header: "Statü",
-    accessorKey: "status",
+    header: "İlçe",
+    accessorKey: "district",
     flex: "unset",
-    size: 150,
-    // will fix after api
-    cell: ({
-      onCancle,
-      onConfirm,
-    }: {
-      onCancle: () => void;
-      onConfirm: () => void;
-    }) => (
-      <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-        <button
-          onClick={onCancle}
-          style={{ padding: "16px 8px", background: "none" }}
-        >
-          <CloseSvg stroke="#B42318" />
-        </button>
-        <button
-          onClick={onConfirm}
-          style={{ padding: "16px 8px", color: "#175CD3", background: "none" }}
-        >
-          Onayla{" "}
-        </button>
-      </div>
-    ),
+    size: 100,
+  },
+  {
+    header: "Mahalle",
+    accessorKey: "neighbourhood",
+    flex: "unset",
+    size: 100,
   },
 ];
 export const outageDetailsTabs = [
@@ -876,4 +872,11 @@ export const detailsCompletionData = [
     title: "Kesintinin Nesne Türü",
     value: "Kesici",
   },
+];
+export const redirectOutage = [
+  {
+    title: "İl",
+    value: "Diyarbakır",
+  },
+  { title: "İlçe", value: "Sur" },
 ];

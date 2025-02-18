@@ -25,8 +25,8 @@
         width: 100%;
         font-size: var(--font-size-text-md);
         display: flex;
-        padding: var(--spacing-lg) 14px var(--spacing-lg) 14px;
         align-items: flex-start;
+        padding: var(--spacing-lg) 14px var(--spacing-lg) 14px;
         gap: var(--spacing-xl);
         flex: 1 0 0;
         align-self: stretch;
@@ -36,9 +36,9 @@
         &__text {
           color: var(--text-secondary-700);
           display: flex;
+          align-items: flex-start;
           flex-direction: column;
           gap: var(--spacing-xxs);
-          align-items: flex-start;
           font-size: var(--font-size-text-sm);
           font-style: normal;
           font-weight: 400;
@@ -68,7 +68,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--spacing-5xl) 16px 0;
+  padding: var(--radius-xl);
   gap: var(--spacing-5xl);
 }
 .outage-details-drawer {
@@ -260,6 +260,90 @@
           }
         }
       }
+    }
+  }
+}
+.energy-drawer {
+  @include flex-center(flex-start, flex-start);
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+.redirect-outage {
+  @include flex-center(flex-start, flex-start);
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+  padding: var(--spacing-xl);
+  height: 100%;
+  &__unit {
+    @include flex-center(flex-start, center);
+    @include border-style(var(--border-secondary), var(--radius-md));
+    flex-direction: column;
+    width: 100%;
+    &-header {
+      @include flex-center(flex-start, center);
+      gap: var(--spacing-md);
+      width: 100%;
+      padding: var(--spacing-lg) var(--spacing-xl);
+      border-bottom: 1px solid var(--border-secondary);
+      @include text-style(text-secondary-700, text-lg, 500, text-lg);
+      .icon {
+        background-color: var(--bg-brand-secondary);
+        border-radius: 100%;
+        width: 40px;
+        height: 40px;
+        @include flex-center(center, center);
+      }
+    }
+    &-body {
+      width: 100%;
+      background-color: var(--bg-secondary-alt);
+      padding: var(--spacing-xl);
+      @include flex-center(flex-start, center);
+      gap: var(--spacing-xl);
+      flex-wrap: wrap;
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      .item {
+        @include border-style(var(--border-secondary), var(--radius-xs));
+        @include flex-center(flex-start, flex-start);
+        flex-direction: column;
+        background: var(--bg-primary);
+        padding: var(--spacing-lg) var(--spacing-xl);
+        gap: var(--spacing-sm);
+        min-width: 130px;
+        .title {
+          @include text-style(text-secondary-700, text-sm, 500, text-sm);
+        }
+        .value {
+          @include text-style(text-secondary-700, text-md, 400, text-md);
+        }
+      }
+    }
+  }
+  &__redirecting {
+    width: 100%;
+    @include flex-center(flex-start, flex-start);
+    flex-direction: column;
+    gap: 20px;
+    padding: var(--spacing-lg) var(--spacing-xl);
+    border-radius: 6px;
+    border: 1px solid #e4e7ec;
+    &-header {
+      @include flex-center(flex-start, flex-start);
+      flex-direction: column;
+      gap: var(--radius-md);
+      width: 100%;
+      .title {
+        @include text-style(text-primary-900, text-lg, 600, text-lg);
+      }
+      .description {
+        @include text-style(text-tertiary-600, text-md, 400, text-md);
+      }
+    }
+    &-body {
+      width: 100%;
+      @include flex-center(flex-start, flex-start);
+      flex-direction: column;
+      gap: var(--spacing-xl);
     }
   }
 }

@@ -10,7 +10,7 @@
     width: 100%;
     @include flex-center(flex-start, center);
     flex-direction: column;
-    @include respond-to("lg") {
+    @include respond-to("2xl") {
       margin-left: 80px;
     }
   }
@@ -24,7 +24,7 @@
     gap: var(--spacing-xl);
     border-right: 1px solid var(--border-primary);
     overflow-y: auto;
-    @include respond-to("lg") {
+    @include respond-to("2xl") {
       overflow-x: hidden;
     }
   }

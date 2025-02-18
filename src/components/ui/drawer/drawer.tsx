@@ -12,6 +12,8 @@ interface DrawerProps {
   hasFooter?: boolean;
   size?: "full" | "lg" | "md";
   onSubmit?: () => void;
+  closeBtnText?: string;
+  submitBtnText?: string;
 }
 
 const Drawer: React.FC<DrawerProps> = ({
@@ -21,6 +23,8 @@ const Drawer: React.FC<DrawerProps> = ({
   title,
   hasFooter = true,
   size = "md",
+  closeBtnText = "İptal Et",
+  submitBtnText = "Kaydet",
   onSubmit = () => {},
 }) => {
   return ReactDOM.createPortal(
@@ -44,10 +48,10 @@ const Drawer: React.FC<DrawerProps> = ({
           {hasFooter ? (
             <div className="sideBar-modal-content__footer">
               <Button variant="secondary" onClick={onClose}>
-                İptal Et
+                {closeBtnText}
               </Button>
               <Button variant="primary" onClick={onSubmit}>
-                Kaydet
+                {submitBtnText}
               </Button>
             </div>
           ) : null}

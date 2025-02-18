@@ -8,7 +8,6 @@ import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
 import { ListSvg } from "@/assets/icons/list-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
-
 import { DrawerForms } from "./drawer-forms";
 import { DrawerTable } from "./drawer-table";
 import { CursurSwipeRightSvg } from "@/assets/icons/cursur-swipe-right-svg";
@@ -18,6 +17,10 @@ import {
   outageOperationData,
 } from "@/helpers/data/outage";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
+import DetailsDrawer from "./details-drawer";
+import NotificationCancelation from "./notification-cancelation";
+import { ArrowUpRight } from "@/assets/icons/arrow-up-right-svg";
+import ForwardNotification from "./forward-notification-drawer";
 
 interface OperationsProps {
   selectedRows?: number[];
@@ -28,28 +31,34 @@ export const NotificationOperations = ({
   const [isDropdownOpen, setIsDropdownOpen] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isDetailsDrawerOpen, setIsDetailsDrawerOpen] = useState(false);
   const [tableDrawer, setTableDrawer] = useState(false);
+  const [forwardDrawer, setForwardDrawer] = useState(false);
 
-  const IsMultiple = selectedRows.length > 1;
-  const [modalValues, setModalValues] = useState({
-    title: "",
-    description: "",
-  });
   const [drawerValues, setDrawerValues] = useState({
     title: "",
     type: "",
   });
+  const [cancelationStep, setCancelationStep] = useState(0);
+  const IsMultiple = selectedRows.length > 1;
   const handleCancel = () => {
+    setCancelationStep(0);
+
     setIsModalOpen(false);
   };
 
   const handleCloseModal = () => {
+    setCancelationStep(0);
     setIsModalOpen(false);
-    setModalValues({ title: "", description: "" });
   };
 
   const handleConfirm = () => {
-    setIsModalOpen(false);
+    if (cancelationStep == 0) {
+      setCancelationStep(1);
+    } else {
+      setCancelationStep(0);
+      setIsModalOpen(false);
+    }
   };
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen);
@@ -72,16 +81,34 @@ export const NotificationOperations = ({
         break;
       case "notif":
         setIsModalOpen(!isModalOpen);
-        setModalValues({
-          title: "modal title",
-          description: "modal desc",
+
+        break;
+      case "ayir":
+        setTableDrawer(!tableDrawer);
+        setDrawerValues({
+          title: "Kesintiden Ayır",
+          type: "ayir",
         });
         break;
-      case "table":
+      case "ata":
         setTableDrawer(!tableDrawer);
-        setModalValues({
-          title: "modal title",
-          description: "modal desc",
+        setDrawerValues({
+          title: "Kesintiye Ata",
+          type: "ata",
+        });
+        break;
+      case "data":
+        setIsDetailsDrawerOpen(!isDetailsDrawerOpen);
+        setDrawerValues({
+          title: "TCA423",
+          type: "data",
+        });
+        break;
+      case "forward":
+        setForwardDrawer(!forwardDrawer);
+        setDrawerValues({
+          title: "Bildirimi Farklı Birime Yönlendir",
+          type: "forward",
         });
         break;
     }
@@ -92,7 +119,7 @@ export const NotificationOperations = ({
         <div className={`menu-item-text ${isDropdownOpen ? "active" : ""}`}>
           <div className="menu-item-text-title">
             <NoPowerSvg />
-            <span>Kesintiye Ata</span>
+            <span>Kesinti Oluştur</span>
           </div>
           <span className={`icon ${isDropdownOpen ? "open" : ""}`}>
             <ChevronDownSvg />
@@ -115,7 +142,7 @@ export const NotificationOperations = ({
       <button
         className="menu-item"
         onClick={() => {
-          optionsHandler("notif");
+          optionsHandler("ata");
         }}
       >
         <div className="menu-item-text">
@@ -128,7 +155,7 @@ export const NotificationOperations = ({
       <button
         className="menu-item"
         onClick={() => {
-          optionsHandler("table");
+          optionsHandler("ayir");
         }}
       >
         <div className="menu-item-text">
@@ -140,6 +167,7 @@ export const NotificationOperations = ({
       </button>
       <button
         className="menu-item"
+        disabled={IsMultiple}
         onClick={() => {
           optionsHandler("map");
         }}
@@ -154,6 +182,9 @@ export const NotificationOperations = ({
       <button
         className={getClassNames("menu-item", [[IsMultiple, "disabled"]])}
         disabled={IsMultiple}
+        onClick={() => {
+          optionsHandler("data");
+        }}
       >
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -172,6 +203,20 @@ export const NotificationOperations = ({
           <div className="menu-item-text-title">
             <FolderCloseSvg />
             <span> Bildirimi İptal Et</span>
+          </div>
+        </div>
+      </button>
+      <button
+        className="menu-item"
+        disabled={IsMultiple}
+        onClick={() => {
+          optionsHandler("forward");
+        }}
+      >
+        <div className="menu-item-text">
+          <div className="menu-item-text-title">
+            <ArrowUpRight />
+            <span> Bildirimi Farklı Birime Yönlendir</span>
           </div>
         </div>
       </button>
@@ -201,18 +246,17 @@ export const NotificationOperations = ({
       <NotificationModal
         isOpen={isModalOpen}
         onClose={handleCloseModal}
-        title={modalValues.title}
-        description={modalValues.description}
+        title={"Bildirimi İptal Et"}
         onConfirm={handleConfirm}
         onCancel={handleCancel}
-        submitButtonText="Devam Et"
+        submitButtonText="Onayla"
         cancelButtonText="Vazgeç"
         footerType="confirmationNotif"
       >
-        <p className="operation-notif-body">
-          Seçtiğiniz 1234 numaralı bildirim 3456 numaralı kesinti ile
-          eşleştirilecektir. Onaylıyor musunuz?
-        </p>
+        <NotificationCancelation
+          selectedRows={selectedRows}
+          cancelationStep={cancelationStep}
+        />
       </NotificationModal>
       <DrawerForms
         drawerValues={drawerValues}
@@ -228,6 +272,21 @@ export const NotificationOperations = ({
         isOpen={tableDrawer}
         data={outageOperationData}
         columns={outageOperationColumns}
+        drawerValues={drawerValues}
+      />
+      <DetailsDrawer
+        isOpen={isDetailsDrawerOpen}
+        onClose={() => {
+          setIsDetailsDrawerOpen(false);
+        }}
+        drawerValues={drawerValues}
+      />
+      <ForwardNotification
+        isOpen={forwardDrawer}
+        onClose={() => {
+          setForwardDrawer(false);
+        }}
+        drawerValues={drawerValues}
       />
     </>
   );

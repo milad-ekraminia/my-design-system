@@ -10,20 +10,12 @@ import { DiyarbakirSvg } from "./map-svg/diyarbakir-map";
 import { ProvinceMap } from "./map-svg/province-map";
 import { MapGraphCustomLegendItemsProps } from "@/types/components/pages/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
+import { districts } from "@/helpers/data/dashboard";
 
 interface DashboardMapProps {
   title: string;
   legendItems: MapGraphCustomLegendItemsProps[];
 }
-
-const options = [
-  { displayName: "Sanliurfa", value: 1, id: 1 },
-  { displayName: "Diyarbakır", value: 2, id: 2 },
-  { displayName: "Mardin", value: 3, id: 3 },
-  { displayName: "Batman", value: 4, id: 4 },
-  { displayName: "Siirt", value: 5, id: 5 },
-  { displayName: "Sirnak", value: 6, id: 6 },
-];
 
 const mapComponents: Record<number, JSX.Element> = {
   1: <SanliurfaSvg />,
@@ -38,7 +30,7 @@ const DashboardMap = ({ title, legendItems }: DashboardMapProps) => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
 
   const [selectedMap, setSelectedMap] = useState<number | undefined>(1);
-console.log(selectedMap)
+  console.log(selectedMap);
   return (
     <div className="dashboard-map-container">
       <div className="dashboard-map-container__main">
@@ -50,10 +42,9 @@ console.log(selectedMap)
           {activeTab !== "overview" && (
             <div className="dashboard-map-container__select">
               <SelectInput
-                // selected={selectedMap}
+                selected={1}
                 dummySet={setSelectedMap}
-                options={options}
-                placeholder="Diyarbakır"
+                options={districts}
               />
             </div>
           )}

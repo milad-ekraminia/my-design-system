@@ -4,6 +4,7 @@ import DonutChart from "@/components/ui/charts/donut-chart";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import ColumnChart from "@/components/ui/charts/column-chart";
 import { useState } from "react";
+import { districts } from "@/helpers/data/dashboard";
 
 const OverviewAside = () => {
   const [isNotification, setIsNotification] = useState<boolean>(false);
@@ -28,7 +29,13 @@ const OverviewAside = () => {
       <SideChartContainer
         title="Saatlere Göre Kesinti Sayısı"
         desc="30 dakika önce güncellendi"
-        options={<SelectInput options={[]} placeholder="Diyarbakır" />}
+        options={
+          <SelectInput
+            selected={2}
+            options={districts}
+            placeholder="Diyarbakır"
+          />
+        }
       >
         <ColumnChart />
       </SideChartContainer>

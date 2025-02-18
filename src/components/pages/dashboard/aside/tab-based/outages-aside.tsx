@@ -2,6 +2,7 @@ import SelectInput from "@/components/ui/input/select-input/select-input";
 import ColumnChart from "@/components/ui/charts/column-chart";
 import AreaChart from "@/components/ui/charts/area-chart";
 import SideChartContainer from "../side-chart-container";
+import { districts } from "@/helpers/data/dashboard";
 
 const OutagesAside = () => {
   return (
@@ -9,12 +10,7 @@ const OutagesAside = () => {
       <SideChartContainer
         title="Günlere Göre Kesinti Sayısı"
         desc="30 dakika önce güncellendi"
-        options={
-          <SelectInput
-            options={[]}
-            placeholder="Kas 10 - Kas 17"
-          />
-        }
+        options={<SelectInput options={[]} placeholder="Kas 10 - Kas 17" />}
       >
         <AreaChart />
       </SideChartContainer>
@@ -24,7 +20,8 @@ const OutagesAside = () => {
         desc="30 dakika önce güncellendi"
         options={
           <SelectInput
-            options={[]}
+            selected={2}
+            options={districts}
             placeholder="Diyarbakır"
           />
         }

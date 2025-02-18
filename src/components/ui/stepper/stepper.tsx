@@ -26,7 +26,9 @@ const Stepper: React.FC<StepperProps> = ({
       >
         {steps.map((step, index) => (
           <button
-            className="step"
+            className={`step ${index <= activeStep ? "active" : ""} ${
+              outageNumber !== null && activeStep == -1 ? "completed" : ""
+            } ${outageNumber == null && activeStep < 0 ? "inactive" : ""}`}
             key={step.label}
             onClick={() => onClick(index)}
             disabled={outageNumber == null && activeStep < 0}

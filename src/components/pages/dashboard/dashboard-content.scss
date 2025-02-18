@@ -12,7 +12,7 @@
 
     padding: var(--spacing-xl);
     flex-grow: 1;
-    max-height: 500px;
+    max-height: 430px;
 
     @include border-style(var(--border-primary), var(--radius-xl));
     background-color: var(--bg-primary);

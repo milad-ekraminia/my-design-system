@@ -56,8 +56,8 @@ const ColumnChart = () => {
   };
 
   return (
-    <div className="chart-wrapper">
-      <Chart options={options} series={series} type="bar" height={300} />
+    <div className="fill-map-wrapper ">
+      <Chart options={options} series={series} type="bar" height="100%" />
     </div>
   );
 };

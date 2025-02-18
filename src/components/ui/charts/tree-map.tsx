@@ -123,13 +123,13 @@ const TreeMap = () => {
   };
 
   return (
-    <div className="chart-wrapper">
+    <div className="fill-map-wrapper">
       {/* {selectedCity && <h3>Selected: {selectedCity}</h3>} */}
       <Chart
         options={chartOptions}
         series={series}
         type="treemap"
-        height={300}
+        height={330}
       />
     </div>
   );

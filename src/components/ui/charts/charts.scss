@@ -5,6 +5,12 @@
   flex-grow: 1;
 }
 
+.fill-map-wrapper {
+  width: 100%;
+  flex-grow: 1;
+  height: 320px;
+}
+
 .apexcharts-tooltip {
   overflow: visible !important;
 }

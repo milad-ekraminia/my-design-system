@@ -23,14 +23,8 @@ const AreaChart = () => {
       enabled: false,
     },
     stroke: {
-      //   show: true,
       curve: "straight",
-      //   width: 2,
-      //   colors: ["transparent"],
     },
-    // legend: {
-    //   show: false,
-    // },
     xaxis: {
       type: "category",
       categories: [
@@ -46,23 +40,14 @@ const AreaChart = () => {
     markers: {
       size: 5,
     },
-
-    // yaxis: {
-    //   title: {
-    //     text: "$ (thousands)",
-    //   },
-    // },
-    // fill: {
-    //   opacity: 1,
-    // },
     legend: {
       horizontalAlign: "left",
     },
   };
 
   return (
-    <div className="chart-wrapper">
-      <Chart options={options} series={series} type="area" height={300} />
+    <div className="fill-map-wrapper ">
+      <Chart options={options} series={series} type="area" height="100%" />
     </div>
   );
 };

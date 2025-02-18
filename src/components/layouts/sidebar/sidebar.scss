@@ -10,7 +10,7 @@
   border-right: 1px solid var(--border-primary);
   height: 100dvh;
   transition: width 0.5s ease;
-  @include respond-to("lg") {
+  @include respond-to("2xl") {
     position: fixed;
     z-index: 60;
   }
@@ -233,7 +233,7 @@
   }
 }
 .sidebar-outside-click {
-  @include respond-to("lg") {
+  @include respond-to("2xl") {
     inset: 0px;
     background-color: black;
     position: fixed;

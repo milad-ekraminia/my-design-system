@@ -1,6 +1,52 @@
-.user-avatar {
-  width: 48px;
-  height: 48px;
-  background: url("../../../assets/images/Avatar.png") white 50% / cover
-    no-repeat;
+@use "/src/assets/styles/mixins" as *;
+
+.user-profile {
+  background-color: red;
+  @include flex-center(space-between, center);
+  background-color: var(--base-white);
+  transition: width 1s;
+
+  &-expanded {
+    width: 15.5rem;
+  }
+
+  &__avatar {
+    width: 48px;
+    height: 48px;
+    background: url("../../../assets/images/Avatar.png") white 50% / cover
+      no-repeat;
+    border: none;
+  }
+
+  &__details {
+    @include flex-center(flex-start, flex-start);
+    flex-direction: column;
+    h4 {
+      @include text-style(text-secondary-700, text-sm, 600, text-sm);
+    }
+    p {
+      @include text-style(text-tertiary-600, text-sm, 500, text-sm);
+    }
+    visibility: hidden; // Ensure that it doesn't interfere with layout when hidden
+    opacity: 0;
+    transition: opacity 0.5s ease, visibility 0s 0.5s; // 0s delay for visibility to synchronize with opacity
+
+    &-expanded {
+      visibility: visible; // Ensure it's visible when expanded
+      opacity: 1; // Fade in smoothly
+      transition: opacity 0.5s ease, visibility 0s; // Instant visibility change when expanding
+    }
+  }
+
+  &__signout {
+    visibility: hidden; // Initially hidden to avoid overflow
+    opacity: 0;
+    transition: opacity 0.5s ease, visibility 0s 0.5s; // Same as details for smooth transition
+
+    &-expanded {
+      visibility: visible;
+      opacity: 1;
+      transition: opacity 0.5s ease, visibility 0s;
+    }
+  }
 }

@@ -63,7 +63,7 @@ const Sidebar = () => {
           <button className="profile-info__expand" onClick={toggleSidebar}>
             <ExpandSvg />
           </button>
-          <SibdeBarDropdown />
+          <SibdeBarDropdown isExpanded={isExpanded}/>
         </div>
       </nav>
       {isExpanded && <button onClick={toggleSidebar} className="sidebar-outside-click"></button>}

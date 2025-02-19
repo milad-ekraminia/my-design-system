@@ -279,6 +279,7 @@
     width: 100%;
     padding: var(--spacing-xl) var(--spacing-3xl);
     border-bottom: 1px solid var(--border-secondary);
+    @include text-style(text-primary-900, text-lg, 600, text-lg);
   }
   &__body {
     width: 100%;

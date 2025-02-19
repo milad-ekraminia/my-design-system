@@ -3,6 +3,7 @@ import ReactDOM from "react-dom";
 import "./drawer.scss";
 import { Button } from "@/components/ui/button/button";
 import { getClassNames } from "@/helpers/get-class-names";
+import { CloseSvg } from "@/assets/icons/close-svg";
 
 interface DrawerProps {
   isOpen: boolean;
@@ -40,9 +41,12 @@ const Drawer: React.FC<DrawerProps> = ({
       >
         <div
           className={getClassNames("sideBar-modal-content", [
-            [hasHeader, "headerless"],
+            [!hasHeader, "headerless"],
           ])}
         >
+          <button className="sideBar-modal-content__close-btn" onClick={onClose}>
+            <CloseSvg />
+          </button>
           {title ? (
             <div className="sideBar-modal-content__header">
               <span className="sideBar-modal-content-header__title">

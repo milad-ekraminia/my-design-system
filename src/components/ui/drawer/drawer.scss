@@ -31,9 +31,21 @@
     flex-direction: column;
     justify-content: space-between;
     overflow: auto;
+    &__close-btn {
+      position: absolute;
+      top: 2%;
+      right: 2%;
+      background: none;
+    }
     @media screen and (max-width: 1024px) {
       overflow: auto;
       width: 70%;
+    }
+    &-headerless {
+      padding: 0;
+      .sideBar-modal-content__body {
+        padding: 0;
+      }
     }
     &__header {
       @include flex-center(flex-start, start);

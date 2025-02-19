@@ -16,7 +16,7 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
   const [activeTab, setActiveTab] = useState("Address");
   const tabs = [
     { id: 0, title: "Adres", active: true, value: "Address" },
-    { id: 1, title: "OMP", active: false, value: "OMP" },
+    { id: 1, title: "CBS ID", active: false, value: "OMP" },
   ];
   const addressSelectOptions = drawerFormsSelectOptions[0];
   const ompSelectOptions = drawerFormsSelectOptions[1];
@@ -107,7 +107,7 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
           </div>
         ) : (
           <div className="outage-drawer-forms-cotainer__content-omp">
-            <Input label="OMP" />
+            <Input label="CBS ID" placeholder="CBS ID giriniz" />
             {drawerValues.type == "plansız" ? (
               <>
                 <SelectInput

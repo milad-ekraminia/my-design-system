@@ -5,7 +5,6 @@ import SelectInput from "@/components/ui/input/select-input/select-input";
 import Table from "@/components/ui/Table/table";
 import TableHeader from "./table-header";
 import { reportsColumns, reportsData } from "@/helpers/data/reports";
-import { getTodayDate } from "@/helpers/get-today-date";
 
 const selectOptions = [
   {
@@ -25,7 +24,6 @@ const selectOptions = [
   },
 ];
 
-const todayDate = getTodayDate();
 export const ReportsTable = () => {
   return (
     <div className="reports-table">
@@ -36,7 +34,7 @@ export const ReportsTable = () => {
             options={selectOptions}
             placeholder="Tablo-1"
           />
-          <DateInput value={todayDate} onChange={() => {}} />
+          <DateInput onChange={() => {}} />
         </div>
         <div className="box">
           <Button variant="secondary">E-Mail Gönder</Button>

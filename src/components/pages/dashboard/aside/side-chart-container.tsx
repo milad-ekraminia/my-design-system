@@ -17,7 +17,9 @@ const SideChartContainer = ({
           <h3>{title}</h3>
           <p>{desc}</p>
         </div>
-        {options}
+        <div className="options">
+          {options}
+        </div>
       </div>
       {children}
     </div>

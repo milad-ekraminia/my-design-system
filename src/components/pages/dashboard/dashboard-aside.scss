@@ -19,7 +19,6 @@
     padding: var(--spacing-xl);
     align-items: center;
     flex-grow: 1;
-    // max-height: 100%;
 
     background-color: var(--bg-primary);
     @include border-style(var(--border-primary), var(--radius-xl));
@@ -36,6 +35,10 @@
       p {
         @include text-style(text-placeholder, text-xs, 400, text-xs);
       }
+    }
+    .options {
+      height: "fit-content";
+      align-self: "flex-start";
     }
     .subs-container {
       display: flex;

@@ -2,13 +2,10 @@
 
 .user-profile {
   background-color: red;
-  @include flex-center(space-between, center);
+  @include flex-center(flex-start, center);
+  gap: var(--spacing-xl);
   background-color: var(--base-white);
   transition: width 1s;
-
-  &-expanded {
-    width: 15.5rem;
-  }
 
   &__avatar {
     width: 48px;

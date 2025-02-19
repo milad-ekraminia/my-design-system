@@ -6,7 +6,7 @@ interface UserAvatarProps {
 }
 const UserAvatar = ({ isExpanded }: UserAvatarProps) => {
   return (
-    <div className={getClassNames("user-profile", [[isExpanded, "expanded"]])}>
+    <div className="user-profile">
       <div className="user-profile__avatar"></div>
       <div
         className={getClassNames("user-profile__details", [

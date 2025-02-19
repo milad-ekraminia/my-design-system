@@ -1,6 +1,9 @@
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import SelectInput from "@/components/ui/input/select-input/select-input";
-import { redirectOutage } from "@/helpers/data/outage";
+import {
+  drawerFormsSelectOptions,
+  redirectOutage,
+} from "@/helpers/data/outage";
 
 const RedirectOutage = () => {
   return (
@@ -34,13 +37,13 @@ const RedirectOutage = () => {
             placeholder="Seçiniziz"
             label="İl"
             setValue={() => {}}
-            options={[]}
+            options={drawerFormsSelectOptions[0]?.il ?? []}
           />
           <SelectInput
             placeholder="Seçiniziz"
             label="İlçe"
             setValue={() => {}}
-            options={[]}
+            options={drawerFormsSelectOptions[0]?.ilce ?? []}
           />
         </div>
       </div>

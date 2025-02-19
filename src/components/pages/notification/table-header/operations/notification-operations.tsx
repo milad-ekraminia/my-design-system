@@ -167,12 +167,15 @@ export const NotificationOperations = ({
         </div>
       </button>
       <button
-        className="menu-item"
+        className={getClassNames("menu-item", [[IsMultiple, "disabled"]])}
         disabled={IsMultiple}
         onClick={() => {
           optionsHandler("map");
         }}
       >
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <EarthLocationSvg />
@@ -187,6 +190,10 @@ export const NotificationOperations = ({
           optionsHandler("data");
         }}
       >
+        {" "}
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <DocumentSvg />
@@ -208,12 +215,16 @@ export const NotificationOperations = ({
         </div>
       </button>
       <button
-        className="menu-item"
+        className={getClassNames("menu-item", [[IsMultiple, "disabled"]])}
         disabled={IsMultiple}
         onClick={() => {
           optionsHandler("forward");
         }}
       >
+        {" "}
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <ArrowUpRight />
@@ -230,7 +241,7 @@ export const NotificationOperations = ({
           <div className="operation-title">
             <span className="">Operasyonlar</span>
             <div className="operation-title-amount">
-              {selectedRows.length} Kesinti
+              {selectedRows.length > 0 ? selectedRows.length : ""} Bildirim
             </div>
           </div>
         }

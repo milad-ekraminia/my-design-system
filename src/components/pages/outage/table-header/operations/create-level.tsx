@@ -10,7 +10,6 @@ const CreateLevel = ({
   tableDrawer,
   setTableDrawer,
 }: CreateLevelProps) => {
-
   const optionsHandler = () => {
     setTableDrawer(!tableDrawer);
   };
@@ -24,6 +23,9 @@ const CreateLevel = ({
         optionsHandler();
       }}
     >
+      <div className="menu-item__tooltip">
+        <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+      </div>
       <div className="menu-item-text">
         <div className="menu-item-text-title">
           <FolderCheckMarkSvg />

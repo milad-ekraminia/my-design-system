@@ -1,5 +1,4 @@
 import { BrokenCheckSvg } from "@/assets/icons/broken-check-svg";
-import { CloseSvg } from "@/assets/icons/close-svg";
 import { PdfFileSvg } from "@/assets/icons/pdf-file-svg";
 import { TrashSvg } from "@/assets/icons/trash-svg";
 import DateInput from "@/components/ui/input/date-input/date-input";

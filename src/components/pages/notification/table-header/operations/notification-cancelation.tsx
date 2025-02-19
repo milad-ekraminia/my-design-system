@@ -45,8 +45,12 @@ const NotificationCancelation = ({
       {cancelationStep === 0 ? (
         <>
           <p className="notification-cancelation__description">
-            Seçtiğiniz 1234 nolu bildirimin iptal edilmesi durumunda aşağida
-            belirtilen bilgiler değişecektır. Onalıyor musunuz?
+            Seçtiğiniz{" "}
+            <button className="notification-cancelation__description-item-id">
+              1234
+            </button>{" "}
+            nolu bildirimin iptal edilmesi durumunda aşağida belirtilen bilgiler
+            değişecektır. Onalıyor musunuz?
           </p>
           <Table
             data={interuptionsNotificationData}

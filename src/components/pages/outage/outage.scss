@@ -63,6 +63,18 @@
 }
 .operation-notif-body {
   padding: 0 var(--spacing-4xl);
+  &__item-id {
+    @include text-style(text-primary-900, text-md, 600, text-md);
+    background: none;
+    color: #0055cb;
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-skip-ink: none;
+    text-decoration-thickness: auto;
+    text-underline-offset: auto;
+    text-underline-position: from-font;
+    margin: 0 var(--spacing-xxs);
+  }
 }
 .multiple-cancel-notification {
   display: flex;
@@ -347,3 +359,4 @@
     }
   }
 }
+

@@ -110,9 +110,7 @@
               color: var(--text-tertiary-600);
               @include flex-center(flex-start, center);
               gap: 10px;
-              text-overflow: ellipsis;
-              white-space: nowrap;
-              overflow: hidden;
+
               &:hover {
                 cursor: pointer;
               }
@@ -178,8 +176,40 @@
       border-bottom: 1px solid var(--border-secondary);
       cursor: pointer;
       background: none;
+      position: relative;
+      &__tooltip {
+        display: none;
+      }
       &-disabled {
-        opacity: 0.2;
+        &:hover {
+          .menu-item__tooltip {
+            display: initial;
+            background-color: var(--base-black);
+            padding: var(--spacing-md) var(--spacing-md);
+            border-radius: var(--radius-md);
+            position: absolute;
+            bottom: 90%;
+            left: 5%;
+            width: 275px;
+            @include text-style(base-white, text-xs, 400, text-xs);
+            text-align: center;
+
+          }
+
+          .menu-item__tooltip::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: var(--base-black) transparent transparent transparent;
+          }
+        }
+        .menu-item-text {
+          opacity: 0.2;
+        }
       }
       &:last-child {
         border: none;

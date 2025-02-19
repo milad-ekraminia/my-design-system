@@ -215,7 +215,7 @@
         border: none;
       }
       &-text {
-        @include text-style(text-secondary-700, text-md, 500, text-md);
+        @include text-style(text-secondary-700, text-md, 400, text-md);
         width: 100%;
         display: flex;
         padding: var(--spacing-md) var(--spacing-lg);

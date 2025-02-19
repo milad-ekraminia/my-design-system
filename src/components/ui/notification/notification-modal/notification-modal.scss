@@ -59,7 +59,7 @@
     }
   }
   &__body {
-    @include text-style(gray-light-400, text-md, 400, text-md);
+    @include text-style(text-tertiary-600, text-md, 400, text-md);
 
     overflow: auto;
     max-height: 400px;

@@ -11,7 +11,10 @@ import { SignOutSvg } from "@/assets/icons/sign-out-svg";
 import UserAvatar from "@/components/ui/user-avatar/user-avatar";
 import { RefreshSvg } from "@/assets/icons/refresh-svg";
 import { DarkGearSvg } from "@/assets/icons/dark-gear-svg";
-export const SibdeBarDropdown = () => {
+interface SibdeBarDropdownProps {
+  isExpanded: boolean;
+}
+export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
   const [activeWorkspace, setActiveWorkspace] = useState(0);
   const tabs = [
     { id: 0, icon: <LightSvg />, title: "Light", active: true, value: "light" },
@@ -118,7 +121,7 @@ export const SibdeBarDropdown = () => {
   return (
     <button className="expand-button">
       <DropdownWrapper
-        toggleBtn={<UserAvatar />}
+        toggleBtn={<UserAvatar isExpanded={isExpanded} />}
         closeButton={false}
         direction="right"
       >

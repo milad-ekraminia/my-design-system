@@ -879,3 +879,41 @@ export const redirectOutage = [
   },
   { title: "İlçe", value: "Sur" },
 ];
+export const energySelectOptions = {
+  network: [
+    { displayName: "TM", value: 1, id: 1 },
+    { displayName: "FİDER ADI", value: 2, id: 2 },
+    { displayName: "DM", value: 3, id: 3 },
+    { displayName: "DM ÇIKIŞI", value: 4, id: 4 },
+    { displayName: "KÖK", value: 5, id: 5 },
+    { displayName: "KÖK ÇIKIŞI", value: 6, id: 6 },
+    { displayName: "TRAFO", value: 7, id: 7 },
+    { displayName: "TRAFO KOLU", value: 8, id: 8 },
+  ],
+  reason: [
+    { displayName: "Dışsal", value: 1, id: 1 },
+    { displayName: "Güvenlik", value: 2, id: 2 },
+    { displayName: "Şebeke İşletmecisi", value: 3, id: 3 },
+    { displayName: "Mücbir Sebep", value: 4, id: 4 },
+  ],
+  type: [
+    { displayName: "Bildirimli", value: 1, id: 1 },
+    { displayName: "Bildirimsiz", value: 2, id: 2 },
+    { displayName: "Bildirimsiz", value: 3, id: 3 },
+    { displayName: "Bildirimsiz", value: 4, id: 4 },
+    { displayName: "Bildirimsiz", value: 4, id: 4 },
+  ],
+  source: [
+    { displayName: "İletim", value: 1, id: 1 },
+    { displayName: "Dağıtım-OG", value: 2, id: 2 },
+    { displayName: "Dağıtım-AG", value: 3, id: 3 },
+  ],
+  object: [
+    { displayName: "Kesici", value: 1, id: 1 },
+    { displayName: "Ayırıcı", value: 2, id: 2 },
+    { displayName: "Trafo", value: 3, id: 3 },
+    { displayName: "SDK", value: 3, id: 3 },
+    { displayName: "Bina", value: 3, id: 3 },
+    { displayName: "Tesisat", value: 3, id: 3 },
+  ],
+};

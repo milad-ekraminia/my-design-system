@@ -93,7 +93,7 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                 />
               </>
             )}
-            <TextArea label="Açıklama" />
+            <TextArea label="Açıklama" placeholder="Metninizi giriniz." />
             <div className="info">
               <div className="info__icon">
                 <TableAlertSvg />

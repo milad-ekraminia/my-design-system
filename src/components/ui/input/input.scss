@@ -2,10 +2,9 @@
 .main-input {
   width: 100%;
   label {
-    @include text-style(gray-light-700, text-sm, 500, text-sm);
+    @include text-style(text-secondary-700, text-sm, 500, text-sm);
     display: block;
     margin-bottom: 0.375rem;
-    font-weight: 500;
   }
 
   &__wrapper {
@@ -17,21 +16,19 @@
       //TODO: REPLACE MIXIN HERE
       background-color: var(--base-white);
       height: 40px;
-
       @include border-style(var(--gray-light-300), var(--radius-md));
       width: 100%;
-      font-size: var(--font-size-text-md);
-      line-height: 1.5rem;
-      font-weight: 500;
-      color: var(--text-primary-900);
+      @include text-style(text-primary-900, text-md, 500, text-md);
       padding: 10px 14px;
       &:focus {
         border-color: none;
         outline: none;
       }
       &::placeholder {
-        font-weight: 400;
-        color: var(--gray-light-500);
+        @include text-style(text-placeholder, text-md, 400, text-md);
+
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       &.input-with-left-icon {
         padding-left: 2rem;

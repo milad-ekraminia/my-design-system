@@ -10,6 +10,7 @@ interface DrawerProps {
   children: React.ReactNode;
   title?: string;
   hasFooter?: boolean;
+  hasHeader?: boolean;
   size?: "full" | "lg" | "md";
   onSubmit?: () => void;
   closeBtnText?: string;
@@ -25,6 +26,7 @@ const Drawer: React.FC<DrawerProps> = ({
   size = "md",
   closeBtnText = "İptal Et",
   submitBtnText = "Kaydet",
+  hasHeader = true,
   onSubmit = () => {},
 }) => {
   return ReactDOM.createPortal(
@@ -36,7 +38,11 @@ const Drawer: React.FC<DrawerProps> = ({
           [isOpen && size == "lg", "expanded-lg"],
         ])}
       >
-        <div className="sideBar-modal-content">
+        <div
+          className={getClassNames("sideBar-modal-content", [
+            [hasHeader, "headerless"],
+          ])}
+        >
           {title ? (
             <div className="sideBar-modal-content__header">
               <span className="sideBar-modal-content-header__title">

@@ -378,6 +378,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         onClose={closeDrawer}
         hasFooter={false}
         size={modalSize}
+        hasHeader={false}
       >
         <TreeChart
           title="Tek Hat Gösterimi"

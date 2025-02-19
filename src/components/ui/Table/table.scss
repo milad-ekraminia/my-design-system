@@ -151,18 +151,16 @@
     }
   }
   .operation-title {
-    @include text-style(text-secondary-700, text-xs, 500, text-xs);
-
+    @include text-style(text-primary-900, text-lg, 600, text-lg);
     display: flex;
     gap: var(--spacing-xs);
     align-items: center;
     &-amount {
+      @include text-style(text-primary-900, text-xs, 500, text-xs);
       display: flex;
       padding: var(--spacing-xxs) var(--spacing-md);
       align-items: center;
-
       @include border-style(var(--border-secondary), var(--radius-full));
-
       background: var(--gray-light-50);
       text-align: center;
     }
@@ -187,7 +185,7 @@
         border: none;
       }
       &-text {
-        @include text-style(text-secondary-hover, text-md, 500, text-md);
+        @include text-style(text-secondary-700, text-md, 500, text-md);
         width: 100%;
         display: flex;
         padding: var(--spacing-md) var(--spacing-lg);

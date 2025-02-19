@@ -21,6 +21,7 @@ import DetailsDrawer from "./details-drawer";
 import NotificationCancelation from "./notification-cancelation";
 import { ArrowUpRight } from "@/assets/icons/arrow-up-right-svg";
 import ForwardNotification from "./forward-notification-drawer";
+import { CursurSwipeLeftSvg } from "@/assets/icons/cursur-swipe-left-svg";
 
 interface OperationsProps {
   selectedRows?: number[];
@@ -160,7 +161,7 @@ export const NotificationOperations = ({
       >
         <div className="menu-item-text">
           <div className="menu-item-text-title">
-            <CursurSwipeRightSvg />
+            <CursurSwipeLeftSvg />
             <span>Kesintiden Ayır</span>
           </div>
         </div>

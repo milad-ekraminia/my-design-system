@@ -2,41 +2,41 @@ import { useState } from "react";
 import { DotsGridSvg } from "@/assets/icons/dots-grid-svg";
 import { SearchSvg } from "@/assets/icons/search-svg";
 import { Input } from "@/components/ui/input/Input";
-import { outageColumns } from "@/helpers/data/outage";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
+import { outageColumns } from "@/helpers/data/outage";
 
 const SearchContent = () => {
-  // Manage checked states for each column
-  const [checkedColumns, setCheckedColumns] = useState<Record<string, boolean>>(
-    () =>
-      outageColumns.reduce((acc, column) => {
-        acc[column.accessorKey] = false;
-        return acc;
-      }, {} as Record<string, boolean>)
-  );
+  const [selectedRows, setSelectedRows] = useState<string[]>([]);
 
-  // Check if all checkboxes are selected
-  const allChecked = Object.values(checkedColumns).every(Boolean);
-
-  // Handle toggle for individual checkboxes
-  const toggleCheckbox = (key: string) => {
-    setCheckedColumns((prev) => ({
-      ...prev,
-      [key]: !prev[key],
-    }));
+  const selectRowsHandler = (accessorKey: string, isAll = false) => {
+    if (isAll) {
+      if (selectedRows.length === outageColumns.length) {
+        deselectAllRows();
+      } else {
+        selectAllRows();
+      }
+    } else {
+      if (selectedRows.includes(accessorKey)) {
+        setSelectedRows(selectedRows.filter((rowId) => rowId !== accessorKey));
+      } else {
+        setSelectedRows([...selectedRows, accessorKey]);
+      }
+    }
   };
-
-  // Toggle all checkboxes
-  const toggleAll = () => {
-    const newCheckedState = !allChecked;
-    setCheckedColumns(
-      outageColumns.reduce((acc, column) => {
-        acc[column.accessorKey] = newCheckedState;
-        return acc;
-      }, {} as Record<string, boolean>)
-    );
+  const selectAllRows = () => {
+    setSelectedRows(outageColumns.map((row) => row.accessorKey));
   };
+  const deselectAllRows = () => {
+    setSelectedRows([]);
+  };
+  const checkStatus = () => {
+    const total = outageColumns.length;
+    const activeCount = selectedRows.length;
 
+    if (activeCount === total) return "active";
+    if (activeCount === 0) return "deactive";
+    return "semi";
+  };
   return (
     <div className="export">
       <div className="second-element"></div>
@@ -44,7 +44,11 @@ const SearchContent = () => {
       <div className="export__list">
         {/* Select All Checkbox */}
         <div className="export__list-item">
-          <Checkbox onChange={toggleAll} checked={allChecked} />
+          <Checkbox
+            onChange={() => selectRowsHandler("all", true)}
+            checked={checkStatus() == "active" || checkStatus() == "semi"}
+            status={checkStatus()}
+          />
           <span>Tümünü Seç</span>
         </div>
 
@@ -53,8 +57,10 @@ const SearchContent = () => {
           <div className="export__list-item" key={item.accessorKey}>
             <DotsGridSvg />
             <Checkbox
-              onChange={() => toggleCheckbox(item.accessorKey)}
-              checked={checkedColumns[item.accessorKey]}
+              onChange={() => {
+                selectRowsHandler(item.accessorKey);
+              }}
+              checked={selectedRows.includes(item.accessorKey)}
             />
             <span>{item.header}</span>
           </div>

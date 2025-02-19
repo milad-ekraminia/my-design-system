@@ -39,9 +39,7 @@ export const ReportsTable = () => {
           <DateInput value={todayDate} onChange={() => {}} />
         </div>
         <div className="box">
-          <Button variant="secondary">
-            <span className="">E-Mail Gönder</span>
-          </Button>
+          <Button variant="secondary">E-Mail Gönder</Button>
           <Button variant="primary">İndir</Button>
         </div>
       </div>

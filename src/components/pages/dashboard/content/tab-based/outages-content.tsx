@@ -20,7 +20,7 @@ const OutagesContent = () => {
     <>
       <DashboardMap
         legendItems={outageLegendItems}
-        title="Toplam Kesinti Sayısı"
+        title="Toplam Kesinti"
       />
       <Table
         data={outagesCountMockaData}

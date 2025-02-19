@@ -25,8 +25,7 @@
     text-overflow: ellipsis;
     text-wrap: nowrap;
     &-placeholder {
-      font-weight: 400;
-      color: var(--gray-light-500);
+      @include text-style(text-placeholder, text-md, 400, text-md);
     }
   }
 

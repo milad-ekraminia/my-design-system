@@ -64,7 +64,7 @@ const SelectInput = ({
   return (
     <div className="select-input" ref={selectRef}>
       {label && (
-        <label className="select__label" htmlFor="dropdown">
+        <label className="select-input__label" htmlFor="dropdown">
           {label}
         </label>
       )}

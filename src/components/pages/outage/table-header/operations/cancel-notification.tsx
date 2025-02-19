@@ -6,11 +6,11 @@ import {
 import { useState } from "react";
 interface CancelNotificationProps {
   itemAmount: number;
-  notificationText?: string;
+  notificationText?: JSX.Element | null;
 }
 const CancelNotification = ({
   itemAmount,
-  notificationText = "",
+  notificationText = null,
 }: CancelNotificationProps) => {
   const [chosenRows, setChosenRows] = useState<number[]>([]);
 
@@ -36,10 +36,7 @@ const CancelNotification = ({
     setChosenRows([]);
   };
   return itemAmount == 1 ? (
-    <p className="operation-notif-body">
-      {notificationText}
-      84832 numaralı kesinti iptal edilecektir. Onaylıyor musunuz?
-    </p>
+    <p className="operation-notif-body">{notificationText}</p>
   ) : (
     <div className="multiple-cancel-notification">
       <Table

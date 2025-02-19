@@ -40,12 +40,18 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
     type: "",
     formType: "",
   });
-  const [modalValues, setModalValues] = useState({
+  const [modalValues, setModalValues] = useState<{
+    title: string;
+    description: string;
+    type: string;
+    text: JSX.Element | null;
+  }>({
     title: "",
     description: "",
     type: "",
-    text: "",
+    text: null,
   });
+
   const [treeChartModal, setTreeChartModal] = useState(false);
   const [modalSize, setModalSize] = useState<"lg" | "full">("lg");
 
@@ -62,7 +68,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
-    setModalValues({ title: "", description: "", type: "", text: "" });
+    setModalValues({ title: "", description: "", type: "", text: null });
   };
 
   const handleConfirm = () => {
@@ -80,7 +86,13 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
               ? "Seçili kesinti veya kesintiler iptal edilecektir. Bu kesintilere bağlı bildirimler açığa çıkacaktır.Onaylıyor musunuz?"
               : "",
           type: "cancel-notif",
-          text: "84832 numaralı kesinti iptal edilecektir. Onaylıyor musunuz?",
+          // text: "84832 numaralı kesinti iptal edilecektir. Onaylıyor musunuz?",
+          text: (
+            <>
+              <button className="operation-notif-body__item-id">84832</button>{" "}
+              numaralı kesinti iptal edilecektir. Onaylıyor musunuz?
+            </>
+          ),
         });
         break;
       case "archive-notif":
@@ -92,7 +104,13 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
               ? "Seçtiğiniz kesintiler arşivlenecektir. Onaylıyor musunuz?"
               : "",
           type: "archive-notif",
-          text: "Seçtiğiniz 12345 numaralı kesinti arşivlenecektir.Onaylıyor musunuz?",
+          text: (
+            <>
+              Seçtiğiniz
+              <button className="operation-notif-body__item-id">12345</button>
+              numaralı kesinti arşivlenecektir.Onaylıyor musunuz?
+            </>
+          ),
         });
         break;
       case "tree":
@@ -131,7 +149,16 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
               ? "Seçtiğiniz planlı kesintiler onaylanacaktır. Onaylıyor musunuz?"
               : "",
           type: "planned-outage",
-          text: "Seçtiğiniz 12345 numaralı planlı kesinti onaylanacaktır.Onaylıyor musunuz?",
+
+          text: (
+            <>
+              Seçtiğiniz
+              <button className="operation-notif-body__item-id">
+                12345
+              </button>{" "}
+              numaralı planlı kesinti onaylanacaktır.Onaylıyor musunuz?
+            </>
+          ),
         });
         break;
       case "sms":
@@ -140,7 +167,16 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           title: "Manuel SMS Gönder",
           description: "",
           type: "sms",
-          text: "Seçtiğiniz 12345 numaralı kesinti için manuel SMS gönderilecektir.Onaylıyor musunuz?",
+          text: (
+            <>
+              Seçtiğiniz
+              <button className="operation-notif-body__item-id">
+                12345
+              </button>{" "}
+              numaralı kesinti için manuel SMS gönderilecektir.Onaylıyor
+              musunuz?
+            </>
+          ),
         });
         break;
     }
@@ -161,6 +197,9 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           optionsHandler("tree");
         }}
       >
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <NetworkSvg stroke="#475467" />
@@ -182,6 +221,9 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           optionsHandler("energy");
         }}
       >
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <OutageEnergySvg />
@@ -198,6 +240,9 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           optionsHandler("data");
         }}
       >
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <DocumentSvg />
@@ -211,6 +256,9 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         ])}
         disabled={selectedRows.length < 1}
       >
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <EarthLocationSvg />
@@ -227,6 +275,9 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           optionsHandler("cancel-notif");
         }}
       >
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <FolderCloseSvg />
@@ -244,6 +295,9 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           optionsHandler("redirect-outage");
         }}
       >
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <NavigationSvg />
@@ -260,6 +314,9 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           optionsHandler("planned-outage");
         }}
       >
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <CheckIconSvg stroke="#475467" />
@@ -276,6 +333,9 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           optionsHandler("sms");
         }}
       >
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <EmailSvg />
@@ -292,6 +352,9 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           optionsHandler("archive-notif");
         }}
       >
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <FolderArchiveSvg />
@@ -308,7 +371,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           <div className="operation-title">
             <span className="">Operasyonlar</span>
             <div className="operation-title-amount">
-              {selectedRows.length} Kesinti
+              {selectedRows.length > 0 ? selectedRows.length : ""} Kesinti
             </div>
           </div>
         }

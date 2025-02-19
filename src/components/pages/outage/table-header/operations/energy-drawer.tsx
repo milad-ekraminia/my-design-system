@@ -1,4 +1,5 @@
 import SelectInput from "@/components/ui/input/select-input/select-input";
+import { energySelectOptions } from "@/helpers/data/outage";
 
 const EnergyDrawer = () => {
   return (
@@ -7,31 +8,31 @@ const EnergyDrawer = () => {
         placeholder="TM "
         label="Şebeke Unsuru"
         setValue={() => {}}
-        options={[]}
+        options={energySelectOptions?.network}
       />
       <SelectInput
         placeholder="Dışsal..."
         label="Kesinti Sebebi"
         setValue={() => {}}
-        options={[]}
+        options={energySelectOptions?.reason}
       />
       <SelectInput
         placeholder="Bildirimsiz "
         label="Kesinti Tipi"
         setValue={() => {}}
-        options={[]}
+        options={energySelectOptions?.type}
       />
       <SelectInput
         placeholder="İletim"
         label="Kesinti Kaynağı"
         setValue={() => {}}
-        options={[]}
+        options={energySelectOptions?.source}
       />
       <SelectInput
         placeholder="Kesici"
         label="Kesintinin Nesne Türü"
         setValue={() => {}}
-        options={[]}
+        options={energySelectOptions?.object}
       />
     </div>
   );

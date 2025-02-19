@@ -17,11 +17,7 @@
     border-top-right-radius: var(--radius-xl);
     &-title {
       width: 100%;
-
-      color: var(--text-primary-900);
-      font-size: var(--font-size-text-lg);
-      font-weight: 600;
-      line-height: var(--line-height-text-lg);
+      @include text-style(text-primary-900, text-lg, 600, text-lg);
     }
     &-actions {
       width: 100%;
@@ -58,18 +54,10 @@
       align-self: stretch;
       padding: 0px var(--spacing-none);
       .node-title {
-        color: var(--text-secondary-700);
-        font-size: var(--font-size-text-sm);
-        line-height: var(--line-height-text-sm);
-        font-style: normal;
-        font-weight: 600;
+        @include text-style(text-secondary-700, text-sm, 600, text-sm);
       }
       .node-secondary-title {
-        color: var(--text-secondary-700);
-        font-size: var(--font-size-text-sm);
-        font-style: normal;
-        font-weight: 400;
-        line-height: var(--line-height-text-sm); /* 142.857% */
+        @include text-style(text-secondary-700, text-sm, 400, text-sm);
       }
     }
     .node-icon {

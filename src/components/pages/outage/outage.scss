@@ -31,18 +31,15 @@
         flex: 1 0 0;
         align-self: stretch;
         resize: none;
-        border: 1px solid var(--border-primary);
-        border-radius: var(--radius-md);
+        @include border-style(var(--border-primary), var(--radius-md));
+
         &__text {
-          color: var(--text-secondary-700);
+          @include text-style(text-secondary-700, text-sm, 400, text-sm);
+
           display: flex;
           align-items: flex-start;
           flex-direction: column;
           gap: var(--spacing-xxs);
-          font-size: var(--font-size-text-sm);
-          font-style: normal;
-          font-weight: 400;
-          line-height: var(--line-height-text-sm);
         }
         &__icon {
           width: 40px;
@@ -63,6 +60,18 @@
 }
 .operation-notif-body {
   padding: 0 var(--spacing-4xl);
+  &__item-id {
+    @include text-style(text-primary-900, text-md, 600, text-md);
+    background: none;
+    color: #0055cb;
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-skip-ink: none;
+    text-decoration-thickness: auto;
+    text-underline-offset: auto;
+    text-underline-position: from-font;
+    margin: 0 var(--spacing-xxs);
+  }
 }
 .multiple-cancel-notification {
   display: flex;

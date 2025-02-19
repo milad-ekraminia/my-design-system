@@ -1,5 +1,5 @@
 import "./sidebar.scss";
-import logo from "@/assets/images/soms-log.png";
+import logo from "@/assets/images/logo.svg";
 import { Link, useLocation } from "react-router-dom";
 import { SibdeBarDropdown } from "./sidebar-dropdown/sidebar-dropdown";
 import { ExpandSvg } from "@/assets/icons/finder-browser-svg";
@@ -66,7 +66,12 @@ const Sidebar = () => {
           <SibdeBarDropdown />
         </div>
       </nav>
-      {isExpanded && <button onClick={toggleSidebar} className="sidebar-outside-click"></button>}
+      {isExpanded && (
+        <button
+          onClick={toggleSidebar}
+          className="sidebar-outside-click"
+        ></button>
+      )}
     </>
   );
 };

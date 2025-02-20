@@ -899,9 +899,6 @@ export const energySelectOptions = {
   type: [
     { displayName: "Bildirimli", value: 1, id: 1 },
     { displayName: "Bildirimsiz", value: 2, id: 2 },
-    { displayName: "Bildirimsiz", value: 3, id: 3 },
-    { displayName: "Bildirimsiz", value: 4, id: 4 },
-    { displayName: "Bildirimsiz", value: 4, id: 4 },
   ],
   source: [
     { displayName: "İletim", value: 1, id: 1 },
@@ -912,8 +909,8 @@ export const energySelectOptions = {
     { displayName: "Kesici", value: 1, id: 1 },
     { displayName: "Ayırıcı", value: 2, id: 2 },
     { displayName: "Trafo", value: 3, id: 3 },
-    { displayName: "SDK", value: 3, id: 3 },
-    { displayName: "Bina", value: 3, id: 3 },
-    { displayName: "Tesisat", value: 3, id: 3 },
+    { displayName: "SDK", value: 4, id: 4 },
+    { displayName: "Bina", value: 5, id: 5 },
+    { displayName: "Tesisat", value: 6, id: 6 },
   ],
 };

@@ -61,7 +61,8 @@ export const DrawerTable = ({
         footerType="confirmationNotif"
       >
         <p className="operation-notif-body">
-          Seçtiğiniz 1234 numaralı bildirim 3456 numaralı kesinti ile
+          Seçtiğiniz <button className="item-id">1234</button> numaralı bildirim{" "}
+          <button className="item-id">3456</button> numaralı kesinti ile
           eşleştirilecektir. Onaylıyor musunuz?
         </p>
       </NotificationModal>

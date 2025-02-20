@@ -70,7 +70,8 @@
 }
 .operation-notif-body {
   padding: 0 var(--spacing-4xl);
-  &__item-id {
+  &__item-id,
+  .item-id {
     @include text-style(text-primary-900, text-md, 600, text-md);
     background: none;
     color: #0055cb;

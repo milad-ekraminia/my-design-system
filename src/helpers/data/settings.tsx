@@ -96,6 +96,7 @@ export const settingsMessagesList = [
 
 export const settingsUsersTableData = [
   {
+    id: 1,
     name: "Ceylan",
     lastName: "Kaçmaz",
     userName: "ceylan.kacmaz",
@@ -108,6 +109,7 @@ export const settingsUsersTableData = [
     lastText: "Güncelle",
   },
   {
+    id: 2,
     name: "Ceylan",
     lastName: "Kaçmaz",
     userName: "ceylan.kacmaz",
@@ -120,6 +122,7 @@ export const settingsUsersTableData = [
     lastText: "Güncelle",
   },
   {
+    id: 3,
     name: "Ceylan",
     lastName: "Kaçmaz",
     userName: "ceylan.kacmaz",
@@ -132,6 +135,7 @@ export const settingsUsersTableData = [
     lastText: "Güncelle",
   },
   {
+    id: 4,
     name: "Ceylan",
     lastName: "Kaçmaz",
     userName: "ceylan.kacmaz",
@@ -144,6 +148,7 @@ export const settingsUsersTableData = [
     lastText: "Güncelle",
   },
   {
+    id: 5,
     name: "Ceylan",
     lastName: "Kaçmaz",
     userName: "ceylan.kacmaz",
@@ -190,6 +195,7 @@ export const settingsAddNewUserRegions = [
 ];
 export const settingsRolesTableData = [
   {
+    id: 1,
     name: "Sistem Yönetici",
     lastName: "128",
     userName: "2",
@@ -197,6 +203,7 @@ export const settingsRolesTableData = [
     status: "Pasif",
   },
   {
+    id: 2,
     name: "Sistem Yönetici",
     lastName: "128",
     userName: "2",
@@ -204,14 +211,7 @@ export const settingsRolesTableData = [
     status: "Pasif",
   },
   {
-    name: "Sistem Yönetici",
-    lastName: "128",
-    userName: "2",
-    email: " 2024-10-22",
-
-    status: "Pasif",
-  },
-  {
+    id: 3,
     name: "Sistem Yönetici",
     lastName: "128",
     userName: "2",
@@ -220,6 +220,16 @@ export const settingsRolesTableData = [
     status: "Pasif",
   },
   {
+    id: 4,
+    name: "Sistem Yönetici",
+    lastName: "128",
+    userName: "2",
+    email: " 2024-10-22",
+
+    status: "Pasif",
+  },
+  {
+    id: 5,
     name: "Sistem Yönetici",
     lastName: "128",
     userName: "2",

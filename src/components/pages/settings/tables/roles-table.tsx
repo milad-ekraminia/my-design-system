@@ -4,6 +4,7 @@ import {
   createTableColumns,
 } from "@/helpers/data/settings";
 import RolesTableHeader from "./roles-table-header";
+import { useState } from "react";
 
 interface SettingsRolesTableProps {
   handlebackClick: (section: string) => void;
@@ -22,7 +23,28 @@ const RolesTable = ({
   const handleDelete = () => setIsNotifModalOpen(true);
 
   const settingsTableColumn = createTableColumns(handleDelete, handleEdit);
-
+  const [selectedRows, setSelectedRows] = useState<number[]>([]);
+  const selectRowsHandler = (id: number, isAll = false) => {
+    if (isAll) {
+      if (selectedRows.length === settingsRolesTableData.length) {
+        deselectAllRows();
+      } else {
+        selectAllRows();
+      }
+    } else {
+      if (selectedRows.includes(id)) {
+        setSelectedRows(selectedRows.filter((rowId) => rowId !== id));
+      } else {
+        setSelectedRows([...selectedRows, id]);
+      }
+    }
+  };
+  const selectAllRows = () => {
+    setSelectedRows(settingsRolesTableData.map((row) => row.id));
+  };
+  const deselectAllRows = () => {
+    setSelectedRows([]);
+  };
   return (
     <Table
       data={settingsRolesTableData}
@@ -37,6 +59,9 @@ const RolesTable = ({
           handleEdit={handleEdit}
         />
       }
+      selectRowsHandler={selectRowsHandler}
+      hasCheckbox
+      selectedRows={selectedRows}
     />
   );
 };

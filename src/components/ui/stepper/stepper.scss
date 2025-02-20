@@ -35,7 +35,6 @@
           7.31px 1.218px 17.056px 0px rgba(0, 0, 0, 0.12) inset;
         cursor: pointer;
         transition: all 0.3s ease-in-out;
-        
 
         &.active-tab {
           background-color: var(--bg-brand-solid-hover);
@@ -155,6 +154,9 @@
             background-color: var(--gray-light-100);
           }
         }
+      }
+      .label {
+        opacity: 0;
       }
     }
   }

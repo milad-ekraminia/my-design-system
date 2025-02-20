@@ -10,17 +10,14 @@ const outageLegendItems = [
   { label: "0 Bildirim", color: "#E4E7EC" },
   { label: "0-1k Bildirim", color: "#D1E9FF" },
   { label: "1k-2k Bildirim", color: "#84CAFF" },
-  { label: "2k-5k Bildirim", color: "#2E90FA" },
-  { label: "+5k Bildirim", color: "#1570EF" },
+  { label: "2k-3k Bildirim", color: "#2E90FA" },
+  { label: "+3k Bildirim", color: "#1570EF" },
 ];
 
 const NotificationsContent = () => {
   return (
     <>
-      <DashboardMap
-        title="Toplam Bildirim"
-        legendItems={outageLegendItems}
-      />
+      <DashboardMap title="Toplam Bildirim" legendItems={outageLegendItems} />
       <Table
         data={notificationCountMockaData}
         columns={notificationCountColumns}

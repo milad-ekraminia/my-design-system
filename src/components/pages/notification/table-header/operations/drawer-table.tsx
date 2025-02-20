@@ -41,7 +41,24 @@ export const DrawerTable = ({
 
   const handleConfirm = () => {
     setShowNotificationModal(false);
+    onClose();
   };
+  console.log(drawerValues?.type == "ata");
+  console.log(drawerValues?.type);
+  const notifText =
+    drawerValues?.type == "ata" ? (
+      <span className="interuptions-notification__title">
+        Seçtiğiniz <button className="item-id">1234</button> numaralı bildirim
+        <button className="item-id">3456</button> numaralı kesintiye
+        bağlanacaktır. Onaylıyor musunuz?
+      </span>
+    ) : (
+      <span className="interuptions-notification__title">
+        Seçtiğiniz <button className="item-id">1234</button> numaralı bildirim
+        <button className="item-id">3456</button> numaralı kesintiden
+        ayrılacaktır. Onaylıyor musunuz?
+      </span>
+    );
   return (
     <>
       <Drawer
@@ -69,14 +86,14 @@ export const DrawerTable = ({
       <NotificationModal
         isOpen={showNotificationModal}
         onClose={handleCloseModal}
-        title={"Kesintiden Ata"}
+        title={drawerValues?.title}
         onConfirm={handleConfirm}
         onCancel={handleCancel}
         submitButtonText="Onayla"
         cancelButtonText="Vazgeç"
         footerType="confirmationNotif"
       >
-        <InteruptionsNotification />
+        <InteruptionsNotification text={notifText} />
       </NotificationModal>
     </>
   );

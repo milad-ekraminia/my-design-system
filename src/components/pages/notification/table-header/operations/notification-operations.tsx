@@ -141,7 +141,9 @@ export const NotificationOperations = ({
         )}
       </button>
       <button
-        className="menu-item"
+        className={getClassNames("menu-item", [
+          [selectedRows?.length != 1, "disabled"],
+        ])}
         onClick={() => {
           optionsHandler("ata");
         }}
@@ -154,7 +156,9 @@ export const NotificationOperations = ({
         </div>
       </button>
       <button
-        className="menu-item"
+        className={getClassNames("menu-item", [
+          [selectedRows?.length != 1, "disabled"],
+        ])}
         onClick={() => {
           optionsHandler("ayir");
         }}
@@ -167,8 +171,8 @@ export const NotificationOperations = ({
         </div>
       </button>
       <button
-        className={getClassNames("menu-item", [[IsMultiple, "disabled"]])}
-        disabled={IsMultiple}
+        className={getClassNames("menu-item", [[true, "disabled"]])}
+        disabled={true}
         onClick={() => {
           optionsHandler("map");
         }}
@@ -184,7 +188,9 @@ export const NotificationOperations = ({
         </div>
       </button>
       <button
-        className={getClassNames("menu-item", [[IsMultiple, "disabled"]])}
+        className={getClassNames("menu-item", [
+          [selectedRows?.length != 1, "disabled"],
+        ])}
         disabled={IsMultiple}
         onClick={() => {
           optionsHandler("data");
@@ -202,7 +208,9 @@ export const NotificationOperations = ({
         </div>
       </button>
       <button
-        className="menu-item"
+        className={getClassNames("menu-item", [
+          [selectedRows?.length != 1, "disabled"],
+        ])}
         onClick={() => {
           optionsHandler("notif");
         }}
@@ -215,7 +223,9 @@ export const NotificationOperations = ({
         </div>
       </button>
       <button
-        className={getClassNames("menu-item", [[IsMultiple, "disabled"]])}
+        className={getClassNames("menu-item", [
+          [selectedRows?.length != 1, "disabled"],
+        ])}
         disabled={IsMultiple}
         onClick={() => {
           optionsHandler("forward");

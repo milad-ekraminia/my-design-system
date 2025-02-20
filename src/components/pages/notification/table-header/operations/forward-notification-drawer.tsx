@@ -1,7 +1,10 @@
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import Drawer from "@/components/ui/drawer/drawer";
 import SelectInput from "@/components/ui/input/select-input/select-input";
-import { notificationForward } from "@/helpers/data/notification";
+import {
+  drawerFormsSelectOptions,
+  notificationForward,
+} from "@/helpers/data/notification";
 interface ForwardNotificationProps {
   isOpen: boolean;
   onClose: () => void;
@@ -47,8 +50,8 @@ const ForwardNotification = ({
           <div className="forward-notification__forwarding-header">
             <span className="title">Yönlendirilecek Birim</span>
             <p className="description">
-              84832 nolu bildirim seçtiğiniz operasyon birimine
-              yönlendirilecektir.
+              <button className="item-id">84832</button> nolu bildirim
+              seçtiğiniz operasyon birimine yönlendirilecektir.
             </p>
           </div>
           <div className="forward-notification__forwarding-body">
@@ -56,13 +59,13 @@ const ForwardNotification = ({
               placeholder="Seçiniz"
               label="İl"
               setValue={() => {}}
-              options={[]}
+              options={drawerFormsSelectOptions[0]?.il ?? []}
             />
             <SelectInput
               placeholder="Seçiniz"
               label="İlçe"
               setValue={() => {}}
-              options={[]}
+              options={drawerFormsSelectOptions[0]?.ilce ?? []}
             />
           </div>
         </div>

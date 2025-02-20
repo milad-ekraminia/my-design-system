@@ -18,7 +18,7 @@ const CreateLevel = ({
       className={getClassNames("menu-item", [
         [selectedRows?.length != 1, "disabled"],
       ])}
-      disabled={selectedRows?.length != 1}
+      disabled={true}
       onClick={() => {
         optionsHandler();
       }}

@@ -5,6 +5,16 @@ import {
   outageData,
   outageDetailsTabs,
   outageDetailsUploadData,
+  tabFiveColumn,
+  tabFiveData,
+  tabFourColumn,
+  tabFourData,
+  tabSixColumn,
+  tabSixData,
+  tabThreeColumn,
+  tabThreeData,
+  tabTwoColumn,
+  tabTwoData,
 } from "@/helpers/data/outage";
 import { useState } from "react";
 import Table from "@/components/ui/Table/table";
@@ -51,28 +61,28 @@ const DetailsDrawer = () => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const tabContent: Record<string, { data: any[]; column: any[] }> = {
     interruptions: {
-      data: [...outageData],
-      column: [...outageColumns],
+      data: [...tabTwoData],
+      column: [...tabTwoColumn],
     },
     notifications: {
-      data: [...outageData],
-      column: [...outageColumns],
+      data: [...tabThreeData],
+      column: [...tabThreeColumn],
     },
     devices: {
-      data: [...outageData],
-      column: [...outageColumns],
+      data: [...tabFourData],
+      column: [...tabFourColumn],
     },
     levels: {
-      data: [...outageData],
-      column: [...outageColumns],
+      data: [...tabFiveData],
+      column: [...tabFiveColumn],
     },
     documents: {
       data: [...outageDetailsUploadData],
       column: [...columns],
     },
     logs: {
-      data: [...outageData],
-      column: [...outageColumns],
+      data: [...tabSixData],
+      column: [...tabSixColumn],
     },
   };
 

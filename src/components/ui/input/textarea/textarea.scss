@@ -16,8 +16,12 @@
     align-self: stretch;
     resize: none;
     @include border-style(var(--border-primary), var(--radius-md));
+    @include text-style(text-secondary-700, text-md, 400, text-md);
     &:focus {
       outline: none;
+    }
+    ::placeholder {
+      @include text-style(text-placeholder, text-md, 400, text-md);
     }
   }
   .textarea-error {

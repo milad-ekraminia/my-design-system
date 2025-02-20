@@ -31,6 +31,7 @@
     "react-router-dom": "^7.1.1",
     "redux-persist": "^6.0.0",
     "resize-observer-polyfill": "^1.5.1",
+    "time_picker": "link:react-multi-date-picker/plugins/time_picker",
     "yup": "^1.6.1"
   },
   "devDependencies": {

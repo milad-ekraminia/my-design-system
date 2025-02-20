@@ -227,7 +227,7 @@
         }
         &-title {
           @include flex-center(flex-start, flex-start);
-          gap: var(--spacing-xs);
+          gap: var(--spacing-lg);
         }
       }
 

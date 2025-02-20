@@ -18,7 +18,7 @@
       border-radius: var(--radius-md);
       border: 1px solid var(--border-primary);
       color: var(--text-tertiary-600);
-      @include text-style(text-primary-900, text-md, 500, text-md);
+      @include text-style(text-primary-900, text-md, 400, text-md);
       &::placeholder {
         @include text-style(text-placeholder, text-md, 400, text-md);
       }

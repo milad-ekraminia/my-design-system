@@ -87,7 +87,7 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
               <>
                 <div className="outage-drawer-forms-cotainer__content-adress-dates">
                   <DateInput
-                    value={todayDate}
+                    // value={todayDate}
                     onChange={() => {}}
                     label="Planlanan Bitiş Zamanı"
                   />

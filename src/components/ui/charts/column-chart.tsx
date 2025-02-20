@@ -5,7 +5,7 @@ const ColumnChart = () => {
   const series = [
     {
       name: "Kesinti Sayısı",
-      data: [44, 55, 57, 56, 61, 58, 63, 60, 66],
+      data: [44, 55, 57, 56, 61, 58, 63, 60, 66, 12, 42, 62, 50],
     },
   ];
 
@@ -27,16 +27,25 @@ const ColumnChart = () => {
     legend: { show: false },
     xaxis: {
       categories: [
-        "Şub",
-        "Mar",
-        "Nis",
-        "May",
-        "Haz",
-        "Tem",
-        "Ağu",
-        "Eyl",
-        "Eki",
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16",
+        "18",
+        "20",
+        "22",
+        "24",
       ],
+    },
+    tooltip: {
+      marker: {
+        show: false
+      },
     },
     fill: {
       colors: ["#D1E9FF"],

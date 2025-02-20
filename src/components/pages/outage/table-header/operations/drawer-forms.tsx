@@ -69,7 +69,7 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
               options={addressSelectOptions.hucre ?? []}
             />
             <Input label="CBS ID" placeholder="CBS ID giriniz" />
-            {drawerValues.type == "plansız" ? (
+            {drawerValues.formType == "plansız" ? (
               <>
                 <SelectInput
                   placeholder="Şikayet seçiniz"

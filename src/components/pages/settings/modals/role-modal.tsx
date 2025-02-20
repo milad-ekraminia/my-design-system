@@ -89,12 +89,12 @@ export const RoleModal = ({ data }: RoleModalProps) => {
       <div className="role-modal__body">
         <div className="role-modal__body-input-section">
           <Input
-            placeholder="Rol Adı girin"
+            placeholder="Rol Adı giriniz"
             label="Rol Adı"
             onChange={() => {}}
           />
           <Input
-            placeholder="Yetki Alanı girin"
+            placeholder="Yetki Alanı giriniz"
             label="Yetki Alanı"
             onChange={() => {}}
           />

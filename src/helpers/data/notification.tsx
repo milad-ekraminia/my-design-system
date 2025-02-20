@@ -489,8 +489,8 @@ export const interuptionsNotificationData = [
   {
     id: 1,
     bilgiler: "Kesinti Durumu",
-    mevcut: "Oluşturuldu ",
-    yeni: "Oluşturuldu",
+    mevcut: "Başladı",
+    yeni: "İptal Edildi",
   },
   {
     id: 2,

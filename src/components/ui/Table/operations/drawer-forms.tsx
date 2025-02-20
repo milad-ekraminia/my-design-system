@@ -29,54 +29,54 @@ export const DrawerForms = ({ isOpen, onClose, title }: DrawerProps) => {
           {activeTab == 0 ? (
             <div className="drawer-forms-cotainer__content-adres">
               <SelectInput
-                placeholder="İlinizi seçin"
+                placeholder="İlinizi seçiniz"
                 label="İl"
                 setValue={() => {}}
                 options={[]}
               />
               <SelectInput
-                placeholder="İlçenizi seçin"
+                placeholder="İlçenizi seçiniz"
                 label="İlçe"
                 setValue={() => {}}
                 options={[]}
               />
               <SelectInput
-                placeholder="Mahallenizi seçin"
+                placeholder="Mahallenizi seçiniz"
                 label="Mahalle"
                 setValue={() => {}}
                 options={[]}
               />
               <SelectInput
-                placeholder="Sokağınızı seçin"
+                placeholder="Sokağınızı seçiniz"
                 label="Sokak"
                 setValue={() => {}}
                 options={[]}
               />
               <SelectInput
-                placeholder="İstasyonunuzu girin"
+                placeholder="İstasyonunuzu giriniz"
                 label="İstasyon"
                 setValue={() => {}}
                 options={[]}
               />
               <SelectInput
-                placeholder="İstasyonunuzu girin"
+                placeholder="İstasyonunuzu giriniz"
                 label="İstasyon"
                 setValue={() => {}}
                 options={[]}
               />
               <SelectInput
-                placeholder="Hücrenizi seçin"
+                placeholder="Hücrenizi seçiniz"
                 label="Hücre"
                 setValue={() => {}}
                 options={[]}
               />
-              <Input label="CBS ID" placeholder="CBS ID girin" />
+              <Input label="CBS ID" placeholder="CBS ID giriniz" />
               <div className="drawer-forms-cotainer__content-adres-dates">
                 <Input type="date" label="Başlangıç Tarihi" />
                 <Input type="date" label="Başlangıç Tarihi" />
               </div>
               <SelectInput
-                placeholder="Kesinti nedenini seçin"
+                placeholder="Kesinti nedenini seçiniz"
                 label="Planlı Kesinti Nedeni"
                 setValue={() => {}}
                 options={[]}
@@ -87,13 +87,13 @@ export const DrawerForms = ({ isOpen, onClose, title }: DrawerProps) => {
             <div className="drawer-forms-cotainer__content-omp">
               <Input label="OMP" />
               <SelectInput
-                placeholder="Şikayet seçin"
+                placeholder="Şikayet seçiniz"
                 label="Şikayet Türü"
                 setValue={() => {}}
                 options={[]}
               />
               <SelectInput
-                placeholder="Önem derecesi seçin"
+                placeholder="Önem derecesi seçiniz"
                 label="Önem Derecesi"
                 setValue={() => {}}
                 options={[]}

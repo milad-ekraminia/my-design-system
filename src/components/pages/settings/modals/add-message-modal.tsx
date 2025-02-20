@@ -37,7 +37,7 @@ export const AddMessageModal = () => {
   return (
     <div className="add-message-modal">
       <SelectInput
-        placeholder="Şablon seçin"
+        placeholder="Şablon seçiniz"
         label="Şablon"
         setValue={(value: string | number) =>
           selectInputHandler(value, "sablon")
@@ -46,7 +46,7 @@ export const AddMessageModal = () => {
       />
       <Input
         label="Başlık"
-        placeholder="Başlığınızı girin"
+        placeholder="Başlığınızı giriniz"
         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
           selectInputHandler(e.target.value, "başlık")
         }
@@ -54,7 +54,7 @@ export const AddMessageModal = () => {
       {/* TODO: REPLACE TEXTAREA  */}
       <Input
         label="Mesaj Metni"
-        placeholder="Metninizi girin"
+        placeholder="Metninizi giriniz"
         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
           selectInputHandler(e.target.value, "text")
         }

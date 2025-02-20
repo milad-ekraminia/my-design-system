@@ -73,6 +73,19 @@
   padding: 0 var(--spacing-4xl);
   &__title {
     @include text-style(text-tertiary-600, text-md, 400, text-md);
+    // @include flex-center(flex-start, center);
+  }
+  .item-id {
+    @include text-style(text-primary-900, text-md, 600, text-md);
+    background: none;
+    color: #0055cb;
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-skip-ink: none;
+    text-decoration-thickness: auto;
+    text-underline-offset: auto;
+    text-underline-position: from-font;
+    margin: 0 var(--spacing-xxs);
   }
 }
 .data-details {
@@ -244,6 +257,18 @@
       @include flex-center(flex-start, flex-start);
       flex-direction: column;
       gap: var(--spacing-xl);
+    }
+    .item-id {
+      @include text-style(text-primary-900, text-md, 600, text-md);
+      background: none;
+      color: #0055cb;
+      text-decoration-line: underline;
+      text-decoration-style: solid;
+      text-decoration-skip-ink: none;
+      text-decoration-thickness: auto;
+      text-underline-offset: auto;
+      text-underline-position: from-font;
+      margin: 0 var(--spacing-xxs);
     }
   }
 }

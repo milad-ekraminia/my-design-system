@@ -32,42 +32,42 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
           {activeTab == "Address" ? (
             <div className="notification-drawer-forms-cotainer__content-adress">
               <SelectInput
-                placeholder="İl seçin"
+                placeholder="İl seçiniz"
                 label="İl"
                 setValue={() => {}}
                 options={addressSelectOptions.il ?? []}
               />
               <SelectInput
-                placeholder="İlçenizi seçin"
+                placeholder="İlçenizi seçiniz"
                 label="İlçe"
                 setValue={() => {}}
                 options={addressSelectOptions.ilce ?? []}
               />
               <SelectInput
-                placeholder="Mahallenizi seçin"
+                placeholder="Mahallenizi seçiniz"
                 label="Mahalle"
                 setValue={() => {}}
                 options={addressSelectOptions.mahale ?? []}
               />
               <SelectInput
-                placeholder="Sokağınızı seçin"
+                placeholder="Sokağınızı seçiniz"
                 label="Sokak"
                 setValue={() => {}}
                 options={addressSelectOptions.sokak ?? []}
               />
               <SelectInput
-                placeholder="İstasyonunuzu girin"
+                placeholder="İstasyonunuzu giriniz"
                 label="İstasyon"
                 setValue={() => {}}
                 options={addressSelectOptions.istasyon ?? []}
               />
               <SelectInput
-                placeholder="Hücrenizi seçin"
+                placeholder="Hücrenizi seçiniz"
                 label="Hücre"
                 setValue={() => {}}
                 options={addressSelectOptions.hucre ?? []}
               />
-              <Input label="CBS ID" placeholder="CBS ID girin" />
+              <Input label="CBS ID" placeholder="CBS ID giriniz" />
               <SelectInput
                 placeholder="Şikayet türü seçiniz"
                 label="Şikayet Türü"
@@ -97,7 +97,7 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
             <div className="notification-drawer-forms-cotainer__content-omp">
               <Input label="CBS ID" placeholder="CBS ID giriniz" />
               <SelectInput
-                placeholder="Şikayet seçin"
+                placeholder="Şikayet seçiniz"
                 label="Şikayet Türü"
                 setValue={() => {}}
                 options={ompSelectOptions?.sikayat ?? []}

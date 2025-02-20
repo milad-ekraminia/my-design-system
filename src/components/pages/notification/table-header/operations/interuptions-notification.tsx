@@ -3,14 +3,13 @@ import {
   interuptionsNotificationColumn,
   interuptionsNotificationData,
 } from "@/helpers/data/notification";
-
-const InteruptionsNotification = () => {
+interface InteruptionsNotificationProps {
+  text: JSX.Element | null;
+}
+const InteruptionsNotification = ({ text }: InteruptionsNotificationProps) => {
   return (
     <div className="interuptions-notification">
-      <span className="interuptions-notification__title">
-        Seçtiğiniz 1234 numaralı bildirim 3456 numaralı kesintiye bağlanacaktır.
-        Onaylıyor musunuz?
-      </span>
+      <span className="interuptions-notification__title">{text}</span>
       <Table
         data={interuptionsNotificationData}
         columns={interuptionsNotificationColumn}

@@ -38,7 +38,7 @@ const FilterBox = ({ setOutageNumber, outageNumber }: FilterBoxProps) => {
           options={selectOptions}
           placeholder="Kesinti Numarasıyla Ara"
         />
-        <Input label="Kesinti ID" placeholder="Kesinti ID'si girin" />
+        <Input label="Kesinti ID" placeholder="Kesinti ID'si giriniz" />
         <Button variant="full">Ara</Button>
       </div>
 

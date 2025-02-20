@@ -17,7 +17,9 @@ const NotificationDetails = () => {
       </div>
       <Table
         data={data.data}
-        columns={data?.columns ?? []}
+        columns={
+          data?.columns?.[activeTab === "VerifiedNotifications" ? 0 : 1] ?? []
+        }
         isLoading={false}
         renderLoading={() => <div>Loading...</div>}
         maxHeight="400px"

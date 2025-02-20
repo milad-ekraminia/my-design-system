@@ -35,8 +35,8 @@
 .donut-legend-container {
   display: flex;
   flex-direction: column;
-  padding: var(--spacing-xl);
-  gap: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  gap: var(--spacing-xs);
   align-self: stretch;
   @include border-style(var(--border-secondary), var(--radius-md));
   background-color: var(--bg-primary-hover);
@@ -49,12 +49,14 @@
 .donut-custom-legends {
   display: flex;
   justify-content: space-between;
-
+  flex-direction: column;
   flex-wrap: wrap;
+  gap: var(--spacing-sm);
 
   &__item {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: var(--spacing-xs);
     font-size: 14px;
     .marker {

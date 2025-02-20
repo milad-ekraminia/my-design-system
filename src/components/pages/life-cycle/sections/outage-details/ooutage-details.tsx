@@ -3,6 +3,7 @@ import DetailsCardWrapper from "../details-card-wrapper";
 import { StepperDataWrapper } from "../details-wrapper";
 import { detailsCardData, stepData } from "@/helpers/data/life-cycle";
 import Tabs from "@/components/ui/tabs/tabs";
+import Table from "@/components/ui/Table/table";
 
 const OutageDetails = () => {
   const data = stepData[1];
@@ -16,10 +17,20 @@ const OutageDetails = () => {
           onTabClick={setActiveTab}
         />
       </div>
-      <div className="life-cycle-card-wrapper">
-        <DetailsCardWrapper data={detailsCardData.data.details} />
-        <DetailsCardWrapper data={detailsCardData.data.dates} />
-      </div>
+      {activeTab === "OutageInformation" ? (
+        <div className="life-cycle-card-wrapper">
+          <DetailsCardWrapper data={detailsCardData.data.details} />
+          <DetailsCardWrapper data={detailsCardData.data.dates} />
+        </div>
+      ) : (
+        <Table
+          data={data.data}
+          columns={data?.columns?.[0] ?? []}
+          isLoading={false}
+          renderLoading={() => <div>Loading...</div>}
+          maxHeight="400px"
+        />
+      )}
     </StepperDataWrapper>
   );
 };

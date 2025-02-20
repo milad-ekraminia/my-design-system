@@ -14,6 +14,7 @@ const DateInput = ({
   hasAllOption = true,
   hasMax = false,
   disableDayPicker = false,
+  hasTime = false,
 }: {
   periodType?: string;
   dateFormat?: string;
@@ -25,6 +26,7 @@ const DateInput = ({
   hasAllOption?: boolean;
   hasMax?: boolean;
   disableDayPicker?: boolean;
+  hasTime?: boolean;
 }) => {
   const periodTypeDataValue = hasAllOption
     ? parseInt(periodType)
@@ -76,10 +78,10 @@ const DateInput = ({
         value={getDateValue()}
         onChange={onChange}
         format={dateFormat}
-        onlyMonthPicker={periodTypeDataValue == 3} // Show month picker for "month"
-        onlyYearPicker={periodTypeDataValue == 4}
+        // onlyMonthPicker={periodTypeDataValue == 3}
+        // onlyYearPicker={periodTypeDataValue == 4}
         plugins={
-          periodTypeDataValue == 0 || periodTypeDataValue == 1
+          hasTime
             ? [
                 <TimePicker
                   key={"timePicker"}

@@ -13,7 +13,7 @@ const NotificationTableHeader = ({
 }: NotificationTableHeaderProps) => {
   return (
     <div className="table-wrapper__header">
-      <span className="table-wrapper__header-title">Bildirimlar listesi</span>
+      <span className="table-wrapper__header-title">Bildirimler Listesi</span>
 
       <div className="table-wrapper__header-actions">
         <NotificationOperations selectedRows={selectedRows} />

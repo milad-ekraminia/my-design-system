@@ -298,3 +298,10 @@
     height: 1px;
   }
 }
+.table-link {
+  color: var(--button-tertiary-color-fg);
+  font-size: var(--Font-size-text-sm);
+  font-style: normal;
+  font-weight: 600;
+  line-height: var(--Line-height-text-sm);
+}

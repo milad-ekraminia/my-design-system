@@ -76,12 +76,15 @@
   @include flex-center(space-between, center);
   align-self: stretch;
   padding: var(--spacing-xl);
+  gap: var(--spacing-xl);
 
   @include border-style(var(--border-secondary), var(--radius-md));
 
   background-color: var(--bg-secondary-alt);
   overflow-x: auto;
   &__cols {
+    background-color: var(--base-white);
+    @include border-style(var(--border-secondary), var(--radius-xs));
     @include flex-center(center, center);
     flex-direction: column;
     width: 100%;

@@ -8,7 +8,7 @@ const AffectedInstallationSummary = () => {
     <StepperDataWrapper title="Etkilenen Tesisatlar Özetleri">
       <Table
         data={data.data}
-        columns={data?.columns ?? []}
+        columns={data?.columns?.[0] ?? []}
         isLoading={false}
         renderLoading={() => <div>Loading...</div>}
         maxHeight="400px"

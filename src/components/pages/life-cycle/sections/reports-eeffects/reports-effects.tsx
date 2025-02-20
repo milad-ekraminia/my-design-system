@@ -18,7 +18,7 @@ const ReportsEffects = () => {
       </div>
       <Table
         data={data.data}
-        columns={data?.columns ?? []}
+        columns={data?.columns?.[0] ?? []}
         isLoading={false}
         renderLoading={() => <div>Loading...</div>}
         maxHeight="400px"

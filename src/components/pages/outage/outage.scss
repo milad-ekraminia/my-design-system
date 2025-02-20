@@ -72,9 +72,9 @@
   padding: 0 var(--spacing-4xl);
   &__item-id,
   .item-id {
-    @include text-style(text-primary-900, text-md, 600, text-md);
+    @include text-style(text-brand-secondary-700, text-md, 400, text-md);
     background: none;
-    color: #0055cb;
+
     text-decoration-line: underline;
     text-decoration-style: solid;
     text-decoration-skip-ink: none;

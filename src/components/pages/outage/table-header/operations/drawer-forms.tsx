@@ -69,7 +69,7 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
               options={addressSelectOptions.hucre ?? []}
             />
             <Input label="CBS ID" placeholder="CBS ID giriniz" />
-            {drawerValues.type == "plansız" ? (
+            {drawerValues.formType == "plansız" ? (
               <>
                 <SelectInput
                   placeholder="Şikayet seçiniz"
@@ -89,11 +89,14 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                 <div className="outage-drawer-forms-cotainer__content-adress-dates">
                   <DateInput
                     // value={todayDate}
+                    dateFormat="YYYY/MM/DD HH:mm"
+                    hasTime={true}
                     onChange={() => {}}
-                    label="Planlanan Bitiş Zamanı"
+                    label="Planlanan Bitiş Zamanı PIX"
                   />
                   <DateInput
-                    value={todayDate}
+                    dateFormat="YYYY/MM/DD HH:mm"
+                    hasTime={true}
                     onChange={() => {}}
                     label="Planlanan Başlangıç Zamanı"
                   />

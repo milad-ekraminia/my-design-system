@@ -260,9 +260,8 @@
         background: var(--bg-primary);
         @include text-style(text-secondary-700, text-sm, 500, text-sm);
 
-        &.disabled {
-          color: #bbb;
-          cursor: not-allowed;
+        &-disabled {
+          opacity: 0.2;
         }
       }
     }

@@ -2,6 +2,7 @@ import { AddCalenderSvg } from "@/assets/icons/add-calender-svg";
 import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
 import { NoPowerSvg } from "@/assets/icons/no-power-svg";
+import { getClassNames } from "@/helpers/get-class-names";
 import { useState } from "react";
 interface AssignToInterruptionProps {
   setIsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -14,11 +15,13 @@ interface AssignToInterruptionProps {
     }>
   >;
   isDrawerOpen: boolean;
+  selectedRows: number[];
 }
 const AssignToInterruption = ({
   setDrawerValues,
   setIsDrawerOpen,
   isDrawerOpen,
+  selectedRows,
 }: AssignToInterruptionProps) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(true);
 
@@ -45,8 +48,14 @@ const AssignToInterruption = ({
         break;
     }
   };
+  console.log(selectedRows?.length);
   return (
-    <button className="menu-item" onClick={toggleDropdown}>
+    <button
+      className={getClassNames("menu-item", [
+        [selectedRows?.length != 0, "disabled"],
+      ])}
+      onClick={toggleDropdown}
+    >
       <div className={`menu-item-text ${isDropdownOpen ? "active" : ""}`}>
         <div className="menu-item-text-title">
           <NoPowerSvg />
@@ -59,7 +68,9 @@ const AssignToInterruption = ({
       {isDropdownOpen && (
         <div className="dropdown">
           <button
-            className="dropdown-item"
+            className={getClassNames("dropdown-item", [
+              [selectedRows?.length != 0, "disabled"],
+            ])}
             onClick={() => {
               optionsHandler("Plansız");
             }}
@@ -68,7 +79,9 @@ const AssignToInterruption = ({
             <span>Plansız Kesinti Oluştur</span>
           </button>
           <button
-            className="dropdown-item "
+            className={getClassNames("dropdown-item", [
+              [selectedRows?.length != 0, "disabled"],
+            ])}
             onClick={() => {
               optionsHandler("Planlı");
             }}

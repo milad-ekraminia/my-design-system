@@ -12,6 +12,7 @@ interface DrawerProps {
   drawerValues: {
     title: string;
     type: string;
+    formType?: string;
   };
 }
 export const DrawerForms = ({ drawerValues }: DrawerProps) => {
@@ -120,7 +121,7 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
         ) : (
           <div className="outage-drawer-forms-cotainer__content-omp">
             <Input label="CBS ID" placeholder="CBS ID giriniz" />
-            {drawerValues.type == "plansız" ? (
+            {drawerValues.formType == "plansız" ? (
               <>
                 <SelectInput
                   placeholder="Şikayet seçiniz"

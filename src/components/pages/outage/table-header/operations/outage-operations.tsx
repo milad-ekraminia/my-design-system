@@ -149,7 +149,6 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
               ? "Seçtiğiniz planlı kesintiler onaylanacaktır. Onaylıyor musunuz?"
               : "",
           type: "planned-outage",
-
           text: (
             <>
               Seçtiğiniz
@@ -187,6 +186,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         setDrawerValues={setDrawerValues}
         setIsDrawerOpen={setIsDrawerOpen}
         isDrawerOpen={isDrawerOpen}
+        selectedRows={selectedRows}
       />
       <button
         className={getClassNames("menu-item", [
@@ -252,9 +252,9 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length < 1, "disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectedRows.length < 1}
+        disabled={true}
       >
         <div className="menu-item__tooltip">
           <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
@@ -285,7 +285,6 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           </div>
         </div>
       </button>
-
       <button
         className={getClassNames("menu-item", [
           [selectedRows?.length != 1, "disabled"],

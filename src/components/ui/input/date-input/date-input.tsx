@@ -1,8 +1,6 @@
 import DatePicker from "react-multi-date-picker";
-import InputIcon from "react-multi-date-picker/components/input_icon";
 import TimePicker from "react-multi-date-picker/plugins/time_picker";
 import "./date-input.scss";
-import { AddCalenderSvg } from "@/assets/icons/add-calender-svg";
 import { CalendarSvg } from "@/assets/icons/calendar-svg";
 
 const DateInput = ({
@@ -95,7 +93,11 @@ const DateInput = ({
         render={(value, openCalendar) => {
           return (
             <div className="custom-date-input">
-              <input placeholder="Tarih Seçiniz" onClick={openCalendar} value={value} />
+              <input
+                placeholder="Tarih Seçiniz"
+                onClick={openCalendar}
+                value={value}
+              />
               <CalendarSvg />
             </div>
           );

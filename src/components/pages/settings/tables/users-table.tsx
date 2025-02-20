@@ -4,6 +4,7 @@ import {
   settingsUsersTableData,
   userTableColumn,
 } from "@/helpers/data/settings";
+import { useState } from "react";
 interface SettingsUsersTableProps {
   handlebackClick: (section: string) => void;
   setIsDeleteModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -14,6 +15,28 @@ const UsersTable = ({
   setIsDeleteModalOpen,
   setAddUserModalOpen,
 }: SettingsUsersTableProps) => {
+  const [selectedRows, setSelectedRows] = useState<number[]>([]);
+  const selectRowsHandler = (id: number, isAll = false) => {
+    if (isAll) {
+      if (selectedRows.length === settingsUsersTableData.length) {
+        deselectAllRows();
+      } else {
+        selectAllRows();
+      }
+    } else {
+      if (selectedRows.includes(id)) {
+        setSelectedRows(selectedRows.filter((rowId) => rowId !== id));
+      } else {
+        setSelectedRows([...selectedRows, id]);
+      }
+    }
+  };
+  const selectAllRows = () => {
+    setSelectedRows(settingsUsersTableData.map((row) => row.id));
+  };
+  const deselectAllRows = () => {
+    setSelectedRows([]);
+  };
   return (
     <Table
       data={settingsUsersTableData}
@@ -28,6 +51,9 @@ const UsersTable = ({
           setAddUserModalOpen={setAddUserModalOpen}
         />
       }
+      selectRowsHandler={selectRowsHandler}
+      hasCheckbox
+      selectedRows={selectedRows}
     />
   );
 };

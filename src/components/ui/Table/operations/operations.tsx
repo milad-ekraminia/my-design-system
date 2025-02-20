@@ -181,7 +181,6 @@ export const Operations = ({ selectedRows = [] }: OperationsProps) => {
         }}
       >
         <div className="menu-item-text">
-          {" "}
           <div className="menu-item-text-title">
             <FolderCloseSvg />
             <span> Bildirimi İptal Et</span>

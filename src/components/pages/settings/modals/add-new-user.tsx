@@ -132,7 +132,7 @@ export const AddNewUser = () => {
                     settingsAddNewUserRegions.find(
                       (item) => item.value == region["region"]
                     )?.displayName
-                  }
+                  }-
                 </span>
                 <span className="">
                   {

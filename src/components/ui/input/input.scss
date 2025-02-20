@@ -18,7 +18,7 @@
       height: 40px;
       @include border-style(var(--gray-light-300), var(--radius-md));
       width: 100%;
-      @include text-style(text-primary-900, text-md, 500, text-md);
+      @include text-style(text-secondary-700, text-md, 400, text-md);
       padding: 10px 14px;
       &:focus {
         border-color: none;

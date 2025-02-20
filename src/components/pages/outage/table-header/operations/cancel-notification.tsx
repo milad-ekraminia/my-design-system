@@ -12,7 +12,9 @@ const CancelNotification = ({
   itemAmount,
   notificationText = null,
 }: CancelNotificationProps) => {
-  const [chosenRows, setChosenRows] = useState<number[]>([]);
+  const [chosenRows, setChosenRows] = useState<number[]>([
+    ...CancelNotificationData.map((row) => row.id),
+  ]);
 
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {

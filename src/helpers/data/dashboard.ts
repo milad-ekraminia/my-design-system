@@ -17,12 +17,12 @@ export const dashboardTabs = [
 ];
 
 export const districts = [
-  { displayName: "Sanliurfa", value: 1, id: 1 },
+  { displayName: "Şanlıurfa", value: 1, id: 1 },
   { displayName: "Diyarbakır", value: 2, id: 2 },
   { displayName: "Mardin", value: 3, id: 3 },
   { displayName: "Batman", value: 4, id: 4 },
   { displayName: "Siirt", value: 5, id: 5 },
-  { displayName: "Sirnak", value: 6, id: 6 },
+  { displayName: "Şırnak", value: 6, id: 6 },
 ];
 
 export const dashboardTabsOverall = [

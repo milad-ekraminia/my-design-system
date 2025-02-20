@@ -28,17 +28,22 @@ const AreaChart = () => {
     xaxis: {
       type: "category",
       categories: [
-        "Jan 22",
-        "Jan 23",
-        "Jan 24",
-        "Jan 25",
-        "Jan 26",
-        "Jan 27",
-        "Jan 28",
+        "Oca 22",
+        "Oca 23",
+        "Oca 24",
+        "Oca 25",
+        "Oca 26",
+        "Oca 27",
+        "Oca 28",
       ],
     },
     markers: {
       size: 5,
+    },
+    tooltip: {
+      marker: {
+        show: false,
+      },
     },
     legend: {
       horizontalAlign: "left",

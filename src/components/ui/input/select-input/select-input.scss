@@ -11,7 +11,7 @@
   }
   &__select {
     @include flex-center(space-between, center);
-    @include text-style(text-primary-900, text-md, 500, text-md);
+    @include text-style(text-secondary-700, text-md, 400, text-md);
 
     height: 40px;
     padding: var(--spacing-md) var(--spacing-lg);

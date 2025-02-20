@@ -32,7 +32,7 @@ export const SanliurfaSvg = () => {
     if (value === 0) return "#E4E7EC";
     if (value > 0 && value <= 1000) return "#D1E9FF";
     if (value > 1000 && value <= 2000) return "#84CAFF";
-    if (value > 2000 && value <= 5000) return "#2E90FA";
+    if (value > 2000 && value <= 3000) return "#2E90FA";
     return "#1570EF";
   };
 

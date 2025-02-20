@@ -120,6 +120,11 @@ const TreeMap = () => {
         fontSize: "14px",
       },
     },
+    tooltip: {
+      marker: {
+        show: false,
+      },
+    },
   };
 
   return (

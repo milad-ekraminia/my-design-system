@@ -27,7 +27,7 @@
     .header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       align-self: stretch;
       h3 {
         @include text-style(text-secondary-700, text-md, 600, text-md);

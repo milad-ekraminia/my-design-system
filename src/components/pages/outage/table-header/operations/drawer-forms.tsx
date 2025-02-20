@@ -5,6 +5,8 @@ import SelectInput from "@/components/ui/input/select-input/select-input";
 import { Input } from "@/components/ui/input/Input";
 import { drawerFormsSelectOptions } from "@/helpers/data/outage";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
+import DateInput from "@/components/ui/input/date-input/date-input";
+import { getTodayDate } from "@/helpers/get-today-date";
 
 interface DrawerProps {
   drawerValues: {
@@ -14,6 +16,8 @@ interface DrawerProps {
 }
 export const DrawerForms = ({ drawerValues }: DrawerProps) => {
   const [activeTab, setActiveTab] = useState("Address");
+  const todayDate = getTodayDate();
+
   const tabs = [
     { id: 0, title: "Adres", active: true, value: "Address" },
     { id: 1, title: "CBS ID", active: false, value: "OMP" },
@@ -82,8 +86,16 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
             ) : (
               <>
                 <div className="outage-drawer-forms-cotainer__content-adress-dates">
-                  <Input type="date" label="Planlanan Bitiş Zamanı" />
-                  <Input type="date" label="Planlanan Başlangıç Zamanı" />
+                  <DateInput
+                    value={todayDate}
+                    onChange={() => {}}
+                    label="Planlanan Bitiş Zamanı"
+                  />
+                  <DateInput
+                    value={todayDate}
+                    onChange={() => {}}
+                    label="Planlanan Başlangıç Zamanı"
+                  />
                 </div>
                 <SelectInput
                   placeholder="Kesinti nedenini seçin"
@@ -126,8 +138,16 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
             ) : (
               <>
                 <div className="outage-drawer-forms-cotainer__content-adress-dates">
-                  <Input type="date" label="Planlanan Bitiş Zamanı" />
-                  <Input type="date" label="Planlanan Başlangıç Zamanı" />
+                  <DateInput
+                    value={todayDate}
+                    onChange={() => {}}
+                    label="Planlanan Bitiş Zamanı"
+                  />
+                  <DateInput
+                    value={todayDate}
+                    onChange={() => {}}
+                    label="Planlanan Başlangıç Zamanı"
+                  />
                 </div>
                 <SelectInput
                   placeholder="Kesinti nedenini seçin"

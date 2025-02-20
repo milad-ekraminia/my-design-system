@@ -20,6 +20,16 @@
         justify-content: space-around;
         align-items: center;
         gap: var(--spacing-lg);
+        .date-input {
+          width: 100%;
+          gap: var(--spacing-sm);
+          &__label {
+            @include text-style(text-secondary-700, text-sm, 500, text-sm);
+          }
+          input {
+            width: 100%;
+          }
+        }
       }
       .info {
         width: 100%;

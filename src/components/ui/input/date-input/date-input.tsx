@@ -94,7 +94,7 @@ const DateInput = ({
           return (
             <div className="custom-date-input">
               <input
-                placeholder="Tarih Seçiniz"
+                placeholder="Tarih seçiniz"
                 onClick={openCalendar}
                 value={value}
               />

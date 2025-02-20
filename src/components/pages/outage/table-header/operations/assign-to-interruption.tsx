@@ -50,7 +50,7 @@ const AssignToInterruption = ({
       <div className={`menu-item-text ${isDropdownOpen ? "active" : ""}`}>
         <div className="menu-item-text-title">
           <NoPowerSvg />
-          <span>Kesintiye Ata</span>
+          <span>Kesinti Oluştur</span>
         </div>
         <span className={`icon ${isDropdownOpen ? "open" : ""}`}>
           <ChevronDownSvg />

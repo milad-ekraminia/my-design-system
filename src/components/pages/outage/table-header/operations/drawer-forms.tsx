@@ -31,53 +31,53 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
         {activeTab == "Address" ? (
           <div className="outage-drawer-forms-cotainer__content-adress">
             <SelectInput
-              placeholder="İl seçin"
+              placeholder="İl seçiniz"
               label="İl"
               setValue={() => {}}
               options={addressSelectOptions.il ?? []}
             />
             <SelectInput
-              placeholder="İlçenizi seçin"
+              placeholder="İlçenizi seçiniz"
               label="İlçe"
               setValue={() => {}}
               options={addressSelectOptions.ilce ?? []}
             />
             <SelectInput
-              placeholder="Mahallenizi seçin"
+              placeholder="Mahallenizi seçiniz"
               label="Mahalle"
               setValue={() => {}}
               options={addressSelectOptions.mahale ?? []}
             />
             <SelectInput
-              placeholder="Sokağınızı seçin"
+              placeholder="Sokağınızı seçiniz"
               label="Sokak"
               setValue={() => {}}
               options={addressSelectOptions.sokak ?? []}
             />
             <SelectInput
-              placeholder="İstasyonunuzu girin"
+              placeholder="İstasyonunuzu giriniz"
               label="İstasyon"
               setValue={() => {}}
               options={addressSelectOptions.istasyon ?? []}
             />
 
             <SelectInput
-              placeholder="Hücrenizi seçin"
+              placeholder="Hücrenizi seçiniz"
               label="Hücre"
               setValue={() => {}}
               options={addressSelectOptions.hucre ?? []}
             />
-            <Input label="CBS ID" placeholder="CBS ID girin" />
+            <Input label="CBS ID" placeholder="CBS ID giriniz" />
             {drawerValues.type == "plansız" ? (
               <>
                 <SelectInput
-                  placeholder="Şikayet seçin"
+                  placeholder="Şikayet seçiniz"
                   label="Şikayet Türü"
                   setValue={() => {}}
                   options={ompSelectOptions?.sikayat ?? []}
                 />
                 <SelectInput
-                  placeholder="Önem derecesi seçin"
+                  placeholder="Önem derecesi seçiniz"
                   label="Önem Derecesi"
                   setValue={() => {}}
                   options={ompSelectOptions?.onem ?? []}
@@ -98,7 +98,7 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                   />
                 </div>
                 <SelectInput
-                  placeholder="Kesinti nedenini seçin"
+                  placeholder="Kesinti nedenini seçiniz"
                   label="Planlı Kesinti Nedeni"
                   setValue={() => {}}
                   options={ompSelectOptions?.kesinti ?? []}
@@ -123,13 +123,13 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
             {drawerValues.type == "plansız" ? (
               <>
                 <SelectInput
-                  placeholder="Şikayet seçin"
+                  placeholder="Şikayet seçiniz"
                   label="Şikayet Türü"
                   setValue={() => {}}
                   options={ompSelectOptions?.sikayat ?? []}
                 />
                 <SelectInput
-                  placeholder="Önem derecesi seçin"
+                  placeholder="Önem derecesi seçiniz"
                   label="Önem Derecesi"
                   setValue={() => {}}
                   options={ompSelectOptions?.onem ?? []}
@@ -150,7 +150,7 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                   />
                 </div>
                 <SelectInput
-                  placeholder="Kesinti nedenini seçin"
+                  placeholder="Kesinti nedenini seçiniz"
                   label="Planlı Kesinti Nedeni"
                   setValue={() => {}}
                   options={ompSelectOptions?.kesinti ?? []}

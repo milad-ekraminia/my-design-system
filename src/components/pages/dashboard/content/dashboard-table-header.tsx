@@ -12,8 +12,8 @@ const DashboardTableHeader = ({ title }: DashboardTableHeaderProps) => {
     <div className="dashboard-content-table-header">
       <h3>{title}</h3>
       <div className="options-wrapper">
-        <SelectInput options={districts} placeholder="İl seçin" />
-        <SelectInput options={[]} placeholder="İlçe seçin" />
+        <SelectInput options={districts} placeholder="İl seçiniz" />
+        <SelectInput options={[]} placeholder="İlçe seçiniz" />
         <Button variant="full" leftIcon={<DownloadSvg />}>
           Dışa Aktar
         </Button>

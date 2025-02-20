@@ -76,7 +76,7 @@ const NotificationCancelation = ({
       ) : (
         <div className="notification-cancelation__reason">
           <SelectInput
-            placeholder="İptal Nedeni Seçinizz"
+            placeholder="İptal Nedeni seçiniz"
             label="İptal Nedeni"
             setValue={() => {}}
             options={cancelationReasonsOptions ?? []}

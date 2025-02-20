@@ -64,34 +64,34 @@ export const AddNewUser = () => {
         <div className="row-inputs">
           <Input
             label="Adı"
-            placeholder="Adı girin"
+            placeholder="Adı giriniz"
             onChange={(e) => selectInputHandler(e, "adi")}
           />
           <Input
             label="Soyadı"
-            placeholder="Soyadı girin"
+            placeholder="Soyadı giriniz"
             onChange={(e) => selectInputHandler(e, "soyadi")}
           />
         </div>
         <Input
           label="Kullanıcı Adı"
-          placeholder="Kullanıcı Adını girin"
+          placeholder="Kullanıcı Adını giriniz"
           onChange={(e) => selectInputHandler(e, "kulanciAdi")}
         />
         <div className="row-inputs">
           <Input
             label="E-Posta"
-            placeholder="E-Posta girin"
+            placeholder="E-Posta giriniz"
             onChange={(e) => selectInputHandler(e, "ePosta")}
           />
           <Input
             label="Telefon"
-            placeholder="Telefon girin"
+            placeholder="Telefon giriniz"
             onChange={(e) => selectInputHandler(e, "phone")}
           />
         </div>
         <SelectInput
-          placeholder="Statü seçin"
+          placeholder="Statü seçiniz"
           label="Statü"
           setValue={(e: HTMLInputElement) => selectInputHandler(e, "test1")}
           options={selectOptions}
@@ -155,7 +155,7 @@ export const AddNewUser = () => {
           ))}
         <SelectInput
           placeholder="Roller"
-          label="Kullanıcı rolünü seçin"
+          label="Kullanıcı rolünü seçiniz"
           setValue={(e: HTMLInputElement) => selectInputHandler(e, "test5")}
           options={selectOptions}
         />

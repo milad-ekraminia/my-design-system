@@ -34,13 +34,13 @@ const RedirectOutage = () => {
         </div>
         <div className="redirect-outage__redirecting-body">
           <SelectInput
-            placeholder="Seçiniziz"
+            placeholder="seçiniz"
             label="İl"
             setValue={() => {}}
             options={drawerFormsSelectOptions[0]?.il ?? []}
           />
           <SelectInput
-            placeholder="Seçiniziz"
+            placeholder="seçiniz"
             label="İlçe"
             setValue={() => {}}
             options={drawerFormsSelectOptions[0]?.ilce ?? []}

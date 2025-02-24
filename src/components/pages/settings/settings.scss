@@ -24,8 +24,8 @@
       flex-direction: column;
       padding-bottom: var(--spacing-3xl);
       border-bottom: 1px solid var(--border-secondary);
-      &:last-of-type{
-        border: none
+      &:last-of-type {
+        border: none;
       }
       &__title {
         @include text-style(text-primary-900, display-xs, 600, display-xs);
@@ -487,5 +487,19 @@
     .textarea {
       @include text-style(text-placeholder, text-md, 400, text-md);
     }
+  }
+}
+.general-sms {
+  width: 600px;
+  @include flex-center(flex-start, flex-start);
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-5xl) var(--spacing-xl);
+  .custom-date-input {
+    width: 100px;
+  }
+  &__times {
+    @include flex-center(flex-start, flex-end);
+    gap: var(--spacing-xl);
   }
 }

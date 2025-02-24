@@ -2,7 +2,6 @@ import { AddPlusSvg } from "@/assets/icons/add-plus-svg";
 import { TrashSvg } from "@/assets/icons/trash-svg";
 import { Button } from "@/components/ui/button/button";
 import Tabs from "@/components/ui/tabs/tabs";
-import { settingsSmsTabs } from "@/helpers/data/settings";
 
 import { Message, Messages } from "@/types/components/pages/settings";
 import { useState } from "react";
@@ -15,13 +14,19 @@ interface ListMessagesProps {
   handleChosenSms: (sms: Message, section: string) => void;
   chosenSms: Messages;
   title: string;
+  tabList: {
+    title: string;
+    value: string;
+    id: number;
+  }[];
 }
 export const ListMessages = ({
   handleChosenSms,
   chosenSms,
   title,
+  tabList,
 }: ListMessagesProps) => {
-  const [activeTab, setActiveTab] = useState<string>(settingsSmsTabs[0].value);
+  const [activeTab, setActiveTab] = useState<string>(tabList[0].value);
   const [showAddNewMsg, setShowAddNewMsg] = useState<boolean>(false);
   const handleAddUserCancel = () => {
     setShowAddNewMsg(false);
@@ -64,7 +69,7 @@ export const ListMessages = ({
         <div className="sms-section__list-messages-tabs">
           <Tabs
             activeTab={activeTab}
-            tabs={settingsSmsTabs}
+            tabs={tabList}
             onTabClick={setActiveTab}
           />
         </div>

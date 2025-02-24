@@ -16,13 +16,13 @@ export const settingsTopCards = [
     title: "Planlı SMS Ayarları",
     btnText: "Ayarları Görüntüle",
     id: 0,
-    type: "sms",
+    type: "planned",
   },
   {
     title: "Plansız SMS Ayarları",
     btnText: "Ayarları Görüntüle",
     id: 1,
-    type: "sms",
+    type: "unPlanned",
   },
   {
     title: "Genel SMS Ayarları",
@@ -44,7 +44,7 @@ export const settingsBotCards = [
     id: 1,
   },
 ];
-export const settingsSmsTabs = [
+export const plannedSmsTabs = [
   {
     title: "Planlandı",
     value: "planned",
@@ -69,6 +69,28 @@ export const settingsSmsTabs = [
     title: "İptal Edildi",
     value: "rejected",
     id: 4,
+  },
+];
+export const unPlannedSmsTabs = [
+  {
+    title: "Başladı",
+    value: "planned",
+    id: 0,
+  },
+  {
+    title: "Tamamlandı",
+    value: "started",
+    id: 1,
+  },
+  {
+    title: "Güncellendi",
+    value: "updated",
+    id: 2,
+  },
+  {
+    title: "İptal Edildi",
+    value: "rejected",
+    id: 3,
   },
 ];
 export const settingsMessagesList = [

@@ -2,6 +2,7 @@ import DatePicker from "react-multi-date-picker";
 import TimePicker from "react-multi-date-picker/plugins/time_picker";
 import "./date-input.scss";
 import { CalendarSvg } from "@/assets/icons/calendar-svg";
+import { ClockSvg } from "@/assets/icons/clock-svg";
 
 const DateInput = ({
   periodType = "",
@@ -15,6 +16,7 @@ const DateInput = ({
   hasMax = false,
   disableDayPicker = false,
   hasTime = false,
+  placeHolder = "Tarih seçiniz",
 }: {
   periodType?: string;
   dateFormat?: string;
@@ -27,12 +29,12 @@ const DateInput = ({
   hasMax?: boolean;
   disableDayPicker?: boolean;
   hasTime?: boolean;
+  placeHolder?: string;
 }) => {
   const periodTypeDataValue = hasAllOption
     ? parseInt(periodType)
     : parseInt(periodType) + 1;
 
-  // change month to a for (month_${index})
   const months = [
     "Ocak",
     "Şubat",
@@ -48,7 +50,6 @@ const DateInput = ({
     "Aralık",
   ];
 
-  // create week day name in Turkie language
   const weekDays = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
 
   const getDateValue = () => {
@@ -60,6 +61,9 @@ const DateInput = ({
     }
     return value;
   };
+
+  // If disableDayPicker is true, we want to show only time (hour and minute).
+  const effectiveFormat = disableDayPicker ? "HH:mm" : dateFormat;
 
   return (
     <div className="date-input">
@@ -74,14 +78,12 @@ const DateInput = ({
         months={months}
         weekDays={weekDays}
         minDate={minDate}
-        maxDate={hasMax ? new Date() : undefined} // Limit to today
+        maxDate={hasMax ? new Date() : undefined} // Limit to today if hasMax is true
         value={getDateValue()}
         onChange={onChange}
-        format={dateFormat}
-        // onlyMonthPicker={periodTypeDataValue == 3}
-        // onlyYearPicker={periodTypeDataValue == 4}
+        format={effectiveFormat}
         plugins={
-          hasTime
+          disableDayPicker || hasTime
             ? [
                 <TimePicker
                   key={"timePicker"}
@@ -96,11 +98,11 @@ const DateInput = ({
           return (
             <div className="custom-date-input">
               <input
-                placeholder="Tarih seçiniz"
+                placeholder={placeHolder}
                 onClick={openCalendar}
                 value={value}
               />
-              <CalendarSvg />
+              {disableDayPicker ? <ClockSvg /> : <CalendarSvg />}
             </div>
           );
         }}

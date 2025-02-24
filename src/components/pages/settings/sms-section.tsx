@@ -4,9 +4,14 @@ import { ShownMessagesSection } from "./messages/shown-messages-section";
 import { Message, Messages } from "@/types/components/pages/settings";
 interface SmsSectionProps {
   handlebackClick: (section: string) => void;
-  title:string
+  title: string;
+  tabList: {
+    title: string;
+    value: string;
+    id: number;
+  }[];
 }
-export const SmsSection = ({ handlebackClick ,title}: SmsSectionProps) => {
+export const SmsSection = ({ handlebackClick, title, tabList }: SmsSectionProps) => {
   // will add type after api
   const [chosenSms, setChosenSms] = useState<Messages>({});
   const handleChosenSms = (sms: Message, section: string) => {
@@ -25,6 +30,7 @@ export const SmsSection = ({ handlebackClick ,title}: SmsSectionProps) => {
         handleChosenSms={handleChosenSms}
         chosenSms={chosenSms}
         title={title}
+        tabList={tabList}
       />
     </div>
   );

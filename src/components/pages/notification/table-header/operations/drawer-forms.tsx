@@ -38,31 +38,31 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
                 options={addressSelectOptions.il ?? []}
               />
               <SelectInput
-                placeholder="İlçenizi seçiniz"
+                placeholder="İlçe seçiniz"
                 label="İlçe"
                 setValue={() => {}}
                 options={addressSelectOptions.ilce ?? []}
               />
               <SelectInput
-                placeholder="Mahallenizi seçiniz"
+                placeholder="Mahalle seçiniz"
                 label="Mahalle"
                 setValue={() => {}}
                 options={addressSelectOptions.mahale ?? []}
               />
               <SelectInput
-                placeholder="Sokağınızı seçiniz"
+                placeholder="Sokak seçiniz"
                 label="Sokak"
                 setValue={() => {}}
                 options={addressSelectOptions.sokak ?? []}
               />
               <SelectInput
-                placeholder="İstasyonunuzu giriniz"
+                placeholder="İstasyon seçiniz"
                 label="İstasyon"
                 setValue={() => {}}
                 options={addressSelectOptions.istasyon ?? []}
               />
               <SelectInput
-                placeholder="Hücrenizi seçiniz"
+                placeholder="Hücre seçiniz"
                 label="Hücre"
                 setValue={() => {}}
                 options={addressSelectOptions.hucre ?? []}
@@ -81,13 +81,13 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
                 options={addressSelectOptions.hucre ?? []}
               />
 
-              <TextArea label="Açıklama" placeholder="Metninizi giriniz." />
+              <TextArea label="Açıklama" placeholder="Metin giriniz" />
               <div className="info">
                 <div className="info__icon">
                   <TableAlertSvg />
                 </div>
                 <div className="info__text">
-                  <span className="">Şebekenin Son Versiyonuna Göre;</span>
+                  <span className="">Şebekenin Son Versiyonuna Göre; </span>
                   <span className="">-‍Etkilenen Abone Sayısı: 490</span>
                   <span className="">-Etkilenen Kofre Sayısı:120</span>
                 </div>
@@ -97,7 +97,7 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
             <div className="notification-drawer-forms-cotainer__content-omp">
               <Input label="CBS ID" placeholder="CBS ID giriniz" />
               <SelectInput
-                placeholder="Şikayet seçiniz"
+                placeholder="Şikayet türü seçiniz"
                 label="Şikayet Türü"
                 setValue={() => {}}
                 options={ompSelectOptions?.sikayat ?? []}
@@ -114,7 +114,7 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
                   <TableAlertSvg />
                 </div>
                 <div className="info__text">
-                  <span className="">Şebekenin Son Versiyonuna Göre;</span>
+                  <span className="">Şebekenin Son Versiyonuna Göre; </span>
                   <span className="">-‍Etkilenen Abone Sayısı: 490</span>
                   <span className="">-Etkilenen Kofre Sayısı:120</span>
                 </div>

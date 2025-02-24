@@ -6,8 +6,9 @@ import { notificationColumns } from "@/helpers/data/notification";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
 
 const SearchContent = () => {
-
-  const [selectedRows, setSelectedRows] = useState<string[]>([]);
+  const [selectedRows, setSelectedRows] = useState<string[]>([
+    ...notificationColumns.map((row) => row.accessorKey),
+  ]);
 
   const selectRowsHandler = (accessorKey: string, isAll = false) => {
     if (isAll) {

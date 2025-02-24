@@ -21,7 +21,7 @@ const DonutCustomLegend = ({ series, title }: CustomLegendProps) => {
               ></span>
               <span className="custom-legend-label">{labels[index]}</span>
             </div>
-            <p className="custom-legend-value">{serie}%</p>
+            <p className="custom-legend-value">{serie}</p>
           </div>
         );
       })}

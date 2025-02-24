@@ -56,13 +56,13 @@ const ForwardNotification = ({
           </div>
           <div className="forward-notification__forwarding-body">
             <SelectInput
-              placeholder="seçiniz"
+              placeholder="İl seçiniz."
               label="İl"
               setValue={() => {}}
               options={drawerFormsSelectOptions[0]?.il ?? []}
             />
             <SelectInput
-              placeholder="seçiniz"
+              placeholder="İlçe seçiniz."
               label="İlçe"
               setValue={() => {}}
               options={drawerFormsSelectOptions[0]?.ilce ?? []}

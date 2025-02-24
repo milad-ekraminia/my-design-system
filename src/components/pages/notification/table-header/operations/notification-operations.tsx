@@ -142,8 +142,9 @@ export const NotificationOperations = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
+          [selectedRows?.length == 0, "disabled"],
         ])}
+        disabled={selectedRows?.length == 0}
         onClick={() => {
           optionsHandler("ata");
         }}
@@ -157,8 +158,9 @@ export const NotificationOperations = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
+          [selectedRows?.length == 0, "disabled"],
         ])}
+        disabled={selectedRows?.length == 0}
         onClick={() => {
           optionsHandler("ayir");
         }}
@@ -171,8 +173,10 @@ export const NotificationOperations = ({
         </div>
       </button>
       <button
-        className={getClassNames("menu-item", [[true, "disabled"]])}
-        disabled={true}
+        className={getClassNames("menu-item", [
+          [selectedRows?.length == 0, "disabled"],
+        ])}
+        disabled={selectedRows?.length == 0}
         onClick={() => {
           optionsHandler("map");
         }}
@@ -191,7 +195,7 @@ export const NotificationOperations = ({
         className={getClassNames("menu-item", [
           [selectedRows?.length != 1, "disabled"],
         ])}
-        disabled={IsMultiple}
+        disabled={selectedRows?.length != 1}
         onClick={() => {
           optionsHandler("data");
         }}
@@ -209,8 +213,9 @@ export const NotificationOperations = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
+          [selectedRows?.length == 0, "disabled"],
         ])}
+        disabled={selectedRows?.length == 0}
         onClick={() => {
           optionsHandler("notif");
         }}

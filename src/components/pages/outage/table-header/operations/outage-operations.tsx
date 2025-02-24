@@ -252,9 +252,9 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
       </button>
       <button
         className={getClassNames("menu-item", [
-          [true, "disabled"],
+          [selectedRows?.length ==0, "disabled"],
         ])}
-        disabled={true}
+        disabled={selectedRows?.length ==0}
       >
         <div className="menu-item__tooltip">
           <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>

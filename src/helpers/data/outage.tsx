@@ -715,7 +715,7 @@ export const getOutageDetailsColumns = ({
     header: "Doküman Id",
     accessorKey: "documentId",
     flex: "unset",
-    size: 150,
+    size: 200,
     cell: ({ getValue }) => (
       <div className="outage-document-cell">
         <PdfFileSvg />

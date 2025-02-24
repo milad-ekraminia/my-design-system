@@ -38,32 +38,32 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
               options={addressSelectOptions.il ?? []}
             />
             <SelectInput
-              placeholder="İlçenizi seçiniz"
+              placeholder="İlçe seçiniz"
               label="İlçe"
               setValue={() => {}}
               options={addressSelectOptions.ilce ?? []}
             />
             <SelectInput
-              placeholder="Mahallenizi seçiniz"
+              placeholder="Mahalle seçiniz"
               label="Mahalle"
               setValue={() => {}}
               options={addressSelectOptions.mahale ?? []}
             />
             <SelectInput
-              placeholder="Sokağınızı seçiniz"
+              placeholder="Sokak seçiniz"
               label="Sokak"
               setValue={() => {}}
               options={addressSelectOptions.sokak ?? []}
             />
             <SelectInput
-              placeholder="İstasyonunuzu giriniz"
+              placeholder="İstasyon seçiniz"
               label="İstasyon"
               setValue={() => {}}
               options={addressSelectOptions.istasyon ?? []}
             />
 
             <SelectInput
-              placeholder="Hücrenizi seçiniz"
+              placeholder="Hücre seçiniz"
               label="Hücre"
               setValue={() => {}}
               options={addressSelectOptions.hucre ?? []}
@@ -72,7 +72,7 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
             {drawerValues.formType == "plansız" ? (
               <>
                 <SelectInput
-                  placeholder="Şikayet seçiniz"
+                  placeholder="Şikayet türü seçiniz"
                   label="Şikayet Türü"
                   setValue={() => {}}
                   options={ompSelectOptions?.sikayat ?? []}

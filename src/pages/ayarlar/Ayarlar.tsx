@@ -7,7 +7,11 @@ import { useState } from "react";
 
 export const Ayarlar = () => {
   const [activeSection, setActiveSection] = useState<string>("");
-  const handleSectionClick = (section: string) => {
+  const [title, setTitle] = useState<string>("");
+  const handleSectionClick = (section: string, title?: string) => {
+    if (title) {
+      setTitle(title);
+    }
     setActiveSection(section);
   };
   return (
@@ -15,13 +19,13 @@ export const Ayarlar = () => {
       <div className="settings-container">
         {!activeSection && (
           <SettingsCards
-            handleSectionClick={(section: string) =>
-              handleSectionClick(section)
+            handleSectionClick={(section: string, title?: string) =>
+              handleSectionClick(section, title)
             }
           />
         )}
         {activeSection == "sms" && (
-          <SmsSection handlebackClick={handleSectionClick} />
+          <SmsSection handlebackClick={handleSectionClick} title={title} />
         )}
         {activeSection == "users-table" && (
           <SettingsUsersTable handlebackClick={handleSectionClick} />

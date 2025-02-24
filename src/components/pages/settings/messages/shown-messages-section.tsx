@@ -16,12 +16,14 @@ export const ShownMessagesSection = ({
   return (
     <div className="mock-up">
       <div className="mock-up__header">
-        <Button
-          leftIcon={<ArrowLeftSvg />}
-          variant="secondary"
-          onClick={() => handlebackClick("")}
-        ></Button>
-        <h3 className="mock-up__header-title">Şablon Önizleme</h3>
+        <div className="mock-up__header-title">
+          <Button
+            leftIcon={<ArrowLeftSvg />}
+            variant="secondary"
+            onClick={() => handlebackClick("")}
+          ></Button>
+          <h3 className="mock-up__header-title-text">Şablon Önizleme</h3>
+        </div>
         <Button variant="secondary" leftIcon={<SaveSvg />}>
           Kaydet
         </Button>

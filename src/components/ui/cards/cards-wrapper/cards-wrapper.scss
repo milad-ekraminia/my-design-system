@@ -17,7 +17,13 @@
   &-subs {
     @include grid-layout(2, "xl", 1);
   }
-  &-settings {
+  &-settings-sms-cards {
+    @include grid-layout(3, "xl", 2);
+  }
+  &-settings-user-cards {
+    @include grid-layout(2, "xl", 2);
+  }
+  &-settings-data-cards {
     @include grid-layout(3, "xl", 2);
   }
 }

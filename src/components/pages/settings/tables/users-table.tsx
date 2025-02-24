@@ -16,6 +16,8 @@ const UsersTable = ({
   setAddUserModalOpen,
 }: SettingsUsersTableProps) => {
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
+  const handleEdit = () => setAddUserModalOpen(true);
+  const handleDelete = () => setIsDeleteModalOpen(true);
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
       if (selectedRows.length === settingsUsersTableData.length) {
@@ -37,10 +39,12 @@ const UsersTable = ({
   const deselectAllRows = () => {
     setSelectedRows([]);
   };
+  const userColumn = userTableColumn(handleDelete, handleEdit);
+
   return (
     <Table
       data={settingsUsersTableData}
-      columns={userTableColumn}
+      columns={userColumn}
       isLoading={false}
       renderLoading={() => <div>Loading...</div>}
       maxHeight="400px"
@@ -49,6 +53,7 @@ const UsersTable = ({
           handlebackClick={handlebackClick}
           setIsDeleteModalOpen={setIsDeleteModalOpen}
           setAddUserModalOpen={setAddUserModalOpen}
+          selectedRows={selectedRows}
         />
       }
       selectRowsHandler={selectRowsHandler}

@@ -9,11 +9,13 @@ interface SettingsUsersHeaderProps {
   handlebackClick: (section: string) => void;
   setIsDeleteModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setAddUserModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  selectedRows: number[];
 }
 const UsersTableHeader = ({
   handlebackClick,
   setIsDeleteModalOpen,
   setAddUserModalOpen,
+  selectedRows,
 }: SettingsUsersHeaderProps) => {
   return (
     <div className="table-wrapper__header">
@@ -42,8 +44,11 @@ const UsersTableHeader = ({
           Dışa Aktar
         </Button>
         <Button
-          variant="secondary"
-          leftIcon={<TrashSvg />}
+          variant={selectedRows?.length == 0 ? "secondary" : "danger"}
+          disabled={selectedRows.length === 0}
+          leftIcon={
+            <TrashSvg stroke={selectedRows?.length == 0 ? "#98A2B3" : "#fff"} />
+          }
           // disabled
           onClick={() => {
             setIsDeleteModalOpen(true);

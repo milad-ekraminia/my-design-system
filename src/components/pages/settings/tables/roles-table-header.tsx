@@ -8,11 +8,13 @@ interface SettingsRolesTableProps {
   handlebackClick: (section: string) => void;
   handleEdit: () => void;
   setIsDeleteModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  selectedRows: number[];
 }
 const RolesTableHeader = ({
   handlebackClick,
   handleEdit,
   setIsDeleteModalOpen,
+  selectedRows,
 }: SettingsRolesTableProps) => {
   return (
     <div className="table-wrapper__header">
@@ -39,8 +41,11 @@ const RolesTableHeader = ({
         </Button>
 
         <Button
-          variant="secondary"
-          leftIcon={<TrashSvg />}
+          variant={selectedRows?.length == 0 ? "secondary" : "danger"}
+          disabled={selectedRows.length === 0}
+          leftIcon={
+            <TrashSvg stroke={selectedRows?.length == 0 ? "#98A2B3" : "#fff"} />
+          }
           // disabled
           onClick={() => {
             setIsDeleteModalOpen(true);

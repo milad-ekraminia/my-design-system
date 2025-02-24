@@ -57,6 +57,7 @@ const RolesTable = ({
           handlebackClick={handlebackClick}
           setIsDeleteModalOpen={setIsDeleteModalOpen}
           handleEdit={handleEdit}
+          selectedRows={selectedRows}
         />
       }
       selectRowsHandler={selectRowsHandler}

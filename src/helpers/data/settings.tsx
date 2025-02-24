@@ -14,21 +14,21 @@ import { Input } from "@/components/ui/input/Input";
 export const settingsTopCards = [
   {
     title: "Planlı SMS Ayarları",
-    deescription: "Şablonları",
-    btnText: "Şablonları Görüntüle",
+    btnText: "Ayarları Görüntüle",
     id: 0,
+    type: "sms",
   },
   {
     title: "Plansız SMS Ayarları",
-    deescription: "Şablonları",
-    btnText: "Şablonları Görüntüle",
+    btnText: "Ayarları Görüntüle",
     id: 1,
+    type: "sms",
   },
   {
-    title: "KVKK Ayarları",
-    deescription: "Şablonları",
-    btnText: "Şablonları Görüntüle",
+    title: "Genel SMS Ayarları",
+    btnText: "Ayarları Görüntüle",
     id: 2,
+    type: "general",
   },
 ];
 export const settingsBotCards = [
@@ -372,7 +372,10 @@ const faultTypeSelectOptions = [
     id: 4,
   },
 ];
-export const userTableColumn = [
+export const userTableColumn = (
+  handleDelete: () => void,
+  handleEdit: () => void
+) => [
   {
     header: "Adi",
     accessorKey: "name",
@@ -547,10 +550,20 @@ export const userTableColumn = [
     size: 150,
   },
   {
-    header: "",
-    accessorKey: "lastText",
+    header: "Güncelle",
+    accessorKey: "actions",
     flex: "unset",
     size: 150,
+    cell: () => (
+      <div className="column-action">
+        <button onClick={handleDelete}>
+          <TrashSvg stroke="#D92D20" />
+        </button>
+        <button onClick={handleEdit}>
+          <EditSvg />
+        </button>
+      </div>
+    ),
   },
 ];
 export const createTableColumns = (

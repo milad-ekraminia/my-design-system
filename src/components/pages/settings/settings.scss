@@ -11,11 +11,28 @@
   border-radius: var(--radius-2xl);
   background: var(--bg-secondary);
   min-height: calc(100dvh - 152px);
+  height: 100%;
+  .settings-cards-wrapper {
+    width: 100%;
+    @include flex-center(flex-start, flex-start);
+    gap: var(--spacing-3xl);
+    flex-direction: column;
+    .settings-cards {
+      width: 100%;
+      @include flex-center(flex-start, flex-start);
+      gap: var(--spacing-3xl);
+      flex-direction: column;
+      padding-bottom: var(--spacing-3xl);
+      border-bottom: 1px solid var(--border-secondary);
+      &__title {
+        @include text-style(text-primary-900, display-xs, 600, display-xs);
+      }
+    }
+  }
   .settings-top-cards {
     &__item {
       @include border-style(var(--border-secondary), var(--radius-xl));
       @include flex-center(center, flex-start);
-      flex-direction: column;
       background-color: var(--bg-primary);
       box-shadow: 0px 1px 2px 0px var(--shadow-xs);
       width: 100%;
@@ -26,12 +43,9 @@
         @include flex-center(flex-start, flex-start);
         gap: var(--spacing-md);
         flex-direction: column;
-        border-bottom: 1px solid var(--border-secondary);
+
         .card-title {
-          @include text-style(text-primary-900, display-xs, 600, display-xs);
-        }
-        .card-desscription {
-          @include text-style(text-tertiary-600, text-sm, 500, text-sm);
+          @include text-style(text-secondary-700, display-xs, 500, display-xs);
         }
       }
       &-actions {
@@ -171,9 +185,13 @@
         padding: var(--spacing-3xl);
         gap: var(--spacing-2xl);
         border-bottom: 1px solid var(--border-secondary);
-
         &-title {
-          @include text-style(primary-900, display-xs, 600, display-xs);
+          @include flex-center(flex-start, center);
+          gap: var(--spacing-md);
+
+          &-text {
+            @include text-style(primary-900, display-xs, 600, display-xs);
+          }
         }
       }
 
@@ -258,15 +276,15 @@
   .add-new-role {
     width: 100%;
     height: 100%;
-    .column-action {
-      @include flex-center(flex-start, center);
-      gap: var(--spacing-xs);
-      button {
-        //TODO: change this
-        background-color: unset;
-        padding: var(--spacing-md);
-        padding-left: 0;
-      }
+  }
+  .column-action {
+    @include flex-center(flex-start, center);
+    gap: var(--spacing-xs);
+    button {
+      //TODO: change this
+      background-color: unset;
+      padding: var(--spacing-md);
+      padding-left: 0;
     }
   }
 }

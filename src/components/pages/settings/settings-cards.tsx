@@ -1,16 +1,15 @@
-import { SettingsBotCards } from "@/components/pages/settings/cards/settings-bot-cards";
-import { SettingsTopCards } from "@/components/pages/settings/cards/settings-top-cards";
-import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
+import { SettingsSmsManagmentCards } from "@/components/pages/settings/cards/settings-sms-managment-cards";
+import { SettingsUserManagmentCards } from "./cards/settings-user-managment-cards";
+import SettingsDataManagmentCards from "./cards/settings-data-managment-cards";
 interface SettingsCardsProps {
-  handleSectionClick: (section: string) => void;
+  handleSectionClick: (section: string, title?: string) => void;
 }
 export const SettingsCards = ({ handleSectionClick }: SettingsCardsProps) => {
   return (
-    <>
-      <CardsWrapper variant="settings">
-        <SettingsTopCards handleSectionClick={handleSectionClick} />
-      </CardsWrapper>
-      <SettingsBotCards handleSectionClick={handleSectionClick} />
-    </>
+    <div className="settings-cards-wrapper">
+      <SettingsSmsManagmentCards handleSectionClick={handleSectionClick} />
+      <SettingsUserManagmentCards handleSectionClick={handleSectionClick} />
+      <SettingsDataManagmentCards handleSectionClick={handleSectionClick} />
+    </div>
   );
 };

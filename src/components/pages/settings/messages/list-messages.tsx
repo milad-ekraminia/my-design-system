@@ -14,10 +14,12 @@ import { AddMessageModal } from "../modals/add-message-modal";
 interface ListMessagesProps {
   handleChosenSms: (sms: Message, section: string) => void;
   chosenSms: Messages;
+  title: string;
 }
 export const ListMessages = ({
   handleChosenSms,
   chosenSms,
+  title,
 }: ListMessagesProps) => {
   const [activeTab, setActiveTab] = useState<string>(settingsSmsTabs[0].value);
   const [showAddNewMsg, setShowAddNewMsg] = useState<boolean>(false);
@@ -33,7 +35,7 @@ export const ListMessages = ({
       <div className="sms-section__list-messages">
         <div className="sms-section__list-messages-header">
           <div className="info">
-            <h3 className="title">Planlı SMS Ayarları</h3>
+            <h3 className="title">{title}</h3>
             <span className="description">Şablonları</span>
           </div>
           <div

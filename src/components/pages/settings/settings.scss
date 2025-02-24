@@ -24,6 +24,9 @@
       flex-direction: column;
       padding-bottom: var(--spacing-3xl);
       border-bottom: 1px solid var(--border-secondary);
+      &:last-of-type{
+        border: none
+      }
       &__title {
         @include text-style(text-primary-900, display-xs, 600, display-xs);
       }

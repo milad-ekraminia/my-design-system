@@ -3,9 +3,11 @@ import { VirtualItem, Virtualizer } from "@tanstack/react-virtual";
 import { flexRender, Row } from "@tanstack/react-table";
 import { ITableProps } from "@/types/components/ui/table";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
+import { ChevronRightSvg } from "@/assets/icons/chevron-right-svg";
+import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 
 interface ITableRowProps<T>
-  extends Pick<ITableProps<T>, "columns">, // only pick keys that exist
+  extends Pick<ITableProps<T>, "columns">,
     React.HTMLProps<HTMLTableRowElement> {
   rowIndex: number;
   rowVirtualizer: Virtualizer<HTMLDivElement, Element>;
@@ -31,10 +33,20 @@ const TableRowMemo = <T,>({
   setRadioSelect = () => {},
   selectedItem,
 }: ITableRowProps<T>) => {
-  const isOverflowing = (element: HTMLElement | null) => {
-    return element ? element.scrollWidth > element.clientWidth : false;
-  };
+  // Use react‑table's expansion state.
+  const isExpanded = row.getIsExpanded();
+  // Ref to the parent row element for re-measuring.
+  const rowRef = useRef<HTMLTableRowElement>(null);
 
+  useEffect(() => {
+    if (rowRef.current) {
+      rowVirtualizer.measureElement(rowRef.current);
+    }
+  }, [isExpanded, rowVirtualizer]);
+
+  // Utility: set title if content overflows.
+  const isOverflowing = (element: HTMLElement | null) =>
+    element ? element.scrollWidth > element.clientWidth : false;
   const spanRefs = useRef<(HTMLDivElement | HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
@@ -46,33 +58,38 @@ const TableRowMemo = <T,>({
       }
     });
   }, [rowIndex]);
+
   const isChecked = selectedRows.includes(Number(row?.original?.id));
+  // Check if the row has children defined.
+  const hasChildren =
+    Array.isArray(row.original.children) && row.original.children.length > 0;
 
   return (
-    <tr
-      data-index={rowIndex}
-      className={`table-row `}
-      ref={(node) => rowVirtualizer.measureElement(node)}
-      id={`row${rowIndex}`}
-      style={{
-        transform: `translateY(${virtualRow.start}px)`,
-      }}
-    >
-      <td className="table-row__container">
-        {row.getVisibleCells().map((cell, cellIndex) => {
-          return (
-            <button
-              onClick={row.getToggleExpandedHandler()}
+    <>
+      {/* Parent Row */}
+      <tr
+        ref={rowRef}
+        data-index={rowIndex}
+        className={`table-row ${isExpanded ? "expanded" : ""}`}
+        id={`row${rowIndex}`}
+        style={{
+          transform: `translateY(${virtualRow.start}px)`,
+        }}
+      >
+        <td className="table-row__container">
+          {/* Expand/collapse icon for rows with children */}
+
+          {/* Render each cell in the parent row */}
+          {row.getVisibleCells().map((cell, cellIndex) => (
+            <div
               key={cell.id}
-              style={{
-                width: cell?.column.getSize(),
-              }}
+              style={{ width: cell.column.getSize() }}
               ref={(el) => {
                 spanRefs.current[cellIndex] = el;
               }}
               className="table-row__container-cell"
             >
-              {hasCheckbox && cellIndex == 0 ? (
+              {hasCheckbox && cellIndex === 0 ? (
                 <Checkbox
                   checked={isChecked}
                   onChange={() => {
@@ -82,22 +99,34 @@ const TableRowMemo = <T,>({
                   }}
                 />
               ) : null}
-              {hasRadio && cellIndex == 0 ? (
+              {hasChildren && cellIndex === 0 ? (
+                <button
+                  className="expand-icon"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    row.getToggleExpandedHandler()?.(e);
+                  }}
+                >
+                  {isExpanded ? <ChevronDownSvg /> : <ChevronRightSvg />}
+                </button>
+              ) : null}
+              {hasRadio && cellIndex === 0 ? (
                 <input
                   type="radio"
-                  checked={selectedItem == row?.original?.id}
+                  checked={selectedItem === row?.original?.id}
                   onChange={() => {
                     setRadioSelect(row?.original?.id);
                   }}
                 />
               ) : null}
               {flexRender(cell.column.columnDef.cell, cell.getContext())}
-            </button>
-          );
-        })}
-      </td>
-    </tr>
+            </div>
+          ))}
+        </td>
+      </tr>
+    </>
   );
 };
+
 const TableRow = React.memo(TableRowMemo);
 export default TableRow;

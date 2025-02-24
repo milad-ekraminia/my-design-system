@@ -28,3 +28,4 @@ export interface ITableProps<T> {
   selectedRows?: number[];
   hasPagination?: boolean;
 }
+  export type ExpandedState = true | Record<string, boolean>;

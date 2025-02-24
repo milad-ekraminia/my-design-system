@@ -2,10 +2,11 @@ import React, { useCallback, useRef, useState } from "react";
 import {
   ColumnDef,
   getCoreRowModel,
+  getExpandedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { ITableProps } from "@/types/components/ui/table";
+import { ExpandedState, ITableProps } from "@/types/components/ui/table";
 import TableHeader from "./table-head/table-head";
 import TableRow from "./table-row/table-row";
 import "./table.scss";
@@ -28,12 +29,20 @@ const Table = <T,>({
   hasPagination = true,
 }: ITableProps<T>) => {
   const [currentPage, setCurrentPage] = useState(1);
+  const [expanded, setExpanded] = useState<ExpandedState>({});
   const totalPages = 10;
 
   const table = useReactTable<T>({
     data: data,
     columns: columns as ColumnDef<T>[],
     getCoreRowModel: getCoreRowModel(),
+    getExpandedRowModel: getExpandedRowModel(),
+    getSubRows: (row) => row.children, // return the children array as sub-rows
+    getRowCanExpand: (row) => !!row.original.children,
+    state: {
+      expanded: expanded, // must pass expanded state back to the table
+    },
+    onExpandedChange: setExpanded,
   });
   const { rows } = table.getRowModel();
   const tableContainerRef = useRef<HTMLDivElement>(null);

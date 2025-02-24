@@ -109,11 +109,14 @@
               padding: 0;
               color: var(--text-tertiary-600);
               @include flex-center(flex-start, center);
-              gap: 10px;
+              gap:var(--spacing-sm);
 
               &:hover {
                 cursor: pointer;
               }
+            }
+            .expand-icon{
+              background: unset;
             }
           }
         }

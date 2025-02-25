@@ -21,7 +21,6 @@ const NotificationTable = () => {
   const [isDetailsDrawerOpen, setIsDetailsDrawerOpen] = useState(false);
   const [tableDrawer, setTableDrawer] = useState(false);
   const [forwardDrawer, setForwardDrawer] = useState(false);
-
   const [drawerValues, setDrawerValues] = useState({
     title: "",
     type: "",

@@ -1,32 +1,10 @@
 import { useState } from "react";
-import { EarthLocationSvg } from "@/assets/icons/earth-location-svg";
-import { DocumentSvg } from "@/assets/icons/document-svg";
-import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { ListSvg } from "@/assets/icons/list-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
-import { getClassNames } from "@/helpers/get-class-names";
-import AssignToInterruption from "./assign-to-interruption";
-import CreateLevel from "./create-level";
-import { DrawerTable } from "./drawer-table";
-import {
-  outageOperationColumns,
-  outageOperationData,
-} from "@/helpers/data/outage";
-import { DrawerForms } from "./drawer-forms";
-import CancelNotification from "./cancel-notification";
-import Drawer from "@/components/ui/drawer/drawer";
-import DetailsDrawer from "./details-drawer";
-import { NetworkSvg } from "@/assets/icons/network-svg";
-import TreeChart from "@/components/ui/tree-chart/tree-chart";
-import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
-import { FolderArchiveSvg } from "@/assets/icons/folder-archive-svg";
-import { OutageEnergySvg } from "@/assets/icons/outage-energy-svg";
-import { CheckIconSvg } from "@/assets/icons/check-svg";
-import { EmailSvg } from "@/assets/icons/email-svg";
-import { NavigationSvg } from "@/assets/icons/navigation-svg";
-import EnergyDrawer from "./energy-drawer";
-import RedirectOutage from "./redirect-outage";
+
+import OutageOperationContent from "./outage-operation-content";
+import OutageOperationSections from "./outage-operations-sections";
 interface OperationsProps {
   selectedRows?: number[];
 }
@@ -180,189 +158,6 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         break;
     }
   };
-  const content = (
-    <div className="menu-container">
-      <AssignToInterruption
-        setDrawerValues={setDrawerValues}
-        setIsDrawerOpen={setIsDrawerOpen}
-        isDrawerOpen={isDrawerOpen}
-        selectedRows={selectedRows}
-      />
-      <button
-        className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
-        ])}
-        disabled={selectedRows?.length != 1}
-        onClick={() => {
-          optionsHandler("tree");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <NetworkSvg stroke="#475467" />
-            <span>Kesintiyi Ağaçta Göster</span>
-          </div>
-        </div>
-      </button>
-      <CreateLevel
-        selectedRows={selectedRows}
-        setTableDrawer={setTableDrawer}
-        tableDrawer={tableDrawer}
-      />
-      <button
-        className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
-        ])}
-        disabled={selectedRows?.length != 1}
-        onClick={() => {
-          optionsHandler("energy");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <OutageEnergySvg />
-            <span> Kesintiye Enerji Ver</span>
-          </div>
-        </div>
-      </button>
-      <button
-        className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
-        ])}
-        disabled={selectedRows?.length != 1}
-        onClick={() => {
-          optionsHandler("data");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <DocumentSvg />
-            <span>Kesintinin Detayına Git</span>
-          </div>
-        </div>
-      </button>
-      <button
-        className={getClassNames("menu-item", [
-          [selectedRows?.length == 0, "disabled"],
-        ])}
-        disabled={selectedRows?.length == 0}
-      >
-        <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <EarthLocationSvg />
-            <span>Kesintiyi Haritada Göster</span>
-          </div>
-        </div>
-      </button>
-      <button
-        className={getClassNames("menu-item", [
-          [selectedRows?.length < 1, "disabled"],
-        ])}
-        disabled={selectedRows.length < 1}
-        onClick={() => {
-          optionsHandler("cancel-notif");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <FolderCloseSvg />
-            <span> Kesintiyi İptal Et</span>
-          </div>
-        </div>
-      </button>
-      <button
-        className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
-        ])}
-        disabled={selectedRows?.length != 1}
-        onClick={() => {
-          optionsHandler("redirect-outage");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <NavigationSvg />
-            <span> Kesintiyi Farklı Birime Yönlendir</span>
-          </div>
-        </div>
-      </button>
-      <button
-        className={getClassNames("menu-item", [
-          [selectedRows?.length < 1, "disabled"],
-        ])}
-        disabled={selectedRows?.length < 1}
-        onClick={() => {
-          optionsHandler("planned-outage");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <CheckIconSvg stroke="#475467" />
-            <span> Planlı Kesintiyi Onayla</span>
-          </div>
-        </div>
-      </button>
-      <button
-        className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
-        ])}
-        disabled={selectedRows?.length != 1}
-        onClick={() => {
-          optionsHandler("sms");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <EmailSvg />
-            <span> Manuel SMS Gönder</span>
-          </div>
-        </div>
-      </button>
-      <button
-        className={getClassNames("menu-item", [
-          [selectedRows?.length < 1, "disabled"],
-        ])}
-        disabled={selectedRows?.length < 1}
-        onClick={() => {
-          optionsHandler("archive-notif");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <FolderArchiveSvg />
-            <span> Kesintiyi Arşivle</span>
-          </div>
-        </div>
-      </button>
-    </div>
-  );
   return (
     <>
       <DropdownWrapper
@@ -382,70 +177,33 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         closeButton={true}
         leftOffset="-100px"
       >
-        {content}
+        <OutageOperationContent
+          optionsHandler={optionsHandler}
+          selectedRows={selectedRows}
+          setTableDrawer={setTableDrawer}
+          tableDrawer={tableDrawer}
+          setDrawerValues={setDrawerValues}
+          setIsDrawerOpen={setIsDrawerOpen}
+          isDrawerOpen={isDrawerOpen}
+        />
       </DropdownWrapper>
-      <NotificationModal
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
-        title={modalValues.title}
-        description={modalValues.description}
-        onConfirm={handleConfirm}
-        onCancel={handleCancel}
-        submitButtonText={"Onayla"}
-        cancelButtonText="Vazgeç"
-        footerType="confirmationNotif"
-        modalSize="md"
-      >
-        <CancelNotification
-          itemAmount={selectedRows.length}
-          notificationText={modalValues?.text}
-        />
-      </NotificationModal>
-
-      <DrawerTable
-        title="Kesintiye Ata"
-        onClose={() => {
-          setTableDrawer(false);
-        }}
-        isOpen={tableDrawer}
-        data={outageOperationData}
-        columns={outageOperationColumns}
+      <OutageOperationSections
+        selectedRows={selectedRows}
+        isModalOpen={isModalOpen}
+        isDrawerOpen={isDrawerOpen}
+        tableDrawer={tableDrawer}
+        treeChartModal={treeChartModal}
+        drawerValues={drawerValues}
+        modalValues={modalValues}
+        modalSize={modalSize}
+        setTableDrawer={setTableDrawer}
+        setIsDrawerOpen={setIsDrawerOpen}
+        handleCloseModal={handleCloseModal}
+        handleConfirm={handleConfirm}
+        handleCancel={handleCancel}
+        modalSizeHanlder={modalSizeHanlder}
+        closeDrawer={closeDrawer}
       />
-      <Drawer
-        isOpen={isDrawerOpen}
-        onClose={() => {
-          setIsDrawerOpen(false);
-        }}
-        title={drawerValues?.title}
-        hasFooter={drawerValues?.type !== "data"}
-        size={drawerValues?.type == "data" ? "lg" : "md"}
-        closeBtnText={drawerValues?.type == "energy" ? "Kaydet" : undefined}
-        submitBtnText={
-          drawerValues?.type == "energy" ? "Enerji Ver" : undefined
-        }
-      >
-        {drawerValues?.type == "data" ? <DetailsDrawer /> : null}
-        {drawerValues?.type == "energy" ? <EnergyDrawer /> : null}
-        {drawerValues?.type == "redirect-outage" ? <RedirectOutage /> : null}
-        {drawerValues?.type != "data" &&
-        drawerValues?.type != "energy" &&
-        drawerValues?.type != "redirect-outage" ? (
-          <DrawerForms drawerValues={drawerValues} />
-        ) : null}
-      </Drawer>
-      <Drawer
-        isOpen={treeChartModal}
-        onClose={closeDrawer}
-        hasFooter={false}
-        size={modalSize}
-        hasHeader={false}
-      >
-        <TreeChart
-          title="Tek Hat Gösterimi"
-          modalSizeHanlder={modalSizeHanlder}
-          showZoom={false}
-        />
-      </Drawer>
     </>
   );
 };

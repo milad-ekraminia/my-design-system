@@ -1,11 +1,13 @@
 import Table from "@/components/ui/Table/table";
 import OutageTableHeader from "./table-header/outage-table-header";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./outage.scss";
 import { outageColumns, outageData } from "@/helpers/data/outage";
 import OutageOperationContent from "./table-header/operations/outage-operation-content";
 import OutageOperationSections from "./table-header/operations/outage-operations-sections";
+
 const OutageTable = () => {
+  const contextMenuRef = useRef<HTMLDivElement | null>(null);
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [contextMenu, setContextMenu] = useState<{
     x: number;
@@ -75,9 +77,11 @@ const OutageTable = () => {
       }
     }
   };
+
   const selectAllRows = () => {
     setSelectedRows(outageData.map((row) => row.id));
   };
+
   const deselectAllRows = () => {
     setSelectedRows([]);
   };
@@ -85,8 +89,9 @@ const OutageTable = () => {
   const closeDrawer = () => {
     setTreeChartModal(false);
   };
-  const modalSizeHanlder = () => {
-    setModalSize(modalSize == "lg" ? "full" : "lg");
+
+  const modalSizeHandler = () => {
+    setModalSize(modalSize === "lg" ? "full" : "lg");
   };
 
   const handleCancel = () => {
@@ -101,7 +106,20 @@ const OutageTable = () => {
   const handleConfirm = () => {
     setIsModalOpen(false);
   };
-  const handleClose = () => setContextMenu(null);
+
+  // Updated handleClose function for both onClick and onBlur
+  const handleClose = (
+    event: React.MouseEvent<HTMLElement> | React.FocusEvent<HTMLElement>
+  ) => {
+    if (
+      event.type === "click" ||
+      (event.type === "focusout" &&
+        contextMenuRef.current &&
+        !contextMenuRef.current.contains(event.target as Node))
+    ) {
+      setContextMenu(null);
+    }
+  };
 
   const optionsHandler = (option: string) => {
     switch (option) {
@@ -114,7 +132,6 @@ const OutageTable = () => {
               ? "Seçili kesinti veya kesintiler iptal edilecektir. Bu kesintilere bağlı bildirimler açığa çıkacaktır.Onaylıyor musunuz?"
               : "",
           type: "cancel-notif",
-          // text: "84832 numaralı kesinti iptal edilecektir. Onaylıyor musunuz?",
           text: (
             <>
               <button className="operation-notif-body__item-id">84832</button>{" "}
@@ -207,7 +224,9 @@ const OutageTable = () => {
         });
         break;
     }
+    setContextMenu(null);
   };
+
   return (
     <>
       <div
@@ -218,7 +237,7 @@ const OutageTable = () => {
         onKeyDown={(event) => {
           if (event.key === "Escape") setContextMenu(null);
         }}
-        onBlur={handleClose}
+        onBlur={handleClose} // This now works with onBlur as well
       >
         <Table
           data={outageData}
@@ -242,7 +261,9 @@ const OutageTable = () => {
               boxShadow: "0px 4px 6px rgba(0,0,0,0.1)",
               padding: "8px",
               zIndex: 1000,
+              borderRadius: "12px",
             }}
+            ref={contextMenuRef}
           >
             <OutageOperationContent
               optionsHandler={optionsHandler}
@@ -270,7 +291,7 @@ const OutageTable = () => {
         handleCloseModal={handleCloseModal}
         handleConfirm={handleConfirm}
         handleCancel={handleCancel}
-        modalSizeHanlder={modalSizeHanlder}
+        modalSizeHanlder={modalSizeHandler}
         closeDrawer={closeDrawer}
       />
     </>

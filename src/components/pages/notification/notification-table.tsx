@@ -1,7 +1,7 @@
 import Table from "@/components/ui/Table/table";
 
 import NotificationTableHeader from "./table-header/notification-table-header";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./notification.scss";
 import {
   notificationColumns,
@@ -10,6 +10,8 @@ import {
 import NotificationOperationsContent from "./table-header/operations/notification-operations-content";
 import NotificationOperationsSections from "./table-header/operations/notification-operations-sections";
 const NotificationTable = () => {
+  const contextMenuRef = useRef<HTMLDivElement | null>(null);
+
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [contextMenu, setContextMenu] = useState<{
     x: number;
@@ -49,8 +51,8 @@ const NotificationTable = () => {
     setIsDropdownOpen(!isDropdownOpen);
   };
   const handleContextMenu = (
-    event: React.MouseEvent<HTMLElement>, 
-    rowId?: number 
+    event: React.MouseEvent<HTMLElement>,
+    rowId?: number
   ) => {
     event.preventDefault();
 
@@ -73,8 +75,20 @@ const NotificationTable = () => {
     setContextMenu({ x, y });
   };
 
-  // Click anywhere to close
-  const handleClose = () => setContextMenu(null);
+  const handleClose = (
+    event: React.MouseEvent<HTMLElement> | React.FocusEvent<HTMLElement>
+  ) => {
+    if (
+      event.type === "click" ||
+      (event.type === "focusout" &&
+        contextMenuRef.current &&
+        !contextMenuRef.current.contains(event.target as Node))
+    ) {
+      setContextMenu(null);
+    }
+  };
+
+  // const handleClose = () => setContextMenu(null);
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
       if (selectedRows.length === notificationData.length) {
@@ -182,7 +196,9 @@ const NotificationTable = () => {
               boxShadow: "0px 4px 6px rgba(0,0,0,0.1)",
               padding: "8px",
               zIndex: 1000,
+              borderRadius: "12px",
             }}
+            ref={contextMenuRef}
           >
             <NotificationOperationsContent
               optionsHandler={optionsHandler}

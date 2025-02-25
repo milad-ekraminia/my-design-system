@@ -12,7 +12,7 @@ export const SettingsUserManagmentCards = ({
 }: SettingsUserManagmentCardsProps) => {
   return (
     <div className="settings-cards">
-      <h2 className="settings-cards_title">Kullanıcı Yönetimi</h2>
+      <h2 className="settings-cards__title">Kullanıcı Yönetimi</h2>
 
       <CardsWrapper variant="settings-user-cards">
         <div className="settings-bot-cards__item">

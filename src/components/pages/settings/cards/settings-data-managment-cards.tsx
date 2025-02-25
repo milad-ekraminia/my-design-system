@@ -9,7 +9,7 @@ const SettingsDataManagmentCards = ({
 }: SettingsDataManagmentCardsProps) => {
   return (
     <div className="settings-cards">
-      <h2 className="settings-cards_title">Veri Yönetimi</h2>
+      <h2 className="settings-cards__title">Veri Yönetimi</h2>
       <CardsWrapper variant="settings-data-cards">
         <div className="settings-top-cards">
           <div className="settings-top-cards__item">

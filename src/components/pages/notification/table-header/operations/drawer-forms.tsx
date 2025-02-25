@@ -72,13 +72,13 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
                 placeholder="Şikayet türü seçiniz"
                 label="Şikayet Türü"
                 setValue={() => {}}
-                options={addressSelectOptions.hucre ?? []}
+                options={addressSelectOptions.sikayat ?? []}
               />
               <SelectInput
                 placeholder="Önem derecesi seçiniz"
                 label="Önem Derecesi"
                 setValue={() => {}}
-                options={addressSelectOptions.hucre ?? []}
+                options={addressSelectOptions.onem ?? []}
               />
 
               <TextArea label="Açıklama" placeholder="Metin giriniz" />

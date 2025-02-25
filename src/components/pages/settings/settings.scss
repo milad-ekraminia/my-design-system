@@ -45,14 +45,13 @@
         width: 100%;
         @include flex-center(flex-start, flex-start);
         gap: var(--spacing-md);
-        flex-direction: column;
 
         .card-title {
           @include text-style(text-secondary-700, display-xs, 500, display-xs);
         }
       }
       &-actions {
-        width: 100%;
+        width: 60%;
         padding: var(--spacing-xl) var(--spacing-3xl) var(--spacing-xl)
           var(--spacing-xl);
         @include flex-center(flex-end, flex-end);
@@ -478,7 +477,7 @@
   }
 }
 .add-message-modal {
-  width: 100%;
+  width: 480px;
   padding: var(--spacing-4xl) var(--spacing-xl);
   @include flex-center(flex-start, flex-start);
   flex-direction: column;

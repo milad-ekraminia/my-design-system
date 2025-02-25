@@ -24,7 +24,7 @@ const RolesTableHeader = ({
           variant="secondary"
           onClick={() => handlebackClick("")}
         ></Button>
-        <span className="">Roller listi</span>
+        <span className="">Roller Listesi</span>
       </div>
       <div className="table-wrapper__header-actions">
         <div className="table-wrapper__header-search">

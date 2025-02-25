@@ -1,5 +1,6 @@
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
+import { TextArea } from "@/components/ui/input/textarea/textarea";
 import { useState } from "react";
 
 export const AddMessageModal = () => {
@@ -27,6 +28,7 @@ export const AddMessageModal = () => {
   ];
   //   will fix type after api
   const selectInputHandler = (data: string | number, type: string) => {
+    console.log(values);
     setValues((prev) => {
       return {
         ...prev,
@@ -46,20 +48,12 @@ export const AddMessageModal = () => {
       />
       <Input
         label="Başlık"
-        placeholder="Başlığınızı giriniz"
+        placeholder="Başlık giriniz"
         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
           selectInputHandler(e.target.value, "başlık")
         }
       />
-      {/* TODO: REPLACE TEXTAREA  */}
-      <Input
-        label="Mesaj Metni"
-        placeholder="Metninizi giriniz"
-        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-          selectInputHandler(e.target.value, "text")
-        }
-        textarea
-      />
+      <TextArea label="Mesaj Metni" placeholder="Metin giriniz" rows={4} />
     </div>
   );
 };

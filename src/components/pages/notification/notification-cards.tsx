@@ -12,14 +12,14 @@ const NotificationCards = () => {
         chartStatus="ascending"
       />
       <Card
-        title="Aktif Bildirim Sayısı"
+        title="İptal Edilen Bildirim Sayısı"
         count={360}
         percent="5%"
         periodicCount={250}
         chartStatus="ascending"
       />
       <Card
-        title="Aktif Bildirim Sayısı"
+        title="Kesintiye Atanan Bildirim Sayısı "
         count={360}
         percent="5%"
         periodicCount={250}

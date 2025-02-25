@@ -8,7 +8,7 @@ const OutagesAside = () => {
   return (
     <>
       <SideChartContainer
-        title="Günlere Göre Kesinti Sayısı"
+        title="Günlere Göre Kesinti"
         desc="30 dakika önce güncellendi"
         options={<SelectInput options={[]} placeholder="Kas 10 - Kas 17" />}
       >
@@ -16,7 +16,7 @@ const OutagesAside = () => {
       </SideChartContainer>
       <div className="dashboard-aside__line"></div>
       <SideChartContainer
-        title="Saatlere Göre Kesinti Sayısı"
+        title="Saatlere Göre Kesinti"
         desc="30 dakika önce güncellendi"
         options={
           <SelectInput

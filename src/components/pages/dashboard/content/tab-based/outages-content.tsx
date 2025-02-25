@@ -18,19 +18,14 @@ const outageLegendItems = [
 const OutagesContent = () => {
   return (
     <>
-      <DashboardMap
-        legendItems={outageLegendItems}
-        title="Toplam Kesinti"
-      />
+      <DashboardMap legendItems={outageLegendItems} title="Toplam Kesinti" />
       <Table
         data={outagesCountMockaData}
         columns={outagesCountColumns}
         isLoading={false}
         renderLoading={() => <div>Loading...</div>}
         maxHeight="150px"
-        headerChildren={
-          <DashboardTableHeader title="İllere Göre Kesinti Sayısı" />
-        }
+        headerChildren={<DashboardTableHeader title="İllere Göre Kesinti" />}
       />
     </>
   );

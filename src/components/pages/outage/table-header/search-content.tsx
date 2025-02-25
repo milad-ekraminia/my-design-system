@@ -6,7 +6,9 @@ import { Checkbox } from "@/components/ui/input/check-box/check-box";
 import { outageColumns } from "@/helpers/data/outage";
 
 const SearchContent = () => {
-  const [selectedRows, setSelectedRows] = useState<string[]>([]);
+  const [selectedRows, setSelectedRows] = useState<string[]>([
+    ...outageColumns.map((row) => row.accessorKey),
+  ]);
 
   const selectRowsHandler = (accessorKey: string, isAll = false) => {
     if (isAll) {

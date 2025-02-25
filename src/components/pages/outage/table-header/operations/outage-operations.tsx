@@ -252,9 +252,9 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length ==0, "disabled"],
+          [selectedRows?.length == 0, "disabled"],
         ])}
-        disabled={selectedRows?.length ==0}
+        disabled={selectedRows?.length == 0}
       >
         <div className="menu-item__tooltip">
           <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
@@ -391,9 +391,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         description={modalValues.description}
         onConfirm={handleConfirm}
         onCancel={handleCancel}
-        submitButtonText={
-          modalValues?.type == "cancel-notif" ? "İptal Et" : "Onayla"
-        }
+        submitButtonText={"Onayla"}
         cancelButtonText="Vazgeç"
         footerType="confirmationNotif"
         modalSize="md"

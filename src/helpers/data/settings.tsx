@@ -11,24 +11,30 @@ import {
 } from "@/types/components/pages/settings";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { Input } from "@/components/ui/input/Input";
+import { MailsSvg } from "@/assets/icons/mails-svg";
+import { EmailsSvg } from "@/assets/icons/emails-svg";
+import { OpenMailSvg } from "@/assets/icons/open-mail-svg";
 export const settingsTopCards = [
   {
     title: "Planlı SMS Ayarları",
     btnText: "Ayarları Görüntüle",
     id: 0,
     type: "planned",
+    icon: <MailsSvg />,
   },
   {
     title: "Plansız SMS Ayarları",
     btnText: "Ayarları Görüntüle",
     id: 1,
     type: "unPlanned",
+    icon: <EmailsSvg />,
   },
   {
     title: "Genel SMS Ayarları",
     btnText: "Ayarları Görüntüle",
     id: 2,
     type: "general",
+    icon: <OpenMailSvg />,
   },
 ];
 export const settingsBotCards = [

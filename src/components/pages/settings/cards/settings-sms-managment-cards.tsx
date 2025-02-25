@@ -16,6 +16,7 @@ export const SettingsSmsManagmentCards = ({
           <div className="settings-top-cards" key={item.id}>
             <div className="settings-top-cards__item">
               <div className="settings-top-cards__item-info">
+                {item.icon}
                 <h2 className="card-title">{item.title}</h2>
               </div>
               <div className="settings-top-cards__item-actions">

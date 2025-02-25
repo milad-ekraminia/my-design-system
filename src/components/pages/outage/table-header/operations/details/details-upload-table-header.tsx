@@ -22,13 +22,13 @@ const DetailsUploadTableHeader = ({
             variant="danger"
             leftIcon={<TrashSvg stroke="#fff" />}
           >
-            sil
+            Seçilenleri Sil
           </Button>
           <Button
             variant="primary"
             leftIcon={<DownloadSvgIcon />}
-            disabled={selectedRows?.length != 1}
-            onClick={() => setIsOpen(true)}
+            disabled={selectedRows?.length ==0}
+            onClick={() => {}}
           >
             İndir
           </Button>

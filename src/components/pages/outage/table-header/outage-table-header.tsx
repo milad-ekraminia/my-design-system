@@ -10,7 +10,7 @@ interface OutageTableHeaderProps {
 const OutageTableHeader = ({ selectedRows }: OutageTableHeaderProps) => {
   return (
     <div className="table-wrapper__header">
-      <span className="table-wrapper__header-title">Kesinti listesi</span>
+      <span className="table-wrapper__header-title">Kesintiler Listesi</span>
 
       <div className="table-wrapper__header-actions">
         <OutageOperations selectedRows={selectedRows} />

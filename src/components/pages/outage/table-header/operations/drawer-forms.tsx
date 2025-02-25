@@ -6,7 +6,6 @@ import { Input } from "@/components/ui/input/Input";
 import { drawerFormsSelectOptions } from "@/helpers/data/outage";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
 import DateInput from "@/components/ui/input/date-input/date-input";
-import { getTodayDate } from "@/helpers/get-today-date";
 
 interface DrawerProps {
   drawerValues: {
@@ -17,7 +16,6 @@ interface DrawerProps {
 }
 export const DrawerForms = ({ drawerValues }: DrawerProps) => {
   const [activeTab, setActiveTab] = useState("Address");
-  const todayDate = getTodayDate();
 
   const tabs = [
     { id: 0, title: "Adres", active: true, value: "Address" },
@@ -44,17 +42,18 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
               options={addressSelectOptions.ilce ?? []}
             />
             <SelectInput
-              placeholder="Mahalle seçiniz"
-              label="Mahalle"
-              setValue={() => {}}
-              options={addressSelectOptions.mahale ?? []}
-            />
-            <SelectInput
               placeholder="Sokak seçiniz"
               label="Sokak"
               setValue={() => {}}
               options={addressSelectOptions.sokak ?? []}
             />
+            <SelectInput
+              placeholder="Mahalle seçiniz"
+              label="Mahalle"
+              setValue={() => {}}
+              options={addressSelectOptions.mahale ?? []}
+            />
+
             <SelectInput
               placeholder="İstasyon seçiniz"
               label="İstasyon"
@@ -92,7 +91,7 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                     dateFormat="YYYY/MM/DD HH:mm"
                     hasTime={true}
                     onChange={() => {}}
-                    label="Planlanan Bitiş Zamanı PIX"
+                    label="Planlanan Bitiş Zamanı"
                   />
                   <DateInput
                     dateFormat="YYYY/MM/DD HH:mm"
@@ -143,12 +142,14 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
               <>
                 <div className="outage-drawer-forms-cotainer__content-adress-dates">
                   <DateInput
-                    value={todayDate}
+                    dateFormat="YYYY/MM/DD HH:mm"
+                    hasTime={true}
                     onChange={() => {}}
-                    label="Planlanan Bitiş Zamanı"
+                    label="Planlanan Başlangıç Zamanı"
                   />
                   <DateInput
-                    value={todayDate}
+                    dateFormat="YYYY/MM/DD HH:mm"
+                    hasTime={true}
                     onChange={() => {}}
                     label="Planlanan Başlangıç Zamanı"
                   />

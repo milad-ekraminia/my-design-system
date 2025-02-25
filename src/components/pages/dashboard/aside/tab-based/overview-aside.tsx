@@ -27,7 +27,7 @@ const OverviewAside = () => {
       </SideChartContainer>
       <div className="dashboard-aside__line"></div>
       <SideChartContainer
-        title="Saatlere Göre Kesinti Sayısı"
+        title="Saatlere Göre Kesinti"
         desc="30 dakika önce güncellendi"
         options={
           <SelectInput

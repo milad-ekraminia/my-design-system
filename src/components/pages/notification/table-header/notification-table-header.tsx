@@ -11,6 +11,7 @@ interface NotificationTableHeaderProps {
 const NotificationTableHeader = ({
   selectedRows,
 }: NotificationTableHeaderProps) => {
+  
   return (
     <div className="table-wrapper__header">
       <span className="table-wrapper__header-title">Bildirimler Listesi</span>

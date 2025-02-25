@@ -19,6 +19,10 @@ interface ITableRowProps<T>
   hasRadio?: boolean;
   selectedItem?: number;
   setRadioSelect?: (id: number) => void;
+  handleContextMenu?: (
+    event: React.MouseEvent<HTMLDivElement>, // Accepts both row and div elements
+    rowId?: number
+  ) => void;
 }
 
 const TableRowMemo = <T,>({
@@ -32,6 +36,7 @@ const TableRowMemo = <T,>({
   hasRadio = false,
   setRadioSelect = () => {},
   selectedItem,
+  handleContextMenu,
 }: ITableRowProps<T>) => {
   // Use react‑table's expansion state.
   const isExpanded = row.getIsExpanded();
@@ -75,6 +80,19 @@ const TableRowMemo = <T,>({
         style={{
           transform: `translateY(${virtualRow.start}px)`,
         }}
+        onContextMenu={(event) =>
+          handleContextMenu?.(event, Number(row?.original?.id))
+        } // Pass row id on right-click
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            handleContextMenu?.(
+              event as unknown as React.MouseEvent<HTMLDivElement>,
+              Number(row?.original?.id)
+            );
+          }
+        }} // Keyboard support
+        tabIndex={0} // Makes row focusable
+        role="row" // Improves accessibility
       >
         <td className="table-row__container">
           {/* Expand/collapse icon for rows with children */}

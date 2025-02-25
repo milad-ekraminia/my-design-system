@@ -2,11 +2,80 @@ import Table from "@/components/ui/Table/table";
 
 import NotificationTableHeader from "./table-header/notification-table-header";
 import { useState } from "react";
-import './notification.scss'
-import { notificationColumns, notificationData } from "@/helpers/data/notification";
+import "./notification.scss";
+import {
+  notificationColumns,
+  notificationData,
+} from "@/helpers/data/notification";
+import NotificationOperationsContent from "./table-header/operations/notification-operations-content";
+import NotificationOperationsSections from "./table-header/operations/notification-operations-sections";
 const NotificationTable = () => {
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
+  const [contextMenu, setContextMenu] = useState<{
+    x: number;
+    y: number;
+  } | null>(null);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(true);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isDetailsDrawerOpen, setIsDetailsDrawerOpen] = useState(false);
+  const [tableDrawer, setTableDrawer] = useState(false);
+  const [forwardDrawer, setForwardDrawer] = useState(false);
 
+  const [drawerValues, setDrawerValues] = useState({
+    title: "",
+    type: "",
+  });
+  const [cancelationStep, setCancelationStep] = useState(0);
+  const handleCancel = () => {
+    setCancelationStep(0);
+
+    setIsModalOpen(false);
+  };
+
+  const handleCloseModal = () => {
+    setCancelationStep(0);
+    setIsModalOpen(false);
+  };
+
+  const handleConfirm = () => {
+    if (cancelationStep == 0) {
+      setCancelationStep(1);
+    } else {
+      setCancelationStep(0);
+      setIsModalOpen(false);
+    }
+  };
+  const toggleDropdown = () => {
+    setIsDropdownOpen(!isDropdownOpen);
+  };
+  const handleContextMenu = (
+    event: React.MouseEvent<HTMLElement>, 
+    rowId?: number 
+  ) => {
+    event.preventDefault();
+
+    const menuWidth = 310;
+    const menuHeight = 380;
+    let x = event.clientX;
+    let y = event.clientY;
+
+    if (x + menuWidth > window.innerWidth) {
+      x = window.innerWidth - menuWidth - 10;
+    }
+    if (y + menuHeight > window.innerHeight) {
+      y = window.innerHeight - menuHeight - 10;
+    }
+
+    if (selectedRows.length === 0 && rowId !== undefined) {
+      setSelectedRows([rowId]);
+    }
+
+    setContextMenu({ x, y });
+  };
+
+  // Click anywhere to close
+  const handleClose = () => setContextMenu(null);
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
       if (selectedRows.length === notificationData.length) {
@@ -28,20 +97,121 @@ const NotificationTable = () => {
   const deselectAllRows = () => {
     setSelectedRows([]);
   };
+  const optionsHandler = (option: string) => {
+    switch (option) {
+      case "Plansız":
+        setIsDrawerOpen(!isDrawerOpen);
+        setDrawerValues({
+          title: "Plansız Kesinti Oluştur",
+          type: "plansız",
+        });
+        break;
+      case "Planlı":
+        setIsDrawerOpen(!isDrawerOpen);
+        setDrawerValues({
+          title: "Planlı Kesinti Oluştur",
+          type: "planlı",
+        });
+        break;
+      case "notif":
+        setIsModalOpen(!isModalOpen);
+
+        break;
+      case "ayir":
+        setTableDrawer(!tableDrawer);
+        setDrawerValues({
+          title: "Kesintiden Ayır",
+          type: "ayir",
+        });
+        break;
+      case "ata":
+        setTableDrawer(!tableDrawer);
+        setDrawerValues({
+          title: "Kesintiye Ata",
+          type: "ata",
+        });
+        break;
+      case "data":
+        setIsDetailsDrawerOpen(!isDetailsDrawerOpen);
+        setDrawerValues({
+          title: "TCA423",
+          type: "data",
+        });
+        break;
+      case "forward":
+        setForwardDrawer(!forwardDrawer);
+        setDrawerValues({
+          title: "Bildirimi Farklı Birime Yönlendir",
+          type: "forward",
+        });
+        break;
+    }
+  };
   return (
-    <div style={{ gridColumn: "span 12" }} className="">
-      <Table
-        data={notificationData}
-        columns={notificationColumns}
-        isLoading={false}
-        renderLoading={() => <div>Loading...</div>}
-        maxHeight="400px"
-        headerChildren={<NotificationTableHeader selectedRows={selectedRows} />}
-        selectRowsHandler={selectRowsHandler}
-        hasCheckbox
+    <>
+      <div
+        onContextMenu={(event) => handleContextMenu(event)}
+        onClick={handleClose}
+        style={{ gridColumn: "span 12" }}
+        className="notification-main-table"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setContextMenu(null);
+        }}
+        onBlur={handleClose}
+      >
+        <Table
+          data={notificationData}
+          columns={notificationColumns}
+          isLoading={false}
+          renderLoading={() => <div>Loading...</div>}
+          maxHeight="400px"
+          headerChildren={
+            <NotificationTableHeader selectedRows={selectedRows} />
+          }
+          selectRowsHandler={selectRowsHandler}
+          hasCheckbox
+          selectedRows={selectedRows}
+          handleContextMenu={handleContextMenu}
+        />
+        {contextMenu && (
+          <div
+            style={{
+              position: "absolute",
+              top: contextMenu.y,
+              left: contextMenu.x,
+              background: "white",
+              boxShadow: "0px 4px 6px rgba(0,0,0,0.1)",
+              padding: "8px",
+              zIndex: 1000,
+            }}
+          >
+            <NotificationOperationsContent
+              optionsHandler={optionsHandler}
+              selectedRows={selectedRows}
+              toggleDropdown={toggleDropdown}
+              isDropdownOpen={isDropdownOpen}
+            />
+          </div>
+        )}
+      </div>
+      <NotificationOperationsSections
         selectedRows={selectedRows}
+        isModalOpen={isModalOpen}
+        isDrawerOpen={isDrawerOpen}
+        isDetailsDrawerOpen={isDetailsDrawerOpen}
+        tableDrawer={tableDrawer}
+        forwardDrawer={forwardDrawer}
+        drawerValues={drawerValues}
+        setIsDrawerOpen={setIsDrawerOpen}
+        setIsDetailsDrawerOpen={setIsDetailsDrawerOpen}
+        setTableDrawer={setTableDrawer}
+        setForwardDrawer={setForwardDrawer}
+        cancelationStep={cancelationStep}
+        handleCancel={handleCancel}
+        handleConfirm={handleConfirm}
+        handleCloseModal={handleCloseModal}
       />
-    </div>
+    </>
   );
 };
 

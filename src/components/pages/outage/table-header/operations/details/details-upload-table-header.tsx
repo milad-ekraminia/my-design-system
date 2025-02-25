@@ -5,6 +5,8 @@ import { useState } from "react";
 import DownloadModal from "./download-modal";
 import { UploadSvgIcon } from "@/assets/icons/upload-svg-icon";
 import { DownloadSvgIcon } from "@/assets/icons/download-svg-icon";
+import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
+import { DangerSvg } from "@/assets/icons/danger-svg";
 interface DetailsUploadTableHeaderProps {
   selectedRows: number[];
 }
@@ -12,6 +14,16 @@ const DetailsUploadTableHeader = ({
   selectedRows,
 }: DetailsUploadTableHeaderProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const handleCloseDeleteModal = () => {
+    setIsDeleteModalOpen(false);
+  };
+  const handleDeleteCancel = () => {
+    setIsDeleteModalOpen(false);
+  };
+  const handleDeleteConfirm = () => {
+    setIsDeleteModalOpen(false);
+  };
   return (
     <>
       <div className="details-document-header">
@@ -21,13 +33,14 @@ const DetailsUploadTableHeader = ({
             disabled={selectedRows?.length < 1}
             variant="danger"
             leftIcon={<TrashSvg stroke="#fff" />}
+            onClick={() => setIsDeleteModalOpen(true)}
           >
             Seçilenleri Sil
           </Button>
           <Button
             variant="primary"
             leftIcon={<DownloadSvgIcon />}
-            disabled={selectedRows?.length ==0}
+            disabled={selectedRows?.length == 0}
             onClick={() => {}}
           >
             İndir
@@ -44,6 +57,27 @@ const DetailsUploadTableHeader = ({
       <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
         <DownloadModal />
       </Modal>
+      <NotificationModal
+        isOpen={isDeleteModalOpen}
+        onClose={handleCloseDeleteModal}
+        title={"UYARI"}
+        onConfirm={handleDeleteConfirm}
+        onCancel={handleDeleteCancel}
+        submitButtonText="Sil"
+        cancelButtonText="Vazgeç"
+        footerType="confirmationError"
+        icon={<DangerSvg />}
+      >
+        {selectedRows.length > 1 ? (
+          <p className="settings-rol-alert-notification-body">
+            {selectedRows?.length} dokümanı silmek istediğinizden emin misiniz?
+          </p>
+        ) : (
+          <p className="settings-rol-alert-notification-body">
+            Doküman 12345-001’i silmek istediğinizden emin misiniz?{" "}
+          </p>
+        )}
+      </NotificationModal>
     </>
   );
 };

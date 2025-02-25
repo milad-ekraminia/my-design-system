@@ -27,5 +27,9 @@ export interface ITableProps<T> {
   setRadioSelect?: (id: number) => void;
   selectedRows?: number[];
   hasPagination?: boolean;
+  handleContextMenu?: (
+    event: React.MouseEvent<HTMLDivElement>, // Accepts both row and div elements
+    rowId?: number
+  ) => void;
 }
-  export type ExpandedState = true | Record<string, boolean>;
+export type ExpandedState = true | Record<string, boolean>;

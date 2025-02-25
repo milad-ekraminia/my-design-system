@@ -27,6 +27,7 @@ const Table = <T,>({
   hasCheckbox = false,
   selectedRows = [],
   hasPagination = true,
+  handleContextMenu,
 }: ITableProps<T>) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [expanded, setExpanded] = useState<ExpandedState>({});
@@ -129,6 +130,7 @@ const Table = <T,>({
                       hasRadio={hasRadio}
                       setRadioSelect={setRadioSelect}
                       selectedItem={selectedItem}
+                      handleContextMenu={handleContextMenu}
                     />
                   </React.Fragment>
                 );

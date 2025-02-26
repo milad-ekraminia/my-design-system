@@ -362,7 +362,7 @@ export const notificationColumns = [
   },
   {
     header: "Mahalle",
-    accessorKey: "street",
+    accessorKey: "neighbourhood",
     flex: "unset",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">

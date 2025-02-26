@@ -43,8 +43,7 @@ export const DrawerTable = ({
     setShowNotificationModal(false);
     onClose();
   };
-  console.log(drawerValues?.type == "ata");
-  console.log(drawerValues?.type);
+
   const notifText =
     drawerValues?.type == "ata" ? (
       <span className="interuptions-notification__title">

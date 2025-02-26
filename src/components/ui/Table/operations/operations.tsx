@@ -240,7 +240,6 @@ export const Operations = ({ selectedRows = [] }: OperationsProps) => {
         data={outageOperationData}
         columns={outageOperationColumns}
       />
-      {/* <TreeChartModal isOpen={treeChartModal} setIsOpen={setTreeChartModal} /> */}
     </>
   );
 };

@@ -48,7 +48,6 @@ const AssignToInterruption = ({
         break;
     }
   };
-  console.log(selectedRows?.length);
   return (
     <button
       className={getClassNames("menu-item", [

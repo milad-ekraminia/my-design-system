@@ -1,7 +1,6 @@
 import Tabs from "@/components/ui/tabs/tabs";
 import {
   getOutageDetailsColumns,
-  outageColumns,
   outageData,
   outageDetailsTabs,
   outageDetailsUploadData,

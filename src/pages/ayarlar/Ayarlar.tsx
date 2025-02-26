@@ -12,7 +12,6 @@ import { useState } from "react";
 export const Ayarlar = () => {
   const [activeSection, setActiveSection] = useState<string>("");
   const [showModal, setShowModal] = useState(false);
-  console.log("🚀 ~ Ayarlar ~ activeSection:", activeSection);
   const [title, setTitle] = useState<string>("");
   const handleSectionClick = (section: string, title?: string) => {
     if (title) {

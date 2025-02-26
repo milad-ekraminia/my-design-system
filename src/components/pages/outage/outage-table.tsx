@@ -36,14 +36,12 @@ const OutageTable = () => {
   const [columnOrder, setColumnOrder] = useState<string[]>(
     outageColumns.map((col) => col.accessorKey)
   );
-  console.log("🚀 ~ OutageTable ~ columnOrder:", columnOrder)
   const [treeChartModal, setTreeChartModal] = useState(false);
   const [modalSize, setModalSize] = useState<"lg" | "full">("lg");
   const [cancelationStep, setCancelationStep] = useState(0);
   const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
     outageColumns.map((col) => col.accessorKey)
   );
-  console.log("🚀 ~ OutageTable ~ selectedColumnKeys:", selectedColumnKeys)
   const effectiveColumns = columnOrder
     .filter((accessorKey) => selectedColumnKeys.includes(accessorKey))
     .map((accessorKey) =>

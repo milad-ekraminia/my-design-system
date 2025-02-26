@@ -27,7 +27,6 @@ import { Button } from "@/components/ui/button/button";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
 import { CheckIconSvg } from "@/assets/icons/check-svg";
 import { TikSvg } from "@/assets/icons/tik-svg";
-import TreeChartModal from "@/components/ui/tree-chart/tree-chart-modal/tree-chart-modal";
 const Home = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -610,11 +609,7 @@ const Home = () => {
         >
           tree chart
         </Button>
-        <TreeChartModal
-          isOpen={treeChartModal}
-          setIsOpen={setTreeChartModal}
-          title="TCA423"
-        />
+      
       </div>
       <div
         style={{

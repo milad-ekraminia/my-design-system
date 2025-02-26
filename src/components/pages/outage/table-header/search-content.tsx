@@ -98,7 +98,6 @@ const SearchContent = ({
     )
     .filter(Boolean) as typeof outageColumns;
 
-  console.log("🚀 ~ orderedColumns:", orderedColumns);
   return (
     <div className="export">
       <div className="second-element"></div>

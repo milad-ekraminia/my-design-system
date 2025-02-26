@@ -33,20 +33,18 @@ const RolesTableHeader = ({
         <Button
           variant="primary"
           leftIcon={<AddPlusSvg />}
+          disabled={selectedRows.length > 0}
           onClick={() => {
             handleEdit();
           }}
         >
-          Yeni rolle
+          Yeni Rol Ekle
         </Button>
 
         <Button
-          variant={selectedRows?.length == 0 ? "secondary" : "danger"}
+          variant={"danger"}
           disabled={selectedRows.length === 0}
-          leftIcon={
-            <TrashSvg stroke={selectedRows?.length == 0 ? "#98A2B3" : "#fff"} />
-          }
-          // disabled
+          leftIcon={<TrashSvg stroke={"#fff"} />}
           onClick={() => {
             setIsDeleteModalOpen(true);
           }}

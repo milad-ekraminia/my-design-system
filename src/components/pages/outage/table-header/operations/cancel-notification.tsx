@@ -1,4 +1,7 @@
+import SelectInput from "@/components/ui/input/select-input/select-input";
+import { TextArea } from "@/components/ui/input/textarea/textarea";
 import Table from "@/components/ui/Table/table";
+import { cancelationReasonsOptions } from "@/helpers/data/notification";
 import {
   CancelNotificationColumn,
   CancelNotificationData,
@@ -6,11 +9,18 @@ import {
 import { useState } from "react";
 interface CancelNotificationProps {
   itemAmount: number;
-  notificationText?: JSX.Element | null;
+  cancelationStep: number;
+  modalValues?: {
+    title: string;
+    type: string;
+    text: JSX.Element | null;
+    description: string;
+  };
 }
 const CancelNotification = ({
   itemAmount,
-  notificationText = null,
+  modalValues,
+  cancelationStep,
 }: CancelNotificationProps) => {
   const [chosenRows, setChosenRows] = useState<number[]>([
     ...CancelNotificationData.map((row) => row.id),
@@ -37,21 +47,33 @@ const CancelNotification = ({
   const deselectAllRows = () => {
     setChosenRows([]);
   };
-  return itemAmount == 1 ? (
-    <p className="operation-notif-body">{notificationText}</p>
+  return cancelationStep == 0 || modalValues?.type != "cancel-notif" ? (
+    itemAmount == 1 ? (
+      <p className="operation-notif-body">{modalValues?.text}</p>
+    ) : (
+      <div className="multiple-cancel-notification">
+        <Table
+          data={CancelNotificationData}
+          columns={CancelNotificationColumn}
+          isLoading={false}
+          renderLoading={() => <div>Loading...</div>}
+          maxHeight="400px"
+          hasPagination={false}
+          hasCheckbox={true}
+          selectRowsHandler={selectRowsHandler}
+          selectedRows={chosenRows}
+        />
+      </div>
+    )
   ) : (
-    <div className="multiple-cancel-notification">
-      <Table
-        data={CancelNotificationData}
-        columns={CancelNotificationColumn}
-        isLoading={false}
-        renderLoading={() => <div>Loading...</div>}
-        maxHeight="400px"
-        hasPagination={false}
-        hasCheckbox={true}
-        selectRowsHandler={selectRowsHandler}
-        selectedRows={chosenRows}
+    <div className="outage-cancelation__reason">
+      <SelectInput
+        placeholder="İptal Nedeni seçiniz"
+        label="İptal Nedeni"
+        setValue={() => {}}
+        options={cancelationReasonsOptions ?? []}
       />
+      <TextArea label="Açıklama" placeholder="Metninizi giriniz." />
     </div>
   );
 };

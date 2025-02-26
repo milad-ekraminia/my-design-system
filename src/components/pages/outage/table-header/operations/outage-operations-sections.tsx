@@ -30,6 +30,8 @@ interface OperationsSectionProps {
     description: string;
   };
   modalSize: "lg" | "full";
+  cancelationStep: number;
+
   setIsDrawerOpen: (value: boolean) => void;
   setTableDrawer: (value: boolean) => void;
   handleCloseModal: () => void;
@@ -47,6 +49,7 @@ const OutageOperationSections = ({
   tableDrawer,
   modalValues,
   treeChartModal,
+  cancelationStep,
   setIsDrawerOpen,
   handleCloseModal,
   handleConfirm,
@@ -71,7 +74,8 @@ const OutageOperationSections = ({
       >
         <CancelNotification
           itemAmount={selectedRows.length}
-          notificationText={modalValues?.text}
+          modalValues={modalValues}
+          cancelationStep={cancelationStep}
         />
       </NotificationModal>
 

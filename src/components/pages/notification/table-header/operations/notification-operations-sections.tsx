@@ -15,6 +15,11 @@ interface OperationsSectionProps {
   isDetailsDrawerOpen: boolean;
   tableDrawer: boolean;
   forwardDrawer: boolean;
+  drawerValues: {
+    title: string;
+    type: string;
+  };
+  cancelationStep: number;
   setIsDrawerOpen: (value: boolean) => void;
   setIsDetailsDrawerOpen: (value: boolean) => void;
   setForwardDrawer: (value: boolean) => void;
@@ -22,28 +27,23 @@ interface OperationsSectionProps {
   handleCloseModal: () => void;
   handleConfirm: () => void;
   handleCancel: () => void;
-  drawerValues: {
-    title: string;
-    type: string;
-  };
-  cancelationStep: number;
 }
 const NotificationOperationsSections = ({
   selectedRows,
   isModalOpen,
   isDrawerOpen,
-  setIsDrawerOpen,
   isDetailsDrawerOpen,
+  tableDrawer,
+  forwardDrawer,
+  cancelationStep,
+  drawerValues,
+  setIsDrawerOpen,
   setIsDetailsDrawerOpen,
   handleCloseModal,
   handleConfirm,
   handleCancel,
-  cancelationStep,
-  drawerValues,
   setForwardDrawer,
   setTableDrawer,
-  tableDrawer,
-  forwardDrawer,
 }: OperationsSectionProps) => {
   return (
     <>
@@ -91,7 +91,7 @@ const NotificationOperationsSections = ({
           setForwardDrawer(false);
         }}
         drawerValues={drawerValues}
-      />{" "}
+      />
     </>
   );
 };

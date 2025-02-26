@@ -3,7 +3,11 @@ import { TrashSvg } from "@/assets/icons/trash-svg";
 import { Button } from "@/components/ui/button/button";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
-import { settingsAddNewUserRegions } from "@/helpers/data/settings";
+import {
+  settingsAddNewUserRegions,
+  userModalRoleOptions,
+  userModalStatusOptions,
+} from "@/helpers/data/settings";
 import { useState } from "react";
 
 export const AddNewUser = () => {
@@ -29,23 +33,7 @@ export const AddNewUser = () => {
       };
     });
   };
-  const selectOptions = [
-    {
-      displayName: "Test 1",
-      value: 1,
-      id: 1,
-    },
-    {
-      displayName: "Test 2",
-      value: 2,
-      id: 2,
-    },
-    {
-      displayName: "Test 3",
-      value: 3,
-      id: 3,
-    },
-  ];
+
   const addRegionHandler = () => {
     if (values.region < 0 || values.regionChildren < 0) return;
     setChosenRegionList([
@@ -94,18 +82,18 @@ export const AddNewUser = () => {
           placeholder="Statü seçiniz"
           label="Statü"
           setValue={(e: HTMLInputElement) => selectInputHandler(e, "test1")}
-          options={selectOptions}
+          options={userModalStatusOptions}
         />
         <h4 className="">Birim</h4>
         <div className="row-inputs">
           <SelectInput
-            placeholder="il secin "
+            placeholder="İl seçiniz"
             label="İl"
             setValue={(e: HTMLInputElement) => selectInputHandler(e, "region")}
             options={settingsAddNewUserRegions}
           />
           <SelectInput
-            placeholder="İlçe secin"
+            placeholder="İlçe seçiniz"
             label="Yenişehir"
             setValue={(e: HTMLInputElement) =>
               selectInputHandler(e, "regionChildren")
@@ -125,14 +113,15 @@ export const AddNewUser = () => {
         </div>
         {chosenRegionList.length > 0 &&
           chosenRegionList?.map((region, index) => (
-            <div className="row-inputs" key={index}>
+            <div className="row-inputs" key={region?.region}>
               <div className="selected-regions">
                 <span className="">
                   {
                     settingsAddNewUserRegions.find(
                       (item) => item.value == region["region"]
                     )?.displayName
-                  }-
+                  }
+                  -
                 </span>
                 <span className="">
                   {
@@ -154,10 +143,10 @@ export const AddNewUser = () => {
             </div>
           ))}
         <SelectInput
-          placeholder="Roller"
-          label="Kullanıcı rolünü seçiniz"
+          placeholder="Rol seçiniz"
+          label="Roller"
           setValue={(e: HTMLInputElement) => selectInputHandler(e, "test5")}
-          options={selectOptions}
+          options={userModalRoleOptions}
         />
       </div>
     </div>

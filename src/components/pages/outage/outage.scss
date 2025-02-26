@@ -487,3 +487,17 @@
     }
   }
 }
+.outage-cancelation {
+  padding: 0 var(--spacing-4xl);
+  @include flex-center(flex-start, flex-start);
+  flex-direction: column;
+  gap: var(--spacing-xl);
+
+  &__reason {
+    min-width: 600px;
+    @include flex-center(flex-start, flex-start);
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    padding: 0 var(--spacing-4xl);
+  }
+}

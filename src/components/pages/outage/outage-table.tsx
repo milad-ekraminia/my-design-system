@@ -36,6 +36,7 @@ const OutageTable = () => {
 
   const [treeChartModal, setTreeChartModal] = useState(false);
   const [modalSize, setModalSize] = useState<"lg" | "full">("lg");
+  const [cancelationStep, setCancelationStep] = useState(0);
 
   const handleContextMenu = (
     event: React.MouseEvent<HTMLElement>,
@@ -95,16 +96,23 @@ const OutageTable = () => {
   };
 
   const handleCancel = () => {
+    setCancelationStep(0);
     setIsModalOpen(false);
   };
 
   const handleCloseModal = () => {
+    setCancelationStep(0);
     setIsModalOpen(false);
     setModalValues({ title: "", description: "", type: "", text: null });
   };
 
   const handleConfirm = () => {
-    setIsModalOpen(false);
+    if (cancelationStep == 0 && modalValues.type === "cancel-notif") {
+      setCancelationStep(1);
+    } else {
+      setCancelationStep(0);
+      setIsModalOpen(false);
+    }
   };
 
   // Updated handleClose function for both onClick and onBlur
@@ -237,7 +245,7 @@ const OutageTable = () => {
         onKeyDown={(event) => {
           if (event.key === "Escape") setContextMenu(null);
         }}
-        onBlur={handleClose} // This now works with onBlur as well
+        onBlur={handleClose}
       >
         <Table
           data={outageData}
@@ -293,6 +301,7 @@ const OutageTable = () => {
         handleCancel={handleCancel}
         modalSizeHanlder={modalSizeHandler}
         closeDrawer={closeDrawer}
+        cancelationStep={cancelationStep}
       />
     </>
   );

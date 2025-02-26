@@ -666,3 +666,62 @@ export const createTableColumns = (
     ),
   },
 ];
+export const userModalStatusOptions = [
+  {
+    displayName: "Aktif",
+    value: 1,
+    id: 1,
+  },
+  {
+    displayName: "Pasif",
+    value: 2,
+    id: 2,
+  },
+];
+export const userModalRoleOptions = [
+  {
+    displayName: "Sistem Yönetici",
+    value: 1,
+    id: 1,
+  },
+  {
+    displayName: "Yonetici",
+    value: 2,
+    id: 2,
+  },
+  {
+    displayName: "Mühendis",
+    value: 3,
+    id: 3,
+  },
+  {
+    displayName: "Operatör",
+    value: 4,
+    id: 4,
+  },
+  {
+    displayName: "Göruntuleme",
+    value: 5,
+    id: 5,
+  },
+  {
+    displayName: "Vardiya Amiri",
+    value: 6,
+    id: 6,
+  },
+  {
+    displayName: "Tekniker",
+    value: 7,
+    id: 7,
+  },
+  {
+    displayName: "SMS Gönderme",
+    value: 8,
+    id: 8,
+  },
+  {
+    displayName: "Veri Analiz Raporlama",
+    value: 9,
+    id: 9,
+  },
+];

@@ -30,7 +30,6 @@ const NotificationTable = () => {
   const [cancelationStep, setCancelationStep] = useState(0);
   const handleCancel = () => {
     setCancelationStep(0);
-
     setIsModalOpen(false);
   };
 

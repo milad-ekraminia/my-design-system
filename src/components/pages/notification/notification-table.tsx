@@ -1,5 +1,4 @@
 import Table from "@/components/ui/Table/table";
-
 import NotificationTableHeader from "./table-header/notification-table-header";
 import { useRef, useState } from "react";
 import "./notification.scss";
@@ -9,6 +8,7 @@ import {
 } from "@/helpers/data/notification";
 import NotificationOperationsContent from "./table-header/operations/notification-operations-content";
 import NotificationOperationsSections from "./table-header/operations/notification-operations-sections";
+
 const NotificationTable = () => {
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
 
@@ -23,14 +23,27 @@ const NotificationTable = () => {
   const [isDetailsDrawerOpen, setIsDetailsDrawerOpen] = useState(false);
   const [tableDrawer, setTableDrawer] = useState(false);
   const [forwardDrawer, setForwardDrawer] = useState(false);
-  const [drawerValues, setDrawerValues] = useState({
-    title: "",
-    type: "",
-  });
+  const [drawerValues, setDrawerValues] = useState({ title: "", type: "" });
   const [cancelationStep, setCancelationStep] = useState(0);
+
+  // State to track which columns are selected.
   const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
     notificationColumns.map((col) => col.accessorKey)
   );
+  // State to track the desired order of columns.
+  const [columnOrder, setColumnOrder] = useState<string[]>(
+    notificationColumns.map((col) => col.accessorKey)
+  );
+
+  // Merge the two states: filter the column order by selected keys,
+  // then map back to the original column definitions.
+  const effectiveColumns = columnOrder
+    .filter((accessorKey) => selectedColumnKeys.includes(accessorKey))
+    .map((accessorKey) =>
+      notificationColumns.find((col) => col.accessorKey === accessorKey)
+    )
+    .filter(Boolean) as typeof notificationColumns;
+
   const handleCancel = () => {
     setCancelationStep(0);
     setIsModalOpen(false);
@@ -42,16 +55,18 @@ const NotificationTable = () => {
   };
 
   const handleConfirm = () => {
-    if (cancelationStep == 0) {
+    if (cancelationStep === 0) {
       setCancelationStep(1);
     } else {
       setCancelationStep(0);
       setIsModalOpen(false);
     }
   };
+
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen);
   };
+
   const handleContextMenu = (
     event: React.MouseEvent<HTMLElement>,
     rowId?: number
@@ -77,6 +92,7 @@ const NotificationTable = () => {
     setContextMenu({ x, y });
   };
 
+  // Handle both click and focusout events.
   const handleClose = (
     event: React.MouseEvent<HTMLElement> | React.FocusEvent<HTMLElement>
   ) => {
@@ -90,7 +106,6 @@ const NotificationTable = () => {
     }
   };
 
-  // const handleClose = () => setContextMenu(null);
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
       if (selectedRows.length === notificationData.length) {
@@ -106,52 +121,39 @@ const NotificationTable = () => {
       }
     }
   };
+
   const selectAllRows = () => {
     setSelectedRows(notificationData.map((row) => row.id));
   };
+
   const deselectAllRows = () => {
     setSelectedRows([]);
   };
+
   const optionsHandler = (option: string) => {
     switch (option) {
       case "Plansız":
         setIsDrawerOpen(!isDrawerOpen);
-        setDrawerValues({
-          title: "Plansız Kesinti Oluştur",
-          type: "plansız",
-        });
+        setDrawerValues({ title: "Plansız Kesinti Oluştur", type: "plansız" });
         break;
       case "Planlı":
         setIsDrawerOpen(!isDrawerOpen);
-        setDrawerValues({
-          title: "Planlı Kesinti Oluştur",
-          type: "planlı",
-        });
+        setDrawerValues({ title: "Planlı Kesinti Oluştur", type: "planlı" });
         break;
       case "notif":
         setIsModalOpen(!isModalOpen);
-
         break;
       case "ayir":
         setTableDrawer(!tableDrawer);
-        setDrawerValues({
-          title: "Kesintiden Ayır",
-          type: "ayir",
-        });
+        setDrawerValues({ title: "Kesintiden Ayır", type: "ayir" });
         break;
       case "ata":
         setTableDrawer(!tableDrawer);
-        setDrawerValues({
-          title: "Kesintiye Ata",
-          type: "ata",
-        });
+        setDrawerValues({ title: "Kesintiye Ata", type: "ata" });
         break;
       case "data":
         setIsDetailsDrawerOpen(!isDetailsDrawerOpen);
-        setDrawerValues({
-          title: "TCA423",
-          type: "data",
-        });
+        setDrawerValues({ title: "TCA423", type: "data" });
         break;
       case "forward":
         setForwardDrawer(!forwardDrawer);
@@ -162,9 +164,7 @@ const NotificationTable = () => {
         break;
     }
   };
-  const filteredColumns = notificationColumns.filter((col) =>
-    selectedColumnKeys.includes(col.accessorKey)
-  );
+
   return (
     <>
       <div
@@ -179,7 +179,7 @@ const NotificationTable = () => {
       >
         <Table
           data={notificationData}
-          columns={filteredColumns}
+          columns={effectiveColumns}
           isLoading={false}
           renderLoading={() => <div>Loading...</div>}
           maxHeight="400px"
@@ -188,6 +188,8 @@ const NotificationTable = () => {
               selectedRows={selectedRows}
               setSelectedColumnKeys={setSelectedColumnKeys}
               selectedColumnKeys={selectedColumnKeys}
+              columnOrder={columnOrder}
+              setColumnOrder={setColumnOrder}
             />
           }
           selectRowsHandler={selectRowsHandler}

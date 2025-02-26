@@ -8,11 +8,15 @@ interface OutageTableHeaderProps {
   selectedRows: number[];
   selectedColumnKeys: string[];
   setSelectedColumnKeys: React.Dispatch<React.SetStateAction<string[]>>;
+  columnOrder: string[];
+  setColumnOrder: React.Dispatch<React.SetStateAction<string[]>>;
 }
 const OutageTableHeader = ({
   selectedRows,
   setSelectedColumnKeys,
   selectedColumnKeys,
+  columnOrder,
+  setColumnOrder,
 }: OutageTableHeaderProps) => {
   return (
     <div className="table-wrapper__header">
@@ -38,6 +42,8 @@ const OutageTableHeader = ({
           <SearchContent
             setSelectedColumnKeys={setSelectedColumnKeys}
             selectedColumnKeys={selectedColumnKeys}
+            columnOrder={columnOrder}
+            setColumnOrder={setColumnOrder}
           />
         </DropdownWrapper>
       </div>

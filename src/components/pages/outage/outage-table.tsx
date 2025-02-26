@@ -33,13 +33,24 @@ const OutageTable = () => {
     type: "",
     text: null,
   });
-
+  const [columnOrder, setColumnOrder] = useState<string[]>(
+    outageColumns.map((col) => col.accessorKey)
+  );
+  console.log("🚀 ~ OutageTable ~ columnOrder:", columnOrder)
   const [treeChartModal, setTreeChartModal] = useState(false);
   const [modalSize, setModalSize] = useState<"lg" | "full">("lg");
   const [cancelationStep, setCancelationStep] = useState(0);
   const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
     outageColumns.map((col) => col.accessorKey)
   );
+  console.log("🚀 ~ OutageTable ~ selectedColumnKeys:", selectedColumnKeys)
+  const effectiveColumns = columnOrder
+    .filter((accessorKey) => selectedColumnKeys.includes(accessorKey))
+    .map((accessorKey) =>
+      outageColumns.find((col) => col.accessorKey === accessorKey)
+    )
+    .filter(Boolean) as typeof outageColumns;
+
   const handleContextMenu = (
     event: React.MouseEvent<HTMLElement>,
     rowId?: number
@@ -117,7 +128,6 @@ const OutageTable = () => {
     }
   };
 
-  // Updated handleClose function for both onClick and onBlur
   const handleClose = (
     event: React.MouseEvent<HTMLElement> | React.FocusEvent<HTMLElement>
   ) => {
@@ -236,9 +246,7 @@ const OutageTable = () => {
     }
     setContextMenu(null);
   };
-  const filteredColumns = outageColumns.filter((col) =>
-    selectedColumnKeys.includes(col.accessorKey)
-  );
+
   return (
     <>
       <div
@@ -253,7 +261,7 @@ const OutageTable = () => {
       >
         <Table
           data={outageData}
-          columns={filteredColumns}
+          columns={effectiveColumns}
           isLoading={false}
           renderLoading={() => <div>Loading...</div>}
           maxHeight="400px"
@@ -262,6 +270,8 @@ const OutageTable = () => {
               selectedRows={selectedRows}
               setSelectedColumnKeys={setSelectedColumnKeys}
               selectedColumnKeys={selectedColumnKeys}
+              columnOrder={columnOrder}
+              setColumnOrder={setColumnOrder}
             />
           }
           selectRowsHandler={selectRowsHandler}

@@ -9,11 +9,15 @@ interface NotificationTableHeaderProps {
   selectedRows: number[];
   selectedColumnKeys: string[];
   setSelectedColumnKeys: React.Dispatch<React.SetStateAction<string[]>>;
+  columnOrder: string[];
+  setColumnOrder: React.Dispatch<React.SetStateAction<string[]>>;
 }
 const NotificationTableHeader = ({
   selectedRows,
   setSelectedColumnKeys,
   selectedColumnKeys,
+  columnOrder,
+  setColumnOrder,
 }: NotificationTableHeaderProps) => {
   return (
     <div className="table-wrapper__header">
@@ -39,6 +43,8 @@ const NotificationTableHeader = ({
           <SearchContent
             setSelectedColumnKeys={setSelectedColumnKeys}
             selectedColumnKeys={selectedColumnKeys}
+            columnOrder={columnOrder}
+            setColumnOrder={setColumnOrder}
           />
         </DropdownWrapper>
       </div>

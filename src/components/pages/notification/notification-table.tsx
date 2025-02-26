@@ -28,6 +28,9 @@ const NotificationTable = () => {
     type: "",
   });
   const [cancelationStep, setCancelationStep] = useState(0);
+  const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
+    notificationColumns.map((col) => col.accessorKey)
+  );
   const handleCancel = () => {
     setCancelationStep(0);
     setIsModalOpen(false);
@@ -159,6 +162,9 @@ const NotificationTable = () => {
         break;
     }
   };
+  const filteredColumns = notificationColumns.filter((col) =>
+    selectedColumnKeys.includes(col.accessorKey)
+  );
   return (
     <>
       <div
@@ -173,12 +179,16 @@ const NotificationTable = () => {
       >
         <Table
           data={notificationData}
-          columns={notificationColumns}
+          columns={filteredColumns}
           isLoading={false}
           renderLoading={() => <div>Loading...</div>}
           maxHeight="400px"
           headerChildren={
-            <NotificationTableHeader selectedRows={selectedRows} />
+            <NotificationTableHeader
+              selectedRows={selectedRows}
+              setSelectedColumnKeys={setSelectedColumnKeys}
+              selectedColumnKeys={selectedColumnKeys}
+            />
           }
           selectRowsHandler={selectRowsHandler}
           hasCheckbox

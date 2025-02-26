@@ -6,8 +6,14 @@ import SearchContent from "./search-content";
 import { OutageOperations } from "./operations/outage-operations";
 interface OutageTableHeaderProps {
   selectedRows: number[];
+  selectedColumnKeys: string[];
+  setSelectedColumnKeys: React.Dispatch<React.SetStateAction<string[]>>;
 }
-const OutageTableHeader = ({ selectedRows }: OutageTableHeaderProps) => {
+const OutageTableHeader = ({
+  selectedRows,
+  setSelectedColumnKeys,
+  selectedColumnKeys,
+}: OutageTableHeaderProps) => {
   return (
     <div className="table-wrapper__header">
       <span className="table-wrapper__header-title">Kesintiler Listesi</span>
@@ -29,7 +35,10 @@ const OutageTableHeader = ({ selectedRows }: OutageTableHeaderProps) => {
             </div>
           }
         >
-          <SearchContent />
+          <SearchContent
+            setSelectedColumnKeys={setSelectedColumnKeys}
+            selectedColumnKeys={selectedColumnKeys}
+          />
         </DropdownWrapper>
       </div>
     </div>

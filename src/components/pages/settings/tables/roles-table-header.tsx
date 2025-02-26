@@ -32,7 +32,9 @@ const RolesTableHeader = ({
         </div>
         <Button
           variant="primary"
-          leftIcon={<AddPlusSvg />}
+          leftIcon={
+            <AddPlusSvg stroke={selectedRows.length > 0 ? "#98a2b3" : "#fff"} />
+          }
           disabled={selectedRows.length > 0}
           onClick={() => {
             handleEdit();

@@ -37,7 +37,9 @@ const OutageTable = () => {
   const [treeChartModal, setTreeChartModal] = useState(false);
   const [modalSize, setModalSize] = useState<"lg" | "full">("lg");
   const [cancelationStep, setCancelationStep] = useState(0);
-
+  const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
+    outageColumns.map((col) => col.accessorKey)
+  );
   const handleContextMenu = (
     event: React.MouseEvent<HTMLElement>,
     rowId?: number
@@ -234,7 +236,9 @@ const OutageTable = () => {
     }
     setContextMenu(null);
   };
-
+  const filteredColumns = outageColumns.filter((col) =>
+    selectedColumnKeys.includes(col.accessorKey)
+  );
   return (
     <>
       <div
@@ -249,11 +253,17 @@ const OutageTable = () => {
       >
         <Table
           data={outageData}
-          columns={outageColumns}
+          columns={filteredColumns}
           isLoading={false}
           renderLoading={() => <div>Loading...</div>}
           maxHeight="400px"
-          headerChildren={<OutageTableHeader selectedRows={selectedRows} />}
+          headerChildren={
+            <OutageTableHeader
+              selectedRows={selectedRows}
+              setSelectedColumnKeys={setSelectedColumnKeys}
+              selectedColumnKeys={selectedColumnKeys}
+            />
+          }
           selectRowsHandler={selectRowsHandler}
           hasCheckbox
           selectedRows={selectedRows}

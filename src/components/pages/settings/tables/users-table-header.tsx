@@ -33,7 +33,9 @@ const UsersTableHeader = ({
         </div>
         <Button
           variant="primary"
-          leftIcon={<AddPlusSvg />}
+          leftIcon={
+            <AddPlusSvg stroke={selectedRows.length > 0 ? "#98a2b3" : "#fff"} />
+          }
           onClick={() => {
             setAddUserModalOpen(true);
           }}

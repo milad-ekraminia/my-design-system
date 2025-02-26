@@ -7,11 +7,14 @@ import { NotificationOperations } from "./operations/notification-operations";
 
 interface NotificationTableHeaderProps {
   selectedRows: number[];
+  selectedColumnKeys: string[];
+  setSelectedColumnKeys: React.Dispatch<React.SetStateAction<string[]>>;
 }
 const NotificationTableHeader = ({
   selectedRows,
+  setSelectedColumnKeys,
+  selectedColumnKeys,
 }: NotificationTableHeaderProps) => {
-  
   return (
     <div className="table-wrapper__header">
       <span className="table-wrapper__header-title">Bildirimler Listesi</span>
@@ -33,7 +36,10 @@ const NotificationTableHeader = ({
             </div>
           }
         >
-          <SearchContent />
+          <SearchContent
+            setSelectedColumnKeys={setSelectedColumnKeys}
+            selectedColumnKeys={selectedColumnKeys}
+          />
         </DropdownWrapper>
       </div>
     </div>

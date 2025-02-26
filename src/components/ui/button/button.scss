@@ -78,17 +78,17 @@
     border: 2px solid #ffffff1f;
     background: var(--button-primary-error-bg);
     color: var(--fg-white);
-    padding: var(--spacing-xl);
+    // padding: var(--spacing-xl);
     &:disabled {
-      border: 1px solid var(--bg-disabled-subtle);
+      border: 2px solid var(--bg-disabled-subtle);
       background: var(--bg-disabled);
       box-shadow: 0px 1px 2px 0px var(--shadow-xs);
     }
-    &:hover {
-      background: var(--button-primary-error-bg-hover);
-      box-shadow: 0px 0px 0px 1px #1018282e inset,
-        0px -2px 0px 0px #1018280d inset, 0px 1px 2px 0px #1018280d;
-    }
+     &:not(:disabled):hover {
+    background: var(--button-primary-error-bg-hover);
+    box-shadow: 0px 0px 0px 1px #1018282e inset,
+      0px -2px 0px 0px #1018280d inset, 0px 1px 2px 0px #1018280d;
+  }
   }
 
   &.button-rounded {

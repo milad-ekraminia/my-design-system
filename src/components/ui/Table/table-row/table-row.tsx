@@ -20,7 +20,7 @@ interface ITableRowProps<T>
   selectedItem?: number;
   setRadioSelect?: (id: number) => void;
   handleContextMenu?: (
-    event: React.MouseEvent<HTMLDivElement>, // Accepts both row and div elements
+    event: React.MouseEvent<HTMLDivElement>,
     rowId?: number
   ) => void;
 }
@@ -38,9 +38,7 @@ const TableRowMemo = <T,>({
   selectedItem,
   handleContextMenu,
 }: ITableRowProps<T>) => {
-  // Use react‑table's expansion state.
   const isExpanded = row.getIsExpanded();
-  // Ref to the parent row element for re-measuring.
   const rowRef = useRef<HTMLTableRowElement>(null);
 
   useEffect(() => {
@@ -49,7 +47,6 @@ const TableRowMemo = <T,>({
     }
   }, [isExpanded, rowVirtualizer]);
 
-  // Utility: set title if content overflows.
   const isOverflowing = (element: HTMLElement | null) =>
     element ? element.scrollWidth > element.clientWidth : false;
   const spanRefs = useRef<(HTMLDivElement | HTMLButtonElement | null)[]>([]);
@@ -65,84 +62,77 @@ const TableRowMemo = <T,>({
   }, [rowIndex]);
 
   const isChecked = selectedRows.includes(Number(row?.original?.id));
-  // Check if the row has children defined.
   const hasChildren =
     Array.isArray(row.original.children) && row.original.children.length > 0;
 
   return (
-    <>
-      {/* Parent Row */}
-      <tr
-        ref={rowRef}
-        data-index={rowIndex}
-        className={`table-row ${isExpanded ? "expanded" : ""}`}
-        id={`row${rowIndex}`}
-        style={{
-          transform: `translateY(${virtualRow.start}px)`,
-        }}
-        onContextMenu={(event) =>
-          handleContextMenu?.(event, Number(row?.original?.id))
-        } // Pass row id on right-click
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            handleContextMenu?.(
-              event as unknown as React.MouseEvent<HTMLDivElement>,
-              Number(row?.original?.id)
-            );
-          }
-        }} // Keyboard support
-        tabIndex={0} // Makes row focusable
-        role="row" // Improves accessibility
-      >
-        <td className="table-row__container">
-          {/* Expand/collapse icon for rows with children */}
-
-          {/* Render each cell in the parent row */}
-          {row.getVisibleCells().map((cell, cellIndex) => (
-            <div
-              key={cell.id}
-              style={{ width: cell.column.getSize() }}
-              ref={(el) => {
-                spanRefs.current[cellIndex] = el;
-              }}
-              className="table-row__container-cell"
-            >
-              {hasCheckbox && cellIndex === 0 ? (
-                <Checkbox
-                  checked={isChecked}
-                  onChange={() => {
-                    if (selectRowsHandler) {
-                      selectRowsHandler(Number(row?.original?.id));
-                    }
-                  }}
-                />
-              ) : null}
-              {hasChildren && cellIndex === 0 ? (
-                <button
-                  className="expand-icon"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    row.getToggleExpandedHandler()?.(e);
-                  }}
-                >
-                  {isExpanded ? <ChevronDownSvg /> : <ChevronRightSvg />}
-                </button>
-              ) : null}
-              {hasRadio && cellIndex === 0 ? (
-                <input
-                  type="radio"
-                  checked={selectedItem === row?.original?.id}
-                  onChange={() => {
-                    setRadioSelect(row?.original?.id);
-                  }}
-                />
-              ) : null}
-              {flexRender(cell.column.columnDef.cell, cell.getContext())}
-            </div>
-          ))}
-        </td>
-      </tr>
-    </>
+    <tr
+      ref={rowRef}
+      data-index={rowIndex}
+      className={`table-row ${isExpanded ? "expanded" : ""}`}
+      id={`row${rowIndex}`}
+      style={{
+        transform: `translateY(${virtualRow.start}px)`,
+      }}
+      onContextMenu={(event) =>
+        handleContextMenu?.(event, Number(row?.original?.id))
+      }
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          handleContextMenu?.(
+            event as unknown as React.MouseEvent<HTMLDivElement>,
+            Number(row?.original?.id)
+          );
+        }
+      }}
+      tabIndex={0}
+      role="row"
+    >
+      <td className="table-row__container">
+        {row.getVisibleCells().map((cell, cellIndex) => (
+          <div
+            key={cell.id}
+            style={{ width: cell.column.getSize() }}
+            ref={(el) => {
+              spanRefs.current[cellIndex] = el;
+            }}
+            className="table-row__container-cell"
+          >
+            {hasCheckbox && cellIndex === 0 ? (
+              <Checkbox
+                checked={isChecked}
+                onChange={() => {
+                  if (selectRowsHandler) {
+                    selectRowsHandler(Number(row?.original?.id));
+                  }
+                }}
+              />
+            ) : null}
+            {hasChildren && cellIndex === 0 ? (
+              <button
+                className="expand-icon"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  row.getToggleExpandedHandler()?.(e);
+                }}
+              >
+                {isExpanded ? <ChevronDownSvg /> : <ChevronRightSvg />}
+              </button>
+            ) : null}
+            {hasRadio && cellIndex === 0 ? (
+              <input
+                type="radio"
+                checked={selectedItem === row?.original?.id}
+                onChange={() => {
+                  setRadioSelect(row?.original?.id);
+                }}
+              />
+            ) : null}
+            {flexRender(cell.column.columnDef.cell, cell.getContext())}
+          </div>
+        ))}
+      </td>
+    </tr>
   );
 };
 

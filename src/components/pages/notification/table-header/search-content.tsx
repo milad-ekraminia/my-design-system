@@ -1,39 +1,48 @@
-import { useState } from "react";
 import { DotsGridSvg } from "@/assets/icons/dots-grid-svg";
 import { SearchSvg } from "@/assets/icons/search-svg";
 import { Input } from "@/components/ui/input/Input";
 import { notificationColumns } from "@/helpers/data/notification";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
+interface SearchContentProps {
+  setSelectedColumnKeys: React.Dispatch<React.SetStateAction<string[]>>;
+  selectedColumnKeys: string[];
+}
+const SearchContent = ({
+  setSelectedColumnKeys,
+  selectedColumnKeys,
+}: SearchContentProps) => {
+  // // Store selected column keys (initially all are selected)
+  // const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
+  //   outageColumns.map((col) => col.accessorKey)
+  // );
 
-const SearchContent = () => {
-  const [selectedRows, setSelectedRows] = useState<string[]>([
-    ...notificationColumns.map((row) => row.accessorKey),
-  ]);
-
-  const selectRowsHandler = (accessorKey: string, isAll = false) => {
+  // Toggle selection of a column (or all columns)
+  const toggleColumn = (accessorKey: string, isAll = false) => {
     if (isAll) {
-      if (selectedRows.length === notificationColumns.length) {
-        deselectAllRows();
+      if (selectedColumnKeys.length === notificationColumns.length) {
+        // If all are selected, deselect all
+        setSelectedColumnKeys([]);
       } else {
-        selectAllRows();
+        // Otherwise, select all columns
+        setSelectedColumnKeys(
+          notificationColumns.map((col) => col.accessorKey)
+        );
       }
     } else {
-      if (selectedRows.includes(accessorKey)) {
-        setSelectedRows(selectedRows.filter((rowId) => rowId !== accessorKey));
+      if (selectedColumnKeys.includes(accessorKey)) {
+        setSelectedColumnKeys(
+          selectedColumnKeys.filter((key) => key !== accessorKey)
+        );
       } else {
-        setSelectedRows([...selectedRows, accessorKey]);
+        setSelectedColumnKeys([...selectedColumnKeys, accessorKey]);
       }
     }
   };
-  const selectAllRows = () => {
-    setSelectedRows(notificationColumns.map((row) => row.accessorKey));
-  };
-  const deselectAllRows = () => {
-    setSelectedRows([]);
-  };
+
+  // Determine overall status for the "Select All" checkbox
   const checkStatus = () => {
     const total = notificationColumns.length;
-    const activeCount = selectedRows.length;
+    const activeCount = selectedColumnKeys.length;
 
     if (activeCount === total) return "active";
     if (activeCount === 0) return "deactive";
@@ -47,7 +56,7 @@ const SearchContent = () => {
         {/* Select All Checkbox */}
         <div className="export__list-item">
           <Checkbox
-            onChange={() => selectRowsHandler("all", true)}
+            onChange={() => toggleColumn("all", true)}
             checked={checkStatus() == "active" || checkStatus() == "semi"}
             status={checkStatus()}
           />
@@ -60,9 +69,9 @@ const SearchContent = () => {
             <DotsGridSvg />
             <Checkbox
               onChange={() => {
-                selectRowsHandler(item.accessorKey);
+                toggleColumn(item.accessorKey);
               }}
-              checked={selectedRows.includes(item.accessorKey)}
+              checked={selectedColumnKeys.includes(item.accessorKey)}
             />
             <span>{item.header}</span>
           </div>

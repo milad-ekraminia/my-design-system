@@ -7,7 +7,7 @@ const AffectedInstallationSummary = () => {
   return (
     <StepperDataWrapper title="Etkilenen Tesisatlar Özetleri">
       <Table
-        data={data.data}
+        data={data.data?.[0] ?? []}
         columns={data?.columns?.[0] ?? []}
         isLoading={false}
         renderLoading={() => <div>Loading...</div>}

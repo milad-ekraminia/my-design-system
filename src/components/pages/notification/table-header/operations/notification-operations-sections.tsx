@@ -5,8 +5,9 @@ import { DrawerTable } from "./drawer-table";
 import DetailsDrawer from "./details-drawer";
 import ForwardNotification from "./forward-notification-drawer";
 import {
-  outageOperationColumns,
-  outageOperationData,
+  outageColumns,
+  outageData,
+
 } from "@/helpers/data/outage";
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -74,8 +75,8 @@ const NotificationOperationsSections = ({
           setTableDrawer(false);
         }}
         isOpen={tableDrawer}
-        data={outageOperationData}
-        columns={outageOperationColumns}
+        data={outageData}
+        columns={outageColumns}
         drawerValues={drawerValues}
       />
       <DetailsDrawer

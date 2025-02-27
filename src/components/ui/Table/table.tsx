@@ -38,8 +38,8 @@ const Table = <T,>({
     columns: columns as ColumnDef<T>[],
     getCoreRowModel: getCoreRowModel(),
     getExpandedRowModel: getExpandedRowModel(),
-    getSubRows: (row) => row.children, 
-    getRowCanExpand: (row) => !!row.original.children,
+    getSubRows: (row) => row?.children,
+    getRowCanExpand: (row) => !!row.original?.children,
     state: {
       expanded: expanded,
     },
@@ -78,10 +78,7 @@ const Table = <T,>({
       ])}
     >
       {headerChildren}
-      <div
-        ref={tableContainerRef}
-        className={`table-container`}
-      >
+      <div ref={tableContainerRef} className={`table-container`}>
         <table className="table-x">
           <TableHeader
             headerGroups={table.getHeaderGroups()}

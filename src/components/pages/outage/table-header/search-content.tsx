@@ -36,7 +36,6 @@ const SortableItem: React.FC<{ id: string; children: React.ReactNode }> = ({
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
-    marginBottom: "8px",
   };
   return (
     <div ref={setNodeRef} style={style} {...attributes} {...listeners}>

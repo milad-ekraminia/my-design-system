@@ -16,7 +16,7 @@ const NotificationDetails = () => {
         />
       </div>
       <Table
-        data={data.data}
+        data={data.data?.[activeTab === "VerifiedNotifications" ? 0 : 1] ?? []}
         columns={
           data?.columns?.[activeTab === "VerifiedNotifications" ? 0 : 1] ?? []
         }

@@ -17,7 +17,7 @@ const ReportsEffects = () => {
         />
       </div>
       <Table
-        data={data.data}
+        data={data.data?.[0] ?? []}
         columns={data?.columns?.[0] ?? []}
         isLoading={false}
         renderLoading={() => <div>Loading...</div>}

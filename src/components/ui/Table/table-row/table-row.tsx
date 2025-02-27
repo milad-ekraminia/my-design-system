@@ -64,7 +64,13 @@ const TableRowMemo = <T,>({
   const isChecked = selectedRows.includes(Number(row?.original?.id));
   const hasChildren =
     Array.isArray(row.original.children) && row.original.children.length > 0;
+  const isParentRow =
+    Array.isArray(row.original.children) && row.original.children.length > 0;
 
+  const isChildRow = row.depth > 0; // Depth 0 = standalone or parent
+  const isStandalone = !hasChildren && !isChildRow;
+
+  console.log("original", isParentRow);
   return (
     <tr
       ref={rowRef}
@@ -73,6 +79,7 @@ const TableRowMemo = <T,>({
       id={`row${rowIndex}`}
       style={{
         transform: `translateY(${virtualRow.start}px)`,
+        // Indent child rows
       }}
       onContextMenu={(event) =>
         handleContextMenu?.(event, Number(row?.original?.id))
@@ -92,7 +99,13 @@ const TableRowMemo = <T,>({
         {row.getVisibleCells().map((cell, cellIndex) => (
           <div
             key={cell.id}
-            style={{ width: cell.column.getSize() }}
+            style={{
+              width: cell.column.getSize(),
+              paddingLeft:
+                (isParentRow && cellIndex === 0) || isStandalone
+                  ? "0px"
+                  : "20px",
+            }}
             ref={(el) => {
               spanRefs.current[cellIndex] = el;
             }}

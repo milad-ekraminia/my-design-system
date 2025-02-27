@@ -5,266 +5,418 @@ import DateInput from "@/components/ui/input/date-input/date-input";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { getTodayDate } from "../get-today-date";
+import { TextArea } from "@/components/ui/input/textarea/textarea";
 
 const todayDate = getTodayDate();
-
 export const outageData = [
   {
     id: 1,
-    outageNumber: "56525583",
-    status: "Açık ",
-    outageStartTime: "2024-10-22 14:00",
-    estimatedOutageEndTime: "2024-10-22 18:00",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-    faultType: "Otomatik",
-    installationNo: "5678901234",
+    OutageId: 101,
+    WfmId: 202,
+    CrmStatus: "Open",
+    StartDateTime: "2023-10-01T08:00:00",
+    EndDateTime: "2023-10-01T12:00:00",
+    OutageDurationSeconds: 14400,
+    City: "Istanbul",
+    District: "Kadikoy",
+    Neighborhood: "Moda",
+    Street: "Bağdat Caddesi",
+    Description: "Planned maintenance outage",
+    OutageStatusTypeId: 1,
+    OutageComplaintTypeId: 2,
+    PlannedReasonTypeId: 3,
+    PlannedStartDateTime: "2023-10-01T07:30:00",
+    PlannedEndDateTime: "2023-10-01T12:30:00",
+    OutageTypeId: 4,
+    CbsId: "CBS101",
+    CreationDateTime: "2023-09-25T09:00:00",
+    UpdateDateTime: "2023-09-30T10:00:00",
+    AffectedCustomerCount: 150,
+    SourceCode: "SC101",
+    StationName: "Station A",
+    GisName: "GIS-001",
+    Step: "Step 1",
+    Username: "userA",
+    ReasonCode: "R001",
+    CauseCode: "C001",
+    OmpId: "OMP101",
   },
   {
     id: 2,
-    outageNumber: "56525583",
-    status: "Açık ",
-    outageStartTime: "2024-10-22 14:00",
-    estimatedOutageEndTime: "2024-10-22 18:00",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-    faultType: "Otomatik",
-    installationNo: "5678901234",
+    OutageId: 102,
+    WfmId: 203,
+    CrmStatus: "Closed",
+    StartDateTime: "2023-10-02T09:00:00",
+    EndDateTime: "2023-10-02T11:00:00",
+    OutageDurationSeconds: 7200,
+    City: "Ankara",
+    District: "Cankaya",
+    Neighborhood: "Kizilay",
+    Street: "Atatürk Bulvarı",
+    Description: "Unexpected outage due to technical issues",
+    OutageStatusTypeId: 2,
+    OutageComplaintTypeId: 3,
+    PlannedReasonTypeId: 4,
+    PlannedStartDateTime: "2023-10-02T08:30:00",
+    PlannedEndDateTime: "2023-10-02T11:30:00",
+    OutageTypeId: 5,
+    CbsId: "CBS102",
+    CreationDateTime: "2023-09-26T10:00:00",
+    UpdateDateTime: "2023-10-01T11:00:00",
+    AffectedCustomerCount: 200,
+    SourceCode: "SC102",
+    StationName: "Station B",
+    GisName: "GIS-002",
+    Step: "Step 2",
+    Username: "userB",
+    ReasonCode: "R002",
+    CauseCode: "C002",
+    OmpId: "OMP102",
   },
   {
     id: 3,
-    outageNumber: "56525583",
-    status: "Açık ",
-    outageStartTime: "2024-10-22 14:00",
-    estimatedOutageEndTime: "2024-10-22 18:00",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-    faultType: "Otomatik",
-    installationNo: "5678901234",
+    OutageId: 103,
+    WfmId: 203,
+    CrmStatus: "Closed",
+    StartDateTime: "2023-10-02T09:00:00",
+    EndDateTime: "2023-10-02T11:00:00",
+    OutageDurationSeconds: 7200,
+    City: "Ankara",
+    District: "Cankaya",
+    Neighborhood: "Kizilay",
+    Street: "Atatürk Bulvarı",
+    Description: "Unexpected outage due to technical issues",
+    OutageStatusTypeId: 2,
+    OutageComplaintTypeId: 3,
+    PlannedReasonTypeId: 4,
+    PlannedStartDateTime: "2023-10-02T08:30:00",
+    PlannedEndDateTime: "2023-10-02T11:30:00",
+    OutageTypeId: 5,
+    CbsId: "CBS102",
+    CreationDateTime: "2023-09-26T10:00:00",
+    UpdateDateTime: "2023-10-01T11:00:00",
+    AffectedCustomerCount: 200,
+    SourceCode: "SC102",
+    StationName: "Station B",
+    GisName: "GIS-002",
+    Step: "Step 2",
+    Username: "userB",
+    ReasonCode: "R002",
+    CauseCode: "C002",
+    OmpId: "OMP102",
   },
   {
     id: 4,
-    outageNumber: "56525583",
-    status: "Açık ",
-    outageStartTime: "2024-10-22 14:00",
-    estimatedOutageEndTime: "2024-10-22 18:00",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-    faultType: "Otomatik",
-    installationNo: "5678901234",
+    OutageId: 104,
+    WfmId: 203,
+    CrmStatus: "Closed",
+    StartDateTime: "2023-10-02T09:00:00",
+    EndDateTime: "2023-10-02T11:00:00",
+    OutageDurationSeconds: 7200,
+    City: "Ankara",
+    District: "Cankaya",
+    Neighborhood: "Kizilay",
+    Street: "Atatürk Bulvarı",
+    Description: "Unexpected outage due to technical issues",
+    OutageStatusTypeId: 2,
+    OutageComplaintTypeId: 3,
+    PlannedReasonTypeId: 4,
+    PlannedStartDateTime: "2023-10-02T08:30:00",
+    PlannedEndDateTime: "2023-10-02T11:30:00",
+    OutageTypeId: 5,
+    CbsId: "CBS102",
+    CreationDateTime: "2023-09-26T10:00:00",
+    UpdateDateTime: "2023-10-01T11:00:00",
+    AffectedCustomerCount: 200,
+    SourceCode: "SC102",
+    StationName: "Station B",
+    GisName: "GIS-002",
+    Step: "Step 2",
+    Username: "userB",
+    ReasonCode: "R002",
+    CauseCode: "C002",
+    OmpId: "OMP102",
   },
   {
     id: 5,
-    outageNumber: "56525583",
-    status: "Açık ",
-    outageStartTime: "2024-10-22 14:00",
-    estimatedOutageEndTime: "2024-10-22 18:00",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-    faultType: "Otomatik",
-    installationNo: "5678901234",
+    OutageId: 105,
+    WfmId: 203,
+    CrmStatus: "Closed",
+    StartDateTime: "2023-10-02T09:00:00",
+    EndDateTime: "2023-10-02T11:00:00",
+    OutageDurationSeconds: 7200,
+    City: "Ankara",
+    District: "Cankaya",
+    Neighborhood: "Kizilay",
+    Street: "Atatürk Bulvarı",
+    Description: "Unexpected outage due to technical issues",
+    OutageStatusTypeId: 2,
+    OutageComplaintTypeId: 3,
+    PlannedReasonTypeId: 4,
+    PlannedStartDateTime: "2023-10-02T08:30:00",
+    PlannedEndDateTime: "2023-10-02T11:30:00",
+    OutageTypeId: 5,
+    CbsId: "CBS102",
+    CreationDateTime: "2023-09-26T10:00:00",
+    UpdateDateTime: "2023-10-01T11:00:00",
+    AffectedCustomerCount: 200,
+    SourceCode: "SC102",
+    StationName: "Station B",
+    GisName: "GIS-002",
+    Step: "Step 2",
+    Username: "userB",
+    ReasonCode: "R002",
+    CauseCode: "C002",
+    OmpId: "OMP102",
   },
   {
     id: 6,
-    outageNumber: "56525583",
-    status: "Açık ",
-    outageStartTime: "2024-10-22 14:00",
-    estimatedOutageEndTime: "2024-10-22 18:00",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-    faultType: "Otomatik",
-    installationNo: "5678901234",
+    OutageId: 106,
+    WfmId: 203,
+    CrmStatus: "Closed",
+    StartDateTime: "2023-10-02T09:00:00",
+    EndDateTime: "2023-10-02T11:00:00",
+    OutageDurationSeconds: 7200,
+    City: "Ankara",
+    District: "Cankaya",
+    Neighborhood: "Kizilay",
+    Street: "Atatürk Bulvarı",
+    Description: "Unexpected outage due to technical issues",
+    OutageStatusTypeId: 2,
+    OutageComplaintTypeId: 3,
+    PlannedReasonTypeId: 4,
+    PlannedStartDateTime: "2023-10-02T08:30:00",
+    PlannedEndDateTime: "2023-10-02T11:30:00",
+    OutageTypeId: 5,
+    CbsId: "CBS102",
+    CreationDateTime: "2023-09-26T10:00:00",
+    UpdateDateTime: "2023-10-01T11:00:00",
+    AffectedCustomerCount: 200,
+    SourceCode: "SC102",
+    StationName: "Station B",
+    GisName: "GIS-002",
+    Step: "Step 2",
+    Username: "userB",
+    ReasonCode: "R002",
+    CauseCode: "C002",
+    OmpId: "OMP102",
   },
   {
     id: 7,
-    outageNumber: "56525583",
-    status: "Açık ",
-    outageStartTime: "2024-10-22 14:00",
-    estimatedOutageEndTime: "2024-10-22 18:00",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-    faultType: "Otomatik",
-    installationNo: "5678901234",
+    OutageId: 107,
+    WfmId: 203,
+    CrmStatus: "Closed",
+    StartDateTime: "2023-10-02T09:00:00",
+    EndDateTime: "2023-10-02T11:00:00",
+    OutageDurationSeconds: 7200,
+    City: "Ankara",
+    District: "Cankaya",
+    Neighborhood: "Kizilay",
+    Street: "Atatürk Bulvarı",
+    Description: "Unexpected outage due to technical issues",
+    OutageStatusTypeId: 2,
+    OutageComplaintTypeId: 3,
+    PlannedReasonTypeId: 4,
+    PlannedStartDateTime: "2023-10-02T08:30:00",
+    PlannedEndDateTime: "2023-10-02T11:30:00",
+    OutageTypeId: 5,
+    CbsId: "CBS102",
+    CreationDateTime: "2023-09-26T10:00:00",
+    UpdateDateTime: "2023-10-01T11:00:00",
+    AffectedCustomerCount: 200,
+    SourceCode: "SC102",
+    StationName: "Station B",
+    GisName: "GIS-002",
+    Step: "Step 2",
+    Username: "userB",
+    ReasonCode: "R002",
+    CauseCode: "C002",
+    OmpId: "OMP102",
   },
   {
     id: 8,
-    outageNumber: "56525583",
-    status: "Açık ",
-    outageStartTime: "2024-10-22 14:00",
-    estimatedOutageEndTime: "2024-10-22 18:00",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-    faultType: "Otomatik",
-    installationNo: "5678901234",
+    OutageId: 108,
+    WfmId: 203,
+    CrmStatus: "Closed",
+    StartDateTime: "2023-10-02T09:00:00",
+    EndDateTime: "2023-10-02T11:00:00",
+    OutageDurationSeconds: 7200,
+    City: "Ankara",
+    District: "Cankaya",
+    Neighborhood: "Kizilay",
+    Street: "Atatürk Bulvarı",
+    Description: "Unexpected outage due to technical issues",
+    OutageStatusTypeId: 2,
+    OutageComplaintTypeId: 3,
+    PlannedReasonTypeId: 4,
+    PlannedStartDateTime: "2023-10-02T08:30:00",
+    PlannedEndDateTime: "2023-10-02T11:30:00",
+    OutageTypeId: 5,
+    CbsId: "CBS102",
+    CreationDateTime: "2023-09-26T10:00:00",
+    UpdateDateTime: "2023-10-01T11:00:00",
+    AffectedCustomerCount: 200,
+    SourceCode: "SC102",
+    StationName: "Station B",
+    GisName: "GIS-002",
+    Step: "Step 2",
+    Username: "userB",
+    ReasonCode: "R002",
+    CauseCode: "C002",
+    OmpId: "OMP102",
+  },
+  {
+    id: 9,
+    OutageId: 109,
+    WfmId: 203,
+    CrmStatus: "Closed",
+    StartDateTime: "2023-10-02T09:00:00",
+    EndDateTime: "2023-10-02T11:00:00",
+    OutageDurationSeconds: 7200,
+    City: "Ankara",
+    District: "Cankaya",
+    Neighborhood: "Kizilay",
+    Street: "Atatürk Bulvarı",
+    Description: "Unexpected outage due to technical issues",
+    OutageStatusTypeId: 2,
+    OutageComplaintTypeId: 3,
+    PlannedReasonTypeId: 4,
+    PlannedStartDateTime: "2023-10-02T08:30:00",
+    PlannedEndDateTime: "2023-10-02T11:30:00",
+    OutageTypeId: 5,
+    CbsId: "CBS102",
+    CreationDateTime: "2023-09-26T10:00:00",
+    UpdateDateTime: "2023-10-01T11:00:00",
+    AffectedCustomerCount: 200,
+    SourceCode: "SC102",
+    StationName: "Station B",
+    GisName: "GIS-002",
+    Step: "Step 2",
+    Username: "userB",
+    ReasonCode: "R002",
+    CauseCode: "C002",
+    OmpId: "OMP102",
+  },
+  {
+    id: 10,
+    OutageId: 110,
+    WfmId: 203,
+    CrmStatus: "Closed",
+    StartDateTime: "2023-10-02T09:00:00",
+    EndDateTime: "2023-10-02T11:00:00",
+    OutageDurationSeconds: 7200,
+    City: "Ankara",
+    District: "Cankaya",
+    Neighborhood: "Kizilay",
+    Street: "Atatürk Bulvarı",
+    Description: "Unexpected outage due to technical issues",
+    OutageStatusTypeId: 2,
+    OutageComplaintTypeId: 3,
+    PlannedReasonTypeId: 4,
+    PlannedStartDateTime: "2023-10-02T08:30:00",
+    PlannedEndDateTime: "2023-10-02T11:30:00",
+    OutageTypeId: 5,
+    CbsId: "CBS102",
+    CreationDateTime: "2023-09-26T10:00:00",
+    UpdateDateTime: "2023-10-01T11:00:00",
+    AffectedCustomerCount: 200,
+    SourceCode: "SC102",
+    StationName: "Station B",
+    GisName: "GIS-002",
+    Step: "Step 2",
+    Username: "userB",
+    ReasonCode: "R002",
+    CauseCode: "C002",
+    OmpId: "OMP102",
+  },
+];
+const crmStatusSelectOptions = [
+  {
+    displayName: "",
+    value: 1,
+    id: 1,
+  },
+];
+const citySelectOptions = [
+  {
+    displayName: "",
+    value: 1,
+    id: 1,
+  },
+];
+const districtSelectOptions = [
+  {
+    displayName: "",
+    value: 1,
+    id: 1,
+  },
+];
+const outageStatusTypeIdSelectOptions = [
+  {
+    displayName: "",
+    value: 1,
+    id: 1,
+  },
+];
+const outageComplaintTypeIdSelectOptions = [
+  {
+    displayName: "",
+    value: 1,
+    id: 1,
+  },
+];
+const plannedReasonTypeIdSelectOptions = [
+  {
+    displayName: "",
+    value: 1,
+    id: 1,
+  },
+];
+const sourceCodeSelectOptions = [
+  {
+    displayName: "",
+    value: 1,
+    id: 1,
+  },
+];
+const outageTypeIdSelectOptions = [
+  {
+    displayName: "",
+    value: 1,
+    id: 1,
+  },
+];
+const stationNameSelectOptions = [
+  {
+    displayName: "",
+    value: 1,
+    id: 1,
+  },
+];
+const reasonCodeSelectOptions = [
+  {
+    displayName: "",
+    value: 1,
+    id: 1,
+  },
+];
+const causeCodeSelectOptions = [
+  {
+    displayName: "",
+    value: 1,
+    id: 1,
   },
 ];
 
-const outageNumberSelectOptions = [
-  {
-    displayName: "Eşittir",
-    value: 1,
-    id: 1,
-  },
-  {
-    displayName: "Eşit Değildir",
-    value: 2,
-    id: 2,
-  },
-  {
-    displayName: "Büyük veya Eşittir",
-    value: 3,
-    id: 3,
-  },
-  {
-    displayName: "Daha Küçük",
-    value: 4,
-    id: 4,
-  },
-  {
-    displayName: "Küçük veya Eşittir",
-    value: 5,
-    id: 5,
-  },
-  {
-    displayName: "Boş",
-    value: 6,
-    id: 6,
-  },
-  {
-    displayName: "Dolu",
-    value: 7,
-    id: 7,
-  },
-];
-const statusSelectOptions = [
-  {
-    displayName: "Açık",
-    value: 1,
-    id: 1,
-  },
-  {
-    displayName: "Kapalı",
-    value: 2,
-    id: 2,
-  },
-];
-const outageStartTimeSelectOptions = [
-  {
-    displayName: "Eşittir",
-    value: 1,
-    id: 1,
-  },
-  {
-    displayName: "Önce",
-    value: 2,
-    id: 2,
-  },
-  {
-    displayName: "Sonra",
-    value: 3,
-    id: 3,
-  },
-];
-const provinceSelectOptions = [
-  {
-    displayName: "Eşittir",
-    value: 1,
-    id: 1,
-  },
-  {
-    displayName: "İçerir",
-    value: 2,
-    id: 2,
-  },
-  {
-    displayName: "İçermez",
-    value: 3,
-    id: 3,
-  },
-  {
-    displayName: "İle Başlar",
-    value: 4,
-    id: 4,
-  },
-  {
-    displayName: "İle Başlamaz",
-    value: 5,
-    id: 5,
-  },
-  {
-    displayName: "İle Biter",
-    value: 6,
-    id: 6,
-  },
-  {
-    displayName: "İle Bitmez",
-    value: 7,
-    id: 7,
-  },
-  {
-    displayName: "Boş",
-    value: 8,
-    id: 8,
-  },
-  {
-    displayName: "Dolu",
-    value: 9,
-    id: 9,
-  },
-];
-const faultTypeSelectOptions = [
-  {
-    displayName: "İçerir",
-    value: 1,
-    id: 1,
-  },
-  {
-    displayName: "Elektrik Kesintisi",
-    value: 2,
-    id: 2,
-  },
-  {
-    displayName: "Kablo Arızası",
-    value: 3,
-    id: 3,
-  },
-  {
-    displayName: "Otomatik",
-    value: 4,
-    id: 4,
-  },
-];
 export const outageColumns = [
   {
-    header: "Kesinti Numarası",
-    accessorKey: "outageNumber",
+    header: "Kesinti ID",
+    accessorKey: "OutageId", // (Input)
     flex: "unset",
     size: 200,
-    sortType: "numeric", // Sort behavior
+    sortType: "numeric",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={outageNumberSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
         <Input
           placeholder="Değeri Gir"
           onChange={(e) => onFilterChange(e.target.value)}
@@ -273,15 +425,29 @@ export const outageColumns = [
     ),
   },
   {
-    header: "Durum Statü",
-    accessorKey: "status",
+    header: "Wfm Dış ID",
+    accessorKey: "WfmId", // (Input)
+    flex: "unset",
+    size: 200,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <Input
+          placeholder="Değeri Gir"
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
+  },
+  {
+    header: "CRM Durumu",
+    accessorKey: "CrmStatus", // (Dropdown)
     flex: "unset",
     size: 150,
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
           placeholder="Eşittir"
-          options={statusSelectOptions}
+          options={crmStatusSelectOptions}
           setValue={(value: number) => onFilterChange(value)}
         />
         <div className="second-element"></div>
@@ -289,18 +455,12 @@ export const outageColumns = [
     ),
   },
   {
-    header: "Kesinti Başlangıç Zamanı",
-    accessorKey: "outageStartTime",
+    header: "Başlangıç Tarihi",
+    accessorKey: "StartDateTime", // (Datepicker)
     flex: "unset",
     size: 250,
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={outageStartTimeSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
         <DateInput
           value={todayDate}
           onChange={(e) => onFilterChange(e.target.value)}
@@ -309,18 +469,12 @@ export const outageColumns = [
     ),
   },
   {
-    header: "Tahmini Kesinti Bitiş Zamanı",
-    accessorKey: "estimatedOutageEndTime",
+    header: "Bitiş Tarihi",
+    accessorKey: "EndDateTime", // (Datepicker)
     flex: "unset",
     size: 250,
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={outageStartTimeSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
         <DateInput
           value={todayDate}
           onChange={(e) => onFilterChange(e.target.value)}
@@ -329,36 +483,59 @@ export const outageColumns = [
     ),
   },
   {
-    header: "İl",
-    accessorKey: "province",
+    header: "Kesinti Süresi (S)",
+    accessorKey: "OutageDurationSeconds", // (Input)
     flex: "unset",
+    size: 150,
+    sortType: "numeric",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={provinceSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
         <Input
           placeholder="Değeri Gir"
           onChange={(e) => onFilterChange(e.target.value)}
         />
+      </div>
+    ),
+  },
+  {
+    header: "Şehir",
+    accessorKey: "City", // (Dropdown)
+    flex: "unset",
+    size: 150,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={citySelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
       </div>
     ),
   },
   {
     header: "İlçe",
-    accessorKey: "district",
+    accessorKey: "District", // (Dropdown)
     flex: "unset",
+    size: 150,
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
           placeholder="Eşittir"
-          options={provinceSelectOptions}
+          options={districtSelectOptions}
           setValue={(value: number) => onFilterChange(value)}
         />
         <div className="second-element"></div>
+      </div>
+    ),
+  },
+  {
+    header: "Mahalle/Semt",
+    accessorKey: "Neighborhood", // (Input)
+    flex: "unset",
+    size: 150,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
         <Input
           placeholder="Değeri Gir"
           onChange={(e) => onFilterChange(e.target.value)}
@@ -367,17 +544,12 @@ export const outageColumns = [
     ),
   },
   {
-    header: "Mahalle",
-    accessorKey: "neighbourhood",
+    header: "Cadde/Sokak",
+    accessorKey: "Street", // (Input)
     flex: "unset",
+    size: 150,
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={provinceSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
         <Input
           placeholder="Değeri Gir"
           onChange={(e) => onFilterChange(e.target.value)}
@@ -386,17 +558,118 @@ export const outageColumns = [
     ),
   },
   {
-    header: "Sokak/Cadde",
-    accessorKey: "street",
+    header: "Açıklama",
+    accessorKey: "Description", // (Textarea)
     flex: "unset",
+    size: 550,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <TextArea
+          placeholder="Değeri Gir"
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
+  },
+  {
+    header: "Durum Kodu",
+    accessorKey: "OutageStatusTypeId", // (Dropdown)
+    flex: "unset",
+    size: 150,
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
           placeholder="Eşittir"
-          options={provinceSelectOptions}
+          options={outageStatusTypeIdSelectOptions}
           setValue={(value: number) => onFilterChange(value)}
         />
         <div className="second-element"></div>
+      </div>
+    ),
+  },
+  {
+    header: "Kesinti Şikayet Kodu",
+    accessorKey: "OutageComplaintTypeId", // (Dropdown)
+    flex: "unset",
+    size: 200,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={outageComplaintTypeIdSelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
+      </div>
+    ),
+  },
+  {
+    header: "Planlı Kesinti Neden Kodu",
+    accessorKey: "PlannedReasonTypeId", // (Dropdown)
+    flex: "unset",
+    size: 250,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={plannedReasonTypeIdSelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
+      </div>
+    ),
+  },
+  {
+    header: "Planlanan Başlangıç",
+    accessorKey: "PlannedStartDateTime", // (Datepicker)
+    flex: "unset",
+    size: 250,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <DateInput
+          value={todayDate}
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
+  },
+  {
+    header: "Planlanan Bitiş",
+    accessorKey: "PlannedEndDateTime", // (Datepicker)
+    flex: "unset",
+    size: 250,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <DateInput
+          value={todayDate}
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
+  },
+  {
+    header: "Kesinti Tipi",
+    accessorKey: "OutageTypeId", // (Dropdown)
+    flex: "unset",
+    size: 150,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={outageTypeIdSelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
+      </div>
+    ),
+  },
+  {
+    header: "CBS ID",
+    accessorKey: "CbsId", // (Input)
+    flex: "unset",
+    size: 200,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
         <Input
           placeholder="Değeri Gir"
           onChange={(e) => onFilterChange(e.target.value)}
@@ -405,14 +678,58 @@ export const outageColumns = [
     ),
   },
   {
-    header: "Arıza Tipi",
-    accessorKey: "faultType",
+    header: "Oluşturulma Tarihi",
+    accessorKey: "CreationDateTime", // (Datepicker)
     flex: "unset",
+    size: 250,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <DateInput
+          value={todayDate}
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
+  },
+  {
+    header: "Güncelleme Tarihi",
+    accessorKey: "UpdateDateTime", // (Datepicker)
+    flex: "unset",
+    size: 250,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <DateInput
+          value={todayDate}
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
+  },
+  {
+    header: "Etkilenen Müşteri Sayısı",
+    accessorKey: "AffectedCustomerCount", // (Input)
+    flex: "unset",
+    size: 200,
+    sortType: "numeric",
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <Input
+          placeholder="Değeri Gir"
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
+  },
+  {
+    header: "Kaynak Kodu",
+    accessorKey: "SourceCode", // (Dropdown)
+    flex: "unset",
+    size: 150,
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
           placeholder="Eşittir"
-          options={faultTypeSelectOptions}
+          options={sourceCodeSelectOptions}
           setValue={(value: number) => onFilterChange(value)}
         />
         <div className="second-element"></div>
@@ -420,20 +737,1050 @@ export const outageColumns = [
     ),
   },
   {
-    header: "Tesisat No",
-    accessorKey: "installationNo",
+    header: "İstasyon İsmi",
+    accessorKey: "StationName", // (Dropdown)
+    flex: "unset",
+    size: 150,
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
           placeholder="Eşittir"
-          options={provinceSelectOptions}
+          options={stationNameSelectOptions}
           setValue={(value: number) => onFilterChange(value)}
         />
         <div className="second-element"></div>
+      </div>
+    ),
+  },
+  {
+    header: "Kesinti Şebeke Unsuru GIS Adı",
+    accessorKey: "GisName", // (Input)
+    flex: "unset",
+    size: 250,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <Input
+          placeholder="Değeri Gir"
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
+  },
+  {
+    header: "Kademe",
+    accessorKey: "Step", // (Input)
+    flex: "unset",
+    size: 150,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <Input
+          placeholder="Değeri Gir"
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
+  },
+  {
+    header: "Kullanıcı Adı",
+    accessorKey: "Username", // (Input)
+    flex: "unset",
+    size: 150,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <Input
+          placeholder="Değeri Gir"
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
+  },
+  {
+    header: "Neden Kodu",
+    accessorKey: "ReasonCode", // (Dropdown)
+    flex: "unset",
+    size: 150,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={reasonCodeSelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
+      </div>
+    ),
+  },
+  {
+    header: "Sebep Kodu",
+    accessorKey: "CauseCode", // (Dropdown)
+    flex: "unset",
+    size: 150,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={causeCodeSelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
+      </div>
+    ),
+  },
+  {
+    header: "OMP ID",
+    accessorKey: "OmpId", // (Input)
+    flex: "unset",
+    size: 200,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <Input
+          placeholder="Değeri Gir"
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
       </div>
     ),
   },
 ];
+// export const outageData = [
+//   {
+//     id: 1,
+//     outageNumber: "56525583",
+//     status: "Açık ",
+//     outageStartTime: "2024-10-22 14:00",
+//     estimatedOutageEndTime: "2024-10-22 18:00",
+//     province: "Şırnak",
+//     district: "Uludere",
+//     neighbourhood: "Aktepe",
+//     street: "Sumbül Sk",
+//     faultType: "Otomatik",
+//     installationNo: "5678901234",
+//   },
+//   {
+//     id: 2,
+//     outageNumber: "56525583",
+//     status: "Açık ",
+//     outageStartTime: "2024-10-22 14:00",
+//     estimatedOutageEndTime: "2024-10-22 18:00",
+//     province: "Şırnak",
+//     district: "Uludere",
+//     neighbourhood: "Aktepe",
+//     street: "Sumbül Sk",
+//     faultType: "Otomatik",
+//     installationNo: "5678901234",
+//   },
+//   {
+//     id: 3,
+//     outageNumber: "56525583",
+//     status: "Açık ",
+//     outageStartTime: "2024-10-22 14:00",
+//     estimatedOutageEndTime: "2024-10-22 18:00",
+//     province: "Şırnak",
+//     district: "Uludere",
+//     neighbourhood: "Aktepe",
+//     street: "Sumbül Sk",
+//     faultType: "Otomatik",
+//     installationNo: "5678901234",
+//   },
+//   {
+//     id: 4,
+//     outageNumber: "56525583",
+//     status: "Açık ",
+//     outageStartTime: "2024-10-22 14:00",
+//     estimatedOutageEndTime: "2024-10-22 18:00",
+//     province: "Şırnak",
+//     district: "Uludere",
+//     neighbourhood: "Aktepe",
+//     street: "Sumbül Sk",
+//     faultType: "Otomatik",
+//     installationNo: "5678901234",
+//   },
+//   {
+//     id: 5,
+//     outageNumber: "56525583",
+//     status: "Açık ",
+//     outageStartTime: "2024-10-22 14:00",
+//     estimatedOutageEndTime: "2024-10-22 18:00",
+//     province: "Şırnak",
+//     district: "Uludere",
+//     neighbourhood: "Aktepe",
+//     street: "Sumbül Sk",
+//     faultType: "Otomatik",
+//     installationNo: "5678901234",
+//   },
+//   {
+//     id: 6,
+//     outageNumber: "56525583",
+//     status: "Açık ",
+//     outageStartTime: "2024-10-22 14:00",
+//     estimatedOutageEndTime: "2024-10-22 18:00",
+//     province: "Şırnak",
+//     district: "Uludere",
+//     neighbourhood: "Aktepe",
+//     street: "Sumbül Sk",
+//     faultType: "Otomatik",
+//     installationNo: "5678901234",
+//   },
+//   {
+//     id: 7,
+//     outageNumber: "56525583",
+//     status: "Açık ",
+//     outageStartTime: "2024-10-22 14:00",
+//     estimatedOutageEndTime: "2024-10-22 18:00",
+//     province: "Şırnak",
+//     district: "Uludere",
+//     neighbourhood: "Aktepe",
+//     street: "Sumbül Sk",
+//     faultType: "Otomatik",
+//     installationNo: "5678901234",
+//   },
+//   {
+//     id: 8,
+//     outageNumber: "56525583",
+//     status: "Açık ",
+//     outageStartTime: "2024-10-22 14:00",
+//     estimatedOutageEndTime: "2024-10-22 18:00",
+//     province: "Şırnak",
+//     district: "Uludere",
+//     neighbourhood: "Aktepe",
+//     street: "Sumbül Sk",
+//     faultType: "Otomatik",
+//     installationNo: "5678901234",
+//   },
+// ];
+
+// const outageNumberSelectOptions = [
+//   {
+//     displayName: "Eşittir",
+//     value: 1,
+//     id: 1,
+//   },
+//   {
+//     displayName: "Eşit Değildir",
+//     value: 2,
+//     id: 2,
+//   },
+//   {
+//     displayName: "Büyük veya Eşittir",
+//     value: 3,
+//     id: 3,
+//   },
+//   {
+//     displayName: "Daha Küçük",
+//     value: 4,
+//     id: 4,
+//   },
+//   {
+//     displayName: "Küçük veya Eşittir",
+//     value: 5,
+//     id: 5,
+//   },
+//   {
+//     displayName: "Boş",
+//     value: 6,
+//     id: 6,
+//   },
+//   {
+//     displayName: "Dolu",
+//     value: 7,
+//     id: 7,
+//   },
+// ];
+// const statusSelectOptions = [
+//   {
+//     displayName: "Açık",
+//     value: 1,
+//     id: 1,
+//   },
+//   {
+//     displayName: "Kapalı",
+//     value: 2,
+//     id: 2,
+//   },
+// ];
+// const outageStartTimeSelectOptions = [
+//   {
+//     displayName: "Eşittir",
+//     value: 1,
+//     id: 1,
+//   },
+//   {
+//     displayName: "Önce",
+//     value: 2,
+//     id: 2,
+//   },
+//   {
+//     displayName: "Sonra",
+//     value: 3,
+//     id: 3,
+//   },
+// ];
+// const provinceSelectOptions = [
+//   {
+//     displayName: "Eşittir",
+//     value: 1,
+//     id: 1,
+//   },
+//   {
+//     displayName: "İçerir",
+//     value: 2,
+//     id: 2,
+//   },
+//   {
+//     displayName: "İçermez",
+//     value: 3,
+//     id: 3,
+//   },
+//   {
+//     displayName: "İle Başlar",
+//     value: 4,
+//     id: 4,
+//   },
+//   {
+//     displayName: "İle Başlamaz",
+//     value: 5,
+//     id: 5,
+//   },
+//   {
+//     displayName: "İle Biter",
+//     value: 6,
+//     id: 6,
+//   },
+//   {
+//     displayName: "İle Bitmez",
+//     value: 7,
+//     id: 7,
+//   },
+//   {
+//     displayName: "Boş",
+//     value: 8,
+//     id: 8,
+//   },
+//   {
+//     displayName: "Dolu",
+//     value: 9,
+//     id: 9,
+//   },
+// ];
+// const faultTypeSelectOptions = [
+//   {
+//     displayName: "İçerir",
+//     value: 1,
+//     id: 1,
+//   },
+//   {
+//     displayName: "Elektrik Kesintisi",
+//     value: 2,
+//     id: 2,
+//   },
+//   {
+//     displayName: "Kablo Arızası",
+//     value: 3,
+//     id: 3,
+//   },
+//   {
+//     displayName: "Otomatik",
+//     value: 4,
+//     id: 4,
+//   },
+// ];
+
+// export const outageColumns = [
+//   {
+//     header: "Kesinti ID",
+//     accessorKey: "OutageId", // updated from "kesintiId"
+//     flex: "unset",
+//     size: 200,
+//     sortType: "numeric",
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={kesintiIdSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Wfm Dış ID",
+//     accessorKey: "WfmId", // updated from "wfmDisId"
+//     flex: "unset",
+//     size: 200,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={wfmDisIdSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "CRM Durumu",
+//     accessorKey: "CrmStatus", // updated from "crmDurumu"
+//     flex: "unset",
+//     size: 150,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={crmDurumuSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Başlangıç Tarihi",
+//     accessorKey: "StartDateTime", // updated from "baslangicTarihi"
+//     flex: "unset",
+//     size: 250,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={baslangicTarihiSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <DateInput
+//           value={todayDate}
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Bitiş Tarihi",
+//     accessorKey: "EndDateTime", // updated from "bitisTarihi"
+//     flex: "unset",
+//     size: 250,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={bitisTarihiSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <DateInput
+//           value={todayDate}
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Kesinti Süresi (S)",
+//     accessorKey: "OutageDurationSeconds", // updated from "kesintiSuresi"
+//     flex: "unset",
+//     size: 150,
+//     sortType: "numeric",
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={kesintiSuresiSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Şehir",
+//     accessorKey: "City", // updated from "sehir"
+//     flex: "unset",
+//     size: 150,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={sehirSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "İlçe",
+//     accessorKey: "District", // updated from "ilce"
+//     flex: "unset",
+//     size: 150,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={ilceSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Mahalle/Semt",
+//     accessorKey: "Neighborhood", // updated from "mahalleSemt"
+//     flex: "unset",
+//     size: 150,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={mahalleSemtSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Cadde/Sokak",
+//     accessorKey: "Street", // updated from "caddeSokak"
+//     flex: "unset",
+//     size: 150,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={caddeSokakSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Açıklama",
+//     accessorKey: "Description", // updated from "aciklama"
+//     flex: "unset",
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Durum Kodu",
+//     accessorKey: "OutageStatusTypeId", // updated from "durumKodu"
+//     flex: "unset",
+//     size: 150,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={durumKoduSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Kesinti Şikayet Kodu",
+//     accessorKey: "OutageComplaintTypeId", // updated from "kesintiSikayetKodu"
+//     flex: "unset",
+//     size: 150,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={kesintiSikayetKoduSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Planlı Kesinti Neden Kodu",
+//     accessorKey: "PlannedReasonTypeId", // updated from "planliKesintiNedenKodu"
+//     flex: "unset",
+//     size: 150,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={planliKesintiNedenKoduSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Planlanan Başlangıç",
+//     accessorKey: "PlannedStartDateTime", // updated from "planlananBaslangic"
+//     flex: "unset",
+//     size: 250,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={planlananBaslangicSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <DateInput
+//           value={todayDate}
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Planlanan Bitiş",
+//     accessorKey: "PlannedEndDateTime", // updated from "planlananBitis"
+//     flex: "unset",
+//     size: 250,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={planlananBitisSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <DateInput
+//           value={todayDate}
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Kesinti Tipi",
+//     accessorKey: "OutageTypeId", // updated from "kesintiTipi"
+//     flex: "unset",
+//     size: 150,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={kesintiTipiSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "CBS ID",
+//     accessorKey: "CbsId", // updated from "cbsId"
+//     flex: "unset",
+//     size: 200,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Oluşturulma Tarihi",
+//     accessorKey: "CreationDateTime", // updated from "olusturulmaTarihi"
+//     flex: "unset",
+//     size: 250,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={olusturulmaTarihiSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <DateInput
+//           value={todayDate}
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Güncelleme Tarihi",
+//     accessorKey: "UpdateDateTime", // updated from "guncellemeTarihi"
+//     flex: "unset",
+//     size: 250,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={guncellemeTarihiSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <DateInput
+//           value={todayDate}
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Etkilenen Müşteri Sayısı",
+//     accessorKey: "AffectedCustomerCount", // updated from "etkilenenMusteriSayisi"
+//     flex: "unset",
+//     size: 150,
+//     sortType: "numeric",
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={etkilenenMusteriSayisiSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Kaynak Kodu",
+//     accessorKey: "SourceCode", // updated from "kaynakKodu"
+//     flex: "unset",
+//     size: 150,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={kaynakKoduSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "İstasyon İsmi",
+//     accessorKey: "StationName", // updated from "istasyonIsmi"
+//     flex: "unset",
+//     size: 150,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Kesinti Şebeke Unsuru GIS Adı",
+//     accessorKey: "GisName", // updated from "kesintiSebekeUnsuruGisAdi"
+//     flex: "unset",
+//     size: 200,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Kademe",
+//     accessorKey: "Step", // updated from "kademe"
+//     flex: "unset",
+//     size: 150,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={kademeSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Kullanıcı Adı",
+//     accessorKey: "Username", // updated from "kullaniciAdi"
+//     flex: "unset",
+//     size: 150,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Neden Kodu",
+//     accessorKey: "ReasonCode", // updated from "nedenKodu"
+//     flex: "unset",
+//     size: 150,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={nedenKoduSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Sebep Kodu",
+//     accessorKey: "CauseCode", // updated from "sebepKodu"
+//     flex: "unset",
+//     size: 150,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={sebepKoduSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "OMP ID",
+//     accessorKey: "OmpId", // updated from "ompId"
+//     flex: "unset",
+//     size: 200,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+// ];
+
+// export const outageColumns = [
+//   {
+//     header: "Kesinti Numarası",
+//     accessorKey: "outageNumber",
+//     flex: "unset",
+//     size: 200,
+//     sortType: "numeric", // Sort behavior
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={outageNumberSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Durum Statü",
+//     accessorKey: "status",
+//     flex: "unset",
+//     size: 150,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={statusSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Kesinti Başlangıç Zamanı",
+//     accessorKey: "outageStartTime",
+//     flex: "unset",
+//     size: 250,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={outageStartTimeSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <DateInput
+//           value={todayDate}
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Tahmini Kesinti Bitiş Zamanı",
+//     accessorKey: "estimatedOutageEndTime",
+//     flex: "unset",
+//     size: 250,
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={outageStartTimeSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <DateInput
+//           value={todayDate}
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "İl",
+//     accessorKey: "province",
+//     flex: "unset",
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={provinceSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "İlçe",
+//     accessorKey: "district",
+//     flex: "unset",
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={provinceSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Mahalle",
+//     accessorKey: "neighbourhood",
+//     flex: "unset",
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={provinceSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Sokak/Cadde",
+//     accessorKey: "street",
+//     flex: "unset",
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={provinceSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//         <Input
+//           placeholder="Değeri Gir"
+//           onChange={(e) => onFilterChange(e.target.value)}
+//         />
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Arıza Tipi",
+//     accessorKey: "faultType",
+//     flex: "unset",
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={faultTypeSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//       </div>
+//     ),
+//   },
+//   {
+//     header: "Tesisat No",
+//     accessorKey: "installationNo",
+//     filterComponent: (onFilterChange: (value: string | number) => void) => (
+//       <div className="table-header-filter-content">
+//         <SelectInput
+//           placeholder="Eşittir"
+//           options={provinceSelectOptions}
+//           setValue={(value: number) => onFilterChange(value)}
+//         />
+//         <div className="second-element"></div>
+//       </div>
+//     ),
+//   },
+// ];
 
 export const outageOperationColumns = [
   {

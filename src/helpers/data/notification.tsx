@@ -281,7 +281,7 @@ export const notificationData = [
     OmpId: "OMP001", // OMP ID
   },
   {
-    id: 3, // Internal ID if needed
+    id: 4, // Internal ID if needed
     Key: "L001", // Label
     NotificationId: "56525583", // Bildirim ID
     SourceCode: "SC001", // Kaynak Kodu
@@ -320,7 +320,7 @@ export const notificationData = [
     OmpId: "OMP001", // OMP ID
   },
   {
-    id: 3, // Internal ID if needed
+    id: 5, // Internal ID if needed
     Key: "L001", // Label
     NotificationId: "56525583", // Bildirim ID
     SourceCode: "SC001", // Kaynak Kodu
@@ -359,7 +359,7 @@ export const notificationData = [
     OmpId: "OMP001", // OMP ID
   },
   {
-    id: 3, // Internal ID if needed
+    id: 6, // Internal ID if needed
     Key: "L001", // Label
     NotificationId: "56525583", // Bildirim ID
     SourceCode: "SC001", // Kaynak Kodu
@@ -398,7 +398,7 @@ export const notificationData = [
     OmpId: "OMP001", // OMP ID
   },
   {
-    id: 3, // Internal ID if needed
+    id: 7, // Internal ID if needed
     Key: "L001", // Label
     NotificationId: "56525583", // Bildirim ID
     SourceCode: "SC001", // Kaynak Kodu
@@ -437,7 +437,7 @@ export const notificationData = [
     OmpId: "OMP001", // OMP ID
   },
   {
-    id: 3, // Internal ID if needed
+    id: 8, // Internal ID if needed
     Key: "L001", // Label
     NotificationId: "56525583", // Bildirim ID
     SourceCode: "SC001", // Kaynak Kodu

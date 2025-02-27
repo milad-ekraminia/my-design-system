@@ -7,7 +7,9 @@ import { I18nextProvider } from "react-i18next";
 import i18next from "i18next";
 import routes from "./routes/routes.tsx";
 
-const router = createBrowserRouter(routes);
+const router = createBrowserRouter(routes, {
+  basename: "/ui",
+});
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

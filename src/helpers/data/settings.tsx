@@ -14,6 +14,9 @@ import { Input } from "@/components/ui/input/Input";
 import { MailsSvg } from "@/assets/icons/mails-svg";
 import { EmailsSvg } from "@/assets/icons/emails-svg";
 import { OpenMailSvg } from "@/assets/icons/open-mail-svg";
+import { InterfaceSvg } from "@/assets/icons/interface-svg";
+import { ChartAnalyticsSvg } from "@/assets/icons/chart-analytics-svg";
+import { GearSvg } from "@/assets/icons/gear-svg";
 export const settingsTopCards = [
   {
     title: "Planlı SMS Ayarları",
@@ -269,14 +272,33 @@ export const settingsRolesTableData = [
 export const rolesData = {
   categories: [
     {
+      id: "0",
+      Icon: InterfaceSvg,
+      name: "Anasayfa",
+      permissions: [
+        { id: "1", name: "Genel Bakışı Görüntüleme", enabled: true },
+        { id: "2", name: "Kesintileri Görüntüleme", enabled: false },
+        { id: "3", name: "Bildirimleri Görüntüleme", enabled: false },
+      ],
+    },
+    {
       id: "1",
       Icon: BellSvg,
-      name: "Bildirmler",
+      name: "Bildirimler",
       permissions: [
-        { id: "1", name: "Bildirmleri listele", enabled: true },
-        { id: "2", name: "Bildirmleri kesintiye ata", enabled: false },
-        { id: "3", name: "Bildirmleri listele", enabled: false },
-        { id: "4", name: "Bildirmleri kesintiye ata", enabled: true },
+        { id: "1", name: "Bildirim Listesini Görüntüleme", enabled: true },
+        { id: "2", name: "Bildirim Listesini İndirebilme", enabled: false },
+        { id: "3", name: "Plansız Kesinti Oluşturma", enabled: false },
+        { id: "4", name: "Kesintiye Atama", enabled: true },
+        { id: "5", name: "Kesintiden Ayırma ", enabled: true },
+        { id: "6", name: "Bildirimi Haritada Gösterme ", enabled: true },
+        { id: "7", name: "Bildirim Detayına Gitme ", enabled: true },
+        { id: "8", name: "Bildirimi İptal Etme ", enabled: true },
+        {
+          id: "9",
+          name: "Bildirimi Farklı Operasyon Birimine Yönlendirme ",
+          enabled: true,
+        },
       ],
     },
     {
@@ -284,10 +306,39 @@ export const rolesData = {
       name: "Kesintiler",
       Icon: NetworkSvg,
       permissions: [
-        { id: "1", name: "Kesintiler listele", enabled: true },
-        { id: "2", name: "Kesintiler kesintiye ata", enabled: false },
-        { id: "3", name: "Kesintiler listele", enabled: false },
-        { id: "4", name: "Kesintiler kesintiye ata", enabled: true },
+        { id: "1", name: "Kesinti Listesini Görüntüleme ", enabled: true },
+        { id: "2", name: "Kesinti Listesini İndirebilme", enabled: false },
+        { id: "3", name: "Plansız Kesinti Oluşturma ", enabled: false },
+        { id: "4", name: "Planlı Kesinti Oluşturma", enabled: true },
+        { id: "5", name: "Kesintiyi Ağaçta Gösterme", enabled: true },
+        { id: "6", name: "Kademe Oluşturma", enabled: true },
+        { id: "7", name: "Kesintinin Detayına Gitme", enabled: true },
+        { id: "8", name: "Kesintiyi Haritada Gösterme", enabled: true },
+        { id: "9", name: "Kesintiyi İptal Etme", enabled: true },
+        { id: "10", name: "Kesintiyi Tekil/Toplu Arşivleme", enabled: true },
+        {
+          id: "11",
+          name: "Kesintiyi Farklı Operasyon Birimine Yönlendirme",
+          enabled: true,
+        },
+        { id: "12", name: "Kesintiye Enerji Verme", enabled: true },
+        {
+          id: "13",
+          name: "Kesinti Detay Sayfasını Görüntüleme/İndirme",
+          enabled: true,
+        },
+        { id: "14", name: "Kesinti Dökümanlarını Görüntüleme", enabled: true },
+        { id: "15", name: "Kesintiye Doküman Yükleme", enabled: true },
+        { id: "16", name: "Kesinti Dökümanını Silme", enabled: true },
+        { id: "17", name: "Kesintiye Kademe Ekleme", enabled: true },
+        { id: "18", name: "Planlı Kesinti Onaylama", enabled: true },
+        {
+          id: "19",
+          name: "Kesinti Veri Düzeltme Şablonu Görüntüleme/İndirme",
+          enabled: true,
+        },
+        { id: "20", name: "Kesinti Toplu Veri Düzeltme", enabled: true },
+        { id: "21", name: "Kesinti Arşiv Güncelleme", enabled: true },
       ],
     },
     {
@@ -306,10 +357,17 @@ export const rolesData = {
       name: "Raporlar",
       Icon: FilesSvg,
       permissions: [
-        { id: "1", name: "Raporlar listele", enabled: true },
-        { id: "2", name: "Raporlar kesintiye ata", enabled: false },
-        { id: "3", name: "Raporlar listele", enabled: false },
-        { id: "4", name: "Raporlar kesintiye ata", enabled: true },
+        {
+          id: "1",
+          name: "EPDK Raporlarını Görüntüleme/İndirme",
+          enabled: true,
+        },
+        {
+          id: "2",
+          name: "CBS Bağlantısallık Raporlarını Görüntüleme/İndirme",
+          enabled: false,
+        },
+        { id: "3", name: "Rapor Oluşturma", enabled: false },
       ],
     },
     {
@@ -317,10 +375,100 @@ export const rolesData = {
       name: "Yaşam Döngüsü",
       Icon: RotateArrowSvg,
       permissions: [
-        { id: "1", name: "Yaşam Döngüsü listele", enabled: true },
-        { id: "2", name: "Yaşam Döngüsü kesintiye ata", enabled: false },
-        { id: "3", name: "Yaşam Döngüsü listele", enabled: false },
-        { id: "4", name: "Yaşam Döngüsü kesintiye ata", enabled: true },
+        { id: "1", name: "Kesinti Yaşam Döngüsü Görüntüleme", enabled: true },
+        {
+          id: "2",
+          name: "Kesinti Yaşam Döngüsü Listelerini İndirme",
+          enabled: false,
+        },
+      ],
+    },
+    {
+      id: "6",
+      name: "SMS",
+      Icon: ChartAnalyticsSvg,
+      permissions: [
+        {
+          id: "1",
+          name: "Plansız SMS/E-Mail Şablonu Görüntüleme",
+          enabled: true,
+        },
+        { id: "2", name: "Kesinti", enabled: true },
+        {
+          id: "3",
+          name: "Plansız SMS/E-Mail Şablonu Oluşturma",
+          enabled: true,
+        },
+        {
+          id: "4",
+          name: "Plansız SMS/E-Mail Şablon Güncelleme",
+          enabled: true,
+        },
+        { id: "5", name: "Plansız SMS/E-Mail Tetikleme", enabled: true },
+        { id: "6", name: "Plansız Kesinti Manuel Tetikleme", enabled: true },
+        {
+          id: "7",
+          name: "Plansız Kesinti Onaylama(Belirlenen Müşteriyi Geçerse)",
+          enabled: true,
+        },
+        {
+          id: "8",
+          name: "Plansız Kesintilerde SMS/E-Mail Gönderim Süresi Belirleme",
+          enabled: true,
+        },
+        {
+          id: "9",
+          name: "Planlı SMS/E-Mail Şablonu Görüntüleme",
+          enabled: true,
+        },
+        {
+          id: "10",
+          name: "Planlı SMS/E-Mail Şablonu Oluşturma",
+          enabled: true,
+        },
+        {
+          id: "11",
+          name: "Planlı SMS/E-Mail Şablonu Güncelleme",
+          enabled: true,
+        },
+        {
+          id: "12",
+          name: "Planlı Kesinti SMS/E-Mail Tetikleme",
+          enabled: true,
+        },
+        { id: "13", name: "Planlı Kesinti Onaya Gönderme", enabled: true },
+        { id: "14", name: "Planlı Kesinti Onaylama", enabled: true },
+        { id: "15", name: "Planlı Kesinti 1. Kullanıcı Onayı", enabled: true },
+        { id: "16", name: "Planlı Kesinti 2. Kullanıcı Onayı", enabled: true },
+        { id: "17", name: "Planlı Kesinti 3. Kullanıcı Onayı", enabled: true },
+        {
+          id: "18",
+          name: "Planlı Kesintilerde SMS/E-Mail Gönderim Süresi Belirleme",
+          enabled: true,
+        },
+      ],
+    },
+    {
+      id: "7",
+      name: "Kullanıcı Ayarları",
+      Icon: GearSvg,
+      permissions: [
+        {
+          id: "1",
+          name: "Kullanıcı Listesini Görüntüleme/indirme",
+          enabled: true,
+        },
+        { id: "2", name: "Kullanıcı Güncelleme", enabled: true },
+        { id: "3", name: "Kullanıcı Ekleme", enabled: true },
+        { id: "4", name: "Kullanıcı Silme/Pasife Alma", enabled: true },
+        { id: "5", name: "Rol Listesini Görüntüleme/indirme", enabled: true },
+        { id: "6", name: "Kullanıcıya Rol Ekleme", enabled: true },
+        { id: "7", name: "Kullanıcıya Rol Atama", enabled: true },
+        { id: "8", name: "Kullanıcı Rol Güncelleme", enabled: true },
+        { id: "9", name: "Kullanıcıya Yetki Verme", enabled: true },
+        { id: "10", name: "Kullanıcı Rol Silme", enabled: true },
+        { id: "11", name: "KVKK Verilerini Görüntüleme", enabled: true },
+        { id: "12", name: "KVKK Verilerini Güncelleme", enabled: true },
       ],
     },
   ],

@@ -94,7 +94,7 @@ export const AddNewUser = () => {
           />
           <SelectInput
             placeholder="İlçe seçiniz"
-            label="Yenişehir"
+            label="İlçe"
             setValue={(e: HTMLInputElement) =>
               selectInputHandler(e, "regionChildren")
             }

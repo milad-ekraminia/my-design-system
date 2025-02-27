@@ -76,7 +76,7 @@ export const stepData = [
         { header: "Modem IMEI", accessorKey: "startDate" },
       ],
       [
-        { header: "Doğrulama Türü", accessorKey: "name" },
+        { header: "Asılsız ", accessorKey: "name" },
         { header: "Bildirim Numarası", accessorKey: "startDate" },
         { header: "Kesinti Numarası", accessorKey: "age" },
         { header: "Bildirim Zamanı", accessorKey: "occupation" },

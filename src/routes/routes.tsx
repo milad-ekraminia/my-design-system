@@ -3,6 +3,7 @@ import Bildirim from "@/pages/bildirim/Bildirim";
 import Dashboard from "@/pages/dashboard/Dashboard";
 import Harita from "@/pages/harita/Harita";
 import Home from "@/pages/Home";
+import KesintiSebeke from "@/pages/kesinti-sebeke/KesintiSebeke";
 import Kesinti from "@/pages/kesinti/Kesinti";
 import { Raporlar } from "@/pages/raporlar/Raporlar";
 import TreePage from "@/pages/tree/TreePage";
@@ -45,6 +46,10 @@ const routes: RouteObject[] = [
   {
     path: "/tree",
     element: <TreePage />,
+  },
+  {
+    path: "/kesinti-sebeke",
+    element: <KesintiSebeke />,
   },
 ];
 

@@ -28,8 +28,8 @@ const RedirectOutage = () => {
         <div className="redirect-outage__redirecting-header">
           <span className="title">Yönlendirilecek Birim</span>
           <p className="description">
-            84832 nolu bildirim seçtiğiniz operasyon birimine
-            yönlendirilecektir.
+            <span className="item-id">84832</span> nolu bildirim seçtiğiniz operasyon
+            birimine yönlendirilecektir.
           </p>
         </div>
         <div className="redirect-outage__redirecting-body">

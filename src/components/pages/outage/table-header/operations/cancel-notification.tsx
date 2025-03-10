@@ -5,6 +5,8 @@ import { cancelationReasonsOptions } from "@/helpers/data/notification";
 import {
   CancelNotificationColumn,
   CancelNotificationData,
+  plannedOutageColumn,
+  plannedOutageData,
 } from "@/helpers/data/outage";
 import { useState } from "react";
 interface CancelNotificationProps {
@@ -22,13 +24,17 @@ const CancelNotification = ({
   modalValues,
   cancelationStep,
 }: CancelNotificationProps) => {
+  const dataArr =
+    modalValues?.type == "planned-outage"
+      ? plannedOutageData
+      : CancelNotificationData;
   const [chosenRows, setChosenRows] = useState<number[]>([
-    ...CancelNotificationData.map((row) => row.id),
+    ...dataArr.map((row) => row.id),
   ]);
 
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
-      if (chosenRows.length === CancelNotificationData.length) {
+      if (chosenRows.length === dataArr.length) {
         deselectAllRows();
       } else {
         selectAllRows();
@@ -42,7 +48,7 @@ const CancelNotification = ({
     }
   };
   const selectAllRows = () => {
-    setChosenRows(CancelNotificationData.map((row) => row.id));
+    setChosenRows(dataArr.map((row) => row.id));
   };
   const deselectAllRows = () => {
     setChosenRows([]);
@@ -53,8 +59,16 @@ const CancelNotification = ({
     ) : (
       <div className="multiple-cancel-notification">
         <Table
-          data={CancelNotificationData}
-          columns={CancelNotificationColumn}
+          data={
+            modalValues?.type == "planned-outage"
+              ? plannedOutageData
+              : CancelNotificationData
+          }
+          columns={
+            modalValues?.type == "planned-outage"
+              ? plannedOutageColumn
+              : CancelNotificationColumn
+          }
           isLoading={false}
           renderLoading={() => <div>Loading...</div>}
           maxHeight="400px"

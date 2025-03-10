@@ -73,7 +73,7 @@ const CancelNotification = ({
         setValue={() => {}}
         options={cancelationReasonsOptions ?? []}
       />
-      <TextArea label="Açıklama" placeholder="Metninizi giriniz." />
+      <TextArea label="Açıklama" placeholder="Metin giriniz." />
     </div>
   );
 };

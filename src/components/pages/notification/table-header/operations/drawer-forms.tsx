@@ -50,8 +50,8 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
                 options={addressSelectOptions.mahale ?? []}
               />
               <SelectInput
-                placeholder="Sokak seçiniz"
-                label="Sokak"
+                placeholder="Cadde/Sokak seçiniz"
+                label="Cadde/Sokak"
                 setValue={() => {}}
                 options={addressSelectOptions.sokak ?? []}
               />
@@ -108,7 +108,7 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
                 setValue={() => {}}
                 options={ompSelectOptions?.onem ?? []}
               />
-              <TextArea label="Açıklama" placeholder="Metninizi giriniz." />
+              <TextArea label="Açıklama" placeholder="Metin giriniz." />
               <div className="info">
                 <div className="info__icon">
                   <TableAlertSvg />

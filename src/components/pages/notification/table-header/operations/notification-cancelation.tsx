@@ -17,7 +17,9 @@ const NotificationCancelation = ({
   selectedRows,
   cancelationStep,
 }: NotificationCancelationProps) => {
-  const [chosenRows, setChosenRows] = useState<number[]>([]);
+  const [chosenRows, setChosenRows] = useState<number[]>([
+    ...notificationCancelationData.map((row) => row.id),
+  ]);
 
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
@@ -44,14 +46,21 @@ const NotificationCancelation = ({
     <div className="notification-cancelation">
       {cancelationStep === 0 ? (
         <>
-          <p className="notification-cancelation__description">
-            Seçtiğiniz{" "}
-            <button className="notification-cancelation__description-item-id">
-              1234
-            </button>{" "}
-            nolu bildirimin iptal edilmesi durumunda aşağida belirtilen bilgiler
-            değişecektır. Onalıyor musunuz?
-          </p>
+          {selectedRows?.length > 1 ? (
+            <p className="notification-cancelation__description">
+              Seçtiğiniz bildirimlerin iptal edilmesi durumunda aşağida
+              belirtilen bilgiler değişecektır. Onalıyor musunuz?
+            </p>
+          ) : (
+            <p className="notification-cancelation__description">
+              Seçtiğiniz{" "}
+              <button className="notification-cancelation__description-item-id">
+                1234
+              </button>{" "}
+              nolu bildirimin iptal edilmesi durumunda aşağida belirtilen
+              bilgiler değişecektır. Onalıyor musunuz?
+            </p>
+          )}
           <Table
             data={interuptionsNotificationData}
             columns={interuptionsNotificationColumn}
@@ -81,7 +90,7 @@ const NotificationCancelation = ({
             setValue={() => {}}
             options={cancelationReasonsOptions ?? []}
           />
-          <TextArea label="Açıklama" placeholder="Metninizi giriniz." />
+          <TextArea label="Açıklama" placeholder="Metin giriniz." />
         </div>
       )}
     </div>

@@ -41,16 +41,40 @@
       align-self: "flex-start";
     }
     .subs-container {
+      .legends {
+        @include flex-center(flex-start, center);
+        gap: var(--spacing-lg);
+        & > div {
+          @include flex-center(flex-start, center);
+          gap: var(--spacing-md);
+        }
+        width: 100%;
+        .legend-point {
+          width: 14px;
+          height: 14px;
+          border-radius: var(--radius-full);
+        }
+        .legend-label {
+          @include text-style(text-secondary-700, text-sm, 400, text-sm);
+        }
+        .stat {
+          @include text-style(text-secondary-700, text-sm, 600, text-sm);
+        }
+      }
       display: flex;
       align-items: center;
-      gap: var(--spacing-md);
+      gap: var(--spacing-4xl);
       width: 100%;
       .subs-info {
-        display: flex;
-        align-items: center;
+        @include flex-center(flex-start, flex-start);
         gap: var(--spacing-md);
-        p {
-          @include text-style(text-quaternary-500, text-sm, 400, text-sm);
+        flex-direction: column;
+        .info {
+          @include flex-center(flex-start, flex-start);
+          gap: var(--spacing-md);
+          p {
+            @include text-style(text-quaternary-500, text-sm, 400, text-sm);
+          }
         }
         .percent {
           @include text-style(text-success-primary-600, text-sm, 500, text-sm);

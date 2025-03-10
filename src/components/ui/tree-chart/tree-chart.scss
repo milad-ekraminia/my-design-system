@@ -34,9 +34,7 @@
     justify-content: center;
     align-items: center;
     gap: var(--spacing-md);
-
     @include border-style(var(--button-secondary-border), var(--radius-md));
-
     box-shadow: 0px 0px 0px 1px rgba(16, 24, 40, 0.18) inset,
       0px -2px 0px 0px rgba(16, 24, 40, 0.05) inset,
       0px 1px 2px 0px rgba(16, 24, 40, 0.05);
@@ -51,24 +49,30 @@
       display: flex;
       align-items: center;
       gap: var(--spacing-md);
-      align-self: stretch;
+      // align-self: stretch;
+      width: 100%;
       padding: 0px var(--spacing-none);
       .node-title {
         @include text-style(text-secondary-700, text-sm, 600, text-sm);
+        text-align: start;
+        width: 100%;
+       
       }
       .node-secondary-title {
         @include text-style(text-secondary-700, text-sm, 400, text-sm);
+        text-align: start;
+        width: 100%;
+         white-space: nowrap;
       }
     }
     .node-icon {
       display: flex;
-      width: 16px;
+      width: 20px;
       height: 16px;
       justify-content: center;
       align-items: center;
       border-radius: var(--radius-full);
-      background-color: var(--bg-success-secondary);
-
+      background-color: var(--bg-warning-secondary);
       &-name {
         border-radius: var(--radius-full);
         background-color: var(--fg-secondary-700);
@@ -82,12 +86,7 @@
           background: #c15300;
         }
       }
-      &-no-eng {
-        background-color: var(--bg-error-secondary);
-      }
-      &-affected-point {
-        background-color: var(--bg-warning-secondary);
-      }
+
       &-no-bg {
         background-color: inherit;
       }

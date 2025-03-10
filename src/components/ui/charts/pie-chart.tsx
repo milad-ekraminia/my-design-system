@@ -22,7 +22,7 @@ const PieChart = ({ series, labels, height }: PieChartProps) => {
     },
     tooltip: {
       custom: function ({ series, seriesIndex, w }) {
-        const value = series?.[seriesIndex];
+        const value = series?.[seriesIndex] + '%';
         const label = w.config.labels?.[seriesIndex];
 
         return `

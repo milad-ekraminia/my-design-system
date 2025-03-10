@@ -42,8 +42,8 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
               options={addressSelectOptions.ilce ?? []}
             />
             <SelectInput
-              placeholder="Sokak seçiniz"
-              label="Sokak"
+              placeholder="Cadde/Sokak seçiniz"
+              label="Cadde/Sokak"
               setValue={() => {}}
               options={addressSelectOptions.sokak ?? []}
             />
@@ -108,7 +108,7 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                 />
               </>
             )}
-            <TextArea label="Açıklama" placeholder="Metninizi giriniz." />
+            <TextArea label="Açıklama" placeholder="Metin giriniz." />
             <div className="info">
               <div className="info__icon">
                 <TableAlertSvg />
@@ -163,7 +163,7 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
               </>
             )}
 
-            <TextArea label="Açıklama" placeholder="Metninizi giriniz." />
+            <TextArea label="Açıklama" placeholder="Metin giriniz." />
             <div className="info">
               <div className="info__icon">
                 <TableAlertSvg />

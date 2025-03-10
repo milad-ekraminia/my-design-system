@@ -1,54 +1,94 @@
 import "./reports.scss";
 import { Button } from "@/components/ui/button/button";
-import DateInput from "@/components/ui/input/date-input/date-input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import Table from "@/components/ui/Table/table";
 import TableHeader from "./table-header";
-import { reportsColumns, reportsData } from "@/helpers/data/reports";
-
-const selectOptions = [
-  {
-    displayName: "Test 1",
-    value: 1,
-    id: 1,
-  },
-  {
-    displayName: "Test 2",
-    value: 2,
-    id: 2,
-  },
-  {
-    displayName: "Test 3",
-    value: 3,
-    id: 3,
-  },
-];
+import {
+  reportsColumns,
+  reportsData,
+  reportsDateOptions,
+  reportsTableOptions,
+} from "@/helpers/data/reports";
+import { useState } from "react";
+import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
+import DateInput from "@/components/ui/input/date-input/date-input";
 
 export const ReportsTable = () => {
+  const [showDateModal, setShowDateModal] = useState(false);
+  const tableSelectHandler = (value: string) => {
+    console.log(value);
+  };
+  const dateSelectHandler = (value: string) => {
+    if (value == "4") {
+      setShowDateModal(true);
+    }
+    console.log(value);
+  };
   return (
-    <div className="reports-table">
-      <div className="reports-table__header">
-        <div className="box">
-          <SelectInput
-            setValue={() => {}}
-            options={selectOptions}
-            placeholder="Tablo-1"
-          />
-          <DateInput onChange={() => {}} />
+    <>
+      <div className="reports-table">
+        <div className="reports-table__header">
+          <div className="box">
+            <SelectInput
+              setValue={tableSelectHandler}
+              options={reportsTableOptions}
+              placeholder="Tablo-1"
+            />
+            <SelectInput
+              setValue={dateSelectHandler}
+              options={reportsDateOptions}
+              placeholder="Tablo-1"
+            />
+          </div>
+          <div className="box">
+            <Button variant="secondary">E-Mail Gönder</Button>
+            <Button variant="primary">İndir</Button>
+          </div>
         </div>
-        <div className="box">
-          <Button variant="secondary">E-Mail Gönder</Button>
-          <Button variant="primary">İndir</Button>
-        </div>
+        <Table
+          data={reportsData}
+          columns={reportsColumns}
+          isLoading={false}
+          renderLoading={() => <div>Loading...</div>}
+          maxHeight="400px"
+          headerChildren={<TableHeader />}
+        />
       </div>
-      <Table
-        data={reportsData}
-        columns={reportsColumns}
-        isLoading={false}
-        renderLoading={() => <div>Loading...</div>}
-        maxHeight="400px"
-        headerChildren={<TableHeader />}
-      />
-    </div>
+      <Modal
+        isOpen={showDateModal}
+        onClose={() => setShowDateModal(false)}
+        modalSize="md"
+      >
+        <div className="reports-date__modal">
+          <div className="reports-date__modal-header">
+            <h2 className="title">Takvimden Seç</h2>
+          </div>
+          <div className="reports-date__modal-body">
+            <DateInput
+              // value={todayDate}
+              dateFormat="YYYY/MM/DD HH:mm"
+              hasTime={false}
+              onChange={() => {}}
+              label="Başlangıç Tarihi Seçiniz"
+            />
+            <DateInput
+              // value={todayDate}
+              dateFormat="YYYY/MM/DD HH:mm"
+              hasTime={false}
+              onChange={() => {}}
+              label="Bitiş Tarihi Seçiniz"
+            />
+          </div>
+          <div className="reports-date__modal-footer">
+            <Button variant="secondary" onClick={() => setShowDateModal(false)}>
+              İptal Et
+            </Button>
+            <Button variant="primary" onClick={() => setShowDateModal(false)}>
+              Kaydet
+            </Button>
+          </div>
+        </div>
+      </Modal>
+    </>
   );
 };

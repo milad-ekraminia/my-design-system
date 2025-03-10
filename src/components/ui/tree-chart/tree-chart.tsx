@@ -1,6 +1,5 @@
 import "./tree-chart.scss";
 import Tree, { Orientation, TreeLinkDatum, TreeNodeDatum } from "react-d3-tree";
-import { EnergySvg } from "@/assets/icons/energy-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import { useRef, useState } from "react";
 import { Button } from "../button/button";
@@ -8,6 +7,8 @@ import FullScreenSvg from "@/assets/icons/full-screen-svg";
 import RotateSvg from "@/assets/icons/rotate-svg";
 import CircledArrowTopSvg from "@/assets/icons/circled-arrow-top-svg";
 import { orgChart } from "@/helpers/data/tree-map";
+import { ZapSvg } from "@/assets/icons/zap-svg";
+import { ZapOffSvg } from "@/assets/icons/zap-off-svg";
 
 interface CustomTreeNodeDatum extends TreeNodeDatum {
   typeName?: string;
@@ -18,24 +19,24 @@ interface CustomTreeNodeDatum extends TreeNodeDatum {
 }
 
 const renderEnergyStatus = (nodeDatum: CustomTreeNodeDatum) => {
-  let energyTypeTitle = "Enerji Var";
-  let energyTypeIconStroke = "#079455";
-  let energyTypeIconClass = "";
-  if (nodeDatum?.attributes?.energyType === "off") {
-    energyTypeTitle = "Enerji Yok";
-    energyTypeIconStroke = "#D92D20";
-    energyTypeIconClass = "no-eng";
+  let energyTypeTitle = "Etkilenen Nokta";
+  let iconType = "zap";
+  if (nodeDatum?.type == "main") {
+    energyTypeTitle = "Ana Kesinti";
+    iconType = "zap-off";
+  } else if (nodeDatum?.attributes?.energyType === "off") {
+    iconType = "zap-off";
   }
-  if (nodeDatum?.attributes?.energyType === "pending") {
-    energyTypeTitle = "Etkilenen Nokta";
-    energyTypeIconStroke = "#F79009";
-    energyTypeIconClass = "affected-point";
-  }
+
   return (
     <>
       <div className="node-item">
-        <span className={`node-icon node-icon-${energyTypeIconClass}`}>
-          <EnergySvg stroke={energyTypeIconStroke} />
+        <span className={`node-icon`}>
+          {iconType === "zap" ? (
+            <ZapSvg fill="none" />
+          ) : (
+            <ZapOffSvg fill="none" />
+          )}
         </span>
         <h3 className="node-secondary-title">{energyTypeTitle}</h3>
       </div>
@@ -108,7 +109,6 @@ const TreeChart = ({
     x: -80,
     y: -80,
   };
-
 
   const rotateHandler = () => {
     setOrientation(

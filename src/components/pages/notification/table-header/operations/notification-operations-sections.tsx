@@ -57,6 +57,7 @@ const NotificationOperationsSections = ({
         submitButtonText="Onayla"
         cancelButtonText="Vazgeç"
         footerType="confirmationNotif"
+        modalSize="md"
       >
         <NotificationCancelation
           selectedRows={selectedRows}

@@ -2154,6 +2154,16 @@ export const detailsOutageData = [
     title: "Üst Hücresi",
     value: "H1",
   },
+  {
+    id: 8,
+    title: "CBS ID",
+    value: "123456",
+  },
+  {
+    id: 9,
+    title: "Etkilenen Müşteri Sayısını",
+    value: "123456",
+  },
 ];
 export const detailsLocationData = [
   {
@@ -2271,6 +2281,7 @@ export const tabTwoData = [
     number: "233400",
     name: "BDHD32",
     type: "Ortak Ata",
+    cbsId: "123456",
   },
   {
     id: 2,
@@ -2281,6 +2292,7 @@ export const tabTwoData = [
     number: "233400",
     name: "BDHD32",
     type: "Ortak Ata",
+    cbsId: "123456",
   },
   {
     id: 3,
@@ -2291,6 +2303,7 @@ export const tabTwoData = [
     number: "233400",
     name: "BDHD32",
     type: "Ortak Ata",
+    cbsId: "123456",
   },
   {
     id: 4,
@@ -2301,11 +2314,12 @@ export const tabTwoData = [
     number: "233400",
     name: "BDHD32",
     type: "Ortak Ata",
+    cbsId: "123456",
   },
 ];
 export const tabTwoColumn = [
   {
-    header: "Alt Kesinti Numarası",
+    header: "Kesinti Numarası",
     accessorKey: "kesintiNumarası",
     flex: "unset",
     size: 200,
@@ -2325,7 +2339,7 @@ export const tabTwoColumn = [
     size: 150,
   },
   {
-    header: "Bitiş Zamanı",
+    header: "Bitiş Tarihi",
     accessorKey: "neighbourhood",
     flex: "unset",
     size: 150,
@@ -2349,11 +2363,10 @@ export const tabTwoColumn = [
     size: 100,
   },
   {
-    header: "",
-    accessorKey: "actions",
+    header: "CBS ID",
+    accessorKey: "cbsId",
     flex: "unset",
     size: 150,
-    cell: () => <div className="table-link">Kesintiyi göster</div>,
   },
 ];
 export const tabThreeData = [

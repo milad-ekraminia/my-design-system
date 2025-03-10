@@ -70,6 +70,8 @@
   padding: 0px var(--spacing-xl) var(--spacing-xl) var(--spacing-xl);
   gap: 16px;
   align-self: stretch;
+  overflow-y: auto;
+  max-height: 400px;
 }
 
 .life-cycle-card {
@@ -77,12 +79,9 @@
   align-self: stretch;
   padding: var(--spacing-xl);
   gap: var(--spacing-xl);
-
+  flex-wrap: wrap;
   @include border-style(var(--border-secondary), var(--radius-md));
-
   background-color: var(--bg-secondary-alt);
-  overflow-x: auto;
-
   .item {
     @include border-style(var(--border-secondary), var(--radius-xs));
     @include flex-center(flex-start, flex-start);
@@ -90,7 +89,9 @@
     background: var(--bg-primary);
     padding: var(--spacing-lg) var(--spacing-xl);
     gap: var(--spacing-sm);
-    width: 100%;
+    // width: 100%;
+    white-space: nowrap;
+    width: fit-content;
     .title {
       @include text-style(text-secondary-700, text-sm, 500, text-sm);
     }

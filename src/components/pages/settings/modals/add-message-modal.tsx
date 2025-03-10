@@ -11,19 +11,24 @@ export const AddMessageModal = () => {
   });
   const selectOptions = [
     {
-      displayName: "Test 1",
+      displayName: "Başladı",
       value: 1,
       id: 1,
     },
     {
-      displayName: "Test 2",
+      displayName: "Tamamlandı",
       value: 2,
       id: 2,
     },
     {
-      displayName: "Test 3",
+      displayName: "Güncellendi",
       value: 3,
       id: 3,
+    },
+    {
+      displayName: "İptal Edildi",
+      value: 4,
+      id: 4,
     },
   ];
   //   will fix type after api

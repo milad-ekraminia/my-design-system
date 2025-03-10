@@ -1,13 +1,13 @@
-import { detailsCardData } from "@/helpers/data/life-cycle";
+import { consensusDetailsCardData } from "@/helpers/data/life-cycle";
 import DetailsCardWrapper from "../details-card-wrapper";
 import { StepperDataWrapper } from "../details-wrapper";
 
 const Reconciliation = () => {
   return (
-    <StepperDataWrapper title={detailsCardData.title}>
+    <StepperDataWrapper title={consensusDetailsCardData.title}>
       <div className="life-cycle-card-wrapper">
-        <DetailsCardWrapper data={detailsCardData.data.details} />
-        <DetailsCardWrapper data={detailsCardData.data.dates} />
+        <DetailsCardWrapper data={consensusDetailsCardData.data.details} />
+        <DetailsCardWrapper data={consensusDetailsCardData.data.dates} />
       </div>
     </StepperDataWrapper>
   );

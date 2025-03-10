@@ -1,7 +1,7 @@
 import { useState } from "react";
 import DetailsCardWrapper from "../details-card-wrapper";
 import { StepperDataWrapper } from "../details-wrapper";
-import { detailsCardData, stepData } from "@/helpers/data/life-cycle";
+import {  outageDetailsCardData, stepData } from "@/helpers/data/life-cycle";
 import Tabs from "@/components/ui/tabs/tabs";
 import Table from "@/components/ui/Table/table";
 
@@ -19,8 +19,8 @@ const OutageDetails = () => {
       </div>
       {activeTab === "OutageInformation" ? (
         <div className="life-cycle-card-wrapper">
-          <DetailsCardWrapper data={detailsCardData.data.details} />
-          <DetailsCardWrapper data={detailsCardData.data.dates} />
+          <DetailsCardWrapper data={outageDetailsCardData.data.details} />
+          <DetailsCardWrapper data={outageDetailsCardData.data.location} />
         </div>
       ) : (
         <Table

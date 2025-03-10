@@ -10,6 +10,7 @@ const OverviewAside = () => {
   const [isNotification, setIsNotification] = useState<boolean>(false);
 
   const donutChartSeries = isNotification ? [330, 400, 120] : [100, 30, 20];
+  const donutChartStats = isNotification ? [40, 50, 10] : [50, 30, 20];
 
   const areaChartTitle = isNotification
     ? "Bildirim Kaynak Sistem Sayısı"
@@ -23,7 +24,11 @@ const OverviewAside = () => {
         desc="30 dakika önce güncellendi"
         options={<Toggle isOn={isNotification} setIsOn={setIsNotification} />}
       >
-        <DonutChart series={donutChartSeries} title={legendTitle} />
+        <DonutChart
+          series={donutChartSeries}
+          stats={donutChartStats}
+          title={legendTitle}
+        />
       </SideChartContainer>
       <div className="dashboard-aside__line"></div>
       <SideChartContainer

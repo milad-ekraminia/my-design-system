@@ -303,7 +303,7 @@ export const stepData = [
   },
 ];
 
-export const detailsCardData = {
+export const consensusDetailsCardData = {
   title: "Mutabakat",
   data: {
     details: [
@@ -334,16 +334,85 @@ export const detailsCardData = {
         value: "15.03.2024 15:03",
       },
       {
-        title: "Osos Kesintisi Başlangıç Zamanı",
+        title: "Sayaç Kesinti Bitiş Zamanı",
         value: "15.03.2024 18:09",
       },
       {
-        title: "Osos Kesintisi Başlangıç Zaman",
-        value: "15.03.2024 15:05",
+        title: "Osos Kesinti Başlangıç Zamanı",
+        value: "15.03.2024 18:09",
       },
       {
         title: "Osos Kesintisi Bitiş Zamanı",
-        value: "15.03.2024 18:10",
+        value: "15.03.2024 15:05",
+      },
+     
+    ],
+  },
+};
+export const outageDetailsCardData = {
+  data: {
+    details: [
+      {
+        title: "Kesinti Numarası",
+        value: 24215852,
+      },
+      {
+        title: "İstasyon ID",
+        value: "TBC524",
+      },
+      {
+        title: "Hücre ID",
+        value: "H3",
+      },
+      {
+        title: "Seviye",
+        value: 57,
+      },
+      {
+        title: "İzlenme Durumu",
+        value: 1,
+      },
+      {
+        title: "Üst İstasyon Adı",
+        value: "TAD593",
+      },
+      {
+        title: "Üst Hücresi",
+        value: "H1",
+      },
+      {
+        title: "CBS ID",
+        value: 123456,
+      },
+    ],
+    location: [
+      {
+        title: "İl",
+        value: "Diyarbakır",
+      },
+      {
+        title: "İlçe",
+        value: "Kayapınar",
+      },
+      {
+        title: "Mahalle",
+        value: "Peyas",
+      },
+      {
+        title: "Cadde",
+        value: "Kayapınar",
+      },
+      {
+        title: "Sokak",
+        value: "470",
+      },
+      {
+        title: "Bina No",
+        value: "10",
+      },
+      {
+        title: "Açık Adres",
+        value: "Peyas Mah. 470. Sk. XX Market yanı Kayapınar/Diyarbakır ",
       },
     ],
   },

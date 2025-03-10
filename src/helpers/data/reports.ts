@@ -81,3 +81,48 @@ export const reportsData = [
     status4: "Active",
   },
 ];
+export const reportsTableOptions = [
+  {
+    displayName: "Tablo 1-5",
+    value: 1,
+    id: 1,
+  },
+  {
+    displayName: "Tablo 3-4",
+    value: 2,
+    id: 2,
+  },
+  {
+    displayName: "Uzun Süreli Kesinti Tazminat",
+    value: 3,
+    id: 3,
+  },
+  {
+    displayName: "Yıllık Kesinti Tazminat",
+    value: 4,
+    id: 4,
+  },
+];
+export const reportsDateOptions = [
+  {
+    displayName: "Son 1 Ay",
+    value: 1,
+    id: 1,
+  },
+  {
+    displayName: "Son 3 Ay",
+    value: 2,
+    id: 2,
+  },
+  {
+    displayName: "Son 1 Yıl",
+    value: 3,
+    id: 3,
+  },
+  {
+    displayName: "Takvimden Seç",
+    value: 4,
+    id: 4,
+  },
+
+];

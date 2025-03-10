@@ -1070,7 +1070,7 @@ export const interuptionsNotificationColumn = [
     header: "Yeni Durum",
     accessorKey: "yeni",
     flex: "unset",
-    size: 100,
+    size: 150,
   },
 ];
 export const notificationDetailsData = [
@@ -1207,6 +1207,10 @@ export const notificationCancelationData = [
     province: "Diyarbakır",
     district: "Kayapınar",
     neighbourhood: "Peyas",
+    streetType: "Sokak",
+    startDate: "2024-10-22 18:00 ",
+    source: "Kaynak",
+    cbsId: "12345",
   },
   {
     id: 2,
@@ -1215,6 +1219,10 @@ export const notificationCancelationData = [
     province: "Diyarbakır",
     district: "Kayapınar",
     neighbourhood: "Peyas",
+    streetType: "Sokak",
+    startDate: "2024-10-22 18:00 ",
+    source: "Kaynak",
+    cbsId: "12345",
   },
   {
     id: 3,
@@ -1223,6 +1231,10 @@ export const notificationCancelationData = [
     province: "Diyarbakır",
     district: "Kayapınar",
     neighbourhood: "Peyas",
+    streetType: "Sokak",
+    startDate: "2024-10-22 18:00 ",
+    source: "Kaynak",
+    cbsId: "12345",
   },
   {
     id: 4,
@@ -1231,6 +1243,10 @@ export const notificationCancelationData = [
     province: "Diyarbakır",
     district: "Kayapınar",
     neighbourhood: "Peyas",
+    streetType: "Sokak",
+    startDate: "2024-10-22 18:00 ",
+    source: "Kaynak",
+    cbsId: "12345",
   },
 ];
 export const notificationCancelationColumn = [
@@ -1261,6 +1277,30 @@ export const notificationCancelationColumn = [
   {
     header: "Mahalle",
     accessorKey: "neighbourhood",
+    flex: "unset",
+    size: 100,
+  },
+  {
+    header: "Cadde/Sokak",
+    accessorKey: "streetType",
+    flex: "unset",
+    size: 100,
+  },
+  {
+    header: "Başlangıç Tarihi",
+    accessorKey: "startDate",
+    flex: "unset",
+    size: 200,
+  },
+  {
+    header: "Bildirimin Kaynağı",
+    accessorKey: "source",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "CBS ID",
+    accessorKey: "cbsId",
     flex: "unset",
     size: 100,
   },

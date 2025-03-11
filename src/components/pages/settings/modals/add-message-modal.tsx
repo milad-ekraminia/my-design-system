@@ -34,7 +34,6 @@ export const AddMessageModal = () => {
   //   will fix type after api
   const selectInputHandler = (data: string | number, type: string) => {
     // todo use values later
-    console.log(values);
     setValues((prev) => {
       return {
         ...prev,

@@ -5,10 +5,11 @@ import { DrawerTable } from "./drawer-table";
 import DetailsDrawer from "./details-drawer";
 import ForwardNotification from "./forward-notification-drawer";
 import {
-  outageColumns,
+  outageColumns as outageColumnsConfig,
   outageData,
-
 } from "@/helpers/data/outage";
+import { useDispatch } from "react-redux";
+import { openDrawer } from "@/store/app/drawer-slice";
 interface OperationsSectionProps {
   selectedRows: number[];
   isModalOpen: boolean;
@@ -46,6 +47,13 @@ const NotificationOperationsSections = ({
   setForwardDrawer,
   setTableDrawer,
 }: OperationsSectionProps) => {
+  const dispatch = useDispatch();
+
+  const handleRowClick = (rowData: number) => {
+    console.log("rowData", rowData);
+    dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+  };
+  const outageColumns = outageColumnsConfig(handleRowClick);
   return (
     <>
       <NotificationModal
@@ -62,6 +70,7 @@ const NotificationOperationsSections = ({
         <NotificationCancelation
           selectedRows={selectedRows}
           cancelationStep={cancelationStep}
+          handleCancel={handleCancel}
         />
       </NotificationModal>
       <DrawerForms

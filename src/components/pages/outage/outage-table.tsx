@@ -2,9 +2,14 @@ import Table from "@/components/ui/Table/table";
 import OutageTableHeader from "./table-header/outage-table-header";
 import { useRef, useState } from "react";
 import "./outage.scss";
-import { outageColumns, outageData } from "@/helpers/data/outage";
+import {
+  outageColumns as outageColumnsConfig,
+  outageData,
+} from "@/helpers/data/outage";
 import OutageOperationContent from "./table-header/operations/outage-operation-content";
 import OutageOperationSections from "./table-header/operations/outage-operations-sections";
+import { useDispatch } from "react-redux";
+import { openDrawer } from "@/store/app/drawer-slice";
 
 const OutageTable = () => {
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
@@ -33,6 +38,11 @@ const OutageTable = () => {
     type: "",
     text: null,
   });
+  const handleRowClick = (rowData: number) => {
+    console.log("rowData", rowData);
+    dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+  };
+  const outageColumns = outageColumnsConfig(handleRowClick);
   const [columnOrder, setColumnOrder] = useState<string[]>(
     outageColumns.map((col) => col.accessorKey)
   );
@@ -138,6 +148,7 @@ const OutageTable = () => {
       setContextMenu(null);
     }
   };
+  const dispatch = useDispatch();
 
   const optionsHandler = (option: string) => {
     switch (option) {
@@ -152,7 +163,17 @@ const OutageTable = () => {
           type: "cancel-notif",
           text: (
             <>
-              <button className="operation-notif-body__item-id">84832</button>{" "}
+              <button
+                className="operation-notif-body__item-id"
+                onClick={(e) => {
+                  e.stopPropagation();
+
+                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                  handleCloseModal();
+                }}
+              >
+                84832
+              </button>{" "}
               numaralı kesinti iptal edilecektir. Onaylıyor musunuz?
             </>
           ),
@@ -170,7 +191,17 @@ const OutageTable = () => {
           text: (
             <>
               Seçtiğiniz
-              <button className="operation-notif-body__item-id">12345</button>
+              <button
+                className="operation-notif-body__item-id"
+                onClick={(e) => {
+                  e.stopPropagation();
+
+                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                  handleCloseModal();
+                }}
+              >
+                12345
+              </button>
               numaralı kesinti arşivlenecektir.Onaylıyor musunuz?
             </>
           ),
@@ -215,7 +246,15 @@ const OutageTable = () => {
           text: (
             <>
               Seçtiğiniz
-              <button className="operation-notif-body__item-id">
+              <button
+                className="operation-notif-body__item-id"
+                onClick={(e) => {
+                  e.stopPropagation();
+
+                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                  handleCloseModal();
+                }}
+              >
                 12345
               </button>{" "}
               numaralı planlı kesinti onaylanacaktır.Onaylıyor musunuz?
@@ -232,7 +271,15 @@ const OutageTable = () => {
           text: (
             <>
               Seçtiğiniz
-              <button className="operation-notif-body__item-id">
+              <button
+                className="operation-notif-body__item-id"
+                onClick={(e) => {
+                  e.stopPropagation();
+
+                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                  handleCloseModal();
+                }}
+              >
                 12345
               </button>{" "}
               numaralı kesinti için manuel SMS gönderilecektir.Onaylıyor

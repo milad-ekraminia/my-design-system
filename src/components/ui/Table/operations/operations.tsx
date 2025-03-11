@@ -37,7 +37,6 @@ export const Operations = ({ selectedRows = [] }: OperationsProps) => {
     description: "",
   });
 
-  console.log(selectedRows);
   const handleCancel = () => {
     setIsModalOpen(false);
   };

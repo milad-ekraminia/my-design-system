@@ -11,6 +11,31 @@
   &__title {
     @include text-style(text-secondary-700, display-xs, 600, display-xs);
   }
+  &__actions {
+    @include flex-center(flex-start, center);
+    gap: var(--spacing-md);
+    &-refresh-list {
+      // width: 250px;
+      border-radius: var(--radius-xl) var(--radius-xl) var(--radius-2xl)
+        var(--radius-2xl);
+      background: var(--bg-primary);
+      @include flex-center(flex-start, flex-start);
+      display: flex;
+      padding: var(--spacing-sm) 0px;
+      flex-direction: column;
+      gap: var(--spacing-xxs);
+      align-self: stretch;
+      .refresh-list-item {
+        display: flex;
+        padding: var(--spacing-md);
+        align-items: center;
+        & span {
+          @include text-style(text-secondary-700, text-sm, 600, text-sm);
+          cursor: pointer;
+        }
+      }
+    }
+  }
   .dashboard-header {
     display: flex;
     align-items: center;

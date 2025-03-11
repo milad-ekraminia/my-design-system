@@ -1,145 +1,7 @@
 import DateInput from "@/components/ui/input/date-input/date-input";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
-// import { getTodayDate } from "../get-today-date";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
-// const todayDate = getTodayDate();
-
-// const outageNumberSelectOptions = [
-//   {
-//     displayName: "Eşittir",
-//     value: 1,
-//     id: 1,
-//   },
-//   {
-//     displayName: "Eşit Değildir",
-//     value: 2,
-//     id: 2,
-//   },
-//   {
-//     displayName: "Büyük veya Eşittir",
-//     value: 3,
-//     id: 3,
-//   },
-//   {
-//     displayName: "Daha Küçük",
-//     value: 4,
-//     id: 4,
-//   },
-//   {
-//     displayName: "Küçük veya Eşittir",
-//     value: 5,
-//     id: 5,
-//   },
-//   {
-//     displayName: "Boş",
-//     value: 6,
-//     id: 6,
-//   },
-//   {
-//     displayName: "Dolu",
-//     value: 7,
-//     id: 7,
-//   },
-// ];
-// const statusSelectOptions = [
-//   {
-//     displayName: "Açık",
-//     value: 1,
-//     id: 1,
-//   },
-//   {
-//     displayName: "Kapalı",
-//     value: 2,
-//     id: 2,
-//   },
-// ];
-// const outageStartTimeSelectOptions = [
-//   {
-//     displayName: "Eşittir",
-//     value: 1,
-//     id: 1,
-//   },
-//   {
-//     displayName: "Önce",
-//     value: 2,
-//     id: 2,
-//   },
-//   {
-//     displayName: "Sonra",
-//     value: 3,
-//     id: 3,
-//   },
-// ];
-// const provinceSelectOptions = [
-//   {
-//     displayName: "Eşittir",
-//     value: 1,
-//     id: 1,
-//   },
-//   {
-//     displayName: "İçerir",
-//     value: 2,
-//     id: 2,
-//   },
-//   {
-//     displayName: "İçermez",
-//     value: 3,
-//     id: 3,
-//   },
-//   {
-//     displayName: "İle Başlar",
-//     value: 4,
-//     id: 4,
-//   },
-//   {
-//     displayName: "İle Başlamaz",
-//     value: 5,
-//     id: 5,
-//   },
-//   {
-//     displayName: "İle Biter",
-//     value: 6,
-//     id: 6,
-//   },
-//   {
-//     displayName: "İle Bitmez",
-//     value: 7,
-//     id: 7,
-//   },
-//   {
-//     displayName: "Boş",
-//     value: 8,
-//     id: 8,
-//   },
-//   {
-//     displayName: "Dolu",
-//     value: 9,
-//     id: 9,
-//   },
-// ];
-// const faultTypeSelectOptions = [
-//   {
-//     displayName: "İçerir",
-//     value: 1,
-//     id: 1,
-//   },
-//   {
-//     displayName: "Elektrik Kesintisi",
-//     value: 2,
-//     id: 2,
-//   },
-//   {
-//     displayName: "Kablo Arızası",
-//     value: 3,
-//     id: 3,
-//   },
-//   {
-//     displayName: "Otomatik",
-//     value: 4,
-//     id: 4,
-//   },
-// ];
 const defaultDropdownOptions = [
   {
     displayName: "İçerir",
@@ -477,7 +339,7 @@ export const notificationData = [
   },
 ];
 
-export const notificationColumns = [
+export const notificationColumns =(handleRowClick: (rowData: number) => void) => [
   // 2. Bildirim ID - Dropdown
   {
     header: "Bildirim ID",
@@ -490,6 +352,21 @@ export const notificationColumns = [
           setValue={(value: number) => onFilterChange(value)}
         />
       </div>
+    ),
+    cell: ({ getValue }) => (
+      <button
+        className="outage-document-cell"
+        onClick={() => handleRowClick(getValue())}
+        style={{
+          cursor: "pointer",
+          color: "blue",
+          background: "none",
+          fontSize: "16px",
+          textDecorationLine: "underline",
+        }}
+      >
+        <span>{getValue()}</span>
+      </button>
     ),
   },
   // 3. Kaynak Kodu - Dropdown

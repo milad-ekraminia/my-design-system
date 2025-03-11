@@ -1,10 +1,10 @@
 import { DangerSvg } from "@/assets/icons/danger-svg";
-import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { rolesData } from "@/helpers/data/settings";
 import { useState } from "react";
 import { RoleModal } from "./modals/role-modal";
 import RolesTable from "./tables/roles-table";
+import Drawer from "@/components/ui/drawer/drawer";
 interface SettingsRolesTableProps {
   handlebackClick: (section: string) => void;
 }
@@ -28,7 +28,9 @@ export const SettingsRolesTable = ({
   const handleCloseDeleteModal = () => {
     setIsDeleteModalOpen(false);
   };
-
+  const handleAddUserConfirm = () => {
+    setRoleModalOpen(false);
+  };
   return (
     <div className="add-new-role">
       <RolesTable
@@ -66,9 +68,16 @@ export const SettingsRolesTable = ({
           Kullanıcı Mehmet Aslan’i silmek istediğinizden emin misiniz?
         </p>
       </NotificationModal>
-      <Modal isOpen={roleModalOpen} onClose={() => setRoleModalOpen(false)}>
+      <Drawer
+        isOpen={roleModalOpen}
+        onClose={() => setRoleModalOpen(false)}
+        title={"Rol Düzenle"}
+        onSubmit={handleAddUserConfirm}
+        closeBtnText={"İptal Et"}
+        submitBtnText={"Ekle"}
+      >
         <RoleModal data={rolesData} />
-      </Modal>
+      </Drawer>
     </div>
   );
 };

@@ -17,12 +17,16 @@ interface DrawerProps {
 }
 export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
   const [activeTab, setActiveTab] = useState("Address");
+    const [cbsValue, setCbsValue] = useState("");
   const tabs = [
     { id: 0, title: "Adres", active: true, value: "Address" },
     { id: 1, title: "CBS ID", active: false, value: "OMP" },
   ];
   const addressSelectOptions = drawerFormsSelectOptions[0];
   const ompSelectOptions = drawerFormsSelectOptions[1];
+    const changeHandler = (e: any) => {
+      setCbsValue(e.target.value);
+    };
   return (
     <Drawer isOpen={isOpen} onClose={onClose} title={drawerValues?.title}>
       <div className="notification-drawer-forms-cotainer">
@@ -95,7 +99,19 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
             </div>
           ) : (
             <div className="notification-drawer-forms-cotainer__content-omp">
-              <Input label="CBS ID" placeholder="CBS ID giriniz" />
+              <Input
+                label="CBS ID"
+                placeholder="CBS ID giriniz"
+                onChange={changeHandler}
+              />
+              {cbsValue ? (
+                <>
+                  <Input label="İl" disabled={true} value={"Diyarbakır"} />
+                  <Input label="İlçe" disabled={true} value={"Kayapınar"} />
+                  <Input label="Mahalle" disabled={true} value={"Peyas"} />
+                  <Input label="Cadde/Sokak" disabled={true} value={"Gül"} />
+                </>
+              ) : null}
               <SelectInput
                 placeholder="Şikayet türü seçiniz"
                 label="Şikayet Türü"

@@ -40,7 +40,7 @@ const RolesTableHeader = ({
             handleEdit();
           }}
         >
-          Yeni Rol Ekle
+          Yeni Rol
         </Button>
 
         <Button

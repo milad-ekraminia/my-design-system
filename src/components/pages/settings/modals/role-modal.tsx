@@ -2,7 +2,6 @@ import { Checkbox } from "@/components/ui/input/check-box/check-box";
 import { Input } from "@/components/ui/input/Input";
 import { useEffect, useState } from "react";
 import { PermissionCategory } from "@/types/components/pages/settings";
-import { Button } from "@/components/ui/button/button";
 import { PermissionItem } from "./permission-item";
 
 interface RoleModalProps {
@@ -85,7 +84,6 @@ export const RoleModal = ({ data }: RoleModalProps) => {
   const allEnabled = areAllPermissionsEnabled();
   return (
     <div className="role-modal">
-      <span className="role-modal__header">Rol Düzenle</span>
       <div className="role-modal__body">
         <div className="role-modal__body-input-section">
           <Input
@@ -121,14 +119,6 @@ export const RoleModal = ({ data }: RoleModalProps) => {
             ))}
           </div>
         </div>
-      </div>
-      <div className="role-modal__footer">
-        <Button variant="secondary">
-          <span>İptal Et</span>
-        </Button>
-        <Button variant="primary">
-          <span>Ekle</span>
-        </Button>
       </div>
     </div>
   );

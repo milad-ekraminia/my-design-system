@@ -5,12 +5,19 @@ import { getClassNames } from "@/helpers/get-class-names";
 import { Notification } from "@/components/ui/notification/notification";
 import Tabs from "@/components/ui/tabs/tabs";
 import SelectInput from "@/components/ui/input/select-input/select-input";
+import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
+import { RefreshSvg } from "@/assets/icons/refresh-svg";
 
 interface PagesHeaderProps {
   title: string;
   hasNotification?: boolean;
+  hasRefresh?: boolean;
 }
-const PagesHeader = ({ title, hasNotification = true }: PagesHeaderProps) => {
+const PagesHeader = ({
+  title,
+  hasNotification = true,
+  hasRefresh = false,
+}: PagesHeaderProps) => {
   const context = useTabContext();
 
   return (
@@ -20,7 +27,29 @@ const PagesHeader = ({ title, hasNotification = true }: PagesHeaderProps) => {
       ])}
     >
       <h3 className="pages-header__title">{title}</h3>
-      {hasNotification && <Notification />}
+      <div className="pages-header__actions">
+        {hasRefresh && (
+          <DropdownWrapper
+            toggleBtn={<RefreshSvg />}
+            closeButton={false}
+            leftOffset={'-80px'}
+            size="small"
+          >
+            <ul className="pages-header__actions-refresh-list">
+              <li className="refresh-list-item">
+                <span>15 saniye</span>
+              </li>
+              <li className="refresh-list-item">
+                <span>30 saniye</span>
+              </li>
+              <li className="refresh-list-item">
+                <span>1 dakika</span>
+              </li>
+            </ul>
+          </DropdownWrapper>
+        )}
+        {hasNotification && <Notification />}
+      </div>
       {context && (
         <div className="dashboard-header">
           <Tabs

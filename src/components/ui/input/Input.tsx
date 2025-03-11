@@ -7,6 +7,8 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
   placeholder?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  disabled?: boolean;
 }
 
 export const Input: React.FC<InputProps> = ({
@@ -15,6 +17,10 @@ export const Input: React.FC<InputProps> = ({
   leftIcon,
   rightIcon,
   placeholder,
+  disabled = false,
+  onChange = (e) => {
+    console.log(e);
+  },
   ...props
 }) => {
   return (
@@ -25,11 +31,15 @@ export const Input: React.FC<InputProps> = ({
           <span className="input-icon input-icon-left">{leftIcon}</span>
         )}
         <input
+          onChange={(e) => {
+            onChange(e);
+          }}
           {...props}
           placeholder={placeholder}
           className={`input ${error ? "input-error" : ""} ${
             leftIcon ? "input-with-left-icon" : ""
           } ${rightIcon ? "input-with-right-icon" : ""}`}
+          disabled={disabled}
         />
         {rightIcon && (
           <span className="input-icon input-icon-right">{rightIcon}</span>

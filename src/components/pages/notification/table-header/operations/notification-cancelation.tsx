@@ -8,15 +8,21 @@ import {
   notificationCancelationColumn,
   notificationCancelationData,
 } from "@/helpers/data/notification";
+import { openDrawer } from "@/store/app/drawer-slice";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
 interface NotificationCancelationProps {
   selectedRows: number[];
   cancelationStep: number;
+  handleCancel: () => void;
 }
 const NotificationCancelation = ({
   selectedRows,
   cancelationStep,
+  handleCancel,
 }: NotificationCancelationProps) => {
+  const dispatch = useDispatch();
+
   const [chosenRows, setChosenRows] = useState<number[]>([
     ...notificationCancelationData.map((row) => row.id),
   ]);
@@ -42,6 +48,10 @@ const NotificationCancelation = ({
   const deselectAllRows = () => {
     setChosenRows([]);
   };
+  const handleIdClick = () => {
+    dispatch(openDrawer({ title: "TBC524", type: "notification" }));
+    handleCancel()
+  };
   return (
     <div className="notification-cancelation">
       {cancelationStep === 0 ? (
@@ -54,7 +64,10 @@ const NotificationCancelation = ({
           ) : (
             <p className="notification-cancelation__description">
               Seçtiğiniz{" "}
-              <button className="notification-cancelation__description-item-id">
+              <button
+                className="notification-cancelation__description-item-id"
+                onClick={handleIdClick}
+              >
                 1234
               </button>{" "}
               nolu bildirimin iptal edilmesi durumunda aşağida belirtilen

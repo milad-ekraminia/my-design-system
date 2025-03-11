@@ -3,7 +3,7 @@ import { DotsGridSvg } from "@/assets/icons/dots-grid-svg";
 import { SearchSvg } from "@/assets/icons/search-svg";
 import { Input } from "@/components/ui/input/Input";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
-import { notificationColumns } from "@/helpers/data/notification";
+import { notificationColumns as notificationColumnsConfig } from "@/helpers/data/notification";
 
 // dnd-kit imports
 import {
@@ -104,7 +104,10 @@ const SearchContent = ({
       });
     }
   };
-
+  const handleRowClick = (rowData: number) => {
+    console.log("rowData", rowData);
+  };
+  const notificationColumns = notificationColumnsConfig(handleRowClick);
   // Order the columns based on columnOrder
   const orderedColumns = columnOrder
     .map((accessorKey) =>

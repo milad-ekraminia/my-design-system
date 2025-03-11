@@ -23,6 +23,11 @@
     z-index: 10;
     min-width: 336px;
     max-width: 500px;
+    &-small{
+      width: fit-content;
+      max-width: fit-content;
+      min-width: fit-content;
+    }
     &.dropdown-down {
       top: 100%;
       left: 0;

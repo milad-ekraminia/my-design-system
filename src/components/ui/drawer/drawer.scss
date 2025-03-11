@@ -48,15 +48,18 @@
       }
     }
     &__header {
-      @include flex-center(flex-start, start);
+      @include flex-center(space-between, center);
       @include text-style(text-primary-900, text-lg, 600, text-lg);
-      flex-direction: column;
+      // flex-direction: column;
       align-self: stretch;
       width: 100%;
       padding: var(--spacing-lg) var(--spacing-3xl) var(--spacing-2xl)
         var(--spacing-3xl);
       gap: var(--spacing-xl);
       border-bottom: 1px solid var(--border-secondary);
+      &-close-btn{
+        background: none;
+      }
     }
     &__body {
       width: 100%;

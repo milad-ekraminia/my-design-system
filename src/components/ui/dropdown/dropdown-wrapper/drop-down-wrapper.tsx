@@ -10,6 +10,7 @@ interface DropdownProps {
   toggleBtn?: React.ReactNode;
   leftOffset?: string;
   direction?: "left" | "right" | "up" | "down";
+  size?: "small" | "medium" | "large";
 }
 
 export const DropdownWrapper: React.FC<DropdownProps> = ({
@@ -20,6 +21,7 @@ export const DropdownWrapper: React.FC<DropdownProps> = ({
   toggleBtn,
   leftOffset = "0px",
   direction = "down",
+  size='medium',
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -63,7 +65,7 @@ export const DropdownWrapper: React.FC<DropdownProps> = ({
       <button onClick={toggleDropdown}>{toggleBtn}</button>
       {isOpen && (
         <div
-          className={`dropdown-content dropdown-${direction}`}
+          className={`dropdown-content dropdown-${direction} dropdown-content-${size}`}
           style={dropdownStyle}
         >
           {(title || closeButton) && (

@@ -5,6 +5,8 @@ import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-
 
 import OutageOperationContent from "./outage-operation-content";
 import OutageOperationSections from "./outage-operations-sections";
+import { useDispatch } from "react-redux";
+import { openDrawer } from "@/store/app/drawer-slice";
 interface OperationsProps {
   selectedRows?: number[];
 }
@@ -29,9 +31,11 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
     type: "",
     text: null,
   });
+  const dispatch = useDispatch();
 
   const [treeChartModal, setTreeChartModal] = useState(false);
   const [modalSize, setModalSize] = useState<"lg" | "full">("lg");
+  const [cancelationStep, setCancelationStep] = useState(0);
 
   const closeDrawer = () => {
     setTreeChartModal(false);
@@ -41,19 +45,29 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
   };
 
   const handleCancel = () => {
+    setCancelationStep(0);
+
     setIsModalOpen(false);
   };
 
   const handleCloseModal = () => {
+    setCancelationStep(0);
+
     setIsModalOpen(false);
     setModalValues({ title: "", description: "", type: "", text: null });
   };
 
   const handleConfirm = () => {
-    setIsModalOpen(false);
+    if (cancelationStep == 0 && modalValues.type === "cancel-notif") {
+      setCancelationStep(1);
+    } else {
+      setCancelationStep(0);
+      setIsModalOpen(false);
+    }
   };
 
   const optionsHandler = (option: string) => {
+    console.log("🚀 ~ optionsHandler ~ option:", option);
     switch (option) {
       case "cancel-notif":
         setIsModalOpen(!isModalOpen);
@@ -64,10 +78,22 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
               ? "Seçili kesinti veya kesintiler iptal edilecektir. Bu kesintilere bağlı bildirimler açığa çıkacaktır.Onaylıyor musunuz?"
               : "",
           type: "cancel-notif",
-          // text: "84832 numaralı kesinti iptal edilecektir. Onaylıyor musunuz?",
           text: (
             <>
-              <button className="operation-notif-body__item-id">84832</button>{" "}
+              <button
+                type="button"
+                className="operation-notif-body__item-id"
+                onClick={(e) => {
+                  e.stopPropagation();
+
+                  dispatch(
+                    openDrawer({ title: "TBC524", type: "outage" })
+                  );
+                  handleCloseModal();
+                }}
+              >
+                84832
+              </button>{" "}
               numaralı kesinti iptal edilecektir. Onaylıyor musunuz?
             </>
           ),
@@ -85,7 +111,17 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           text: (
             <>
               Seçtiğiniz
-              <button className="operation-notif-body__item-id">12345</button>
+              <button
+                className="operation-notif-body__item-id"
+                onClick={(e) => {
+                  e.stopPropagation();
+
+                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                  handleCloseModal();
+                }}
+              >
+                12345
+              </button>
               numaralı kesinti arşivlenecektir.Onaylıyor musunuz?
             </>
           ),
@@ -130,7 +166,15 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           text: (
             <>
               Seçtiğiniz
-              <button className="operation-notif-body__item-id">
+              <button
+                className="operation-notif-body__item-id"
+                onClick={(e) => {
+                  e.stopPropagation();
+
+                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                  handleCloseModal();
+                }}
+              >
                 12345
               </button>{" "}
               numaralı planlı kesinti onaylanacaktır.Onaylıyor musunuz?
@@ -147,7 +191,15 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           text: (
             <>
               Seçtiğiniz
-              <button className="operation-notif-body__item-id">
+              <button
+                className="operation-notif-body__item-id"
+                onClick={(e) => {
+                  e.stopPropagation();
+
+                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                  handleCloseModal();
+                }}
+              >
                 12345
               </button>{" "}
               numaralı kesinti için manuel SMS gönderilecektir.Onaylıyor
@@ -203,6 +255,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         handleCancel={handleCancel}
         modalSizeHanlder={modalSizeHanlder}
         closeDrawer={closeDrawer}
+        cancelationStep={cancelationStep}
       />
     </>
   );

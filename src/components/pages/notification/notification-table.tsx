@@ -3,11 +3,13 @@ import NotificationTableHeader from "./table-header/notification-table-header";
 import { useRef, useState } from "react";
 import "./notification.scss";
 import {
-  notificationColumns,
+  notificationColumns as notificationColumnsConfig,
   notificationData,
 } from "@/helpers/data/notification";
 import NotificationOperationsContent from "./table-header/operations/notification-operations-content";
 import NotificationOperationsSections from "./table-header/operations/notification-operations-sections";
+import { openDrawer } from "@/store/app/drawer-slice";
+import { useDispatch } from "react-redux";
 
 const NotificationTable = () => {
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
@@ -25,7 +27,13 @@ const NotificationTable = () => {
   const [forwardDrawer, setForwardDrawer] = useState(false);
   const [drawerValues, setDrawerValues] = useState({ title: "", type: "" });
   const [cancelationStep, setCancelationStep] = useState(0);
+    const dispatch = useDispatch();
 
+  const handleRowClick = (rowData: number) => {
+    console.log("rowData", rowData);
+    dispatch(openDrawer({ title: "TBC524", type: "notification" }));
+  };
+  const notificationColumns = notificationColumnsConfig(handleRowClick);
   // State to track which columns are selected.
   const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
     notificationColumns.map((col) => col.accessorKey)

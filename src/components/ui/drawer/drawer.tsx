@@ -44,14 +44,25 @@ const Drawer: React.FC<DrawerProps> = ({
             [!hasHeader, "headerless"],
           ])}
         >
-          <button className="sideBar-modal-content__close-btn" onClick={onClose}>
-            <CloseSvg />
-          </button>
+          {!hasHeader ? (
+            <button
+              className="sideBar-modal-content__close-btn"
+              onClick={onClose}
+            >
+              <CloseSvg />
+            </button>
+          ) : null}
           {title ? (
             <div className="sideBar-modal-content__header">
               <span className="sideBar-modal-content-header__title">
                 {title}
               </span>
+              <button
+                className="sideBar-modal-content__header-close-btn"
+                onClick={onClose}
+              >
+                <CloseSvg />
+              </button>
             </div>
           ) : null}
           <div className="sideBar-modal-content__body">{children}</div>

@@ -16,6 +16,7 @@ interface DrawerProps {
 }
 export const DrawerForms = ({ drawerValues }: DrawerProps) => {
   const [activeTab, setActiveTab] = useState("Address");
+  const [cbsValue, setCbsValue] = useState("");
 
   const tabs = [
     { id: 0, title: "Adres", active: true, value: "Address" },
@@ -23,6 +24,9 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
   ];
   const addressSelectOptions = drawerFormsSelectOptions[0];
   const ompSelectOptions = drawerFormsSelectOptions[1];
+  const changeHandler = (e: any) => {
+    setCbsValue(e.target.value);
+  };
   return (
     <div className="outage-drawer-forms-cotainer">
       <Tabs tabs={tabs} activeTab={activeTab} onTabClick={setActiveTab} />
@@ -87,17 +91,17 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
               <>
                 <div className="outage-drawer-forms-cotainer__content-adress-dates">
                   <DateInput
+                    dateFormat="YYYY/MM/DD HH:mm"
+                    hasTime={true}
+                    onChange={() => {}}
+                    label="Planlanan Başlangıç Zamanı"
+                  />
+                  <DateInput
                     // value={todayDate}
                     dateFormat="YYYY/MM/DD HH:mm"
                     hasTime={true}
                     onChange={() => {}}
                     label="Planlanan Bitiş Zamanı"
-                  />
-                  <DateInput
-                    dateFormat="YYYY/MM/DD HH:mm"
-                    hasTime={true}
-                    onChange={() => {}}
-                    label="Planlanan Başlangıç Zamanı"
                   />
                 </div>
                 <SelectInput
@@ -122,7 +126,19 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
           </div>
         ) : (
           <div className="outage-drawer-forms-cotainer__content-omp">
-            <Input label="CBS ID" placeholder="CBS ID giriniz" />
+            <Input
+              label="CBS ID"
+              placeholder="CBS ID giriniz"
+              onChange={changeHandler}
+            />
+            {cbsValue ? (
+              <>
+                <Input label="İl" disabled={true} value={"Diyarbakır"} />
+                <Input label="İlçe" disabled={true} value={"Kayapınar"} />
+                <Input label="Mahalle" disabled={true} value={"Peyas"} />
+                <Input label="Cadde/Sokak" disabled={true} value={"Gül"} />
+              </>
+            ) : null}
             {drawerValues.formType == "plansız" ? (
               <>
                 <SelectInput
@@ -151,7 +167,7 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                     dateFormat="YYYY/MM/DD HH:mm"
                     hasTime={true}
                     onChange={() => {}}
-                    label="Planlanan Başlangıç Zamanı"
+                    label="Planlanan Bitiş Zamanı"
                   />
                 </div>
                 <SelectInput

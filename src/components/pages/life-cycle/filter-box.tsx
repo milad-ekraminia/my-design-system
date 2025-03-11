@@ -14,19 +14,29 @@ interface FilterBoxProps {
 const FilterBox = ({ setOutageNumber, outageNumber }: FilterBoxProps) => {
   const selectOptions = [
     {
-      displayName: "121584",
-      value: 121584,
+      displayName: "Kesinti Numarası",
+      value: 1,
       id: 1,
     },
     {
-      displayName: "44845",
-      value: 44845,
+      displayName: "OMP ID",
+      value: 2,
       id: 2,
     },
     {
-      displayName: "77484",
+      displayName: "CBS ID",
       value: 77484,
       id: 3,
+    },
+    {
+      displayName: "Başlangıç Tarihi Seçiniz",
+      value: 77484,
+      id: 4,
+    },
+    {
+      displayName: "Bitiş Tarihi Seçiniz",
+      value: 77484,
+      id: 5,
     },
   ];
   return (

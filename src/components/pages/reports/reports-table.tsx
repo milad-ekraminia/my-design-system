@@ -22,7 +22,6 @@ export const ReportsTable = () => {
     if (value == "4") {
       setShowDateModal(true);
     }
-    console.log(value);
   };
   return (
     <>

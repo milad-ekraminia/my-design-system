@@ -3,6 +3,8 @@ import { TextArea } from "@/components/ui/input/textarea/textarea";
 import Table from "@/components/ui/Table/table";
 import { cancelationReasonsOptions } from "@/helpers/data/notification";
 import {
+  archiveOutageColumn,
+  archiveOutageData,
   CancelNotificationColumn,
   CancelNotificationData,
   plannedOutageColumn,
@@ -24,10 +26,18 @@ const CancelNotification = ({
   modalValues,
   cancelationStep,
 }: CancelNotificationProps) => {
-  const dataArr =
-    modalValues?.type == "planned-outage"
-      ? plannedOutageData
-      : CancelNotificationData;
+
+  const getDataArr = () => {
+    if (modalValues?.type === "planned-outage") {
+      return plannedOutageData;
+    } else if (modalValues?.type === "archive-notif") {
+      return archiveOutageData;
+    } else {
+      return CancelNotificationData;
+    }
+  };
+
+  const dataArr = getDataArr();
   const [chosenRows, setChosenRows] = useState<number[]>([
     ...dataArr.map((row) => row.id),
   ]);
@@ -53,43 +63,75 @@ const CancelNotification = ({
   const deselectAllRows = () => {
     setChosenRows([]);
   };
-  return cancelationStep == 0 || modalValues?.type != "cancel-notif" ? (
-    itemAmount == 1 ? (
-      <p className="operation-notif-body">{modalValues?.text}</p>
-    ) : (
-      <div className="multiple-cancel-notification">
-        <Table
-          data={
-            modalValues?.type == "planned-outage"
-              ? plannedOutageData
-              : CancelNotificationData
-          }
-          columns={
-            modalValues?.type == "planned-outage"
-              ? plannedOutageColumn
-              : CancelNotificationColumn
-          }
-          isLoading={false}
-          renderLoading={() => <div>Loading...</div>}
-          maxHeight="400px"
-          hasPagination={false}
-          hasCheckbox={true}
-          selectRowsHandler={selectRowsHandler}
-          selectedRows={chosenRows}
-        />
-      </div>
-    )
-  ) : (
-    <div className="outage-cancelation__reason">
-      <SelectInput
-        placeholder="İptal Nedeni seçiniz"
-        label="İptal Nedeni"
-        setValue={() => {}}
-        options={cancelationReasonsOptions ?? []}
-      />
-      <TextArea label="Açıklama" placeholder="Metin giriniz." />
-    </div>
-  );
-};
 
+  console.log("🚀 ~ renderContent ~ modalValues:", cancelationStep);
+  const renderContent = () => {
+    if (cancelationStep == 0 || modalValues?.type != "cancel-notif") {
+      if (itemAmount == 1) {
+        // return <p className="operation-notif-body">{modalValues?.text}</p>;
+        return <p className="operation-notif-body">{modalValues?.text}</p>;
+      } else {
+        const tableData =
+          modalValues?.type === "planned-outage"
+            ? plannedOutageData
+            : modalValues?.type === "archive-notif"
+            ? archiveOutageData
+            : CancelNotificationData;
+        const tableColumns =
+          modalValues?.type === "planned-outage"
+            ? plannedOutageColumn
+            : modalValues?.type === "archive-notif"
+            ? archiveOutageColumn
+            : CancelNotificationColumn;
+        // const tableData = () => {
+        //   if (modalValues?.type === "planned-outage") {
+        //     return plannedOutageData;
+        //   } else if (modalValues?.type === "archive-notif") {
+        //     return archiveOutageData;
+        //   } else {
+        //     return CancelNotificationData;
+        //   }
+        // };
+        // const tableColumns = () => {
+        //   if (modalValues?.type === "planned-outage") {
+        //     return plannedOutageColumn;
+        //   } else if (modalValues?.type === "archive-notif") {
+        //     return archiveOutageColumn;
+        //   } else {
+        //     return CancelNotificationColumn;
+        //   }
+        // };
+        return (
+          <div className="multiple-cancel-notification">
+            <Table
+              data={tableData}
+              columns={tableColumns}
+              isLoading={false}
+              renderLoading={() => <div>Loading...</div>}
+              maxHeight="400px"
+              hasPagination={false}
+              hasCheckbox={true}
+              selectRowsHandler={selectRowsHandler}
+              selectedRows={chosenRows}
+            />
+          </div>
+        );
+      }
+    } else {
+      return (
+        <div className="outage-cancelation__reason">
+          <SelectInput
+            placeholder="İptal Nedeni seçiniz"
+            label="İptal Nedeni"
+            setValue={() => {}}
+            options={cancelationReasonsOptions ?? []}
+          />
+          <TextArea label="Açıklama" placeholder="Metin giriniz." />
+        </div>
+      );
+    }
+  };
+
+  return renderContent();
+};
 export default CancelNotification;

@@ -4,8 +4,8 @@ import { NotificationModal } from "@/components/ui/notification/notification-mod
 
 import { useState } from "react";
 import { AddNewUser } from "./modals/add-new-user";
-import { TextEditorSvg } from "@/assets/icons/text-editor-svg";
 import UsersTable from "./tables/users-table";
+import Drawer from "@/components/ui/drawer/drawer";
 
 interface SettingsUsersTableProps {
   handlebackClick: (section: string) => void;
@@ -28,9 +28,7 @@ export const SettingsUsersTable = ({
   const handleAddUserCloseModal = () => {
     setAddUserModalOpen(false);
   };
-  const handleAddUserCancel = () => {
-    setAddUserModalOpen(false);
-  };
+  
 
   const handleAddUserConfirm = () => {
     setAddUserModalOpen(false);
@@ -58,19 +56,16 @@ export const SettingsUsersTable = ({
           Kullanıcı Mehmet Aslan’i silmek istediğinizden emin misiniz?
         </p>
       </NotificationModal>
-      <NotificationModal
+      <Drawer
         isOpen={addUserModalOpen}
         onClose={handleAddUserCloseModal}
         title={"Yeni Kullanıcı Ekleme"}
-        onConfirm={handleAddUserConfirm}
-        onCancel={handleAddUserCancel}
-        submitButtonText="Kaydet"
-        cancelButtonText="Vazgeç"
-        footerType="addNotif"
-        icon={<TextEditorSvg />}
+        onSubmit={handleAddUserConfirm}
+        closeBtnText={"Vazgeç"}
+        submitBtnText={"Kaydet"}
       >
         <AddNewUser />
-      </NotificationModal>
+      </Drawer>
     </>
   );
 };

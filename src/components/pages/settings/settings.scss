@@ -292,18 +292,14 @@
   }
 }
 .role-modal {
-  width: 600px;
+  
   @include flex-center(space-between, flex-start);
   flex-direction: column;
   gap: var(--spacing-2xl);
-  &__header {
-    width: 100%;
-    padding: var(--spacing-xl) var(--spacing-3xl);
-    border-bottom: 1px solid var(--border-secondary);
-    @include text-style(text-primary-900, text-lg, 600, text-lg);
-  }
+ height: 100%;
   &__body {
     width: 100%;
+    height: 100%;
     padding: 0 var(--spacing-3xl) 0 var(--spacing-3xl);
     @include flex-center(flex-start, flex-start);
     flex-direction: column;
@@ -332,7 +328,7 @@
         @include flex-center(flex-start, flex-start);
         flex-direction: column;
         gap: var(--spacing-lg);
-        max-height: 400px;
+        // max-height: 400px;
         overflow: auto;
         .permission-item {
           width: 100%;

@@ -4,7 +4,7 @@ import NotificationTable from "@/components/pages/notification/notification-tabl
 
 const Bildirim = () => {
   return (
-    <MainLayout title="Bildirimler" hasNotification={true}>
+    <MainLayout title="Bildirimler" hasNotification={true} hasRefresh={true}>
       <NotificationCards />
       <NotificationTable />
     </MainLayout>

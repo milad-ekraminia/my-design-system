@@ -18,7 +18,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { outageColumns } from "@/helpers/data/outage";
+import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage";
 
 interface SearchContentProps {
   setSelectedColumnKeys: React.Dispatch<React.SetStateAction<string[]>>;
@@ -43,7 +43,11 @@ const SortableItem: React.FC<{ id: string; children: React.ReactNode }> = ({
     </div>
   );
 };
+ const handleRowClick = (rowData: number) => {
+   console.log("rowData", rowData);
 
+ };
+ const outageColumns = outageColumnsConfig(handleRowClick);
 const SearchContent = ({
   setSelectedColumnKeys,
   selectedColumnKeys,

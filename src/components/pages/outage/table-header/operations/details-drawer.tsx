@@ -1,7 +1,6 @@
 import Tabs from "@/components/ui/tabs/tabs";
 import {
   getOutageDetailsColumns,
-  outageData,
   outageDetailsTabs,
   outageDetailsUploadData,
   tabFiveColumn,
@@ -15,7 +14,7 @@ import {
   tabTwoColumn,
   tabTwoData,
 } from "@/helpers/data/outage";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Table from "@/components/ui/Table/table";
 import DetailsUploadTableHeader from "./details/details-upload-table-header";
 import DataDetails from "./details/data-details";
@@ -23,10 +22,14 @@ import DataDetails from "./details/data-details";
 const DetailsDrawer = () => {
   const [activeTab, setActiveTab] = useState("data");
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
+  const [activeTableData, setActiveTableData] = useState(tabTwoData);
+  useEffect(() => {
+    setActiveTableData(tabContent[activeTab]?.data);
+  }, [activeTab]);
 
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
-      if (selectedRows.length === outageData.length) {
+      if (selectedRows.length === activeTableData.length) {
         deselectAllRows();
       } else {
         selectAllRows();
@@ -40,7 +43,7 @@ const DetailsDrawer = () => {
     }
   };
   const selectAllRows = () => {
-    setSelectedRows(outageData.map((row) => row.id));
+    setSelectedRows(activeTableData.map((row) => row.id));
   };
   const deselectAllRows = () => {
     setSelectedRows([]);

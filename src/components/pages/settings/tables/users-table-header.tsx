@@ -41,7 +41,7 @@ const UsersTableHeader = ({
           }}
           disabled={selectedRows.length > 0}
         >
-          Kullanıcı Ekle
+          Yeni Kullanıcı Ekle
         </Button>
         <Button variant="secondary" leftIcon={<DownloadSvg stroke="#175CD3" />}>
           Dışa Aktar

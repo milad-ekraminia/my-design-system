@@ -1361,7 +1361,7 @@ export const outageDetailsTabs = [
     id: 5,
   },
   {
-    title: "DOKÜMANLAR LİSTESİ",
+    title: "DOKÜMANLAR",
     value: "documents",
     id: 6,
   },

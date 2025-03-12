@@ -393,7 +393,7 @@ export const rolesData = {
           name: "Plansız SMS/E-Mail Şablonu Görüntüleme",
           enabled: true,
         },
-        { id: "2", name: "Kesinti", enabled: true },
+        // { id: "2", name: "Kesinti", enabled: true },
         {
           id: "3",
           name: "Plansız SMS/E-Mail Şablonu Oluşturma",

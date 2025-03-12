@@ -53,6 +53,7 @@ export const Ayarlar = () => {
             handlebackClick={handleSectionClick}
             title={title}
             tabList={unPlannedSmsTabs}
+            type={"unPlanned"}
           />
         )}
         {activeSection == "planned" && (
@@ -60,6 +61,7 @@ export const Ayarlar = () => {
             handlebackClick={handleSectionClick}
             title={title}
             tabList={plannedSmsTabs}
+            type={'planned'}
           />
         )}
         {activeSection == "users-table" && (

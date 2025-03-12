@@ -917,3 +917,16 @@ export const kvkkData = [
     id: 8,
   },
 ];
+export const scheduledSmsPlaceholders = [
+  "[İlçe]",
+  "[Mahalle]",
+  "[Planlanan Başlangıç Tarihi]",
+  "[Planlanan Bitiş Tarihi]",
+  "[Kesinti Nedeni]",
+];
+export const unScheduledSmsPlaceholders = [
+  "[İlçe]",
+  "[Mahalle]",
+  "[[Başlangıç Tarihi]]",
+  "[[Şikayet Türü]]",
+];

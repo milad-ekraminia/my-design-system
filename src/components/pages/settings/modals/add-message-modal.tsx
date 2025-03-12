@@ -1,9 +1,15 @@
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
+import {
+  scheduledSmsPlaceholders,
+  unScheduledSmsPlaceholders,
+} from "@/helpers/data/settings";
 import { useState } from "react";
-
-export const AddMessageModal = () => {
+interface AddMessageModalProps {
+  type: string;
+}
+export const AddMessageModal = ({ type }: AddMessageModalProps) => {
   const [values, setValues] = useState({
     sablon: "",
     başlık: "",
@@ -41,6 +47,23 @@ export const AddMessageModal = () => {
       };
     });
   };
+  const textAreaHandler = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const { value } = event.target;
+    setValues((prev) => {
+      return {
+        ...prev,
+        text: value,
+      };
+    });
+  };
+  const placeholderItemsHandler = (item: string) => {
+    setValues((prev) => {
+      return {
+        ...prev,
+        text: prev.text + item,
+      };
+    });
+  };
   return (
     <div className="add-message-modal">
       <SelectInput
@@ -58,7 +81,19 @@ export const AddMessageModal = () => {
           selectInputHandler(e.target.value, "başlık")
         }
       />
-      <TextArea label="Mesaj Metni" placeholder="Metin giriniz" rows={4} />
+      <TextArea
+        label="Mesaj Metni"
+        placeholder="Metin giriniz"
+        rows={4}
+        textAreaHandler={textAreaHandler}
+        placeholderItemsHandler={placeholderItemsHandler}
+        placeholderItems={
+          type === "unPlanned"
+            ? unScheduledSmsPlaceholders
+            : scheduledSmsPlaceholders
+        }
+        value={values.text}
+      />
     </div>
   );
 };

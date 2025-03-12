@@ -14,6 +14,8 @@ interface ListMessagesProps {
   handleChosenSms: (sms: Message, section: string) => void;
   chosenSms: Messages;
   title: string;
+  type: string;
+
   tabList: {
     title: string;
     value: string;
@@ -25,6 +27,7 @@ export const ListMessages = ({
   chosenSms,
   title,
   tabList,
+  type,
 }: ListMessagesProps) => {
   const [activeTab, setActiveTab] = useState<string>(tabList[0].value);
   const [showAddNewMsg, setShowAddNewMsg] = useState<boolean>(false);
@@ -94,7 +97,7 @@ export const ListMessages = ({
         footerType="addNotif"
         icon={<TextEditorSvg />}
       >
-        <AddMessageModal />
+        <AddMessageModal type={type} />
       </NotificationModal>
     </>
   );

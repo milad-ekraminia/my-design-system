@@ -23,7 +23,8 @@ interface ModalProps {
     | "confirmationNotif"
     | "confirmationError"
     | "fullNotif"
-    | "addNotif";
+    | "addNotif"
+    | "noFooter";
   icon?: React.ReactNode;
 }
 
@@ -43,7 +44,7 @@ export const NotificationModal: React.FC<ModalProps> = ({
 }) => {
   if (!isOpen) return null;
   const footerSection = () => {
-    return (
+    return footerType != "noFooter" ? (
       <div
         className={getClassNames("notification-modal__footer-buttons", [
           [footerType != "confirmationNotif", "full-width"],
@@ -75,6 +76,8 @@ export const NotificationModal: React.FC<ModalProps> = ({
           </Button>
         )}
       </div>
+    ) : (
+      <></>
     );
   };
   return (
@@ -94,7 +97,7 @@ export const NotificationModal: React.FC<ModalProps> = ({
                 footerType != "confirmationNotif" && footerType != "addNotif",
                 "danger",
               ],
-              [footerType == "addNotif", "add"],
+              [footerType == "addNotif" || footerType =='noFooter', "add"],
             ])}
           >
             {icon}

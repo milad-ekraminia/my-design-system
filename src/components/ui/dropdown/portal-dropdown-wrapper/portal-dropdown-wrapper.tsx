@@ -10,6 +10,7 @@ interface PortalDropdownProps {
   bottomButtons?: React.ReactNode;
   toggleBtn?: React.ReactNode;
   leftOffset?: number;
+  yOffset?: number;
   direction?: "left" | "right" | "up" | "down";
 }
 
@@ -20,6 +21,7 @@ export const PortalDropdownWrapper: React.FC<PortalDropdownProps> = ({
   bottomButtons,
   toggleBtn,
   leftOffset = 0,
+  yOffset = 0,
   direction = "down",
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -43,20 +45,20 @@ export const PortalDropdownWrapper: React.FC<PortalDropdownProps> = ({
       const buttonRect = buttonRef.current.getBoundingClientRect();
 
       let newLeft = buttonRect.left + leftOffset;
-      let newTop = direction === "up" ? buttonRect.top : buttonRect.bottom;
+      let newTop =
+        direction === "up"
+          ? buttonRect.top + yOffset
+          : buttonRect.bottom + yOffset;
 
-      // Ensure dropdown stays within viewport
       if (dropdownRef.current) {
         const dropdownRect = dropdownRef.current.getBoundingClientRect();
 
-        // Adjust horizontal position
         if (newLeft + dropdownRect.width > window.innerWidth) {
           newLeft = window.innerWidth - dropdownRect.width - 10;
         } else if (newLeft < 0) {
           newLeft = 10;
         }
 
-        // Adjust vertical position
         if (newTop + dropdownRect.height > window.innerHeight) {
           newTop = buttonRect.top - dropdownRect.height;
         } else if (newTop < 0) {

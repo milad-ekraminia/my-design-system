@@ -873,3 +873,47 @@ export const userModalRoleOptions = [
     id: 9,
   },
 ];
+export const kvkkData = [
+  {
+    displayName: "Sözleşme No",
+    status: true,
+
+    id: 1,
+  },
+  {
+    displayName: "Abone Adı-Soyadı ",
+    status: true,
+
+    id: 2,
+  },
+  {
+    displayName: "Tesisat No ",
+    status: false,
+    id: 3,
+  },
+  {
+    displayName: "Abone İletişim No ",
+    status: false,
+    id: 4,
+  },
+  {
+    displayName: "Abone E-Mail ",
+    status: true,
+    id: 5,
+  },
+  {
+    displayName: "Abone İl ",
+    status: false,
+    id: 6,
+  },
+  {
+    displayName: "Abone İlçe ",
+    status: true,
+    id: 7,
+  },
+  {
+    displayName: "Abone Mahalle ",
+    status: true,
+    id: 8,
+  },
+];

@@ -22,7 +22,7 @@ const OverviewAside = () => {
       <SideChartContainer
         title={areaChartTitle}
         desc="30 dakika önce güncellendi"
-        options={<Toggle isOn={isNotification} setIsOn={setIsNotification} />}
+        options={<Toggle hasColorChange={false} isOn={isNotification} setIsOn={setIsNotification} />}
       >
         <DonutChart
           series={donutChartSeries}

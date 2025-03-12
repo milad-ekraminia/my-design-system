@@ -9,7 +9,11 @@
     width: 0;
     height: 0;
   }
-
+  &.color-change {
+    .toggle__slider {
+      background-color: var(--bg-tertiary);
+    }
+  }
   &__slider {
     position: absolute;
     cursor: pointer;

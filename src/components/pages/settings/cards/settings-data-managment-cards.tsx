@@ -20,7 +20,7 @@ const SettingsDataManagmentCards = ({
             <div className="settings-top-cards__item-actions">
               <Button
                 variant="secondary"
-                onClick={() => handleSectionClick("", "")}
+                onClick={() => handleSectionClick("kvkk")}
               >
                 Ayarları Görüntüle
               </Button>

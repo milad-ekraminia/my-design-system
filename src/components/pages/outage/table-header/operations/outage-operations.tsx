@@ -67,7 +67,6 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
   };
 
   const optionsHandler = (option: string) => {
-    console.log("🚀 ~ optionsHandler ~ option:", option);
     switch (option) {
       case "cancel-notif":
         setIsModalOpen(!isModalOpen);

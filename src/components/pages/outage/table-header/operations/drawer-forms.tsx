@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input/Input";
 import { drawerFormsSelectOptions } from "@/helpers/data/outage";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
 import DateInput from "@/components/ui/input/date-input/date-input";
+import { CircledWarningSvg } from "@/assets/icons/circled-warning-svg";
 
 interface DrawerProps {
   drawerValues: {
@@ -31,6 +32,17 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
     <div className="outage-drawer-forms-cotainer">
       <Tabs tabs={tabs} activeTab={activeTab} onTabClick={setActiveTab} />
       <div className="outage-drawer-forms-cotainer__content">
+        {drawerValues?.formType == "planlı" ? (
+          <div className="warning-box">
+            <div className="warning-box__icon">
+              <CircledWarningSvg />
+            </div>
+            <p className="warning-box__text">
+              Planlı Kesinti planlanan başlangıç zamanından en az 48 saat önce
+              oluşturulmalıdır.
+            </p>
+          </div>
+        ) : null}
         {activeTab == "Address" ? (
           <div className="outage-drawer-forms-cotainer__content-adress">
             <SelectInput

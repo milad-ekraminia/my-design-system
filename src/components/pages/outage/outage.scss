@@ -8,7 +8,7 @@
     height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: var(--spacing-lg);
     &-adress,
     &-omp {
       display: flex;
@@ -60,6 +60,17 @@
           align-items: center;
           border-radius: var(--radius-md);
         }
+      }
+    }
+    .warning-box {
+      @include flex-center(flex-start, flex-start);
+      gap: var(--spacing-lg);
+      width: 100%;
+      padding: var(--spacing-xl);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-primary);
+      &__text {
+        @include text-style(text-tertiary-600, text-sm, 400, text-sm);
       }
     }
   }

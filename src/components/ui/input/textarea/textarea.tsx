@@ -8,7 +8,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   rows?: number;
   placeholderItems?: string[];
   placeholderItemsHandler?: (item: string) => void;
-  textAreaHandler: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
+  textAreaHandler?: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
 }
 
 export const TextArea: React.FC<InputProps> = ({

@@ -10,6 +10,7 @@ import { getClassNames } from "@/helpers/get-class-names";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { TextEditorSvg } from "@/assets/icons/text-editor-svg";
 import { AddMessageModal } from "../modals/add-message-modal";
+import { DangerSvg } from "@/assets/icons/danger-svg";
 interface ListMessagesProps {
   handleChosenSms: (sms: Message, section: string) => void;
   chosenSms: Messages;
@@ -31,6 +32,7 @@ export const ListMessages = ({
 }: ListMessagesProps) => {
   const [activeTab, setActiveTab] = useState<string>(tabList[0].value);
   const [showAddNewMsg, setShowAddNewMsg] = useState<boolean>(false);
+  const [showDelete, setShowDelete] = useState<boolean>(false);
   const handleAddUserCancel = () => {
     setShowAddNewMsg(false);
   };
@@ -57,6 +59,7 @@ export const ListMessages = ({
               leftIcon={
                 <TrashSvg stroke={chosenSms[activeTab] ? "#fff" : "#98A2B3"} />
               }
+              onClick={() => setShowDelete(true)}
             >
               Sil
             </Button>
@@ -98,6 +101,21 @@ export const ListMessages = ({
         icon={<TextEditorSvg />}
       >
         <AddMessageModal type={type} />
+      </NotificationModal>
+      <NotificationModal
+        isOpen={showDelete}
+        onClose={() => setShowDelete(false)}
+        title={"UYARI"}
+        onConfirm={() => setShowDelete(false)}
+        onCancel={() => setShowDelete(false)}
+        submitButtonText="Sil"
+        cancelButtonText="Vazgeç"
+        footerType="confirmationError"
+        icon={<DangerSvg />}
+      >
+        <p className="sms-delete-body">
+          Şablon silinecektir. Onaylıyor musunuz?{" "}
+        </p>
       </NotificationModal>
     </>
   );

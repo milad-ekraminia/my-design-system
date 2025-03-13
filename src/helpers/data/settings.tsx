@@ -346,10 +346,21 @@ export const rolesData = {
       name: "Harita",
       Icon: MapSvg,
       permissions: [
-        { id: "1", name: "Harita listele", enabled: true },
-        { id: "2", name: "Harita kesintiye ata", enabled: false },
-        { id: "3", name: "Harita listele", enabled: false },
-        { id: "4", name: "Harita kesintiye ata", enabled: true },
+        {
+          id: "1",
+          name: "Uzun Süreli Kesintiler Listesini Görüntüleme",
+          enabled: true,
+        },
+        { id: "2", name: "Poligon Çizebilme", enabled: false },
+        {
+          id: "3",
+          name: "Kesintiye Bağlama/Manuel Birleştirme",
+          enabled: false,
+        },
+        { id: "4", name: "Özet Bilgileri Görüntüleme", enabled: true },
+        { id: "5", name: "Harita Katmanlarını Görüntüleme", enabled: true },
+        { id: "6", name: "Harita Dashboard Görüntüleme", enabled: true },
+        { id: "7", name: "Manevra/Pozisyon Değişikliği ", enabled: true },
       ],
     },
     {

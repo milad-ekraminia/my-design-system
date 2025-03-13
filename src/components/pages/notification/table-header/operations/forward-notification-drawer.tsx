@@ -5,6 +5,8 @@ import {
   drawerFormsSelectOptions,
   notificationForward,
 } from "@/helpers/data/notification";
+import { openDrawer } from "@/store/app/drawer-slice";
+import { useDispatch } from "react-redux";
 interface ForwardNotificationProps {
   isOpen: boolean;
   onClose: () => void;
@@ -20,6 +22,10 @@ const ForwardNotification = ({
 }: ForwardNotificationProps) => {
   const submitHandler = () => {
     onClose();
+  };
+  const dispatch = useDispatch();
+  const idClickHandler = () => {
+    dispatch(openDrawer({ title: "TBC524", type: "notification" }));
   };
   return (
     <Drawer
@@ -50,8 +56,10 @@ const ForwardNotification = ({
           <div className="forward-notification__forwarding-header">
             <span className="title">Yönlendirilecek Birim</span>
             <p className="description">
-              <button className="item-id">84832</button> nolu bildirim
-              seçtiğiniz operasyon birimine yönlendirilecektir.
+              <button className="item-id" onClick={idClickHandler}>
+                84832
+              </button>{" "}
+              nolu bildirim seçtiğiniz operasyon birimine yönlendirilecektir.
             </p>
           </div>
           <div className="forward-notification__forwarding-body">

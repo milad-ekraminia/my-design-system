@@ -11,6 +11,7 @@ interface SettingsRolesTableProps {
   setIsDeleteModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setRoleModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setIsNotifModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setNotifText: React.Dispatch<React.SetStateAction<string>>;
 }
 
 const RolesTable = ({
@@ -18,9 +19,17 @@ const RolesTable = ({
   setIsDeleteModalOpen,
   setRoleModalOpen,
   setIsNotifModalOpen,
+  setNotifText,
 }: SettingsRolesTableProps) => {
-  const handleEdit = () => setRoleModalOpen(true);
-  const handleDelete = () => setIsNotifModalOpen(true);
+  const handleEdit = () => {
+    setNotifText("Rol eklemek için tıklayınız");
+    setRoleModalOpen(true);
+  };
+  const handleDelete = () => {
+    setNotifText("Rol eklemek için tıklayınız");
+
+    setIsNotifModalOpen(true);
+  };
 
   const settingsTableColumn = createTableColumns(handleDelete, handleEdit);
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
@@ -58,6 +67,7 @@ const RolesTable = ({
           setIsDeleteModalOpen={setIsDeleteModalOpen}
           handleEdit={handleEdit}
           selectedRows={selectedRows}
+          handleDelete={handleDelete}
         />
       }
       selectRowsHandler={selectRowsHandler}

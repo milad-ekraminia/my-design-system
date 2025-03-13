@@ -105,6 +105,7 @@
       @include border-style(var(--border-secondary), var(--radius-xl));
       background: var(--bg-primary);
       overflow: auto;
+
       &-header {
         width: 100%;
         @include flex-center(space-between, flex-start);
@@ -396,6 +397,8 @@
               @include flex-center(flex-start, flex-start);
               flex-direction: column;
               gap: var(--spacing-xs);
+              max-height: 400px;
+              overflow: scroll;
               // padding: 0 var(--spacing-lg);
               .sub-item {
                 border-radius: var(--radius-md);
@@ -403,6 +406,7 @@
                 width: 100%;
                 @include flex-center(space-between, flex-start);
                 padding: var(--spacing-md, 8px) var(--spacing-xl);
+
                 .title {
                   @include text-style(
                     text-secondary-700,
@@ -519,7 +523,7 @@
       @include flex-center(flex-start, flex-start);
       flex-direction: column;
       gap: var(--spacing-md);
-      .list-item{
+      .list-item {
         width: 100%;
         @include flex-center(space-between, center);
         padding: var(--spacing-lg) var(--spacing-xl);
@@ -528,4 +532,10 @@
       }
     }
   }
+}
+.sms-delete-body {
+  padding: var(--spacing-xl);
+  @include text-style(text-tertiary-600, text-md, 400, text-md);
+
+  text-align: center;
 }

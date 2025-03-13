@@ -14,7 +14,8 @@ export const SettingsRolesTable = ({
   const [isNotifModalOpen, setIsNotifModalOpen] = useState(false);
   const [roleModalOpen, setRoleModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-
+  const [notifText , setNotifText] = useState("");
+// Seçilen kullanıcılar silinecektir. Onaylıyor musunuz?
   const handleDeleteCancel = () => {
     setIsDeleteModalOpen(false);
   };
@@ -38,6 +39,7 @@ export const SettingsRolesTable = ({
         setIsDeleteModalOpen={setIsDeleteModalOpen}
         setRoleModalOpen={setRoleModalOpen}
         setIsNotifModalOpen={setIsNotifModalOpen}
+        setNotifText={setNotifText}
       />
       <NotificationModal
         isOpen={isNotifModalOpen}
@@ -50,7 +52,7 @@ export const SettingsRolesTable = ({
         icon={<DangerSvg />}
       >
         <p className="settings-rol-alert-notification-body">
-          Rolü silebilmek için kullanıcı sayısı 0 olmalıdır.{" "}
+          Rolü silebilmek için kullanıcı sayısı 0 olmalıdır.
         </p>
       </NotificationModal>
       <NotificationModal

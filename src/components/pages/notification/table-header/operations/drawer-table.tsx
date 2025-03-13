@@ -3,6 +3,8 @@ import { NotificationModal } from "@/components/ui/notification/notification-mod
 import Table from "@/components/ui/Table/table";
 import { useState } from "react";
 import InteruptionsNotification from "./interuptions-notification";
+import { useDispatch } from "react-redux";
+import { openDrawer } from "@/store/app/drawer-slice";
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -43,19 +45,55 @@ export const DrawerTable = ({
     setShowNotificationModal(false);
     onClose();
   };
-
+  const dispatch = useDispatch();
+  const idClickHandler = (type: string) => {
+    handleCloseModal();
+    dispatch(openDrawer({ title: "TBC524", type }));
+  };
   const notifText =
     drawerValues?.type == "ata" ? (
       <span className="interuptions-notification__title">
-        Seçtiğiniz <button className="item-id">1234</button> numaralı bildirim
-        <button className="item-id">3456</button> numaralı kesintiye
-        bağlanacaktır. Onaylıyor musunuz?
+        Seçtiğiniz{" "}
+        <button
+          className="item-id"
+          onClick={() => {
+            idClickHandler("notification");
+          }}
+        >
+          1234
+        </button>{" "}
+        numaralı bildirim
+        <button
+          className="item-id"
+          onClick={() => {
+            idClickHandler("outage");
+          }}
+        >
+          3456
+        </button>{" "}
+        numaralı kesintiye bağlanacaktır. Onaylıyor musunuz?
       </span>
     ) : (
       <span className="interuptions-notification__title">
-        Seçtiğiniz <button className="item-id">1234</button> numaralı bildirim
-        <button className="item-id">3456</button> numaralı kesintiden
-        ayrılacaktır. Onaylıyor musunuz?
+        Seçtiğiniz{" "}
+        <button
+          className="item-id"
+          onClick={() => {
+            idClickHandler("notification");
+          }}
+        >
+          1234
+        </button>{" "}
+        numaralı bildirim
+        <button
+          className="item-id"
+          onClick={() => {
+            idClickHandler("outage");
+          }}
+        >
+          3456
+        </button>{" "}
+        numaralı kesintiden ayrılacaktır. Onaylıyor musunuz?
       </span>
     );
   return (

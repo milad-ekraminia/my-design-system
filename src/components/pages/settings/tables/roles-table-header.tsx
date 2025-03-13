@@ -7,13 +7,14 @@ import { Input } from "@/components/ui/input/Input";
 interface SettingsRolesTableProps {
   handlebackClick: (section: string) => void;
   handleEdit: () => void;
+  handleDelete: () => void;
   setIsDeleteModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   selectedRows: number[];
 }
 const RolesTableHeader = ({
   handlebackClick,
   handleEdit,
-  setIsDeleteModalOpen,
+  setIsDeleteModalOpen,handleDelete,
   selectedRows,
 }: SettingsRolesTableProps) => {
   return (
@@ -40,7 +41,7 @@ const RolesTableHeader = ({
             handleEdit();
           }}
         >
-          Yeni Rol
+          Yeni Rol Ekle
         </Button>
 
         <Button
@@ -48,7 +49,7 @@ const RolesTableHeader = ({
           disabled={selectedRows.length === 0}
           leftIcon={<TrashSvg stroke={"#fff"} />}
           onClick={() => {
-            setIsDeleteModalOpen(true);
+            handleDelete();
           }}
         >
           Sil

@@ -249,17 +249,17 @@ export const stepData = [
     title: "Raporlara etkisi",
     tabs: [
       {
-        title: "Tablo - 1",
+        title: "Tablo 0-1",
         value: "Table-1",
         id: 1,
       },
       {
-        title: "Tablo - 5",
+        title: "Tablo 0-5",
         value: "Table-5",
         id: 2,
       },
       {
-        title: "Tablo 3-4",
+        title: "Tablo 0-3-4",
         value: "Table-3-4",
         id: 3,
       },

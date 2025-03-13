@@ -2,26 +2,86 @@ import TreeMap from "@/components/ui/charts/tree-map";
 import SideChartContainer from "../side-chart-container";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import PieChart from "@/components/ui/charts/pie-chart";
-
+import { useState } from "react";
+import {
+  batmanDistricts,
+  diyarbakirDistricts,
+  mardinDistricts,
+  sanliurfaDistricts,
+  siirtDistricts,
+  sirnakDistricts,
+  treeMapProvinces,
+} from "@/helpers/data/tree-map";
 interface NotificationsAsideProps {
   tesisatlı: number;
   tesisatsız: number;
   time: number;
+}
+interface treeMapData {
+  x: string;
+  y: number;
 }
 
 const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
   const series = [1500, 420];
   const labels = ["Tesisatlı", "Tesisatsız"];
   const percentegates = [65, 35];
+  const [seriesData, setSeriesData] = useState(treeMapProvinces);
+  const [clickedOnce, setClickedOnce] = useState(false);
+  const [breadcrumbs, setBreadcrumbs] = useState<string[]>([]);
+  const cityDistrictsMap: Record<string, treeMapData[]> = {
+    "Şanlıurfa(2k)": sanliurfaDistricts,
+    "Diyarbakır(8k)": diyarbakirDistricts,
+    "Mardin(2k)": mardinDistricts,
+    "Batman(120)": batmanDistricts,
+    "Siirt(100)": siirtDistricts,
+    "Şırnak(8k)": sirnakDistricts,
+  };
 
+  const handleCityClick = (event: any, chartContext: any, config: any) => {
+    if (clickedOnce) return;
+
+    const clickedIndex = config?.dataPointIndex;
+
+    if (
+      clickedIndex === undefined ||
+      clickedIndex < 0 ||
+      clickedIndex >= seriesData.length
+    ) {
+      return;
+    }
+
+    const clickedCity = seriesData[clickedIndex]?.x;
+    if (!clickedCity) return;
+
+    const newSeriesData = cityDistrictsMap[clickedCity] || sanliurfaDistricts;
+    setSeriesData(newSeriesData);
+    setBreadcrumbs((prev) => [...prev, clickedCity]);
+    setClickedOnce(true);
+  };
+  const handleBreadcrumbClick = (index: number) => {
+    if (index === -1) {
+      setSeriesData(treeMapProvinces);
+      setBreadcrumbs([]);
+          setClickedOnce(false);
+
+    } else {
+      const newBreadcrumbs = breadcrumbs.slice(0, index + 1);
+      setSeriesData(cityDistrictsMap[newBreadcrumbs[index]] || seriesData);
+      setBreadcrumbs(newBreadcrumbs);
+    }
+  };
   return (
     <>
       <SideChartContainer
         title="İllere Göre Bildirim"
         desc={`${data.time} dakika önce güncellendi`}
         options={<SelectInput options={[]} placeholder="Oca 10 - Oca 17" />}
+        showBreadCrumb={true}
+        handleBreadcrumbClick={handleBreadcrumbClick}
+        breadcrumbs={breadcrumbs}
       >
-        <TreeMap />
+        <TreeMap handleCityClick={handleCityClick} seriesData={seriesData} />
       </SideChartContainer>
       <div className="dashboard-aside__line"></div>
       <SideChartContainer

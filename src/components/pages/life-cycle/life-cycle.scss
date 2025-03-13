@@ -12,6 +12,9 @@
   background-color: var(--bg-secondary);
 
   @include border-style(var(--border-disabled-subtle), var(--radius-xl));
+  .date-input{
+    width: 100%;
+  }
 }
 
 .life-cycle-info-wrapper {
@@ -92,6 +95,13 @@
     // width: 100%;
     white-space: nowrap;
     width: fit-content;
+    &.item-id .value {
+      color: var(--text-brand-secondary-700);
+      letter-spacing: 0%;
+      text-decoration: underline;
+      text-decoration-style: solid;
+      text-decoration-thickness: 0%;
+    }
     .title {
       @include text-style(text-secondary-700, text-sm, 500, text-sm);
     }

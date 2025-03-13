@@ -36,7 +36,7 @@ const SideChartContainer = ({
           {breadcrumbs.map((crumb, index) => (
             <span
               key={crumb}
-              className="breadcrumb-item"
+              className="breadcrumb-item active"
               onClick={() => handleBreadcrumbClick(index)}
             >
               &gt; {crumb}

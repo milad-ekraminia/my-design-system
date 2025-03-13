@@ -15,14 +15,20 @@ import DateInput from "@/components/ui/input/date-input/date-input";
 
 export const ReportsTable = () => {
   const [showDateModal, setShowDateModal] = useState(false);
+  const [tableValue, setTableValue] = useState(reportsTableOptions[0]?.value);
+  const [reportsValue, setReportsValue] = useState(
+    reportsDateOptions[0]?.value
+  );
   const tableSelectHandler = (value: string) => {
-    console.log(value);
+    setTableValue(Number(value));
   };
   const dateSelectHandler = (value: string) => {
-    if (value == "4") {
+    if(value == "4" ) {
       setShowDateModal(true);
     }
+    setReportsValue(Number(value));
   };
+
   return (
     <>
       <div className="reports-table">
@@ -32,11 +38,13 @@ export const ReportsTable = () => {
               setValue={tableSelectHandler}
               options={reportsTableOptions}
               placeholder="Tablo-1"
+              selected={tableValue}
             />
             <SelectInput
               setValue={dateSelectHandler}
               options={reportsDateOptions}
               placeholder="Tablo-1"
+              selected={reportsValue}
             />
           </div>
           <div className="box">

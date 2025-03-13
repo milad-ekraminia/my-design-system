@@ -6,6 +6,7 @@ const Kesinti = () => {
   return (
     <MainLayout title="Kesintiler" hasRefresh={true}>
       <OutageCards />
+      
       <OutageTable />
     </MainLayout>
   );

@@ -433,7 +433,7 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
           color: "blue",
           background: "none",
           fontSize: "16px",
-          textDecorationLine:'underline'
+          textDecorationLine: "underline",
         }}
       >
         <span>{getValue()}</span>
@@ -1040,12 +1040,30 @@ export const CancelNotificationData = [
   },
 ];
 
-export const CancelNotificationColumn = [
+export const CancelNotificationColumn = (
+  handleRowClick: (rowData: number, type: string) => void
+) => [
   {
     header: "Kesinti Numarası",
     accessorKey: "kesintiNumarası",
     flex: "unset",
     size: 150,
+
+    cell: ({ getValue }) => (
+      <button
+        className="outage-document-cell"
+        onClick={() => handleRowClick(getValue(), "outage")}
+        style={{
+          cursor: "pointer",
+          color: "blue",
+          background: "none",
+          fontSize: "16px",
+          textDecorationLine: "underline",
+        }}
+      >
+        <span>{getValue()}</span>
+      </button>
+    ),
   },
 
   {
@@ -1161,12 +1179,30 @@ export const plannedOutageData = [
   },
 ];
 
-export const plannedOutageColumn = [
+export const plannedOutageColumn = (
+  handleRowClick: (rowData: number, type: string) => void
+) => [
   {
     header: "Kesinti Numarası",
     accessorKey: "kesintiNumarası",
     flex: "unset",
     size: 150,
+
+    cell: ({ getValue }) => (
+      <button
+        className="outage-document-cell"
+        onClick={() => handleRowClick(getValue(), "outage")}
+        style={{
+          cursor: "pointer",
+          color: "blue",
+          background: "none",
+          fontSize: "16px",
+          textDecorationLine: "underline",
+        }}
+      >
+        <span>{getValue()}</span>
+      </button>
+    ),
   },
 
   {
@@ -1276,12 +1312,30 @@ export const archiveOutageData = [
   },
 ];
 
-export const archiveOutageColumn = [
+export const archiveOutageColumn = (
+  handleRowClick: (rowData: number, type: string) => void
+) => [
   {
     header: "Kesinti Numarası",
     accessorKey: "kesintiNumarası",
     flex: "unset",
     size: 150,
+
+    cell: ({ getValue }) => (
+      <button
+        className="outage-document-cell"
+        onClick={() => handleRowClick(getValue(), "outage")}
+        style={{
+          cursor: "pointer",
+          color: "blue",
+          background: "none",
+          fontSize: "16px",
+          textDecorationLine: "underline",
+        }}
+      >
+        <span>{getValue()}</span>
+      </button>
+    ),
   },
 
   {
@@ -1675,12 +1729,29 @@ export const tabTwoData = [
     cbsId: "123456",
   },
 ];
-export const tabTwoColumn = [
+export const tabTwoColumn = (
+  handleRowClick: (rowData: number, type: string) => void
+) => [
   {
     header: "Kesinti Numarası",
     accessorKey: "kesintiNumarası",
     flex: "unset",
     size: 200,
+    cell: ({ getValue }) => (
+      <button
+        className="outage-document-cell"
+        onClick={() => handleRowClick(getValue(), "outage")}
+        style={{
+          cursor: "pointer",
+          color: "blue",
+          background: "none",
+          fontSize: "16px",
+          textDecorationLine: "underline",
+        }}
+      >
+        <span>{getValue()}</span>
+      </button>
+    ),
   },
 
   {
@@ -1806,17 +1877,49 @@ export const tabThreeData = [
     affected: 5,
   },
 ];
-export const tabThreeColumn = [
+export const tabThreeColumn = (
+  handleRowClick: (rowData: number, type: string) => void
+) => [
   {
     header: "Bildirim Numarası",
     accessorKey: "kesintiNumarası",
     flex: "unset",
+    cell: ({ getValue }) => (
+      <button
+        className="outage-document-cell"
+        onClick={() => handleRowClick(getValue(), "notification")}
+        style={{
+          cursor: "pointer",
+          color: "blue",
+          background: "none",
+          fontSize: "16px",
+          textDecorationLine: "underline",
+        }}
+      >
+        <span>{getValue()}</span>
+      </button>
+    ),
   },
 
   {
     header: "Kesinti Numarası",
     accessorKey: "province",
     flex: "unset",
+    cell: ({ getValue }) => (
+      <button
+        className="outage-document-cell"
+        onClick={() => handleRowClick(getValue(), "outage")}
+        style={{
+          cursor: "pointer",
+          color: "blue",
+          background: "none",
+          fontSize: "16px",
+          textDecorationLine: "underline",
+        }}
+      >
+        <span>{getValue()}</span>
+      </button>
+    ),
   },
 
   {
@@ -2063,7 +2166,9 @@ export const tabFiveData = [
   },
 ];
 
-export const tabFiveColumn = [
+export const tabFiveColumn = (
+  handleRowClick: (rowData: number, type: string) => void
+) => [
   {
     header: "Kademe No",
     accessorKey: "outageNo",
@@ -2077,6 +2182,21 @@ export const tabFiveColumn = [
     flex: "unset",
     size: 200,
     sortType: "numeric", // Sort behavior
+    cell: ({ getValue }) => (
+      <button
+        className="outage-document-cell"
+        onClick={() => handleRowClick(getValue(), "outage")}
+        style={{
+          cursor: "pointer",
+          color: "blue",
+          background: "none",
+          fontSize: "16px",
+          textDecorationLine: "underline",
+        }}
+      >
+        <span>{getValue()}</span>
+      </button>
+    ),
   },
   {
     header: "Başlangıç Tarihi",

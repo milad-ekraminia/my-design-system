@@ -51,6 +51,7 @@ const routes: RouteObject[] = [
     path: "/kesinti-sebeke",
     element: <KesintiSebeke />,
   },
+
 ];
 
 export default routes;

@@ -10,8 +10,11 @@ import OutageOperationContent from "./table-header/operations/outage-operation-c
 import OutageOperationSections from "./table-header/operations/outage-operations-sections";
 import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
+import { useToast } from "@/providers/toast-provider";
 
 const OutageTable = () => {
+  const dispatch = useDispatch();
+  const { showToast } = useToast();
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [contextMenu, setContextMenu] = useState<{
@@ -110,6 +113,7 @@ const OutageTable = () => {
 
   const closeDrawer = () => {
     setTreeChartModal(false);
+    showToast("Operation successful!", "error");
   };
 
   const modalSizeHandler = () => {
@@ -125,6 +129,7 @@ const OutageTable = () => {
     setCancelationStep(0);
     setIsModalOpen(false);
     setModalValues({ title: "", description: "", type: "", text: null });
+    showToast("Hata! İşlem başarız.", "error");
   };
 
   const handleConfirm = () => {
@@ -132,6 +137,7 @@ const OutageTable = () => {
       setCancelationStep(1);
     } else {
       setCancelationStep(0);
+      showToast("İşleminiz başarılı kaydedildi.", "success");
       setIsModalOpen(false);
     }
   };
@@ -148,7 +154,6 @@ const OutageTable = () => {
       setContextMenu(null);
     }
   };
-  const dispatch = useDispatch();
 
   const optionsHandler = (option: string) => {
     switch (option) {

@@ -8,6 +8,7 @@ import { RootState } from "@/store/app/store";
 import { closeDrawer } from "@/store/app/drawer-slice";
 import DetailsDrawerOutage from "@/components/pages/outage/table-header/operations/details-drawer";
 import Details from "@/components/pages/notification/table-header/operations/details/details";
+import { ToastProvider } from "@/providers/toast-provider";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -28,11 +29,10 @@ const MainLayout = ({
     title: drawerTitle,
     type,
   } = useSelector((state: RootState) => state.drawer);
-    console.log("🚀 ~ isOpen:", isOpen)
-
+  console.log("🚀 ~ isOpen:", isOpen);
 
   return (
-    <>
+    <ToastProvider>
       <div className="layout">
         <Sidebar />
         <div className="layout__content">
@@ -52,22 +52,20 @@ const MainLayout = ({
         onClose={() => dispatch(closeDrawer())}
         title={drawerTitle}
         hasFooter={type !== "data"}
-        size={ "lg" }
+        size={"lg"}
         closeBtnText={type === "energy" ? "Kaydet" : undefined}
         submitBtnText={type === "energy" ? "Enerji Ver" : undefined}
       >
         {type == "outage" ? (
-          <DetailsDrawerOutage />
+          <DetailsDrawerOutage onClose={() => {}} />
         ) : (
           <div className="outage-details-drawer">
             <Details />
           </div>
         )}
       </Drawer>
-    </>
+    </ToastProvider>
   );
 };
 
 export default MainLayout;
-
-

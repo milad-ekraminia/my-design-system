@@ -3,17 +3,20 @@ import { TextArea } from "@/components/ui/input/textarea/textarea";
 import Table from "@/components/ui/Table/table";
 import { cancelationReasonsOptions } from "@/helpers/data/notification";
 import {
-  archiveOutageColumn,
+  archiveOutageColumn as archiveOutageColumnConfig,
   archiveOutageData,
-  CancelNotificationColumn,
+  CancelNotificationColumn as CancelNotificationColumnConfig,
   CancelNotificationData,
-  plannedOutageColumn,
+  plannedOutageColumn as plannedOutageColumnConfig,
   plannedOutageData,
 } from "@/helpers/data/outage";
+import { openDrawer } from "@/store/app/drawer-slice";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
 interface CancelNotificationProps {
   itemAmount: number;
   cancelationStep: number;
+  handleCloseModal: () => void;
   modalValues?: {
     title: string;
     type: string;
@@ -25,7 +28,19 @@ const CancelNotification = ({
   itemAmount,
   modalValues,
   cancelationStep,
+  handleCloseModal,
 }: CancelNotificationProps) => {
+  const dispatch = useDispatch();
+
+  const handleRowClick = (rowData: number, type: string) => {
+    console.log("rowData", rowData);
+    handleCloseModal();
+    dispatch(openDrawer({ title: "TBC524", type }));
+  };
+  const archiveOutageColumn = archiveOutageColumnConfig(handleRowClick);
+  const plannedOutageColumn = plannedOutageColumnConfig(handleRowClick);
+  const CancelNotificationColumn =
+    CancelNotificationColumnConfig(handleRowClick);
 
   const getDataArr = () => {
     if (modalValues?.type === "planned-outage") {
@@ -64,11 +79,10 @@ const CancelNotification = ({
     setChosenRows([]);
   };
 
-  console.log("🚀 ~ renderContent ~ modalValues:", cancelationStep);
+  
   const renderContent = () => {
     if (cancelationStep == 0 || modalValues?.type != "cancel-notif") {
       if (itemAmount == 1) {
-        // return <p className="operation-notif-body">{modalValues?.text}</p>;
         return <p className="operation-notif-body">{modalValues?.text}</p>;
       } else {
         const tableData =
@@ -83,24 +97,7 @@ const CancelNotification = ({
             : modalValues?.type === "archive-notif"
             ? archiveOutageColumn
             : CancelNotificationColumn;
-        // const tableData = () => {
-        //   if (modalValues?.type === "planned-outage") {
-        //     return plannedOutageData;
-        //   } else if (modalValues?.type === "archive-notif") {
-        //     return archiveOutageData;
-        //   } else {
-        //     return CancelNotificationData;
-        //   }
-        // };
-        // const tableColumns = () => {
-        //   if (modalValues?.type === "planned-outage") {
-        //     return plannedOutageColumn;
-        //   } else if (modalValues?.type === "archive-notif") {
-        //     return archiveOutageColumn;
-        //   } else {
-        //     return CancelNotificationColumn;
-        //   }
-        // };
+
         return (
           <div className="multiple-cancel-notification">
             <Table

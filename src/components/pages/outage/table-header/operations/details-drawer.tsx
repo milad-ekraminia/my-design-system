@@ -3,26 +3,40 @@ import {
   getOutageDetailsColumns,
   outageDetailsTabs,
   outageDetailsUploadData,
-  tabFiveColumn,
+  tabFiveColumn as tabFiveColumnConfig,
   tabFiveData,
   tabFourColumn,
   tabFourData,
   tabSixColumn,
   tabSixData,
-  tabThreeColumn,
+  tabThreeColumn as tabThreeColumnConfig,
   tabThreeData,
-  tabTwoColumn,
+  tabTwoColumn as tabTwoColumnConfig,
   tabTwoData,
 } from "@/helpers/data/outage";
 import { useEffect, useState } from "react";
 import Table from "@/components/ui/Table/table";
 import DetailsUploadTableHeader from "./details/details-upload-table-header";
 import DataDetails from "./details/data-details";
-
-const DetailsDrawer = () => {
+import { openDrawer } from "@/store/app/drawer-slice";
+import { useDispatch } from "react-redux";
+interface DetailsDrawerProps {
+  onClose: () => void;
+}
+const DetailsDrawer = ({ onClose }: DetailsDrawerProps) => {
   const [activeTab, setActiveTab] = useState("data");
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [activeTableData, setActiveTableData] = useState(tabTwoData);
+  const dispatch = useDispatch();
+
+  const handleRowClick = (rowData: number, type: string) => {
+    console.log("rowData", rowData);
+    dispatch(openDrawer({ title: "TBC524", type }));
+    onClose();
+  };
+  const tabThreeColumn = tabThreeColumnConfig(handleRowClick);
+  const tabTwoColumn = tabTwoColumnConfig(handleRowClick);
+  const tabFiveColumn = tabFiveColumnConfig(handleRowClick);
   useEffect(() => {
     setActiveTableData(tabContent[activeTab]?.data);
   }, [activeTab]);

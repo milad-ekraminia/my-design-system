@@ -953,7 +953,7 @@ export const interuptionsNotificationColumn = [
 export const notificationDetailsData = [
   {
     id: 1,
-    title: "Kesinti Numarası",
+    title: "Bildirim Numarası",
     value: "24215852",
   },
   {

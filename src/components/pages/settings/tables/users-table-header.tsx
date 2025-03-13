@@ -7,13 +7,13 @@ import { Button } from "@/components/ui/button/button";
 import { Input } from "@/components/ui/input/Input";
 interface SettingsUsersHeaderProps {
   handlebackClick: (section: string) => void;
-  setIsDeleteModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  handleMultiDelete: () => void;
   setAddUserModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   selectedRows: number[];
 }
 const UsersTableHeader = ({
   handlebackClick,
-  setIsDeleteModalOpen,
+  handleMultiDelete,
   setAddUserModalOpen,
   selectedRows,
 }: SettingsUsersHeaderProps) => {
@@ -51,7 +51,7 @@ const UsersTableHeader = ({
           disabled={selectedRows.length === 0}
           leftIcon={<TrashSvg stroke={"#fff"} />}
           onClick={() => {
-            setIsDeleteModalOpen(true);
+            handleMultiDelete();
           }}
         >
           Sil

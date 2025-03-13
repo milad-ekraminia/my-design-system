@@ -1,6 +1,5 @@
-import { useState, forwardRef, useImperativeHandle } from "react";
 import Toast from "./toast";
-import "./Toast.css";
+import "./toast.scss";
 
 interface ToastItem {
   id: number;
@@ -8,24 +7,12 @@ interface ToastItem {
   message: string;
 }
 
-const ToastContainer = forwardRef((_, ref) => {
-  const [toasts, setToasts] = useState<ToastItem[]>([]);
+interface ToastContainerProps {
+  toasts: ToastItem[];
+  removeToast: (id: number) => void;
+}
 
-  // Expose showToast function via ref
-  useImperativeHandle(ref, () => ({
-    showToast: (message: string, type: "success" | "error") => {
-      const id = Date.now();
-      setToasts((prev) => [...prev, { id, message, type }]);
-
-      // Auto-remove after 4 seconds
-      setTimeout(() => removeToast(id), 4000);
-    },
-  }));
-
-  const removeToast = (id: number) => {
-    setToasts((prev) => prev.filter((toast) => toast.id !== id));
-  };
-
+const ToastContainer = ({ toasts, removeToast }: ToastContainerProps) => {
   return (
     <div className="toast-container">
       {toasts.map((toast) => (
@@ -39,6 +26,6 @@ const ToastContainer = forwardRef((_, ref) => {
       ))}
     </div>
   );
-});
+};
 
 export default ToastContainer;

@@ -76,6 +76,7 @@ const OutageOperationSections = ({
           itemAmount={selectedRows.length}
           modalValues={modalValues}
           cancelationStep={cancelationStep}
+          handleCloseModal={handleCloseModal}
         />
       </NotificationModal>
 
@@ -101,7 +102,13 @@ const OutageOperationSections = ({
           drawerValues?.type == "energy" ? "Enerji Ver" : undefined
         }
       >
-        {drawerValues?.type == "data" ? <DetailsDrawer /> : null}
+        {drawerValues?.type == "data" ? (
+          <DetailsDrawer
+            onClose={() => {
+              setIsDrawerOpen(false);
+            }}
+          />
+        ) : null}
         {drawerValues?.type == "energy" ? <EnergyDrawer /> : null}
         {drawerValues?.type == "redirect-outage" ? <RedirectOutage /> : null}
         {drawerValues?.type != "data" &&

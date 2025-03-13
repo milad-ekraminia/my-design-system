@@ -15,6 +15,8 @@ export const SettingsUsersTable = ({
 }: SettingsUsersTableProps) => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [addUserModalOpen, setAddUserModalOpen] = useState(false);
+    const [notifText, setNotifText] = useState("");
+
   const handleCloseDeleteModal = () => {
     setIsDeleteModalOpen(false);
   };
@@ -40,6 +42,7 @@ export const SettingsUsersTable = ({
         handlebackClick={handlebackClick}
         setIsDeleteModalOpen={setIsDeleteModalOpen}
         setAddUserModalOpen={setAddUserModalOpen}
+        setNotifText={setNotifText}
       />
       <NotificationModal
         isOpen={isDeleteModalOpen}
@@ -52,9 +55,7 @@ export const SettingsUsersTable = ({
         footerType="confirmationError"
         icon={<DangerSvg />}
       >
-        <p className="settings-rol-alert-notification-body">
-          Kullanıcı Mehmet Aslan’i silmek istediğinizden emin misiniz?
-        </p>
+        <p className="settings-rol-alert-notification-body">{notifText}</p>
       </NotificationModal>
       <Drawer
         isOpen={addUserModalOpen}

@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button/button";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
 import { CheckIconSvg } from "@/assets/icons/check-svg";
 import { TikSvg } from "@/assets/icons/tik-svg";
+import { useToast } from "@/providers/toast-provider";
 const Home = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -552,6 +553,7 @@ const Home = () => {
     },
   ];
   const [treeChartModal, setTreeChartModal] = useState(false);
+   const { showToast } = useToast();
   return (
     <MainLayout title="Home">
       <h1>test</h1>
@@ -577,6 +579,11 @@ const Home = () => {
           periodicCount={250}
         />
       </CardsWrapper>
+      <div className="test-classes">
+        <button onClick={() => showToast("Operation successful!", "success")}>
+          Show Success Toast
+        </button>
+      </div>
       <div className="test-classes">
         <PortalDropdownWrapper
           title="Listelenecek Sütunlar"
@@ -609,7 +616,6 @@ const Home = () => {
         >
           tree chart
         </Button>
-      
       </div>
       <div
         style={{

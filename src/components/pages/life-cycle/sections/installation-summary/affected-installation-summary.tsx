@@ -1,7 +1,12 @@
 import Table from "@/components/ui/Table/table";
-import { stepData } from "@/helpers/data/life-cycle";
+import { stepData as stepDataConfig } from "@/helpers/data/life-cycle";
 import { StepperDataWrapper } from "../details-wrapper";
 const AffectedInstallationSummary = () => {
+  const handleRowClick = (rowData: number, type: string) => {
+    console.log("rowData", rowData);
+    // dispatch(openDrawer({ title: "TBC524", type }));
+  };
+  const stepData = stepDataConfig(handleRowClick);
   const data = stepData[2];
 
   return (

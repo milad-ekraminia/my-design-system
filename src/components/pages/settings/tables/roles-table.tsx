@@ -11,6 +11,7 @@ interface SettingsRolesTableProps {
   setIsDeleteModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setRoleModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setIsNotifModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setConfirmationModal: React.Dispatch<React.SetStateAction<boolean>>;
   setNotifText: React.Dispatch<React.SetStateAction<string>>;
 }
 
@@ -20,13 +21,28 @@ const RolesTable = ({
   setRoleModalOpen,
   setIsNotifModalOpen,
   setNotifText,
+  setConfirmationModal,
 }: SettingsRolesTableProps) => {
   const handleEdit = () => {
-    setNotifText("Rol eklemek için tıklayınız");
     setRoleModalOpen(true);
   };
   const handleDelete = () => {
-    setNotifText("Rol eklemek için tıklayınız");
+      setConfirmationModal(false);
+      setNotifText("Rolü silebilmek için kullanıcı sayısı 0 olmalıdır.");
+  
+
+    setIsNotifModalOpen(true);
+  };
+  const handleMultiDelete = () => {
+    if (selectedRows?.length == 1) {
+      setConfirmationModal(false);
+      setNotifText("Rolü silebilmek için kullanıcı sayısı 0 olmalıdır.");
+    } else {
+      setConfirmationModal(true);
+      setNotifText(
+        `${selectedRows?.length} rolü silmek istediğinizden emin misiniz?`
+      );
+    }
 
     setIsNotifModalOpen(true);
   };
@@ -67,7 +83,7 @@ const RolesTable = ({
           setIsDeleteModalOpen={setIsDeleteModalOpen}
           handleEdit={handleEdit}
           selectedRows={selectedRows}
-          handleDelete={handleDelete}
+          handleDelete={handleMultiDelete}
         />
       }
       selectRowsHandler={selectRowsHandler}

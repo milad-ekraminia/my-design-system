@@ -9,15 +9,35 @@ interface SettingsUsersTableProps {
   handlebackClick: (section: string) => void;
   setIsDeleteModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setAddUserModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setNotifText: React.Dispatch<React.SetStateAction<string>>;
 }
 const UsersTable = ({
   handlebackClick,
   setIsDeleteModalOpen,
   setAddUserModalOpen,
+  setNotifText,
 }: SettingsUsersTableProps) => {
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const handleEdit = () => setAddUserModalOpen(true);
-  const handleDelete = () => setIsDeleteModalOpen(true);
+
+  const handleDelete = () => {
+    setNotifText(
+      "Kullanıcı Mehmet Aslan’i silmek istediğinizden emin misiniz?"
+    );
+    setIsDeleteModalOpen(true);
+  };
+  const handleMultiDelete = () => {
+    if (selectedRows?.length ==1) {
+      setNotifText(
+        "Kullanıcı Mehmet Aslan’i silmek istediğinizden emin misiniz?"
+      );
+    } else {
+      setNotifText(
+        `${selectedRows?.length} kullanıcıyı silmek istediğinizden emin misiniz?`
+      );
+    }
+    setIsDeleteModalOpen(true);
+  };
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
       if (selectedRows.length === settingsUsersTableData.length) {
@@ -51,7 +71,7 @@ const UsersTable = ({
       headerChildren={
         <UsersTableHeader
           handlebackClick={handlebackClick}
-          setIsDeleteModalOpen={setIsDeleteModalOpen}
+          handleMultiDelete={handleMultiDelete}
           setAddUserModalOpen={setAddUserModalOpen}
           selectedRows={selectedRows}
         />

@@ -1,6 +1,8 @@
 import { OutageTableMockDataType } from "@/types/components/pages/life-cycle";
 
-export const stepData = [
+export const stepData = (
+  handleRowClick: (rowData: number, type: string) => void
+) => [
   {
     title: "Bildirim Detayları",
     tabs: [
@@ -115,8 +117,44 @@ export const stepData = [
     ],
     columns: [
       [
-        { header: "Bildirim Numarası", accessorKey: "name" },
-        { header: "Kesinti Numarası", accessorKey: "age" },
+        {
+          header: "Bildirim Numarası",
+          accessorKey: "name",
+          cell: ({ getValue }) => (
+            <button
+              className="outage-document-cell"
+              onClick={() => handleRowClick(getValue(), "notification")}
+              style={{
+                cursor: "pointer",
+                color: "blue",
+                background: "none",
+                fontSize: "16px",
+                textDecorationLine: "underline",
+              }}
+            >
+              <span>{getValue()}</span>
+            </button>
+          ),
+        },
+        {
+          header: "Kesinti Numarası",
+          accessorKey: "age",
+          cell: ({ getValue }) => (
+            <button
+              className="outage-document-cell"
+              onClick={() => handleRowClick(getValue(), "outage")}
+              style={{
+                cursor: "pointer",
+                color: "blue",
+                background: "none",
+                fontSize: "16px",
+                textDecorationLine: "underline",
+              }}
+            >
+              <span>{getValue()}</span>
+            </button>
+          ),
+        },
         { header: "Bildirim Zamanı", accessorKey: "occupation" },
         { header: "Durum", accessorKey: "location" },
         { header: "Geçiş Kanalı", accessorKey: "department" },
@@ -127,8 +165,44 @@ export const stepData = [
       ],
       [
         { header: "Doğrulama Türü ", accessorKey: "name" },
-        { header: "Bildirim Numarası", accessorKey: "startDate" },
-        { header: "Kesinti Numarası", accessorKey: "age" },
+        {
+          header: "Bildirim Numarası",
+          accessorKey: "startDate",
+          cell: ({ getValue }) => (
+            <button
+              className="outage-document-cell"
+              onClick={() => handleRowClick(getValue(), "notification")}
+              style={{
+                cursor: "pointer",
+                color: "blue",
+                background: "none",
+                fontSize: "16px",
+                textDecorationLine: "underline",
+              }}
+            >
+              <span>{getValue()}</span>
+            </button>
+          ),
+        },
+        {
+          header: "Kesinti Numarası",
+          accessorKey: "age",
+          cell: ({ getValue }) => (
+            <button
+              className="outage-document-cell"
+              onClick={() => handleRowClick(getValue(), "outage")}
+              style={{
+                cursor: "pointer",
+                color: "blue",
+                background: "none",
+                fontSize: "16px",
+                textDecorationLine: "underline",
+              }}
+            >
+              <span>{getValue()}</span>
+            </button>
+          ),
+        },
         { header: "Bildirim Zamanı", accessorKey: "occupation" },
         { header: "Durum", accessorKey: "location" },
         { header: "Geçiş Kanalı", accessorKey: "department" },
@@ -345,7 +419,6 @@ export const consensusDetailsCardData = {
         title: "Osos Kesintisi Bitiş Zamanı",
         value: "15.03.2024 15:05",
       },
-     
     ],
   },
 };
@@ -355,6 +428,7 @@ export const outageDetailsCardData = {
       {
         title: "Kesinti Numarası",
         value: 24215852,
+        type: "link",
       },
       {
         title: "İstasyon ID",

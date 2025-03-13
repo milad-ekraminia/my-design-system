@@ -1,11 +1,22 @@
 import { useState } from "react";
 import DetailsCardWrapper from "../details-card-wrapper";
 import { StepperDataWrapper } from "../details-wrapper";
-import {  outageDetailsCardData, stepData } from "@/helpers/data/life-cycle";
+import {
+  outageDetailsCardData,
+  stepData as stepDataConfig,
+} from "@/helpers/data/life-cycle";
 import Tabs from "@/components/ui/tabs/tabs";
 import Table from "@/components/ui/Table/table";
+import { openDrawer } from "@/store/app/drawer-slice";
+import { useDispatch } from "react-redux";
 
 const OutageDetails = () => {
+      const dispatch = useDispatch();
+      const handleRowClick = (rowData: number, type: string) => {
+        console.log("rowData", rowData);
+        dispatch(openDrawer({ title: "TBC524", type }));
+      };
+      const stepData = stepDataConfig(handleRowClick);
   const data = stepData[1];
   const [activeTab, setActiveTab] = useState<string>(data.tabs[0].value);
   return (

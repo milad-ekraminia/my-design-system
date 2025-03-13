@@ -114,7 +114,7 @@ export const ListMessages = ({
         icon={<DangerSvg />}
       >
         <p className="sms-delete-body">
-          Şablon silinecektir. Onaylıyor musunuz?{" "}
+          Şablonu silmek istediğinizden emin misiniz?
         </p>
       </NotificationModal>
     </>

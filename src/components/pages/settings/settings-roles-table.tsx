@@ -14,11 +14,13 @@ export const SettingsRolesTable = ({
   const [isNotifModalOpen, setIsNotifModalOpen] = useState(false);
   const [roleModalOpen, setRoleModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [notifText , setNotifText] = useState("");
-// Seçilen kullanıcılar silinecektir. Onaylıyor musunuz?
+  const [notifText, setNotifText] = useState("");
+  const [confirmationModal, setConfirmationModal] = useState(false);
+  // Seçilen kullanıcılar silinecektir. Onaylıyor musunuz?
   const handleDeleteCancel = () => {
     setIsDeleteModalOpen(false);
   };
+  console.log("🚀 ~ confirmationModal:", confirmationModal);
 
   const handleDeleteConfirm = () => {
     setIsDeleteModalOpen(false);
@@ -40,6 +42,7 @@ export const SettingsRolesTable = ({
         setRoleModalOpen={setRoleModalOpen}
         setIsNotifModalOpen={setIsNotifModalOpen}
         setNotifText={setNotifText}
+        setConfirmationModal={setConfirmationModal}
       />
       <NotificationModal
         isOpen={isNotifModalOpen}
@@ -47,13 +50,12 @@ export const SettingsRolesTable = ({
         title={"UYARI"}
         onConfirm={handleMotifModal}
         onCancel={handleMotifModal}
-        cancelButtonText="Tamam"
-        footerType="fullNotif"
+        cancelButtonText={confirmationModal ? "Vazgeç" : "Tamam"}
+        submitButtonText={confirmationModal ? "Sil" : ""}
+        footerType={confirmationModal ? "confirmationError" : "fullNotif"}
         icon={<DangerSvg />}
       >
-        <p className="settings-rol-alert-notification-body">
-          Rolü silebilmek için kullanıcı sayısı 0 olmalıdır.
-        </p>
+        <p className="settings-rol-alert-notification-body">{notifText}</p>
       </NotificationModal>
       <NotificationModal
         isOpen={isDeleteModalOpen}

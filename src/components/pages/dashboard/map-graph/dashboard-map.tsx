@@ -36,7 +36,6 @@ const DashboardMap = ({ title, legendItems }: DashboardMapProps) => {
         <div className="dashboard-map-container__header">
           <div className="dashboard-map-container__subject">
             <h1>{title}</h1>
-            <p>30 dakika önce güncellendi</p>
           </div>
           {activeTab !== "overview" && (
             <div className="dashboard-map-container__select">

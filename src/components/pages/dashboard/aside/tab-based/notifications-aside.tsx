@@ -1,6 +1,5 @@
 import TreeMap from "@/components/ui/charts/tree-map";
 import SideChartContainer from "../side-chart-container";
-import SelectInput from "@/components/ui/input/select-input/select-input";
 import PieChart from "@/components/ui/charts/pie-chart";
 import { useState } from "react";
 import {
@@ -12,6 +11,7 @@ import {
   sirnakDistricts,
   treeMapProvinces,
 } from "@/helpers/data/tree-map";
+import DateInput from "@/components/ui/input/date-input/date-input";
 interface NotificationsAsideProps {
   tesisatlı: number;
   tesisatsız: number;
@@ -75,8 +75,13 @@ const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
     <>
       <SideChartContainer
         title="İllere Göre Bildirim"
-        desc={`${data.time} dakika önce güncellendi`}
-        options={<SelectInput options={[]} placeholder="Oca 10 - Oca 17" />}
+        options={
+          <DateInput
+            dateFormat="MMMM dd"
+            onChange={() => {}}
+            range
+          />
+        }
         showBreadCrumb={true}
         handleBreadcrumbClick={handleBreadcrumbClick}
         breadcrumbs={breadcrumbs}
@@ -84,10 +89,7 @@ const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
         <TreeMap handleCityClick={handleCityClick} seriesData={seriesData} />
       </SideChartContainer>
       <div className="dashboard-aside__line"></div>
-      <SideChartContainer
-        title="Tesisatlı Bildirim Oranı"
-        desc="30 dakika önce güncellendi"
-      >
+      <SideChartContainer title="Tesisatlı Bildirim Oranı">
         <PieChart series={percentegates} labels={labels} height={220} />
         <ul className="subs-container">
           <li className="subs-info">

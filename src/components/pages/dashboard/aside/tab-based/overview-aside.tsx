@@ -2,9 +2,9 @@ import Toggle from "@/components/ui/input/toggle-button/Toggle";
 import SideChartContainer from "../side-chart-container";
 import DonutChart from "@/components/ui/charts/donut-chart";
 import SelectInput from "@/components/ui/input/select-input/select-input";
-import ColumnChart from "@/components/ui/charts/column-chart";
 import { useState } from "react";
 import { districts } from "@/helpers/data/dashboard";
+import AreaChart from "@/components/ui/charts/area-chart";
 
 const OverviewAside = () => {
   const [isNotification, setIsNotification] = useState<boolean>(false);
@@ -17,12 +17,48 @@ const OverviewAside = () => {
     : "Kesinti Kaynak Sistem Oranı";
 
   const legendTitle = isNotification ? "Bildirim Sayısı" : "Kesinti Sayısı";
+  const data = [
+    22, 50, 30, 10, 50, 44, 10, 20, 30, 44, 70, 25, 44, 55, 57, 56, 61, 58, 63,
+    60, 66, 12, 42, 62, 50,
+  ];
+  const categories = [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+  ];
   return (
     <>
       <SideChartContainer
         title={areaChartTitle}
-        desc="30 dakika önce güncellendi"
-        options={<Toggle hasColorChange={false} isOn={isNotification} setIsOn={setIsNotification} />}
+        options={
+          <Toggle
+            hasColorChange={false}
+            isOn={isNotification}
+            setIsOn={setIsNotification}
+          />
+        }
       >
         <DonutChart
           series={donutChartSeries}
@@ -33,7 +69,6 @@ const OverviewAside = () => {
       <div className="dashboard-aside__line"></div>
       <SideChartContainer
         title="Saatlere Göre Kesinti"
-        desc="30 dakika önce güncellendi"
         options={
           <SelectInput
             selected={2}
@@ -42,7 +77,7 @@ const OverviewAside = () => {
           />
         }
       >
-        <ColumnChart />
+        <AreaChart data={data} categories={categories} curveType={'smooth'} />
       </SideChartContainer>
     </>
   );

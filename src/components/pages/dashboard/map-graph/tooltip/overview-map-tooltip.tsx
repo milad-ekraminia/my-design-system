@@ -29,16 +29,16 @@ const OverviewMapTooltip = ({
           </div>
         </li>
         <li className="overview-map-tooltip__rows">
-          <span className="title">Toplam Bildirim:</span>
-          <span className="value">{data?.info.notificationCount}</span>
-        </li>
-        <li className="overview-map-tooltip__rows">
-          <span className="title">Plansız Kesinti:</span>
+          <span className="title">Plansız Kesinti Aktif:</span>
           <span className="value">{data?.info.unplannedOutage}</span>
         </li>
         <li className="overview-map-tooltip__rows">
-          <span className="title">Planlı Kesinti:</span>
+          <span className="title">Planlı Kesinti Aktif:</span>
           <span className="value">{data?.info.plannedOutage}</span>
+        </li>
+        <li className="overview-map-tooltip__rows">
+          <span className="title">Toplam Bildirim:</span>
+          <span className="value">{data?.info.notificationCount}</span>
         </li>
       </ul>
     </div>

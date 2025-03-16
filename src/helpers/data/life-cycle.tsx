@@ -1,8 +1,6 @@
 import { OutageTableMockDataType } from "@/types/components/pages/life-cycle";
 
-export const stepData = (
-  handleRowClick: (rowData: number, type: string) => void
-) => [
+export const stepData = (handleRowClick: (rowData: number, type: string) => void) => [
   {
     title: "Bildirim Detayları",
     tabs: [
@@ -262,7 +260,7 @@ export const stepData = (
         { header: "Bitiş Zamanı", accessorKey: "location" },
         { header: "OMP Numarası", accessorKey: "department" },
         { header: "OMP Adı", accessorKey: "salary" },
-        { header: "Birleşme Tipi", accessorKey: "email" },
+        { header: "CBS ID", accessorKey: "email" },
       ],
     ],
   },

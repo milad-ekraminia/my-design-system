@@ -7,6 +7,8 @@ import Tabs from "@/components/ui/tabs/tabs";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
 import { RefreshSvg } from "@/assets/icons/refresh-svg";
+import { useState } from "react";
+import YearDateInput from "@/components/ui/input/date-input/year-date-input/year-date-input";
 
 interface PagesHeaderProps {
   title: string;
@@ -19,7 +21,7 @@ const PagesHeader = ({
   hasRefresh = false,
 }: PagesHeaderProps) => {
   const context = useTabContext();
-
+  const [selectedTab, setSelectedTab] = useState(dashboardTabsOverall[0].value);
   return (
     <div
       className={getClassNames("pages-header", [
@@ -32,7 +34,7 @@ const PagesHeader = ({
           <DropdownWrapper
             toggleBtn={<RefreshSvg />}
             closeButton={false}
-            leftOffset={'-80px'}
+            leftOffset={"-80px"}
             size="small"
           >
             <ul className="pages-header__actions-refresh-list">
@@ -58,7 +60,14 @@ const PagesHeader = ({
             onTabClick={context.setActiveTab}
           />
           <div className="dashboard-header__select-container">
-            <SelectInput selected={1} options={dashboardTabsOverall} />
+            {selectedTab == 3 ? <YearDateInput type="month" /> : null}
+            {selectedTab == 4 ? <YearDateInput type="year" /> : null}
+
+            <SelectInput
+              selected={selectedTab}
+              options={dashboardTabsOverall}
+              setValue={setSelectedTab}
+            />
           </div>
         </div>
       )}

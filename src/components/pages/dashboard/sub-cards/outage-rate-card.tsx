@@ -15,10 +15,8 @@ const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
       <div className="content">
         <div className="header">
           <h1>Planlı Kesinti Oranı</h1>
-          <p>{data.time} dakika önce güncellendi</p>
         </div>
         <div className="extra-info">
-        
           <ul className="subs-container">
             <li className="subs-info">
               <div className="legends">
@@ -34,7 +32,7 @@ const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
                 <p className="stat">{series[0]}</p>
               </div>
               <div className="info">
-                <p>Dün Aynı Saatte 8</p>
+                <p>Dün Aynı Zamanda 8</p>
                 <span className="percent">{data.planned}%</span>
               </div>
             </li>
@@ -52,7 +50,7 @@ const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
                 <p className="stat">{series[1]}</p>
               </div>
               <div className="info">
-                <p>Dün Aynı Saatte 90</p>
+                <p>Dün Aynı Zamanda 90</p>
                 <span className="percent">{data.unPlanned}%</span>
               </div>
             </li>

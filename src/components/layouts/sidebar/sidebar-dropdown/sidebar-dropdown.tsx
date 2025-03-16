@@ -10,7 +10,7 @@ import UserAvatar from "@/components/ui/user-avatar/user-avatar";
 import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
 import "../sidebar.scss";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
-import ProfileModal from "./profile-moda";
+import ProfileModal from "./profile-modal";
 interface SibdeBarDropdownProps {
   isExpanded: boolean;
 }

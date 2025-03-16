@@ -7,7 +7,6 @@ import { TrashSvg } from "@/assets/icons/trash-svg";
 import { EditSvg } from "@/assets/icons/edit-svg";
 import {
   SettingsUserDataType,
-  RoleTableRowType,
 } from "@/types/components/pages/settings";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { Input } from "@/components/ui/input/Input";
@@ -781,33 +780,33 @@ export const createTableColumns = (
     flex: "unset",
     size: 150,
   },
-  {
-    header: "Statü",
-    accessorKey: "Status",
-    flex: "unset",
-    size: 150,
-    cell: ({ row }: { row: { original: RoleTableRowType } }) => (
-      <span
-        style={{
-          fontSize: "14px",
-          padding: "2px 8px",
-          borderRadius: "16px",
-          width: "55px",
-          height: "22px",
-          backgroundColor:
-            row.original.status === "Aktif" ? "#ECFDF3" : "#FEF3F2",
-          color: row.original.status === "Aktif" ? "#067647" : "#B42318",
-          border:
-            row.original.status === "Aktif"
-              ? "1px solid #ABEFC6 "
-              : "1px solid #FECDCA ",
-          fontWeight: "500",
-        }}
-      >
-        {row.original.status}
-      </span>
-    ),
-  },
+  // {
+  //   header: "Statü",
+  //   accessorKey: "Status",
+  //   flex: "unset",
+  //   size: 150,
+  //   cell: ({ row }: { row: { original: RoleTableRowType } }) => (
+  //     <span
+  //       style={{
+  //         fontSize: "14px",
+  //         padding: "2px 8px",
+  //         borderRadius: "16px",
+  //         width: "55px",
+  //         height: "22px",
+  //         backgroundColor:
+  //           row.original.status === "Aktif" ? "#ECFDF3" : "#FEF3F2",
+  //         color: row.original.status === "Aktif" ? "#067647" : "#B42318",
+  //         border:
+  //           row.original.status === "Aktif"
+  //             ? "1px solid #ABEFC6 "
+  //             : "1px solid #FECDCA ",
+  //         fontWeight: "500",
+  //       }}
+  //     >
+  //       {row.original.status}
+  //     </span>
+  //   ),
+  // },
   {
     header: "Güncelle",
     accessorKey: "actions",

@@ -56,14 +56,14 @@ const FilterBox = ({ setOutageNumber, outageNumber }: FilterBoxProps) => {
           <>
             <DateInput
               // value={todayDate}
-              dateFormat="YYYY/MM/DD HH:mm"
+              dateFormat="YYYY/MM/DD"
               hasTime={false}
               onChange={() => {}}
               label="Başlangıç Tarihi Seçiniz"
             />
             <DateInput
               // value={todayDate}
-              dateFormat="YYYY/MM/DD HH:mm"
+              dateFormat="YYYY/MM/DD"
               hasTime={false}
               onChange={() => {}}
               label="Bitiş Tarihi Seçiniz"

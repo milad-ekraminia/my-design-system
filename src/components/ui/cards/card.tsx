@@ -42,7 +42,9 @@ const Card = ({
               {chartStatus === "ascending" ? <ArrowUpSvg /> : <ArrowDownSvg />}
               <span>{percent}</span>
             </span>
-            <span className="description">Dün Aynı Saatte {periodicCount}</span>
+            <span className="description">
+              Dün Aynı Zamanda {periodicCount}
+            </span>
           </div>
         </div>
       </div>

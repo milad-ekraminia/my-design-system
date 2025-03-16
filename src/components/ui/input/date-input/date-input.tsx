@@ -1,4 +1,4 @@
-import DatePicker from "react-multi-date-picker";
+import DatePicker, { DateObject } from "react-multi-date-picker";
 import TimePicker from "react-multi-date-picker/plugins/time_picker";
 import "./date-input.scss";
 import { CalendarSvg } from "@/assets/icons/calendar-svg";
@@ -17,19 +17,27 @@ const DateInput = ({
   disableDayPicker = false,
   hasTime = false,
   placeHolder = "Tarih seçiniz",
+  onlyMonthPicker,
+  onlyYearPicker,
+  range = false,
+  calendarPosition,
 }: {
   periodType?: string;
   dateFormat?: string;
   label?: string;
   minDate?: Date;
-  value?: Date | string;
+  value?: Date | string | DateObject;
   name?: string;
   onChange: (e: any) => void;
   hasAllOption?: boolean;
   hasMax?: boolean;
   disableDayPicker?: boolean;
   hasTime?: boolean;
+  onlyMonthPicker?: boolean;
+  onlyYearPicker?: boolean;
+  range?: boolean;
   placeHolder?: string;
+  calendarPosition?: string;
 }) => {
   const periodTypeDataValue = hasAllOption
     ? parseInt(periodType)
@@ -49,7 +57,20 @@ const DateInput = ({
     "Kasım",
     "Aralık",
   ];
-
+  // const months = [
+  //   ["Ocak", "Ocak"], //[["name","shortName"], ... ]
+  //   ["Şubat", "Şubat"],
+  //   ["Mart", "Mart"],
+  //   ["Nisan", "Nisan"],
+  //   ["Mayıs", "Mayıs"],
+  //   ["Haziran", "Haziran"],
+  //   ["Temmuz", "Temmuz"],
+  //   ["Ağustos", "Ağustos"],
+  //   ["Eylül", "Eylül"],
+  //   ["Ekim", "Ekim"],
+  //   ["Kasım", "Kasım"],
+  //   ["Aralık", "Aralık"],
+  // ];
   const weekDays = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
 
   const getDateValue = () => {
@@ -74,7 +95,9 @@ const DateInput = ({
       )}
       <DatePicker
         className="test"
+        onlyMonthPicker={onlyMonthPicker}
         disableDayPicker={disableDayPicker}
+        onlyYearPicker={onlyYearPicker}
         months={months}
         weekDays={weekDays}
         minDate={minDate}
@@ -82,8 +105,10 @@ const DateInput = ({
         value={getDateValue()}
         onChange={onChange}
         format={effectiveFormat}
+        range={range}
+        calendarPosition={calendarPosition}
         plugins={
-          disableDayPicker || hasTime
+          !onlyMonthPicker && !onlyYearPicker && (disableDayPicker || hasTime)
             ? [
                 <TimePicker
                   key={"timePicker"}

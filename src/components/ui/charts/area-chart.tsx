@@ -1,17 +1,32 @@
 import { ApexOptions } from "apexcharts";
 import Chart from "react-apexcharts";
-
-const AreaChart = () => {
+interface AreaChartProps {
+  data: number[];
+  categories: string[];
+  curveType?:
+    | "straight"
+    | "smooth"
+    | "stepline"
+    | "linestep"
+    | "monotoneCubic"
+    | ("straight" | "smooth" | "stepline" | "linestep" | "monotoneCubic")[]
+    | undefined;
+}
+const AreaChart = ({
+  data,
+  categories,
+  curveType = "straight",
+}: AreaChartProps) => {
   const series = [
     {
       name: "series1",
-      data: [31, 40, 15, 60, 40, 30, 35],
+      data: data,
     },
   ];
   const options: ApexOptions = {
     chart: {
       type: "area",
-      //   height: 350,
+      height: 150,
       zoom: {
         enabled: false,
       },
@@ -23,22 +38,14 @@ const AreaChart = () => {
       enabled: false,
     },
     stroke: {
-      curve: "straight",
+      curve: curveType,
     },
     xaxis: {
       type: "category",
-      categories: [
-        "Oca 22",
-        "Oca 23",
-        "Oca 24",
-        "Oca 25",
-        "Oca 26",
-        "Oca 27",
-        "Oca 28",
-      ],
+      categories: categories,
     },
     markers: {
-      size: 5,
+      size: 0,
     },
     tooltip: {
       marker: {

@@ -41,8 +41,20 @@
     align-items: center;
     gap: 8px;
     width: 60%;
+    .tabs {
+      width: 60%;
+    }
     &__select-container {
-      min-width: 24%;
+      max-width: 40%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      .date-input{
+        width: 100%;
+      }
+      .select-input {
+        width: 100%;
+      }
     }
   }
 }

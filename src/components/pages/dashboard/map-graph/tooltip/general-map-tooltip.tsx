@@ -20,7 +20,7 @@ const GeneralMapTooltip = ({
     >
       <p>
         {activeTab === "outages"
-          ? "Kesinti Süresi (Saat):"
+          ? "Toplam Kesinti Sayısı:"
           : "Bildirim Sayısı:"}
       </p>
       <span>{data?.info}</span>

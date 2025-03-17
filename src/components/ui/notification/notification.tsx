@@ -41,7 +41,7 @@ export const Notification = () => {
           className="notification-container__button"
           onClick={handleClick}
         >
-          <BellSvg />
+          <BellSvg stroke="#344054" />
         </button>
         <div className="notification-container__list">
           {showNotifs &&

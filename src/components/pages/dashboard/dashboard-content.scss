@@ -336,6 +336,9 @@
     align-items: center;
     justify-content: space-between;
     align-self: stretch;
+    & > h3 {
+      @include text-style(text-secondary-70, text-md, 600, text-md);
+    }
     .options-wrapper {
       display: flex;
       align-items: center;

@@ -12,6 +12,7 @@ interface PortalDropdownProps {
   leftOffset?: number;
   yOffset?: number;
   direction?: "left" | "right" | "up" | "down";
+  closeOnClick?: boolean;
 }
 
 export const PortalDropdownWrapper: React.FC<PortalDropdownProps> = ({
@@ -23,6 +24,7 @@ export const PortalDropdownWrapper: React.FC<PortalDropdownProps> = ({
   leftOffset = 0,
   yOffset = 0,
   direction = "down",
+  closeOnClick = false,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [position, setPosition] = useState<{
@@ -84,7 +86,11 @@ export const PortalDropdownWrapper: React.FC<PortalDropdownProps> = ({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
+  const clickHandler = () => {
+    if (closeOnClick) {
+      closeDropdown();
+    }
+  };
   if (!isOpen || !position)
     return (
       <div className="dropdown-container">
@@ -102,6 +108,7 @@ export const PortalDropdownWrapper: React.FC<PortalDropdownProps> = ({
       {ReactDOM.createPortal(
         <div
           className={`portal-dropdown-content dropdown-${direction}`}
+          onClick={clickHandler}
           ref={dropdownRef}
           style={{
             position: "absolute",

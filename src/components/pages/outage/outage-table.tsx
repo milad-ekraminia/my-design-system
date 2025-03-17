@@ -340,6 +340,8 @@ const OutageTable = () => {
               padding: "8px",
               zIndex: 1000,
               borderRadius: "12px",
+              maxHeight: "420px",
+              overflowY: "scroll",
             }}
             ref={contextMenuRef}
           >

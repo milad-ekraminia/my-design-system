@@ -6,7 +6,6 @@ import Home from "@/pages/Home";
 import KesintiSebeke from "@/pages/kesinti-sebeke/KesintiSebeke";
 import Kesinti from "@/pages/kesinti/Kesinti";
 import { Raporlar } from "@/pages/raporlar/Raporlar";
-import TreePage from "@/pages/tree/TreePage";
 import YasamDongusu from "@/pages/yasam-dongusu/YasamDongusu";
 import { RouteObject } from "react-router-dom";
 
@@ -43,10 +42,7 @@ const routes: RouteObject[] = [
     path: "/home",
     element: <Home />,
   },
-  {
-    path: "/tree",
-    element: <TreePage />,
-  },
+
   {
     path: "/kesinti-sebeke",
     element: <KesintiSebeke />,

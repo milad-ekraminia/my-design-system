@@ -117,7 +117,7 @@ export const orgChart = {
       typeName: "OG",
       attributes: {
         orgStatus: "active",
-        energyType: "pending",
+        energyType: "off",
       },
       children: [
         {

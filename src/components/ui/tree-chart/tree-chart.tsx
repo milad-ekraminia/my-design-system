@@ -21,9 +21,19 @@ interface CustomTreeNodeDatum extends TreeNodeDatum {
 const renderEnergyStatus = (nodeDatum: CustomTreeNodeDatum) => {
   let energyTypeTitle = "Etkilenen Nokta";
   let iconType = "zap";
+  let strokeColor = "#F79009";
+  let iconBg = "#FEF0C7";
   if (nodeDatum?.type == "main") {
     energyTypeTitle = "Ana Kesinti";
-    iconType = "zap-off";
+    if (nodeDatum?.attributes?.energyType == "pending") {
+      iconType = "zap-off";
+      strokeColor = "#079455";
+      iconBg = "#DCFAE6";
+    } else {
+      iconType = "zap-off";
+      strokeColor = "#D92D20";
+      iconBg = "#FEE4E2";
+    }
   } else if (nodeDatum?.attributes?.energyType === "off") {
     iconType = "zap-off";
   }
@@ -31,11 +41,11 @@ const renderEnergyStatus = (nodeDatum: CustomTreeNodeDatum) => {
   return (
     <>
       <div className="node-item">
-        <span className={`node-icon`}>
+        <span className={`node-icon`} style={{ background: iconBg }}>
           {iconType === "zap" ? (
-            <ZapSvg fill="none" />
+            <ZapSvg fill="none" stroke={strokeColor} />
           ) : (
-            <ZapOffSvg fill="none" />
+            <ZapOffSvg fill="none" stroke={strokeColor} />
           )}
         </span>
         <h3 className="node-secondary-title">{energyTypeTitle}</h3>
@@ -117,15 +127,32 @@ const TreeChart = ({
   };
   const handleZoomIn = () => setZoomLevel((prev) => Math.min(prev + 0.5, 2));
   const handleZoomOut = () => setZoomLevel((prev) => Math.max(prev - 0.5, 0.2));
-  const getDynamicPathClass = (link: TreeLinkDatum) => {
-    const targetNode = link.target.data as CustomTreeNodeDatum;
-
-    if (targetNode.typeName === "AG") {
-      return "link__ag";
+  const hasOffAncestor = (node: any): boolean => {
+    let current = node;
+    let count = 0;
+    while (current) {
+      // Skip checking the current node itself (count === 0)
+      if (count > 0 && current.data?.attributes?.energyType === "off") {
+        return true;
+      }
+      count++;
+      current = current.parent;
     }
-    return "link__og";
+    return false;
   };
+  const getDynamicPathClass = (link: TreeLinkDatum) => {
+    // Use the full node so that parent pointers are available.
+    const targetNode = link.target;
+    console.log("hilo", targetNode.data, hasOffAncestor(targetNode));
 
+    if ((targetNode?.data as any)?.typeName === "AG") {
+      return "link__ag";
+    } else if (hasOffAncestor(targetNode)) {
+      return "link__red";
+    } else {
+      return "link__og";
+    }
+  };
   return (
     <div className="tree" ref={containerRef}>
       <div className="tree__header">

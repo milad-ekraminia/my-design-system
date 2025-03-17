@@ -32,7 +32,7 @@ const PagesHeader = ({
       <div className="pages-header__actions">
         {hasRefresh && (
           <DropdownWrapper
-            toggleBtn={<RefreshSvg />}
+            toggleBtn={<RefreshSvg stroke="#344054" />}
             closeButton={false}
             leftOffset={"-80px"}
             size="small"

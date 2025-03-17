@@ -121,6 +121,7 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
           direction={"up"}
           leftOffset={80}
           yOffset={-280}
+          closeOnClick
         >
           {dropdownContent}
         </PortalDropdownWrapper>

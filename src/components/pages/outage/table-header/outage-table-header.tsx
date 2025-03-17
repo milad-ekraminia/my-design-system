@@ -31,7 +31,7 @@ const OutageTableHeader = ({
           title="Listelenecek Sütunlar"
           toggleBtn={<Button leftIcon={<SettingSvg />} variant="secondary" />}
           closeButton={true}
-          leftOffset="-250px"
+          leftOffset="-280px"
           bottomButtons={
             <div>
               <Button variant="primary">Filtre</Button>

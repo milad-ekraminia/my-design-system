@@ -29,6 +29,8 @@
         display: flex;
         padding: var(--spacing-md);
         align-items: center;
+        width: 100%;
+        white-space: nowrap;
         & span {
           @include text-style(text-secondary-700, text-sm, 600, text-sm);
           cursor: pointer;
@@ -49,7 +51,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      .date-input{
+      .date-input {
         width: 100%;
       }
       .select-input {

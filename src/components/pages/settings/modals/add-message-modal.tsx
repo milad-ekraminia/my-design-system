@@ -36,6 +36,11 @@ export const AddMessageModal = ({ type }: AddMessageModalProps) => {
       value: 4,
       id: 4,
     },
+    {
+      displayName: "Planlandı",
+      value: 5,
+      id: 5,
+    },
   ];
   //   will fix type after api
   const selectInputHandler = (data: string | number, type: string) => {

@@ -19,7 +19,7 @@ const AreaChart = ({
 }: AreaChartProps) => {
   const series = [
     {
-      name: "series1",
+      name: "Kesinti Sayısı:",
       data: data,
     },
   ];

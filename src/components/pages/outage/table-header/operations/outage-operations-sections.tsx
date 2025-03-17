@@ -97,7 +97,7 @@ const OutageOperationSections = ({
         title={drawerValues?.title}
         hasFooter={drawerValues?.type !== "data"}
         size={drawerValues?.type == "data" ? "lg" : "md"}
-        closeBtnText={drawerValues?.type == "energy" ? "Kaydet" : undefined}
+        closeBtnText={drawerValues?.type == "energy" ? "Vazgeç " : undefined}
         submitBtnText={
           drawerValues?.type == "energy" ? "Enerji Ver" : undefined
         }

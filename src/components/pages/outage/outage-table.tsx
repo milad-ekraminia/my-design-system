@@ -113,7 +113,7 @@ const OutageTable = () => {
 
   const closeDrawer = () => {
     setTreeChartModal(false);
-    showToast("Operation successful!", "error");
+    // showToast("Operation successful!", "error");
   };
 
   const modalSizeHandler = () => {
@@ -129,7 +129,7 @@ const OutageTable = () => {
     setCancelationStep(0);
     setIsModalOpen(false);
     setModalValues({ title: "", description: "", type: "", text: null });
-    showToast("Hata! İşlem başarız.", "error");
+    // showToast("Hata! İşlem başarız.", "error");
   };
 
   const handleConfirm = () => {

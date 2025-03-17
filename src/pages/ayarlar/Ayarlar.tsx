@@ -1,4 +1,3 @@
-import { TextEditorSvg } from "@/assets/icons/text-editor-svg";
 import MainLayout from "@/components/layouts/page-layout/main-layout";
 import GeneralModalSms from "@/components/pages/settings/modals/general-sms-modal";
 import KvkkDrawer from "@/components/pages/settings/modals/kvkk-drawer";
@@ -7,7 +6,6 @@ import { SettingsRolesTable } from "@/components/pages/settings/settings-roles-t
 import { SettingsUsersTable } from "@/components/pages/settings/settings-users-table";
 import { SmsSection } from "@/components/pages/settings/sms-section";
 import Drawer from "@/components/ui/drawer/drawer";
-import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { plannedSmsTabs, unPlannedSmsTabs } from "@/helpers/data/settings";
 import { useState } from "react";
 
@@ -61,7 +59,7 @@ export const Ayarlar = () => {
             handlebackClick={handleSectionClick}
             title={title}
             tabList={plannedSmsTabs}
-            type={'planned'}
+            type={"planned"}
           />
         )}
         {activeSection == "users-table" && (
@@ -71,20 +69,16 @@ export const Ayarlar = () => {
           <SettingsRolesTable handlebackClick={handleSectionClick} />
         )}
       </div>
-      <NotificationModal
+      <Drawer
         isOpen={showModal}
         onClose={handleCloseModal}
-        title={"Yeni Kullanıcı Ekleme"}
-        onConfirm={handleCloseModal}
-        onCancel={handleCloseModal}
-        submitButtonText="Kaydet"
-        cancelButtonText="Vazgeç"
-        footerType="addNotif"
-        icon={<TextEditorSvg />}
-        modalSize="md"
+        title={"Genel SMS Ayarlan"}
+        onSubmit={handleCloseModal}
+        submitBtnText="Kaydet"
+        closeBtnText="Vazgeç"
       >
         <GeneralModalSms />
-      </NotificationModal>
+      </Drawer>
       <Drawer
         isOpen={showDrawer}
         onClose={closeDrawer}

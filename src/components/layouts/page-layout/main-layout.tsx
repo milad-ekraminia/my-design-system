@@ -51,10 +51,8 @@ const MainLayout = ({
         isOpen={isOpen}
         onClose={() => dispatch(closeDrawer())}
         title={drawerTitle}
-        hasFooter={type !== "data"}
         size={"lg"}
-        closeBtnText={type === "energy" ? "Kaydet" : undefined}
-        submitBtnText={type === "energy" ? "Enerji Ver" : undefined}
+        hasFooter={false}
       >
         {type == "outage" ? (
           <DetailsDrawerOutage onClose={() => {}} />

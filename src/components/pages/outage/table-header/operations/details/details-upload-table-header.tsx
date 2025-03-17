@@ -9,12 +9,14 @@ import { NotificationModal } from "@/components/ui/notification/notification-mod
 import { DangerSvg } from "@/assets/icons/danger-svg";
 interface DetailsUploadTableHeaderProps {
   selectedRows: number[];
+  setIsDeleteModalOpen: any;
+  isDeleteModalOpen: boolean;
 }
 const DetailsUploadTableHeader = ({
   selectedRows,
+  setIsDeleteModalOpen,isDeleteModalOpen
 }: DetailsUploadTableHeaderProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const handleCloseDeleteModal = () => {
     setIsDeleteModalOpen(false);
   };

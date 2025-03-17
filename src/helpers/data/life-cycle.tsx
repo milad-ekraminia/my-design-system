@@ -386,6 +386,7 @@ export const consensusDetailsCardData = {
       {
         title: "SOMS Kesinti Numarası",
         value: 12345,
+        type:'link'
       },
       {
         title: "Tesisat Numarası",

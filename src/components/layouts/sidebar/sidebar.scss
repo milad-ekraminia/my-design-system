@@ -146,6 +146,9 @@
         width: 100%;
       }
     }
+    .custom-button{
+      width: 100%;
+    }
     .tabs {
       width: 100%;
     }
@@ -258,7 +261,7 @@
   }
 }
 .profile-modal {
-  width: 330px;
+  // width: 330px;
   display: flex;
   padding: var(--spacing-xl) var(--spacing-3xl);
   flex-direction: column;

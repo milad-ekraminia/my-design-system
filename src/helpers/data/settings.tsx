@@ -227,7 +227,7 @@ export const settingsRolesTableData = [
   {
     id: 1,
     name: "Sistem Yönetici",
-    lastName: "128",
+    lastName: "DEDAŞ",
     userName: "2",
     email: " 2024-10-22",
     status: "Pasif",
@@ -235,7 +235,7 @@ export const settingsRolesTableData = [
   {
     id: 2,
     name: "Sistem Yönetici",
-    lastName: "128",
+    lastName: "DEDAŞ",
     userName: "2",
     email: " 2024-10-22",
     status: "Pasif",
@@ -243,7 +243,7 @@ export const settingsRolesTableData = [
   {
     id: 3,
     name: "Sistem Yönetici",
-    lastName: "128",
+    lastName: "DEDAŞ",
     userName: "2",
     email: " 2024-10-22",
 
@@ -252,7 +252,7 @@ export const settingsRolesTableData = [
   {
     id: 4,
     name: "Sistem Yönetici",
-    lastName: "128",
+    lastName: "DEDAŞ",
     userName: "2",
     email: " 2024-10-22",
 
@@ -261,7 +261,7 @@ export const settingsRolesTableData = [
   {
     id: 5,
     name: "Sistem Yönetici",
-    lastName: "128",
+    lastName: "DEDAŞ",
     userName: "2",
     email: " 2024-10-22",
 
@@ -558,12 +558,9 @@ const faultTypeSelectOptions = [
     id: 4,
   },
 ];
-export const userTableColumn = (
-  handleDelete: () => void,
-  handleEdit: () => void
-) => [
+export const userTableColumn = (handleDelete: () => void, handleEdit: () => void) => [
   {
-    header: "Adi",
+    header: "Adı ",
     accessorKey: "name",
     flex: "unset",
     size: 150,

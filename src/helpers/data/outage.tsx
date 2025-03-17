@@ -1494,7 +1494,7 @@ export const getOutageDetailsColumns = ({
     size: 150,
     cell: ({ row }) => (
       <div className="outage-document-column-action">
-        <button className="delete" onClick={() => onDelete(row.original.id)}>
+        <button className="submit" onClick={() => onDelete(row.original.id)}>
           Sil
         </button>
         <button className="submit" onClick={() => onDownload(row.original.id)}>

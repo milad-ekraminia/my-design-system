@@ -1,0 +1,86 @@
+import Table from "@/components/ui/Table/table";
+import UsersTableHeader from "./users-table-header";
+import {
+  settingsUsersTableData,
+  userTableColumn,
+} from "@/helpers/data/settings";
+import { useState } from "react";
+interface SettingsUsersTableProps {
+  handlebackClick: (section: string) => void;
+  setIsDeleteModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setAddUserModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setNotifText: React.Dispatch<React.SetStateAction<string>>;
+}
+const UsersTable = ({
+  handlebackClick,
+  setIsDeleteModalOpen,
+  setAddUserModalOpen,
+  setNotifText,
+}: SettingsUsersTableProps) => {
+  const [selectedRows, setSelectedRows] = useState<number[]>([]);
+  const handleEdit = () => setAddUserModalOpen(true);
+
+  const handleDelete = () => {
+    setNotifText(
+      "Kullanıcı Mehmet Aslan’i silmek istediğinizden emin misiniz?"
+    );
+    setIsDeleteModalOpen(true);
+  };
+  const handleMultiDelete = () => {
+    if (selectedRows?.length ==1) {
+      setNotifText(
+        "Kullanıcı Mehmet Aslan’i silmek istediğinizden emin misiniz?"
+      );
+    } else {
+      setNotifText(
+        `${selectedRows?.length} kullanıcıyı silmek istediğinizden emin misiniz?`
+      );
+    }
+    setIsDeleteModalOpen(true);
+  };
+  const selectRowsHandler = (id: number, isAll = false) => {
+    if (isAll) {
+      if (selectedRows.length === settingsUsersTableData.length) {
+        deselectAllRows();
+      } else {
+        selectAllRows();
+      }
+    } else {
+      if (selectedRows.includes(id)) {
+        setSelectedRows(selectedRows.filter((rowId) => rowId !== id));
+      } else {
+        setSelectedRows([...selectedRows, id]);
+      }
+    }
+  };
+  const selectAllRows = () => {
+    setSelectedRows(settingsUsersTableData.map((row) => row.id));
+  };
+  const deselectAllRows = () => {
+    setSelectedRows([]);
+  };
+  const userColumn = userTableColumn(handleDelete, handleEdit);
+
+  return (
+    <Table
+      data={settingsUsersTableData}
+      columns={userColumn}
+      isLoading={false}
+      renderLoading={() => <div>Loading...</div>}
+      maxHeight="400px"
+      headerChildren={
+        <UsersTableHeader
+          handlebackClick={handlebackClick}
+          handleMultiDelete={handleMultiDelete}
+          setAddUserModalOpen={setAddUserModalOpen}
+          selectedRows={selectedRows}
+        />
+      }
+      selectRowsHandler={selectRowsHandler}
+      hasCheckbox
+      selectedRows={selectedRows}
+    />
+  );
+};
+
+export default UsersTable;

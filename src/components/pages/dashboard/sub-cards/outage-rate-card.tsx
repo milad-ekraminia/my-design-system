@@ -1,4 +1,3 @@
-import PieChartCustomLegend from "@/components/ui/charts/custom-legends/pie-chart-custom-legend";
 import PieChart from "@/components/ui/charts/pie-chart";
 
 interface OutageRateCardProps {
@@ -8,31 +7,58 @@ interface OutageRateCardProps {
 }
 
 const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
-  const series = [22, 78];
-  const labels = ["Planli", "Plansiz"];
+  const series = [20, 200];
+  const labels = ["Planlı", "Plansız"];
+  const percentegates = [22, 78];
   return (
     <div className="outage-rate-card">
       <div className="content">
         <div className="header">
-          <h1>Enerjisiz Abone Sayısı</h1>
-          <p>{data.time} dakika önce güncellendi</p>
+          <h1>Planlı Kesinti Oranı</h1>
         </div>
         <div className="extra-info">
-          <PieChartCustomLegend series={series} hasPercent={true} />
           <ul className="subs-container">
             <li className="subs-info">
-              <p>Dün Aynı Saatte 8</p>
-              <span className="percent">{data.planned}K</span>
+              <div className="legends">
+                <div className="">
+                  <span
+                    className="legend-point"
+                    style={{
+                      backgroundColor: "#2E90FA",
+                    }}
+                  ></span>
+                  <span className="legend-label">{labels[0]}</span>
+                </div>
+                <p className="stat">{series[0]}</p>
+              </div>
+              <div className="info">
+                <p>Dün Aynı Zamanda 8</p>
+                <span className="percent">{data.planned}%</span>
+              </div>
             </li>
             <li className="subs-info">
-              <p>Dün Aynı Saatte 90</p>
-              <span className="percent">{data.unPlanned}K</span>
+              <div className="legends">
+                <div>
+                  <span
+                    className="legend-point"
+                    style={{
+                      backgroundColor: "#B2DDFF",
+                    }}
+                  ></span>
+                  <span className="legend-label">{labels[1]}</span>
+                </div>
+                <p className="stat">{series[1]}</p>
+              </div>
+              <div className="info">
+                <p>Dün Aynı Zamanda 90</p>
+                <span className="percent">{data.unPlanned}%</span>
+              </div>
             </li>
           </ul>
         </div>
       </div>
       <div className="chart">
-        <PieChart series={series} labels={labels} height={169} />
+        <PieChart series={percentegates} labels={labels} height={169} />
       </div>
     </div>
   );

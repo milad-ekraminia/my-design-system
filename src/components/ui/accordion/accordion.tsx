@@ -4,20 +4,20 @@ import { getClassNames } from "@/helpers/get-class-names";
 import { useState } from "react";
 
 interface kesintiMockDataType {
-  kesintiNumber: number;
+  outageNumber: number;
   ompId: number;
   gisId: number;
-  kesintiStartDate: string;
-  kesintiEndDate: string;
+  outageStartDate: string;
+  outageEndDate: string;
 }
 
 interface AccordionProps {
   data: kesintiMockDataType;
-  setKesintiNumber: (index: number) => void;
+  setOutageNumber: (index: number) => void;
   isSelected: boolean;
 }
 
-const Accordion = ({ data, setKesintiNumber, isSelected }: AccordionProps) => {
+const Accordion = ({ data, setOutageNumber, isSelected }: AccordionProps) => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const toggleAccordion = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -25,21 +25,21 @@ const Accordion = ({ data, setKesintiNumber, isSelected }: AccordionProps) => {
   };
 
   const handleCardSelect = (cardId: number) => {
-    setKesintiNumber(cardId);
+    setOutageNumber(cardId);
   };
 
   return (
     <button
-      onClick={() => handleCardSelect(data.kesintiNumber)}
+      onClick={() => handleCardSelect(data.outageNumber)}
       className={getClassNames("accordion", [[isSelected, "active"]])}
     >
-      <div className="header">
+      <div className="accordion__header">
         <div className="label">
           <h3 className={getClassNames("title", [[isSelected, "active"]])}>
             Kesinti Numarası:
           </h3>
           <p className={getClassNames("description", [[isSelected, "active"]])}>
-            {data?.kesintiNumber ?? ""}
+            {data?.outageNumber ?? ""}
           </p>
         </div>
         <button
@@ -50,7 +50,7 @@ const Accordion = ({ data, setKesintiNumber, isSelected }: AccordionProps) => {
         </button>
       </div>
       <ul
-        className={getClassNames("details-container", [
+        className={getClassNames("accordion__details", [
           [isExpanded, "expanded"],
         ])}
       >
@@ -87,7 +87,7 @@ const Accordion = ({ data, setKesintiNumber, isSelected }: AccordionProps) => {
           <p
             className={getClassNames("detail-value", [[isSelected, "active"]])}
           >
-            {data?.kesintiStartDate ?? ""}
+            {data?.outageStartDate ?? ""}
           </p>
         </li>
         <li className="detail">
@@ -99,7 +99,7 @@ const Accordion = ({ data, setKesintiNumber, isSelected }: AccordionProps) => {
           <p
             className={getClassNames("detail-value", [[isSelected, "active"]])}
           >
-            {data?.kesintiEndDate ?? ""}
+            {data?.outageEndDate ?? ""}
           </p>
         </li>
       </ul>

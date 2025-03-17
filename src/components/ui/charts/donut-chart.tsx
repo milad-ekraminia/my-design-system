@@ -6,9 +6,10 @@ import DonutCustomLegend from "@/components/ui/charts/custom-legends/donut-custo
 interface DonutChartProps {
   series: number[];
   title: string;
+  stats?: number[];
 }
 
-const DonutChart = ({ series, title }: DonutChartProps) => {
+const DonutChart = ({ series, title, stats }: DonutChartProps) => {
   const options: ApexOptions = {
     chart: {
       type: "donut",
@@ -22,6 +23,7 @@ const DonutChart = ({ series, title }: DonutChartProps) => {
         },
       },
     },
+
     dataLabels: {
       enabled: false,
     },
@@ -42,7 +44,7 @@ const DonutChart = ({ series, title }: DonutChartProps) => {
     },
     tooltip: {
       custom: function ({ series, seriesIndex, w }) {
-        const value = series?.[seriesIndex]; 
+        const value = series?.[seriesIndex] + "%";
         const label = w.config.labels?.[seriesIndex];
         return `
           <div class="donut-tooltip">
@@ -68,10 +70,12 @@ const DonutChart = ({ series, title }: DonutChartProps) => {
   };
 
   return (
-    <div className="chart-wrapper">
-      <Chart options={options} series={series} type="donut" height={220} />
+    <>
+      <div className="chart-wrapper">
+        <Chart options={options} series={stats} type="donut" height={200} />
+      </div>
       <DonutCustomLegend series={series} title={title} />
-    </div>
+    </>
   );
 };
 

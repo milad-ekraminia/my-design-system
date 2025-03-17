@@ -5,7 +5,7 @@ $breakpoints: (
   "md": 768px,
   "lg": 1024px,
   "xl": 1280px,
-  "2xl": 1420px,
+  "2xl": 1440px,
 );
 
 @mixin flex-center($justify: center, $align: center) {
@@ -32,4 +32,15 @@ $breakpoints: (
       }
     }
   }
+}
+
+@mixin text-style($color-key, $size-key, $weight, $line-height-key) {
+  color: var(--#{$color-key});
+  font-size: var(--font-size-#{$size-key});
+  font-weight: $weight;
+  line-height: var(--line-height-#{$line-height-key});
+}
+@mixin border-style($color, $radius) {
+  border: solid 1px $color;
+  border-radius: $radius;
 }

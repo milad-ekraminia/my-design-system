@@ -1,20 +1,20 @@
 import MainLayout from "@/components/layouts/page-layout/main-layout";
-import FilterBox from "@/components/pages/yasam-dongusu/filter-box";
-import InfoBox from "@/components/pages/yasam-dongusu/info-box";
+import FilterBox from "@/components/pages/life-cycle/filter-box";
+import InfoBox from "@/components/pages/life-cycle/info-box";
 import { useState } from "react";
 
 const YasamDongusu = () => {
   const [activeStep, setActiveStep] = useState<number>(-1);
-  const [kesintiNumber, setKesintiNumber] = useState<number | null>(null);
+  const [outageNumber, setOutageNumber] = useState<number | null>(null);
 
   return (
     <MainLayout title="Yaşam Döngüsü" hasNotification={false}>
       <FilterBox
-        kesintiNumber={kesintiNumber}
-        setKesintiNumber={setKesintiNumber}
+        outageNumber={outageNumber}
+        setOutageNumber={setOutageNumber}
       />
       <InfoBox
-        kesintiNumber={kesintiNumber}
+        outageNumber={outageNumber}
         activeStep={activeStep}
         setActiveStep={setActiveStep}
       />

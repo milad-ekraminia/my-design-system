@@ -1,17 +1,32 @@
 import { ApexOptions } from "apexcharts";
 import Chart from "react-apexcharts";
-
-const AreaChart = () => {
+interface AreaChartProps {
+  data: number[];
+  categories: string[];
+  curveType?:
+    | "straight"
+    | "smooth"
+    | "stepline"
+    | "linestep"
+    | "monotoneCubic"
+    | ("straight" | "smooth" | "stepline" | "linestep" | "monotoneCubic")[]
+    | undefined;
+}
+const AreaChart = ({
+  data,
+  categories,
+  curveType = "straight",
+}: AreaChartProps) => {
   const series = [
     {
-      name: "series1",
-      data: [31, 40, 15, 60, 40, 30, 35],
+      name: "Kesinti Sayısı:",
+      data: data,
     },
   ];
   const options: ApexOptions = {
     chart: {
       type: "area",
-      //   height: 350,
+      height: 150,
       zoom: {
         enabled: false,
       },
@@ -23,46 +38,28 @@ const AreaChart = () => {
       enabled: false,
     },
     stroke: {
-      //   show: true,
-      curve: "straight",
-      //   width: 2,
-      //   colors: ["transparent"],
+      curve: curveType,
     },
-    // legend: {
-    //   show: false,
-    // },
     xaxis: {
       type: "category",
-      categories: [
-        "Jan 22",
-        "Jan 23",
-        "Jan 24",
-        "Jan 25",
-        "Jan 26",
-        "Jan 27",
-        "Jan 28",
-      ],
+      categories: categories,
     },
     markers: {
-      size: 5,
+      size: 0,
     },
-
-    // yaxis: {
-    //   title: {
-    //     text: "$ (thousands)",
-    //   },
-    // },
-    // fill: {
-    //   opacity: 1,
-    // },
+    tooltip: {
+      marker: {
+        show: false,
+      },
+    },
     legend: {
       horizontalAlign: "left",
     },
   };
 
   return (
-    <div className="chart-wrapper">
-      <Chart options={options} series={series} type="area" height={300} />
+    <div className="fill-map-wrapper ">
+      <Chart options={options} series={series} type="area" height="100%" />
     </div>
   );
 };

@@ -7,7 +7,8 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
   placeholder?: string;
-  textarea?: boolean; // New prop to switch between input and textarea
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  disabled?: boolean;
 }
 
 export const Input: React.FC<InputProps> = ({
@@ -16,36 +17,35 @@ export const Input: React.FC<InputProps> = ({
   leftIcon,
   rightIcon,
   placeholder,
-  textarea,
+  disabled = false,
+  onChange = (e) => {
+    console.log(e);
+  },
   ...props
 }) => {
   return (
-    <div className="input-container">
+    <div className="main-input">
       {label && <label htmlFor={props.id ?? props.name}>{label}</label>}
-      <div className="input-wrapper">
+      <div className="main-input__wrapper">
         {leftIcon && (
           <span className="input-icon input-icon-left">{leftIcon}</span>
         )}
-        {textarea ? (
-          <textarea
-            {...(props as React.TextareaHTMLAttributes<HTMLTextAreaElement>)}
-            placeholder={placeholder}
-            className={`textarea ${error ? "textarea-error" : ""} `}
-          />
-        ) : (
-          <input
-            {...props}
-            placeholder={placeholder}
-            className={`input ${error ? "input-error" : ""} ${
-              leftIcon ? "input-with-left-icon" : ""
-            } ${rightIcon ? "input-with-right-icon" : ""}`}
-          />
-        )}
+        <input
+          onChange={(e) => {
+            onChange(e);
+          }}
+          {...props}
+          placeholder={placeholder}
+          className={`input ${error ? "input-error" : ""} ${
+            leftIcon ? "input-with-left-icon" : ""
+          } ${rightIcon ? "input-with-right-icon" : ""}`}
+          disabled={disabled}
+        />
         {rightIcon && (
           <span className="input-icon input-icon-right">{rightIcon}</span>
         )}
       </div>
-      {error && <span className="input-error-message">{error}</span>}
+      {error && <span className="main-input__error-message">{error}</span>}
     </div>
   );
 };

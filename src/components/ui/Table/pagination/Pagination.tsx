@@ -1,0 +1,145 @@
+import { memo } from "react";
+import "./pagination.scss";
+import { Button } from "@/components/ui/button/button";
+import SelectInput from "@/components/ui/input/select-input/select-input";
+import { getClassNames } from "@/helpers/get-class-names";
+import { ArrowRightSvg } from "@/assets/icons/arrow-right-svg";
+import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
+
+type PaginationProps = {
+  currentPage: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+  hasCount?: boolean;
+  isFullWidth?: boolean;
+};
+
+const MemoPagination = ({
+  currentPage,
+  totalPages,
+  onPageChange,
+  hasCount = false,
+  isFullWidth = true,
+}: PaginationProps) => {
+  const getPageNumbers = () => {
+    const pageNumbers: (number | string)[] = [];
+    const maxVisible = 5;
+
+    if (totalPages <= maxVisible) {
+      for (let i = 1; i <= totalPages; i++) {
+        pageNumbers.push(i);
+      }
+    } else {
+      pageNumbers.push(1);
+
+      const start = Math.max(2, currentPage - 1);
+      const end = Math.min(totalPages - 1, currentPage + 1);
+      if (start > 2) {
+        pageNumbers.push("...");
+      }
+      const maxRange = end < totalPages - 1 ? end + 1 : end;
+      for (let i = start; i <= maxRange; i++) {
+        pageNumbers.push(i);
+      }
+
+      if (end + 1 < totalPages - 1) {
+        pageNumbers.push("...");
+      }
+
+      pageNumbers.push(totalPages);
+    }
+    return pageNumbers;
+  };
+
+  const handlePageChange = (page: number | string) => {
+    onPageChange(Number(page));
+  };
+  const selectOptions = [
+    {
+      displayName: "10",
+      value: 1,
+      id: 1,
+    },
+    {
+      displayName: "20",
+      value: 2,
+      id: 2,
+    },
+    {
+      displayName: "50",
+      value: 3,
+      id: 3,
+    },
+    {
+      displayName: "100",
+      value: 4,
+      id: 4,
+    },
+  ];
+  return (
+    <div
+      className={getClassNames("pagination-container", [
+        [isFullWidth === false, "minified-pagination"],
+      ])}
+    >
+      <div className="pagination-wrapper">
+        <Button
+          variant="secondary"
+          disabled={currentPage === 0}
+          onClick={() => handlePageChange(currentPage - 1)}
+        >
+          {isFullWidth ? <span>Geri</span> : <ArrowLeftSvg />}
+        </Button>
+        {isFullWidth && (
+          <div className="page-numbers">
+            {getPageNumbers().map((page, index) => (
+              <button
+                key={index}
+                disabled={typeof page === "string"}
+                className={`page-number ${
+                  typeof page === "number" && page - 1 === currentPage
+                    ? "active"
+                    : "hover"
+                }`}
+                onClick={() =>
+                  handlePageChange(typeof page === "number" ? page - 1 : page)
+                }
+              >
+                {page}
+              </button>
+            ))}
+          </div>
+        )}
+        {!isFullWidth && (
+          <div className="page-numbers">
+            <span className="">
+              sayfa {currentPage} - {totalPages}
+            </span>
+          </div>
+        )}
+
+        <Button
+          variant="secondary"
+          disabled={currentPage === totalPages - 1}
+          onClick={() => handlePageChange(currentPage + 1)}
+        >
+          {isFullWidth ? <span className="">ileri</span> : <ArrowRightSvg />}
+        </Button>
+      </div>
+      {hasCount && (
+        <div className="row-select-box">
+          <SelectInput
+            options={selectOptions}
+            setValue={() => {}}
+            openDirection="up"
+            placeholder="10"
+          />
+        </div>
+      )}
+    </div>
+  );
+};
+
+const Pagination = memo(MemoPagination);
+
+export default Pagination;

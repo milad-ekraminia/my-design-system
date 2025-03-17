@@ -11,9 +11,14 @@
   cursor: auto;
   z-index: 1000;
   &-expanded {
-    width: 50vw;
+    width: 45vw;
+    &-lg {
+      width: 75vw;
+    }
+    &-full {
+      width: 100vw;
+    }
   }
-
   .sideBar-modal-content {
     background-color: white;
     border-radius: var(--radius-md) 0 0 var(--radius-md);
@@ -26,34 +31,46 @@
     flex-direction: column;
     justify-content: space-between;
     overflow: auto;
+    &__close-btn {
+      position: absolute;
+      top: 2%;
+      right: 2%;
+      background: none;
+    }
     @media screen and (max-width: 1024px) {
       overflow: auto;
       width: 70%;
     }
-    &-header {
-      @include flex-center(flex-start, start);
-      flex-direction: column;
+    &-headerless {
+      padding: 0;
+      .sideBar-modal-content__body {
+        padding: 0;
+      }
+    }
+    &__header {
+      @include flex-center(space-between, center);
+      @include text-style(text-primary-900, text-lg, 600, text-lg);
+      // flex-direction: column;
       align-self: stretch;
       width: 100%;
-      padding: var(--spacing-3xl) var(--spacing-3xl) var(--spacing-2xl)
+      padding: var(--spacing-lg) var(--spacing-3xl) var(--spacing-2xl)
         var(--spacing-3xl);
       gap: var(--spacing-xl);
       border-bottom: 1px solid var(--border-secondary);
-      color: var(---text-primary-900);
-      font-size: var(--font-size-text-lg);
-      font-style: normal;
-      font-weight: 600;
-      line-height: var(--line-height-text-lg);
+      &-close-btn{
+        background: none;
+      }
     }
-    &-body {
+    &__body {
       width: 100%;
       padding: var(--spacing-xl) var(--spacing-3xl);
+      height: 100%;
+      overflow: auto;
     }
-    &-footer {
+    &__footer {
       width: 100%;
       padding: var(--spacing-3xl);
       @include flex-center(space-around, center);
-
       gap: var(--spacing-xl);
       button {
         width: 50%;

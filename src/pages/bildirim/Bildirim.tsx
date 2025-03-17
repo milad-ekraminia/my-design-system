@@ -1,12 +1,12 @@
 import MainLayout from "@/components/layouts/page-layout/main-layout";
-import BildirimCards from "@/components/pages/bildirim/bildirim-cards";
-import BildirimTable from "@/components/pages/bildirim/bildirim-table";
+import NotificationCards from "@/components/pages/notification/notification-cards";
+import NotificationTable from "@/components/pages/notification/notification-table";
 
 const Bildirim = () => {
   return (
-    <MainLayout title="Bildirim" hasNotification={false}>
-      <BildirimCards />
-      <BildirimTable />
+    <MainLayout title="Bildirimler" hasNotification={true} hasRefresh={true}>
+      <NotificationCards />
+      <NotificationTable />
     </MainLayout>
   );
 };

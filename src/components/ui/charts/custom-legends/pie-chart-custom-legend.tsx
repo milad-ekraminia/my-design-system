@@ -1,5 +1,5 @@
 interface PieChartCustomLegendProps {
-  series: number[];
+  series?: number[];
   labels?: string[];
   hasPercent?: boolean;
 }
@@ -10,7 +10,7 @@ const PieChartCustomLegend = ({
 }: PieChartCustomLegendProps) => {
   return (
     <ul className="pie-chart-legend-container">
-      {series.map((serie, index) => {
+      {series?.map((serie, index) => {
         return (
           <li key={serie}>
             <span

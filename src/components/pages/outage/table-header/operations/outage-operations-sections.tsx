@@ -1,0 +1,136 @@
+import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
+import CancelNotification from "./cancel-notification";
+import { DrawerTable } from "./drawer-table";
+import Drawer from "@/components/ui/drawer/drawer";
+import TreeChart from "@/components/ui/tree-chart/tree-chart";
+import { DrawerForms } from "./drawer-forms";
+import DetailsDrawer from "./details-drawer";
+import EnergyDrawer from "./energy-drawer";
+import RedirectOutage from "./redirect-outage";
+import {
+  outageOperationColumns,
+  outageOperationData,
+} from "@/helpers/data/outage";
+
+interface OperationsSectionProps {
+  selectedRows: number[];
+  isModalOpen: boolean;
+  isDrawerOpen: boolean;
+  tableDrawer: boolean;
+  treeChartModal: boolean;
+  drawerValues: {
+    title: string;
+    type: string;
+    formType: string;
+  };
+  modalValues: {
+    title: string;
+    type: string;
+    text: JSX.Element | null;
+    description: string;
+  };
+  modalSize: "lg" | "full";
+  cancelationStep: number;
+
+  setIsDrawerOpen: (value: boolean) => void;
+  setTableDrawer: (value: boolean) => void;
+  handleCloseModal: () => void;
+  handleConfirm: () => void;
+  handleCancel: () => void;
+  modalSizeHanlder: () => void;
+  closeDrawer: () => void;
+}
+const OutageOperationSections = ({
+  selectedRows,
+  isModalOpen,
+  isDrawerOpen,
+  modalSize,
+  drawerValues,
+  tableDrawer,
+  modalValues,
+  treeChartModal,
+  cancelationStep,
+  setIsDrawerOpen,
+  handleCloseModal,
+  handleConfirm,
+  handleCancel,
+  setTableDrawer,
+  modalSizeHanlder,
+  closeDrawer,
+}: OperationsSectionProps) => {
+  return (
+    <>
+      <NotificationModal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        title={modalValues.title}
+        description={modalValues.description}
+        onConfirm={handleConfirm}
+        onCancel={handleCancel}
+        submitButtonText={"Onayla"}
+        cancelButtonText="Vazgeç"
+        footerType="confirmationNotif"
+      >
+        <CancelNotification
+          itemAmount={selectedRows.length}
+          modalValues={modalValues}
+          cancelationStep={cancelationStep}
+          handleCloseModal={handleCloseModal}
+        />
+      </NotificationModal>
+
+      <DrawerTable
+        title="Kesintiye Ata"
+        onClose={() => {
+          setTableDrawer(false);
+        }}
+        isOpen={tableDrawer}
+        data={outageOperationData}
+        columns={outageOperationColumns}
+      />
+      <Drawer
+        isOpen={isDrawerOpen}
+        onClose={() => {
+          setIsDrawerOpen(false);
+        }}
+        title={drawerValues?.title}
+        hasFooter={drawerValues?.type !== "data"}
+        size={drawerValues?.type == "data" ? "lg" : "md"}
+        closeBtnText={drawerValues?.type == "energy" ? "Vazgeç " : undefined}
+        submitBtnText={
+          drawerValues?.type == "energy" ? "Enerji Ver" : undefined
+        }
+      >
+        {drawerValues?.type == "data" ? (
+          <DetailsDrawer
+            onClose={() => {
+              setIsDrawerOpen(false);
+            }}
+          />
+        ) : null}
+        {drawerValues?.type == "energy" ? <EnergyDrawer /> : null}
+        {drawerValues?.type == "redirect-outage" ? <RedirectOutage /> : null}
+        {drawerValues?.type != "data" &&
+        drawerValues?.type != "energy" &&
+        drawerValues?.type != "redirect-outage" ? (
+          <DrawerForms drawerValues={drawerValues} />
+        ) : null}
+      </Drawer>
+      <Drawer
+        isOpen={treeChartModal}
+        onClose={closeDrawer}
+        hasFooter={false}
+        size={modalSize}
+        hasHeader={false}
+      >
+        <TreeChart
+          title="Tek Hat Gösterimi"
+          modalSizeHanlder={modalSizeHanlder}
+          showZoom={false}
+        />
+      </Drawer>
+    </>
+  );
+};
+
+export default OutageOperationSections;

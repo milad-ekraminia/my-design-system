@@ -16,7 +16,6 @@ const SubscribersCountCard = ({
     <div className="subscriber-count-card">
       <div className="header">
         <h1>Enerjisiz Abone Sayısı</h1>
-        <p>{data.time} dakika önce güncellendi</p>
       </div>
       <div className="progress-bar-container">
         <div className="progress-bar">

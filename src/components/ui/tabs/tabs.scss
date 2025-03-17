@@ -1,31 +1,28 @@
 @use "/src/assets/styles/mixins" as *;
 
-.tabs-list {
+.tabs {
   @include flex-center();
   padding: var(--spacing-xs);
   gap: var(--spacing-xs);
   height: 40px;
   min-width: fit-content;
   scroll-behavior: smooth;
-  border-radius: var(--radius-lg);
   background-color: var(--bg-secondary-alt);
-  border: 1px solid var(--border-secondary);
+  @include border-style(var(--border-secondary), var(--radius-lg));
   flex-grow: 1;
 
-  .tab-item {
+  &__item {
     height: 100%;
     width: 100%;
 
     .tab-button {
+      @include text-style(text-quaternary-500, text-sm, 600, text-sm);
+
       height: 100%;
       width: 100%;
       padding: var(--spacing-sm) var(--spacing-md);
       background-color: var(--bg-secondary-alt);
       white-space: nowrap;
-      font-weight: 600;
-      line-height: var(--line-height-text-sm);
-      font-size: var(--font-size-text-sm);
-      color: var(--text-quaternary-500);
       border: none;
       transition: background-color 0.2s, color 0.2s;
       outline: none;

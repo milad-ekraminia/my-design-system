@@ -34,7 +34,7 @@
         box-shadow: 2.437px 3.046px 12.183px 0.609px rgba(208, 213, 221, 0.4),
           7.31px 1.218px 17.056px 0px rgba(0, 0, 0, 0.12) inset;
         cursor: pointer;
-        transition: all 0.5s ease-in-out;
+        transition: all 0.3s ease-in-out;
 
         &.active-tab {
           background-color: var(--bg-brand-solid-hover);
@@ -51,13 +51,10 @@
             }
           }
         }
-
         &:last-child::after {
           content: none;
         }
-
         .icon {
-          // font-size: 24px;
           svg {
             width: 27px;
             height: 27px;
@@ -79,188 +76,41 @@
           color: var(--text-brand-secondary-700);
         }
       }
-
-      &:nth-child(odd) {
-        flex-direction: column-reverse;
-        .circle {
-          .circle-border {
-            position: absolute;
-            width: 199px;
-            height: 196px;
-            border: 19px solid transparent;
-            border-bottom-color: var(--gray-light-200);
-            border-left-color: var(--gray-light-200);
-            transform: rotate(-45deg);
-            border-radius: 50%;
-            transition: all 0.3s ease-in-out;
-            &.active {
-              border-bottom-color: #175cd3;
-              border-left-color: #175cd3;
-            }
-          }
-
-          &::after {
-            content: "";
-            position: absolute;
-            width: 18.3px;
-            height: 18.3px;
-            border-radius: 100%;
-            background-color: var(--gray-light-200);
-            right: -45px;
-            top: 42%;
-            z-index: 10;
-            transition: all 0.3s ease-in-out;
-          }
-          &::before {
-            content: "";
-            position: absolute;
-            width: 17.8px;
-            height: 17.8px;
-            border-radius: 100%;
-            background-color: var(--gray-light-200);
-            left: -45.2px;
-            top: 40%;
-            z-index: 10;
-            transition: all 0.3s ease-in-out;
-          }
-          &.active {
-            &::after {
-              background-color: #175cd3;
-              z-index: 9;
-            }
-            &::before {
-              background-color: #175cd3;
-              z-index: 9;
-            }
-          }
-        }
-      }
-
-      &:nth-child(even) {
-        .circle-border {
-          position: absolute;
-          width: 187px;
-          height: 181px;
-          border: 19px solid transparent;
-          border-top-color: var(--gray-light-200);
-          border-right-color: var(--gray-light-200);
-          transform: rotate(-45deg);
-          border-radius: 50%;
-          border-left-width: 19px;
-          transition: all 0.3s ease-in-out;
-          &.active {
-            border-top-color: #175cd3;
-            border-right-color: #175cd3;
-          }
-        }
-      }
-      &:first-child {
-        .circle {
-          &::before {
-            content: "";
-            left: -41.5%;
-            top: 43%;
-            width: 19.5px;
-            height: 19.8px;
-          }
-          &::after {
-            right: -44px;
-            top: 44%;
-          }
-        }
-      }
-      &:last-child {
-        .circle {
-          &::after {
-            width: 19.3px;
-            height: 19.3px;
-            right: -45px;
-            top: 42%;
-          }
-        }
-      }
-      &:nth-child(4) {
-        .circle {
-          .circle-border {
-            width: 186px;
-            height: 182.2px;
-          }
-        }
-      }
-      &:nth-child(3) {
-        .circle {
-          .circle-border {
-            width: 198px;
-            height: 201px;
-          }
-        }
-      }
-      &:nth-child(5) {
-        .circle {
-          &::before {
-            left: -44.2px;
-            top: 41%;
-          }
-        }
-      }
     }
     &-completed {
       .step {
         &:nth-child(odd) {
           .circle {
             .circle-border {
-              // position: absolute;
-              // width: 195px;
-              // height: 195px;
-              // border: 19px solid transparent;
-              // transform: rotate(-45deg);
-              // border-radius: 50%;
-              border-bottom-color: #175cd3;
-              border-left-color: #175cd3;
+              border-bottom-color: var(--brand-700);
+              border-left-color: var(--brand-700);
             }
             &::after {
               border-radius: 100%;
-              background-color: #175cd3;
+              background-color: var(--brand-700);
             }
             &::before {
               border-radius: 100%;
-              background-color: #175cd3;
+              background-color: var(--brand-700);
             }
           }
         }
 
         &:nth-child(even) {
           .circle-border {
-            // position: absolute;
-            // width: 189px;
-            // height: 181px;
-            // border: 19px solid transparent;
-
-            // transform: rotate(-45deg);
-            // border-radius: 50%;
-            // border-left-width: 19px;
-
-            border-top-color: #175cd3;
-            border-right-color: #175cd3;
+            border-top-color: var(--brand-700);
+            border-right-color: var(--brand-700);
           }
         }
         .circle {
-          // width: 112px;
-          // height: 112px;
-          // border-radius: 50%;
-          // display: flex;
-          // justify-content: center;
-          // align-items: center;
-          // position: relative;
-          // border: 2.437px solid var(--base-white);
           background: var(--base-white);
           box-shadow: 2.437px 3.046px 12.183px 0.609px rgba(208, 213, 221, 0.4),
             7.31px 1.218px 17.056px 0px rgba(0, 0, 0, 0.12) inset;
           &::after {
-            background-color: #175cd3;
+            background-color: var(--brand-700);
           }
           &::before {
-            background-color: #175cd3;
+            background-color: var(--brand-700);
           }
         }
       }
@@ -270,12 +120,6 @@
         &:nth-child(odd) {
           .circle {
             .circle-border {
-              // position: absolute;
-              // width: 195px;
-              // height: 195px;
-              // border: 19px solid transparent;
-              // transform: rotate(-45deg);
-              // border-radius: 50%;
               border-bottom-color: var(--gray-light-100);
               border-left-color: var(--gray-light-100);
             }
@@ -311,18 +155,119 @@
           }
         }
       }
+      .label {
+        opacity: 0;
+      }
     }
   }
   .instruction {
     display: none;
     &-inactive {
+      // TODO: MODIFICATION NEEDED HERE
+      @include text-style(secondary-700, text-sm, 500, text-sm);
       display: block;
-      color: var(--secondary-700);
       text-align: center;
-      font-size: var(--font-size-text-sm, 14px);
-      font-style: normal;
-      font-weight: 500;
-      line-height: var(--line-height-text-sm);
     }
+  }
+}
+.step {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  &::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--gray-light-200);
+    top: 50%;
+    left: -10px;
+    transform: translateY(-50%);
+    transition: background-color 0.3s ease-in-out;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--gray-light-200);
+    top: 50%;
+    right: -10px;
+    transform: translateY(-50%);
+    transition: background-color 0.3s ease-in-out;
+  }
+  &.active,
+  &.completed {
+    &::after {
+      background-color: var(--brand-700);
+    }
+    &::before {
+      background-color: var(--brand-700);
+    }
+  }
+  &.inactive {
+    &::after {
+      background-color: var(--gray-light-100);
+    }
+    &::before {
+      background-color: var(--gray-light-100);
+    }
+  }
+  &:nth-child(odd) {
+    .circle {
+      .circle-border {
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        border: 20px solid transparent;
+        border-bottom-color: var(--gray-light-200);
+        border-left-color: var(--gray-light-200);
+        transform: rotate(-45deg);
+        border-radius: 50%;
+        transition: all 0.3s ease-in-out;
+
+        &.active {
+          border-bottom-color: var(--brand-700);
+          border-left-color: var(--brand-700);
+        }
+      }
+    }
+  }
+
+  &:nth-child(even) {
+    .circle {
+      .circle-border {
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        border: 20px solid transparent;
+        border-top-color: var(--gray-light-200);
+        border-right-color: var(--gray-light-200);
+        transform: rotate(-45deg);
+        border-radius: 50%;
+        transition: all 0.3s ease-in-out;
+
+        &.active {
+          border-top-color: var(--brand-700);
+          border-right-color: var(--brand-700);
+        }
+      }
+    }
+  }
+  &:nth-of-type(odd) {
+    flex-direction: column-reverse !important;
+  }
+
+  .step:nth-child(odd) .circle-border {
+    border-bottom-color: var(--brand-700);
+    border-left-color: var(--brand-700);
+  }
+
+  // For even steps, color top & right
+  .step:nth-child(even) .circle-border {
+    border-top-color: var(--brand-700);
+    border-right-color: var(--brand-700);
   }
 }

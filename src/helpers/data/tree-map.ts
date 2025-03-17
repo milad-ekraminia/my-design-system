@@ -102,3 +102,112 @@ export const sirnakDistricts = [
   { x: "Uludere(2k)", y: 180 },
   { x: "Merkez(15k)", y: 1100 },
 ];
+export const orgChart = {
+  name: "BABH",
+  type: "main",
+  typeName: "OG",
+  attributes: {
+    orgStatus: "active",
+    energyType: "pending",
+  },
+  children: [
+    {
+      name: "BABH3",
+      type: "main",
+      typeName: "OG",
+      attributes: {
+        orgStatus: "active",
+        energyType: "off",
+      },
+      children: [
+        {
+          name: "BABH2",
+          type: "primary",
+          typeName: "OG",
+          attributes: {
+            orgStatus: "active",
+            energyType: "on",
+          },
+          children: [
+            {
+              name: "BABH2",
+              type: "primary",
+              typeName: "OG",
+              attributes: {
+                orgStatus: "active",
+                energyType: "pending",
+              },
+            },
+            {
+              name: "BABH2",
+              type: "primary",
+              typeName: "OG",
+              attributes: {
+                orgStatus: "active",
+                energyType: "pending",
+              },
+            },
+          ],
+        },
+        {
+          name: "BABH1",
+          type: "primary",
+          typeName: "OG",
+          attributes: {
+            orgStatus: "active",
+            energyType: "pending",
+          },
+        },
+        {
+          name: "BABH3",
+          type: "primary",
+          typeName: "OG",
+          attributes: {
+            orgStatus: "active",
+            energyType: "pending",
+          },
+        },
+        {
+          name: "BABH6",
+          type: "primary",
+          typeName: "OG",
+          attributes: {
+            orgStatus: "deactive",
+            energyType: "pending",
+          },
+          children: [
+            {
+              name: "TAD593H3",
+              type: "secondary",
+              typeName: "AG",
+              attributes: {
+                orgStatus: "active",
+                energyType: "off",
+              },
+            },
+          ],
+        },
+        {
+          name: "BABH4",
+          type: "primary",
+          typeName: "OG",
+          attributes: {
+            orgStatus: "deactive",
+            energyType: "pending",
+          },
+          children: [
+            {
+              name: "BABH4",
+              type: "primary",
+              typeName: "OG",
+              attributes: {
+                orgStatus: "active",
+                energyType: "on",
+              },
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};

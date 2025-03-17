@@ -2,8 +2,9 @@ import React from "react";
 import { TableAlertSvg } from "@/assets/icons/table-alert-svg";
 import Drawer from "@/components/ui/drawer/drawer";
 import Tabs from "@/components/ui/tabs/tabs";
-import SelectInput from "@/components/ui/select-input/select-input";
+import SelectInput from "@/components/ui/input/select-input/select-input";
 import { Input } from "@/components/ui/input/Input";
+import { TextArea } from "../../input/textarea/textarea";
 
 interface DrawerProps {
   isOpen: boolean;
@@ -28,80 +29,76 @@ export const DrawerForms = ({ isOpen, onClose, title }: DrawerProps) => {
           {activeTab == 0 ? (
             <div className="drawer-forms-cotainer__content-adres">
               <SelectInput
-                placeholder="İlinizi seçin"
+                placeholder="İlinizi seçiniz"
                 label="İl"
                 setValue={() => {}}
                 options={[]}
               />
               <SelectInput
-                placeholder="İlçenizi seçin"
+                placeholder="İlçenizi seçiniz"
                 label="İlçe"
                 setValue={() => {}}
                 options={[]}
               />
               <SelectInput
-                placeholder="Mahallenizi seçin"
+                placeholder="Mahallenizi seçiniz"
                 label="Mahalle"
                 setValue={() => {}}
                 options={[]}
               />
               <SelectInput
-                placeholder="Sokağınızı seçin"
-                label="Sokak"
+                placeholder="Cadde/Sokak seçiniz"
+                label="Cadde/Sokak"
                 setValue={() => {}}
                 options={[]}
               />
               <SelectInput
-                placeholder="İstasyonunuzu girin"
+                placeholder="İstasyonunuzu giriniz"
                 label="İstasyon"
                 setValue={() => {}}
                 options={[]}
               />
               <SelectInput
-                placeholder="İstasyonunuzu girin"
+                placeholder="İstasyonunuzu giriniz"
                 label="İstasyon"
                 setValue={() => {}}
                 options={[]}
               />
               <SelectInput
-                placeholder="Hücrenizi seçin"
+                placeholder="Hücrenizi seçiniz"
                 label="Hücre"
                 setValue={() => {}}
                 options={[]}
               />
-              <Input label="CBS ID" placeholder="CBS ID girin" />
+              <Input label="CBS ID" placeholder="CBS ID giriniz" />
               <div className="drawer-forms-cotainer__content-adres-dates">
                 <Input type="date" label="Başlangıç Tarihi" />
                 <Input type="date" label="Başlangıç Tarihi" />
               </div>
               <SelectInput
-                placeholder="Kesinti nedenini seçin"
+                placeholder="Kesinti nedenini seçiniz"
                 label="Planlı Kesinti Nedeni"
                 setValue={() => {}}
                 options={[]}
               />
-              <Input label="Açıklama" textarea={true} />
+              <TextArea label="Açıklama" />
             </div>
           ) : (
             <div className="drawer-forms-cotainer__content-omp">
               <Input label="OMP" />
               <SelectInput
-                placeholder="Şikayet seçin"
+                placeholder="Şikayet seçiniz"
                 label="Şikayet Türü"
                 setValue={() => {}}
                 options={[]}
               />
               <SelectInput
-                placeholder="Önem derecesi seçin"
+                placeholder="Önem derecesi seçiniz"
                 label="Önem Derecesi"
                 setValue={() => {}}
                 options={[]}
               />
-              <Input
-                label="Açıklama"
-                textarea={true}
-                placeholder="Metninizi giriniz."
-              />
+              <TextArea label="Açıklama" placeholder="Metin giriniz." />
               <div className="info">
                 <div className="info__icon">
                   <TableAlertSvg />

@@ -1,4 +1,4 @@
-import CardsWrapper from "@/components/ui/cards-wrapper/cards-wrapper";
+import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
 import SubscribersCountCard from "../sub-cards/subscribers-count-card";
 import {
   dashboardOutageRateData,

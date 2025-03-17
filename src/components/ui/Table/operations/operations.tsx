@@ -9,17 +9,20 @@ import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
 import { AddCalenderSvg } from "@/assets/icons/add-calender-svg";
 import { ListSvg } from "@/assets/icons/list-svg";
 import { Button } from "@/components/ui/button/button";
-import { DropdownWrapper } from "@/components/ui/dropdown-wrapper/drop-down-wrapper";
-import { NotificationModal } from "@/components/ui/notification-modal/notification-modal";
+import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
+import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { DrawerForms } from "./drawer-forms";
 import "./operations.scss";
 import { DrawerTable } from "./drawer-table";
 import {
-  kesintiOperationColumns,
-  kesintiOperationData,
-} from "@/helpers/data/kesinti";
+  outageOperationColumns,
+  outageOperationData,
+} from "@/helpers/data/outage";
 
-export const Operations = () => {
+interface OperationsProps {
+  selectedRows?: number[];
+}
+export const Operations = ({ selectedRows = [] }: OperationsProps) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -33,6 +36,7 @@ export const Operations = () => {
     title: "",
     description: "",
   });
+
   const handleCancel = () => {
     setIsModalOpen(false);
   };
@@ -176,7 +180,6 @@ export const Operations = () => {
         }}
       >
         <div className="menu-item-text">
-          {" "}
           <div className="menu-item-text-title">
             <FolderCloseSvg />
             <span> Bildirimi İptal Et</span>
@@ -233,10 +236,9 @@ export const Operations = () => {
           setTableDrawer(false);
         }}
         isOpen={tableDrawer}
-        data={kesintiOperationData}
-        columns={kesintiOperationColumns}
+        data={outageOperationData}
+        columns={outageOperationColumns}
       />
-      {/* <TreeChartModal isOpen={treeChartModal} setIsOpen={setTreeChartModal} /> */}
     </>
   );
 };

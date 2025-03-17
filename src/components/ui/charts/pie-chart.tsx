@@ -11,20 +11,19 @@ const PieChart = ({ series, labels, height }: PieChartProps) => {
   const chartOptions: ApexOptions = {
     chart: {
       type: "pie",
-      //   animations: animationConfig,
     },
     labels,
     legend: {
       show: false,
     },
-    colors: ["#2E90FA", "#B2DDFF"], // colors for Offline, Online, Passive
+    colors: ["#2E90FA", "#B2DDFF"],
     dataLabels: {
       enabled: false,
     },
     tooltip: {
       custom: function ({ series, seriesIndex, w }) {
-        const value = series?.[seriesIndex]; // Get the value
-        const label = w.config.labels?.[seriesIndex]; // Get the corresponding label
+        const value = series?.[seriesIndex] + '%';
+        const label = w.config.labels?.[seriesIndex];
 
         return `
           <div class="donut-tooltip">

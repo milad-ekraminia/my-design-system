@@ -7,7 +7,7 @@ interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   children: React.ReactNode;
-  modalSize?: "sm" | "md" | "lg";
+  modalSize?: "sm" | "md" | "lg" | "full";
 }
 
 const Modal: React.FC<ModalProps> = ({
@@ -20,15 +20,11 @@ const Modal: React.FC<ModalProps> = ({
 
   return ReactDOM.createPortal(
     <>
-      <div className="modal-overlay">
-        <div className={`modal-content modal-content-${modalSize}`}>
-      
-            <button className="modal-close" onClick={onClose}>
-              <CloseSvg />
-            </button>
-         
-          {children}
-        </div>
+      <div className={`modal-content modal-content-${modalSize}`}>
+        <button className="modal-close" onClick={onClose}>
+          <CloseSvg />
+        </button>
+        {children}
       </div>
       {isOpen && (
         <button onClick={onClose} className="modal-outside-click"></button>

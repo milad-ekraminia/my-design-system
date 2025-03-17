@@ -16,12 +16,10 @@
       rgba(255, 255, 255, 0.12) 0%,
       rgba(255, 255, 255, 0) 100%
     );
+    @include text-style(base-white, text-md, 600, text-md);
+
     background-color: var(--brand-600);
-    color: var(--base-white);
     width: 100%;
-    font-weight: 600;
-    font-size: var(--font-size-text-md);
-    line-height: var(--line-height-text-md);
   }
   &.button-secondary {
     padding: var(--space-2);
@@ -80,7 +78,26 @@
     border: 2px solid #ffffff1f;
     background: var(--button-primary-error-bg);
     color: var(--fg-white);
-    padding: var(--spacing-xl);
+    // padding: var(--spacing-xl);
+    &:disabled {
+      border: 2px solid var(--bg-disabled-subtle);
+      background: var(--bg-disabled);
+      box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+    }
+     &:not(:disabled):hover {
+    background: var(--button-primary-error-bg-hover);
+    box-shadow: 0px 0px 0px 1px #1018282e inset,
+      0px -2px 0px 0px #1018280d inset, 0px 1px 2px 0px #1018280d;
+  }
+  }
+
+  &.button-rounded {
+    @include border-style(var(--border-primary), var(--radius-full));
+    background: var(--base-white);
+    padding: 10px;
+    box-shadow: 0px 0px 0px 1px rgba(16, 24, 40, 0.18) inset,
+      0px -2px 0px 0px rgba(16, 24, 40, 0.05) inset,
+      0px 1px 2px 0px rgba(16, 24, 40, 0.05);
   }
 
   .icon {

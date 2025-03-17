@@ -1,0 +1,78 @@
+@use "/src/assets/styles/mixins" as *;
+.information-cards {
+  display: flex;
+  flex-direction: column;
+  min-height: fit-content;
+  flex: 1 0 0;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl) var(--spacing-lg);
+
+  align-self: stretch;
+
+  @include border-style(var(--border-primary), var(--radius-xl));
+
+  background-color: var(--bg-primary);
+  box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+
+  &__title {
+    @include text-style(text-secondary-700, text-md, 500, text-md);
+  }
+
+  &__content {
+    width: 100%;
+    @include flex-center(flex-start, flex-end);
+    gap: var(--spacing-md);
+    margin-top: auto;
+
+    .info-container {
+      width: 100%;
+      @include flex-center(flex-start, flex-start);
+      flex-direction: column;
+      gap: var(--spacing-xl);
+      .chart-container {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        align-items: center;
+      }
+    }
+
+    .count {
+      @include text-style(text-secondary-700, display-sm, 600, display-sm);
+      align-self: stretch;
+    }
+
+    .info {
+      @include flex-center(flex-start, center);
+      gap: var(--spacing-md);
+      align-self: stretch;
+
+      .percentage {
+        @include flex-center(center, center);
+        @include text-style(text-success-primary-600, text-sm, 500, text-sm);
+
+        gap: var(--spacing-xxs);
+        text-align: center;
+        &-desc {
+          color: var(--text-error-primary-600);
+        }
+      }
+
+      .description {
+        @include text-style(text-tertiary-600, text-sm, 500, text-sm);
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+
+  .chart {
+    @include flex-center(center, center);
+
+    svg {
+      max-width: 100%;
+      max-height: 100%;
+    }
+  }
+}

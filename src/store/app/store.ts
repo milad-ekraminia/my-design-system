@@ -1,8 +1,10 @@
-// store.ts
 import { configureStore } from "@reduxjs/toolkit";
+import drawerReducer from "./drawer-slice"; // Import drawer slice
 
 export const store = configureStore({
-  reducer: {},
+  reducer: {
+    drawer: drawerReducer, // Add drawer to store
+  },
 });
 
 export type RootState = ReturnType<typeof store.getState>;

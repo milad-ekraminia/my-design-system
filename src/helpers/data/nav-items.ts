@@ -6,7 +6,7 @@ import { NetworkSvg } from "@/assets/icons/network-svg";
 import { MapSvg } from "@/assets/icons/map-svg";
 import { GearSvg } from "@/assets/icons/gear-svg";
 import { RotateArrowSvg } from "@/assets/icons/rotate-arrow-svg";
-import { ChartAnalyticsSvg } from "@/assets/icons/chart-analytics-svg";
+// import { ChartAnalyticsSvg } from "@/assets/icons/chart-analytics-svg";
 
 export interface ItemsProps {
   title: string;
@@ -52,12 +52,12 @@ export const NAV_ITEMS = [
     route: "/yasam-dongusu",
     id: 6,
   },
-  {
+  /*  {
     title: "Kesinti ve Şebeke Analizi",
     Icon: ChartAnalyticsSvg,
     route: "/kesinti-sebeke",
     id: 7,
-  },
+  }, */
   {
     title: "Ayarlar",
     Icon: GearSvg,

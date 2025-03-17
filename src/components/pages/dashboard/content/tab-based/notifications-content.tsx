@@ -17,7 +17,10 @@ const outageLegendItems = [
 const NotificationsContent = () => {
   return (
     <>
-      <DashboardMap title="Toplam Bildirim" legendItems={outageLegendItems} />
+      <DashboardMap
+        title="Bildirim Sürelerine Göre Toplam Bildirim Sayısı"
+        legendItems={outageLegendItems}
+      />
       <Table
         data={notificationCountMockaData}
         columns={notificationCountColumns}

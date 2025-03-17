@@ -13,7 +13,7 @@ const OverviewContent = () => {
     <>
       <DashboardCards />
       <DashboardMap
-        title="İlgili Bölge Haritası"
+        title="İl Bazlı Kesinti Sayıları"
         legendItems={overviewLegendItems}
       />
       <DashboardSubCards />

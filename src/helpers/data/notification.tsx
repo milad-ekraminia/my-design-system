@@ -339,7 +339,9 @@ export const notificationData = [
   },
 ];
 
-export const notificationColumns =(handleRowClick: (rowData: number) => void) => [
+export const notificationColumns = (
+  handleRowClick: (rowData: number) => void
+) => [
   // 2. Bildirim ID - Dropdown
   {
     header: "Bildirim ID",
@@ -1184,19 +1186,14 @@ export const notificationCancelationColumn = [
 ];
 export const cancelationReasonsOptions = [
   {
-    displayName: "Asılsız İhbar",
+    displayName: "Bildirimleri Açığa Çıkar",
     value: 1,
     id: 1,
   },
   {
-    displayName: "Hatalı Bildirim",
+    displayName: "Bildirimleri İptal Et",
     value: 2,
     id: 2,
-  },
-  {
-    displayName: "Diğer",
-    value: 3,
-    id: 3,
   },
 ];
 export const notificationForward = [

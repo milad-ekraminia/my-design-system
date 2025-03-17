@@ -541,6 +541,10 @@
     flex-direction: column;
     gap: var(--spacing-lg);
     padding: 0 var(--spacing-4xl);
+    .select-input__dropdown {
+      max-height: 153px;
+      height: fit-content;
+    }
   }
 }
 .update-data-modal {

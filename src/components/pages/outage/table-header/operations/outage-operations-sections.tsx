@@ -70,7 +70,6 @@ const OutageOperationSections = ({
         submitButtonText={"Onayla"}
         cancelButtonText="Vazgeç"
         footerType="confirmationNotif"
-        modalSize="md"
       >
         <CancelNotification
           itemAmount={selectedRows.length}

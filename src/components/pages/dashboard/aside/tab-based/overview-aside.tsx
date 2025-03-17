@@ -68,7 +68,7 @@ const OverviewAside = () => {
       </SideChartContainer>
       <div className="dashboard-aside__line"></div>
       <SideChartContainer
-        title="Saatlere Göre Kesinti"
+        title="Saatlere Göre Kesinti Sayısı"
         options={
           <SelectInput
             selected={2}
@@ -77,7 +77,7 @@ const OverviewAside = () => {
           />
         }
       >
-        <AreaChart data={data} categories={categories} curveType={'smooth'} />
+        <AreaChart data={data} categories={categories} curveType={"smooth"} />
       </SideChartContainer>
     </>
   );

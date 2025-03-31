@@ -205,6 +205,26 @@ export const orgChart = {
                 energyType: "on",
               },
             },
+            {
+              name: "BABH4",
+              type: "primary",
+              typeName: "OG",
+              attributes: {
+                orgStatus: "active",
+                energyType: "on",
+              },
+              children: [
+                {
+                  name: "BABH4",
+                  type: "primary",
+                  typeName: "OG",
+                  attributes: {
+                    orgStatus: "active",
+                    energyType: "on",
+                  },
+                },
+              ],
+            },
           ],
         },
       ],

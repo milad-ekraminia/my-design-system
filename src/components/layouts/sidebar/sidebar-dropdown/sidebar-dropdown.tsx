@@ -100,7 +100,7 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
               <div className="workspace-item-content">
                 <img src={Somms} alt="soms" className="" />
                 <div className="workspace-item-details">
-                  <span className="workspace-name">SWEM</span>
+                  <span className="workspace-name">SOMS</span>
                   <span className="workspace-email">alivali@atolla.com</span>
                 </div>
               </div>

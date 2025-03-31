@@ -24,7 +24,12 @@ const renderEnergyStatus = (nodeDatum: CustomTreeNodeDatum) => {
   let strokeColor = "#F79009";
   let iconBg = "#FEF0C7";
   if (nodeDatum?.type == "main") {
-    energyTypeTitle = "Ana Kesinti";
+    if (nodeDatum?.attributes?.energyType == "pending") {
+      energyTypeTitle = "Enerji Var";
+    }else{
+
+      energyTypeTitle = "Ana Kesinti";
+    }
     if (nodeDatum?.attributes?.energyType == "pending") {
       iconType = "zap-off";
       strokeColor = "#079455";

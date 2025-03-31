@@ -13,6 +13,7 @@ interface SettingsRolesTableProps {
   setIsNotifModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setConfirmationModal: React.Dispatch<React.SetStateAction<boolean>>;
   setNotifText: React.Dispatch<React.SetStateAction<string>>;
+  setRolesDrawerTitle: React.Dispatch<React.SetStateAction<string>>;
 }
 
 const RolesTable = ({
@@ -22,14 +23,19 @@ const RolesTable = ({
   setIsNotifModalOpen,
   setNotifText,
   setConfirmationModal,
+  setRolesDrawerTitle,
 }: SettingsRolesTableProps) => {
   const handleEdit = () => {
     setRoleModalOpen(true);
+    setRolesDrawerTitle("Rol ve Yetki Güncelleme");
+  };
+  const handleNewRole = () => {
+    setRoleModalOpen(true);
+    setRolesDrawerTitle("Yeni Rol Ekle");
   };
   const handleDelete = () => {
-      setConfirmationModal(false);
-      setNotifText("Rolü silebilmek için kullanıcı sayısı 0 olmalıdır.");
-  
+    setConfirmationModal(false);
+    setNotifText("Rolü silebilmek için kullanıcı sayısı 0 olmalıdır.");
 
     setIsNotifModalOpen(true);
   };
@@ -81,7 +87,7 @@ const RolesTable = ({
         <RolesTableHeader
           handlebackClick={handlebackClick}
           setIsDeleteModalOpen={setIsDeleteModalOpen}
-          handleEdit={handleEdit}
+          handleEdit={handleNewRole}
           selectedRows={selectedRows}
           handleDelete={handleMultiDelete}
         />

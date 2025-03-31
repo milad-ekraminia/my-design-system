@@ -16,6 +16,7 @@ export const SettingsRolesTable = ({
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [notifText, setNotifText] = useState("");
   const [confirmationModal, setConfirmationModal] = useState(false);
+  const [rolesDrawerTitle, setRolesDrawerTitle] = useState("");
   // Seçilen kullanıcılar silinecektir. Onaylıyor musunuz?
   const handleDeleteCancel = () => {
     setIsDeleteModalOpen(false);
@@ -43,6 +44,7 @@ export const SettingsRolesTable = ({
         setIsNotifModalOpen={setIsNotifModalOpen}
         setNotifText={setNotifText}
         setConfirmationModal={setConfirmationModal}
+        setRolesDrawerTitle={setRolesDrawerTitle}
       />
       <NotificationModal
         isOpen={isNotifModalOpen}
@@ -75,7 +77,7 @@ export const SettingsRolesTable = ({
       <Drawer
         isOpen={roleModalOpen}
         onClose={() => setRoleModalOpen(false)}
-        title={"Rol Düzenle"}
+        title={rolesDrawerTitle}
         onSubmit={handleAddUserConfirm}
         closeBtnText={"İptal Et"}
         submitBtnText={"Ekle"}

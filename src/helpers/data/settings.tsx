@@ -227,23 +227,26 @@ export const settingsRolesTableData = [
   {
     id: 1,
     name: "Sistem Yönetici",
-    lastName: "DEDAŞ",
+    Grantee: "DEDAŞ",
+    lastName: "128",
     userName: "2",
     email: " 2024-10-22",
     status: "Pasif",
   },
   {
     id: 2,
-    name: "Sistem Yönetici",
-    lastName: "DEDAŞ",
+    name: "Yönetici",
+    Grantee: "DEDAŞ",
+    lastName: "128",
     userName: "2",
     email: " 2024-10-22",
     status: "Pasif",
   },
   {
     id: 3,
-    name: "Sistem Yönetici",
-    lastName: "DEDAŞ",
+    name: "Mühendis",
+    Grantee: "DEDAŞ",
+    lastName: "128",
     userName: "2",
     email: " 2024-10-22",
 
@@ -251,8 +254,9 @@ export const settingsRolesTableData = [
   },
   {
     id: 4,
-    name: "Sistem Yönetici",
-    lastName: "DEDAŞ",
+    name: "Operatör ",
+    Grantee: "DEDAŞ",
+    lastName: "128",
     userName: "2",
     email: " 2024-10-22",
 
@@ -261,7 +265,8 @@ export const settingsRolesTableData = [
   {
     id: 5,
     name: "Sistem Yönetici",
-    lastName: "DEDAŞ",
+    Grantee: "DEDAŞ",
+    lastName: "128",
     userName: "2",
     email: " 2024-10-22",
 
@@ -756,6 +761,12 @@ export const createTableColumns = (
   {
     header: "Rol Adı",
     accessorKey: "name",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Yetki Alan",
+    accessorKey: "Grantee",
     flex: "unset",
     size: 150,
   },

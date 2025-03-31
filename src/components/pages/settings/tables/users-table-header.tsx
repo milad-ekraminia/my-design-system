@@ -9,12 +9,14 @@ interface SettingsUsersHeaderProps {
   handlebackClick: (section: string) => void;
   handleMultiDelete: () => void;
   setAddUserModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setDrawerTitle: React.Dispatch<React.SetStateAction<string>>;
   selectedRows: number[];
 }
 const UsersTableHeader = ({
   handlebackClick,
   handleMultiDelete,
   setAddUserModalOpen,
+  setDrawerTitle,
   selectedRows,
 }: SettingsUsersHeaderProps) => {
   return (
@@ -38,6 +40,7 @@ const UsersTableHeader = ({
           }
           onClick={() => {
             setAddUserModalOpen(true);
+            setDrawerTitle("Yeni Kullanıcı Ekleme");
           }}
           disabled={selectedRows.length > 0}
         >

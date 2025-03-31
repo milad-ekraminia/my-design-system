@@ -10,8 +10,22 @@ interface YearDateInputProps {
 
 const YearDateInput = ({ type }: YearDateInputProps) => {
   const [date, setDate] = useState(new DateObject());
+  // Define your months array here
+  const months = [
+    "Ocak",
+    "Şubat",
+    "Mart",
+    "Nisan",
+    "Mayıs",
+    "Haziran",
+    "Temmuz",
+    "Ağustos",
+    "Eylül",
+    "Ekim",
+    "Kasım",
+    "Aralık",
+  ];
 
-  // Use the .add() method to update the date for "year" or "month"
   function update(key: "year" | "month", value: number) {
     const newDate = new DateObject(date);
     newDate.add(value, key);
@@ -43,7 +57,8 @@ const YearDateInput = ({ type }: YearDateInputProps) => {
       </button>
       <span className="year-date-input-main">
         <span className="">
-          <span className="">{date.month.name}</span>
+          {/* Use the months array to display the month name */}
+          <span className="">{months[date.month.number - 1]}</span>
           <span className="">{date.year}</span>
         </span>
         <DateInput

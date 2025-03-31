@@ -22,7 +22,7 @@ const OverviewAside = () => {
     60, 66, 12, 42, 62, 50,
   ];
   const categories = [
-    "0",
+    
     "1",
     "2",
     "3",
@@ -47,6 +47,7 @@ const OverviewAside = () => {
     "22",
     "23",
     "24",
+    "25",
   ];
   return (
     <>

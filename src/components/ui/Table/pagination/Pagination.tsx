@@ -5,6 +5,8 @@ import SelectInput from "@/components/ui/input/select-input/select-input";
 import { getClassNames } from "@/helpers/get-class-names";
 import { ArrowRightSvg } from "@/assets/icons/arrow-right-svg";
 import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
+import { ChevronRightSvg } from "@/assets/icons/chevron-right-svg";
+import { ChevronRighDoubletSvg } from "@/assets/icons/chevron-right-double-svg";
 
 type PaginationProps = {
   currentPage: number;
@@ -92,6 +94,22 @@ const MemoPagination = ({
         </Button>
         {isFullWidth && (
           <div className="page-numbers">
+            <button
+              className="arrow-btns"
+              style={{ rotate: "180deg", background: "unset" }}
+              disabled={totalPages === 1 || currentPage == 0}
+              onClick={() => handlePageChange(0)}
+            >
+              <ChevronRighDoubletSvg />
+            </button>
+            <button
+              className="arrow-btns"
+              style={{ rotate: "180deg", background: "unset" }}
+              disabled={currentPage === 0}
+              onClick={() => handlePageChange(currentPage - 1)}
+            >
+              <ChevronRightSvg stroke="#475467" />
+            </button>
             {getPageNumbers().map((page, index) => (
               <button
                 key={index}
@@ -108,6 +126,22 @@ const MemoPagination = ({
                 {page}
               </button>
             ))}
+            <button
+              disabled={currentPage === totalPages - 1}
+              onClick={() => handlePageChange(currentPage + 1)}
+              className="arrow-btns"
+              style={{ background: "unset" }}
+            >
+              <ChevronRightSvg stroke="#475467" />{" "}
+            </button>
+            <button
+              className="arrow-btns"
+              style={{ background: "unset" }}
+              disabled={totalPages === 1 || currentPage === totalPages - 1}
+              onClick={() => handlePageChange(totalPages - 1)}
+            >
+              <ChevronRighDoubletSvg />{" "}
+            </button>
           </div>
         )}
         {!isFullWidth && (

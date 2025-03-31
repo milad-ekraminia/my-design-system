@@ -14,7 +14,7 @@
     @include flex-center(space-between, flex-start);
     width: 100%;
     .page-numbers {
-      @include flex-center(flex-start, flex-start);
+      @include flex-center(flex-start, center);
 
       gap: var(--spacing-xxs);
       background-color: var(--base-white);
@@ -38,6 +38,10 @@
             background-color: var(--bg-primary-hover);
           }
         }
+      }
+      .arrow-btns{
+         @include flex-center(center, center);
+         padding: 0 var(--spacing-md);
       }
     }
     .row-select-box {

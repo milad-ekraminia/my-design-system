@@ -31,16 +31,15 @@ export const dashboardTabsOverall = [
     value: 1,
     id: 1,
   },
-
   {
     displayName: "Aylık",
-    value: 3,
-    id: 3,
+    value: 2,
+    id: 2,
   },
   {
     displayName: "Yıllık",
-    value: 4,
-    id: 4,
+    value: 3,
+    id: 3,
   },
 ];
 

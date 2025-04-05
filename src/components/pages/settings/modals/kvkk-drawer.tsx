@@ -5,12 +5,11 @@ import { kvkkData } from "@/helpers/data/settings";
 const KvkkDrawer = () => {
   const [toggleStates, setToggleStates] = useState<Record<number, boolean>>(
     kvkkData.reduce((acc, item) => {
-      acc[item.id] = item.status; // Initialize with existing statuses
+      acc[item.id] = item.status;
       return acc;
     }, {} as Record<number, boolean>)
   );
 
-  // Function to update state for a specific item
   const handleToggleChange = (id: number) => {
     setToggleStates((prev) => ({
       ...prev,

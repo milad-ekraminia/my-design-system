@@ -10,37 +10,36 @@ import OutageOperationContent from "./table-header/operations/outage-operation-c
 import OutageOperationSections from "./table-header/operations/outage-operations-sections";
 import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { useToast } from "@/providers/toast-provider";
+import { useOutageActions } from "@/hooks/use-outage-actions";
 
 const OutageTable = () => {
   const dispatch = useDispatch();
-  const { showToast } = useToast();
+  const {
+    isModalOpen,
+    treeChartModal,
+    modalSize,
+    cancelationStep,
+    modalValues,
+    isDrawerOpen,
+    drawerValues,
+    tableDrawer,
+    closeDrawer,
+    modalSizeHanlder,
+    handleCancel,
+    handleCloseModal,
+    handleConfirm,
+    optionsHandler,
+    setTableDrawer,
+    setDrawerValues,
+    setIsDrawerOpen,
+  } = useOutageActions();
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [contextMenu, setContextMenu] = useState<{
     x: number;
     y: number;
   } | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [tableDrawer, setTableDrawer] = useState(false);
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
-  const [drawerValues, setDrawerValues] = useState({
-    title: "",
-    type: "",
-    formType: "",
-  });
-  const [modalValues, setModalValues] = useState<{
-    title: string;
-    description: string;
-    type: string;
-    text: JSX.Element | null;
-  }>({
-    title: "",
-    description: "",
-    type: "",
-    text: null,
-  });
   const handleRowClick = (rowData: number) => {
     console.log("rowData", rowData);
     dispatch(openDrawer({ title: "TBC524", type: "outage" }));
@@ -49,9 +48,7 @@ const OutageTable = () => {
   const [columnOrder, setColumnOrder] = useState<string[]>(
     outageColumns.map((col) => col.accessorKey)
   );
-  const [treeChartModal, setTreeChartModal] = useState(false);
-  const [modalSize, setModalSize] = useState<"lg" | "full">("lg");
-  const [cancelationStep, setCancelationStep] = useState(0);
+
   const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
     outageColumns.map((col) => col.accessorKey)
   );
@@ -111,37 +108,6 @@ const OutageTable = () => {
     setSelectedRows([]);
   };
 
-  const closeDrawer = () => {
-    setTreeChartModal(false);
-    // showToast("Operation successful!", "error");
-  };
-
-  const modalSizeHandler = () => {
-    setModalSize(modalSize === "lg" ? "full" : "lg");
-  };
-
-  const handleCancel = () => {
-    setCancelationStep(0);
-    setIsModalOpen(false);
-  };
-
-  const handleCloseModal = () => {
-    setCancelationStep(0);
-    setIsModalOpen(false);
-    setModalValues({ title: "", description: "", type: "", text: null });
-    // showToast("Hata! İşlem başarız.", "error");
-  };
-
-  const handleConfirm = () => {
-    if (cancelationStep == 0 && modalValues.type === "cancel-notif") {
-      setCancelationStep(1);
-    } else {
-      setCancelationStep(0);
-      showToast("İşleminiz başarılı kaydedildi.", "success");
-      setIsModalOpen(false);
-    }
-  };
-
   const handleClose = (
     event: React.MouseEvent<HTMLElement> | React.FocusEvent<HTMLElement>
   ) => {
@@ -153,148 +119,6 @@ const OutageTable = () => {
     ) {
       setContextMenu(null);
     }
-  };
-
-  const optionsHandler = (option: string) => {
-    switch (option) {
-      case "cancel-notif":
-        setIsModalOpen(!isModalOpen);
-        setModalValues({
-          title: "Kesinti İptali",
-          description:
-            selectedRows?.length > 1
-              ? "Seçili kesinti veya kesintiler iptal edilecektir. Bu kesintilere bağlı bildirimler açığa çıkacaktır.Onaylıyor musunuz?"
-              : "",
-          type: "cancel-notif",
-          text: (
-            <>
-              <button
-                className="operation-notif-body__item-id"
-                onClick={(e) => {
-                  e.stopPropagation();
-
-                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
-                  handleCloseModal();
-                }}
-              >
-                84832
-              </button>{" "}
-              numaralı kesinti iptal edilecektir. Onaylıyor musunuz?
-            </>
-          ),
-        });
-        break;
-      case "archive-notif":
-        setIsModalOpen(!isModalOpen);
-        setModalValues({
-          title: "Kesintiyi Arşivle",
-          description:
-            selectedRows?.length > 1
-              ? "Seçtiğiniz kesintiler arşivlenecektir. Onaylıyor musunuz?"
-              : "",
-          type: "archive-notif",
-          text: (
-            <>
-              Seçtiğiniz
-              <button
-                className="operation-notif-body__item-id"
-                onClick={(e) => {
-                  e.stopPropagation();
-
-                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
-                  handleCloseModal();
-                }}
-              >
-                12345
-              </button>
-              numaralı kesinti arşivlenecektir.Onaylıyor musunuz?
-            </>
-          ),
-        });
-        break;
-      case "tree":
-        setTreeChartModal(!treeChartModal);
-        break;
-      case "data":
-        setIsDrawerOpen(!isDrawerOpen);
-        setDrawerValues({
-          title: "TBC524",
-          type: "data",
-          formType: "",
-        });
-        break;
-      case "energy":
-        setIsDrawerOpen(!isDrawerOpen);
-        setDrawerValues({
-          title: "Kesintiye Enerji Ver",
-          type: "energy",
-          formType: "",
-        });
-        break;
-      case "redirect-outage":
-        setIsDrawerOpen(!isDrawerOpen);
-        setDrawerValues({
-          title: "Kesintiyi Farklı Birime Yönlendir",
-          type: "redirect-outage",
-          formType: "",
-        });
-        break;
-      case "planned-outage":
-        setIsModalOpen(!isModalOpen);
-        setModalValues({
-          title: "Planlı Kesintiyi Onayla",
-          description:
-            selectedRows?.length > 1
-              ? "Seçtiğiniz planlı kesintiler onaylanacaktır. Onaylıyor musunuz?"
-              : "",
-          type: "planned-outage",
-          text: (
-            <>
-              Seçtiğiniz
-              <button
-                className="operation-notif-body__item-id"
-                onClick={(e) => {
-                  e.stopPropagation();
-
-                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
-                  handleCloseModal();
-                }}
-              >
-                12345
-              </button>{" "}
-              numaralı planlı kesinti onaylanacaktır.Onaylıyor musunuz?
-            </>
-          ),
-        });
-        break;
-      case "sms":
-        setIsModalOpen(!isModalOpen);
-        setModalValues({
-          title: "Manuel SMS Gönder",
-          description: "",
-          type: "sms",
-          text: (
-            <>
-              Seçtiğiniz
-              <button
-                className="operation-notif-body__item-id"
-                onClick={(e) => {
-                  e.stopPropagation();
-
-                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
-                  handleCloseModal();
-                }}
-              >
-                12345
-              </button>{" "}
-              numaralı kesinti için manuel SMS gönderilecektir.Onaylıyor
-              musunuz?
-            </>
-          ),
-        });
-        break;
-    }
-    setContextMenu(null);
   };
 
   return (
@@ -371,7 +195,7 @@ const OutageTable = () => {
         handleCloseModal={handleCloseModal}
         handleConfirm={handleConfirm}
         handleCancel={handleCancel}
-        modalSizeHanlder={modalSizeHandler}
+        modalSizeHanlder={modalSizeHanlder}
         closeDrawer={closeDrawer}
         cancelationStep={cancelationStep}
       />

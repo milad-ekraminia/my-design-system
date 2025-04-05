@@ -15,7 +15,6 @@
     @include flex-center(flex-start, center);
     gap: var(--spacing-md);
     &-refresh-list {
-      // width: 250px;
       border-radius: var(--radius-xl) var(--radius-xl) var(--radius-2xl)
         var(--radius-2xl);
       background: var(--bg-primary);

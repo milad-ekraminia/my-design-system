@@ -43,14 +43,14 @@ export const ReportsTable = () => {
           {reportsValue == 4 ? (
             <>
               <DateInput
-                // value={todayDate}
+       
                 dateFormat="YYYY/MM/DD"
                 hasTime={false}
                 onChange={() => {}}
                 placeHolder="Başlangıç Tarihi Seçiniz"
               />
               <DateInput
-                // value={todayDate}
+
                 dateFormat="YYYY/MM/DD "
                 hasTime={false}
                 onChange={() => {}}

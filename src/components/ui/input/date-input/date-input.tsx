@@ -70,7 +70,6 @@ const DateInput = ({
     return value;
   };
 
-  // If disableDayPicker is true, we want to show only time (hour and minute).
   const effectiveFormat = disableDayPicker ? "HH:mm" : dateFormat;
 
   return (

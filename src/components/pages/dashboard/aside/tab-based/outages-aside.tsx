@@ -24,7 +24,6 @@ const OutagesAside = () => {
             range
           />
         }
-        // options={<SelectInput options={[]} placeholder="Kas 10 - Kas 17" />}
       >
         <AreaChart data={data} categories={categories} />
       </SideChartContainer>

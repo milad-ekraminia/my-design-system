@@ -15,7 +15,7 @@ export const TextArea: React.FC<InputProps> = ({
   label,
   error,
   placeholder,
-  rows = 6, // Default rows value
+  rows = 6, 
   placeholderItems = [],
   placeholderItemsHandler = (item: string) => {},
   textAreaHandler = (e: React.ChangeEvent<HTMLTextAreaElement>) => {},
@@ -27,7 +27,7 @@ export const TextArea: React.FC<InputProps> = ({
       <textarea
         {...(props as React.TextareaHTMLAttributes<HTMLTextAreaElement>)}
         placeholder={placeholder}
-        rows={rows} // Set default rows
+        rows={rows} 
         className={`textarea ${error ? "textarea-error" : ""} `}
         onChange={(e) => {
           textAreaHandler(e);

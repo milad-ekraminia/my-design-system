@@ -45,12 +45,10 @@
     overflow-y: auto;
     z-index: 9999;
 
-    // Dropdown opens down
     &.dropdown-down {
       top: 100%;
     }
 
-    // Dropdown opens up
     &.dropdown-up {
       bottom: 100%;
     }

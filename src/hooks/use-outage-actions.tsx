@@ -1,0 +1,240 @@
+// useOutageActions.ts
+import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { openDrawer } from "@/store/app/drawer-slice";
+
+interface DrawerValues {
+  title: string;
+  type: string;
+  formType: string;
+}
+
+interface ModalValues {
+  title: string;
+  description: string;
+  type: string;
+  text: JSX.Element | null;
+}
+
+export const useOutageActions = () => {
+  const dispatch = useDispatch();
+
+  // State variables
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [tableDrawer, setTableDrawer] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [drawerValues, setDrawerValues] = useState<DrawerValues>({
+    title: "",
+    type: "",
+    formType: "",
+  });
+  const [modalValues, setModalValues] = useState<ModalValues>({
+    title: "",
+    description: "",
+    type: "",
+    text: null,
+  });
+  const [treeChartModal, setTreeChartModal] = useState(false);
+  const [modalSize, setModalSize] = useState<"lg" | "full">("lg");
+  const [cancelationStep, setCancelationStep] = useState(0);
+
+  // Handlers
+  const closeDrawer = () => {
+    setTreeChartModal(false);
+  };
+
+  const modalSizeHanlder = () => {
+    setModalSize(modalSize === "lg" ? "full" : "lg");
+  };
+
+  const handleCancel = () => {
+    setCancelationStep(0);
+    setIsModalOpen(false);
+  };
+
+  const handleCloseModal = () => {
+    setCancelationStep(0);
+    setIsModalOpen(false);
+    setModalValues({ title: "", description: "", type: "", text: null });
+  };
+
+  const handleConfirm = () => {
+    if (cancelationStep === 0 && modalValues.type === "cancel-notif") {
+      setCancelationStep(1);
+    } else {
+      setCancelationStep(0);
+      setIsModalOpen(false);
+    }
+  };
+
+  /**
+   * optionsHandler toggles modals/drawers and sets modal values based on the option.
+   * You can pass an optional `selectedRows` array if needed.
+   */
+  const optionsHandler = (option: string, selectedRows?: number[]) => {
+    switch (option) {
+      case "cancel-notif":
+        setIsModalOpen((prev) => !prev);
+        setModalValues({
+          title: "Kesinti İptali",
+          description:
+            selectedRows && selectedRows.length > 1
+              ? "Seçili kesinti veya kesintiler iptal edilecektir. Bu kesintilere bağlı bildirimler açığa çıkacaktır.Onaylıyor musunuz?"
+              : "",
+          type: "cancel-notif",
+          text: (
+            <>
+              <button
+                type="button"
+                className="operation-notif-body__item-id"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                  handleCloseModal();
+                }}
+              >
+                84832
+              </button>{" "}
+              numaralı kesinti iptal edilecektir. Onaylıyor musunuz?
+            </>
+          ),
+        });
+        break;
+      case "archive-notif":
+        setIsModalOpen((prev) => !prev);
+        setModalValues({
+          title: "Kesintiyi Arşivle",
+          description:
+            selectedRows && selectedRows.length > 1
+              ? "Seçtiğiniz kesintiler arşivlenecektir. Onaylıyor musunuz?"
+              : "",
+          type: "archive-notif",
+          text: (
+            <>
+              Seçtiğiniz
+              <button
+                className="operation-notif-body__item-id"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                  handleCloseModal();
+                }}
+              >
+                12345
+              </button>
+              numaralı kesinti arşivlenecektir.Onaylıyor musunuz?
+            </>
+          ),
+        });
+        break;
+      case "tree":
+        setTreeChartModal((prev) => !prev);
+        break;
+      case "data":
+        setIsDrawerOpen((prev) => !prev);
+        setDrawerValues({
+          title: "TBC524",
+          type: "data",
+          formType: "",
+        });
+        break;
+      case "energy":
+        setIsDrawerOpen((prev) => !prev);
+        setDrawerValues({
+          title: "Kesintiye Enerji Ver",
+          type: "energy",
+          formType: "",
+        });
+        break;
+      case "redirect-outage":
+        setIsDrawerOpen((prev) => !prev);
+        setDrawerValues({
+          title: "Kesintiyi Farklı Birime Yönlendir",
+          type: "redirect-outage",
+          formType: "",
+        });
+        break;
+      case "planned-outage":
+        setIsModalOpen((prev) => !prev);
+        setModalValues({
+          title: "Planlı Kesintiyi Onayla",
+          description:
+            selectedRows && selectedRows.length > 1
+              ? "Seçtiğiniz planlı kesintiler onaylanacaktır. Onaylıyor musunuz?"
+              : "",
+          type: "planned-outage",
+          text: (
+            <>
+              Seçtiğiniz
+              <button
+                className="operation-notif-body__item-id"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                  handleCloseModal();
+                }}
+              >
+                12345
+              </button>{" "}
+              numaralı planlı kesinti onaylanacaktır.Onaylıyor musunuz?
+            </>
+          ),
+        });
+        break;
+      case "sms":
+        setIsModalOpen((prev) => !prev);
+        setModalValues({
+          title: "Manuel SMS Gönder",
+          description: "",
+          type: "sms",
+          text: (
+            <>
+              Seçtiğiniz
+              <button
+                className="operation-notif-body__item-id"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                  handleCloseModal();
+                }}
+              >
+                12345
+              </button>{" "}
+              numaralı kesinti için manuel SMS gönderilecektir.Onaylıyor
+              musunuz?
+            </>
+          ),
+        });
+        break;
+      default:
+        break;
+    }
+  };
+
+  return {
+    // State values
+    isModalOpen,
+    tableDrawer,
+    isDrawerOpen,
+    drawerValues,
+    modalValues,
+    treeChartModal,
+    modalSize,
+    cancelationStep,
+    // State setters (if needed)
+    setIsModalOpen,
+    setTableDrawer,
+    setIsDrawerOpen,
+    setDrawerValues,
+    setModalValues,
+    setTreeChartModal,
+    setCancelationStep,
+    // Handlers
+    closeDrawer,
+    modalSizeHanlder,
+    handleCancel,
+    handleCloseModal,
+    handleConfirm,
+    optionsHandler,
+  };
+};

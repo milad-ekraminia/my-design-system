@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button/button";
 import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
 interface IHeaderProps {
-  // type will be set after recieving api form
   headerGroups: HeaderGroup<any>[];
   data: any;
   selectRowsHandler?: (id: number, isAll?: boolean) => void;

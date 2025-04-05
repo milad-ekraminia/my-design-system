@@ -24,21 +24,21 @@
     p {
       @include text-style(text-tertiary-600, text-sm, 500, text-sm);
     }
-    visibility: hidden; // Ensure that it doesn't interfere with layout when hidden
+    visibility: hidden; 
     opacity: 0;
-    transition: opacity 0.5s ease, visibility 0s 0.5s; // 0s delay for visibility to synchronize with opacity
+    transition: opacity 0.5s ease, visibility 0s 0.5s; 
 
     &-expanded {
-      visibility: visible; // Ensure it's visible when expanded
-      opacity: 1; // Fade in smoothly
-      transition: opacity 0.5s ease, visibility 0s; // Instant visibility change when expanding
+      visibility: visible; 
+      opacity: 1; 
+      transition: opacity 0.5s ease, visibility 0s; 
     }
   }
 
   &__signout {
-    visibility: hidden; // Initially hidden to avoid overflow
+    visibility: hidden; 
     opacity: 0;
-    transition: opacity 0.5s ease, visibility 0s 0.5s; // Same as details for smooth transition
+    transition: opacity 0.5s ease, visibility 0s 0.5s;
 
     &-expanded {
       visibility: visible;

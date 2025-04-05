@@ -17,7 +17,6 @@ export const SettingsRolesTable = ({
   const [notifText, setNotifText] = useState("");
   const [confirmationModal, setConfirmationModal] = useState(false);
   const [rolesDrawerTitle, setRolesDrawerTitle] = useState("");
-  // Seçilen kullanıcılar silinecektir. Onaylıyor musunuz?
   const handleDeleteCancel = () => {
     setIsDeleteModalOpen(false);
   };

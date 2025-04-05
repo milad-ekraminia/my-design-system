@@ -10,7 +10,6 @@ interface YearDateInputProps {
 
 const YearDateInput = ({ type }: YearDateInputProps) => {
   const [date, setDate] = useState(new DateObject());
-  // Define your months array here
   const months = [
     "Ocak",
     "Şubat",
@@ -57,7 +56,6 @@ const YearDateInput = ({ type }: YearDateInputProps) => {
       </button>
       <span className="year-date-input-main">
         <span className="">
-          {/* Use the months array to display the month name */}
           <span className="">{months[date.month.number - 1]}</span>
           <span className="">{date.year}</span>
         </span>

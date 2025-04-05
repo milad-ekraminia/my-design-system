@@ -39,7 +39,7 @@ export const PortalDropdownWrapper: React.FC<PortalDropdownProps> = ({
 
   const closeDropdown = () => {
     setIsOpen(false);
-    setPosition(null); // Reset position when closing
+    setPosition(null); 
   };
 
   useLayoutEffect(() => {

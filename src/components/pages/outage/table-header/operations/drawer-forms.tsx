@@ -109,7 +109,6 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                     label="Planlanan Başlangıç Zamanı"
                   />
                   <DateInput
-                    // value={todayDate}
                     dateFormat="YYYY/MM/DD HH:mm"
                     hasTime={true}
                     onChange={() => {}}

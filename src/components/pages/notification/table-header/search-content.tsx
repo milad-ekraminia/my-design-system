@@ -5,7 +5,6 @@ import { Input } from "@/components/ui/input/Input";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
 import { notificationColumns as notificationColumnsConfig } from "@/helpers/data/notification";
 
-// dnd-kit imports
 import {
   DndContext,
   closestCenter,
@@ -29,7 +28,6 @@ interface SearchContentProps {
   setColumnOrder: React.Dispatch<React.SetStateAction<string[]>>;
 }
 
-// Create a sortable item component
 const SortableItem: React.FC<{ id: string; children: React.ReactNode }> = ({
   id,
   children,
@@ -53,16 +51,12 @@ const SearchContent = ({
   columnOrder,
   setColumnOrder,
 }: SearchContentProps) => {
-  // Track order of columns by their accessorKey.
 
-  // Toggle selection of a column (or all columns)
   const toggleColumn = (accessorKey: string, isAll = false) => {
     if (isAll) {
       if (selectedColumnKeys.length === notificationColumns.length) {
-        // Deselect all columns
         setSelectedColumnKeys([]);
       } else {
-        // Select all columns
         setSelectedColumnKeys(
           notificationColumns.map((col) => col.accessorKey)
         );
@@ -78,7 +72,6 @@ const SearchContent = ({
     }
   };
 
-  // Determine overall status for the "Select All" checkbox
   const checkStatus = () => {
     const total = notificationColumns.length;
     const activeCount = selectedColumnKeys.length;
@@ -87,13 +80,9 @@ const SearchContent = ({
     if (activeCount === 0) return "deactive";
     return "semi";
   };
-
-  // Set up dnd-kit sensors
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } })
   );
-
-  // When drag ends, update columnOrder using arrayMove
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
     if (over && active.id !== over.id) {
@@ -108,7 +97,7 @@ const SearchContent = ({
     console.log("rowData", rowData);
   };
   const notificationColumns = notificationColumnsConfig(handleRowClick);
-  // Order the columns based on columnOrder
+
   const orderedColumns = columnOrder
     .map((accessorKey) =>
       notificationColumns.find((col) => col.accessorKey === accessorKey)
@@ -129,7 +118,6 @@ const SearchContent = ({
           strategy={verticalListSortingStrategy}
         >
           <div className="export__list">
-            {/* "Select All" Checkbox as a sortable item */}
             <SortableItem id="all-select">
               <div className="export__list-item">
                 <Checkbox
@@ -142,7 +130,7 @@ const SearchContent = ({
                 <span>Tümünü Seç</span>
               </div>
             </SortableItem>
-            {/* Individual column checkboxes */}
+       
             {orderedColumns.map((item) => (
               <SortableItem key={item.accessorKey} id={item.accessorKey}>
                 <div className="export__list-item">

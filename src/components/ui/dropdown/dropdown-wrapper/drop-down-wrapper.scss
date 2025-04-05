@@ -53,8 +53,6 @@
       justify-content: space-between;
       align-items: center;
       .dropdown-title {
-        // TODO: WRONG VARIABLE USE
-        // @include text-style(text-primary-900, text-lg, 600, text-lg);
 
         color: var(--text-primary-900);
         font-size: var(--spacing-xl);

@@ -27,7 +27,6 @@
   width: 240px;
   & button {
     background: none;
-    // border: none;
     outline: none;
   }
   &.dropdown-down {
@@ -36,7 +35,6 @@
   }
 
   &.dropdown-up {
-    // bottom: 100%;
     left: 0;
   }
 

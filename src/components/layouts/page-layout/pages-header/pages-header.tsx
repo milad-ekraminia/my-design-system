@@ -20,7 +20,6 @@ const PagesHeader = ({
   hasRefresh = false,
 }: PagesHeaderProps) => {
   const context = useTabContext();
-  console.log("🚀 ~ context", context?.activePeriod);
   return (
     <div
       className={getClassNames("pages-header", [

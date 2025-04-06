@@ -25,7 +25,6 @@ export const Ayarlar = () => {
     } else {
       setActiveSection(section);
     }
-      console.log("🚀 ~ handleSectionClick ~ setShowDrawer:", setShowDrawer)
   };
   const handleCloseModal = () => {
     setShowModal(false);

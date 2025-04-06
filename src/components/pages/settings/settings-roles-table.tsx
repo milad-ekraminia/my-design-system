@@ -20,7 +20,6 @@ export const SettingsRolesTable = ({
   const handleDeleteCancel = () => {
     setIsDeleteModalOpen(false);
   };
-  console.log("🚀 ~ confirmationModal:", confirmationModal);
 
   const handleDeleteConfirm = () => {
     setIsDeleteModalOpen(false);

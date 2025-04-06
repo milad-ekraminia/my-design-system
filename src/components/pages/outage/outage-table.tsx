@@ -41,7 +41,6 @@ const OutageTable = () => {
   } | null>(null);
 
   const handleRowClick = (rowData: number) => {
-    console.log("rowData", rowData);
     dispatch(openDrawer({ title: "TBC524", type: "outage" }));
   };
   const outageColumns = outageColumnsConfig(handleRowClick);

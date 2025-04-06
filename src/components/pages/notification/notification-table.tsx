@@ -42,7 +42,6 @@ const NotificationTable = () => {
     setForwardDrawer,
   } = useNotificationOperations();
   const handleRowClick = (rowData: number) => {
-    console.log("rowData", rowData);
     dispatch(openDrawer({ title: "TBC524", type: "notification" }));
   };
   const notificationColumns = notificationColumnsConfig(handleRowClick);

@@ -37,12 +37,17 @@ const AreaChart = ({
     dataLabels: {
       enabled: false,
     },
+
     stroke: {
       curve: curveType,
     },
     xaxis: {
       type: "category",
       categories: categories,
+      tickAmount: Math.min(12, categories.length),
+      labels: {
+        rotate: 0, // 👈 prevent rotation
+      },
     },
     markers: {
       size: 0,

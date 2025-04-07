@@ -50,10 +50,13 @@ const Card = ({
               <span>{percent}</span>
             </span>
             <span className="description">
-              {context && context?.activePeriod
-                ? cardText[context?.activePeriod - 1]
-                : "Dün Aynı Zamanda"}
-              {periodicCount}
+              <span>
+                {context && context?.activePeriod
+                  ? cardText[context?.activePeriod - 1]
+                  : "Dün Aynı Zamanda"}{" "}
+              </span>
+
+              <span>{periodicCount}</span>
             </span>
           </div>
         </div>

@@ -17,15 +17,9 @@ const OutagesAside = () => {
     <>
       <SideChartContainer
         title="Günlere Göre Plansız Kesinti"
-        options={
-          <DateInput
-            dateFormat="MMMM dd"
-            onChange={() => {}}
-            range
-          />
-        }
+        options={<DateInput dateFormat="MMMM dd" onChange={() => {}} range />}
       >
-        <AreaChart data={data} categories={categories} />
+        <AreaChart data={data} categories={categories} curveType={"smooth"} />
       </SideChartContainer>
       <div className="dashboard-aside__line"></div>
       <SideChartContainer
@@ -39,7 +33,7 @@ const OutagesAside = () => {
           />
         }
       >
-        <AreaChart data={data} categories={categories} />
+        <AreaChart data={data} categories={categories} curveType={"smooth"} />
       </SideChartContainer>
     </>
   );

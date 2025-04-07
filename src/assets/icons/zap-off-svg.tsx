@@ -19,6 +19,7 @@ export const ZapOffSvg = ({
           stroke={stroke}
           strokeLinecap="round"
           strokeLinejoin="round"
+          strokeWidth={"1.2"}
         />
       </g>
       <defs>

@@ -11,12 +11,12 @@ const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
   const series = [20, 200];
   const labels = ["Planlı", "Plansız"];
   const percentegates = [22, 78];
-    const context = useTabContext();
-    const cardText = [
-      "Dün Aynı Zamanda",
-      "Geçen Ay Aynı Zamanda",
-      "Geçen Yıl Aynı Zamanda",
-    ];
+  const context = useTabContext();
+  const cardText = [
+    "Dün Aynı Zamanda",
+    "Geçen Ay Aynı Zamanda",
+    "Geçen Yıl Aynı Zamanda",
+  ];
   return (
     <div className="outage-rate-card">
       <div className="content">
@@ -43,7 +43,7 @@ const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
                   {" "}
                   {context && context?.activePeriod
                     ? cardText[context?.activePeriod - 1]
-                    : "Dün Aynı Zamanda"}{" "}
+                    : "Dün Aynı Zamanda"}
                   8
                 </p>
                 <span className="percent">{data.planned}%</span>

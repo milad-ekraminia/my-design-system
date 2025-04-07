@@ -10,6 +10,7 @@ import { orgChart } from "@/helpers/data/tree-map";
 import { ZapSvg } from "@/assets/icons/zap-svg";
 import { ZapOffSvg } from "@/assets/icons/zap-off-svg";
 
+
 interface CustomTreeNodeDatum extends TreeNodeDatum {
   typeName?: string;
   type?: string;
@@ -30,7 +31,6 @@ const renderEnergyStatus = (nodeDatum: CustomTreeNodeDatum) => {
       energyTypeTitle = "Ana Kesinti";
     }
     if (nodeDatum?.attributes?.energyType === "pending") {
-      iconType = "zap-off";
       strokeColor = "#079455";
       iconBg = "#DCFAE6";
     } else {

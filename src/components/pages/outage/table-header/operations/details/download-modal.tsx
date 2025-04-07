@@ -6,7 +6,7 @@ const DownloadModal = () => {
   return (
     <div className="outage-download-modal">
       <div className="outage-download-modal__header">
-        <span className="">Doküman Yükle</span>
+        <span>Doküman Yükle</span>
       </div>
       <div className="outage-download-modal__body">
         <div className="outage-download-modal__body-upload">
@@ -15,10 +15,10 @@ const DownloadModal = () => {
             leftIcon={<DownloadSvg stroke="#344054" />}
           />
           <p className="outage-download-modal__body-upload-paragraph">
-            <span className="">Yüklemek için tıklayın</span>
-            <p className="">veya sürükleyip bırakın</p>
+            <span>Yüklemek için tıklayın</span>
+            <p>veya sürükleyip bırakın</p>
           </p>
-          <span className="">SVG, PNG, JPG veya GIF (maks. 800x400px)</span>
+          <span>SVG, PNG, JPG veya GIF (maks. 800x400px)</span>
         </div>
         <div className="outage-download-modal__body-download-list">
           {outageDetailDocumentDownloadList?.map((item) => (

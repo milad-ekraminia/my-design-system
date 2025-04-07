@@ -13,7 +13,6 @@
     width: 100%;
 
     .input {
-      //TODO: REPLACE MIXIN HERE
       background-color: var(--base-white);
       height: 40px;
       @include border-style(var(--gray-light-300), var(--radius-md));
@@ -30,15 +29,15 @@
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      &.input-with-left-icon {
+      &-with-left-icon {
         padding-left: 2rem;
       }
 
-      &.input-with-right-icon {
+      &-with-right-icon {
         padding-right: 2rem;
       }
 
-      &.input-error {
+      &-error {
         border-color: #dc3545;
       }
       &:disabled {
@@ -57,12 +56,12 @@
       pointer-events: none;
       color: var(--gray-light-500);
 
-      &.input-icon-left {
+      &-left {
         left: var(--space-2);
         @include flex-center(center, center);
       }
 
-      &.input-icon-right {
+      &-right {
         right: var(--space-2);
         @include flex-center(center, center);
       }

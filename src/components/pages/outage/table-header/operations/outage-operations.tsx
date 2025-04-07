@@ -34,7 +34,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
       <DropdownWrapper
         title={
           <div className="operation-title">
-            <span className="">Operasyonlar</span>
+            <span>Operasyonlar</span>
             <div className="operation-title-amount">
               {selectedRows.length > 0 ? selectedRows.length : ""} Kesinti
             </div>
@@ -42,7 +42,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         }
         toggleBtn={
           <Button onClick={() => {}} variant="secondary" leftIcon={<ListSvg />}>
-            <span className="">Operasyonlar</span>
+            <span>Operasyonlar</span>
           </Button>
         }
         closeButton={true}

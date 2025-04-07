@@ -34,7 +34,7 @@ export const ShownMessagesSection = ({
           {chosenSms && (
             <div className="sms-texts">
               <div className="date">
-                <span className="">Today 3:25 PM</span>
+                <span>Today 3:25 PM</span>
               </div>
               {Object.entries(chosenSms).map(([key, value]) => (
                 <div key={key} className="sms-texts-item">

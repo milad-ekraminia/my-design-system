@@ -146,7 +146,7 @@ const MemoPagination = ({
         )}
         {!isFullWidth && (
           <div className="page-numbers">
-            <span className="">
+            <span>
               sayfa {currentPage} - {totalPages}
             </span>
           </div>
@@ -157,7 +157,7 @@ const MemoPagination = ({
           disabled={currentPage === totalPages - 1}
           onClick={() => handlePageChange(currentPage + 1)}
         >
-          {isFullWidth ? <span className="">ileri</span> : <ArrowRightSvg />}
+          {isFullWidth ? <span>ileri</span> : <ArrowRightSvg />}
         </Button>
       </div>
       {hasCount && (

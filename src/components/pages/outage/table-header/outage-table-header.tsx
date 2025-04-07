@@ -25,7 +25,7 @@ const OutageTableHeader = ({
       <div className="table-wrapper__header-actions">
         <OutageOperations selectedRows={selectedRows} />
         <Button onClick={() => {}} leftIcon={<DownloadSvg />}>
-          <span className="">Dışa Aktar</span>
+          <span >Dışa Aktar</span>
         </Button>
         <DropdownWrapper
           title="Listelenecek Sütunlar"

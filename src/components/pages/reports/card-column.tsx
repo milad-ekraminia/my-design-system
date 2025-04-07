@@ -29,10 +29,10 @@ export const CardColumn = () => {
             </div>
             <div className="handlers">
               <Button variant="primary">
-                <span className="">Tarih Değiştir</span>
+                <span>Tarih Değiştir</span>
               </Button>
               <Button variant="secondary">
-                <span className="">Oluştur</span>
+                <span>Oluştur</span>
               </Button>
             </div>
           </div>

@@ -20,7 +20,7 @@ const KvkkDrawer = () => {
     <div className="kvkk-drawer">
       <div className="kvkk-drawer__header">
         <h2 className="kvkk-drawer__header-title">Gizlenecek Bilgiler</h2>
-        <span className="">Gizle / Göster</span>
+        <span>Gizle / Göster</span>
       </div>
       <div className="kvkk-drawer__body">
         <ul className="kvkk-drawer__body-list">

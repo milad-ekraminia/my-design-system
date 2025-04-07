@@ -17,16 +17,16 @@ interface DrawerProps {
 }
 export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
   const [activeTab, setActiveTab] = useState("Address");
-    const [cbsValue, setCbsValue] = useState("");
+  const [cbsValue, setCbsValue] = useState("");
   const tabs = [
     { id: 0, title: "Adres", active: true, value: "Address" },
     { id: 1, title: "CBS ID", active: false, value: "OMP" },
   ];
   const addressSelectOptions = drawerFormsSelectOptions[0];
   const ompSelectOptions = drawerFormsSelectOptions[1];
-    const changeHandler = (e: any) => {
-      setCbsValue(e.target.value);
-    };
+  const changeHandler = (e: any) => {
+    setCbsValue(e.target.value);
+  };
   return (
     <Drawer isOpen={isOpen} onClose={onClose} title={drawerValues?.title}>
       <div className="notification-drawer-forms-cotainer">
@@ -91,9 +91,9 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
                   <TableAlertSvg />
                 </div>
                 <div className="info__text">
-                  <span className="">Şebekenin Son Versiyonuna Göre; </span>
-                  <span className="">-‍Etkilenen Abone Sayısı: 490</span>
-                  <span className="">-Etkilenen Kofre Sayısı:120</span>
+                  <span>Şebekenin Son Versiyonuna Göre; </span>
+                  <span>-‍Etkilenen Abone Sayısı: 490</span>
+                  <span>-Etkilenen Kofre Sayısı:120</span>
                 </div>
               </div>
             </div>
@@ -130,9 +130,9 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
                   <TableAlertSvg />
                 </div>
                 <div className="info__text">
-                  <span className="">Şebekenin Son Versiyonuna Göre; </span>
-                  <span className="">-‍Etkilenen Abone Sayısı: 490</span>
-                  <span className="">-Etkilenen Kofre Sayısı:120</span>
+                  <span >Şebekenin Son Versiyonuna Göre; </span>
+                  <span >-‍Etkilenen Abone Sayısı: 490</span>
+                  <span >-Etkilenen Kofre Sayısı:120</span>
                 </div>
               </div>
             </div>

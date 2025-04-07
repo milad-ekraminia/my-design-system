@@ -37,7 +37,7 @@ const YearDateInput = ({ type }: YearDateInputProps) => {
         <ChevronLeftSvg />
       </button>
       <span className="year-date-input-main">
-        <span className="">{date.year}</span>
+        <span>{date.year}</span>
         <DateInput
           value={date}
           onlyYearPicker
@@ -55,9 +55,9 @@ const YearDateInput = ({ type }: YearDateInputProps) => {
         <ChevronLeftSvg />
       </button>
       <span className="year-date-input-main">
-        <span className="">
-          <span className="">{months[date.month.number - 1]}</span>
-          <span className="">{date.year}</span>
+        <span>
+          <span>{months[date.month.number - 1]}</span>
+          <span>{date.year}</span>
         </span>
         <DateInput
           value={date}

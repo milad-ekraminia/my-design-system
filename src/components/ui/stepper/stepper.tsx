@@ -33,7 +33,7 @@ const Stepper: React.FC<StepperProps> = ({
             onClick={() => onClick(index)}
             disabled={outageNumber == null && activeStep < 0}
           >
-            <div className=""></div>
+            <div></div>
             <div
               className={`circle ${index <= activeStep ? "active" : ""} ${
                 index == activeStep ? "active-tab" : ""

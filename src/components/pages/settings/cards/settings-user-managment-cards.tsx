@@ -18,7 +18,7 @@ export const SettingsUserManagmentCards = ({
         <div className="settings-bot-cards__item">
           <h2 className="settings-bot-cards__item-title">
             <MultiUsersSvg />
-            <span className="">{settingsBotCards[0].title}</span>
+            <span>{settingsBotCards[0].title}</span>
           </h2>
           <div className="settings-bot-cards__item-actions">
             <Button
@@ -36,7 +36,7 @@ export const SettingsUserManagmentCards = ({
           <div className="card-info">
             <h2 className="settings-bot-cards__item-title">
               <RoleSvg />
-              <span className="">{settingsBotCards[1].title}</span>
+              <span>{settingsBotCards[1].title}</span>
             </h2>
           </div>
           <Button

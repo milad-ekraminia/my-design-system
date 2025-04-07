@@ -70,7 +70,7 @@ const DataDetails = () => {
               }}
             >
               <EditPenSvg stroke="#175CD3" />
-              <span className="">Güncelle</span>
+              <span>Güncelle</span>
             </button>
           </div>
           <div className="data-details__item-body">

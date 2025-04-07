@@ -27,7 +27,7 @@ const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
           <ul className="subs-container">
             <li className="subs-info">
               <div className="legends">
-                <div className="">
+                <div >
                   <span
                     className="legend-point"
                     style={{

@@ -12,7 +12,7 @@ const SideChartContainer = ({
   options,
   showBreadCrumb = false,
   breadcrumbs = [],
-  handleBreadcrumbClick = (index) => {},
+  handleBreadcrumbClick = () => {},
 }: SideChartContainerProps) => {
   return (
     <div className="dashboard-aside__chart-box">

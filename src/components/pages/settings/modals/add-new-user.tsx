@@ -84,7 +84,7 @@ export const AddNewUser = () => {
           setValue={(e: HTMLInputElement) => selectInputHandler(e, "test1")}
           options={userModalStatusOptions}
         />
-        <h4 className="">Birim</h4>
+        <h4>Birim</h4>
         <div className="row-inputs">
           <SelectInput
             placeholder="İl seçiniz"
@@ -115,7 +115,7 @@ export const AddNewUser = () => {
           chosenRegionList?.map((region, index) => (
             <div className="row-inputs" key={region?.region}>
               <div className="selected-regions">
-                <span className="">
+                <span>
                   {
                     settingsAddNewUserRegions.find(
                       (item) => item.value == region["region"]
@@ -123,7 +123,7 @@ export const AddNewUser = () => {
                   }
                   -
                 </span>
-                <span className="">
+                <span>
                   {
                     settingsAddNewUserRegions
                       .find((item) => item.value == region["region"])

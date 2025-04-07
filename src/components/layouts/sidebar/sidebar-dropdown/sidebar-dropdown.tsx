@@ -51,7 +51,7 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
           <button className={`workspace-item`}>
             <div className="workspace-item-data">
               <div className="workspace-item-content">
-                <img src={Somms} alt="soms" className="" />
+                <img src={Somms} alt="soms" />
                 <div className="workspace-item-details">
                   <span className="workspace-name">SOMS</span>
                   <span className="workspace-email">alivali@atolla.com</span>
@@ -62,9 +62,9 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
         </div>
       </div>
       <div className="profile-info__dropdown-bottom">
-        <div className="">
+        <div >
           <SignOutSvg />
-          <span className="">Çıkış yap</span>
+          <span >Çıkış yap</span>
         </div>
       </div>
     </div>

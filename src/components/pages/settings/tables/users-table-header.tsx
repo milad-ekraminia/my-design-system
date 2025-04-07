@@ -27,7 +27,7 @@ const UsersTableHeader = ({
           variant="secondary"
           onClick={() => handlebackClick("")}
         ></Button>
-        <span className="">Kullanıcı Ayarları</span>
+        <span>Kullanıcı Ayarları</span>
       </div>
       <div className="table-wrapper__header-actions">
         <div className="table-wrapper__header-search">

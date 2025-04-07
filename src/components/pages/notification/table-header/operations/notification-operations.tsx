@@ -36,7 +36,7 @@ export const NotificationOperations = ({
       <DropdownWrapper
         title={
           <div className="operation-title">
-            <span className="">Operasyonlar</span>
+            <span >Operasyonlar</span>
             <div className="operation-title-amount">
               {selectedRows.length > 0 ? selectedRows.length : ""} Bildirim
             </div>
@@ -44,7 +44,7 @@ export const NotificationOperations = ({
         }
         toggleBtn={
           <Button onClick={() => {}} variant="secondary" leftIcon={<ListSvg />}>
-            <span className="">Operasyonlar</span>
+            <span >Operasyonlar</span>
           </Button>
         }
         closeButton={true}

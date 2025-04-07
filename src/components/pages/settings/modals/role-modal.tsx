@@ -99,13 +99,13 @@ export const RoleModal = ({ data }: RoleModalProps) => {
         </div>
         <div className="role-modal__body-permission-section">
           <div className="role-modal__body-permission-section-header">
-            <span className="">Yetkiler</span>
+            <span>Yetkiler</span>
             <div className="checkbox-section">
               <Checkbox
                 onChange={() => toggleFullControl(!roles.fullControl)}
                 checked={allEnabled}
               />
-              <span className="">Tam Kontrol</span>
+              <span>Tam Kontrol</span>
             </div>
           </div>
           <div className="role-modal__body-permission-section-content">

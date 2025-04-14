@@ -47,6 +47,10 @@
     .options {
       height: "fit-content";
       align-self: "flex-start";
+      .select-input__dropdown {
+        min-width: fit-content;
+        right: -10%;
+      }
     }
     .subs-container {
       .legends {

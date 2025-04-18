@@ -7,7 +7,6 @@ import Tabs from "@/components/ui/tabs/tabs";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
 import { RefreshSvg } from "@/assets/icons/refresh-svg";
-import { useState } from "react";
 import YearDateInput from "@/components/ui/input/date-input/year-date-input/year-date-input";
 
 interface PagesHeaderProps {
@@ -21,7 +20,6 @@ const PagesHeader = ({
   hasRefresh = false,
 }: PagesHeaderProps) => {
   const context = useTabContext();
-  const [selectedTab, setSelectedTab] = useState(dashboardTabsOverall[0].value);
   return (
     <div
       className={getClassNames("pages-header", [
@@ -60,14 +58,26 @@ const PagesHeader = ({
             onTabClick={context.setActiveTab}
           />
           <div className="dashboard-header__select-container">
-            {selectedTab == 3 ? <YearDateInput type="month" /> : null}
-            {selectedTab == 4 ? <YearDateInput type="year" /> : null}
-
-            <SelectInput
-              selected={selectedTab}
-              options={dashboardTabsOverall}
-              setValue={setSelectedTab}
-            />
+            {context?.activeTab == "overview" ? (
+              <>
+                {" "}
+                {context?.activePeriod == 2 ? (
+                  <YearDateInput type="month" />
+                ) : null}
+                {context?.activePeriod == 3 ? (
+                  <YearDateInput type="year" />
+                ) : null}
+                <SelectInput
+                  selected={
+                    context?.activePeriod || dashboardTabsOverall[0].value
+                  }
+                  options={dashboardTabsOverall}
+                  setValue={context?.setActivePeriod}
+                />
+              </>
+            ) : (
+              <span className="dashboard-header__select-container-moment">Anlık</span>
+            )}
           </div>
         </div>
       )}

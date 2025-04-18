@@ -29,7 +29,6 @@ const MainLayout = ({
     title: drawerTitle,
     type,
   } = useSelector((state: RootState) => state.drawer);
-  console.log("🚀 ~ isOpen:", isOpen);
 
   return (
     <ToastProvider>

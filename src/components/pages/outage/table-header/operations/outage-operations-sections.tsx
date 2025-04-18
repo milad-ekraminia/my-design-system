@@ -96,7 +96,12 @@ const OutageOperationSections = ({
         title={drawerValues?.title}
         hasFooter={drawerValues?.type !== "data"}
         size={drawerValues?.type == "data" ? "lg" : "md"}
-        closeBtnText={drawerValues?.type == "energy" ? "Vazgeç " : undefined}
+        closeBtnText={
+          drawerValues?.type == "energy" ||
+          drawerValues?.type == "redirect-outage"
+            ? "Vazgeç "
+            : undefined
+        }
         submitBtnText={
           drawerValues?.type == "energy" ? "Enerji Ver" : undefined
         }

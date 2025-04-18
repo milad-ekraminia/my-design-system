@@ -369,7 +369,7 @@
       align-items: flex-start;
       gap: var(--spacing-xs);
       align-self: stretch;
-      .dropdown-item {
+      &-item {
         display: flex;
         padding: var(--spacing-md) var(--spacing-lg) var(--spacing-md)
           var(--spacing-6xl);

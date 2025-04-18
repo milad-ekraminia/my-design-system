@@ -13,7 +13,6 @@ import { useDispatch } from "react-redux";
 const OutageDetails = () => {
       const dispatch = useDispatch();
       const handleRowClick = (rowData: number, type: string) => {
-        console.log("rowData", rowData);
         dispatch(openDrawer({ title: "TBC524", type }));
       };
       const stepData = stepDataConfig(handleRowClick);

@@ -1,4 +1,5 @@
 import PieChart from "@/components/ui/charts/pie-chart";
+import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 
 interface OutageRateCardProps {
   planned: number;
@@ -10,6 +11,12 @@ const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
   const series = [20, 200];
   const labels = ["Planlı", "Plansız"];
   const percentegates = [22, 78];
+  const context = useTabContext();
+  const cardText = [
+    "Dün Aynı Zamanda",
+    "Geçen Ay Aynı Zamanda",
+    "Geçen Yıl Aynı Zamanda",
+  ];
   return (
     <div className="outage-rate-card">
       <div className="content">
@@ -20,7 +27,7 @@ const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
           <ul className="subs-container">
             <li className="subs-info">
               <div className="legends">
-                <div className="">
+                <div>
                   <span
                     className="legend-point"
                     style={{
@@ -32,7 +39,13 @@ const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
                 <p className="stat">{series[0]}</p>
               </div>
               <div className="info">
-                <p>Dün Aynı Zamanda 8</p>
+                <p>
+                  {" "}
+                  {context && context?.activePeriod
+                    ? cardText[context?.activePeriod - 1]
+                    : "Dün Aynı Zamanda"}{" "}
+                  8
+                </p>
                 <span className="percent">{data.planned}%</span>
               </div>
             </li>
@@ -50,7 +63,13 @@ const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
                 <p className="stat">{series[1]}</p>
               </div>
               <div className="info">
-                <p>Dün Aynı Zamanda 90</p>
+                <p>
+                  {" "}
+                  {context && context?.activePeriod
+                    ? cardText[context?.activePeriod - 1]
+                    : "Dün Aynı Zamanda"}{" "}
+                  90
+                </p>
                 <span className="percent">{data.unPlanned}%</span>
               </div>
             </li>

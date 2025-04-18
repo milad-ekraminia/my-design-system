@@ -15,7 +15,8 @@ export const SettingsUsersTable = ({
 }: SettingsUsersTableProps) => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [addUserModalOpen, setAddUserModalOpen] = useState(false);
-    const [notifText, setNotifText] = useState("");
+  const [drawerTitle, setDrawerTitle] = useState("");
+  const [notifText, setNotifText] = useState("");
 
   const handleCloseDeleteModal = () => {
     setIsDeleteModalOpen(false);
@@ -30,7 +31,6 @@ export const SettingsUsersTable = ({
   const handleAddUserCloseModal = () => {
     setAddUserModalOpen(false);
   };
-  
 
   const handleAddUserConfirm = () => {
     setAddUserModalOpen(false);
@@ -43,6 +43,7 @@ export const SettingsUsersTable = ({
         setIsDeleteModalOpen={setIsDeleteModalOpen}
         setAddUserModalOpen={setAddUserModalOpen}
         setNotifText={setNotifText}
+        setDrawerTitle={setDrawerTitle}
       />
       <NotificationModal
         isOpen={isDeleteModalOpen}
@@ -60,7 +61,7 @@ export const SettingsUsersTable = ({
       <Drawer
         isOpen={addUserModalOpen}
         onClose={handleAddUserCloseModal}
-        title={"Yeni Kullanıcı Ekleme"}
+        title={drawerTitle}
         onSubmit={handleAddUserConfirm}
         closeBtnText={"Vazgeç"}
         submitBtnText={"Kaydet"}

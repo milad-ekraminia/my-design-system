@@ -553,7 +553,7 @@ const Home = () => {
     },
   ];
   const [treeChartModal, setTreeChartModal] = useState(false);
-   const { showToast } = useToast();
+  const { showToast } = useToast();
   return (
     <MainLayout title="Home">
       <h1>test</h1>
@@ -597,7 +597,7 @@ const Home = () => {
             </div>
           }
         >
-          <div className="">heloooooo</div>
+          <div>heloooooo</div>
         </PortalDropdownWrapper>
       </div>
       <div className="test-classes">

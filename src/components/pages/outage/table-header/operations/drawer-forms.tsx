@@ -109,7 +109,6 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                     label="Planlanan Başlangıç Zamanı"
                   />
                   <DateInput
-                    // value={todayDate}
                     dateFormat="YYYY/MM/DD HH:mm"
                     hasTime={true}
                     onChange={() => {}}
@@ -130,9 +129,9 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                 <TableAlertSvg />
               </div>
               <div className="info__text">
-                <span className="">Şebekenin Son Versiyonuna Göre;</span>
-                <span className="">-‍Etkilenen Abone Sayısı: 490</span>
-                <span className="">-Etkilenen Kofre Sayısı:120</span>
+                <span>Şebekenin Son Versiyonuna Göre;</span>
+                <span>-‍Etkilenen Abone Sayısı: 490</span>
+                <span>-Etkilenen Kofre Sayısı:120</span>
               </div>
             </div>
           </div>
@@ -197,9 +196,9 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                 <TableAlertSvg />
               </div>
               <div className="info__text">
-                <span className="">Şebekenin Son Versiyonuna Göre;</span>
-                <span className="">-‍Etkilenen Abone Sayısı: 490</span>
-                <span className="">-Etkilenen Kofre Sayısı:120</span>
+                <span>Şebekenin Son Versiyonuna Göre;</span>
+                <span>-‍Etkilenen Abone Sayısı: 490</span>
+                <span>-Etkilenen Kofre Sayısı:120</span>
               </div>
             </div>
           </div>

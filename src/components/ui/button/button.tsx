@@ -24,7 +24,7 @@ export const Button: React.FC<ButtonProps> = ({
 
   return (
     <button
-      className={`custom-button button-${variant} ${
+      className={`custom-button custom-button-${variant} ${
         disabled ? "disabled" : ""
       }`}
       onClick={onClick}

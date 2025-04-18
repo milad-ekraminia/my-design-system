@@ -14,7 +14,6 @@ interface DropDownProps {
   placeholder?: string;
   label?: string;
   options: DropDownOptionsType[];
-  // WILL BE ADDED WHEN IMPLEMENTING REACT HOOK FORM
   setValue?: any;
   disabled?: boolean;
   openDirection?: "up" | "down";

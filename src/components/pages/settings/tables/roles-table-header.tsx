@@ -14,7 +14,8 @@ interface SettingsRolesTableProps {
 const RolesTableHeader = ({
   handlebackClick,
   handleEdit,
-  setIsDeleteModalOpen,handleDelete,
+  setIsDeleteModalOpen,
+  handleDelete,
   selectedRows,
 }: SettingsRolesTableProps) => {
   return (
@@ -25,7 +26,7 @@ const RolesTableHeader = ({
           variant="secondary"
           onClick={() => handlebackClick("")}
         ></Button>
-        <span className="">Roller Listesi</span>
+        <span>Roller Listesi</span>
       </div>
       <div className="table-wrapper__header-actions">
         <div className="table-wrapper__header-search">

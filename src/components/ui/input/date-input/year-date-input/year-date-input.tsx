@@ -10,8 +10,21 @@ interface YearDateInputProps {
 
 const YearDateInput = ({ type }: YearDateInputProps) => {
   const [date, setDate] = useState(new DateObject());
+  const months = [
+    "Ocak",
+    "Şubat",
+    "Mart",
+    "Nisan",
+    "Mayıs",
+    "Haziran",
+    "Temmuz",
+    "Ağustos",
+    "Eylül",
+    "Ekim",
+    "Kasım",
+    "Aralık",
+  ];
 
-  // Use the .add() method to update the date for "year" or "month"
   function update(key: "year" | "month", value: number) {
     const newDate = new DateObject(date);
     newDate.add(value, key);
@@ -24,7 +37,7 @@ const YearDateInput = ({ type }: YearDateInputProps) => {
         <ChevronLeftSvg />
       </button>
       <span className="year-date-input-main">
-        <span className="">{date.year}</span>
+        <span>{date.year}</span>
         <DateInput
           value={date}
           onlyYearPicker
@@ -42,9 +55,9 @@ const YearDateInput = ({ type }: YearDateInputProps) => {
         <ChevronLeftSvg />
       </button>
       <span className="year-date-input-main">
-        <span className="">
-          <span className="">{date.month.name}</span>
-          <span className="">{date.year}</span>
+        <span>
+          <span>{months[date.month.number - 1]}</span>
+          <span>{date.year}</span>
         </span>
         <DateInput
           value={date}

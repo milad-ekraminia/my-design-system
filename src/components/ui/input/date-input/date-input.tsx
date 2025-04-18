@@ -57,20 +57,7 @@ const DateInput = ({
     "Kasım",
     "Aralık",
   ];
-  // const months = [
-  //   ["Ocak", "Ocak"], //[["name","shortName"], ... ]
-  //   ["Şubat", "Şubat"],
-  //   ["Mart", "Mart"],
-  //   ["Nisan", "Nisan"],
-  //   ["Mayıs", "Mayıs"],
-  //   ["Haziran", "Haziran"],
-  //   ["Temmuz", "Temmuz"],
-  //   ["Ağustos", "Ağustos"],
-  //   ["Eylül", "Eylül"],
-  //   ["Ekim", "Ekim"],
-  //   ["Kasım", "Kasım"],
-  //   ["Aralık", "Aralık"],
-  // ];
+
   const weekDays = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
 
   const getDateValue = () => {
@@ -83,7 +70,6 @@ const DateInput = ({
     return value;
   };
 
-  // If disableDayPicker is true, we want to show only time (hour and minute).
   const effectiveFormat = disableDayPicker ? "HH:mm" : dateFormat;
 
   return (
@@ -101,7 +87,7 @@ const DateInput = ({
         months={months}
         weekDays={weekDays}
         minDate={minDate}
-        maxDate={hasMax ? new Date() : undefined} // Limit to today if hasMax is true
+        maxDate={hasMax ? new Date() : undefined}
         value={getDateValue()}
         onChange={onChange}
         format={effectiveFormat}

@@ -20,7 +20,6 @@ const drawerSlice = createSlice({
       state,
       action: PayloadAction<{ title: string; type?: string }>
     ) => {
-        console.log("openDrawer action dispatched!", action.payload);
       state.isOpen = true;
       state.title = action.payload.title;
       state.type = action.payload.type;

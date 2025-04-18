@@ -17,7 +17,7 @@ interface NotificationsAsideProps {
   tesisatsız: number;
   time: number;
 }
-interface treeMapData {
+interface TreeMapData {
   x: string;
   y: number;
 }
@@ -29,7 +29,7 @@ const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
   const [seriesData, setSeriesData] = useState(treeMapProvinces);
   const [clickedOnce, setClickedOnce] = useState(false);
   const [breadcrumbs, setBreadcrumbs] = useState<string[]>([]);
-  const cityDistrictsMap: Record<string, treeMapData[]> = {
+  const cityDistrictsMap: Record<string, TreeMapData[]> = {
     "Şanlıurfa(2k)": sanliurfaDistricts,
     "Diyarbakır(8k)": diyarbakirDistricts,
     "Mardin(2k)": mardinDistricts,
@@ -63,8 +63,7 @@ const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
     if (index === -1) {
       setSeriesData(treeMapProvinces);
       setBreadcrumbs([]);
-          setClickedOnce(false);
-
+      setClickedOnce(false);
     } else {
       const newBreadcrumbs = breadcrumbs.slice(0, index + 1);
       setSeriesData(cityDistrictsMap[newBreadcrumbs[index]] || seriesData);
@@ -75,13 +74,7 @@ const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
     <>
       <SideChartContainer
         title="İllere Göre Bildirim"
-        options={
-          <DateInput
-            dateFormat="MMMM dd"
-            onChange={() => {}}
-            range
-          />
-        }
+        options={<DateInput dateFormat="MMMM dd" onChange={() => {}} range />}
         showBreadCrumb={true}
         handleBreadcrumbClick={handleBreadcrumbClick}
         breadcrumbs={breadcrumbs}
@@ -94,7 +87,7 @@ const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
         <ul className="subs-container">
           <li className="subs-info">
             <div className="legends">
-              <div className="">
+              <div>
                 <span
                   className="legend-point"
                   style={{

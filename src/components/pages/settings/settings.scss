@@ -57,8 +57,10 @@
           var(--spacing-xl);
         @include flex-center(flex-end, flex-end);
       }
-      .custom-button.button-secondary {
-        align-self: end;
+      .custom-button {
+        &-secondary {
+          align-self: end;
+        }
       }
     }
   }
@@ -124,7 +126,7 @@
           @include flex-center(flex-end, flex-start);
           gap: var(--spacing-2xl);
           .custom-button {
-            &.button-secondary {
+            &-secondary {
               width: fit-content;
             }
             .label {
@@ -132,7 +134,7 @@
             }
           }
           &-active {
-            .button-secondary {
+            .custom-button-secondary {
               background: var(--button-primary-error-bg);
               color: var(--fg-white);
             }
@@ -328,7 +330,6 @@
         @include flex-center(flex-start, flex-start);
         flex-direction: column;
         gap: var(--spacing-lg);
-        // max-height: 400px;
         overflow: auto;
         .permission-item {
           width: 100%;
@@ -399,7 +400,6 @@
               gap: var(--spacing-xs);
               max-height: 400px;
               overflow: scroll;
-              // padding: 0 var(--spacing-lg);
               .sub-item {
                 border-radius: var(--radius-md);
                 background: var(--bg-primary);

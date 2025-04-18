@@ -31,7 +31,6 @@ const DetailsDrawer = ({ onClose }: DetailsDrawerProps) => {
   const dispatch = useDispatch();
 
   const handleRowClick = (rowData: number, type: string) => {
-    console.log("rowData", rowData);
     setActiveTab("data");
     dispatch(closeDrawer());
     dispatch(openDrawer({ title: "TBC524", type }));

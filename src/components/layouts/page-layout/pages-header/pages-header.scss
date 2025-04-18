@@ -15,7 +15,6 @@
     @include flex-center(flex-start, center);
     gap: var(--spacing-md);
     &-refresh-list {
-      // width: 250px;
       border-radius: var(--radius-xl) var(--radius-xl) var(--radius-2xl)
         var(--radius-2xl);
       background: var(--bg-primary);
@@ -56,6 +55,25 @@
       }
       .select-input {
         width: 100%;
+      }
+      &-moment {
+        height: 40px;
+        width: 90.69px;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: var(--spacing-md);
+        align-self: stretch;
+        position: relative;
+        justify-content: space-between;
+        @include text-style(text-secondary-700, text-md, 400, text-md);
+        @include border-style(var(--border-primary), var(--radius-md));
+        padding: var(--spacing-md) var(--spacing-lg);
+        background-color: var(--bg-primary);
+        overflow: hidden;
+        box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+        text-overflow: ellipsis;
+        text-wrap: nowrap;
       }
     }
   }

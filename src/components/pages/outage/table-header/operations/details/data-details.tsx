@@ -1,7 +1,6 @@
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import { EditPenSvg } from "@/assets/icons/edit-pen-svg";
 import { PinSvg } from "@/assets/icons/pin-svg";
-import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import {
   detailsCompletionData,
   detailsLocationData,
@@ -9,6 +8,7 @@ import {
 } from "@/helpers/data/outage";
 import { useState } from "react";
 import UpdateDataModal from "./update-data-modal";
+import Drawer from "@/components/ui/drawer/drawer";
 
 const DataDetails = () => {
   const [showModal, setShowModal] = useState(false);
@@ -19,9 +19,7 @@ const DataDetails = () => {
   const handleConfirm = () => {
     setShowModal(false);
   };
-  const handleCancel = () => {
-    setShowModal(false);
-  };
+
   return (
     <>
       <div className="data-details">
@@ -72,7 +70,7 @@ const DataDetails = () => {
               }}
             >
               <EditPenSvg stroke="#175CD3" />
-              <span className="">Güncelle</span>
+              <span>Güncelle</span>
             </button>
           </div>
           <div className="data-details__item-body">
@@ -85,20 +83,17 @@ const DataDetails = () => {
           </div>
         </div>
       </div>
-      <NotificationModal
+      <Drawer
         isOpen={showModal}
         onClose={handleCloseModal}
         title={"Kesinti Tamamlama Bilgileri"}
-        onConfirm={handleConfirm}
-        onCancel={handleCancel}
-        submitButtonText="Kaydet"
-        cancelButtonText="Vazgeç"
-        footerType="addNotif"
-        icon={<EditPenSvg />}
-        modalSize="md"
+        onSubmit={handleConfirm}
+        submitBtnText="Kaydet"
+        closeBtnText="Vazgeç"
+        size="lg"
       >
         <UpdateDataModal />
-      </NotificationModal>
+      </Drawer>
     </>
   );
 };

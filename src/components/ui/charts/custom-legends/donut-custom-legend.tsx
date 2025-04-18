@@ -6,12 +6,12 @@ const DonutCustomLegend = ({ series, title }: CustomLegendProps) => {
   const colors = ["#175CD3", "#FEC84B", "#2E90FA"];
   const labels = ["CRM", "OSOS", "SCADA"];
   return (
-    <div className="donut-legend-container">
+    <div className="donut-chart">
       <h3>{title}</h3>
-      <div className="donut-custom-legends">
+      <div className="donut-chart__legends">
       {series.map((serie, index) => {
         return (
-          <div key={serie} className="donut-custom-legends__item">
+          <div key={serie} className="donut-chart__legends__item">
             <div className="marker">
               <span
                 className="custom-legend-marker"

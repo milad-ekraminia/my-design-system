@@ -10,6 +10,7 @@ import NotificationOperationsContent from "./table-header/operations/notificatio
 import NotificationOperationsSections from "./table-header/operations/notification-operations-sections";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useDispatch } from "react-redux";
+import { useNotificationOperations } from "@/hooks/use-notification-action";
 
 const NotificationTable = () => {
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
@@ -19,61 +20,44 @@ const NotificationTable = () => {
     x: number;
     y: number;
   } | null>(null);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(true);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [isDetailsDrawerOpen, setIsDetailsDrawerOpen] = useState(false);
-  const [tableDrawer, setTableDrawer] = useState(false);
-  const [forwardDrawer, setForwardDrawer] = useState(false);
-  const [drawerValues, setDrawerValues] = useState({ title: "", type: "" });
-  const [cancelationStep, setCancelationStep] = useState(0);
-    const dispatch = useDispatch();
 
+  const dispatch = useDispatch();
+  const {
+    isDropdownOpen,
+    isModalOpen,
+    isDrawerOpen,
+    isDetailsDrawerOpen,
+    tableDrawer,
+    forwardDrawer,
+    drawerValues,
+    cancelationStep,
+    toggleDropdown,
+    handleCancel,
+    handleCloseModal,
+    handleConfirm,
+    optionsHandler,
+    setIsDrawerOpen,
+    setIsDetailsDrawerOpen,
+    setTableDrawer,
+    setForwardDrawer,
+  } = useNotificationOperations();
   const handleRowClick = (rowData: number) => {
-    console.log("rowData", rowData);
     dispatch(openDrawer({ title: "TBC524", type: "notification" }));
   };
   const notificationColumns = notificationColumnsConfig(handleRowClick);
-  // State to track which columns are selected.
   const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
     notificationColumns.map((col) => col.accessorKey)
   );
-  // State to track the desired order of columns.
   const [columnOrder, setColumnOrder] = useState<string[]>(
     notificationColumns.map((col) => col.accessorKey)
   );
 
-  // Merge the two states: filter the column order by selected keys,
-  // then map back to the original column definitions.
   const effectiveColumns = columnOrder
     .filter((accessorKey) => selectedColumnKeys.includes(accessorKey))
     .map((accessorKey) =>
       notificationColumns.find((col) => col.accessorKey === accessorKey)
     )
     .filter(Boolean) as typeof notificationColumns;
-
-  const handleCancel = () => {
-    setCancelationStep(0);
-    setIsModalOpen(false);
-  };
-
-  const handleCloseModal = () => {
-    setCancelationStep(0);
-    setIsModalOpen(false);
-  };
-
-  const handleConfirm = () => {
-    if (cancelationStep === 0) {
-      setCancelationStep(1);
-    } else {
-      setCancelationStep(0);
-      setIsModalOpen(false);
-    }
-  };
-
-  const toggleDropdown = () => {
-    setIsDropdownOpen(!isDropdownOpen);
-  };
 
   const handleContextMenu = (
     event: React.MouseEvent<HTMLElement>,
@@ -100,7 +84,6 @@ const NotificationTable = () => {
     setContextMenu({ x, y });
   };
 
-  // Handle both click and focusout events.
   const handleClose = (
     event: React.MouseEvent<HTMLElement> | React.FocusEvent<HTMLElement>
   ) => {
@@ -136,41 +119,6 @@ const NotificationTable = () => {
 
   const deselectAllRows = () => {
     setSelectedRows([]);
-  };
-
-  const optionsHandler = (option: string) => {
-    switch (option) {
-      case "Plansız":
-        setIsDrawerOpen(!isDrawerOpen);
-        setDrawerValues({ title: "Plansız Kesinti Oluştur", type: "plansız" });
-        break;
-      case "Planlı":
-        setIsDrawerOpen(!isDrawerOpen);
-        setDrawerValues({ title: "Planlı Kesinti Oluştur", type: "planlı" });
-        break;
-      case "notif":
-        setIsModalOpen(!isModalOpen);
-        break;
-      case "ayir":
-        setTableDrawer(!tableDrawer);
-        setDrawerValues({ title: "Kesintiden Ayır", type: "ayir" });
-        break;
-      case "ata":
-        setTableDrawer(!tableDrawer);
-        setDrawerValues({ title: "Kesintiye Ata", type: "ata" });
-        break;
-      case "data":
-        setIsDetailsDrawerOpen(!isDetailsDrawerOpen);
-        setDrawerValues({ title: "TCA423", type: "data" });
-        break;
-      case "forward":
-        setForwardDrawer(!forwardDrawer);
-        setDrawerValues({
-          title: "Bildirimi Farklı Birime Yönlendir",
-          type: "forward",
-        });
-        break;
-    }
   };
 
   return (

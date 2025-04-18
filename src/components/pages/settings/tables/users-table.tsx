@@ -10,15 +10,19 @@ interface SettingsUsersTableProps {
   setIsDeleteModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setAddUserModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setNotifText: React.Dispatch<React.SetStateAction<string>>;
+  setDrawerTitle: React.Dispatch<React.SetStateAction<string>>;
 }
 const UsersTable = ({
   handlebackClick,
   setIsDeleteModalOpen,
   setAddUserModalOpen,
   setNotifText,
+  setDrawerTitle,
 }: SettingsUsersTableProps) => {
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
-  const handleEdit = () => setAddUserModalOpen(true);
+  const handleEdit = () => {setAddUserModalOpen(true)
+    setDrawerTitle("Kullanıcı Güncelleme");
+  };
 
   const handleDelete = () => {
     setNotifText(
@@ -27,7 +31,7 @@ const UsersTable = ({
     setIsDeleteModalOpen(true);
   };
   const handleMultiDelete = () => {
-    if (selectedRows?.length ==1) {
+    if (selectedRows?.length == 1) {
       setNotifText(
         "Kullanıcı Mehmet Aslan’i silmek istediğinizden emin misiniz?"
       );
@@ -74,6 +78,7 @@ const UsersTable = ({
           handleMultiDelete={handleMultiDelete}
           setAddUserModalOpen={setAddUserModalOpen}
           selectedRows={selectedRows}
+          setDrawerTitle={setDrawerTitle}
         />
       }
       selectRowsHandler={selectRowsHandler}

@@ -1,7 +1,7 @@
 import "./tree-chart.scss";
 import Tree, { Orientation, TreeLinkDatum, TreeNodeDatum } from "react-d3-tree";
 import { getClassNames } from "@/helpers/get-class-names";
-import { useRef, useState } from "react";
+import {  useRef, useState } from "react";
 import { Button } from "../button/button";
 import FullScreenSvg from "@/assets/icons/full-screen-svg";
 import RotateSvg from "@/assets/icons/rotate-svg";
@@ -9,6 +9,7 @@ import CircledArrowTopSvg from "@/assets/icons/circled-arrow-top-svg";
 import { orgChart } from "@/helpers/data/tree-map";
 import { ZapSvg } from "@/assets/icons/zap-svg";
 import { ZapOffSvg } from "@/assets/icons/zap-off-svg";
+
 
 interface CustomTreeNodeDatum extends TreeNodeDatum {
   typeName?: string;
@@ -23,10 +24,13 @@ const renderEnergyStatus = (nodeDatum: CustomTreeNodeDatum) => {
   let iconType = "zap";
   let strokeColor = "#F79009";
   let iconBg = "#FEF0C7";
-  if (nodeDatum?.type == "main") {
-    energyTypeTitle = "Ana Kesinti";
-    if (nodeDatum?.attributes?.energyType == "pending") {
-      iconType = "zap-off";
+  if (nodeDatum?.type === "main") {
+    if (nodeDatum?.attributes?.energyType === "pending") {
+      energyTypeTitle = "Enerji Var";
+    } else {
+      energyTypeTitle = "Ana Kesinti";
+    }
+    if (nodeDatum?.attributes?.energyType === "pending") {
       strokeColor = "#079455";
       iconBg = "#DCFAE6";
     } else {
@@ -41,7 +45,7 @@ const renderEnergyStatus = (nodeDatum: CustomTreeNodeDatum) => {
   return (
     <>
       <div className="node-item">
-        <span className={`node-icon`} style={{ background: iconBg }}>
+        <span className="node-icon" style={{ background: iconBg }}>
           {iconType === "zap" ? (
             <ZapSvg fill="none" stroke={strokeColor} />
           ) : (
@@ -111,7 +115,11 @@ const TreeChart = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate, setTranslate] = useState({ x: 696, y: 200 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
-  const [zoomLevel, setZoomLevel] = useState(1);
+  const [zoomLevel, setZoomLevel] = useState(0.7);
+  const [initialDepth, setInitialDepth] = useState(100);
+
+  const [dataKey, setDataKey] = useState("false");
+
   const nodeSize = { x: 200, y: 200 };
   const foreignObjectProps = {
     width: nodeSize.x,
@@ -131,7 +139,6 @@ const TreeChart = ({
     let current = node;
     let count = 0;
     while (current) {
-      // Skip checking the current node itself (count === 0)
       if (count > 0 && current.data?.attributes?.energyType === "off") {
         return true;
       }
@@ -141,10 +148,7 @@ const TreeChart = ({
     return false;
   };
   const getDynamicPathClass = (link: TreeLinkDatum) => {
-    // Use the full node so that parent pointers are available.
     const targetNode = link.target;
-    console.log("hilo", targetNode.data, hasOffAncestor(targetNode));
-
     if ((targetNode?.data as any)?.typeName === "AG") {
       return "link__ag";
     } else if (hasOffAncestor(targetNode)) {
@@ -153,12 +157,20 @@ const TreeChart = ({
       return "link__og";
     }
   };
+
   return (
     <div className="tree" ref={containerRef}>
       <div className="tree__header">
         <h3 className="tree__header-title">{title}</h3>
         <div className="tree__header-actions">
-          <Button variant="secondary" leftIcon={<CircledArrowTopSvg />}>
+          <Button
+            variant="secondary"
+            leftIcon={<CircledArrowTopSvg />}
+            onClick={() => {
+              setInitialDepth(0);
+              setDataKey((prev) => (prev === "false" ? "true" : "false"));
+            }}
+          >
             <span>Bir Üste Çık</span>
           </Button>
           <Button
@@ -181,7 +193,7 @@ const TreeChart = ({
       <Tree
         zoom={zoomLevel}
         zoomable={true}
-        key={zoomLevel}
+        key={dataKey} 
         data={orgChart}
         translate={translate}
         nodeSize={nodeSize}
@@ -191,6 +203,8 @@ const TreeChart = ({
         orientation={orientation}
         pathFunc={"diagonal"}
         pathClassFunc={getDynamicPathClass}
+        initialDepth={dataKey === "false" ? initialDepth : 0}
+        dataKey={dataKey}
       />
       {showZoom ? (
         <div className="tree__zoom-icons">

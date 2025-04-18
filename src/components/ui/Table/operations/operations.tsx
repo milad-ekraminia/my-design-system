@@ -193,13 +193,13 @@ export const Operations = ({ selectedRows = [] }: OperationsProps) => {
       <DropdownWrapper
         title={
           <div className="operation-title">
-            <span className="">Operasyonlar</span>
+            <span>Operasyonlar</span>
             <div className="operation-title-amount">6 Bildirim</div>
           </div>
         }
         toggleBtn={
           <Button onClick={() => {}} variant="secondary" leftIcon={<ListSvg />}>
-            <span className="">Operasyonlar</span>
+            <span>Operasyonlar</span>
           </Button>
         }
         closeButton={true}

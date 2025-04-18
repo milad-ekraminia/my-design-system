@@ -6,7 +6,6 @@ import { StepperDataWrapper } from "../details-wrapper";
 const ReportsEffects = () => {
       const handleRowClick = (rowData: number, type: string) => {
         console.log("rowData", rowData);
-        // dispatch(openDrawer({ title: "TBC524", type }));
       };
       const stepData = stepDataConfig(handleRowClick);
   const data = stepData[3];

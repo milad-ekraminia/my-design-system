@@ -33,7 +33,6 @@ const CancelNotification = ({
   const dispatch = useDispatch();
 
   const handleRowClick = (rowData: number, type: string) => {
-    console.log("rowData", rowData);
     handleCloseModal();
     dispatch(openDrawer({ title: "TBC524", type }));
   };

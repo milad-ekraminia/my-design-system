@@ -4,6 +4,7 @@ import { DescendingChartSvg } from "@/assets/icons/descending-chart-svg";
 import { AscendingChartSvg } from "@/assets/icons/ascending-chart-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import { ArrowDownSvg } from "@/assets/icons/arrow-down-svg";
+import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 
 interface CardProps {
   title: string;
@@ -20,6 +21,12 @@ const Card = ({
   periodicCount,
   chartStatus,
 }: CardProps) => {
+  const context = useTabContext();
+  const cardText = [
+    "Dün Aynı Zamanda",
+    "Geçen Ay Aynı Zamanda",
+    "Geçen Yıl Aynı Zamanda",
+  ];
   return (
     <div className="information-cards">
       <h4 className="information-cards__title">{title}</h4>
@@ -43,7 +50,13 @@ const Card = ({
               <span>{percent}</span>
             </span>
             <span className="description">
-              Dün Aynı Zamanda {periodicCount}
+              <span>
+                {context && context?.activePeriod
+                  ? cardText[context?.activePeriod - 1]
+                  : "Dün Aynı Zamanda"}{" "}
+              </span>
+
+              <span>{periodicCount}</span>
             </span>
           </div>
         </div>

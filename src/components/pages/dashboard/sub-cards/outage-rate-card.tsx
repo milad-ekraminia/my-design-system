@@ -27,7 +27,7 @@ const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
           <ul className="subs-container">
             <li className="subs-info">
               <div className="legends">
-                <div >
+                <div>
                   <span
                     className="legend-point"
                     style={{
@@ -43,7 +43,7 @@ const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
                   {" "}
                   {context && context?.activePeriod
                     ? cardText[context?.activePeriod - 1]
-                    : "Dün Aynı Zamanda"}
+                    : "Dün Aynı Zamanda"}{" "}
                   8
                 </p>
                 <span className="percent">{data.planned}%</span>

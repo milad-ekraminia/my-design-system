@@ -18,7 +18,10 @@ const outageLegendItems = [
 const OutagesContent = () => {
   return (
     <>
-      <DashboardMap legendItems={outageLegendItems} title="Toplam Kesinti" />
+      <DashboardMap
+        legendItems={outageLegendItems}
+        title="Kesinti Sürelerine Göre Toplam Kesinti Sayısı"
+      />
       <Table
         data={outagesCountMockaData}
         columns={outagesCountColumns}

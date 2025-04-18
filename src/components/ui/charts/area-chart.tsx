@@ -40,6 +40,7 @@ const AreaChart = ({
 
     stroke: {
       curve: curveType,
+      width: 2,
     },
     xaxis: {
       type: "category",

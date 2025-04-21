@@ -28,6 +28,7 @@ import { Checkbox } from "@/components/ui/input/check-box/check-box";
 import { CheckIconSvg } from "@/assets/icons/check-svg";
 import { TikSvg } from "@/assets/icons/tik-svg";
 import { useToast } from "@/providers/toast-provider";
+import { Loader } from "@/components/ui/loader/loader";
 const Home = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -759,6 +760,19 @@ const Home = () => {
           activeStep={activeStep}
           onClick={(index) => setActiveStep(index)}
         />
+      </div>
+      <div
+        className=""
+        style={{
+          width: "100%",
+          height: "100%",
+          position: "fixed",
+          left: "50%",
+          top: "50%",
+          transform: "translate(-50%,-50%)",
+        }}
+      >
+        <Loader />
       </div>
     </MainLayout>
   );

@@ -1,43 +1,60 @@
-// hooks/useOutages.ts
-import { createOutage, deleteOutage, fetchOutages, OutageParams, updateOutage } from "@/services/outage/outagesCancellation";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { fetchActiveNotificationCount, fetchActivePlannedOutage, fetchActiveUnplannedOutage, fetchEnergizedOutage } from "@/services/dashboard/cards";
+import { CardParams } from "@/types/services/cards";
+import { useQuery } from "@tanstack/react-query";
 
-export const useOutages = (params: OutageParams) => {
+export const useActiveUnplannedOutage = (params: CardParams) => {
   return useQuery({
-    queryKey: ["outages", params], // cache will vary by param
-    queryFn: () => fetchOutages(params),
-    staleTime: 1000 * 60 * 5,
-  });
-};
-export const useCreateOutage = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: createOutage,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["outages"] });
-    },
+    queryKey: ["ActiveUnplannedOutage", params], // cache will vary by param
+    queryFn: () => fetchActiveUnplannedOutage(params),
+    staleTime: 1000 * 15, // 15 seconds
   });
 };
 
-export const useUpdateOutage = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: updateOutage,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["outages"] });
-    },
+export const useActivePlannedOutage = (params: CardParams) => {
+  return useQuery({
+    queryKey: ["ActivePlannedOutage", params], // cache will vary by param
+    queryFn: () => fetchActivePlannedOutage(params),
+    staleTime: 1000 * 15, // 15 seconds
   });
 };
 
-export const useDeleteOutage = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: deleteOutage,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["outages"] });
-    },
+export const useActiveNotificationCount = (params: CardParams) => {
+  return useQuery({
+    queryKey: ["ActiveNotificationCount", params], // cache will vary by param
+    queryFn: () => fetchActiveNotificationCount(params),
+    staleTime: 1000 * 15, // 15 seconds
   });
+};
+
+export const useEnergizedOutage = (params: CardParams) => {
+  return useQuery({
+    queryKey: ["EnergizedOutage", params], // cache will vary by param
+    queryFn: () => fetchEnergizedOutage(params),
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useDashboardCards = (params: CardParams) => {
+  return {
+    activeNotificationCount: {
+      data: useActiveNotificationCount(params).data?.data,
+      isLoading: useActiveNotificationCount(params).isLoading,
+      error: useActiveNotificationCount(params).error,
+    },
+    activePlannedOutage: {
+      data: useActivePlannedOutage(params).data?.data,
+      isLoading: useActivePlannedOutage(params).isLoading,
+      error: useActivePlannedOutage(params).error,
+    },
+    activeUnplannedOutage: {
+      data: useActiveUnplannedOutage(params).data?.data,
+      isLoading: useActiveUnplannedOutage(params).isLoading,
+      error: useActiveUnplannedOutage(params).error,
+    },
+    energizedOutage: {
+      data: useEnergizedOutage(params).data?.data,
+      isLoading: useEnergizedOutage(params).isLoading,
+      error: useEnergizedOutage(params).error,
+    }
+  };
 };

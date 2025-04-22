@@ -7,13 +7,16 @@ export const constructHeaders = (
   hasTenant?: boolean,
   hasExcel?: boolean
 ): { headers: Headers } => {
-  const currentLanguage = "tr";
+  // const currentLanguage = "tr";
 
   const headers: Headers = {
     "Access-Control-Allow-Origin": "*/*",
+    "Accept": "*/*",
     "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE",
     "Access-Control-Allow-Headers": "Content-Type",
-    "Accept-Language": currentLanguage,
+    // "Accept-Language": currentLanguage,
+    "RequestVerificationToken": "CfDJ8IAhrR55a-VCl2rcJr5xYwEUIWxloES1cW6OH_ZAATUSJiTHwLdsj2JoK-pTVBIwXg_al1MUYGFFykyZetf2ARMHew2AYGZh4WAbsw8fYk8ZG70O-GceDqXW7Wz9yNXa_6gQ2bK5XCyueau-UVFwRUU",
+    "X-Requested-With": "XMLHttpRequest"
   };
 
   if (hasExcel) {

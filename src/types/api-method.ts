@@ -9,6 +9,8 @@ export type Headers = {
   "Access-Control-Allow-Headers"?: string;
   "Accept-Language"?: string;
   __tenant?: string;
+  RequestVerificationToken?: string;
+  "X-Requested-With"?: string;
 };
 
 export type RequestType = "get" | "post" | "delete";

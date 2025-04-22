@@ -1,10 +1,7 @@
 import { getData } from "@/lib/api-method/api-method-functions";
+import { CardParams } from "@/types/services/cards";
 
-interface OutageParams {
-    referenceDate?: string;
-    dateType: string;
-}
-export async function fetchActiveNotificationCount({ referenceDate, dateType }: OutageParams) {
+export async function fetchActiveNotificationCount({ referenceDate, dateType }: CardParams) {
     return await getData({
         endPoint: `${dateType}/active-notification-count`,
         type: "get",
@@ -12,7 +9,7 @@ export async function fetchActiveNotificationCount({ referenceDate, dateType }: 
     });
 }
 
-export async function fetchActivePlannedOutage({ referenceDate, dateType }: OutageParams) {
+export async function fetchActivePlannedOutage({ referenceDate, dateType }: CardParams) {
     return await getData({
         endPoint: `${dateType}/active-planned-outage`,
         type: "get",
@@ -20,7 +17,7 @@ export async function fetchActivePlannedOutage({ referenceDate, dateType }: Outa
     });
 }
 
-export async function fetchActiveUnplannedOutage({ referenceDate, dateType }: OutageParams) {
+export async function fetchActiveUnplannedOutage({ referenceDate, dateType }: CardParams) {
     return await getData({
         endPoint: `${dateType}/active-unplanned-outage`,
         type: "get",
@@ -28,7 +25,7 @@ export async function fetchActiveUnplannedOutage({ referenceDate, dateType }: Ou
     });
 }
 
-export async function fetchEnergizedOutage({ referenceDate, dateType }: OutageParams) {
+export async function fetchEnergizedOutage({ referenceDate, dateType }: CardParams) {
     return await getData({
         endPoint: `${dateType}/energized-outage`,
         type: "get",

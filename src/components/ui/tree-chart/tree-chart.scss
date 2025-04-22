@@ -126,9 +126,8 @@
         line-height: normal;
       }
     }
-    .node-arrow-bottom {
+    .node-arrow {
       position: absolute;
-      bottom: -12px;
       background: var(--base-white);
       height: 24px;
       width: 24px;
@@ -136,7 +135,16 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      border: 1px solid var(--fg-secondary-700);
+      box-shadow: 0px 0px 0px 1px rgba(16, 24, 40, 0.18) inset,
+        0px -2px 0px 0px rgba(16, 24, 40, 0.05) inset,
+        0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+      &-bottom {
+        bottom: -12px;
+      }
+      &-right {
+        right: -12px;
+        transform: rotate(-90deg);
+      }
     }
   }
   &__zoom-icons {
@@ -151,7 +159,7 @@
     }
   }
   .rd3t-link {
-    stroke: #98a2b3;
+    stroke: #a9b0ba;
     stroke-width: 2px;
     fill: none;
     marker-end: url("#arrow");

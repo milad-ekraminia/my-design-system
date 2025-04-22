@@ -21,10 +21,12 @@ const renderForeignObjectNode = ({
   nodeDatum,
   toggleNode,
   foreignObjectProps,
+  orientation,
 }: {
   nodeDatum: any;
   toggleNode: () => void;
   foreignObjectProps: any;
+  orientation: Orientation;
 }) => (
   <g>
     <foreignObject {...foreignObjectProps}>
@@ -86,7 +88,14 @@ const renderForeignObjectNode = ({
           )}
         </div>
         {nodeDatum?.children?.length > 0 && (
-          <div className="node-arrow-bottom" onClick={toggleNode}>
+          <div
+            className={`node-arrow ${
+              orientation === "horizontal"
+                ? "node-arrow-right"
+                : "node-arrow-bottom"
+            }`}
+            onClick={toggleNode}
+          >
             <ChevronDownSvg />
           </div>
         )}
@@ -113,12 +122,12 @@ const TreeChart = ({
 
   const [dataKey, setDataKey] = useState("false");
 
-  const nodeSize = { x: 300, y: 200 };
+  const nodeSize = { x: 260, y: 200 };
   const foreignObjectProps = {
     width: nodeSize.x,
     height: nodeSize.y,
     x: -90,
-    y: -90,
+    y: -60,
   };
 
   const rotateHandler = () => {
@@ -169,7 +178,11 @@ const TreeChart = ({
         translate={translate}
         nodeSize={nodeSize}
         renderCustomNodeElement={(rd3tProps) =>
-          renderForeignObjectNode({ ...rd3tProps, foreignObjectProps })
+          renderForeignObjectNode({
+            ...rd3tProps,
+            foreignObjectProps,
+            orientation,
+          })
         }
         orientation={orientation}
         pathFunc={"diagonal"}

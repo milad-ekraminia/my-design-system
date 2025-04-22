@@ -38,6 +38,11 @@ const renderForeignObjectNode = ({
             className={`${getClassNames("node-icon-name", [
               [nodeDatum?.feedingTypeString === "AG", "secondary"],
             ])} node-icon`}
+            title={
+              nodeDatum.feedingTypeString == "OG"
+                ? "Orta Gerilim"
+                : "Alçak Gerilim"
+            }
           >
             {nodeDatum?.feedingTypeString}
           </span>

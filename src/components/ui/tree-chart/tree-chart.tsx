@@ -1,102 +1,90 @@
 import "./tree-chart.scss";
-import Tree, { Orientation, TreeLinkDatum, TreeNodeDatum } from "react-d3-tree";
+import Tree, { Orientation } from "react-d3-tree";
 import { getClassNames } from "@/helpers/get-class-names";
-import {  useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "../button/button";
 import FullScreenSvg from "@/assets/icons/full-screen-svg";
 import RotateSvg from "@/assets/icons/rotate-svg";
 import CircledArrowTopSvg from "@/assets/icons/circled-arrow-top-svg";
 import { orgChart } from "@/helpers/data/tree-map";
 import { ZapSvg } from "@/assets/icons/zap-svg";
-import { ZapOffSvg } from "@/assets/icons/zap-off-svg";
-
-
-interface CustomTreeNodeDatum extends TreeNodeDatum {
-  typeName?: string;
-  type?: string;
-  attributes?: {
-    energyType?: "on" | "off" | "pending";
-  };
-}
-
-const renderEnergyStatus = (nodeDatum: CustomTreeNodeDatum) => {
-  let energyTypeTitle = "Etkilenen Nokta";
-  let iconType = "zap";
-  let strokeColor = "#F79009";
-  let iconBg = "#FEF0C7";
-  if (nodeDatum?.type === "main") {
-    if (nodeDatum?.attributes?.energyType === "pending") {
-      energyTypeTitle = "Enerji Var";
-    } else {
-      energyTypeTitle = "Ana Kesinti";
-    }
-    if (nodeDatum?.attributes?.energyType === "pending") {
-      strokeColor = "#079455";
-      iconBg = "#DCFAE6";
-    } else {
-      iconType = "zap-off";
-      strokeColor = "#D92D20";
-      iconBg = "#FEE4E2";
-    }
-  } else if (nodeDatum?.attributes?.energyType === "off") {
-    iconType = "zap-off";
-  }
-
-  return (
-    <>
-      <div className="node-item">
-        <span className="node-icon" style={{ background: iconBg }}>
-          {iconType === "zap" ? (
-            <ZapSvg fill="none" stroke={strokeColor} />
-          ) : (
-            <ZapOffSvg fill="none" stroke={strokeColor} />
-          )}
-        </span>
-        <h3 className="node-secondary-title">{energyTypeTitle}</h3>
-      </div>
-      <div className="node-footer">
-        {[1, 2, 3].map((item) => (
-          <span className="node-footer-item" key={item}>
-            OS
-          </span>
-        ))}
-      </div>
-    </>
-  );
-};
+import {
+  energyColors,
+  getDynamicPathClass,
+  PowerIconCreator,
+  stationTypeColors,
+  transformTreeData,
+} from "@/helpers/tree-utils";
+import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 
 const renderForeignObjectNode = ({
   nodeDatum,
   toggleNode,
   foreignObjectProps,
 }: {
-  nodeDatum: CustomTreeNodeDatum;
+  nodeDatum: any;
   toggleNode: () => void;
   foreignObjectProps: any;
 }) => (
   <g>
     <foreignObject {...foreignObjectProps}>
       <button
-        onClick={toggleNode}
         className={getClassNames("tree__node-box", [
-          [nodeDatum?.typeName === "AG", "ag"],
+          [nodeDatum?.feedingTypeString === "AG", "ag"],
         ])}
       >
         <div className="node-item">
           <span
             className={`${getClassNames("node-icon-name", [
-              [nodeDatum?.type === "secondary", "secondary"],
+              [nodeDatum?.feedingTypeString === "AG", "secondary"],
             ])} node-icon`}
           >
-            {nodeDatum?.typeName}
+            {nodeDatum?.feedingTypeString}
           </span>
-          <h3 className="node-title">{nodeDatum.name}</h3>
+          <h3 className="node-title" title={nodeDatum.name}>
+            {nodeDatum.name}
+          </h3>
         </div>
         <div className="node-item">
-          <span className="node-icon node-icon-org-bg"></span>
-          <h3 className="node-secondary-title">KÖK</h3>
+          <span
+            className="node-icon"
+            style={{
+              backgroundColor: stationTypeColors(nodeDatum.stationType),
+            }}
+          ></span>
+          <h3 className="node-secondary-title" title={nodeDatum?.stationType}>
+            {nodeDatum?.stationType}
+          </h3>
         </div>
-        {renderEnergyStatus(nodeDatum)}
+        <div className="node-item">
+          <span
+            className="node-icon"
+            style={{
+              background: PowerIconCreator(energyColors(nodeDatum)),
+            }}
+          >
+            <ZapSvg fill="white" stroke="white" />
+          </span>
+          <h3 className="node-secondary-title">{energyColors(nodeDatum)}</h3>
+        </div>
+        <div className="node-footer">
+          {nodeDatum.monitoringSystemInfoList?.monitoringSystemInfoDetails.map(
+            (item: any) => (
+              <span
+                className="node-footer-item"
+                title={item.monitoringSystemName}
+                key={item.monitoringSystemPrefix}
+              >
+                {item.monitoringSystemPrefix}
+              </span>
+            )
+          )}
+        </div>
+        {nodeDatum?.children?.length > 0 && (
+          <div className="node-arrow-bottom" onClick={toggleNode}>
+            <ChevronDownSvg />
+          </div>
+        )}
       </button>
     </foreignObject>
   </g>
@@ -113,19 +101,19 @@ const TreeChart = ({
   showZoom = true,
 }: TreeChartProps) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [translate, setTranslate] = useState({ x: 696, y: 200 });
+  const [translate] = useState({ x: 696, y: 200 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
   const [zoomLevel, setZoomLevel] = useState(0.7);
   const [initialDepth, setInitialDepth] = useState(100);
 
   const [dataKey, setDataKey] = useState("false");
 
-  const nodeSize = { x: 200, y: 200 };
+  const nodeSize = { x: 300, y: 200 };
   const foreignObjectProps = {
     width: nodeSize.x,
     height: nodeSize.y,
-    x: -80,
-    y: -80,
+    x: -90,
+    y: -90,
   };
 
   const rotateHandler = () => {
@@ -135,28 +123,6 @@ const TreeChart = ({
   };
   const handleZoomIn = () => setZoomLevel((prev) => Math.min(prev + 0.5, 2));
   const handleZoomOut = () => setZoomLevel((prev) => Math.max(prev - 0.5, 0.2));
-  const hasOffAncestor = (node: any): boolean => {
-    let current = node;
-    let count = 0;
-    while (current) {
-      if (count > 0 && current.data?.attributes?.energyType === "off") {
-        return true;
-      }
-      count++;
-      current = current.parent;
-    }
-    return false;
-  };
-  const getDynamicPathClass = (link: TreeLinkDatum) => {
-    const targetNode = link.target;
-    if ((targetNode?.data as any)?.typeName === "AG") {
-      return "link__ag";
-    } else if (hasOffAncestor(targetNode)) {
-      return "link__red";
-    } else {
-      return "link__og";
-    }
-  };
 
   return (
     <div className="tree" ref={containerRef}>
@@ -193,8 +159,8 @@ const TreeChart = ({
       <Tree
         zoom={zoomLevel}
         zoomable={true}
-        key={dataKey} 
-        data={orgChart}
+        key={dataKey}
+        data={transformTreeData(orgChart) as any}
         translate={translate}
         nodeSize={nodeSize}
         renderCustomNodeElement={(rd3tProps) =>

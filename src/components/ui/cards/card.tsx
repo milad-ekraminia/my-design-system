@@ -11,7 +11,7 @@ interface CardProps {
   count: number;
   percent: string;
   periodicCount: number;
-  chartStatus: "ascending" | "descending";
+  chartStatus?: "ascending" | "descending";
 }
 
 const Card = ({

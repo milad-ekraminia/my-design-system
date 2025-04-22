@@ -1,5 +1,4 @@
 import { getData } from "@/lib/api-method/api-method-functions";
-
 interface OutageParams {
   dataParams: {
     start?: string;
@@ -7,6 +6,13 @@ interface OutageParams {
     statusId: number;
   };
 }
+export async function fetchOutageByCityWithHour() {
+  return await getData({
+    endPoint: `outage-by-city-with-hour-group`,
+    type: "get",
+  });
+}
+
 export async function fetchNumberOfInterruptionsByDay({
   dataParams,
 }: OutageParams) {

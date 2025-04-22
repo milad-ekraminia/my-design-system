@@ -7,8 +7,8 @@ const DashboardCards = () => {
   console.log("dashboardCards", dashboardCards);
 
   const response = useDashboardCards({
-    referenceDate: "2023-07-19",
-    dateType: 1,
+    referenceDate: "2024-04-20",
+    dateType: 2,
   });
 
   console.log("response", response);

@@ -131,7 +131,6 @@ const OutageOperationSections = ({
         <TreeChart
           title="Tek Hat Gösterimi"
           modalSizeHanlder={modalSizeHanlder}
-          showZoom={false}
         />
       </Drawer>
     </>

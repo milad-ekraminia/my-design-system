@@ -8,7 +8,6 @@
   border-radius: var(--radius-xl);
   &__header {
     @include text-style(text-primary-900, text-lg, 600, text-lg);
-
     width: 100%;
     @include flex-center(space-between, center);
     padding: var(--spacing-xl) var(--spacing-xl);
@@ -26,7 +25,8 @@
       margin-right: var(--spacing-5xl);
     }
   }
-  &__node-box {
+
+  .node {
     position: relative;
     display: inline-flex;
     width: 180px;
@@ -41,7 +41,8 @@
       0px 1px 2px 0px rgba(16, 24, 40, 0.05);
     background-color: var(--base-white);
     &-ag {
-      border: 1px dashed #c15300;
+      stroke-dasharray: 5;
+      border: 2px dashed var(--warning-600);
       box-shadow: none;
       .node-title {
         @include text-style(text-secondary-700, text-sm, 400, text-sm);
@@ -50,30 +51,54 @@
         text-overflow: ellipsis;
       }
     }
-    .node-item {
+    &-title {
+      @include text-style(text-secondary-700, text-sm, 600, text-sm);
+      text-align: start;
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    &-secondary-title {
+      @include text-style(text-secondary-700, text-sm, 400, text-sm);
+      text-align: start;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    &-item {
       display: flex;
       align-items: center;
       gap: var(--spacing-md);
       width: 100%;
       padding: 0px var(--spacing-none);
-      .node-title {
-        @include text-style(text-secondary-700, text-sm, 600, text-sm);
-        text-align: start;
+      &-monitoring {
         width: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .node-secondary-title {
-        @include text-style(text-secondary-700, text-sm, 400, text-sm);
-        text-align: start;
-        width: 100%;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        display: flex;
+        padding: 0px var(--spacing-none);
+        justify-content: flex-start;
+        align-items: center;
+        gap: var(--spacing-md);
+        &-prefix {
+          display: flex;
+          width: 17px;
+          height: 17px;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          border-radius: var(--radius-full);
+          border: 1px solid #344054;
+          color: #344054;
+          text-align: center;
+          font-size: 8px;
+          font-style: normal;
+          font-weight: 600;
+          line-height: normal;
+        }
       }
     }
-    .node-icon {
+    &-icon {
       display: flex;
       width: 20px;
       height: 16px;
@@ -91,10 +116,9 @@
         font-weight: 600;
         line-height: normal;
         &-secondary {
-          background: #c15300;
+          background: var(--warning-600);
         }
       }
-
       &-no-bg {
         background-color: inherit;
       }
@@ -102,31 +126,7 @@
         background-color: var(--fg-brand-secondary-500);
       }
     }
-    .node-footer {
-      width: 100%;
-      display: flex;
-      padding: 0px var(--spacing-none);
-      justify-content: flex-start;
-      align-items: center;
-      gap: var(--spacing-md);
-      &-item {
-        display: flex;
-        width: 17px;
-        height: 17px;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        border-radius: var(--radius-full);
-        border: 1px solid #344054;
-        color: #344054;
-        text-align: center;
-        font-size: 8px;
-        font-style: normal;
-        font-weight: 600;
-        line-height: normal;
-      }
-    }
-    .node-arrow {
+    &-arrow {
       position: absolute;
       background: var(--base-white);
       height: 24px;
@@ -144,6 +144,33 @@
       &-right {
         right: -12px;
         transform: rotate(-90deg);
+      }
+    }
+    &-buttons {
+      margin-bottom: var(--spacing-3xl);
+    }
+    &-button {
+      height: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--base-white);
+      width: 100%;
+      &__container {
+        display: flex;
+        position: absolute;
+        bottom: 0px;
+        left: 0px;
+        right: 0px;
+      }
+
+      &__left {
+        background-color: var(--error-600);
+        border-bottom-left-radius: 6px;
+      }
+      &__right {
+        background-color: var(--success-600);
+        border-bottom-right-radius: 6px;
       }
     }
   }
@@ -165,7 +192,7 @@
     marker-end: url("#arrow");
   }
   .link__ag {
-    stroke-dasharray: 4;
-    stroke: #c15300 !important;
+    stroke-dasharray: 3;
+    stroke: var(--warning-600) !important;
   }
 }

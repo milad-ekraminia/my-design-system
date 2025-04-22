@@ -13,3 +13,17 @@ export async function fetchNotificationByCity({ dataParams }: OutageParams) {
     dataParams,
   });
 }
+
+export async function fetchNotificationSourceSystemCount() {
+  return await getData({
+    endPoint: `notification-source-system-count`,
+    type: "get",
+  });
+}
+
+export async function fetchPlumbedNotificationRate() {
+  return await getData({
+    endPoint: `plumbed-notification-rate`,
+    type: "get",
+  });
+}

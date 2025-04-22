@@ -1,5 +1,5 @@
 // hooks/useOutages.ts
-import { createOutage, deleteOutage, fetchOutages, OutageParams, updateOutage } from "@/services/outage";
+import { createOutage, deleteOutage, fetchOutages, OutageParams, updateOutage } from "@/services/outage/outagesCancellation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export const useOutages = (params: OutageParams) => {

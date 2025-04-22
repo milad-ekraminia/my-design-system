@@ -11,12 +11,7 @@ import OutageOperationSections from "./table-header/operations/outage-operations
 import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useOutageActions } from "@/hooks/use-outage-actions";
-import {
-  useCreateOutage,
-  useDeleteOutage,
-  useOutages,
-  useUpdateOutage,
-} from "@/hooks/outage";
+
 
 const OutageTable = () => {
   const dispatch = useDispatch();
@@ -126,27 +121,9 @@ const OutageTable = () => {
       setContextMenu(null);
     }
   };
-  const params = {
-    status: "open",
-    dateRange: { from: "2024-01-01", to: "2025-01-01" },
-    search: "TBC524",
-  };
 
-  const { data: outages = [], isLoading } = useOutages(params);
-  const { mutate: createOutage, isPending } = useCreateOutage();
 
-  const handleCreate = () => {
-    createOutage({
-      title: "TBC999",
-      status: "open",
-      description: "Planned maintenance",
-    });
-  };
-  const { mutate: updateOutage } = useUpdateOutage();
-  // updateOutage({ id: 5, title: "Updated Title", status: "closed" });
 
-  const { mutate: deleteOutage } = useDeleteOutage();
-  // deleteOutage(5);
 
   return (
     <>

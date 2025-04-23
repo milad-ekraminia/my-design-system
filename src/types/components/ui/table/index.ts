@@ -31,5 +31,6 @@ export interface ITableProps<T> {
     event: React.MouseEvent<HTMLDivElement>, // Accepts both row and div elements
     rowId?: number
   ) => void;
+  idKey?: string;
 }
 export type ExpandedState = true | Record<string, boolean>;

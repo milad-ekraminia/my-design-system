@@ -11,7 +11,8 @@ import OutageOperationSections from "./table-header/operations/outage-operations
 import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useOutageActions } from "@/hooks/use-outage-actions";
-
+import { useOutages } from "@/hooks/outage";
+import { Loader } from "@/components/ui/loader/loader";
 
 const OutageTable = () => {
   const dispatch = useDispatch();
@@ -36,6 +37,7 @@ const OutageTable = () => {
   } = useOutageActions();
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
+  console.log("🚀 ~ OutageTable ~ selectedRows:", selectedRows)
   const [contextMenu, setContextMenu] = useState<{
     x: number;
     y: number;
@@ -122,9 +124,8 @@ const OutageTable = () => {
     }
   };
 
-
-
-
+  const { data, isLoading  } = useOutages();
+console.log("first", modalValues);
   return (
     <>
       <div
@@ -138,11 +139,11 @@ const OutageTable = () => {
         onBlur={handleClose}
       >
         <Table
-          data={outageData}
+          data={data?.items ?? []}
           columns={effectiveColumns}
-          isLoading={false}
-          renderLoading={() => <div>Loading...</div>}
+          renderLoading={() => <Loader />}
           maxHeight="400px"
+          isLoading={isLoading}
           headerChildren={
             <OutageTableHeader
               selectedRows={selectedRows}
@@ -156,6 +157,7 @@ const OutageTable = () => {
           hasCheckbox
           selectedRows={selectedRows}
           handleContextMenu={handleContextMenu}
+          idKey="outageID"
         />
         {contextMenu && (
           <div

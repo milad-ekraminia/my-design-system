@@ -110,7 +110,7 @@ const Table = <T,>({
             style={{
               maxHeight: maxHeight,
               height: `${rowVirtualizer.getTotalSize()}px`,
-              minHeight: "400px",
+              minHeight: isLoading ? "400px" : '',
             }}
           >
             {data?.length === 0 ? (

@@ -13,7 +13,7 @@ import { NetworkSvg } from "@/assets/icons/network-svg";
 
 interface OperationsProps {
   selectedRows: number[];
-  optionsHandler: (type: string) => void;
+  optionsHandler: (type: string, selectedRows?: number[]) => void;
   setIsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setTableDrawer: React.Dispatch<React.SetStateAction<boolean>>;
   setDrawerValues: React.Dispatch<
@@ -128,7 +128,7 @@ const OutageOperationContent = ({
         ])}
         disabled={selectedRows.length < 1}
         onClick={() => {
-          optionsHandler("cancel-notif");
+          optionsHandler("cancel-notif", selectedRows);
         }}
       >
         <div className="menu-item__tooltip">

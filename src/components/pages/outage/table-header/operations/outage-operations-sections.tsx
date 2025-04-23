@@ -58,6 +58,7 @@ const OutageOperationSections = ({
   modalSizeHanlder,
   closeDrawer,
 }: OperationsSectionProps) => {
+  console.log("first", modalValues);
   return (
     <>
       <NotificationModal
@@ -70,9 +71,10 @@ const OutageOperationSections = ({
         submitButtonText={"Onayla"}
         cancelButtonText="Vazgeç"
         footerType="confirmationNotif"
+        modalSize='md'
       >
         <CancelNotification
-          itemAmount={selectedRows.length}
+          selectedRows={selectedRows}
           modalValues={modalValues}
           cancelationStep={cancelationStep}
           handleCloseModal={handleCloseModal}

@@ -37,7 +37,6 @@ const OutageTable = () => {
   } = useOutageActions();
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
-  console.log("🚀 ~ OutageTable ~ selectedRows:", selectedRows)
   const [contextMenu, setContextMenu] = useState<{
     x: number;
     y: number;
@@ -125,7 +124,7 @@ const OutageTable = () => {
   };
 
   const { data, isLoading  } = useOutages();
-console.log("first", modalValues);
+console.log("first", selectedRows);
   return (
     <>
       <div
@@ -153,6 +152,7 @@ console.log("first", modalValues);
               setColumnOrder={setColumnOrder}
             />
           }
+          
           selectRowsHandler={selectRowsHandler}
           hasCheckbox
           selectedRows={selectedRows}

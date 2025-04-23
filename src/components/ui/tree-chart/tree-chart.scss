@@ -102,6 +102,26 @@
           line-height: normal;
         }
       }
+      &-notifications {
+        position: absolute;
+        display: flex;
+        gap: var(--spacing-xs);
+        justify-content: center;
+        align-items: center;
+        top: 0px;
+        right: 0px;
+      }
+      &-notification {
+        width: 18px;
+        height: 18px;
+        box-shadow: 0px 0px 0px 1px rgba(16, 24, 40, 0.4) inset,
+          0px -2px 0px 0px rgba(16, 24, 40, 0.05) inset,
+          0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+        border-radius: var(--radius-full);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
     }
     &-icon {
       display: flex;

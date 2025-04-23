@@ -1,10 +1,10 @@
 .simulation {
-  .tree__header-actions {
-    margin-right: 0;
-  }
   &__container {
     grid-column: span 12;
     height: auto;
+    .tree__header-actions {
+      margin-right: 0;
+    }
   }
   &__form {
     display: flex;

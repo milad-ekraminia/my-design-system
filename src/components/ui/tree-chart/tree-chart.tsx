@@ -6,25 +6,21 @@ import FullScreenSvg from "@/assets/icons/full-screen-svg";
 import RotateSvg from "@/assets/icons/rotate-svg";
 import CircledArrowTopSvg from "@/assets/icons/circled-arrow-top-svg";
 import { getDynamicPathClass, transformTreeData } from "@/helpers/tree-utils";
-import { renderOutageNode, renderSimulationNode } from "./node";
+import { renderOutageNode } from "./node";
 import { useOutages } from "@/hooks/outage";
 import { fetchTreeNodes } from "@/services/tree/treeNodes";
 
 interface TreeChartProps {
-  treeData?: any;
   title: string;
   modalSizeHanlder?: () => void;
-  type?: "outage" | "simulation";
   selectedRows?: number[];
 }
 const TreeChart = ({
   title,
   modalSizeHanlder,
-  type = "outage",
-  treeData,
   selectedRows,
 }: TreeChartProps) => {
-  const [data, setData] = useState(treeData ?? []);
+  const [data, setData] = useState([]);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate] = useState({ x: 696, y: 200 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
@@ -50,8 +46,6 @@ const TreeChart = ({
       const selectedRowData = outages?.data?.items.find((item: any) =>
         selectedRows?.includes(item.outageID)
       );
-      console.log(selectedRowData?.networkElementId);
-      console.log(selectedRowData?.outageID);
       if (
         selectedRowData?.networkElementId !== undefined &&
         selectedRowData?.outageID !== undefined
@@ -62,7 +56,6 @@ const TreeChart = ({
           requestReason: 1,
         });
         setData(res);
-        console.log(res);
       }
     } catch (error: any) {
       console.log("Fetch error:", error.response);
@@ -116,17 +109,11 @@ const TreeChart = ({
           translate={translate}
           nodeSize={nodeSize}
           renderCustomNodeElement={(rd3tProps) =>
-            type === "simulation"
-              ? renderSimulationNode({
-                  ...rd3tProps,
-                  foreignObjectProps,
-                  orientation,
-                })
-              : renderOutageNode({
-                  ...rd3tProps,
-                  foreignObjectProps,
-                  orientation,
-                })
+            renderOutageNode({
+              ...rd3tProps,
+              foreignObjectProps,
+              orientation,
+            })
           }
           orientation={orientation}
           pathFunc={"diagonal"}

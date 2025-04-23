@@ -1,3 +1,4 @@
+import { BellSvg } from "@/assets/icons/bell-svg";
 import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { ZapSvg } from "@/assets/icons/zap-svg";
 import { getClassNames } from "@/helpers/get-class-names";
@@ -100,11 +101,19 @@ export const renderSimulationNode = ({
   toggleNode,
   foreignObjectProps,
   orientation,
+  sendCutNotification,
+  sendGiveNotification,
+  giveNotificationList,
+  cutNotificationList,
 }: {
   nodeDatum: any;
   toggleNode: () => void;
   foreignObjectProps: any;
   orientation: Orientation;
+  sendCutNotification: (id: number) => void;
+  sendGiveNotification: (id: number) => void;
+  giveNotificationList: any;
+  cutNotificationList: any;
 }) => (
   <g>
     <foreignObject {...foreignObjectProps}>
@@ -113,6 +122,18 @@ export const renderSimulationNode = ({
           [nodeDatum?.feedingTypeString === "AG", "ag"],
         ])}
       >
+        <g className="node-item-notifications">
+          {cutNotificationList?.includes(nodeDatum.id) && (
+            <div className="node-item-notification">
+              <BellSvg fill="red" stroke="none" width="16" height="16" />
+            </div>
+          )}
+          {giveNotificationList?.includes(nodeDatum.id) && (
+            <div className="node-item-notification">
+              <BellSvg fill="green" stroke="none" width="16" height="16" />
+            </div>
+          )}
+        </g>
         <div className="node-item">
           <span
             className={`${getClassNames("node-icon-name", [
@@ -141,7 +162,6 @@ export const renderSimulationNode = ({
             {nodeDatum?.stationType}
           </h3>
         </div>
-
         <div className="node-item-monitoring">
           {nodeDatum.monitoringSystemInfoList?.monitoringSystemInfoDetails.map(
             (item: any) => (
@@ -155,13 +175,21 @@ export const renderSimulationNode = ({
             )
           )}
         </div>
-
         <div className="node-button__container">
-          <div className="node-button node-button__left">Enerji Gitti</div>
-          <div className="node-button node-button__right">Enerji Geldi</div>
+          <div
+            className="node-button node-button__left"
+            onClick={() => sendCutNotification(nodeDatum.id)}
+          >
+            Enerji Gitti
+          </div>
+          <div
+            className="node-button node-button__right"
+            onClick={() => sendGiveNotification(nodeDatum.id)}
+          >
+            Enerji Geldi
+          </div>
         </div>
         <div className="node-buttons"></div>
-
         {nodeDatum?.children?.length > 0 && (
           <div
             className={`node-arrow ${

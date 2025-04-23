@@ -275,7 +275,7 @@
           height: 19px;
           border-radius: var(--radius-sm);
           align-items: center;
-          justify-content: flex-end;
+          justify-content: center;
           @include text-style(text-brand-primary-900, text-xs, 500, text-xs);
         }
       }

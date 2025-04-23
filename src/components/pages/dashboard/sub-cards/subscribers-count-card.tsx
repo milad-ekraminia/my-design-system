@@ -1,17 +1,18 @@
 import { LineSvg } from "@/assets/icons/line-svg";
+import { Loader } from "@/components/ui/loader/loader";
+import { calculatePortion } from "@/helpers/calculateChange";
+import { useSubscriberWithoutEnergyCount } from "@/hooks/dashboard";
 
-interface SubscribersCountCardProps {
-  time: number;
-  subCount: number;
-  totalCount: number;
-}
+const SubscribersCountCard = () => {
 
-const SubscribersCountCard = ({
-  data,
-}: {
-  data: SubscribersCountCardProps;
-}) => {
-  const percentage = (data.subCount / data.totalCount) * 100;
+  const response = useSubscriberWithoutEnergyCount();
+
+  const percentage = calculatePortion(Number(response?.data?.affectedByTheOutageCount ?? 0), Number(response?.data?.totalSubscriberCount ?? 0));
+
+  if (response?.isLoading) {
+    return <Loader />;
+  }
+
   return (
     <div className="subscriber-count-card">
       <div className="header">
@@ -19,7 +20,7 @@ const SubscribersCountCard = ({
       </div>
       <div className="progress-bar-container">
         <div className="progress-bar">
-          <span style={{ width: `${percentage}%` }}>{percentage}%</span>
+          <span style={{ width: `${Number(percentage.toFixed(1)) > 100 ? 100 : percentage.toFixed(1) }%` }}>{percentage.toFixed(1)}%</span>
         </div>
         <div className="color-indicator"></div>
         <div className="icon-indicator">
@@ -36,11 +37,11 @@ const SubscribersCountCard = ({
       <div className="extra-info">
         <div>
           <p>Enerjisiz Abone Sayısı</p>
-          <span>{data.subCount}K</span>
+          <span>{(response?.data?.affectedByTheOutageCount ?? 0) / 1000}K</span>
         </div>
         <div>
           <p>Toplam Abone Sayısı</p>
-          <span>{data.totalCount}K</span>
+          <span>{(response?.data?.totalSubscriberCount ?? 0) / 1000}K</span>
         </div>
       </div>
     </div>

@@ -123,8 +123,7 @@ const OutageTable = () => {
     }
   };
 
-  const { data, isLoading  } = useOutages();
-console.log("first", selectedRows);
+  const { data, isLoading } = useOutages();
   return (
     <>
       <div

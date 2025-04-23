@@ -11,7 +11,6 @@ import {
   outageOperationColumns,
   outageOperationData,
 } from "@/helpers/data/outage";
-import { orgChart } from "@/helpers/data/tree-map";
 import { useState } from "react";
 
 interface OperationsSectionProps {
@@ -147,8 +146,8 @@ const OutageOperationSections = ({
       >
         <TreeChart
           title="Tek Hat Gösterimi"
+          selectedRows={selectedRows}
           modalSizeHanlder={modalSizeHanlder}
-          data={orgChart}
         />
       </Drawer>
     </>

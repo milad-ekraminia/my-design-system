@@ -49,7 +49,7 @@ const Simulation = () => {
         </div>
         {treeData?.length > 0 && (
           <div className="simulation__tree">
-            <TreeChart title="" type="simulation" data={treeData} />
+            <TreeChart title="" type="simulation" treeData={treeData} />
           </div>
         )}
         {formMessage && (

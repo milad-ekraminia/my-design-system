@@ -4,6 +4,8 @@ type TabContextType = {
   setActiveTab: (tab: string) => void;
   activePeriod: number;
   setActivePeriod: (tab: number) => void;
+  activeDate: string;
+  setActiveDate: (date: string) => void;
 };
 
 export const TabContext = createContext<TabContextType | undefined>(undefined);

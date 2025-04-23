@@ -25,6 +25,12 @@
       margin-right: var(--spacing-5xl);
     }
   }
+  &__message {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    height: 100%;
+  }
 
   .node {
     position: relative;

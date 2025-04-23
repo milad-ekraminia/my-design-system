@@ -107,7 +107,7 @@ const TreeChart = ({
         </div>
       </div>
 
-      {data.length > 0 && (
+      {data.length > 0 ? (
         <Tree
           zoom={1}
           zoomable={true}
@@ -134,6 +134,8 @@ const TreeChart = ({
           initialDepth={dataKey === "false" ? initialDepth : 0}
           dataKey={dataKey}
         />
+      ) : (
+        <div className="tree__message"> Veri bulunamadı.</div>
       )}
     </div>
   );

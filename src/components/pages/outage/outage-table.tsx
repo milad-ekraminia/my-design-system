@@ -11,12 +11,8 @@ import OutageOperationSections from "./table-header/operations/outage-operations
 import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useOutageActions } from "@/hooks/use-outage-actions";
-import {
-  useCreateOutage,
-  useDeleteOutage,
-  useOutages,
-  useUpdateOutage,
-} from "@/hooks/outage";
+import { useOutages } from "@/hooks/outage";
+import { Loader } from "@/components/ui/loader/loader";
 
 const OutageTable = () => {
   const dispatch = useDispatch();
@@ -126,28 +122,9 @@ const OutageTable = () => {
       setContextMenu(null);
     }
   };
-  const params = {
-    status: "open",
-    dateRange: { from: "2024-01-01", to: "2025-01-01" },
-    search: "TBC524",
-  };
 
-  const { data: outages = [], isLoading } = useOutages(params);
-  const { mutate: createOutage, isPending } = useCreateOutage();
-
-  const handleCreate = () => {
-    createOutage({
-      title: "TBC999",
-      status: "open",
-      description: "Planned maintenance",
-    });
-  };
-  const { mutate: updateOutage } = useUpdateOutage();
-  // updateOutage({ id: 5, title: "Updated Title", status: "closed" });
-
-  const { mutate: deleteOutage } = useDeleteOutage();
-  // deleteOutage(5);
-
+  const { data, isLoading  } = useOutages();
+console.log("first", selectedRows);
   return (
     <>
       <div
@@ -161,11 +138,11 @@ const OutageTable = () => {
         onBlur={handleClose}
       >
         <Table
-          data={outageData}
+          data={data?.items ?? []}
           columns={effectiveColumns}
-          isLoading={false}
-          renderLoading={() => <div>Loading...</div>}
+          renderLoading={() => <Loader />}
           maxHeight="400px"
+          isLoading={isLoading}
           headerChildren={
             <OutageTableHeader
               selectedRows={selectedRows}
@@ -175,10 +152,12 @@ const OutageTable = () => {
               setColumnOrder={setColumnOrder}
             />
           }
+          
           selectRowsHandler={selectRowsHandler}
           hasCheckbox
           selectedRows={selectedRows}
           handleContextMenu={handleContextMenu}
+          idKey="outageID"
         />
         {contextMenu && (
           <div

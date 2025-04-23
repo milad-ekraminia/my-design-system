@@ -23,6 +23,7 @@ interface ITableRowProps<T>
     event: React.MouseEvent<HTMLDivElement>,
     rowId?: number
   ) => void;
+  idKey?:string;
 }
 
 const TableRowMemo = <T,>({
@@ -37,6 +38,7 @@ const TableRowMemo = <T,>({
   setRadioSelect = () => {},
   selectedItem,
   handleContextMenu,
+  idKey,
 }: ITableRowProps<T>) => {
   const isExpanded = row.getIsExpanded();
   const rowRef = useRef<HTMLTableRowElement>(null);
@@ -60,16 +62,18 @@ const TableRowMemo = <T,>({
       }
     });
   }, [rowIndex]);
+  const rowId = (row.original as any)?.[idKey ?? "id"]; // fallback to "id"
+  const isChecked = selectedRows.includes(Number(rowId));
 
-  const isChecked = selectedRows.includes(Number(row?.original?.id));
+  // const isChecked = selectedRows.includes(Number(row?.original?.id));
   const hasChildren =
     Array.isArray(row.original.children) && row.original.children.length > 0;
   const isParentRow =
     Array.isArray(row.original.children) && row.original.children.length > 0;
 
-  const isChildRow = row.depth > 0; 
+  const isChildRow = row.depth > 0;
   const isStandalone = !hasChildren && !isChildRow;
-
+  console.log("row?.original", row?.original);
   return (
     <tr
       ref={rowRef}
@@ -78,16 +82,13 @@ const TableRowMemo = <T,>({
       id={`row${rowIndex}`}
       style={{
         transform: `translateY(${virtualRow.start}px)`,
-       
       }}
-      onContextMenu={(event) =>
-        handleContextMenu?.(event, Number(row?.original?.id))
-      }
+      onContextMenu={(event) => handleContextMenu?.(event, Number(rowId))}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
           handleContextMenu?.(
             event as unknown as React.MouseEvent<HTMLDivElement>,
-            Number(row?.original?.id)
+            Number(rowId)
           );
         }
       }}
@@ -115,7 +116,7 @@ const TableRowMemo = <T,>({
                 checked={isChecked}
                 onChange={() => {
                   if (selectRowsHandler) {
-                    selectRowsHandler(Number(row?.original?.id));
+                    selectRowsHandler(Number(rowId));
                   }
                 }}
               />
@@ -134,9 +135,9 @@ const TableRowMemo = <T,>({
             {hasRadio && cellIndex === 0 ? (
               <input
                 type="radio"
-                checked={selectedItem === row?.original?.id}
+                checked={selectedItem === rowId}
                 onChange={() => {
-                  setRadioSelect(row?.original?.id);
+                  setRadioSelect(rowId);
                 }}
               />
             ) : null}

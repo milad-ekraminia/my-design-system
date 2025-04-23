@@ -28,7 +28,9 @@ const Table = <T,>({
   selectedRows = [],
   hasPagination = true,
   handleContextMenu,
+  idKey,
 }: ITableProps<T>) => {
+  console.log("🚀 ~ isLoading:", isLoading);
   const [currentPage, setCurrentPage] = useState(1);
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const totalPages = 10;
@@ -79,6 +81,21 @@ const Table = <T,>({
     >
       {headerChildren}
       <div ref={tableContainerRef} className={`table-container`}>
+        {isLoading && (
+          <div
+            className="loading-overlay"
+            style={{
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              transform: "translate(-50%,-50%) ",
+              zIndex: "100",
+            }}
+          >
+            {renderLoading?.()}
+          </div>
+        )}
+
         <table className="table-x">
           <TableHeader
             headerGroups={table.getHeaderGroups()}
@@ -93,19 +110,15 @@ const Table = <T,>({
             style={{
               maxHeight: maxHeight,
               height: `${rowVirtualizer.getTotalSize()}px`,
+              minHeight: isLoading ? "400px" : '',
             }}
           >
-            {isLoading && (
+            {data?.length === 0 ? (
               <tr>
-                <td colSpan={columns.length} className="loading-row">
-                  {renderLoading?.()}
-                </td>
+                <td colSpan={columns.length}>{renderNotExist()}</td>
               </tr>
-            )}
-            {(data?.length || 0) > 0 || (!isLoading && renderNotExist())}
-
-            {rowVirtualizer.getVirtualItems().length > 0 &&
-              data?.length > 0 &&
+            ) : (
+              !isLoading &&
               rowVirtualizer.getVirtualItems().map((virtualRow) => {
                 const row = rows[virtualRow.index];
 
@@ -127,10 +140,12 @@ const Table = <T,>({
                       setRadioSelect={setRadioSelect}
                       selectedItem={selectedItem}
                       handleContextMenu={handleContextMenu}
+                      idKey={idKey}
                     />
                   </React.Fragment>
                 );
-              })}
+              })
+            )}
           </tbody>
         </table>
       </div>

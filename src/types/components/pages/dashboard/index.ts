@@ -5,12 +5,12 @@ export interface TabComponentsTypes {
 }
 
 export interface TooltipInfoType {
-  areaName: string;
-  outageRate: number;
-  activeOutage: number;
-  notificationCount: number;
-  unplannedOutage: number;
-  plannedOutage: number;
+  city: string;
+  totalOutages: number;
+  plannedOutages: number;
+  unplannedOutages: number;
+  activeOutages: number;
+  totalNotifications: number;
 }
 
 export interface OverviewTooltipDataType {

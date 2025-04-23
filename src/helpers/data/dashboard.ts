@@ -232,57 +232,6 @@ export const notificationCountColumns = [
   { header: "SCADA", accessorKey: "SCADA" },
 ];
 
-export const overViewMapMockData = [
-  {
-    areaName: "Şanlıurfa",
-    outageRate: 1200,
-    activeOutage: 35,
-    notificationCount: 20,
-    unplannedOutage: 26,
-    plannedOutage: 34,
-  },
-  {
-    areaName: "Diyarbakır",
-    outageRate: 700,
-    activeOutage: 18,
-    notificationCount: 12,
-    unplannedOutage: 34,
-    plannedOutage: 50,
-  },
-  {
-    areaName: "Mardin",
-    outageRate: 120,
-    activeOutage: 12,
-    notificationCount: 26,
-    unplannedOutage: 38,
-    plannedOutage: 8,
-  },
-  {
-    areaName: "Batman",
-    outageRate: 1200,
-    activeOutage: 8,
-    notificationCount: 20,
-    unplannedOutage: 10,
-    plannedOutage: 4,
-  },
-  {
-    areaName: "Siirt",
-    outageRate: 1600,
-    activeOutage: 17,
-    notificationCount: 37,
-    unplannedOutage: 39,
-    plannedOutage: 45,
-  },
-  {
-    areaName: "Şırnak",
-    outageRate: 30,
-    activeOutage: 20,
-    notificationCount: 42,
-    unplannedOutage: 12,
-    plannedOutage: 14,
-  },
-];
-
 export const sanliurfaOutageMapMockData = {
   akcakale: { value: 5 },
   birecik: { value: 0 },

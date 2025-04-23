@@ -1,5 +1,6 @@
 import { fetchActiveNotificationCount, fetchActivePlannedOutage, fetchActiveUnplannedOutage, fetchEnergizedOutage } from "@/services/dashboard/cards";
 import { fetchCountByHourWithCity, fetchNotificationSourceRate } from "@/services/dashboard/notificationSourceRate";
+import { fetchNumberOfOutagesCityAndDistrict } from "@/services/dashboard/numberOfOutagesCityAndDistrict";
 import { fetchPlannedAndUnplannedOutageRate } from "@/services/dashboard/plannedAndUnplannedOutageRate";
 import { CardParams } from "@/types/services/cards";
 import { useQueries, useQuery } from "@tanstack/react-query";
@@ -90,6 +91,14 @@ export const usePlannedAndUnplannedOutageRate = (params: CardParams) => {
   return useQuery({
     queryKey: ["PlannedAndUnplannedOutageRate", params], // cache will vary by param
     queryFn: () => fetchPlannedAndUnplannedOutageRate(params),
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useNumberOfOutagesCityAndDistrict = (params: CardParams) => {
+  return useQuery({
+    queryKey: ["PlannedAndUnplannedOutageRate", params], // cache will vary by param
+    queryFn: () => fetchNumberOfOutagesCityAndDistrict(params),
     staleTime: 1000 * 15, // 15 seconds
   });
 };

@@ -93,18 +93,6 @@ export const dashboardCards: MockCardProps[] = [
   },
 ];
 
-export const dashboardSubscriptionData = {
-  time: 30,
-  subCount: 260,
-  totalCount: 2500,
-};
-
-export const dashboardOutageRateData = {
-  planned: 22,
-  unPlanned: 78,
-  time: 30,
-};
-
 export const dashboardNotificationsRateData = {
   tesisatlı: 1500,
   tesisatsız: 420,

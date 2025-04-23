@@ -20,3 +20,8 @@ export function calculateChange(current: number, previous: number): ChangeResult
         isIncrease: change > 0,
     };
 }
+
+export function calculatePortion(value: number, total: number): number {
+    if (total === 0) return 0;
+    return parseFloat(((value / total) * 100).toFixed(2));
+}

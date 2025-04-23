@@ -1,17 +1,10 @@
 import { getData } from "@/lib/api-method/api-method-functions";
+import { CardParams } from "@/types/services/cards";
 
-interface OutageParams {
-  dataParams: {
-    referenceDate?: string;
-    id: number;
-  };
-}
-export async function fetchPlannedAndUnplannedOutageRate({
-  dataParams,
-}: OutageParams) {
+export async function fetchPlannedAndUnplannedOutageRate({ referenceDate, dateType }: CardParams) {
   return await getData({
-    endPoint: `2/planned-and-unplanned-outage-rate`,
+    endPoint: `${dateType}/planned-and-unplanned-outage-rate`,
     type: "get",
-    dataParams,
+    dataParams: { referenceDate },
   });
 }

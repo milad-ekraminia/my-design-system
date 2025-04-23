@@ -1,22 +1,39 @@
 import PieChart from "@/components/ui/charts/pie-chart";
+import { Loader } from "@/components/ui/loader/loader";
+import { calculateChange, calculatePortion } from "@/helpers/calculateChange";
+import { getClassNames } from "@/helpers/get-class-names";
+import { usePlannedAndUnplannedOutageRate } from "@/hooks/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 
-interface OutageRateCardProps {
-  planned: number;
-  unPlanned: number;
-  time: number;
-}
-
-const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
-  const series = [20, 200];
+const OutageRateCard = () => {
   const labels = ["Planlı", "Plansız"];
-  const percentegates = [22, 78];
   const context = useTabContext();
   const cardText = [
     "Dün Aynı Zamanda",
     "Geçen Ay Aynı Zamanda",
     "Geçen Yıl Aynı Zamanda",
   ];
+
+  const response = usePlannedAndUnplannedOutageRate({
+    referenceDate: context?.activeDate,
+    dateType: context?.activePeriod ?? 2,
+  });
+
+  if (response?.isLoading) {
+    return <Loader />;
+  }
+
+  const formatChange = (current: number, previous: number) =>
+    calculateChange(Number(current), Number(previous))?.percentageChange;
+
+  const formatChangeIsIncrease = (current: number, previous: number) =>
+    calculateChange(Number(current), Number(previous))?.isIncrease;
+
+  const outageData = response?.data || {};
+
+  const plannedOutagePercent = calculatePortion(Number(outageData?.plannedOutageCount), Number(outageData?.totalOutage));
+  const unplannedOutagePercent = calculatePortion(Number(outageData?.unplannedOutageCount), Number(outageData?.totalOutage));
+
   return (
     <div className="outage-rate-card">
       <div className="content">
@@ -25,59 +42,39 @@ const OutageRateCard = ({ data }: { data: OutageRateCardProps }) => {
         </div>
         <div className="extra-info">
           <ul className="subs-container">
-            <li className="subs-info">
-              <div className="legends">
-                <div>
-                  <span
-                    className="legend-point"
-                    style={{
-                      backgroundColor: "#2E90FA",
-                    }}
-                  ></span>
-                  <span className="legend-label">{labels[0]}</span>
+            {["plannedOutageCount", "unplannedOutageCount"].map((key, index) => (
+              <li key={key} className="subs-info">
+                <div className="legends">
+                  <div>
+                    <span
+                      className="legend-point"
+                      style={{
+                        backgroundColor: index === 0 ? "#2E90FA" : "#B2DDFF",
+                      }}
+                    ></span>
+                    <span className="legend-label">{labels[index]}</span>
+                  </div>
+                  <p className="stat">{outageData[key]}</p>
                 </div>
-                <p className="stat">{series[0]}</p>
-              </div>
-              <div className="info">
-                <p>
-                  {" "}
-                  {context && context?.activePeriod
-                    ? cardText[context?.activePeriod - 1]
-                    : "Dün Aynı Zamanda"}{" "}
-                  8
-                </p>
-                <span className="percent">{data.planned}%</span>
-              </div>
-            </li>
-            <li className="subs-info">
-              <div className="legends">
-                <div>
-                  <span
-                    className="legend-point"
-                    style={{
-                      backgroundColor: "#B2DDFF",
-                    }}
-                  ></span>
-                  <span className="legend-label">{labels[1]}</span>
+                <div className="info">
+                  <p>
+                    {context && context?.activePeriod
+                      ? cardText[context?.activePeriod - 1]
+                      : "Dün Aynı Zamanda"}{" "}
+                    {outageData[`previous${key.charAt(0).toUpperCase() + key.slice(1)}`]}
+                  </p>
+                  <span className={getClassNames("percent", [[formatChangeIsIncrease(outageData[key], outageData[`previous${key.charAt(0).toUpperCase() + key.slice(1)}`]), "inc"], [!formatChangeIsIncrease(outageData[key], outageData[`previous${key.charAt(0).toUpperCase() + key.slice(1)}`]), "dec"]])}>{formatChange(outageData[key], outageData[`previous${key.charAt(0).toUpperCase() + key.slice(1)}`])}%</span>
                 </div>
-                <p className="stat">{series[1]}</p>
-              </div>
-              <div className="info">
-                <p>
-                  {" "}
-                  {context && context?.activePeriod
-                    ? cardText[context?.activePeriod - 1]
-                    : "Dün Aynı Zamanda"}{" "}
-                  90
-                </p>
-                <span className="percent">{data.unPlanned}%</span>
-              </div>
-            </li>
-          </ul>
+              </li>
+            ))}          </ul>
         </div>
       </div>
       <div className="chart">
-        <PieChart series={percentegates} labels={labels} height={169} />
+        <PieChart
+          series={[plannedOutagePercent, unplannedOutagePercent]}
+          labels={labels}
+          height={169}
+        />
       </div>
     </div>
   );

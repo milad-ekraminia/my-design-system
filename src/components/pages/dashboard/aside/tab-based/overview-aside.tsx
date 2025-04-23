@@ -3,75 +3,68 @@ import DonutChart from "@/components/ui/charts/donut-chart";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import Toggle from "@/components/ui/input/toggle-button/Toggle";
 import { Loader } from "@/components/ui/loader/loader";
-import { districts } from "@/helpers/data/dashboard";
+import { districts, type District } from "@/helpers/data/dashboard";
 import { useAsideChartApi } from "@/hooks/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import { useEffect, useState } from "react";
 import SideChartContainer from "../side-chart-container";
 
+interface OutageData {
+  il: string;
+  outageByHour?: { hour: number; outageCount: number }[];
+}
+
 const OverviewAside = () => {
   const [isNotification, setIsNotification] = useState<boolean>(false);
-
-  const [donutChartSeries, setDonutChartSeries] = useState<number[]>([])
-
-  const areaChartTitle = isNotification
-    ? "Bildirim Kaynak Sistem Sayısı"
-    : "Kesinti Kaynak Sistem Oranı";
-
-  const legendTitle = isNotification ? "Bildirim Sayısı" : "Kesinti Sayısı";
-  const data = [
-    22, 50, 30, 10, 50, 44, 10, 20, 30, 44, 70, 25, 44, 55, 57, 56, 61, 58, 63,
-    60, 66, 12, 42, 62, 50,
-  ];
-  const categories = [
-    "0",
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6",
-    "7",
-    "8",
-    "9",
-    "10",
-    "11",
-    "12",
-    "13",
-    "14",
-    "15",
-    "16",
-    "17",
-    "18",
-    "19",
-    "20",
-    "21",
-    "22",
-    "23",
-    "24",
-  ];
+  const [donutChartSeries, setDonutChartSeries] = useState<number[]>([]);
+  const [outageByHour, setOutageByHour] = useState<number[]>([]);
+  const [outageByHourCount, setOutageByHourCount] = useState<number[]>([]);
+  const [selectedCity, setSelectedCity] = useState<number>(1);
 
   const context = useTabContext();
+
   const response = useAsideChartApi({
     referenceDate: context?.activeDate,
     dateType: context?.activePeriod ?? 2,
   });
 
-  useEffect(() => {
-    if (response?.getNotificationSourceRateResponse?.data) {
-      const data = response?.getNotificationSourceRateResponse?.data
-      if (isNotification) {
-        setDonutChartSeries([Number(data?.crmNotificationCount) || 0, Number(data?.ososNotificationCount) || 0, Number(data?.scadaNotificationCount) || 0])
-      } else {
-        setDonutChartSeries([Number(data?.crmOutageCount) || 0, Number(data?.ososOutageCount) || 0, Number(data?.scadaOutageCount) || 0])
-      }
+  const getDonutData = () => {
+    const data = response?.getNotificationSourceRate?.data;
+    if (!data) return;
+
+    const series = isNotification
+      ? [data.crmNotificationCount, data.ososNotificationCount, data.scadaNotificationCount]
+      : [data.crmOutageCount, data.ososOutageCount, data.scadaOutageCount];
+
+    setDonutChartSeries(series.map((val: unknown) => Number(val) || 0));
+  };
+
+  const getHourlyOutageData = () => {
+    const data: OutageData[] | undefined = response?.getCountByHourWithCity?.data;
+    if (!data) return;
+
+    const selectedDistrict: District | undefined = districts.find(d => d.id === selectedCity);
+    const cityData = data.find(d => d.il === selectedDistrict?.displayName);
+
+    if (cityData?.outageByHour) {
+      setOutageByHour(cityData.outageByHour.map(d => d.hour));
+      setOutageByHourCount(cityData.outageByHour.map(d => d.outageCount));
+    } else {
+      setOutageByHour([...Array(25).keys()]);
+      setOutageByHourCount(Array(25).fill(0));
     }
-  }, [response?.getNotificationSourceRateResponse?.data, isNotification])
+  };
+
+  useEffect(getDonutData, [response?.getNotificationSourceRate?.data, isNotification]);
+  useEffect(getHourlyOutageData, [response?.getCountByHourWithCity?.data, selectedCity]);
+
+  const donutTitle = isNotification ? "Bildirim Kaynak Sistem Sayısı" : "Kesinti Kaynak Sistem Oranı";
+  const legendTitle = isNotification ? "Bildirim Sayısı" : "Kesinti Sayısı";
 
   return (
     <>
       <SideChartContainer
-        title={areaChartTitle}
+        title={donutTitle}
         options={
           <Toggle
             hasColorChange={false}
@@ -80,28 +73,38 @@ const OverviewAside = () => {
           />
         }
       >
-        {
-          response?.getNotificationSourceRateResponse?.isLoading ? <Loader /> :
-            <DonutChart
-              series={donutChartSeries}
-              stats={donutChartSeries}
-              title={legendTitle}
-            />
-        }
-
+        {response?.getNotificationSourceRate?.isLoading ? (
+          <Loader />
+        ) : (
+          <DonutChart
+            series={donutChartSeries}
+            stats={donutChartSeries}
+            title={legendTitle}
+          />
+        )}
       </SideChartContainer>
-      <div className="dashboard-aside__line"></div>
+
+      <div className="dashboard-aside__line" />
+
       <SideChartContainer
         title="Saatlere Göre Kesinti Sayısı"
         options={
           <SelectInput
-            selected={2}
+            selected={selectedCity}
             options={districts}
+            setValue={setSelectedCity}
             placeholder="Diyarbakır"
           />
         }
       >
-        <AreaChart data={data} categories={categories} curveType={"smooth"} />
+        {response?.getCountByHourWithCity?.isLoading ? (
+          <Loader />
+        ) : (
+          <AreaChart
+            data={outageByHourCount}
+            categories={outageByHour}
+            curveType="smooth"
+          />)}
       </SideChartContainer>
     </>
   );

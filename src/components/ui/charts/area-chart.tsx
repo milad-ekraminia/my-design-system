@@ -2,7 +2,7 @@ import { ApexOptions } from "apexcharts";
 import Chart from "react-apexcharts";
 interface AreaChartProps {
   data: number[];
-  categories: string[];
+  categories: string[] | number[];
   curveType?:
     | "straight"
     | "smooth"

@@ -1,5 +1,5 @@
 import { fetchActiveNotificationCount, fetchActivePlannedOutage, fetchActiveUnplannedOutage, fetchEnergizedOutage } from "@/services/dashboard/cards";
-import { fetchNotificationSourceRate } from "@/services/dashboard/notificationSourceRate";
+import { fetchCountByHourWithCity, fetchNotificationSourceRate } from "@/services/dashboard/notificationSourceRate";
 import { CardParams } from "@/types/services/cards";
 import { useQueries, useQuery } from "@tanstack/react-query";
 
@@ -68,19 +68,19 @@ export const useAsideChartApi = (params: CardParams) => {
         queryFn: () => fetchNotificationSourceRate(params),
         retry: false,
       },
-      // {
-      //   queryKey: ["get-device-model-lookup", ids],
-      //   queryFn: () => getDeviceModelLookupApi({ ids }),
-      //   retry: false,
-      //   enabled: !!ids?.length,
-      // },
+      {
+        queryKey: ["CountByHourWithCity"],
+        queryFn: fetchCountByHourWithCity,
+        retry: false,
+      },
     ],
   });
 
-  const [getNotificationSourceRateResponse] = results;
+  const [getNotificationSourceRate, getCountByHourWithCity] = results;
 
   return {
-    getNotificationSourceRateResponse
+    getNotificationSourceRate,
+    getCountByHourWithCity
   }
 
 };

@@ -8,3 +8,10 @@ export async function fetchNotificationSourceRate({ referenceDate, dateType }: C
     dataParams: { referenceDate },
   });
 }
+
+export async function fetchCountByHourWithCity() {
+  return await getData({
+    endPoint: `count-by-hour-with-city`,
+    type: "get",
+  });
+}

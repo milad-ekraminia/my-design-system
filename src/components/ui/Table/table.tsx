@@ -129,7 +129,7 @@ const defaultColumn: Partial<ColumnDef<T>> = {
               minHeight: isLoading ? "400px" : "",
             }}
           >
-            {data?.length === 0 ? (
+            {!isLoading && data?.length === 0 ? (
               <tr>
                 <td colSpan={columns.length}>{renderNotExist()}</td>
               </tr>

@@ -4,7 +4,8 @@ import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useDeleteOutage } from "./outage";
 import { useToast } from "@/providers/toast-provider";
-import { queryClient } from "@/lib/react-query";
+// import { queryClient } from "@/lib/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 
 interface DrawerValues {
   title: string;
@@ -22,7 +23,7 @@ interface ModalValues {
 export const useOutageActions = () => {
   const dispatch = useDispatch();
   const { showToast } = useToast();
-
+  const queryClient = useQueryClient();
   // State variables
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [tableDrawer, setTableDrawer] = useState(false);

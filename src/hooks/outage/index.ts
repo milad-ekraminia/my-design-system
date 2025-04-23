@@ -1,5 +1,7 @@
+import { fetchActivePlannedOutage, fetchActiveUnplannedOutage, fetchEnergizedOutage } from "@/services/outages/cards";
 import { fetchOutageGrid } from "@/services/outages/outageGrid";
 import { PostOutagesCancellation } from "@/services/outages/outagesCancellation";
+import { CardParams } from "@/types/services/cards";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export const useOutages = () => {
@@ -19,4 +21,49 @@ export const useDeleteOutage = () => {
       queryClient.invalidateQueries({ queryKey: ["outages"] });
     },
   });
+};
+
+
+export const useActiveUnplannedOutage = (params: CardParams) => {
+  return useQuery({
+    queryKey: ["ActiveUnplannedOutage", params], // cache will vary by param
+    queryFn: () => fetchActiveUnplannedOutage(params),
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useFetchActivePlannedOutage = (params: CardParams) => {
+  return useQuery({
+    queryKey: ["ActivePlannedOutage", params], // cache will vary by param
+    queryFn: () => fetchActivePlannedOutage(params),
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useFetchEnergizedOutage = (params: CardParams) => {
+  return useQuery({
+    queryKey: ["EnergizedOutage", params], // cache will vary by param
+    queryFn: () => fetchEnergizedOutage(params),
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useOutageCards = (params: CardParams) => {
+  return {
+    activeUnplannedOutage: {
+      data: useActiveUnplannedOutage(params).data,
+      isLoading: useActiveUnplannedOutage(params).isLoading,
+      error: useActiveUnplannedOutage(params).error,
+    },
+    activePlannedOutage: {
+      data: useFetchActivePlannedOutage(params).data,
+      isLoading: useFetchActivePlannedOutage(params).isLoading,
+      error: useFetchActivePlannedOutage(params).error,
+    },
+    energizedOutage: {
+      data: useFetchEnergizedOutage(params).data,
+      isLoading: useFetchEnergizedOutage(params).isLoading,
+      error: useFetchEnergizedOutage(params).error,
+    }
+  };
 };

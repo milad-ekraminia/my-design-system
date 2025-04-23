@@ -1,6 +1,7 @@
 import DateInput from "@/components/ui/input/date-input/date-input";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
+import { dateFormater } from "../format-data";
 const defaultDropdownOptions = [
   {
     displayName: "İçerir",
@@ -116,6 +117,11 @@ export const notificationColumns = (handleRowClick: (rowData: number) => void) =
   {
     header: "Oluşturulma Tarihi",
     accessorKey: "createdAt",
+    cell: (info) => {
+      const raw = info.getValue(); // whatever type startTime is
+      if (!raw) return "-";
+      return dateFormater(raw);
+    },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <DateInput
@@ -256,6 +262,11 @@ export const notificationColumns = (handleRowClick: (rowData: number) => void) =
   {
     header: "Kayıt Tarihi",
     accessorKey: "recordedAt",
+    cell: (info) => {
+      const raw = info.getValue(); // whatever type startTime is
+      if (!raw) return "-";
+      return dateFormater(raw);
+    },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <DateInput

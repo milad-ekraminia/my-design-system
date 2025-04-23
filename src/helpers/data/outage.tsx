@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { getTodayDate } from "../get-today-date";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
+import { dateFormater } from "../format-data";
 
 const todayDate = getTodayDate();
 export const outageData = [
@@ -469,6 +470,11 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
     accessorKey: "startTime", // (Datepicker)
     flex: "unset",
     size: 250,
+    cell: (info) => {
+      const raw = info.getValue(); // whatever type startTime is
+      if (!raw) return "-";
+      return dateFormater(raw);
+    },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <DateInput
@@ -483,6 +489,11 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
     accessorKey: "endTime", // (Datepicker)
     flex: "unset",
     size: 250,
+    cell: (info) => {
+      const raw = info.getValue(); // whatever type startTime is
+      if (!raw) return "-";
+      return dateFormater(raw);
+    },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <DateInput
@@ -492,22 +503,7 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
       </div>
     ),
   },
-  // todo unkown
-  // {
-  //   header: "Kesinti Süresi (S)",
-  //   accessorKey: "OutageDurationSeconds", // (Input)
-  //   flex: "unset",
-  //   size: 150,
-  //   sortType: "numeric",
-  //   filterComponent: (onFilterChange: (value: string | number) => void) => (
-  //     <div className="table-header-filter-content">
-  //       <Input
-  //         placeholder="Değeri Gir"
-  //         onChange={(e) => onFilterChange(e.target.value)}
-  //       />
-  //     </div>
-  //   ),
-  // },
+
   {
     header: "Kesinti Süresi (S)",
     accessorKey: "OutageDurationSeconds", // Use `id` instead of `accessorKey` for computed columns
@@ -522,6 +518,8 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
       const diffInMinutes = Math.floor(
         (end.getTime() - start.getTime()) / 60000
       );
+      if (diffInMinutes < 0) return "-";
+
       const hours = Math.floor(diffInMinutes / 60);
       const minutes = diffInMinutes % 60;
 
@@ -813,22 +811,22 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
     ),
   },
   // todo fix
-{
-  header: "Kullanıcı Adı",
-  id: "customUserName", // use `id` instead of `accessorKey`
-  size: 150,
-  cell: ({ row }) => {
-    return "System"; // or whatever logic you want here
+  {
+    header: "Kullanıcı Adı",
+    id: "customUserName", // use `id` instead of `accessorKey`
+    size: 150,
+    cell: ({ row }) => {
+      return "System"; // or whatever logic you want here
+    },
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <Input
+          placeholder="Değeri Gir"
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
   },
-  filterComponent: (onFilterChange: (value: string | number) => void) => (
-    <div className="table-header-filter-content">
-      <Input
-        placeholder="Değeri Gir"
-        onChange={(e) => onFilterChange(e.target.value)}
-      />
-    </div>
-  ),
-},
 
   // todo unkown
   {

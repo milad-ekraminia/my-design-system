@@ -1,4 +1,4 @@
-import { getData } from "@/lib/api-method/api-method-functions";
+import {  getFormDataPost } from "@/lib/api-method/api-method-functions";
 
 interface OutageParams {
   list: number[];
@@ -6,10 +6,9 @@ interface OutageParams {
   status: number;
 }
 export async function PostOutagesCancellation({list, description, status}: OutageParams) {
-  return await getData({
+  return await getFormDataPost({
     endPoint: `outages-cancellation?description=${description}&status=${status}`,
     type: "post",
-    dataParams : {list},
-    isHeaderJson: true,
+    formData: [...list],
   });
 }

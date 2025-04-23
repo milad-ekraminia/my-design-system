@@ -101,7 +101,6 @@ const CancelNotification = ({
       [key]: value,
     }));
   };
-  console.log("formValues", formValues);
   const renderContent = () => {
     if (cancelationStep == 0 || modalValues?.type != "cancel-notif") {
       if (selectedRows?.length == 1) {

@@ -103,7 +103,7 @@ const OutageTable = () => {
   };
 
   const selectAllRows = () => {
-    setSelectedRows(outageData.map((row) => row.id));
+    setSelectedRows(outageData.map((row) => row.outageID));
   };
 
   const deselectAllRows = () => {

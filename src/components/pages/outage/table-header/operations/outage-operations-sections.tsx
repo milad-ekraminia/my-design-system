@@ -36,7 +36,10 @@ interface OperationsSectionProps {
   setIsDrawerOpen: (value: boolean) => void;
   setTableDrawer: (value: boolean) => void;
   handleCloseModal: () => void;
-  handleConfirm: (params?: {
+  handleConfirm: ({
+    chosenRows,
+    formValues,
+  }: {
     chosenRows: number[];
     formValues: { reason: number; description: string };
   }) => void;
@@ -75,7 +78,7 @@ const OutageOperationSections = ({
         title={modalValues.title}
         description={modalValues.description}
         onConfirm={() => {
-          handleConfirm({ formValues, chosenRows });
+          handleConfirm({chosenRows, formValues});
         }}
         onCancel={handleCancel}
         submitButtonText={"Onayla"}

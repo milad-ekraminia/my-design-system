@@ -1,8 +1,10 @@
 // useOutageActions.ts
-import {  useState } from "react";
+import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useDeleteOutage } from "./outage";
+import { useToast } from "@/providers/toast-provider";
+import { queryClient } from "@/lib/react-query";
 
 interface DrawerValues {
   title: string;
@@ -19,6 +21,7 @@ interface ModalValues {
 
 export const useOutageActions = () => {
   const dispatch = useDispatch();
+  const { showToast } = useToast();
 
   // State variables
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -59,18 +62,7 @@ export const useOutageActions = () => {
     setModalValues({ title: "", description: "", type: "", text: null });
   };
   const deleteOutageMutation = useDeleteOutage();
-  // useEffect(() => {
-  //   if (onSubmitRef && formValues?.reason > 0) {
-  //     console.log("hello");
-  //     onSubmitRef.current = () => {
-  //       deleteOutageMutation.mutate({
-  //         list: chosenRows, // or selectedRows depending on your step
-  //         status: formValues.reason,
-  //         description: formValues.description,
-  //       });
-  //     };
-  //   }
-  // }, [formValues]);
+
   const handleConfirm = ({
     chosenRows,
     formValues,
@@ -81,13 +73,27 @@ export const useOutageActions = () => {
     if (cancelationStep === 0 && modalValues.type === "cancel-notif") {
       setCancelationStep(1);
     } else {
-      deleteOutageMutation.mutate({
-        list: chosenRows, // or selectedRows depending on your step
-        status: formValues.reason,
-        description: formValues.description,
-      });
-      setCancelationStep(0);
-      setIsModalOpen(false);
+      deleteOutageMutation.mutate(
+        {
+          list: chosenRows,
+          status: formValues.reason,
+          description: formValues.description,
+        },
+        {
+          onSuccess: () => {
+            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+            queryClient.invalidateQueries({ queryKey: ["OutageGrid"] });
+            if (modalValues.type === "cancel-notif") {
+              setCancelationStep(0);
+              setIsModalOpen(false);
+            }
+          },
+        }
+      );
+      if (modalValues.type !== "cancel-notif") {
+        setCancelationStep(0);
+        setIsModalOpen(false);
+      }
     }
   };
 

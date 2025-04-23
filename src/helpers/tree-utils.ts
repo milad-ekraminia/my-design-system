@@ -2,10 +2,10 @@ import { TreeLinkDatum } from "react-d3-tree";
 
 export const transformTreeData = (data: any) => {
   const map = new Map(
-    data.map((item: any) => [item.id, { ...item, children: [] }])
+    data?.map((item: any) => [item.id, { ...item, children: [] }])
   );
 
-  data.forEach((item: any) => {
+  data?.forEach((item: any) => {
     if (item.parentId) {
       const parent: any = map.get(item.parentId);
       if (parent) {
@@ -15,7 +15,7 @@ export const transformTreeData = (data: any) => {
   });
 
   const result = Array.from(map.values()).filter(
-    (item: any) => !data.some((child: any) => child.id === item.parentId)
+    (item: any) => !data?.some((child: any) => child.id === item.parentId)
   );
   return result;
 };

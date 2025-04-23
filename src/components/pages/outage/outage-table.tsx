@@ -141,7 +141,7 @@ const OutageTable = () => {
         onBlur={handleClose}
       >
         <Table
-          data={data?.items ?? []}
+          data={data?.data?.items ?? []}
           columns={effectiveColumns}
           renderLoading={() => <Loader />}
           maxHeight="400px"
@@ -160,7 +160,7 @@ const OutageTable = () => {
           selectedRows={selectedRows}
           handleContextMenu={handleContextMenu}
           idKey="outageID"
-          totalPagesProp={data?.totalCount / pageSize}
+          totalPagesProp={data?.totalPages}
           pageChangeHanlder={handlePageChange}
           setCurrentPage={setPage}
           currentPage={page}

@@ -20,7 +20,7 @@ const SimulationTreeChart = ({
   modalSizeHanlder,
   treeData,
 }: TreeChartProps) => {
-  const [data, setData] = useState(treeData);
+  const [data, setData] = useState(treeData ?? []);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate] = useState({ x: 696, y: 200 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
@@ -115,11 +115,11 @@ const SimulationTreeChart = ({
         </div>
       </div>
 
-      {data.length > 0 ? (
+      {data?.length > 0 ? (
         <Tree
           zoom={1}
           zoomable={true}
-          data={transformTreeData(data) as any}
+          data={data && (transformTreeData(data) as any)}
           translate={translate}
           nodeSize={nodeSize}
           renderCustomNodeElement={(rd3tProps) =>

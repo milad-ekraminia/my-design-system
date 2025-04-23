@@ -2,9 +2,7 @@ import Table from "@/components/ui/Table/table";
 import NotificationTableHeader from "./table-header/notification-table-header";
 import { useRef, useState } from "react";
 import "./notification.scss";
-import {
-  notificationColumns as notificationColumnsConfig,
-} from "@/helpers/data/notification";
+import { notificationColumns as notificationColumnsConfig } from "@/helpers/data/notification";
 import NotificationOperationsContent from "./table-header/operations/notification-operations-content";
 import NotificationOperationsSections from "./table-header/operations/notification-operations-sections";
 import { openDrawer } from "@/store/app/drawer-slice";
@@ -45,8 +43,8 @@ const NotificationTable = () => {
   const handleRowClick = (rowData: number) => {
     dispatch(openDrawer({ title: "TBC524", type: "notification" }));
   };
-    const [page, setPage] = useState<number>(0);
-    const pageSize = 10;
+  const [page, setPage] = useState<number>(0);
+  const pageSize = 10;
   const { data, isLoading } = useNotifcation(page, pageSize);
   const notificationColumns = notificationColumnsConfig(handleRowClick);
   const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
@@ -118,7 +116,7 @@ const NotificationTable = () => {
   };
 
   const selectAllRows = () => {
-    setSelectedRows(data?.items.map((row) => row.notificationID));
+    setSelectedRows(data?.data?.items.map((row) => row.notificationID));
   };
 
   const deselectAllRows = () => {
@@ -140,7 +138,7 @@ const NotificationTable = () => {
         onBlur={handleClose}
       >
         <Table
-          data={data?.items ?? []}
+          data={data?.data?.items ?? []}
           columns={effectiveColumns}
           isLoading={isLoading}
           renderLoading={() => <Loader />}
@@ -159,9 +157,7 @@ const NotificationTable = () => {
           selectedRows={selectedRows}
           handleContextMenu={handleContextMenu}
           idKey="notificationID"
-          totalPagesProp={
-            data?.totalCount ? Math.ceil(data?.totalCount / pageSize) : 1
-          }
+          totalPagesProp={data?.totalPages}
           setCurrentPage={setPage}
           currentPage={page}
           pageChangeHanlder={handlePageChange}

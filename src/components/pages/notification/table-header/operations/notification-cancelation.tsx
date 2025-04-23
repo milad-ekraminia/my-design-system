@@ -24,24 +24,22 @@ const NotificationCancelation = ({
   selectedRows,
   cancelationStep,
   handleCancel,
-  formValues,
   setFormValues,
   chosenRows,
   setChosenRows,
 }: NotificationCancelationProps) => {
   const dispatch = useDispatch();
   const { data } = useNotifcation();
-  const cancellationData = data?.items?.filter((item) =>
+  const cancellationData = data?.data?.items?.filter((item) =>
     selectedRows.includes(item?.notificationID)
   );
 
-    useEffect(() => {
-      if (cancellationData){
-
-        setChosenRows([...cancellationData.map((row) => row?.notificationID)]);
-      }
-    }, []);
-  const handleRowClick = (rowData: number) => {
+  useEffect(() => {
+    if (cancellationData) {
+      setChosenRows([...cancellationData.map((row) => row?.notificationID)]);
+    }
+  }, []);
+  const handleRowClick = () => {
     dispatch(openDrawer({ title: "TBC524", type: "notification" }));
   };
   const notificationColumns = notificationColumnsConfig(handleRowClick);

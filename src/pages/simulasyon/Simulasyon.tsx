@@ -47,7 +47,7 @@ const Simulation = () => {
           />
           <Button onClick={handleSearch}>Ara</Button>
         </div>
-        {treeData?.length > 0 && (
+        {String(gisId).length > 0 && (
           <div className="simulation__tree">
             <SimulationTreeChart title="" treeData={treeData} />
           </div>

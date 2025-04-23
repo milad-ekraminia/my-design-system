@@ -20,7 +20,7 @@ const TreeChart = ({
   modalSizeHanlder,
   selectedRows,
 }: TreeChartProps) => {
-  const [data, setData] = useState([]);
+  const [data, setData] = useState<any>([]);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate] = useState({ x: 696, y: 200 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
@@ -43,7 +43,7 @@ const TreeChart = ({
 
   async function getTree() {
     try {
-      const selectedRowData = outages?.data?.items.find((item: any) =>
+      const selectedRowData = outages?.data?.data?.items.find((item: any) =>
         selectedRows?.includes(item.outageID)
       );
       if (
@@ -55,7 +55,9 @@ const TreeChart = ({
           ompId: selectedRowData?.networkElementId,
           requestReason: 1,
         });
-        setData(res);
+        const transformedData = transformTreeData(res);
+        console.log(transformedData);
+        setData(transformedData);
       }
     } catch (error: any) {
       console.log("Fetch error:", error.response);
@@ -68,6 +70,22 @@ const TreeChart = ({
     }
   }, [selectedRows]);
 
+  const getParentNode = async () => {
+    const parentId = data[0].parentId;
+    try {
+      const res = await fetchTreeNodes({
+        ompId: Number(parentId),
+        requestReason: 0,
+      });
+
+      const transformedData = transformTreeData(res);
+      console.log(transformedData);
+      setData(transformedData);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
     <div className="tree" ref={containerRef}>
       <div className="tree__header">
@@ -76,10 +94,7 @@ const TreeChart = ({
           <Button
             variant="secondary"
             leftIcon={<CircledArrowTopSvg />}
-            onClick={() => {
-              setInitialDepth(0);
-              setDataKey((prev) => (prev === "false" ? "true" : "false"));
-            }}
+            onClick={getParentNode}
           >
             <span>Bir Üste Çık</span>
           </Button>
@@ -104,8 +119,7 @@ const TreeChart = ({
         <Tree
           zoom={1}
           zoomable={true}
-          key={dataKey}
-          data={transformTreeData(data) as any}
+          data={data as any}
           translate={translate}
           nodeSize={nodeSize}
           renderCustomNodeElement={(rd3tProps) =>
@@ -118,8 +132,6 @@ const TreeChart = ({
           orientation={orientation}
           pathFunc={"diagonal"}
           pathClassFunc={getDynamicPathClass}
-          initialDepth={dataKey === "false" ? initialDepth : 0}
-          dataKey={dataKey}
         />
       ) : (
         <div className="tree__message"> Veri bulunamadı.</div>

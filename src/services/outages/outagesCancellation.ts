@@ -1,13 +1,15 @@
 import { getData } from "@/lib/api-method/api-method-functions";
 
 interface OutageParams {
-  description?: string;
+  list: number[];
+  description: string;
   status: number;
 }
-export async function PostOutagesCancellation(dataParams: OutageParams) {
+export async function PostOutagesCancellation({list, description, status}: OutageParams) {
   return await getData({
-    endPoint: `OutagesCancellation`,
+    endPoint: `outages-cancellation?description=${description}&status=${status}`,
     type: "post",
-    dataParams: { ...dataParams },
+    dataParams : {list},
+    isHeaderJson: true,
   });
 }

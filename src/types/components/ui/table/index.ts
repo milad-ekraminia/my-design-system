@@ -32,5 +32,6 @@ export interface ITableProps<T> {
     rowId?: number
   ) => void;
   idKey?: string;
+  totalPagesProp?:number;
 }
 export type ExpandedState = true | Record<string, boolean>;

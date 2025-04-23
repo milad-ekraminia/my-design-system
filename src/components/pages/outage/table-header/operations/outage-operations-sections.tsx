@@ -11,6 +11,7 @@ import {
   outageOperationColumns,
   outageOperationData,
 } from "@/helpers/data/outage";
+import { useState } from "react";
 
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -35,7 +36,10 @@ interface OperationsSectionProps {
   setIsDrawerOpen: (value: boolean) => void;
   setTableDrawer: (value: boolean) => void;
   handleCloseModal: () => void;
-  handleConfirm: () => void;
+  handleConfirm: (params?: {
+    chosenRows: number[];
+    formValues: { reason: number; description: string };
+  }) => void;
   handleCancel: () => void;
   modalSizeHanlder: () => void;
   closeDrawer: () => void;
@@ -58,7 +62,11 @@ const OutageOperationSections = ({
   modalSizeHanlder,
   closeDrawer,
 }: OperationsSectionProps) => {
-  console.log("first", modalValues);
+  const [formValues, setFormValues] = useState({
+    reason: -1,
+    description: "",
+  });
+  const [chosenRows, setChosenRows] = useState<number[]>([]);
   return (
     <>
       <NotificationModal
@@ -66,18 +74,24 @@ const OutageOperationSections = ({
         onClose={handleCloseModal}
         title={modalValues.title}
         description={modalValues.description}
-        onConfirm={handleConfirm}
+        onConfirm={() => {
+          handleConfirm({ formValues, chosenRows });
+        }}
         onCancel={handleCancel}
         submitButtonText={"Onayla"}
         cancelButtonText="Vazgeç"
         footerType="confirmationNotif"
-        modalSize='md'
+        modalSize="md"
       >
         <CancelNotification
           selectedRows={selectedRows}
           modalValues={modalValues}
           cancelationStep={cancelationStep}
           handleCloseModal={handleCloseModal}
+          formValues={formValues}
+          setFormValues={setFormValues}
+          chosenRows={chosenRows}
+          setChosenRows={setChosenRows}
         />
       </NotificationModal>
 

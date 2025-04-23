@@ -29,11 +29,12 @@ const Table = <T,>({
   hasPagination = true,
   handleContextMenu,
   idKey,
+  totalPagesProp,
 }: ITableProps<T>) => {
   console.log("🚀 ~ isLoading:", isLoading);
   const [currentPage, setCurrentPage] = useState(1);
   const [expanded, setExpanded] = useState<ExpandedState>({});
-  const totalPages = 10;
+  const totalPages =totalPagesProp?? 10;
 
   const table = useReactTable<T>({
     data: data,
@@ -110,7 +111,7 @@ const Table = <T,>({
             style={{
               maxHeight: maxHeight,
               height: `${rowVirtualizer.getTotalSize()}px`,
-              minHeight: isLoading ? "400px" : '',
+              minHeight: isLoading ? "400px" : "",
             }}
           >
             {data?.length === 0 ? (

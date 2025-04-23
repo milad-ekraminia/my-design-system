@@ -31,12 +31,15 @@ const NotificationCancelation = ({
 }: NotificationCancelationProps) => {
   const dispatch = useDispatch();
   const { data } = useNotifcation();
-  const cancellationData = data?.items.filter((item) =>
-    selectedRows.includes(item.notificationID)
+  const cancellationData = data?.items?.filter((item) =>
+    selectedRows.includes(item?.notificationID)
   );
 
     useEffect(() => {
-      setChosenRows([...cancellationData.map((row) => row?.notificationID)]);
+      if (cancellationData){
+
+        setChosenRows([...cancellationData.map((row) => row?.notificationID)]);
+      }
     }, []);
   const handleRowClick = (rowData: number) => {
     dispatch(openDrawer({ title: "TBC524", type: "notification" }));

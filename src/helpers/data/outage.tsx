@@ -471,8 +471,16 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
     flex: "unset",
     size: 250,
     cell: (info) => {
-      const raw = info.getValue(); // whatever type startTime is
+      const raw = info.getValue(); // your ISO date string
+
+      // no value?
       if (!raw) return "-";
+
+      // pull out the year and bail if < 2000
+      const year = Number(raw.slice(0, 4));
+      if (year < 2000) return "-";
+
+      // otherwise format as normal
       return dateFormater(raw);
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
@@ -490,8 +498,16 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
     flex: "unset",
     size: 250,
     cell: (info) => {
-      const raw = info.getValue(); // whatever type startTime is
+      const raw = info.getValue(); // your ISO date string
+
+      // no value?
       if (!raw) return "-";
+
+      // pull out the year and bail if < 2000
+      const year = Number(raw.slice(0, 4));
+      if (year < 2000) return "-";
+
+      // otherwise format as normal
       return dateFormater(raw);
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (

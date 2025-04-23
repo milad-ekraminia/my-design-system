@@ -159,7 +159,9 @@ const NotificationTable = () => {
           selectedRows={selectedRows}
           handleContextMenu={handleContextMenu}
           idKey="notificationID"
-          totalPagesProp={data?.totalCount ? data?.totalCount / pageSize : 1}
+          totalPagesProp={
+            data?.totalCount ? Math.ceil(data?.totalCount / pageSize) : 1
+          }
           setCurrentPage={setPage}
           currentPage={page}
           pageChangeHanlder={handlePageChange}

@@ -97,7 +97,7 @@ export const usePlannedAndUnplannedOutageRate = (params: CardParams) => {
 
 export const useNumberOfOutagesCityAndDistrict = (params: CardParams) => {
   return useQuery({
-    queryKey: ["PlannedAndUnplannedOutageRate", params], // cache will vary by param
+    queryKey: ["NumberOfOutagesCityAndDistrict", params], // cache will vary by param
     queryFn: () => fetchNumberOfOutagesCityAndDistrict(params),
     staleTime: 1000 * 15, // 15 seconds
   });

@@ -29,6 +29,8 @@ const OutageRateCard = () => {
   const formatChangeIsIncrease = (current: number, previous: number) =>
     calculateChange(Number(current), Number(previous))?.isIncrease;
 
+  console.log("response OutageRateCard : ", response?.data)
+
   const outageData = response?.data || {};
 
   const plannedOutagePercent = calculatePortion(Number(outageData?.plannedOutageCount), Number(outageData?.totalOutage));

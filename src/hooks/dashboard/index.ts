@@ -1,6 +1,7 @@
 import { fetchActiveNotificationCount, fetchActivePlannedOutage, fetchActiveUnplannedOutage, fetchEnergizedOutage } from "@/services/dashboard/cards";
+import { fetchNotificationSourceRate } from "@/services/dashboard/notificationSourceRate";
 import { CardParams } from "@/types/services/cards";
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 
 export const useActiveUnplannedOutage = (params: CardParams) => {
   return useQuery({
@@ -57,4 +58,29 @@ export const useDashboardCards = (params: CardParams) => {
       error: useEnergizedOutage(params).error,
     }
   };
+};
+
+export const useAsideChartApi = (params: CardParams) => {
+  const results = useQueries({
+    queries: [
+      {
+        queryKey: ["NotificationSourceRate", params],
+        queryFn: () => fetchNotificationSourceRate(params),
+        retry: false,
+      },
+      // {
+      //   queryKey: ["get-device-model-lookup", ids],
+      //   queryFn: () => getDeviceModelLookupApi({ ids }),
+      //   retry: false,
+      //   enabled: !!ids?.length,
+      // },
+    ],
+  });
+
+  const [getNotificationSourceRateResponse] = results;
+
+  return {
+    getNotificationSourceRateResponse
+  }
+
 };

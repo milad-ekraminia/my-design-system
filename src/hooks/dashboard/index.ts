@@ -1,6 +1,9 @@
 import { fetchActiveNotificationCount, fetchActivePlannedOutage, fetchActiveUnplannedOutage, fetchEnergizedOutage } from "@/services/dashboard/cards";
+import { fetchCountByHourWithCity, fetchNotificationSourceRate } from "@/services/dashboard/notificationSourceRate";
+import { fetchNumberOfOutagesCityAndDistrict } from "@/services/dashboard/numberOfOutagesCityAndDistrict";
+import { fetchPlannedAndUnplannedOutageRate } from "@/services/dashboard/plannedAndUnplannedOutageRate";
 import { CardParams } from "@/types/services/cards";
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 
 export const useActiveUnplannedOutage = (params: CardParams) => {
   return useQuery({
@@ -57,4 +60,45 @@ export const useDashboardCards = (params: CardParams) => {
       error: useEnergizedOutage(params).error,
     }
   };
+};
+
+export const useAsideChartApi = (params: CardParams) => {
+  const results = useQueries({
+    queries: [
+      {
+        queryKey: ["NotificationSourceRate", params],
+        queryFn: () => fetchNotificationSourceRate(params),
+        retry: false,
+      },
+      {
+        queryKey: ["CountByHourWithCity"],
+        queryFn: fetchCountByHourWithCity,
+        retry: false,
+      },
+    ],
+  });
+
+  const [getNotificationSourceRate, getCountByHourWithCity] = results;
+
+  return {
+    getNotificationSourceRate,
+    getCountByHourWithCity
+  }
+
+};
+
+export const usePlannedAndUnplannedOutageRate = (params: CardParams) => {
+  return useQuery({
+    queryKey: ["PlannedAndUnplannedOutageRate", params], // cache will vary by param
+    queryFn: () => fetchPlannedAndUnplannedOutageRate(params),
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useNumberOfOutagesCityAndDistrict = (params: CardParams) => {
+  return useQuery({
+    queryKey: ["NumberOfOutagesCityAndDistrict", params], // cache will vary by param
+    queryFn: () => fetchNumberOfOutagesCityAndDistrict(params),
+    staleTime: 1000 * 15, // 15 seconds
+  });
 };

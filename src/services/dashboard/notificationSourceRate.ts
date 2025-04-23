@@ -1,17 +1,17 @@
 import { getData } from "@/lib/api-method/api-method-functions";
+import { CardParams } from "@/types/services/cards";
 
-interface OutageParams {
-  dataParams: {
-    referenceDate?: string;
-    id: number;
-  };
-}
-export async function fetchNotificationSourceRate({
-  dataParams,
-}: OutageParams) {
+export async function fetchNotificationSourceRate({ referenceDate, dateType }: CardParams) {
   return await getData({
-    endPoint: `2/notification-source-rate`,
+    endPoint: `${dateType}/notification-source-rate`,
     type: "get",
-    dataParams,
+    dataParams: { referenceDate },
+  });
+}
+
+export async function fetchCountByHourWithCity() {
+  return await getData({
+    endPoint: `count-by-hour-with-city`,
+    type: "get",
   });
 }

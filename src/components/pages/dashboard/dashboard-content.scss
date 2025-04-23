@@ -215,12 +215,12 @@
               }
             }
             .percent {
-              @include text-style(
-                text-success-primary-600,
-                text-sm,
-                500,
-                text-sm
-              );
+              &-inc {
+              @include text-style(text-success-primary-600, text-sm, 500, text-sm);
+              }
+              &-dec {
+                @include text-style(text-error-primary-600, text-sm, 500, text-sm);
+              }
             }
           }
         }

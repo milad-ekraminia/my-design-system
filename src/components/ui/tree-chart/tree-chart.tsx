@@ -5,11 +5,11 @@ import { Button } from "../button/button";
 import FullScreenSvg from "@/assets/icons/full-screen-svg";
 import RotateSvg from "@/assets/icons/rotate-svg";
 import CircledArrowTopSvg from "@/assets/icons/circled-arrow-top-svg";
-import { orgChart } from "@/helpers/data/tree-map";
 import { getDynamicPathClass, transformTreeData } from "@/helpers/tree-utils";
 import { renderOutageNode, renderSimulationNode } from "./node";
 
 interface TreeChartProps {
+  data: any;
   title: string;
   modalSizeHanlder?: () => void;
   type?: "outage" | "simulation";
@@ -18,6 +18,7 @@ const TreeChart = ({
   title,
   modalSizeHanlder,
   type = "outage",
+  data,
 }: TreeChartProps) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate] = useState({ x: 696, y: 200 });
@@ -75,7 +76,7 @@ const TreeChart = ({
         zoom={1}
         zoomable={true}
         key={dataKey}
-        data={transformTreeData(orgChart) as any}
+        data={transformTreeData(data) as any}
         translate={translate}
         nodeSize={nodeSize}
         renderCustomNodeElement={(rd3tProps) =>

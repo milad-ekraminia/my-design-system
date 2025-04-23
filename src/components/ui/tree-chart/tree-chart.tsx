@@ -7,7 +7,7 @@ import RotateSvg from "@/assets/icons/rotate-svg";
 import CircledArrowTopSvg from "@/assets/icons/circled-arrow-top-svg";
 import { orgChart } from "@/helpers/data/tree-map";
 import { getDynamicPathClass, transformTreeData } from "@/helpers/tree-utils";
-import { renderOutageNode, renderSimulationNode } from "./Node";
+import { renderOutageNode, renderSimulationNode } from "./node";
 
 interface TreeChartProps {
   title: string;

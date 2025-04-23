@@ -45,7 +45,9 @@ const NotificationTable = () => {
   const handleRowClick = (rowData: number) => {
     dispatch(openDrawer({ title: "TBC524", type: "notification" }));
   };
-  const { data, isLoading } = useNotifcation()
+    const [page, setPage] = useState<number>(0);
+    const pageSize = 10;
+  const { data, isLoading } = useNotifcation(page, pageSize);
   const notificationColumns = notificationColumnsConfig(handleRowClick);
   const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
     notificationColumns.map((col) => col.accessorKey)
@@ -122,7 +124,9 @@ const NotificationTable = () => {
   const deselectAllRows = () => {
     setSelectedRows([]);
   };
-
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+  };
   return (
     <>
       <div
@@ -155,6 +159,10 @@ const NotificationTable = () => {
           selectedRows={selectedRows}
           handleContextMenu={handleContextMenu}
           idKey="notificationID"
+          totalPagesProp={data?.totalCount ? data?.totalCount / pageSize : 1}
+          setCurrentPage={setPage}
+          currentPage={page}
+          pageChangeHanlder={handlePageChange}
         />
         {contextMenu && (
           <div

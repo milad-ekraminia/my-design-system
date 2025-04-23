@@ -1,13 +1,18 @@
-import { fetchActivePlannedOutage, fetchActiveUnplannedOutage, fetchEnergizedOutage } from "@/services/outages/cards";
+import {
+  fetchActivePlannedOutage,
+  fetchActiveUnplannedOutage,
+  fetchEnergizedOutage,
+} from "@/services/outages/cards";
 import { fetchOutageGrid } from "@/services/outages/outageGrid";
 import { PostOutagesCancellation } from "@/services/outages/outagesCancellation";
 import { CardParams } from "@/types/services/cards";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-export const useOutages = () => {
+export const useOutages = (page: number = 0, pageSize = 10) => {
   return useQuery({
-    queryKey: ["OutageGrid"],
-    queryFn: () => fetchOutageGrid(),
+    queryKey: ["outages", page, pageSize],
+
+    queryFn: () => fetchOutageGrid({ page: page + 1, pageSize }),
     staleTime: 1000 * 60 * 5,
   });
 };
@@ -22,7 +27,6 @@ export const useDeleteOutage = () => {
     },
   });
 };
-
 
 export const useActiveUnplannedOutage = (params: CardParams) => {
   return useQuery({
@@ -64,6 +68,6 @@ export const useOutageCards = (params: CardParams) => {
       data: useFetchEnergizedOutage(params).data,
       isLoading: useFetchEnergizedOutage(params).isLoading,
       error: useFetchEnergizedOutage(params).error,
-    }
+    },
   };
 };

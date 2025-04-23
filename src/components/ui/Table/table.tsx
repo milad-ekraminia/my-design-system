@@ -30,25 +30,26 @@ const Table = <T,>({
   handleContextMenu,
   idKey,
   totalPagesProp,
+  pageChangeHanlder,
+  setCurrentPage,
+  currentPage,
 }: ITableProps<T>) => {
-  console.log("🚀 ~ isLoading:", isLoading);
-  const [currentPage, setCurrentPage] = useState(1);
   const [expanded, setExpanded] = useState<ExpandedState>({});
-  const totalPages =totalPagesProp?? 10;
-const defaultColumn: Partial<ColumnDef<T>> = {
-  cell: (info) => {
-    const v = info.getValue();
-    // treat null/undefined/empty-string/empty-object as “no data”
-    if (
-      v == null ||
-      (typeof v === "string" && v === "") ||
-      (typeof v === "object" && !Array.isArray(v))
-    ) {
-      return "-";
-    }
-    return v as React.ReactNode;
-  },
-};
+  const totalPages = totalPagesProp ?? 10;
+  const defaultColumn: Partial<ColumnDef<T>> = {
+    cell: (info) => {
+      const v = info.getValue();
+      // treat null/undefined/empty-string/empty-object as “no data”
+      if (
+        v == null ||
+        (typeof v === "string" && v === "") ||
+        (typeof v === "object" && !Array.isArray(v))
+      ) {
+        return "-";
+      }
+      return v as React.ReactNode;
+    },
+  };
   const table = useReactTable<T>({
     data: data,
     columns: columns as ColumnDef<T>[],
@@ -85,9 +86,20 @@ const defaultColumn: Partial<ColumnDef<T>> = {
     ),
     []
   );
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
+    const actualCurrentPage = currentPage ?? 0;
+    // 2) default `setCurrentPage` to a no-op function
+    const actualSetCurrentPage = setCurrentPage ?? (() => {});
+
+    // …
+    const handlePageChange = (page: number) => {
+      // use your defaulted values
+      actualSetCurrentPage(page);
+      if (pageChangeHanlder) {
+        pageChangeHanlder(page);
+        tableContainerRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+
 
   return (
     <div
@@ -167,7 +179,7 @@ const defaultColumn: Partial<ColumnDef<T>> = {
       </div>
       {hasPagination ? (
         <Pagination
-          currentPage={currentPage}
+          currentPage={actualCurrentPage}
           totalPages={totalPages}
           onPageChange={handlePageChange}
           hasCount={true}

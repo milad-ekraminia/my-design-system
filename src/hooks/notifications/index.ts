@@ -47,10 +47,10 @@ export const useNotificationCards = (params: CardParams) => {
       error: useFetchOutagesAssignedNotificationCount().error,
     }
   };
-};export const useNotifcation = () => {
+};export const useNotifcation = (page: number = 0, pageSize = 10) => {
   return useQuery({
-    queryKey: ["NotificationGrid"],
-    queryFn: () => fetchNotificationGrid(),
+    queryKey: ["NotificationGrid", page, pageSize],
+    queryFn: () => fetchNotificationGrid({ page: page + 1, pageSize }),
     staleTime: 1000 * 60 * 5,
   });
 };

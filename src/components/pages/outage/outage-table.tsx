@@ -2,10 +2,7 @@ import Table from "@/components/ui/Table/table";
 import OutageTableHeader from "./table-header/outage-table-header";
 import { useRef, useState } from "react";
 import "./outage.scss";
-import {
-  outageColumns as outageColumnsConfig,
-  outageData,
-} from "@/helpers/data/outage";
+import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage";
 import OutageOperationContent from "./table-header/operations/outage-operation-content";
 import OutageOperationSections from "./table-header/operations/outage-operations-sections";
 import { useDispatch } from "react-redux";
@@ -37,17 +34,20 @@ const OutageTable = () => {
   } = useOutageActions();
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
-  console.log("🚀 ~ OutageTable ~ selectedRows:", selectedRows)
   const [contextMenu, setContextMenu] = useState<{
     x: number;
     y: number;
   } | null>(null);
+  const [page, setPage] = useState<number>(0);
+  const pageSize = 10;
 
+  // whenever `page` changes, this refires the query
+  // const { data, isLoading } = useOutages(page, pageSize);
   const handleRowClick = (rowData: number) => {
     dispatch(openDrawer({ title: "TBC524", type: "outage" }));
   };
   const outageColumns = outageColumnsConfig(handleRowClick);
-  const { data, isLoading } = useOutages();
+  const { data, isLoading } = useOutages(page, pageSize);
   const [columnOrder, setColumnOrder] = useState<string[]>(
     outageColumns.map((col) => col.accessorKey)
   );
@@ -125,7 +125,9 @@ const OutageTable = () => {
     }
   };
 
-  console.log("first", selectedRows);
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+  };
   return (
     <>
       <div
@@ -158,7 +160,10 @@ const OutageTable = () => {
           selectedRows={selectedRows}
           handleContextMenu={handleContextMenu}
           idKey="outageID"
-          totalPagesProp={data?.totalPages}
+          totalPagesProp={data?.totalCount / pageSize}
+          pageChangeHanlder={handlePageChange}
+          setCurrentPage={setPage}
+          currentPage={page}
         />
         {contextMenu && (
           <div

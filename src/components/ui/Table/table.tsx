@@ -31,13 +31,29 @@ const Table = <T,>({
   idKey,
   totalPagesProp,
 }: ITableProps<T>) => {
+  console.log("🚀 ~ isLoading:", isLoading);
   const [currentPage, setCurrentPage] = useState(1);
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const totalPages =totalPagesProp?? 10;
-
+const defaultColumn: Partial<ColumnDef<T>> = {
+  cell: (info) => {
+    const v = info.getValue();
+    // treat null/undefined/empty-string/empty-object as “no data”
+    if (
+      v == null ||
+      (typeof v === "string" && v === "") ||
+      (typeof v === "object" && !Array.isArray(v))
+    ) {
+      return "-";
+    }
+    return v as React.ReactNode;
+  },
+};
   const table = useReactTable<T>({
     data: data,
     columns: columns as ColumnDef<T>[],
+    defaultColumn,
+
     getCoreRowModel: getCoreRowModel(),
     getExpandedRowModel: getExpandedRowModel(),
     getSubRows: (row) => row?.children,

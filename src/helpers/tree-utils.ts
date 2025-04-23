@@ -5,11 +5,19 @@ export const transformTreeData = (data: any) => {
     data?.map((item: any) => [item.id, { ...item, children: [] }])
   );
 
+  const visited = new Set();
+
   data?.forEach((item: any) => {
-    if (item.parentId) {
+    if (
+      item.parentId &&
+      item.id !== item.parentId &&
+      !visited.has(`${item.parentId}->${item.id}`)
+    ) {
       const parent: any = map.get(item.parentId);
-      if (parent) {
-        parent.children.push(map.get(item.id));
+      const child = map.get(item.id);
+      if (parent && child) {
+        parent.children.push(child);
+        visited.add(`${item.parentId}->${item.id}`);
       }
     }
   });

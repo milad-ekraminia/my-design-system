@@ -13,7 +13,9 @@ interface TreeNode {
 const Simulation = () => {
   const [gisId, setGisId] = useState<number>();
   const [treeData, setTreeData] = useState<TreeNode | null>(null);
-  const [formMessage, setFormMessage] = useState("");
+  const [formMessage, setFormMessage] = useState(
+    "Lütfen GIS numarasını giriniz."
+  );
 
   const handleSearch = useCallback(async () => {
     try {
@@ -47,11 +49,12 @@ const Simulation = () => {
           />
           <Button onClick={handleSearch}>Ara</Button>
         </div>
-        {String(gisId).length > 0 && (
-          <div className="simulation__tree">
-            <SimulationTreeChart title="" treeData={treeData} />
-          </div>
-        )}
+        {formMessage.length > 0 ||
+          (String(gisId).length > 0 && (
+            <div className="simulation__tree">
+              <SimulationTreeChart title="" treeData={treeData} />
+            </div>
+          ))}
         {formMessage && (
           <div className="simulation__form__message">{formMessage}</div>
         )}

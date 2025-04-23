@@ -21,11 +21,10 @@ const TreeChart = ({
   selectedRows,
 }: TreeChartProps) => {
   const [data, setData] = useState<any>([]);
+  const [renderKey, setRenderKey] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate] = useState({ x: 696, y: 200 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
-  const [initialDepth, setInitialDepth] = useState(100);
-  const [dataKey, setDataKey] = useState("false");
   const outages = useOutages();
   const nodeSize = { x: 260, y: 200 };
   const foreignObjectProps = {
@@ -58,6 +57,7 @@ const TreeChart = ({
         const transformedData = transformTreeData(res);
         console.log(transformedData);
         setData(transformedData);
+        setRenderKey((prev) => prev + 1);
       }
     } catch (error: any) {
       console.log("Fetch error:", error.response);
@@ -68,7 +68,7 @@ const TreeChart = ({
     if (selectedRows && selectedRows?.length > 0) {
       getTree();
     }
-  }, [selectedRows]);
+  }, [selectedRows?.toString()]);
 
   const getParentNode = async () => {
     const parentId = data[0].parentId;
@@ -117,6 +117,7 @@ const TreeChart = ({
 
       {data.length > 0 ? (
         <Tree
+          key={renderKey}
           zoom={1}
           zoomable={true}
           data={data as any}

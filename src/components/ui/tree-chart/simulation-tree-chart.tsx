@@ -21,6 +21,7 @@ const SimulationTreeChart = ({
   treeData,
 }: TreeChartProps) => {
   const [data, setData] = useState(treeData ?? []);
+  const [renderKey, setRenderKey] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate] = useState({ x: 696, y: 200 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
@@ -76,14 +77,22 @@ const SimulationTreeChart = ({
         requestReason: 0,
       });
       console.log(res);
-      setData(res);
+      const transformed = transformTreeData(res);
+      setData(transformed);
+      setRenderKey((prev) => prev + 1);
     } catch (error) {
       console.error(error);
     }
   };
 
   useEffect(() => {
-    setData(treeData);
+    if (treeData) {
+      const transformed = transformTreeData(treeData);
+      setData(transformed);
+      setRenderKey((prev) => prev + 1);
+    } else {
+      setData([]);
+    }
   }, [treeData]);
 
   return (
@@ -117,9 +126,10 @@ const SimulationTreeChart = ({
 
       {data?.length > 0 ? (
         <Tree
+          key={renderKey}
           zoom={1}
           zoomable={true}
-          data={data && (transformTreeData(data) as any)}
+          data={data}
           translate={translate}
           nodeSize={nodeSize}
           renderCustomNodeElement={(rd3tProps) =>

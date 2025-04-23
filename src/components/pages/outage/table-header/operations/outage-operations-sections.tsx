@@ -11,6 +11,7 @@ import {
   outageOperationColumns,
   outageOperationData,
 } from "@/helpers/data/outage";
+import { orgChart } from "@/helpers/data/tree-map";
 
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -59,6 +60,7 @@ const OutageOperationSections = ({
   closeDrawer,
 }: OperationsSectionProps) => {
   console.log("first", modalValues);
+  console.log("selectedRows", selectedRows);
   return (
     <>
       <NotificationModal
@@ -71,7 +73,7 @@ const OutageOperationSections = ({
         submitButtonText={"Onayla"}
         cancelButtonText="Vazgeç"
         footerType="confirmationNotif"
-        modalSize='md'
+        modalSize="md"
       >
         <CancelNotification
           selectedRows={selectedRows}
@@ -133,6 +135,7 @@ const OutageOperationSections = ({
         <TreeChart
           title="Tek Hat Gösterimi"
           modalSizeHanlder={modalSizeHanlder}
+          data={orgChart}
         />
       </Drawer>
     </>

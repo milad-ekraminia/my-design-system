@@ -31,7 +31,7 @@ const Simulation = () => {
     } catch (error: any) {
       console.log("Fetch error:", error);
       setTreeData(null);
-      setFormMessage(error.response.data.error.details ?? "Bir hata oluştu.");
+      setFormMessage("Bu GIS numarasıyla eşleşen bir veri bulunamadı.");
     }
   }, [gisId]);
 

@@ -1,29 +1,57 @@
 import Card from "@/components/ui/cards/card";
 import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
-import { dashboardCards } from "@/helpers/data/dashboard";
+import { calculateChange } from "@/helpers/calculateChange";
+import { getTodayDate } from "@/helpers/get-today-date";
 import { useDashboardCards } from "@/hooks/dashboard";
 
 const DashboardCards = () => {
-  console.log("dashboardCards", dashboardCards);
-
   const response = useDashboardCards({
-    referenceDate: "2024-04-20",
+    referenceDate: getTodayDate("-"),
     dateType: 2,
   });
 
-  console.log("response", response);
+  const cardConfigs = [
+    {
+      key: "activeUnplannedOutage",
+      title: "Devam Eden Plansız Kesinti",
+      current: response?.activeUnplannedOutage?.data?.unplannedOutage,
+      previous: response?.activeUnplannedOutage?.data?.previousUnplannedOutage,
+    },
+    {
+      key: "activePlannedOutage",
+      title: "Devam Eden Planlı Kesinti",
+      current: response?.activePlannedOutage?.data?.plannedOutage,
+      previous: response?.activePlannedOutage?.data?.previousPlannedOutage,
+    },
+    {
+      key: "energizedOutage",
+      title: "Enerjilendirilen Kesinti",
+      current: response?.energizedOutage?.data?.energizedOutage,
+      previous: response?.energizedOutage?.data?.previousEnergizedOutage,
+    },
+    {
+      key: "activeNotificationCount",
+      title: "Aktif Bildirim",
+      current: response?.activeNotificationCount?.data?.activeNotificationCount,
+      previous: response?.activeNotificationCount?.data?.previousNotificationCount,
+    },
+  ];
 
   return (
     <CardsWrapper variant="dashboard">
-      {dashboardCards.map((card) => {
+      {cardConfigs.map(({ key, title, current, previous }) => {
+        if (current == null || previous == null) return null;
+
+        const { percentageChange, isIncrease } = calculateChange(current, previous);
+
         return (
           <Card
-            chartStatus={card.chartStatus}
-            count={card.count}
-            key={card.id}
-            percent={card.percent}
-            title={card.title}
-            periodicCount={card.periodicCount}
+            key={key}
+            title={title}
+            count={current}
+            periodicCount={previous}
+            percent={percentageChange}
+            chartStatus={isIncrease}
           />
         );
       })}

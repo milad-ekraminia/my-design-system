@@ -37,22 +37,22 @@ export const useEnergizedOutage = (params: CardParams) => {
 export const useDashboardCards = (params: CardParams) => {
   return {
     activeNotificationCount: {
-      data: useActiveNotificationCount(params).data?.data,
+      data: useActiveNotificationCount(params).data,
       isLoading: useActiveNotificationCount(params).isLoading,
       error: useActiveNotificationCount(params).error,
     },
     activePlannedOutage: {
-      data: useActivePlannedOutage(params).data?.data,
+      data: useActivePlannedOutage(params).data,
       isLoading: useActivePlannedOutage(params).isLoading,
       error: useActivePlannedOutage(params).error,
     },
     activeUnplannedOutage: {
-      data: useActiveUnplannedOutage(params).data?.data,
+      data: useActiveUnplannedOutage(params).data,
       isLoading: useActiveUnplannedOutage(params).isLoading,
       error: useActiveUnplannedOutage(params).error,
     },
     energizedOutage: {
-      data: useEnergizedOutage(params).data?.data,
+      data: useEnergizedOutage(params).data,
       isLoading: useEnergizedOutage(params).isLoading,
       error: useEnergizedOutage(params).error,
     }

@@ -1,6 +1,18 @@
-.simulasyon {
-  grid-column: span 12;
+.simulation {
   .tree__header-actions {
     margin-right: 0;
+  }
+  &__container {
+    grid-column: span 12;
+    height: auto;
+  }
+  &__form {
+    display: flex;
+    gap: var(--spacing-xl);
+    max-width: 500px;
+    margin-bottom: var(--spacing-xl);
+  }
+  &__tree {
+    height: 90%;
   }
 }

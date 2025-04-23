@@ -86,20 +86,19 @@ const Table = <T,>({
     ),
     []
   );
-    const actualCurrentPage = currentPage ?? 0;
-    // 2) default `setCurrentPage` to a no-op function
-    const actualSetCurrentPage = setCurrentPage ?? (() => {});
+  const actualCurrentPage = currentPage ?? 0;
+  // 2) default `setCurrentPage` to a no-op function
+  const actualSetCurrentPage = setCurrentPage ?? (() => {});
 
-    // …
-    const handlePageChange = (page: number) => {
-      // use your defaulted values
-      actualSetCurrentPage(page);
-      if (pageChangeHanlder) {
-        pageChangeHanlder(page);
-        tableContainerRef.current?.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    };
-
+  // …
+  const handlePageChange = (page: number) => {
+    // use your defaulted values
+    actualSetCurrentPage(page);
+    if (pageChangeHanlder) {
+      pageChangeHanlder(page);
+      tableContainerRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   return (
     <div

@@ -450,22 +450,6 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
     ),
   },
   {
-    header: "CRM Durumu",
-    accessorKey: "status", // (Dropdown)
-    flex: "unset",
-    size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={crmStatusSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
-  },
-  {
     header: "Başlangıç Tarihi",
     accessorKey: "startTime", // (Datepicker)
     flex: "unset",
@@ -1014,8 +998,6 @@ export const drawerFormsSelectOptions = [
     ],
   },
 ];
-
-
 
 export const plannedOutageData = [
   {

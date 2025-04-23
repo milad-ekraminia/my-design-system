@@ -34,17 +34,11 @@ const Card = ({
         <div className="info-container">
           <div className="chart-container">
             <h1 className="count">{count}</h1>
-            {chartStatus ? (
-              <DescendingChartSvg />
-            ) : (
-              <AscendingChartSvg />
-            )}
+            {chartStatus ? <DescendingChartSvg /> : <AscendingChartSvg />}
           </div>
           <div className="info">
             <span
-              className={getClassNames("percentage", [
-                [!chartStatus, "desc"],
-              ])}
+              className={getClassNames("percentage", [[!chartStatus, "desc"]])}
             >
               {chartStatus ? <ArrowUpSvg /> : <ArrowDownSvg />}
               <span>{percent}%</span>

@@ -15,6 +15,7 @@ interface MainLayoutProps {
   title: string;
   hasNotification?: boolean;
   hasRefresh?: boolean;
+  className?: string;
 }
 
 const MainLayout = ({
@@ -22,6 +23,7 @@ const MainLayout = ({
   title,
   hasNotification,
   hasRefresh = false,
+  className,
 }: MainLayoutProps) => {
   const dispatch = useDispatch();
   const {
@@ -35,7 +37,7 @@ const MainLayout = ({
       <div className="layout">
         <Sidebar />
         <div className="layout__content">
-          <main className="layout__main">
+          <main className={`layout__main ${className}`}>
             <PagesHeader
               title={title}
               hasNotification={hasNotification}

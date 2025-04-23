@@ -37,11 +37,11 @@ const SubscribersCountCard = () => {
       <div className="extra-info">
         <div>
           <p>Enerjisiz Abone Sayısı</p>
-          <span>{(response?.data?.affectedByTheOutageCount ?? 0) / 1000}K</span>
+          <span>{response?.data?.affectedByTheOutageCount > 1000 ? `${(response?.data?.affectedByTheOutageCount ?? 0) / 1000}K` : response?.data?.affectedByTheOutageCount}</span>
         </div>
         <div>
           <p>Toplam Abone Sayısı</p>
-          <span>{(response?.data?.totalSubscriberCount ?? 0) / 1000}K</span>
+          <span>{response?.data?.totalSubscriberCount > 1000 ? `${(response?.data?.totalSubscriberCount ?? 0) / 1000}K` : response?.data?.totalSubscriberCount}</span>
         </div>
       </div>
     </div>

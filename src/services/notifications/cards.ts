@@ -1,13 +1,7 @@
 import { getData } from "@/lib/api-method/api-method-functions";
+import { CardParams } from "@/types/services/cards";
 
-interface OutageParams {
-  referenceDate?: string;
-  dateType: string;
-}
-export async function fetchActiveNotificationCount({
-  referenceDate,
-  dateType,
-}: OutageParams) {
+export async function fetchActiveNotificationCount({ referenceDate, dateType }: CardParams) {
   return await getData({
     endPoint: `${dateType}/active-notification-count`,
     type: "get",

@@ -1,7 +1,8 @@
 // useOutageActions.ts
-import { useState } from "react";
+import {  useState } from "react";
 import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
+import { useDeleteOutage } from "./outage";
 
 interface DrawerValues {
   title: string;
@@ -57,11 +58,34 @@ export const useOutageActions = () => {
     setIsModalOpen(false);
     setModalValues({ title: "", description: "", type: "", text: null });
   };
-
-  const handleConfirm = () => {
+  const deleteOutageMutation = useDeleteOutage();
+  // useEffect(() => {
+  //   if (onSubmitRef && formValues?.reason > 0) {
+  //     console.log("hello");
+  //     onSubmitRef.current = () => {
+  //       deleteOutageMutation.mutate({
+  //         list: chosenRows, // or selectedRows depending on your step
+  //         status: formValues.reason,
+  //         description: formValues.description,
+  //       });
+  //     };
+  //   }
+  // }, [formValues]);
+  const handleConfirm = ({
+    chosenRows,
+    formValues,
+  }: {
+    chosenRows: number[];
+    formValues: { reason: number; description: string };
+  }) => {
     if (cancelationStep === 0 && modalValues.type === "cancel-notif") {
       setCancelationStep(1);
     } else {
+      deleteOutageMutation.mutate({
+        list: chosenRows, // or selectedRows depending on your step
+        status: formValues.reason,
+        description: formValues.description,
+      });
       setCancelationStep(0);
       setIsModalOpen(false);
     }
@@ -93,7 +117,7 @@ export const useOutageActions = () => {
                   handleCloseModal();
                 }}
               >
-                { selectedRows?.[0]}
+                {selectedRows?.[0]}
               </button>{" "}
               numaralı kesinti iptal edilecektir. Onaylıyor musunuz?
             </>

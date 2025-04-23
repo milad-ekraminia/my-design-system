@@ -152,12 +152,12 @@ console.log("first", selectedRows);
               setColumnOrder={setColumnOrder}
             />
           }
-          
           selectRowsHandler={selectRowsHandler}
           hasCheckbox
           selectedRows={selectedRows}
           handleContextMenu={handleContextMenu}
           idKey="outageID"
+          totalPagesProp={data?.totalPages}
         />
         {contextMenu && (
           <div

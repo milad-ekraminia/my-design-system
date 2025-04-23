@@ -73,7 +73,6 @@ const TableRowMemo = <T,>({
 
   const isChildRow = row.depth > 0;
   const isStandalone = !hasChildren && !isChildRow;
-  console.log("row?.original", row?.original);
   return (
     <tr
       ref={rowRef}

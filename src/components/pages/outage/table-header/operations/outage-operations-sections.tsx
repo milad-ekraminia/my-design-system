@@ -12,6 +12,7 @@ import {
   outageOperationData,
 } from "@/helpers/data/outage";
 import { orgChart } from "@/helpers/data/tree-map";
+import { useState } from "react";
 
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -36,7 +37,10 @@ interface OperationsSectionProps {
   setIsDrawerOpen: (value: boolean) => void;
   setTableDrawer: (value: boolean) => void;
   handleCloseModal: () => void;
-  handleConfirm: () => void;
+  handleConfirm: (params?: {
+    chosenRows: number[];
+    formValues: { reason: number; description: string };
+  }) => void;
   handleCancel: () => void;
   modalSizeHanlder: () => void;
   closeDrawer: () => void;
@@ -59,8 +63,11 @@ const OutageOperationSections = ({
   modalSizeHanlder,
   closeDrawer,
 }: OperationsSectionProps) => {
-  console.log("first", modalValues);
-  console.log("selectedRows", selectedRows);
+  const [formValues, setFormValues] = useState({
+    reason: -1,
+    description: "",
+  });
+  const [chosenRows, setChosenRows] = useState<number[]>([]);
   return (
     <>
       <NotificationModal
@@ -68,7 +75,9 @@ const OutageOperationSections = ({
         onClose={handleCloseModal}
         title={modalValues.title}
         description={modalValues.description}
-        onConfirm={handleConfirm}
+        onConfirm={() => {
+          handleConfirm({ formValues, chosenRows });
+        }}
         onCancel={handleCancel}
         submitButtonText={"Onayla"}
         cancelButtonText="Vazgeç"
@@ -80,6 +89,10 @@ const OutageOperationSections = ({
           modalValues={modalValues}
           cancelationStep={cancelationStep}
           handleCloseModal={handleCloseModal}
+          formValues={formValues}
+          setFormValues={setFormValues}
+          chosenRows={chosenRows}
+          setChosenRows={setChosenRows}
         />
       </NotificationModal>
 

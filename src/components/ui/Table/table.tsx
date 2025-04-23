@@ -31,10 +31,9 @@ const Table = <T,>({
   idKey,
   totalPagesProp,
 }: ITableProps<T>) => {
-  console.log("🚀 ~ isLoading:", isLoading);
   const [currentPage, setCurrentPage] = useState(1);
   const [expanded, setExpanded] = useState<ExpandedState>({});
-  const totalPages =totalPagesProp?? 10;
+  const totalPages = totalPagesProp ?? 10;
 
   const table = useReactTable<T>({
     data: data,

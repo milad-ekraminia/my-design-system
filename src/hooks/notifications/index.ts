@@ -1,7 +1,9 @@
 import { fetchActiveNotificationCount } from "@/services/dashboard/cards";
 import { fetchCancelNotificationCount, fetchOutagesAssignedNotificationCount } from "@/services/notifications/cards";
+import { PostNotificationCancellation } from "@/services/notifications/notificationCancellation";
+import { fetchNotificationGrid } from "@/services/notifications/notificationGrid";
 import { CardParams } from "@/types/services/cards";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export const useActiveNotificationCount = (params: CardParams) => {
   return useQuery({
@@ -45,4 +47,20 @@ export const useNotificationCards = (params: CardParams) => {
       error: useFetchOutagesAssignedNotificationCount().error,
     }
   };
+};export const useNotifcation = () => {
+  return useQuery({
+    queryKey: ["NotificationGrid"],
+    queryFn: () => fetchNotificationGrid(),
+    staleTime: 1000 * 60 * 5,
+  });
+};
+export const useDeleteNotification = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: PostNotificationCancellation,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["notificattion"] });
+    },
+  });
 };

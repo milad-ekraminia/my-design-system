@@ -4,5 +4,7 @@ export async function fetchNotificationGrid() {
   return await getData({
     endPoint: `notification-grid`,
     type: "get",
+    dataParams: { SkipCount: 1, MaxResultCount: 10 },
   });
 }
+

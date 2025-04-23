@@ -1,14 +1,18 @@
-import { getData } from "@/lib/api-method/api-method-functions";
+import { getFormDataPost } from "@/lib/api-method/api-method-functions";
 
-interface OutageParams {
-  dataParams: {
-    description?: string;
-  };
+interface NotificationCancellationParams {
+  list: number[];
+  description: string;
+  status: number;
 }
-export async function PostNotificationCancellation({ dataParams }: OutageParams) {
-  return await getData({
-    endPoint: `notification-cancellation`,
+export async function PostNotificationCancellation({
+  list,
+  description,
+  status,
+}: NotificationCancellationParams) {
+  return await getFormDataPost({
+    endPoint: `notification-cancellation?description=${description}&status=${status}`,
     type: "post",
-    dataParams,
+    formData: [...list],
   });
 }

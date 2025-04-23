@@ -4,7 +4,6 @@ import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useDeleteOutage } from "./outage";
 import { useToast } from "@/providers/toast-provider";
-// import { queryClient } from "@/lib/react-query";
 import { useQueryClient } from "@tanstack/react-query";
 
 interface DrawerValues {

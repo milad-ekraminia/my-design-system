@@ -4,13 +4,14 @@ import { useRef, useState } from "react";
 import "./notification.scss";
 import {
   notificationColumns as notificationColumnsConfig,
-  notificationData,
 } from "@/helpers/data/notification";
 import NotificationOperationsContent from "./table-header/operations/notification-operations-content";
 import NotificationOperationsSections from "./table-header/operations/notification-operations-sections";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useDispatch } from "react-redux";
 import { useNotificationOperations } from "@/hooks/use-notification-action";
+import { useNotifcation } from "@/hooks/notifications";
+import { Loader } from "@/components/ui/loader/loader";
 
 const NotificationTable = () => {
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
@@ -44,6 +45,7 @@ const NotificationTable = () => {
   const handleRowClick = (rowData: number) => {
     dispatch(openDrawer({ title: "TBC524", type: "notification" }));
   };
+  const { data, isLoading } = useNotifcation()
   const notificationColumns = notificationColumnsConfig(handleRowClick);
   const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
     notificationColumns.map((col) => col.accessorKey)
@@ -99,7 +101,7 @@ const NotificationTable = () => {
 
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
-      if (selectedRows.length === notificationData.length) {
+      if (selectedRows.length === data?.items.length) {
         deselectAllRows();
       } else {
         selectAllRows();
@@ -114,7 +116,7 @@ const NotificationTable = () => {
   };
 
   const selectAllRows = () => {
-    setSelectedRows(notificationData.map((row) => row.id));
+    setSelectedRows(data?.items.map((row) => row.notificationID));
   };
 
   const deselectAllRows = () => {
@@ -134,10 +136,10 @@ const NotificationTable = () => {
         onBlur={handleClose}
       >
         <Table
-          data={notificationData}
+          data={data?.items ?? []}
           columns={effectiveColumns}
-          isLoading={false}
-          renderLoading={() => <div>Loading...</div>}
+          isLoading={isLoading}
+          renderLoading={() => <Loader />}
           maxHeight="400px"
           headerChildren={
             <NotificationTableHeader
@@ -152,6 +154,7 @@ const NotificationTable = () => {
           hasCheckbox
           selectedRows={selectedRows}
           handleContextMenu={handleContextMenu}
+          idKey="notificationID"
         />
         {contextMenu && (
           <div

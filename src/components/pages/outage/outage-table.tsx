@@ -37,6 +37,7 @@ const OutageTable = () => {
   } = useOutageActions();
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
+  console.log("🚀 ~ OutageTable ~ selectedRows:", selectedRows)
   const [contextMenu, setContextMenu] = useState<{
     x: number;
     y: number;
@@ -46,12 +47,13 @@ const OutageTable = () => {
     dispatch(openDrawer({ title: "TBC524", type: "outage" }));
   };
   const outageColumns = outageColumnsConfig(handleRowClick);
+  const { data, isLoading } = useOutages();
   const [columnOrder, setColumnOrder] = useState<string[]>(
     outageColumns.map((col) => col.accessorKey)
   );
 
   const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
-    outageColumns.map((col) => col.accessorKey)
+    outageColumns.map((col) => col?.accessorKey)
   );
 
   const effectiveColumns = columnOrder
@@ -88,7 +90,7 @@ const OutageTable = () => {
 
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
-      if (selectedRows.length === outageData.length) {
+      if (selectedRows.length === data?.items.length) {
         deselectAllRows();
       } else {
         selectAllRows();
@@ -103,7 +105,7 @@ const OutageTable = () => {
   };
 
   const selectAllRows = () => {
-    setSelectedRows(outageData.map((row) => row.outageID));
+    setSelectedRows(data?.items.map((row) => row.outageID));
   };
 
   const deselectAllRows = () => {
@@ -123,8 +125,7 @@ const OutageTable = () => {
     }
   };
 
-  const { data, isLoading  } = useOutages();
-console.log("first", selectedRows);
+  console.log("first", selectedRows);
   return (
     <>
       <div

@@ -1,7 +1,6 @@
 import DateInput from "@/components/ui/input/date-input/date-input";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
-import { TextArea } from "@/components/ui/input/textarea/textarea";
 const defaultDropdownOptions = [
   {
     displayName: "İçerir",
@@ -24,328 +23,13 @@ const defaultDropdownOptions = [
     id: 4,
   },
 ];
-export const notificationData = [
-  {
-    id: 1, // Internal ID if needed
-    Key: "L001", // Label
-    NotificationId: "56525583", // Bildirim ID
-    SourceCode: "SC001", // Kaynak Kodu
-    SubSourceCode: "SUB001", // Alt Kaynak Kodu
-    CrmExternalId: "CRM001", // Crm Dış Id
-    TypeCode: "TC001", // Tip Kodu
-    OutageGuidStatus: "GUID_ACTIVE", // Kesinti Guid Durumu
-    OutageId: "O123456", // Kesinti ID
-    ConnectionStatus: "Connected", // Bağlantı Durumu
-    CreationDateTime: "2024-10-22 13:00", // Oluşturulma Tarihi
-    EndDateTime: "2024-10-22 18:00", // Bitiş Tarihi
-    City: "Şırnak", // Şehir
-    District: "Uludere", // İlçe
-    Neighborhood: "Aktepe", // Mahalle/Semt
-    Street: "Sumbül Sk", // Cadde/Sokak
-    AddressDescription: "123 Sumbül Sk, Uludere, Şırnak", // Adres Tanımı
-    WfmExternalId: "WFM12345", // Wfm Dış Id
-    InstallationId: "5678901234", // Tesisat Id
-    TransformerInstallationNo: "Transformer123", // Trafo Tesisat Numarası (OSOS)
-    CrmDescription: "CRM description", // Crm Tanımı
-    NotificationSubjectCode: "NSC001", // Bildirim Konu Kodu
-    StatusTypeId: "ST01", // Durum Kodu
-    NotificationResolutionCode: "NRC001", // Bildirim Çözüm Kodu
-    Priority: "High", // Öncelik
-    RegistrationDateTime: "2024-10-22 12:45", // Kayıt Tarihi
-    NetworkElementId: "NE001", // Şebeke Unsuru Id
-    ComponentCbsId: "CBS001", // Bileşen CBS Id
-    Coordinates: "39.123,41.456", // Koordinat
-    CrmInfo: "Sample CRM info", // Crm Bilgisi
-    Description: "Sample notification description", // Tanım
-    NotificationGisName: "GIS Name 1", // Bildirim Şebeke Unsuru GIS Adı
-    OutageGisName: "Outage GIS Name 1", // Kesinti Şebeke Unsuru GIS Adı
-    OrganizationalUnitId: "OU001", // Organizasyonel Birim Id
-    DisconnectionStatus: "Disconnected", // Kesintiden Ayrılma Durumu
-    NotificationSource: "Source A", // Bildirimin Kaynağı
-    OmpId: "OMP001", // OMP ID
-  },
-  {
-    id: 2, // Internal ID if needed
-    Key: "L001", // Label
-    NotificationId: "56525583", // Bildirim ID
-    SourceCode: "SC001", // Kaynak Kodu
-    SubSourceCode: "SUB001", // Alt Kaynak Kodu
-    CrmExternalId: "CRM001", // Crm Dış Id
-    TypeCode: "TC001", // Tip Kodu
-    OutageGuidStatus: "GUID_ACTIVE", // Kesinti Guid Durumu
-    OutageId: "O123456", // Kesinti ID
-    ConnectionStatus: "Connected", // Bağlantı Durumu
-    CreationDateTime: "2024-10-22 13:00", // Oluşturulma Tarihi
-    EndDateTime: "2024-10-22 18:00", // Bitiş Tarihi
-    City: "Şırnak", // Şehir
-    District: "Uludere", // İlçe
-    Neighborhood: "Aktepe", // Mahalle/Semt
-    Street: "Sumbül Sk", // Cadde/Sokak
-    AddressDescription: "123 Sumbül Sk, Uludere, Şırnak", // Adres Tanımı
-    WfmExternalId: "WFM12345", // Wfm Dış Id
-    InstallationId: "5678901234", // Tesisat Id
-    TransformerInstallationNo: "Transformer123", // Trafo Tesisat Numarası (OSOS)
-    CrmDescription: "CRM description", // Crm Tanımı
-    NotificationSubjectCode: "NSC001", // Bildirim Konu Kodu
-    StatusTypeId: "ST01", // Durum Kodu
-    NotificationResolutionCode: "NRC001", // Bildirim Çözüm Kodu
-    Priority: "High", // Öncelik
-    RegistrationDateTime: "2024-10-22 12:45", // Kayıt Tarihi
-    NetworkElementId: "NE001", // Şebeke Unsuru Id
-    ComponentCbsId: "CBS001", // Bileşen CBS Id
-    Coordinates: "39.123,41.456", // Koordinat
-    CrmInfo: "Sample CRM info", // Crm Bilgisi
-    Description: "Sample notification description", // Tanım
-    NotificationGisName: "GIS Name 1", // Bildirim Şebeke Unsuru GIS Adı
-    OutageGisName: "Outage GIS Name 1", // Kesinti Şebeke Unsuru GIS Adı
-    OrganizationalUnitId: "OU001", // Organizasyonel Birim Id
-    DisconnectionStatus: "Disconnected", // Kesintiden Ayrılma Durumu
-    NotificationSource: "Source A", // Bildirimin Kaynağı
-    OmpId: "OMP001", // OMP ID
-  },
-  {
-    id: 3, // Internal ID if needed
-    Key: "L001", // Label
-    NotificationId: "56525583", // Bildirim ID
-    SourceCode: "SC001", // Kaynak Kodu
-    SubSourceCode: "SUB001", // Alt Kaynak Kodu
-    CrmExternalId: "CRM001", // Crm Dış Id
-    TypeCode: "TC001", // Tip Kodu
-    OutageGuidStatus: "GUID_ACTIVE", // Kesinti Guid Durumu
-    OutageId: "O123456", // Kesinti ID
-    ConnectionStatus: "Connected", // Bağlantı Durumu
-    CreationDateTime: "2024-10-22 13:00", // Oluşturulma Tarihi
-    EndDateTime: "2024-10-22 18:00", // Bitiş Tarihi
-    City: "Şırnak", // Şehir
-    District: "Uludere", // İlçe
-    Neighborhood: "Aktepe", // Mahalle/Semt
-    Street: "Sumbül Sk", // Cadde/Sokak
-    AddressDescription: "123 Sumbül Sk, Uludere, Şırnak", // Adres Tanımı
-    WfmExternalId: "WFM12345", // Wfm Dış Id
-    InstallationId: "5678901234", // Tesisat Id
-    TransformerInstallationNo: "Transformer123", // Trafo Tesisat Numarası (OSOS)
-    CrmDescription: "CRM description", // Crm Tanımı
-    NotificationSubjectCode: "NSC001", // Bildirim Konu Kodu
-    StatusTypeId: "ST01", // Durum Kodu
-    NotificationResolutionCode: "NRC001", // Bildirim Çözüm Kodu
-    Priority: "High", // Öncelik
-    RegistrationDateTime: "2024-10-22 12:45", // Kayıt Tarihi
-    NetworkElementId: "NE001", // Şebeke Unsuru Id
-    ComponentCbsId: "CBS001", // Bileşen CBS Id
-    Coordinates: "39.123,41.456", // Koordinat
-    CrmInfo: "Sample CRM info", // Crm Bilgisi
-    Description: "Sample notification description", // Tanım
-    NotificationGisName: "GIS Name 1", // Bildirim Şebeke Unsuru GIS Adı
-    OutageGisName: "Outage GIS Name 1", // Kesinti Şebeke Unsuru GIS Adı
-    OrganizationalUnitId: "OU001", // Organizasyonel Birim Id
-    DisconnectionStatus: "Disconnected", // Kesintiden Ayrılma Durumu
-    NotificationSource: "Source A", // Bildirimin Kaynağı
-    OmpId: "OMP001", // OMP ID
-  },
-  {
-    id: 4, // Internal ID if needed
-    Key: "L001", // Label
-    NotificationId: "56525583", // Bildirim ID
-    SourceCode: "SC001", // Kaynak Kodu
-    SubSourceCode: "SUB001", // Alt Kaynak Kodu
-    CrmExternalId: "CRM001", // Crm Dış Id
-    TypeCode: "TC001", // Tip Kodu
-    OutageGuidStatus: "GUID_ACTIVE", // Kesinti Guid Durumu
-    OutageId: "O123456", // Kesinti ID
-    ConnectionStatus: "Connected", // Bağlantı Durumu
-    CreationDateTime: "2024-10-22 13:00", // Oluşturulma Tarihi
-    EndDateTime: "2024-10-22 18:00", // Bitiş Tarihi
-    City: "Şırnak", // Şehir
-    District: "Uludere", // İlçe
-    Neighborhood: "Aktepe", // Mahalle/Semt
-    Street: "Sumbül Sk", // Cadde/Sokak
-    AddressDescription: "123 Sumbül Sk, Uludere, Şırnak", // Adres Tanımı
-    WfmExternalId: "WFM12345", // Wfm Dış Id
-    InstallationId: "5678901234", // Tesisat Id
-    TransformerInstallationNo: "Transformer123", // Trafo Tesisat Numarası (OSOS)
-    CrmDescription: "CRM description", // Crm Tanımı
-    NotificationSubjectCode: "NSC001", // Bildirim Konu Kodu
-    StatusTypeId: "ST01", // Durum Kodu
-    NotificationResolutionCode: "NRC001", // Bildirim Çözüm Kodu
-    Priority: "High", // Öncelik
-    RegistrationDateTime: "2024-10-22 12:45", // Kayıt Tarihi
-    NetworkElementId: "NE001", // Şebeke Unsuru Id
-    ComponentCbsId: "CBS001", // Bileşen CBS Id
-    Coordinates: "39.123,41.456", // Koordinat
-    CrmInfo: "Sample CRM info", // Crm Bilgisi
-    Description: "Sample notification description", // Tanım
-    NotificationGisName: "GIS Name 1", // Bildirim Şebeke Unsuru GIS Adı
-    OutageGisName: "Outage GIS Name 1", // Kesinti Şebeke Unsuru GIS Adı
-    OrganizationalUnitId: "OU001", // Organizasyonel Birim Id
-    DisconnectionStatus: "Disconnected", // Kesintiden Ayrılma Durumu
-    NotificationSource: "Source A", // Bildirimin Kaynağı
-    OmpId: "OMP001", // OMP ID
-  },
-  {
-    id: 5, // Internal ID if needed
-    Key: "L001", // Label
-    NotificationId: "56525583", // Bildirim ID
-    SourceCode: "SC001", // Kaynak Kodu
-    SubSourceCode: "SUB001", // Alt Kaynak Kodu
-    CrmExternalId: "CRM001", // Crm Dış Id
-    TypeCode: "TC001", // Tip Kodu
-    OutageGuidStatus: "GUID_ACTIVE", // Kesinti Guid Durumu
-    OutageId: "O123456", // Kesinti ID
-    ConnectionStatus: "Connected", // Bağlantı Durumu
-    CreationDateTime: "2024-10-22 13:00", // Oluşturulma Tarihi
-    EndDateTime: "2024-10-22 18:00", // Bitiş Tarihi
-    City: "Şırnak", // Şehir
-    District: "Uludere", // İlçe
-    Neighborhood: "Aktepe", // Mahalle/Semt
-    Street: "Sumbül Sk", // Cadde/Sokak
-    AddressDescription: "123 Sumbül Sk, Uludere, Şırnak", // Adres Tanımı
-    WfmExternalId: "WFM12345", // Wfm Dış Id
-    InstallationId: "5678901234", // Tesisat Id
-    TransformerInstallationNo: "Transformer123", // Trafo Tesisat Numarası (OSOS)
-    CrmDescription: "CRM description", // Crm Tanımı
-    NotificationSubjectCode: "NSC001", // Bildirim Konu Kodu
-    StatusTypeId: "ST01", // Durum Kodu
-    NotificationResolutionCode: "NRC001", // Bildirim Çözüm Kodu
-    Priority: "High", // Öncelik
-    RegistrationDateTime: "2024-10-22 12:45", // Kayıt Tarihi
-    NetworkElementId: "NE001", // Şebeke Unsuru Id
-    ComponentCbsId: "CBS001", // Bileşen CBS Id
-    Coordinates: "39.123,41.456", // Koordinat
-    CrmInfo: "Sample CRM info", // Crm Bilgisi
-    Description: "Sample notification description", // Tanım
-    NotificationGisName: "GIS Name 1", // Bildirim Şebeke Unsuru GIS Adı
-    OutageGisName: "Outage GIS Name 1", // Kesinti Şebeke Unsuru GIS Adı
-    OrganizationalUnitId: "OU001", // Organizasyonel Birim Id
-    DisconnectionStatus: "Disconnected", // Kesintiden Ayrılma Durumu
-    NotificationSource: "Source A", // Bildirimin Kaynağı
-    OmpId: "OMP001", // OMP ID
-  },
-  {
-    id: 6, // Internal ID if needed
-    Key: "L001", // Label
-    NotificationId: "56525583", // Bildirim ID
-    SourceCode: "SC001", // Kaynak Kodu
-    SubSourceCode: "SUB001", // Alt Kaynak Kodu
-    CrmExternalId: "CRM001", // Crm Dış Id
-    TypeCode: "TC001", // Tip Kodu
-    OutageGuidStatus: "GUID_ACTIVE", // Kesinti Guid Durumu
-    OutageId: "O123456", // Kesinti ID
-    ConnectionStatus: "Connected", // Bağlantı Durumu
-    CreationDateTime: "2024-10-22 13:00", // Oluşturulma Tarihi
-    EndDateTime: "2024-10-22 18:00", // Bitiş Tarihi
-    City: "Şırnak", // Şehir
-    District: "Uludere", // İlçe
-    Neighborhood: "Aktepe", // Mahalle/Semt
-    Street: "Sumbül Sk", // Cadde/Sokak
-    AddressDescription: "123 Sumbül Sk, Uludere, Şırnak", // Adres Tanımı
-    WfmExternalId: "WFM12345", // Wfm Dış Id
-    InstallationId: "5678901234", // Tesisat Id
-    TransformerInstallationNo: "Transformer123", // Trafo Tesisat Numarası (OSOS)
-    CrmDescription: "CRM description", // Crm Tanımı
-    NotificationSubjectCode: "NSC001", // Bildirim Konu Kodu
-    StatusTypeId: "ST01", // Durum Kodu
-    NotificationResolutionCode: "NRC001", // Bildirim Çözüm Kodu
-    Priority: "High", // Öncelik
-    RegistrationDateTime: "2024-10-22 12:45", // Kayıt Tarihi
-    NetworkElementId: "NE001", // Şebeke Unsuru Id
-    ComponentCbsId: "CBS001", // Bileşen CBS Id
-    Coordinates: "39.123,41.456", // Koordinat
-    CrmInfo: "Sample CRM info", // Crm Bilgisi
-    Description: "Sample notification description", // Tanım
-    NotificationGisName: "GIS Name 1", // Bildirim Şebeke Unsuru GIS Adı
-    OutageGisName: "Outage GIS Name 1", // Kesinti Şebeke Unsuru GIS Adı
-    OrganizationalUnitId: "OU001", // Organizasyonel Birim Id
-    DisconnectionStatus: "Disconnected", // Kesintiden Ayrılma Durumu
-    NotificationSource: "Source A", // Bildirimin Kaynağı
-    OmpId: "OMP001", // OMP ID
-  },
-  {
-    id: 7, // Internal ID if needed
-    Key: "L001", // Label
-    NotificationId: "56525583", // Bildirim ID
-    SourceCode: "SC001", // Kaynak Kodu
-    SubSourceCode: "SUB001", // Alt Kaynak Kodu
-    CrmExternalId: "CRM001", // Crm Dış Id
-    TypeCode: "TC001", // Tip Kodu
-    OutageGuidStatus: "GUID_ACTIVE", // Kesinti Guid Durumu
-    OutageId: "O123456", // Kesinti ID
-    ConnectionStatus: "Connected", // Bağlantı Durumu
-    CreationDateTime: "2024-10-22 13:00", // Oluşturulma Tarihi
-    EndDateTime: "2024-10-22 18:00", // Bitiş Tarihi
-    City: "Şırnak", // Şehir
-    District: "Uludere", // İlçe
-    Neighborhood: "Aktepe", // Mahalle/Semt
-    Street: "Sumbül Sk", // Cadde/Sokak
-    AddressDescription: "123 Sumbül Sk, Uludere, Şırnak", // Adres Tanımı
-    WfmExternalId: "WFM12345", // Wfm Dış Id
-    InstallationId: "5678901234", // Tesisat Id
-    TransformerInstallationNo: "Transformer123", // Trafo Tesisat Numarası (OSOS)
-    CrmDescription: "CRM description", // Crm Tanımı
-    NotificationSubjectCode: "NSC001", // Bildirim Konu Kodu
-    StatusTypeId: "ST01", // Durum Kodu
-    NotificationResolutionCode: "NRC001", // Bildirim Çözüm Kodu
-    Priority: "High", // Öncelik
-    RegistrationDateTime: "2024-10-22 12:45", // Kayıt Tarihi
-    NetworkElementId: "NE001", // Şebeke Unsuru Id
-    ComponentCbsId: "CBS001", // Bileşen CBS Id
-    Coordinates: "39.123,41.456", // Koordinat
-    CrmInfo: "Sample CRM info", // Crm Bilgisi
-    Description: "Sample notification description", // Tanım
-    NotificationGisName: "GIS Name 1", // Bildirim Şebeke Unsuru GIS Adı
-    OutageGisName: "Outage GIS Name 1", // Kesinti Şebeke Unsuru GIS Adı
-    OrganizationalUnitId: "OU001", // Organizasyonel Birim Id
-    DisconnectionStatus: "Disconnected", // Kesintiden Ayrılma Durumu
-    NotificationSource: "Source A", // Bildirimin Kaynağı
-    OmpId: "OMP001", // OMP ID
-  },
-  {
-    id: 8, // Internal ID if needed
-    Key: "L001", // Label
-    NotificationId: "56525583", // Bildirim ID
-    SourceCode: "SC001", // Kaynak Kodu
-    SubSourceCode: "SUB001", // Alt Kaynak Kodu
-    CrmExternalId: "CRM001", // Crm Dış Id
-    TypeCode: "TC001", // Tip Kodu
-    OutageGuidStatus: "GUID_ACTIVE", // Kesinti Guid Durumu
-    OutageId: "O123456", // Kesinti ID
-    ConnectionStatus: "Connected", // Bağlantı Durumu
-    CreationDateTime: "2024-10-22 13:00", // Oluşturulma Tarihi
-    EndDateTime: "2024-10-22 18:00", // Bitiş Tarihi
-    City: "Şırnak", // Şehir
-    District: "Uludere", // İlçe
-    Neighborhood: "Aktepe", // Mahalle/Semt
-    Street: "Sumbül Sk", // Cadde/Sokak
-    AddressDescription: "123 Sumbül Sk, Uludere, Şırnak", // Adres Tanımı
-    WfmExternalId: "WFM12345", // Wfm Dış Id
-    InstallationId: "5678901234", // Tesisat Id
-    TransformerInstallationNo: "Transformer123", // Trafo Tesisat Numarası (OSOS)
-    CrmDescription: "CRM description", // Crm Tanımı
-    NotificationSubjectCode: "NSC001", // Bildirim Konu Kodu
-    StatusTypeId: "ST01", // Durum Kodu
-    NotificationResolutionCode: "NRC001", // Bildirim Çözüm Kodu
-    Priority: "High", // Öncelik
-    RegistrationDateTime: "2024-10-22 12:45", // Kayıt Tarihi
-    NetworkElementId: "NE001", // Şebeke Unsuru Id
-    ComponentCbsId: "CBS001", // Bileşen CBS Id
-    Coordinates: "39.123,41.456", // Koordinat
-    CrmInfo: "Sample CRM info", // Crm Bilgisi
-    Description: "Sample notification description", // Tanım
-    NotificationGisName: "GIS Name 1", // Bildirim Şebeke Unsuru GIS Adı
-    OutageGisName: "Outage GIS Name 1", // Kesinti Şebeke Unsuru GIS Adı
-    OrganizationalUnitId: "OU001", // Organizasyonel Birim Id
-    DisconnectionStatus: "Disconnected", // Kesintiden Ayrılma Durumu
-    NotificationSource: "Source A", // Bildirimin Kaynağı
-    OmpId: "OMP001", // OMP ID
-  },
-];
 
-export const notificationColumns = (
-  handleRowClick: (rowData: number) => void
-) => [
+
+export const notificationColumns = (handleRowClick: (rowData: number) => void) => [
   // 2. Bildirim ID - Dropdown
   {
     header: "Bildirim ID",
-    accessorKey: "NotificationId",
+    accessorKey: "notificationID",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
@@ -374,7 +58,7 @@ export const notificationColumns = (
   // 3. Kaynak Kodu - Dropdown
   {
     header: "Kaynak Kodu",
-    accessorKey: "SourceCode",
+    accessorKey: "sourceName",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
@@ -385,23 +69,11 @@ export const notificationColumns = (
       </div>
     ),
   },
-  // 4. Alt Kaynak Kodu - Input
-  {
-    header: "Alt Kaynak Kodu",
-    accessorKey: "SubSourceCode",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
+
   // 5. Crm Dış Id - Dropdown
   {
     header: "Crm Dış Id",
-    accessorKey: "CrmExternalId",
+    accessorKey: "crmExternalId",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
@@ -412,38 +84,11 @@ export const notificationColumns = (
       </div>
     ),
   },
-  // 6. Tip Kodu - Dropdown
-  {
-    header: "Tip Kodu",
-    accessorKey: "TypeCode",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={defaultDropdownOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-      </div>
-    ),
-  },
-  // 7. Kesinti Guid Durumu - Input
-  {
-    header: "Kesinti Guid Durumu",
-    accessorKey: "OutageGuidStatus",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-    size: 200,
-  },
+
   // 8. Kesinti ID - Dropdown
   {
     header: "Kesinti ID",
-    accessorKey: "OutageId",
+    accessorKey: "outageID",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
@@ -457,7 +102,7 @@ export const notificationColumns = (
   // 9. Bağlantı Durumu - Datepicker
   {
     header: "Bağlantı Durumu",
-    accessorKey: "ConnectionStatus",
+    accessorKey: "outageStatus",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <DateInput
@@ -470,7 +115,7 @@ export const notificationColumns = (
   // 10. Oluşturulma Tarihi - Datepicker
   {
     header: "Oluşturulma Tarihi",
-    accessorKey: "CreationDateTime",
+    accessorKey: "createdAt",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <DateInput
@@ -480,24 +125,11 @@ export const notificationColumns = (
       </div>
     ),
   },
-  // 11. Bitiş Tarihi - Dropdown
-  {
-    header: "Bitiş Tarihi",
-    accessorKey: "EndDateTime",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={defaultDropdownOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-      </div>
-    ),
-  },
+
   // 12. Şehir - Dropdown
   {
     header: "Şehir",
-    accessorKey: "City",
+    accessorKey: "city",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
@@ -511,7 +143,7 @@ export const notificationColumns = (
   // 1. İlçe - Dropdown
   {
     header: "İlçe",
-    accessorKey: "District",
+    accessorKey: "district",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
@@ -525,7 +157,7 @@ export const notificationColumns = (
   // 2. Mahalle/Semt - Input
   {
     header: "Mahalle/Semt",
-    accessorKey: "Neighborhood",
+    accessorKey: "neighborhood",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <Input
@@ -538,7 +170,7 @@ export const notificationColumns = (
   // 3. Cadde/Sokak - Input
   {
     header: "Cadde/Sokak",
-    accessorKey: "Street",
+    accessorKey: "street",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <Input
@@ -548,37 +180,11 @@ export const notificationColumns = (
       </div>
     ),
   },
-  // 4. Adres Tanımı - Input
-  {
-    header: "Adres Tanımı",
-    accessorKey: "AddressDescription",
-    size: 300,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  // 5. Wfm Dış Id - Input
-  {
-    header: "Wfm Dış Id",
-    accessorKey: "WfmExternalId",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
+
   // 6. Tesisat Id - Input
   {
     header: "Tesisat Id",
-    accessorKey: "InstallationId",
+    accessorKey: "facilityId",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <Input
@@ -591,7 +197,7 @@ export const notificationColumns = (
   // 7. Trafo Tesisat Numarası (OSOS) - Input
   {
     header: "Trafo Tesisat Numarası (OSOS)",
-    accessorKey: "TransformerInstallationNo",
+    accessorKey: "transformerFacilityId",
     size: 250,
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
@@ -602,23 +208,11 @@ export const notificationColumns = (
       </div>
     ),
   },
-  // 8. Crm Tanımı - Input
-  {
-    header: "Crm Tanımı",
-    accessorKey: "CrmDescription",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
+
   // 9. Bildirim Konu Kodu - Dropdown
   {
     header: "Bildirim Konu Kodu",
-    accessorKey: "NotificationSubjectCode",
+    accessorKey: "subjectCode",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
@@ -632,7 +226,7 @@ export const notificationColumns = (
   // 10. Durum Kodu - Dropdown
   {
     header: "Durum Kodu",
-    accessorKey: "StatusTypeId",
+    accessorKey: "statusCode",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
@@ -643,24 +237,11 @@ export const notificationColumns = (
       </div>
     ),
   },
-  // 11. Bildirim Çözüm Kodu - Dropdown
-  {
-    header: "Bildirim Çözüm Kodu",
-    accessorKey: "NotificationResolutionCode",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={defaultDropdownOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-      </div>
-    ),
-  },
+
   // 12. Öncelik - Dropdown
   {
     header: "Öncelik",
-    accessorKey: "Priority",
+    accessorKey: "priority",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
@@ -674,7 +255,7 @@ export const notificationColumns = (
   // 13. Kayıt Tarihi - Datepicker
   {
     header: "Kayıt Tarihi",
-    accessorKey: "RegistrationDateTime",
+    accessorKey: "recordedAt",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <DateInput
@@ -687,7 +268,7 @@ export const notificationColumns = (
   // 14. Şebeke Unsuru Id - Input
   {
     header: "Şebeke Unsuru Id",
-    accessorKey: "NetworkElementId",
+    accessorKey: "outageNetworkGisId",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <Input
@@ -700,7 +281,7 @@ export const notificationColumns = (
   // 15. Bileşen CBS Id - Input
   {
     header: "Bileşen CBS Id",
-    accessorKey: "ComponentCbsId",
+    accessorKey: "notificationNetworkGisId",
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <Input
@@ -710,123 +291,9 @@ export const notificationColumns = (
       </div>
     ),
   },
-  // 16. Koordinat - Input
-  {
-    header: "Koordinat",
-    accessorKey: "Coordinates",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  // 17. Crm Bilgisi - Textarea
-  {
-    header: "Crm Bilgisi",
-    accessorKey: "CrmInfo",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <TextArea
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  // 18. Tanım - Input
-  {
-    header: "Tanım",
-    accessorKey: "Description",
-    size: 250,
-
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  // 19. Bildirim Şebeke Unsuru GIS Adı - Input
-  {
-    header: "Bildirim Şebeke Unsuru GIS Adı",
-    accessorKey: "NotificationGisName",
-    size: 300,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  // 20. Kesinti Şebeke Unsuru GIS Adı - Input
-  {
-    header: "Kesinti Şebeke Unsuru GIS Adı",
-    accessorKey: "OutageGisName",
-    size: 300,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  // 21. Organizasyonel Birim Id - Dropdown
-  {
-    header: "Organizasyonel Birim Id",
-    accessorKey: "OrganizationalUnitId",
-    size: 300,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={defaultDropdownOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-      </div>
-    ),
-  },
-  // 22. Kesintiden Ayrılma Durumu - Dropdown
-  {
-    header: "Kesintiden Ayrılma Durumu",
-    accessorKey: "DisconnectionStatus",
-    size: 300,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={defaultDropdownOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-      </div>
-    ),
-  },
-  // 23. Bildirimin Kaynağı - Input
-  {
-    header: "Bildirimin Kaynağı",
-    accessorKey: "NotificationSource",
-    size: 300,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  // 24. OMP ID - Input
   {
     header: "OMP ID",
-    accessorKey: "OmpId",
+    accessorKey: "ompId",
     size: 300,
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">

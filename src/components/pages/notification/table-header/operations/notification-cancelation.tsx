@@ -3,33 +3,48 @@ import { TextArea } from "@/components/ui/input/textarea/textarea";
 import Table from "@/components/ui/Table/table";
 import {
   cancelationReasonsOptions,
-  interuptionsNotificationColumn,
-  interuptionsNotificationData,
-  notificationCancelationColumn,
-  notificationCancelationData,
+  notificationColumns as notificationColumnsConfig,
 } from "@/helpers/data/notification";
+import { useNotifcation } from "@/hooks/notifications";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 interface NotificationCancelationProps {
   selectedRows: number[];
   cancelationStep: number;
   handleCancel: () => void;
+  formValues: { reason: number; description: string };
+  setFormValues: React.Dispatch<
+    React.SetStateAction<{ reason: number; description: string }>
+  >;
+  chosenRows: number[];
+  setChosenRows: React.Dispatch<React.SetStateAction<number[]>>;
 }
 const NotificationCancelation = ({
   selectedRows,
   cancelationStep,
   handleCancel,
+  formValues,
+  setFormValues,
+  chosenRows,
+  setChosenRows,
 }: NotificationCancelationProps) => {
   const dispatch = useDispatch();
+  const { data } = useNotifcation();
+  const cancellationData = data?.items.filter((item) =>
+    selectedRows.includes(item.notificationID)
+  );
 
-  const [chosenRows, setChosenRows] = useState<number[]>([
-    ...notificationCancelationData.map((row) => row.id),
-  ]);
-
+    useEffect(() => {
+      setChosenRows([...cancellationData.map((row) => row?.notificationID)]);
+    }, []);
+  const handleRowClick = (rowData: number) => {
+    dispatch(openDrawer({ title: "TBC524", type: "notification" }));
+  };
+  const notificationColumns = notificationColumnsConfig(handleRowClick);
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
-      if (chosenRows.length === notificationCancelationData.length) {
+      if (chosenRows.length === cancellationData.length) {
         deselectAllRows();
       } else {
         selectAllRows();
@@ -43,14 +58,20 @@ const NotificationCancelation = ({
     }
   };
   const selectAllRows = () => {
-    setChosenRows(notificationCancelationData.map((row) => row.id));
+    setChosenRows(cancellationData.map((row) => row?.notificationID));
   };
   const deselectAllRows = () => {
     setChosenRows([]);
   };
   const handleIdClick = () => {
     dispatch(openDrawer({ title: "TBC524", type: "notification" }));
-    handleCancel()
+    handleCancel();
+  };
+  const handleChange = (key: "reason" | "description", value: string) => {
+    setFormValues((prev) => ({
+      ...prev,
+      [key]: value,
+    }));
   };
   return (
     <div className="notification-cancelation">
@@ -68,29 +89,30 @@ const NotificationCancelation = ({
                 className="notification-cancelation__description-item-id"
                 onClick={handleIdClick}
               >
-                1234
+                {selectedRows[0]}
               </button>{" "}
               nolu bildirimin iptal edilmesi durumunda aşağida belirtilen
               bilgiler değişecektır. Onalıyor musunuz?
             </p>
           )}
-          <Table
+          {/* <Table
             data={interuptionsNotificationData}
             columns={interuptionsNotificationColumn}
             hasPagination={false}
-          />
+          /> */}
           {selectedRows?.length > 1 ? (
             <div className="notification-cancelation__list">
               <span className="notification-cancelation__list-title">
                 Bildirim Listesi
               </span>
               <Table
-                data={notificationCancelationData}
-                columns={notificationCancelationColumn}
+                data={cancellationData}
+                columns={notificationColumns}
                 hasPagination={false}
                 hasCheckbox={true}
                 selectRowsHandler={selectRowsHandler}
                 selectedRows={chosenRows}
+                idKey="notificationID"
               />
             </div>
           ) : null}
@@ -100,10 +122,14 @@ const NotificationCancelation = ({
           <SelectInput
             placeholder="İptal Nedeni seçiniz"
             label="İptal Nedeni"
-            setValue={() => {}}
             options={cancelationReasonsOptions ?? []}
+            setValue={(value: string) => handleChange("reason", value)}
           />
-          <TextArea label="Açıklama" placeholder="Metin giriniz." />
+          <TextArea
+            label="Açıklama"
+            placeholder="Metin giriniz."
+            textAreaHandler={(e) => handleChange("description", e.target.value)}
+          />
         </div>
       )}
     </div>

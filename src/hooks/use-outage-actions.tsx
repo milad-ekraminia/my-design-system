@@ -109,7 +109,7 @@ export const useOutageActions = () => {
           title: "Kesinti İptali",
           description:
             selectedRows && selectedRows.length > 1
-              ? "Seçili kesinti veya kesintiler iptal edilip bu kesintil/kesintilere bağlı bildirimler açığa çıkacaktır.Onaylıyor musunuz?"
+              ? "Seçili kesinti veya kesintiler iptal edilip bu kesinti/kesintilere bağlı bildirimler açığa çıkacaktır. Onaylıyor musunuz?"
               : "",
           type: "cancel-notif",
           text: (

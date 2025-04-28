@@ -163,6 +163,9 @@
     @include flex-center(flex-start, flex-start);
     flex-direction: column;
     gap: var(--spacing-lg);
+    .select-input__dropdown{
+      height: unset;
+    }
   }
   &__description {
     &-item-id {

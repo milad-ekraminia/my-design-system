@@ -44,7 +44,6 @@ const SortableItem: React.FC<{ id: string; children: React.ReactNode }> = ({
   );
 };
  const handleRowClick = (rowData: number) => {
-   console.log("rowData", rowData);
 
  };
  const outageColumns = outageColumnsConfig(handleRowClick);

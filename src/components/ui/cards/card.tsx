@@ -9,9 +9,9 @@ import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 interface CardProps {
   title: string;
   count: number;
-  percent: string;
+  percent: number;
   periodicCount: number;
-  chartStatus: "ascending" | "descending";
+  chartStatus: boolean;
 }
 
 const Card = ({
@@ -34,20 +34,14 @@ const Card = ({
         <div className="info-container">
           <div className="chart-container">
             <h1 className="count">{count}</h1>
-            {chartStatus === "ascending" ? (
-              <DescendingChartSvg />
-            ) : (
-              <AscendingChartSvg />
-            )}
+            {chartStatus ? <DescendingChartSvg /> : <AscendingChartSvg />}
           </div>
           <div className="info">
             <span
-              className={getClassNames("percentage", [
-                [chartStatus === "descending", "desc"],
-              ])}
+              className={getClassNames("percentage", [[!chartStatus, "desc"]])}
             >
-              {chartStatus === "ascending" ? <ArrowUpSvg /> : <ArrowDownSvg />}
-              <span>{percent}</span>
+              {chartStatus ? <ArrowUpSvg /> : <ArrowDownSvg />}
+              <span>{percent}%</span>
             </span>
             <span className="description">
               <span>

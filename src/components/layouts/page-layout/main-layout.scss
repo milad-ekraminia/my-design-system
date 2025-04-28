@@ -28,4 +28,18 @@
       overflow-x: hidden;
     }
   }
+  &__page {
+    &__notification {
+      grid-template-rows: 44px 156px auto;
+      @include respond-to("lg") {
+        grid-template-rows: auto;
+      }
+    }
+    &__outage {
+      grid-template-rows: 44px 156px auto;
+      @include respond-to("lg") {
+        grid-template-rows: auto;
+      }
+    }
+  }
 }

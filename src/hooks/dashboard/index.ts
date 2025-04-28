@@ -1,0 +1,113 @@
+import { fetchActiveNotificationCount, fetchActivePlannedOutage, fetchActiveUnplannedOutage, fetchEnergizedOutage } from "@/services/dashboard/cards";
+import { fetchCountByHourWithCity, fetchNotificationSourceRate } from "@/services/dashboard/notificationSourceRate";
+import { fetchNumberOfOutagesCityAndDistrict } from "@/services/dashboard/numberOfOutagesCityAndDistrict";
+import { fetchPlannedAndUnplannedOutageRate } from "@/services/dashboard/plannedAndUnplannedOutageRate";
+import { fetchSubscriberWithoutEnergyCount } from "@/services/dashboard/subsciberWithoutEnergyCount";
+import { CardParams } from "@/types/services/cards";
+import { useQueries, useQuery } from "@tanstack/react-query";
+
+export const useActiveUnplannedOutage = (params: CardParams) => {
+  return useQuery({
+    queryKey: ["ActiveUnplannedOutage", params], // cache will vary by param
+    queryFn: () => fetchActiveUnplannedOutage(params),
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useActivePlannedOutage = (params: CardParams) => {
+  return useQuery({
+    queryKey: ["ActivePlannedOutage", params], // cache will vary by param
+    queryFn: () => fetchActivePlannedOutage(params),
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useActiveNotificationCount = (params: CardParams) => {
+  return useQuery({
+    queryKey: ["ActiveNotificationCount", params], // cache will vary by param
+    queryFn: () => fetchActiveNotificationCount(params),
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useEnergizedOutage = (params: CardParams) => {
+  return useQuery({
+    queryKey: ["EnergizedOutage", params], // cache will vary by param
+    queryFn: () => fetchEnergizedOutage(params),
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useDashboardCards = (params: CardParams) => {
+  return {
+    activeNotificationCount: {
+      data: useActiveNotificationCount(params).data,
+      isLoading: useActiveNotificationCount(params).isLoading,
+      error: useActiveNotificationCount(params).error,
+    },
+    activePlannedOutage: {
+      data: useActivePlannedOutage(params).data,
+      isLoading: useActivePlannedOutage(params).isLoading,
+      error: useActivePlannedOutage(params).error,
+    },
+    activeUnplannedOutage: {
+      data: useActiveUnplannedOutage(params).data,
+      isLoading: useActiveUnplannedOutage(params).isLoading,
+      error: useActiveUnplannedOutage(params).error,
+    },
+    energizedOutage: {
+      data: useEnergizedOutage(params).data,
+      isLoading: useEnergizedOutage(params).isLoading,
+      error: useEnergizedOutage(params).error,
+    }
+  };
+};
+
+export const useAsideChartApi = (params: CardParams) => {
+  const results = useQueries({
+    queries: [
+      {
+        queryKey: ["NotificationSourceRate", params],
+        queryFn: () => fetchNotificationSourceRate(params),
+        retry: false,
+      },
+      {
+        queryKey: ["CountByHourWithCity"],
+        queryFn: fetchCountByHourWithCity,
+        retry: false,
+      },
+    ],
+  });
+
+  const [getNotificationSourceRate, getCountByHourWithCity] = results;
+
+  return {
+    getNotificationSourceRate,
+    getCountByHourWithCity
+  }
+
+};
+
+export const usePlannedAndUnplannedOutageRate = (params: CardParams) => {
+  return useQuery({
+    queryKey: ["PlannedAndUnplannedOutageRate", params], // cache will vary by param
+    queryFn: () => fetchPlannedAndUnplannedOutageRate(params),
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useNumberOfOutagesCityAndDistrict = (params: CardParams) => {
+  return useQuery({
+    queryKey: ["NumberOfOutagesCityAndDistrict", params], // cache will vary by param
+    queryFn: () => fetchNumberOfOutagesCityAndDistrict(params),
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useSubscriberWithoutEnergyCount = () => {
+  return useQuery({
+    queryKey: ["SubscriberWithoutEnergyCount"], // cache will vary by param
+    queryFn: fetchSubscriberWithoutEnergyCount,
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};

@@ -215,12 +215,12 @@
               }
             }
             .percent {
-              @include text-style(
-                text-success-primary-600,
-                text-sm,
-                500,
-                text-sm
-              );
+              &-inc {
+              @include text-style(text-success-primary-600, text-sm, 500, text-sm);
+              }
+              &-dec {
+                @include text-style(text-error-primary-600, text-sm, 500, text-sm);
+              }
             }
           }
         }
@@ -269,13 +269,14 @@
         border-radius: var(--radius-sm);
 
         span {
+          min-width: 40px;
           display: flex;
           padding: 3px 5px;
           background-color: #84caff;
           height: 19px;
           border-radius: var(--radius-sm);
           align-items: center;
-          justify-content: flex-end;
+          justify-content: center;
           @include text-style(text-brand-primary-900, text-xs, 500, text-xs);
         }
       }

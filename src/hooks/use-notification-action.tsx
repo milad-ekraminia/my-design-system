@@ -1,5 +1,8 @@
 // useNotificationOperations.ts
+import { useToast } from "@/providers/toast-provider";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { useDeleteNotification } from "./notifications";
 
 interface DrawerValues {
   title: string;
@@ -18,7 +21,13 @@ interface UseNotificationOperationsReturn {
   toggleDropdown: () => void;
   handleCancel: () => void;
   handleCloseModal: () => void;
-  handleConfirm: () => void;
+  handleConfirm: ({
+    chosenRows,
+    formValues,
+  }: {
+    chosenRows: number[];
+    formValues: { reason: number; description: string };
+  }) => void;
   optionsHandler: (option: string) => void;
   setIsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setIsDetailsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -34,7 +43,8 @@ export const useNotificationOperations =
     const [isDetailsDrawerOpen, setIsDetailsDrawerOpen] = useState(false);
     const [tableDrawer, setTableDrawer] = useState(false);
     const [forwardDrawer, setForwardDrawer] = useState(false);
-
+    const { showToast } = useToast();
+    const queryClient = useQueryClient();
     const [drawerValues, setDrawerValues] = useState<DrawerValues>({
       title: "",
       type: "",
@@ -54,13 +64,32 @@ export const useNotificationOperations =
       setCancelationStep(0);
       setIsModalOpen(false);
     };
-
-    const handleConfirm = () => {
+    const deleteNotificationMutation = useDeleteNotification();
+    const handleConfirm = ({
+      chosenRows,
+      formValues,
+    }: {
+      chosenRows: number[];
+      formValues: { reason: number; description: string };
+    }) => {
       if (cancelationStep === 0) {
         setCancelationStep(1);
       } else {
-        setCancelationStep(0);
-        setIsModalOpen(false);
+        deleteNotificationMutation.mutate(
+          {
+            list: chosenRows,
+            status: formValues.reason,
+            description: formValues.description,
+          },
+          {
+            onSuccess: () => {
+              showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+              queryClient.invalidateQueries({ queryKey: ["NotificationGrid"] });
+              setCancelationStep(0);
+              setIsModalOpen(false);
+            },
+          }
+        );
       }
     };
 

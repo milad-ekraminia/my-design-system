@@ -2,6 +2,9 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
+import { useDeleteOutage } from "./outage";
+import { useToast } from "@/providers/toast-provider";
+import { useQueryClient } from "@tanstack/react-query";
 
 interface DrawerValues {
   title: string;
@@ -18,7 +21,8 @@ interface ModalValues {
 
 export const useOutageActions = () => {
   const dispatch = useDispatch();
-
+  const { showToast } = useToast();
+  const queryClient = useQueryClient();
   // State variables
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [tableDrawer, setTableDrawer] = useState(false);
@@ -57,13 +61,39 @@ export const useOutageActions = () => {
     setIsModalOpen(false);
     setModalValues({ title: "", description: "", type: "", text: null });
   };
+  const deleteOutageMutation = useDeleteOutage();
 
-  const handleConfirm = () => {
+  const handleConfirm = ({
+    chosenRows,
+    formValues,
+  }: {
+    chosenRows: number[];
+    formValues: { reason: number; description: string };
+  }) => {
     if (cancelationStep === 0 && modalValues.type === "cancel-notif") {
       setCancelationStep(1);
     } else {
-      setCancelationStep(0);
-      setIsModalOpen(false);
+      deleteOutageMutation.mutate(
+        {
+          list: chosenRows,
+          status: formValues.reason,
+          description: formValues.description,
+        },
+        {
+          onSuccess: () => {
+            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+            queryClient.invalidateQueries({ queryKey: ["OutageGrid"] });
+            if (modalValues.type === "cancel-notif") {
+              setCancelationStep(0);
+              setIsModalOpen(false);
+            }
+          },
+        }
+      );
+      if (modalValues.type !== "cancel-notif") {
+        setCancelationStep(0);
+        setIsModalOpen(false);
+      }
     }
   };
 
@@ -79,7 +109,7 @@ export const useOutageActions = () => {
           title: "Kesinti İptali",
           description:
             selectedRows && selectedRows.length > 1
-              ? "Seçili kesinti veya kesintiler iptal edilecektir. Bu kesintilere bağlı bildirimler açığa çıkacaktır.Onaylıyor musunuz?"
+              ? "Seçili kesinti veya kesintiler iptal edilip bu kesinti/kesintilere bağlı bildirimler açığa çıkacaktır. Onaylıyor musunuz?"
               : "",
           type: "cancel-notif",
           text: (
@@ -93,7 +123,7 @@ export const useOutageActions = () => {
                   handleCloseModal();
                 }}
               >
-                84832
+                {selectedRows?.[0]}
               </button>{" "}
               numaralı kesinti iptal edilecektir. Onaylıyor musunuz?
             </>

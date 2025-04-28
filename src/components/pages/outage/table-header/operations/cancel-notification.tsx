@@ -5,30 +5,41 @@ import { cancelationReasonsOptions } from "@/helpers/data/notification";
 import {
   archiveOutageColumn as archiveOutageColumnConfig,
   archiveOutageData,
-  CancelNotificationColumn as CancelNotificationColumnConfig,
-  CancelNotificationData,
   plannedOutageColumn as plannedOutageColumnConfig,
   plannedOutageData,
+  outageColumns as outageColumnsConfig,
 } from "@/helpers/data/outage";
+import { useOutages } from "@/hooks/outage";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { useState } from "react";
+import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 interface CancelNotificationProps {
-  itemAmount: number;
+  selectedRows: number[];
   cancelationStep: number;
-  handleCloseModal: () => void;
+
   modalValues?: {
     title: string;
     type: string;
     text: JSX.Element | null;
     description: string;
   };
+  handleCloseModal: () => void;
+  formValues: { reason: number; description: string };
+  setFormValues: React.Dispatch<
+    React.SetStateAction<{ reason: number; description: string }>
+  >;
+  chosenRows: number[];
+  setChosenRows: React.Dispatch<React.SetStateAction<number[]>>;
 }
 const CancelNotification = ({
-  itemAmount,
+  selectedRows,
   modalValues,
   cancelationStep,
   handleCloseModal,
+  formValues,
+  setFormValues,
+  chosenRows,
+  setChosenRows,
 }: CancelNotificationProps) => {
   const dispatch = useDispatch();
 
@@ -38,24 +49,26 @@ const CancelNotification = ({
   };
   const archiveOutageColumn = archiveOutageColumnConfig(handleRowClick);
   const plannedOutageColumn = plannedOutageColumnConfig(handleRowClick);
-  const CancelNotificationColumn =
-    CancelNotificationColumnConfig(handleRowClick);
 
+  const { data } = useOutages();
+  const cancellationData = data?.items.filter((item) =>
+    selectedRows.includes(item.outageID)
+  );
   const getDataArr = () => {
     if (modalValues?.type === "planned-outage") {
       return plannedOutageData;
     } else if (modalValues?.type === "archive-notif") {
       return archiveOutageData;
     } else {
-      return CancelNotificationData;
+      return cancellationData;
     }
   };
 
   const dataArr = getDataArr();
-  const [chosenRows, setChosenRows] = useState<number[]>([
-    ...dataArr.map((row) => row.id),
-  ]);
 
+  useEffect(() => {
+    setChosenRows([...dataArr.map((row) => row?.outageID)]);
+  }, []);
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
       if (chosenRows.length === dataArr.length) {
@@ -72,16 +85,25 @@ const CancelNotification = ({
     }
   };
   const selectAllRows = () => {
-    setChosenRows(dataArr.map((row) => row.id));
+    setChosenRows(dataArr.map((row) => row.outageID));
   };
   const deselectAllRows = () => {
     setChosenRows([]);
   };
 
-  
+  const handleOutageRowClick = (rowData: number) => {
+    dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+  };
+  const outageColumns = outageColumnsConfig(handleOutageRowClick);
+  const handleChange = (key: "reason" | "description", value: string) => {
+    setFormValues((prev) => ({
+      ...prev,
+      [key]: value,
+    }));
+  };
   const renderContent = () => {
     if (cancelationStep == 0 || modalValues?.type != "cancel-notif") {
-      if (itemAmount == 1) {
+      if (selectedRows?.length == 1) {
         return <p className="operation-notif-body">{modalValues?.text}</p>;
       } else {
         const tableData =
@@ -89,13 +111,13 @@ const CancelNotification = ({
             ? plannedOutageData
             : modalValues?.type === "archive-notif"
             ? archiveOutageData
-            : CancelNotificationData;
+            : cancellationData;
         const tableColumns =
           modalValues?.type === "planned-outage"
             ? plannedOutageColumn
             : modalValues?.type === "archive-notif"
             ? archiveOutageColumn
-            : CancelNotificationColumn;
+            : outageColumns;
 
         return (
           <div className="multiple-cancel-notification">
@@ -109,6 +131,7 @@ const CancelNotification = ({
               hasCheckbox={true}
               selectRowsHandler={selectRowsHandler}
               selectedRows={chosenRows}
+              idKey="outageID"
             />
           </div>
         );
@@ -119,10 +142,15 @@ const CancelNotification = ({
           <SelectInput
             placeholder="İptal Nedeni seçiniz"
             label="İptal Nedeni"
-            setValue={() => {}}
+            setValue={(value: string) => handleChange("reason", value)}
             options={cancelationReasonsOptions ?? []}
           />
-          <TextArea label="Açıklama" placeholder="Metin giriniz." />
+          <TextArea
+            label="Açıklama"
+            placeholder="Metin giriniz."
+            value={formValues.description}
+            textAreaHandler={(e) => handleChange("description", e.target.value)}
+          />
         </div>
       );
     }

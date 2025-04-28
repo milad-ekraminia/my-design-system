@@ -18,9 +18,7 @@ export const Input: React.FC<InputProps> = ({
   rightIcon,
   placeholder,
   disabled = false,
-  onChange = (e) => {
-    console.log(e);
-  },
+  onChange = () => {},
   ...props
 }) => {
   return (

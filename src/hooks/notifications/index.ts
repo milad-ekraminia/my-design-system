@@ -1,0 +1,66 @@
+import { fetchActiveNotificationCount } from "@/services/dashboard/cards";
+import { fetchCancelNotificationCount, fetchOutagesAssignedNotificationCount } from "@/services/notifications/cards";
+import { PostNotificationCancellation } from "@/services/notifications/notificationCancellation";
+import { fetchNotificationGrid } from "@/services/notifications/notificationGrid";
+import { CardParams } from "@/types/services/cards";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
+export const useActiveNotificationCount = (params: CardParams) => {
+  return useQuery({
+    queryKey: ["ActiveNotificationCount", params], // cache will vary by param
+    queryFn: () => fetchActiveNotificationCount(params),
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useFetchCancelNotificationCount = () => {
+  return useQuery({
+    queryKey: ["CancelNotificationCount"], // cache will vary by param
+    queryFn: fetchCancelNotificationCount,
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useFetchOutagesAssignedNotificationCount = () => {
+  return useQuery({
+    queryKey: ["OutagesAssignedNotificationCount"], // cache will vary by param
+    queryFn: fetchOutagesAssignedNotificationCount,
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useNotificationCards = (params: CardParams) => {
+  return {
+    activeNotificationCount: {
+      data: useActiveNotificationCount(params).data,
+      isLoading: useActiveNotificationCount(params).isLoading,
+      error: useActiveNotificationCount(params).error,
+    },
+    cancelNotificationCount: {
+      data: useFetchCancelNotificationCount().data,
+      isLoading: useFetchCancelNotificationCount().isLoading,
+      error: useFetchCancelNotificationCount().error,
+    },
+    outagesAssignedNotificationCount: {
+      data: useFetchOutagesAssignedNotificationCount().data,
+      isLoading: useFetchOutagesAssignedNotificationCount().isLoading,
+      error: useFetchOutagesAssignedNotificationCount().error,
+    }
+  };
+};export const useNotifcation = (page: number = 1, pageSize = 10) => {
+  return useQuery({
+    queryKey: ["NotificationGrid", page, pageSize],
+    queryFn: () => fetchNotificationGrid({ page: page + 1, pageSize }),
+    staleTime: 1000 * 60 * 5,
+  });
+};
+export const useDeleteNotification = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: PostNotificationCancellation,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["notificattion"] });
+    },
+  });
+};

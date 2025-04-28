@@ -1,14 +1,18 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DateObject } from "react-multi-date-picker";
 import DateInput from "../date-input";
 import { ChevronLeftSvg } from "@/assets/icons/chevron-left-svg";
 import "./year-date-input.scss";
+import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 
 interface YearDateInputProps {
   type: "month" | "year";
 }
 
 const YearDateInput = ({ type }: YearDateInputProps) => {
+
+  const context = useTabContext();
+
   const [date, setDate] = useState(new DateObject());
   const months = [
     "Ocak",
@@ -31,6 +35,13 @@ const YearDateInput = ({ type }: YearDateInputProps) => {
     setDate(newDate);
   }
 
+  useEffect(() => {
+    const today = new Date(date.toDate());
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    context?.setActiveDate(`${year}-${month}-${day}`)
+  },[date])
   return type === "year" ? (
     <div className="year-date-input">
       <button onClick={() => update("year", -1)}>

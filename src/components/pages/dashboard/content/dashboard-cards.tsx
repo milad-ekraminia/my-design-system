@@ -1,19 +1,65 @@
 import Card from "@/components/ui/cards/card";
+import CardWithLoader from "@/components/ui/cards/card-with-loader";
 import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
-import { dashboardCards } from "@/helpers/data/dashboard";
+import { calculateChange } from "@/helpers/calculateChange";
+import { useDashboardCards } from "@/hooks/dashboard";
+import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 
 const DashboardCards = () => {
+  const context = useTabContext();
+  console.log("context : ", context)
+  const response = useDashboardCards({
+    referenceDate: context?.activeDate,
+    dateType: context?.activePeriod ?? 2,
+  });
+
+  const cardConfigs = [
+    {
+      key: "activeUnplannedOutage",
+      title: "Devam Eden Plansız Kesinti",
+      loader: response?.activeUnplannedOutage?.isLoading,
+      current: response?.activeUnplannedOutage?.data?.unplannedOutage,
+      previous: response?.activeUnplannedOutage?.data?.previousUnplannedOutage,
+    },
+    {
+      key: "activePlannedOutage",
+      title: "Devam Eden Planlı Kesinti",
+      loader: response?.activePlannedOutage?.isLoading,
+      current: response?.activePlannedOutage?.data?.plannedOutage,
+      previous: response?.activePlannedOutage?.data?.previousPlannedOutage,
+    },
+    {
+      key: "energizedOutage",
+      title: "Enerjilendirilen Kesinti",
+      loader: response?.energizedOutage?.isLoading,
+      current: response?.energizedOutage?.data?.energizedOutage,
+      previous: response?.energizedOutage?.data?.previousEnergizedOutage,
+    },
+    {
+      key: "activeNotificationCount",
+      title: "Aktif Bildirim",
+      loader: response?.activeNotificationCount?.isLoading,
+      current: response?.activeNotificationCount?.data?.activeNotificationCount,
+      previous: response?.activeNotificationCount?.data?.previousNotificationCount,
+    },
+  ];
+
   return (
     <CardsWrapper variant="dashboard">
-      {dashboardCards.map((card) => {
+      {cardConfigs.map(({ key, title, current, previous, loader }) => {
+        if (loader) return <CardWithLoader />
+        if (current == null || previous == null) return null;
+
+        const { percentageChange, isIncrease } = calculateChange(current, previous);
+
         return (
           <Card
-            chartStatus={card.chartStatus}
-            count={card.count}
-            key={card.id}
-            percent={card.percent}
-            title={card.title}
-            periodicCount={card.periodicCount}
+            key={key}
+            title={title}
+            count={current}
+            periodicCount={previous}
+            percent={percentageChange}
+            chartStatus={isIncrease}
           />
         );
       })}

@@ -28,14 +28,33 @@ const Table = <T,>({
   selectedRows = [],
   hasPagination = true,
   handleContextMenu,
+  idKey,
+  totalPagesProp,
+  pageChangeHanlder,
+  setCurrentPage,
+  currentPage,
 }: ITableProps<T>) => {
-  const [currentPage, setCurrentPage] = useState(1);
   const [expanded, setExpanded] = useState<ExpandedState>({});
-  const totalPages = 10;
-
+  const totalPages = totalPagesProp ?? 10;
+  const defaultColumn: Partial<ColumnDef<T>> = {
+    cell: (info) => {
+      const v = info.getValue();
+      // treat null/undefined/empty-string/empty-object as “no data”
+      if (
+        v == null ||
+        (typeof v === "string" && v === "") ||
+        (typeof v === "object" && !Array.isArray(v))
+      ) {
+        return "-";
+      }
+      return v as React.ReactNode;
+    },
+  };
   const table = useReactTable<T>({
     data: data,
     columns: columns as ColumnDef<T>[],
+    defaultColumn,
+
     getCoreRowModel: getCoreRowModel(),
     getExpandedRowModel: getExpandedRowModel(),
     getSubRows: (row) => row?.children,
@@ -67,8 +86,18 @@ const Table = <T,>({
     ),
     []
   );
+  const actualCurrentPage = currentPage ?? 0;
+  // 2) default `setCurrentPage` to a no-op function
+  const actualSetCurrentPage = setCurrentPage ?? (() => {});
+
+  // …
   const handlePageChange = (page: number) => {
-    setCurrentPage(page);
+    // use your defaulted values
+    actualSetCurrentPage(page);
+    if (pageChangeHanlder) {
+      pageChangeHanlder(page);
+      tableContainerRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   return (
@@ -79,6 +108,21 @@ const Table = <T,>({
     >
       {headerChildren}
       <div ref={tableContainerRef} className={`table-container`}>
+        {isLoading && (
+          <div
+            className="loading-overlay"
+            style={{
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              transform: "translate(-50%,-50%) ",
+              zIndex: "100",
+            }}
+          >
+            {renderLoading?.()}
+          </div>
+        )}
+
         <table className="table-x">
           <TableHeader
             headerGroups={table.getHeaderGroups()}
@@ -93,19 +137,15 @@ const Table = <T,>({
             style={{
               maxHeight: maxHeight,
               height: `${rowVirtualizer.getTotalSize()}px`,
+              minHeight: isLoading ? "400px" : "",
             }}
           >
-            {isLoading && (
+            {!isLoading && data?.length === 0 ? (
               <tr>
-                <td colSpan={columns.length} className="loading-row">
-                  {renderLoading?.()}
-                </td>
+                <td colSpan={columns.length}>{renderNotExist()}</td>
               </tr>
-            )}
-            {(data?.length || 0) > 0 || (!isLoading && renderNotExist())}
-
-            {rowVirtualizer.getVirtualItems().length > 0 &&
-              data?.length > 0 &&
+            ) : (
+              !isLoading &&
               rowVirtualizer.getVirtualItems().map((virtualRow) => {
                 const row = rows[virtualRow.index];
 
@@ -127,16 +167,18 @@ const Table = <T,>({
                       setRadioSelect={setRadioSelect}
                       selectedItem={selectedItem}
                       handleContextMenu={handleContextMenu}
+                      idKey={idKey}
                     />
                   </React.Fragment>
                 );
-              })}
+              })
+            )}
           </tbody>
         </table>
       </div>
       {hasPagination ? (
         <Pagination
-          currentPage={currentPage}
+          currentPage={actualCurrentPage}
           totalPages={totalPages}
           onPageChange={handlePageChange}
           hasCount={true}

@@ -19,26 +19,26 @@ const OverviewMapTooltip = ({
       ])}
       style={position}
     >
-      <h3>{data?.info.areaName}</h3>
+      <h3>{data?.info?.city}</h3>
       <ul className="overview-map-tooltip__info">
         <li className="overview-map-tooltip__rows">
           <span className="title">Aktif Kesinti:</span>
           <div className="active">
             <DotSvg />
-            <span>{data?.info.activeOutage}</span>
+            <span>{data?.info?.totalOutages ?? 0}</span>
           </div>
         </li>
         <li className="overview-map-tooltip__rows">
           <span className="title">Plansız Kesinti Aktif:</span>
-          <span className="value">{data?.info.unplannedOutage}</span>
+          <span className="value">{data?.info?.unplannedOutages ?? 0}</span>
         </li>
         <li className="overview-map-tooltip__rows">
           <span className="title">Planlı Kesinti Aktif:</span>
-          <span className="value">{data?.info.plannedOutage}</span>
+          <span className="value">{data?.info?.plannedOutages ?? 0}</span>
         </li>
         <li className="overview-map-tooltip__rows">
           <span className="title">Toplam Bildirim:</span>
-          <span className="value">{data?.info.notificationCount}</span>
+          <span className="value">{data?.info?.totalNotifications ?? 0}</span>
         </li>
       </ul>
     </div>

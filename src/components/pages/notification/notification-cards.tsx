@@ -1,30 +1,62 @@
 import Card from "@/components/ui/cards/card";
+import CardWithLoader from "@/components/ui/cards/card-with-loader";
 import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
+import { calculateChange } from "@/helpers/calculateChange";
+import { getTodayDate } from "@/helpers/get-today-date";
+import { useNotificationCards } from "@/hooks/notifications";
+import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 
 const NotificationCards = () => {
+  const context = useTabContext();
+  const response = useNotificationCards({
+    referenceDate: getTodayDate("-"),
+    dateType: context?.activePeriod ?? 2,
+  });
+
+  const cardConfigs = [
+    {
+      key: "activeUnplannedOutage",
+      title: "Aktif Bildirim Sayısı",
+      loader: response?.activeNotificationCount?.isLoading,
+      current: response?.activeNotificationCount?.data?.activeNotificationCount,
+      previous: response?.activeNotificationCount?.data?.previousNotificationCount,
+    },
+    {
+      key: "activePlannedOutage",
+      title: "İptal Edilen Bildirim Sayısı",
+      loader: response?.cancelNotificationCount?.isLoading,
+      current: response?.cancelNotificationCount?.data?.cancelNotificationCount,
+      previous: response?.cancelNotificationCount?.data?.previousCount,
+    },
+    {
+      key: "energizedOutage",
+      title: "Kesintiye Atanan Bildirim Sayısı",
+      loader: response?.outagesAssignedNotificationCount?.isLoading,
+      current: response?.outagesAssignedNotificationCount?.data?.outagesAssignedNotificationCount,
+      previous: response?.outagesAssignedNotificationCount?.data?.previousCount,
+    },
+  ];
+
+
   return (
     <CardsWrapper variant="notification-outage">
-      <Card
-        title="Aktif Bildirim Sayısı"
-        count={360}
-        percent="5%"
-        periodicCount={250}
-        chartStatus="ascending"
-      />
-      <Card
-        title="İptal Edilen Bildirim Sayısı"
-        count={360}
-        percent="5%"
-        periodicCount={250}
-        chartStatus="ascending"
-      />
-      <Card
-        title="Kesintiye Atanan Bildirim Sayısı "
-        count={360}
-        percent="5%"
-        periodicCount={250}
-        chartStatus="descending"
-      />
+      {cardConfigs.map(({ key, title, current, previous, loader }) => {
+        if (loader) return <CardWithLoader />
+        if (current == null || previous == null) return null;
+
+        const { percentageChange, isIncrease } = calculateChange(current, previous);
+
+        return (
+          <Card
+            key={key}
+            title={title}
+            count={current}
+            periodicCount={previous}
+            percent={percentageChange}
+            chartStatus={isIncrease}
+          />
+        );
+      })}
     </CardsWrapper>
   );
 };

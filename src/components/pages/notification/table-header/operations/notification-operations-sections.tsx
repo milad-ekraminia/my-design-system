@@ -10,6 +10,7 @@ import {
 } from "@/helpers/data/outage";
 import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
+import { useState } from "react";
 interface OperationsSectionProps {
   selectedRows: number[];
   isModalOpen: boolean;
@@ -27,7 +28,13 @@ interface OperationsSectionProps {
   setForwardDrawer: (value: boolean) => void;
   setTableDrawer: (value: boolean) => void;
   handleCloseModal: () => void;
-  handleConfirm: () => void;
+  handleConfirm: ({
+    chosenRows,
+    formValues,
+  }: {
+    chosenRows: number[];
+    formValues: { reason: number; description: string };
+  }) => void;
   handleCancel: () => void;
 }
 const NotificationOperationsSections = ({
@@ -48,7 +55,11 @@ const NotificationOperationsSections = ({
   setTableDrawer,
 }: OperationsSectionProps) => {
   const dispatch = useDispatch();
-
+  const [chosenRows, setChosenRows] = useState<number[]>([]);
+    const [formValues, setFormValues] = useState({
+      reason: -1,
+      description: "",
+    });
   const handleRowClick = (rowData: number) => {
     dispatch(openDrawer({ title: "TBC524", type: "outage" }));
   };
@@ -59,7 +70,9 @@ const NotificationOperationsSections = ({
         isOpen={isModalOpen}
         onClose={handleCloseModal}
         title={"Bildirimi İptal Et"}
-        onConfirm={handleConfirm}
+        onConfirm={() => {
+          handleConfirm({ chosenRows, formValues });
+        }}
         onCancel={handleCancel}
         submitButtonText="Onayla"
         cancelButtonText="Vazgeç"
@@ -70,6 +83,10 @@ const NotificationOperationsSections = ({
           selectedRows={selectedRows}
           cancelationStep={cancelationStep}
           handleCancel={handleCancel}
+          formValues={formValues}
+          setFormValues={setFormValues}
+          chosenRows={chosenRows}
+          setChosenRows={setChosenRows}
         />
       </NotificationModal>
       <DrawerForms

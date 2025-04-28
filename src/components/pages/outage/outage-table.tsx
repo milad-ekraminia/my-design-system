@@ -2,21 +2,14 @@ import Table from "@/components/ui/Table/table";
 import OutageTableHeader from "./table-header/outage-table-header";
 import { useRef, useState } from "react";
 import "./outage.scss";
-import {
-  outageColumns as outageColumnsConfig,
-  outageData,
-} from "@/helpers/data/outage";
+import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage";
 import OutageOperationContent from "./table-header/operations/outage-operation-content";
 import OutageOperationSections from "./table-header/operations/outage-operations-sections";
 import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useOutageActions } from "@/hooks/use-outage-actions";
-import {
-  useCreateOutage,
-  useDeleteOutage,
-  useOutages,
-  useUpdateOutage,
-} from "@/hooks/outage";
+import { useOutages } from "@/hooks/outage";
+import { Loader } from "@/components/ui/loader/loader";
 
 const OutageTable = () => {
   const dispatch = useDispatch();
@@ -45,17 +38,22 @@ const OutageTable = () => {
     x: number;
     y: number;
   } | null>(null);
+  const [page, setPage] = useState<number>(0);
+  const pageSize = 10;
 
+  // whenever `page` changes, this refires the query
+  // const { data, isLoading } = useOutages(page, pageSize);
   const handleRowClick = (rowData: number) => {
     dispatch(openDrawer({ title: "TBC524", type: "outage" }));
   };
   const outageColumns = outageColumnsConfig(handleRowClick);
+  const { data, isLoading } = useOutages(page, pageSize);
   const [columnOrder, setColumnOrder] = useState<string[]>(
     outageColumns.map((col) => col.accessorKey)
   );
 
   const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
-    outageColumns.map((col) => col.accessorKey)
+    outageColumns.map((col) => col?.accessorKey)
   );
 
   const effectiveColumns = columnOrder
@@ -92,7 +90,7 @@ const OutageTable = () => {
 
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
-      if (selectedRows.length === outageData.length) {
+      if (selectedRows.length === data?.items.length) {
         deselectAllRows();
       } else {
         selectAllRows();
@@ -107,7 +105,7 @@ const OutageTable = () => {
   };
 
   const selectAllRows = () => {
-    setSelectedRows(outageData.map((row) => row.id));
+    setSelectedRows(data?.items.map((row) => row.outageID));
   };
 
   const deselectAllRows = () => {
@@ -126,28 +124,10 @@ const OutageTable = () => {
       setContextMenu(null);
     }
   };
-  const params = {
-    status: "open",
-    dateRange: { from: "2024-01-01", to: "2025-01-01" },
-    search: "TBC524",
+
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
   };
-
-  const { data: outages = [], isLoading } = useOutages(params);
-  const { mutate: createOutage, isPending } = useCreateOutage();
-
-  const handleCreate = () => {
-    createOutage({
-      title: "TBC999",
-      status: "open",
-      description: "Planned maintenance",
-    });
-  };
-  const { mutate: updateOutage } = useUpdateOutage();
-  // updateOutage({ id: 5, title: "Updated Title", status: "closed" });
-
-  const { mutate: deleteOutage } = useDeleteOutage();
-  // deleteOutage(5);
-
   return (
     <>
       <div
@@ -161,11 +141,11 @@ const OutageTable = () => {
         onBlur={handleClose}
       >
         <Table
-          data={outageData}
+          data={data?.data?.items ?? []}
           columns={effectiveColumns}
-          isLoading={false}
-          renderLoading={() => <div>Loading...</div>}
+          renderLoading={() => <Loader />}
           maxHeight="400px"
+          isLoading={isLoading}
           headerChildren={
             <OutageTableHeader
               selectedRows={selectedRows}
@@ -179,6 +159,11 @@ const OutageTable = () => {
           hasCheckbox
           selectedRows={selectedRows}
           handleContextMenu={handleContextMenu}
+          idKey="outageID"
+          totalPagesProp={data?.totalPages}
+          pageChangeHanlder={handlePageChange}
+          setCurrentPage={setPage}
+          currentPage={page}
         />
         {contextMenu && (
           <div

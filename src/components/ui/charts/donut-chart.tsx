@@ -72,7 +72,7 @@ const DonutChart = ({ series, title, stats }: DonutChartProps) => {
   return (
     <>
       <div className="chart-wrapper">
-        <Chart options={options} series={stats} type="donut" height={200} />
+        <Chart options={options} series={series} type="donut" height={200} />
       </div>
       <DonutCustomLegend series={series} title={title} />
     </>

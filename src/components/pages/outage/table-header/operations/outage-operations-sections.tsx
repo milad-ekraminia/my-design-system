@@ -11,6 +11,7 @@ import {
   outageOperationColumns,
   outageOperationData,
 } from "@/helpers/data/outage";
+import { useState } from "react";
 
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -35,7 +36,13 @@ interface OperationsSectionProps {
   setIsDrawerOpen: (value: boolean) => void;
   setTableDrawer: (value: boolean) => void;
   handleCloseModal: () => void;
-  handleConfirm: () => void;
+  handleConfirm: ({
+    chosenRows,
+    formValues,
+  }: {
+    chosenRows: number[];
+    formValues: { reason: number; description: string };
+  }) => void;
   handleCancel: () => void;
   modalSizeHanlder: () => void;
   closeDrawer: () => void;
@@ -58,6 +65,11 @@ const OutageOperationSections = ({
   modalSizeHanlder,
   closeDrawer,
 }: OperationsSectionProps) => {
+  const [formValues, setFormValues] = useState({
+    reason: -1,
+    description: "",
+  });
+  const [chosenRows, setChosenRows] = useState<number[]>([]);
   return (
     <>
       <NotificationModal
@@ -65,17 +77,24 @@ const OutageOperationSections = ({
         onClose={handleCloseModal}
         title={modalValues.title}
         description={modalValues.description}
-        onConfirm={handleConfirm}
+        onConfirm={() => {
+          handleConfirm({chosenRows, formValues});
+        }}
         onCancel={handleCancel}
         submitButtonText={"Onayla"}
         cancelButtonText="Vazgeç"
         footerType="confirmationNotif"
+        modalSize="md"
       >
         <CancelNotification
-          itemAmount={selectedRows.length}
+          selectedRows={selectedRows}
           modalValues={modalValues}
           cancelationStep={cancelationStep}
           handleCloseModal={handleCloseModal}
+          formValues={formValues}
+          setFormValues={setFormValues}
+          chosenRows={chosenRows}
+          setChosenRows={setChosenRows}
         />
       </NotificationModal>
 
@@ -130,8 +149,8 @@ const OutageOperationSections = ({
       >
         <TreeChart
           title="Tek Hat Gösterimi"
+          selectedRows={selectedRows}
           modalSizeHanlder={modalSizeHanlder}
-          showZoom={false}
         />
       </Drawer>
     </>

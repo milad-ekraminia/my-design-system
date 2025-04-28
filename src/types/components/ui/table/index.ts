@@ -1,3 +1,5 @@
+import { Dispatch } from "react";
+
 export interface ITableProps<T> {
   // todo will add type based on api
   columns: any[];
@@ -31,5 +33,9 @@ export interface ITableProps<T> {
     event: React.MouseEvent<HTMLDivElement>, // Accepts both row and div elements
     rowId?: number
   ) => void;
+  idKey?: string;
+  totalPagesProp?: number;
+  pageChangeHanlder?: (page: number) => void;
+  setCurrentPage?: React.Dispatch<React.SetStateAction<number>>;
 }
 export type ExpandedState = true | Record<string, boolean>;

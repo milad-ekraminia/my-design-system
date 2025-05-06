@@ -10,12 +10,14 @@ interface AreaChartProps {
     | "linestep"
     | "monotoneCubic"
     | ("straight" | "smooth" | "stepline" | "linestep" | "monotoneCubic")[]
-    | undefined;
+  | undefined;
+  type?: "numeric" | "category" | "datetime";
 }
 const AreaChart = ({
   data,
   categories,
   curveType = "straight",
+  type = "category",
 }: AreaChartProps) => {
   const series = [
     {
@@ -43,7 +45,7 @@ const AreaChart = ({
       width: 2,
     },
     xaxis: {
-      type: "category",
+      type: type,
       categories: categories,
       tickAmount: Math.min(12, categories.length),
       labels: {

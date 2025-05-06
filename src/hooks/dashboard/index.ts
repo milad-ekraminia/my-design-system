@@ -1,9 +1,11 @@
 import { fetchActiveNotificationCount, fetchActivePlannedOutage, fetchActiveUnplannedOutage, fetchEnergizedOutage } from "@/services/dashboard/cards";
 import { fetchCountByHourWithCity, fetchNotificationSourceRate } from "@/services/dashboard/notificationSourceRate";
 import { fetchNumberOfOutagesCityAndDistrict } from "@/services/dashboard/numberOfOutagesCityAndDistrict";
+import { fetchNumberOfInterruptionsByDay } from "@/services/dashboard/outages-tab";
 import { fetchPlannedAndUnplannedOutageRate } from "@/services/dashboard/plannedAndUnplannedOutageRate";
 import { fetchSubscriberWithoutEnergyCount } from "@/services/dashboard/subsciberWithoutEnergyCount";
 import { CardParams } from "@/types/services/cards";
+import { numberOfInterruptionsByDayParams } from "@/types/services/chart.type";
 import { useQueries, useQuery } from "@tanstack/react-query";
 
 export const useActiveUnplannedOutage = (params: CardParams) => {
@@ -108,6 +110,14 @@ export const useSubscriberWithoutEnergyCount = () => {
   return useQuery({
     queryKey: ["SubscriberWithoutEnergyCount"], // cache will vary by param
     queryFn: fetchSubscriberWithoutEnergyCount,
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useNumberOfInterruptionsByDay = (params: numberOfInterruptionsByDayParams) => {
+  return useQuery({
+    queryKey: ["NumberOfInterruptionsByDay", params], // cache will vary by param
+    queryFn: () => fetchNumberOfInterruptionsByDay(params),
     staleTime: 1000 * 15, // 15 seconds
   });
 };

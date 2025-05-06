@@ -1,4 +1,5 @@
 import { fetchActiveNotificationCount, fetchActivePlannedOutage, fetchActiveUnplannedOutage, fetchEnergizedOutage } from "@/services/dashboard/cards";
+import { fetchNotificationSourceSystemCount } from "@/services/dashboard/notifications-tab";
 import { fetchCountByHourWithCity, fetchNotificationSourceRate } from "@/services/dashboard/notificationSourceRate";
 import { fetchNumberOfOutagesCityAndDistrict } from "@/services/dashboard/numberOfOutagesCityAndDistrict";
 import { fetchNumberOfInterruptionsByDay } from "@/services/dashboard/outages-tab";
@@ -118,6 +119,14 @@ export const useNumberOfInterruptionsByDay = (params: numberOfInterruptionsByDay
   return useQuery({
     queryKey: ["NumberOfInterruptionsByDay", params], // cache will vary by param
     queryFn: () => fetchNumberOfInterruptionsByDay(params),
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useNotificationSourceSystemCount = () => {
+  return useQuery({
+    queryKey: ["NotificationSourceSystemCount"], // cache will vary by param
+    queryFn: fetchNotificationSourceSystemCount,
     staleTime: 1000 * 15, // 15 seconds
   });
 };

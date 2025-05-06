@@ -29,3 +29,23 @@ export interface MapGraphCustomLegendItemsProps {
   label: string;
   color: string;
 }
+
+export interface DistrictsProps {
+  district: string,
+  totalNotifications: number,
+  scadaNotifications: number,
+  ososNotifications: number,
+  crmNotifications: number
+}
+
+export interface DataProps {
+  city: string;
+  districts: DistrictsProps[]
+  totalCityNotifications: number
+}
+export interface DashboardMapProps {
+  title: string;
+  legendItems: MapGraphCustomLegendItemsProps[];
+  isLoading: boolean;
+  data: DataProps[];
+}

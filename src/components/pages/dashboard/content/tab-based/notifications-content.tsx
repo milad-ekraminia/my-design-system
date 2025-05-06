@@ -1,10 +1,11 @@
+import Table from "@/components/ui/Table/table";
 import {
   notificationCountColumns,
   notificationCountMockaData,
 } from "@/helpers/data/dashboard";
-import DashboardTableHeader from "../dashboard-table-header";
+import { useNotificationSourceSystemCount } from "@/hooks/dashboard";
 import DashboardMap from "../../map-graph/dashboard-map";
-import Table from "@/components/ui/Table/table";
+import DashboardTableHeader from "../dashboard-table-header";
 
 const outageLegendItems = [
   { label: "0 Bildirim", color: "#E4E7EC" },
@@ -15,16 +16,23 @@ const outageLegendItems = [
 ];
 
 const NotificationsContent = () => {
+
+  const { data, isLoading } = useNotificationSourceSystemCount();
+
+  console.log("notificationSourceSystemCount : ", data)
+
   return (
     <>
       <DashboardMap
         title="Bildirim Sürelerine Göre Toplam Bildirim Sayısı"
         legendItems={outageLegendItems}
+        isLoading={isLoading}
+        data={data}
       />
       <Table
         data={notificationCountMockaData}
         columns={notificationCountColumns}
-        isLoading={false}
+        isLoading={isLoading}
         renderLoading={() => <div>Loading...</div>}
         maxHeight="150px"
         headerChildren={

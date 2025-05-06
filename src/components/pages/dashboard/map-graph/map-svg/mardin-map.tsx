@@ -1,22 +1,21 @@
-import { GeneralTooltipDataType } from "@/types/components/pages/dashboard";
-import { useMemo, useState } from "react";
-import GeneralMapTooltip from "../tooltip/general-map-tooltip";
 import {
-  mardinNotificationMockData,
-  mardinOutageMockData,
+  mardinOutageMockData
 } from "@/helpers/data/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
+import { DataProps, DistrictsProps, GeneralTooltipDataType } from "@/types/components/pages/dashboard";
+import { useMemo, useState } from "react";
+import GeneralMapTooltip from "../tooltip/general-map-tooltip";
 
-export const MardinSvg = () => {
+export const MardinSvg = ({ data }: { data?: DataProps }) => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
   const [tooltip, setTooltip] = useState<GeneralTooltipDataType | null>(null);
 
-  const mapData = useMemo(
+  const mapData: any = useMemo(
     () =>
       activeTab === "outages"
         ? mardinOutageMockData
-        : mardinNotificationMockData,
-    [activeTab]
+        : data,
+    [activeTab, data]
   );
 
   const getOutageColor = (value: number): string => {
@@ -38,6 +37,11 @@ export const MardinSvg = () => {
 
   const getColor =
     activeTab === "outages" ? getOutageColor : getNotificationColor;
+
+  const getValue = (cityName: string) => {
+    return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.totalNotifications
+  }
+
   return (
     <div className="map-graph">
       <div className="map-graph__svg">
@@ -53,12 +57,12 @@ export const MardinSvg = () => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(mapData.derik.value)}
+            fill={getColor(getValue("DERİK"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: mapData.derik.value,
+                info: getValue("DERİK")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -72,12 +76,12 @@ export const MardinSvg = () => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(mapData.mazidagi.value)}
+            fill={getColor(getValue("MAZIDAĞI"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: mapData.mazidagi.value,
+                info: getValue("MAZIDAĞI")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -91,12 +95,12 @@ export const MardinSvg = () => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(mapData.savur.value)}
+            fill={getColor(getValue("SAVUR"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: mapData.savur.value,
+                info: getValue("SAVUR")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -110,12 +114,12 @@ export const MardinSvg = () => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(mapData.kiziltepe.value)}
+            fill={getColor(getValue("KIZILTEPE"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: mapData.kiziltepe.value,
+                info: getValue("KIZILTEPE")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -129,12 +133,12 @@ export const MardinSvg = () => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(mapData.yesilli.value)}
+            fill={getColor(getValue("YEŞİLLİ"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: mapData.yesilli.value,
+                info: getValue("YEŞİLLİ")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -148,12 +152,12 @@ export const MardinSvg = () => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(mapData.omerli.value)}
+            fill={getColor(getValue("ÖMERLİ"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: mapData.omerli.value,
+                info: getValue("ÖMERLİ")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -167,12 +171,12 @@ export const MardinSvg = () => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(mapData.nusaybin.value)}
+            fill={getColor(getValue("NUSAYBİN"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: mapData.nusaybin.value,
+                info: getValue("NUSAYBİN")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -186,12 +190,12 @@ export const MardinSvg = () => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(mapData.midyat.value)}
+            fill={getColor(getValue("MİDYAT"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: mapData.midyat.value,
+                info: getValue("MİDYAT")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -205,12 +209,12 @@ export const MardinSvg = () => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(mapData.dargecit.value)}
+            fill={getColor(getValue("DARGEÇİT"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: mapData.dargecit.value,
+                info: getValue("DARGEÇİT")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -224,12 +228,12 @@ export const MardinSvg = () => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(mapData.artuklu.value)}
+            fill={getColor(getValue("ARTUKLU"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: mapData.artuklu.value,
+                info: getValue("ARTUKLU")
               })
             }
             onMouseLeave={() => setTooltip(null)}

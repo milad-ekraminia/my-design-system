@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { MapContainer, TileLayer, WMSTileLayer } from "react-leaflet";
 import { useLayerTree } from "./useLayerTree";
 import { LayerTreeControl } from "./LayerTreeControl";
@@ -10,18 +10,18 @@ import "./map.scss";
 const WMS_BASE_URL = import.meta.env.VITE_GEOSERVER_WMS_BASE_URL;
 
 const LAYER_NAMES = [
-  'soms_dicle_gis_ws:lv_breaker',
-  'soms_dicle_gis_ws:rekortman',
-  'soms_dicle_gis_ws:distribution_box',
-  'soms_dicle_gis_ws:pole',
-  'soms_dicle_gis_ws:lv_lines',
-  'soms_dicle_gis_ws:hv_lines',
-  'soms_dicle_gis_ws:circuitbreaker',
-  'soms_dicle_gis_ws:separator',
-  'soms_dicle_gis_ws:transformer',
-  'soms_dicle_gis_ws:switchgear',
-  'soms_dicle_gis_ws:station',
-  'soms_dicle_gis_ws:city'
+  "soms_dicle_gis_ws:lv_breaker",
+  "soms_dicle_gis_ws:rekortman",
+  "soms_dicle_gis_ws:distribution_box",
+  "soms_dicle_gis_ws:pole",
+  "soms_dicle_gis_ws:lv_lines",
+  "soms_dicle_gis_ws:hv_lines",
+  "soms_dicle_gis_ws:circuitbreaker",
+  "soms_dicle_gis_ws:separator",
+  "soms_dicle_gis_ws:transformer",
+  "soms_dicle_gis_ws:switchgear",
+  "soms_dicle_gis_ws:station",
+  "soms_dicle_gis_ws:city"
 ];
 
 const BASE_LAYERS: TileBaseLayer[] = [
@@ -54,7 +54,12 @@ export const OutageMap: React.FC = () => {
       center={position}
       zoom={8}
       maxZoom={25}
-      style={{ height: "100vh", width: "100vw" }}
+      style={{
+        height: "100%",
+        width: "100%",
+        gridColumn: "span 12",
+        borderRadius: "4px",
+      }}
     >
       {selectedBase && (
           <TileLayer

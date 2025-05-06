@@ -23,7 +23,7 @@ export const LayerSymbolTree: React.FC<Props> = ({
             style={{
                 position: "absolute",
                 top: 24,
-                right: 125,
+                right: 24,
                 background: "rgba(255,255,255,0.98)",
                 borderRadius: 12,
                 zIndex: 1100,

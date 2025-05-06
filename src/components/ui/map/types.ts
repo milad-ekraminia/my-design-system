@@ -16,9 +16,17 @@ export type PopupState = {
   layer: string;
 } | null;
 
+export type TileBaseLayer = {
+  id: string;
+  label: string;
+  url: string;
+  previewUrl?: string;
+};
+
 export type Layer = {
   name: string;
   label: string;
   legendUrl: string;
   visible: boolean;
+  zIndex: number;
 };

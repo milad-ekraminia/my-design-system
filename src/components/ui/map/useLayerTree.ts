@@ -10,6 +10,7 @@ export function useLayerTree(layers: string[], layerLabels: string[]) {
       label: layerLabels[i] || name,
       legendUrl: "",
       visible: true,
+      zIndex: 1000 + (layers.length - i), // Highest zIndex on top in list order
     }))
   );
 

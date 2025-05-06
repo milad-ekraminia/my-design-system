@@ -9,18 +9,18 @@ import "./map.scss";
 const WMS_BASE_URL = import.meta.env.VITE_GEOSERVER_WMS_BASE_URL;
 
 const LAYER_NAMES = [
-  'soms_dicle_gis:city',
-  'soms_dicle_gis:station',
-  'soms_dicle_gis:switchgear',
-  'soms_dicle_gis:transformer',
-  'soms_dicle_gis:separator',
-  'soms_dicle_gis:circuitbreaker',
-  'soms_dicle_gis:hv_lines',
-  'soms_dicle_gis:lv_lines',
-  'soms_dicle_gis:pole',
-  'soms_dicle_gis:distribution_box',
-  'soms_dicle_gis:rekortman',
-  'soms_dicle_gis:lv_breaker'
+  "soms_dicle_gis:city",
+  "soms_dicle_gis:station",
+  "soms_dicle_gis:switchgear",
+  "soms_dicle_gis:transformer",
+  "soms_dicle_gis:separator",
+  "soms_dicle_gis:circuitbreaker",
+  "soms_dicle_gis:hv_lines",
+  "soms_dicle_gis:lv_lines",
+  "soms_dicle_gis:pole",
+  "soms_dicle_gis:distribution_box",
+  "soms_dicle_gis:rekortman",
+  "soms_dicle_gis:lv_breaker",
 ];
 
 const LAYER_LABELS = LAYER_NAMES.map((l) => l.split(":")[1]);
@@ -35,7 +35,12 @@ export const OutageMap: React.FC = () => {
       center={position}
       zoom={8}
       maxZoom={25}
-      style={{ height: "100vh", width: "100vw" }}
+      style={{
+        height: "100%",
+        width: "100%",
+        gridColumn: "span 12",
+        borderRadius: "4px",
+      }}
     >
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

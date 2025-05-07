@@ -1,9 +1,10 @@
 import Table from "@/components/ui/Table/table";
 import {
-  notificationCountColumns,
-  notificationCountMockaData,
+  districts,
+  notificationCountColumns
 } from "@/helpers/data/dashboard";
 import { useNotificationSourceSystemCount } from "@/hooks/dashboard";
+import { useState } from "react";
 import DashboardMap from "../../map-graph/dashboard-map";
 import DashboardTableHeader from "../dashboard-table-header";
 
@@ -17,9 +18,20 @@ const outageLegendItems = [
 
 const NotificationsContent = () => {
 
+  const [provinceValue, setProvinceValue] = useState<number>(-1);
+  const [cityValue, setCityValue] = useState(-1);
+
   const { data, isLoading } = useNotificationSourceSystemCount();
 
-  console.log("notificationSourceSystemCount : ", data)
+  const province = districts.find((elem) => elem.value === provinceValue);
+
+  let filteredList = provinceValue > 0 ?
+    data?.find((elem: any) => elem?.city === province?.id)?.districts :
+    data ?? [];
+
+  if (cityValue !== -1) {
+    filteredList = filteredList?.filter((elem: any) => elem?.district === cityValue);
+  }
 
   return (
     <>
@@ -30,13 +42,34 @@ const NotificationsContent = () => {
         data={data}
       />
       <Table
-        data={notificationCountMockaData}
+        data={provinceValue === -1 ? filteredList?.map((elem: any, index: number) => ({
+          ...elem,
+          id: index + 1,
+          name: elem?.city,
+          children: elem?.districts?.map((child: any, index: number) => ({
+            ...child,
+            id: index + 1,
+            name: child?.district,
+          }))
+        })) :
+          filteredList?.map((child: any, index: number) => ({
+            ...child,
+            id: index + 1,
+            name: child?.district,
+          }))}
         columns={notificationCountColumns}
         isLoading={isLoading}
         renderLoading={() => <div>Loading...</div>}
-        maxHeight="150px"
+        maxHeight="220px"
+        hasPagination={false}
         headerChildren={
-          <DashboardTableHeader title="Bildirim Kaynak Sistem Sayısı" />
+          <DashboardTableHeader
+            provinceValue={provinceValue}
+            setProvinceValue={setProvinceValue}
+            cityValue={cityValue}
+            setCityValue={setCityValue}
+            data={data}
+            title="Bildirim Kaynak Sistem Sayısı" />
         }
       />
     </>

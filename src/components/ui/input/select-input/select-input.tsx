@@ -1,13 +1,13 @@
+import { CheckIconSvg } from "@/assets/icons/check-svg";
+import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
+import { getClassNames } from "@/helpers/get-class-names";
 import { useEffect, useRef, useState } from "react";
 import "./select-input.scss";
-import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
-import { CheckIconSvg } from "@/assets/icons/check-svg";
-import { getClassNames } from "@/helpers/get-class-names";
 
 interface DropDownOptionsType {
   displayName: string;
   value: number;
-  id: number;
+  id: string;
 }
 
 interface DropDownProps {
@@ -33,9 +33,8 @@ const SelectInput = ({
 }: DropDownProps) => {
   const selectRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [selectedOption, setSelectedOption] = useState<number | undefined>(
-    selected
-  );
+  const [selectedOption, setSelectedOption] = useState<number | string | undefined>(selected);
+
   const handleOpenDropdown = () => {
     if (!disabled) setIsOpen(!isOpen);
   };
@@ -60,6 +59,7 @@ const SelectInput = ({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
   return (
     <div className="select-input" ref={selectRef}>
       {label && (
@@ -76,24 +76,22 @@ const SelectInput = ({
       >
         {selectedOption
           ? options.find((option) => option.value === selectedOption)
-              ?.displayName
+            ?.displayName
           : placeholder}
         <ChevronDownSvg />
       </button>
       {isOpen && (
         <ul
-          className={`select-input__dropdown ${
-            openDirection === "up" ? "dropdown-up" : "dropdown-down"
-          }`}
+          className={`select-input__dropdown ${openDirection === "up" ? "dropdown-up" : "dropdown-down"
+            }`}
         >
           {options.map((option) => (
             <li className="dropdown-item" key={option.id}>
               <button
-                className={`dropdown-option ${
-                  selectedOption === option.value
-                    ? "dropdown-option-selected"
-                    : ""
-                }`}
+                className={`dropdown-option ${selectedOption === option.value
+                  ? "dropdown-option-selected"
+                  : ""
+                  }`}
                 onClick={() => handleSelectOption(option)}
               >
                 {option.displayName}

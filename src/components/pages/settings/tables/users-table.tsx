@@ -1,10 +1,10 @@
 import Table from "@/components/ui/Table/table";
-import UsersTableHeader from "./users-table-header";
 import {
   settingsUsersTableData,
   userTableColumn,
 } from "@/helpers/data/settings";
 import { useState } from "react";
+import UsersTableHeader from "./users-table-header";
 interface SettingsUsersTableProps {
   handlebackClick: (section: string) => void;
   setIsDeleteModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -20,7 +20,8 @@ const UsersTable = ({
   setDrawerTitle,
 }: SettingsUsersTableProps) => {
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
-  const handleEdit = () => {setAddUserModalOpen(true)
+  const handleEdit = () => {
+    setAddUserModalOpen(true)
     setDrawerTitle("Kullanıcı Güncelleme");
   };
 
@@ -44,14 +45,14 @@ const UsersTable = ({
   };
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
-      if (selectedRows.length === settingsUsersTableData.length) {
+      if (selectedRows?.length === settingsUsersTableData.length) {
         deselectAllRows();
       } else {
         selectAllRows();
       }
     } else {
-      if (selectedRows.includes(id)) {
-        setSelectedRows(selectedRows.filter((rowId) => rowId !== id));
+      if (selectedRows?.includes(id)) {
+        setSelectedRows(selectedRows?.filter((rowId) => rowId !== id));
       } else {
         setSelectedRows([...selectedRows, id]);
       }

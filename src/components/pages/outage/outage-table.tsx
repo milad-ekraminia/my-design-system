@@ -1,15 +1,15 @@
+import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import OutageTableHeader from "./table-header/outage-table-header";
-import { useRef, useState } from "react";
-import "./outage.scss";
 import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage";
+import { useOutages } from "@/hooks/outage";
+import { useOutageActions } from "@/hooks/use-outage-actions";
+import { openDrawer } from "@/store/app/drawer-slice";
+import { useRef, useState } from "react";
+import { useDispatch } from "react-redux";
+import "./outage.scss";
 import OutageOperationContent from "./table-header/operations/outage-operation-content";
 import OutageOperationSections from "./table-header/operations/outage-operations-sections";
-import { useDispatch } from "react-redux";
-import { openDrawer } from "@/store/app/drawer-slice";
-import { useOutageActions } from "@/hooks/use-outage-actions";
-import { useOutages } from "@/hooks/outage";
-import { Loader } from "@/components/ui/loader/loader";
+import OutageTableHeader from "./table-header/outage-table-header";
 
 const OutageTable = () => {
   const dispatch = useDispatch();
@@ -81,7 +81,7 @@ const OutageTable = () => {
       y = window.innerHeight - menuHeight - 10;
     }
 
-    if (selectedRows.length === 0 && rowId !== undefined) {
+    if (selectedRows?.length === 0 && rowId !== undefined) {
       setSelectedRows([rowId]);
     }
 
@@ -90,14 +90,14 @@ const OutageTable = () => {
 
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
-      if (selectedRows.length === data?.items.length) {
+      if (selectedRows?.length === data?.items.length) {
         deselectAllRows();
       } else {
         selectAllRows();
       }
     } else {
-      if (selectedRows.includes(id)) {
-        setSelectedRows(selectedRows.filter((rowId) => rowId !== id));
+      if (selectedRows?.includes(id)) {
+        setSelectedRows(selectedRows?.filter((rowId) => rowId !== id));
       } else {
         setSelectedRows([...selectedRows, id]);
       }
@@ -105,7 +105,7 @@ const OutageTable = () => {
   };
 
   const selectAllRows = () => {
-    setSelectedRows(data?.items.map((row) => row.outageID));
+    setSelectedRows(data?.items?.map((row) => row.outageID));
   };
 
   const deselectAllRows = () => {

@@ -1,17 +1,17 @@
-import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
-import CancelNotification from "./cancel-notification";
-import { DrawerTable } from "./drawer-table";
 import Drawer from "@/components/ui/drawer/drawer";
+import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import TreeChart from "@/components/ui/tree-chart/tree-chart";
-import { DrawerForms } from "./drawer-forms";
-import DetailsDrawer from "./details-drawer";
-import EnergyDrawer from "./energy-drawer";
-import RedirectOutage from "./redirect-outage";
 import {
   outageOperationColumns,
   outageOperationData,
 } from "@/helpers/data/outage";
 import { useState } from "react";
+import CancelNotification from "./cancel-notification";
+import DetailsDrawer from "./details-drawer";
+import { DrawerForms } from "./drawer-forms";
+import { DrawerTable } from "./drawer-table";
+import EnergyDrawer from "./energy-drawer";
+import RedirectOutage from "./redirect-outage";
 
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -78,7 +78,7 @@ const OutageOperationSections = ({
         title={modalValues.title}
         description={modalValues.description}
         onConfirm={() => {
-          handleConfirm({chosenRows, formValues});
+          handleConfirm({ chosenRows: selectedRows, formValues });
         }}
         onCancel={handleCancel}
         submitButtonText={"Onayla"}
@@ -117,7 +117,7 @@ const OutageOperationSections = ({
         size={drawerValues?.type == "data" ? "lg" : "md"}
         closeBtnText={
           drawerValues?.type == "energy" ||
-          drawerValues?.type == "redirect-outage"
+            drawerValues?.type == "redirect-outage"
             ? "Vazgeç "
             : undefined
         }
@@ -135,8 +135,8 @@ const OutageOperationSections = ({
         {drawerValues?.type == "energy" ? <EnergyDrawer /> : null}
         {drawerValues?.type == "redirect-outage" ? <RedirectOutage /> : null}
         {drawerValues?.type != "data" &&
-        drawerValues?.type != "energy" &&
-        drawerValues?.type != "redirect-outage" ? (
+          drawerValues?.type != "energy" &&
+          drawerValues?.type != "redirect-outage" ? (
           <DrawerForms drawerValues={drawerValues} />
         ) : null}
       </Drawer>

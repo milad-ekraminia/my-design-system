@@ -1,10 +1,10 @@
 // useOutageActions.ts
+import { useToast } from "@/providers/toast-provider";
+import { openDrawer } from "@/store/app/drawer-slice";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { openDrawer } from "@/store/app/drawer-slice";
 import { useDeleteOutage } from "./outage";
-import { useToast } from "@/providers/toast-provider";
-import { useQueryClient } from "@tanstack/react-query";
 
 interface DrawerValues {
   title: string;
@@ -108,7 +108,7 @@ export const useOutageActions = () => {
         setModalValues({
           title: "Kesinti İptali",
           description:
-            selectedRows && selectedRows.length > 1
+            selectedRows && selectedRows?.length > 1
               ? "Seçili kesinti veya kesintiler iptal edilip bu kesinti/kesintilere bağlı bildirimler açığa çıkacaktır. Onaylıyor musunuz?"
               : "",
           type: "cancel-notif",
@@ -135,7 +135,7 @@ export const useOutageActions = () => {
         setModalValues({
           title: "Kesintiyi Arşivle",
           description:
-            selectedRows && selectedRows.length > 1
+            selectedRows && selectedRows?.length > 1
               ? "Seçtiğiniz kesintiler arşivlenecektir. Onaylıyor musunuz?"
               : "",
           type: "archive-notif",
@@ -189,7 +189,7 @@ export const useOutageActions = () => {
         setModalValues({
           title: "Planlı Kesintiyi Onayla",
           description:
-            selectedRows && selectedRows.length > 1
+            selectedRows && selectedRows?.length > 1
               ? "Seçtiğiniz planlı kesintiler onaylanacaktır. Onaylıyor musunuz?"
               : "",
           type: "planned-outage",

@@ -2,9 +2,9 @@ import { ListSvg } from "@/assets/icons/list-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
 
+import { useNotificationOperations } from "@/hooks/use-notification-action";
 import NotificationOperationsContent from "./notification-operations-content";
 import NotificationOperationsSections from "./notification-operations-sections";
-import { useNotificationOperations } from "@/hooks/use-notification-action";
 
 interface OperationsProps {
   selectedRows?: number[];
@@ -38,12 +38,12 @@ export const NotificationOperations = ({
           <div className="operation-title">
             <span >Operasyonlar</span>
             <div className="operation-title-amount">
-              {selectedRows.length > 0 ? selectedRows.length : ""} Bildirim
+              {selectedRows?.length > 0 ? selectedRows?.length : ""} Bildirim
             </div>
           </div>
         }
         toggleBtn={
-          <Button onClick={() => {}} variant="secondary" leftIcon={<ListSvg />}>
+          <Button onClick={() => { }} variant="secondary" leftIcon={<ListSvg />}>
             <span >Operasyonlar</span>
           </Button>
         }

@@ -2,9 +2,9 @@ import { ListSvg } from "@/assets/icons/list-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
 
+import { useOutageActions } from "@/hooks/use-outage-actions";
 import OutageOperationContent from "./outage-operation-content";
 import OutageOperationSections from "./outage-operations-sections";
-import { useOutageActions } from "@/hooks/use-outage-actions";
 
 interface OperationsProps {
   selectedRows?: number[];
@@ -36,12 +36,12 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           <div className="operation-title">
             <span>Operasyonlar</span>
             <div className="operation-title-amount">
-              {selectedRows.length > 0 ? selectedRows.length : ""} Kesinti
+              {selectedRows?.length > 0 ? selectedRows?.length : ""} Kesinti
             </div>
           </div>
         }
         toggleBtn={
-          <Button onClick={() => {}} variant="secondary" leftIcon={<ListSvg />}>
+          <Button onClick={() => { }} variant="secondary" leftIcon={<ListSvg />}>
             <span>Operasyonlar</span>
           </Button>
         }

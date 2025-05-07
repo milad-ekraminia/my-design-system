@@ -1,3 +1,4 @@
+import Table from "@/components/ui/Table/table";
 import Tabs from "@/components/ui/tabs/tabs";
 import {
   getOutageDetailsColumns,
@@ -14,12 +15,11 @@ import {
   tabTwoColumn as tabTwoColumnConfig,
   tabTwoData,
 } from "@/helpers/data/outage";
-import { useEffect, useState } from "react";
-import Table from "@/components/ui/Table/table";
-import DetailsUploadTableHeader from "./details/details-upload-table-header";
-import DataDetails from "./details/data-details";
 import { closeDrawer, openDrawer } from "@/store/app/drawer-slice";
+import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
+import DataDetails from "./details/data-details";
+import DetailsUploadTableHeader from "./details/details-upload-table-header";
 interface DetailsDrawerProps {
   onClose: () => void;
 }
@@ -46,14 +46,14 @@ const DetailsDrawer = ({ onClose }: DetailsDrawerProps) => {
 
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
-      if (selectedRows.length === activeTableData.length) {
+      if (selectedRows?.length === activeTableData.length) {
         deselectAllRows();
       } else {
         selectAllRows();
       }
     } else {
-      if (selectedRows.includes(id)) {
-        setSelectedRows(selectedRows.filter((rowId) => rowId !== id));
+      if (selectedRows?.includes(id)) {
+        setSelectedRows(selectedRows?.filter((rowId) => rowId !== id));
       } else {
         setSelectedRows([...selectedRows, id]);
       }

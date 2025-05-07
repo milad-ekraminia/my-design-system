@@ -1,14 +1,14 @@
-import React, { useEffect, useRef } from "react";
-import { VirtualItem, Virtualizer } from "@tanstack/react-virtual";
-import { flexRender, Row } from "@tanstack/react-table";
-import { ITableProps } from "@/types/components/ui/table";
-import { Checkbox } from "@/components/ui/input/check-box/check-box";
-import { ChevronRightSvg } from "@/assets/icons/chevron-right-svg";
 import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
+import { ChevronRightSvg } from "@/assets/icons/chevron-right-svg";
+import { Checkbox } from "@/components/ui/input/check-box/check-box";
+import { ITableProps } from "@/types/components/ui/table";
+import { flexRender, Row } from "@tanstack/react-table";
+import { VirtualItem, Virtualizer } from "@tanstack/react-virtual";
+import React, { useEffect, useRef } from "react";
 
 interface ITableRowProps<T>
   extends Pick<ITableProps<T>, "columns">,
-    React.HTMLProps<HTMLTableRowElement> {
+  React.HTMLProps<HTMLTableRowElement> {
   rowIndex: number;
   rowVirtualizer: Virtualizer<HTMLDivElement, Element>;
   row: Row<T>;
@@ -23,7 +23,7 @@ interface ITableRowProps<T>
     event: React.MouseEvent<HTMLDivElement>,
     rowId?: number
   ) => void;
-  idKey?:string;
+  idKey?: string;
 }
 
 const TableRowMemo = <T,>({
@@ -35,7 +35,7 @@ const TableRowMemo = <T,>({
   selectRowsHandler,
   selectedRows = [],
   hasRadio = false,
-  setRadioSelect = () => {},
+  setRadioSelect = () => { },
   selectedItem,
   handleContextMenu,
   idKey,
@@ -63,9 +63,9 @@ const TableRowMemo = <T,>({
     });
   }, [rowIndex]);
   const rowId = (row.original as any)?.[idKey ?? "id"]; // fallback to "id"
-  const isChecked = selectedRows.includes(Number(rowId));
+  const isChecked = selectedRows?.includes(Number(rowId));
 
-  // const isChecked = selectedRows.includes(Number(row?.original?.id));
+  // const isChecked = selectedRows?.includes(Number(row?.original?.id));
   const hasChildren =
     Array.isArray(row.original.children) && row.original.children.length > 0;
   const isParentRow =

@@ -1,16 +1,16 @@
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
-import NotificationCancelation from "./notification-cancelation";
-import { DrawerForms } from "./drawer-forms";
-import { DrawerTable } from "./drawer-table";
-import DetailsDrawer from "./details-drawer";
-import ForwardNotification from "./forward-notification-drawer";
 import {
   outageColumns as outageColumnsConfig,
   outageData,
 } from "@/helpers/data/outage";
-import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import DetailsDrawer from "./details-drawer";
+import { DrawerForms } from "./drawer-forms";
+import { DrawerTable } from "./drawer-table";
+import ForwardNotification from "./forward-notification-drawer";
+import NotificationCancelation from "./notification-cancelation";
 interface OperationsSectionProps {
   selectedRows: number[];
   isModalOpen: boolean;
@@ -54,16 +54,20 @@ const NotificationOperationsSections = ({
   setForwardDrawer,
   setTableDrawer,
 }: OperationsSectionProps) => {
+
+  console.log("selectedRows : ", selectedRows)
+
   const dispatch = useDispatch();
   const [chosenRows, setChosenRows] = useState<number[]>([]);
-    const [formValues, setFormValues] = useState({
-      reason: -1,
-      description: "",
-    });
+  const [formValues, setFormValues] = useState({
+    reason: -1,
+    description: "",
+  });
   const handleRowClick = (rowData: number) => {
     dispatch(openDrawer({ title: "TBC524", type: "outage" }));
   };
   const outageColumns = outageColumnsConfig(handleRowClick);
+
   return (
     <>
       <NotificationModal
@@ -71,7 +75,7 @@ const NotificationOperationsSections = ({
         onClose={handleCloseModal}
         title={"Bildirimi İptal Et"}
         onConfirm={() => {
-          handleConfirm({ chosenRows, formValues });
+          handleConfirm({ chosenRows: selectedRows, formValues });
         }}
         onCancel={handleCancel}
         submitButtonText="Onayla"

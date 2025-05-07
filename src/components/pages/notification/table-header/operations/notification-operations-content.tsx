@@ -20,7 +20,7 @@ const NotificationOperationsContent = ({
   optionsHandler,
   toggleDropdown,
 }: OperationsProps) => {
-  const IsMultiple = selectedRows.length > 1;
+  const IsMultiple = selectedRows?.length > 1;
 
   return (
     <div className="menu-container">

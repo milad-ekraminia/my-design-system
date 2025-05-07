@@ -5,9 +5,9 @@ import { cancelationReasonsOptions } from "@/helpers/data/notification";
 import {
   archiveOutageColumn as archiveOutageColumnConfig,
   archiveOutageData,
+  outageColumns as outageColumnsConfig,
   plannedOutageColumn as plannedOutageColumnConfig,
   plannedOutageData,
-  outageColumns as outageColumnsConfig,
 } from "@/helpers/data/outage";
 import { useOutages } from "@/hooks/outage";
 import { openDrawer } from "@/store/app/drawer-slice";
@@ -41,19 +41,23 @@ const CancelNotification = ({
   chosenRows,
   setChosenRows,
 }: CancelNotificationProps) => {
+
   const dispatch = useDispatch();
 
   const handleRowClick = (rowData: number, type: string) => {
     handleCloseModal();
     dispatch(openDrawer({ title: "TBC524", type }));
   };
+
   const archiveOutageColumn = archiveOutageColumnConfig(handleRowClick);
   const plannedOutageColumn = plannedOutageColumnConfig(handleRowClick);
 
   const { data } = useOutages();
-  const cancellationData = data?.items.filter((item) =>
-    selectedRows.includes(item.outageID)
+
+  const cancellationData = data?.data?.items?.filter((item) =>
+    selectedRows?.includes(item.outageID)
   );
+
   const getDataArr = () => {
     if (modalValues?.type === "planned-outage") {
       return plannedOutageData;
@@ -67,26 +71,29 @@ const CancelNotification = ({
   const dataArr = getDataArr();
 
   useEffect(() => {
-    setChosenRows([...dataArr.map((row) => row?.outageID)]);
+    setChosenRows([...dataArr?.map((row) => row?.outageID)]);
   }, []);
+
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
-      if (chosenRows.length === dataArr.length) {
+      if (chosenRows?.length === dataArr?.length) {
         deselectAllRows();
       } else {
         selectAllRows();
       }
     } else {
-      if (chosenRows.includes(id)) {
-        setChosenRows(chosenRows.filter((rowId) => rowId !== id));
+      if (chosenRows?.includes(id)) {
+        setChosenRows(chosenRows?.filter((rowId) => rowId !== id));
       } else {
         setChosenRows([...chosenRows, id]);
       }
     }
   };
+
   const selectAllRows = () => {
-    setChosenRows(dataArr.map((row) => row.outageID));
+    setChosenRows(dataArr?.map((row) => row?.outageID));
   };
+
   const deselectAllRows = () => {
     setChosenRows([]);
   };
@@ -94,7 +101,9 @@ const CancelNotification = ({
   const handleOutageRowClick = (rowData: number) => {
     dispatch(openDrawer({ title: "TBC524", type: "outage" }));
   };
+
   const outageColumns = outageColumnsConfig(handleOutageRowClick);
+
   const handleChange = (key: "reason" | "description", value: string) => {
     setFormValues((prev) => ({
       ...prev,
@@ -110,14 +119,15 @@ const CancelNotification = ({
           modalValues?.type === "planned-outage"
             ? plannedOutageData
             : modalValues?.type === "archive-notif"
-            ? archiveOutageData
-            : cancellationData;
+              ? archiveOutageData
+              : cancellationData;
+        
         const tableColumns =
           modalValues?.type === "planned-outage"
             ? plannedOutageColumn
             : modalValues?.type === "archive-notif"
-            ? archiveOutageColumn
-            : outageColumns;
+              ? archiveOutageColumn
+              : outageColumns;
 
         return (
           <div className="multiple-cancel-notification">

@@ -36,13 +36,13 @@ const UsersTableHeader = ({
         <Button
           variant="primary"
           leftIcon={
-            <AddPlusSvg stroke={selectedRows.length > 0 ? "#98a2b3" : "#fff"} />
+            <AddPlusSvg stroke={selectedRows?.length > 0 ? "#98a2b3" : "#fff"} />
           }
           onClick={() => {
             setAddUserModalOpen(true);
             setDrawerTitle("Yeni Kullanıcı Ekleme");
           }}
-          disabled={selectedRows.length > 0}
+          disabled={selectedRows?.length > 0}
         >
           Yeni Kullanıcı Ekle
         </Button>
@@ -51,7 +51,7 @@ const UsersTableHeader = ({
         </Button>
         <Button
           variant={"danger"}
-          disabled={selectedRows.length === 0}
+          disabled={selectedRows?.length === 0}
           leftIcon={<TrashSvg stroke={"#fff"} />}
           onClick={() => {
             handleMultiDelete();

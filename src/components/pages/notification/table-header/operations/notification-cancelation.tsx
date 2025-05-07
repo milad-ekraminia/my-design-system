@@ -7,7 +7,7 @@ import {
 } from "@/helpers/data/notification";
 import { useNotifcation } from "@/hooks/notifications";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 interface NotificationCancelationProps {
   selectedRows: number[];
@@ -30,36 +30,38 @@ const NotificationCancelation = ({
 }: NotificationCancelationProps) => {
   const dispatch = useDispatch();
   const { data } = useNotifcation();
+
   const cancellationData = data?.data?.items?.filter((item) =>
-    selectedRows.includes(item?.notificationID)
+    selectedRows?.includes(item?.notificationID)
   );
 
   useEffect(() => {
-    if (cancellationData) {
+    if (cancellationData?.length > 0) {
       setChosenRows([...cancellationData.map((row) => row?.notificationID)]);
     }
-  }, []);
+  }, [cancellationData, setChosenRows]);
   const handleRowClick = () => {
     dispatch(openDrawer({ title: "TBC524", type: "notification" }));
   };
   const notificationColumns = notificationColumnsConfig(handleRowClick);
+
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
-      if (chosenRows.length === cancellationData.length) {
+      if (chosenRows?.length === cancellationData?.length) {
         deselectAllRows();
       } else {
         selectAllRows();
       }
     } else {
-      if (chosenRows.includes(id)) {
-        setChosenRows(chosenRows.filter((rowId) => rowId !== id));
+      if (chosenRows?.includes(id)) {
+        setChosenRows(chosenRows?.filter((rowId) => rowId !== id));
       } else {
         setChosenRows([...chosenRows, id]);
       }
     }
   };
   const selectAllRows = () => {
-    setChosenRows(cancellationData.map((row) => row?.notificationID));
+    setChosenRows(cancellationData?.map((row) => row?.notificationID));
   };
   const deselectAllRows = () => {
     setChosenRows([]);

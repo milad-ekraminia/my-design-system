@@ -15,7 +15,7 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
       activeTab === "outages"
         ? batmanOutageMockData
         : data,
-    [activeTab]
+    [activeTab, data]
   );
 
   const getOutageColor = (value: number): string => {

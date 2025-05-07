@@ -1,19 +1,18 @@
-import { GeneralTooltipDataType } from "@/types/components/pages/dashboard";
+import {
+  siirtOutageMockData
+} from "@/helpers/data/dashboard";
+import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
+import { DataProps, DistrictsProps, GeneralTooltipDataType } from "@/types/components/pages/dashboard";
 import { useMemo, useState } from "react";
 import GeneralMapTooltip from "../tooltip/general-map-tooltip";
-import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
-import {
-  siirtNotificationMockData,
-  siirtOutageMockData,
-} from "@/helpers/data/dashboard";
 
-export const SiirtSvg = () => {
+export const SiirtSvg = ({ data }: { data?: DataProps }) => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
   const [tooltip, setTooltip] = useState<GeneralTooltipDataType | null>(null);
 
-  const mapData = useMemo(
+  const mapData: any = useMemo(
     () =>
-      activeTab === "outages" ? siirtOutageMockData : siirtNotificationMockData,
+      activeTab === "outages" ? siirtOutageMockData : data,
     [activeTab]
   );
 
@@ -36,6 +35,11 @@ export const SiirtSvg = () => {
 
   const getColor =
     activeTab === "outages" ? getOutageColor : getNotificationColor;
+
+  const getValue = (cityName: string) => {
+    return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.totalNotifications
+  }
+
   return (
     <div className="map-graph">
       <div className="map-graph__svg">
@@ -73,12 +77,12 @@ export const SiirtSvg = () => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(mapData.pervari.value)}
+            fill={getColor(getValue("PERVARİ"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: mapData.pervari.value,
+                info: getValue("PERVARİ")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -92,12 +96,12 @@ export const SiirtSvg = () => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(mapData.tillo.value)}
+            fill={getColor(getValue("TİLLO"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: mapData.tillo.value,
+                info: getValue("TİLLO")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -111,12 +115,12 @@ export const SiirtSvg = () => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(mapData.siirtMerkezi.value)}
+            fill={getColor(getValue("SİİRT MERKEZ"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: mapData.siirtMerkezi.value,
+                info: getValue("SİİRT MERKEZ")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -130,12 +134,12 @@ export const SiirtSvg = () => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(mapData.kurtalan.value)}
+            fill={getColor(getValue("KURTALAN"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: mapData.kurtalan.value,
+                info: getValue("KURTALAN")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -149,12 +153,12 @@ export const SiirtSvg = () => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(mapData.eruh.value)}
+            fill={getColor(getValue("ERUH"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: mapData.eruh.value,
+                info: getValue("ERUH")
               })
             }
             onMouseLeave={() => setTooltip(null)}

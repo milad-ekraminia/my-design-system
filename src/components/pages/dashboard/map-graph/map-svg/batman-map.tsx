@@ -1,21 +1,20 @@
-import { useMemo, useState } from "react";
-import GeneralMapTooltip from "../tooltip/general-map-tooltip";
-import { GeneralTooltipDataType } from "@/types/components/pages/dashboard";
 import {
-  batmanNotificationMockData,
-  batmanOutageMockData,
+  batmanOutageMockData
 } from "@/helpers/data/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
+import { DataProps, DistrictsProps, GeneralTooltipDataType } from "@/types/components/pages/dashboard";
+import { useMemo, useState } from "react";
+import GeneralMapTooltip from "../tooltip/general-map-tooltip";
 
-export const BatmanSvg = () => {
+export const BatmanSvg = ({ data }: { data?: DataProps }) => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
   const [tooltip, setTooltip] = useState<GeneralTooltipDataType | null>(null);
 
-  const mapData = useMemo(
+  const mapData: any = useMemo(
     () =>
       activeTab === "outages"
         ? batmanOutageMockData
-        : batmanNotificationMockData,
+        : data,
     [activeTab]
   );
 
@@ -38,6 +37,11 @@ export const BatmanSvg = () => {
 
   const getColor =
     activeTab === "outages" ? getOutageColor : getNotificationColor;
+
+  const getValue = (cityName: string) => {
+    return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.totalNotifications
+  }
+
   return (
     <svg
       width="100%"
@@ -53,12 +57,12 @@ export const BatmanSvg = () => {
         stroke="white"
         strokeWidth="1.2296"
         strokeMiterlimit="10"
-        fill={getColor(mapData.besiri.value)}
+        fill={getColor(getValue("BEŞİRİ"))}
         onMouseEnter={(e) =>
           setTooltip({
             x: e.clientX,
             y: e.clientY,
-            info: mapData.besiri.value,
+            info: getValue("BEŞİRİ")
           })
         }
         onMouseLeave={() => setTooltip(null)}
@@ -72,12 +76,12 @@ export const BatmanSvg = () => {
         stroke="white"
         strokeWidth="1.2296"
         strokeMiterlimit="10"
-        fill={getColor(mapData.sason.value)}
+        fill={getColor(getValue("SASON"))}
         onMouseEnter={(e) =>
           setTooltip({
             x: e.clientX,
             y: e.clientY,
-            info: mapData.sason.value,
+            info: getValue("SASON")
           })
         }
         onMouseLeave={() => setTooltip(null)}
@@ -93,12 +97,12 @@ export const BatmanSvg = () => {
         stroke="white"
         strokeWidth="1.2296"
         strokeMiterlimit="10"
-        fill={getColor(mapData.kozluk.value)}
+        fill={getColor(getValue("KOZLUK"))}
         onMouseEnter={(e) =>
           setTooltip({
             x: e.clientX,
             y: e.clientY,
-            info: mapData.kozluk.value,
+            info: getValue("KOZLUK")
           })
         }
         onMouseLeave={() => setTooltip(null)}
@@ -114,12 +118,12 @@ export const BatmanSvg = () => {
         stroke="white"
         strokeWidth="1.2296"
         strokeMiterlimit="10"
-        fill={getColor(mapData.gercus.value)}
+        fill={getColor(getValue("GERCÜŞ"))}
         onMouseEnter={(e) =>
           setTooltip({
             x: e.clientX,
             y: e.clientY,
-            info: mapData.gercus.value,
+            info: getValue("GERCÜŞ")
           })
         }
         onMouseLeave={() => setTooltip(null)}
@@ -135,12 +139,12 @@ export const BatmanSvg = () => {
         stroke="white"
         strokeWidth="1.2296"
         strokeMiterlimit="10"
-        fill={getColor(mapData.hasankeyf.value)}
+        fill={getColor(getValue("HASANKEYF"))}
         onMouseEnter={(e) =>
           setTooltip({
             x: e.clientX,
             y: e.clientY,
-            info: mapData.hasankeyf.value,
+            info: getValue("HASANKEYF")
           })
         }
         onMouseLeave={() => setTooltip(null)}
@@ -156,12 +160,12 @@ export const BatmanSvg = () => {
         stroke="white"
         strokeWidth="1.2296"
         strokeMiterlimit="10"
-        fill={getColor(mapData.batmanMerkezi.value)}
+        fill={getColor(getValue("BATMAN MERKEZ"))}
         onMouseEnter={(e) =>
           setTooltip({
             x: e.clientX,
             y: e.clientY,
-            info: mapData.batmanMerkezi.value,
+            info: getValue("BATMAN MERKEZ")
           })
         }
         onMouseLeave={() => setTooltip(null)}

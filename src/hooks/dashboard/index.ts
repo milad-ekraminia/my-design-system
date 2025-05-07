@@ -1,5 +1,5 @@
 import { fetchActiveNotificationCount, fetchActivePlannedOutage, fetchActiveUnplannedOutage, fetchEnergizedOutage } from "@/services/dashboard/cards";
-import { fetchNotificationSourceSystemCount } from "@/services/dashboard/notifications-tab";
+import { fetchNotificationSourceSystemCount, fetchPlumbedNotificationRate } from "@/services/dashboard/notifications-tab";
 import { fetchCountByHourWithCity, fetchNotificationSourceRate } from "@/services/dashboard/notificationSourceRate";
 import { fetchNumberOfOutagesCityAndDistrict } from "@/services/dashboard/numberOfOutagesCityAndDistrict";
 import { fetchNumberOfInterruptionsByDay } from "@/services/dashboard/outages-tab";
@@ -95,6 +95,14 @@ export const usePlannedAndUnplannedOutageRate = (params: CardParams) => {
   return useQuery({
     queryKey: ["PlannedAndUnplannedOutageRate", params], // cache will vary by param
     queryFn: () => fetchPlannedAndUnplannedOutageRate(params),
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const usePlumbedNotificationRate = () => {
+  return useQuery({
+    queryKey: ["PlumbedNotificationRate"], 
+    queryFn: () => fetchPlumbedNotificationRate(),
     staleTime: 1000 * 15, // 15 seconds
   });
 };

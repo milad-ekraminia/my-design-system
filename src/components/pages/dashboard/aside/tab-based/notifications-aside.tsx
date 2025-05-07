@@ -1,7 +1,5 @@
 import TreeMap from "@/components/ui/charts/tree-map";
-import SideChartContainer from "../side-chart-container";
-import PieChart from "@/components/ui/charts/pie-chart";
-import { useState } from "react";
+import DateInput from "@/components/ui/input/date-input/date-input";
 import {
   batmanDistricts,
   diyarbakirDistricts,
@@ -11,21 +9,16 @@ import {
   sirnakDistricts,
   treeMapProvinces,
 } from "@/helpers/data/tree-map";
-import DateInput from "@/components/ui/input/date-input/date-input";
-interface NotificationsAsideProps {
-  tesisatlı: number;
-  tesisatsız: number;
-  time: number;
-}
+import { useState } from "react";
+import SideChartContainer from "../side-chart-container";
+import NotificationsAsidePieChart from "./notifications-aside-pie-chart";
+
 interface TreeMapData {
   x: string;
   y: number;
 }
 
-const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
-  const series = [1500, 420];
-  const labels = ["Tesisatlı", "Tesisatsız"];
-  const percentegates = [65, 35];
+const NotificationsAside = () => {
   const [seriesData, setSeriesData] = useState(treeMapProvinces);
   const [clickedOnce, setClickedOnce] = useState(false);
   const [breadcrumbs, setBreadcrumbs] = useState<string[]>([]);
@@ -74,7 +67,7 @@ const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
     <>
       <SideChartContainer
         title="İllere Göre Bildirim"
-        options={<DateInput dateFormat="MMMM dd" onChange={() => {}} range />}
+        options={<DateInput dateFormat="MMMM dd" onChange={() => { }} range />}
         showBreadCrumb={true}
         handleBreadcrumbClick={handleBreadcrumbClick}
         breadcrumbs={breadcrumbs}
@@ -82,47 +75,7 @@ const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
         <TreeMap handleCityClick={handleCityClick} seriesData={seriesData} />
       </SideChartContainer>
       <div className="dashboard-aside__line"></div>
-      <SideChartContainer title="Tesisatlı Bildirim Oranı">
-        <PieChart series={percentegates} labels={labels} height={220} />
-        <ul className="subs-container">
-          <li className="subs-info">
-            <div className="legends">
-              <div>
-                <span
-                  className="legend-point"
-                  style={{
-                    backgroundColor: "#2E90FA",
-                  }}
-                ></span>
-                <span className="legend-label">{labels[0]}</span>
-              </div>
-              <p className="stat">{series[0]}</p>
-            </div>
-            <div className="info">
-              <p>Dün Aynı Saatte 90</p>
-              <span className="percent">{percentegates[0]}%</span>
-            </div>
-          </li>
-          <li className="subs-info">
-            <div className="legends">
-              <div>
-                <span
-                  className="legend-point"
-                  style={{
-                    backgroundColor: "#B2DDFF",
-                  }}
-                ></span>
-                <span className="legend-label">{labels[1]}</span>
-              </div>
-              <p className="stat">{series[1]}</p>
-            </div>
-            <div className="info">
-              <p>Dün Aynı Saatte 8</p>
-              <span className="percent">{percentegates[1]}%</span>
-            </div>
-          </li>
-        </ul>
-      </SideChartContainer>
+      <NotificationsAsidePieChart />
     </>
   );
 };

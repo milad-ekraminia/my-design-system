@@ -1,5 +1,5 @@
 import { fetchActiveNotificationCount, fetchActivePlannedOutage, fetchActiveUnplannedOutage, fetchEnergizedOutage } from "@/services/dashboard/cards";
-import { fetchNotificationSourceSystemCount, fetchPlumbedNotificationRate } from "@/services/dashboard/notifications-tab";
+import { fetchNotificationByCity, fetchNotificationSourceSystemCount, fetchPlumbedNotificationRate } from "@/services/dashboard/notifications-tab";
 import { fetchCountByHourWithCity, fetchNotificationSourceRate } from "@/services/dashboard/notificationSourceRate";
 import { fetchNumberOfOutagesCityAndDistrict } from "@/services/dashboard/numberOfOutagesCityAndDistrict";
 import { fetchNumberOfInterruptionsByDay } from "@/services/dashboard/outages-tab";
@@ -101,7 +101,7 @@ export const usePlannedAndUnplannedOutageRate = (params: CardParams) => {
 
 export const usePlumbedNotificationRate = () => {
   return useQuery({
-    queryKey: ["PlumbedNotificationRate"], 
+    queryKey: ["PlumbedNotificationRate"],
     queryFn: () => fetchPlumbedNotificationRate(),
     staleTime: 1000 * 15, // 15 seconds
   });
@@ -135,6 +135,19 @@ export const useNotificationSourceSystemCount = () => {
   return useQuery({
     queryKey: ["NotificationSourceSystemCount"], // cache will vary by param
     queryFn: fetchNotificationSourceSystemCount,
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useNotificationByCity = (params: numberOfInterruptionsByDayParams) => {
+  return useQuery({
+    queryKey: ["NotificationByCity", params], // cache will vary by param
+    queryFn: () => fetchNotificationByCity({
+      dataParams: {
+        start: params.start,
+        end: params.end
+      }
+    }),
     staleTime: 1000 * 15, // 15 seconds
   });
 };

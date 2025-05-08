@@ -1,8 +1,8 @@
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import {
-  outageColumns as outageColumnsConfig,
-  outageData,
+  outageColumns as outageColumnsConfig
 } from "@/helpers/data/outage";
+import { useOutages } from "@/hooks/outage";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
@@ -63,10 +63,19 @@ const NotificationOperationsSections = ({
     reason: -1,
     description: "",
   });
+  const [currentPage, setCurrentPage] = useState(0);
+  const [pageSize, setPageSize] = useState(10);
+
+
   const handleRowClick = (rowData: number) => {
     dispatch(openDrawer({ title: "TBC524", type: "outage" }));
   };
   const outageColumns = outageColumnsConfig(handleRowClick);
+
+
+  const { data, isLoading } = useOutages(currentPage, pageSize);
+
+  console.log("data : ", data, "gio");
 
   return (
     <>
@@ -105,9 +114,16 @@ const NotificationOperationsSections = ({
           setTableDrawer(false);
         }}
         isOpen={tableDrawer}
-        data={outageData}
+        data={data?.data?.items ?? []}
         columns={outageColumns}
         drawerValues={drawerValues}
+        hasPagination={data?.totalPages > 10}
+        pageChangeHanlder={(page: number) => setCurrentPage(page)}
+        currentPage={currentPage}
+        totalPagesProp={data?.totalPages}
+        pageSize={pageSize}
+        setPageSize={setPageSize}
+        isLoading={isLoading}
       />
       <DetailsDrawer
         isOpen={isDetailsDrawerOpen}

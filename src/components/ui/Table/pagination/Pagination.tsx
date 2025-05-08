@@ -1,12 +1,12 @@
-import { memo } from "react";
-import "./pagination.scss";
+import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
+import { ArrowRightSvg } from "@/assets/icons/arrow-right-svg";
+import { ChevronRighDoubletSvg } from "@/assets/icons/chevron-right-double-svg";
+import { ChevronRightSvg } from "@/assets/icons/chevron-right-svg";
 import { Button } from "@/components/ui/button/button";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { getClassNames } from "@/helpers/get-class-names";
-import { ArrowRightSvg } from "@/assets/icons/arrow-right-svg";
-import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
-import { ChevronRightSvg } from "@/assets/icons/chevron-right-svg";
-import { ChevronRighDoubletSvg } from "@/assets/icons/chevron-right-double-svg";
+import { memo } from "react";
+import "./pagination.scss";
 
 type PaginationProps = {
   currentPage: number;
@@ -14,6 +14,8 @@ type PaginationProps = {
   onPageChange: (page: number) => void;
   hasCount?: boolean;
   isFullWidth?: boolean;
+  setPageSize?: (pageSize: number) => void;
+  pageSize?: number;
 };
 
 const MemoPagination = ({
@@ -22,6 +24,8 @@ const MemoPagination = ({
   onPageChange,
   hasCount = false,
   isFullWidth = true,
+  setPageSize,
+  pageSize = 10
 }: PaginationProps) => {
   const getPageNumbers = () => {
     const pageNumbers: (number | string)[] = [];
@@ -59,22 +63,22 @@ const MemoPagination = ({
   const selectOptions = [
     {
       displayName: "10",
-      value: 1,
+      value: 10,
       id: 1,
     },
     {
       displayName: "20",
-      value: 2,
+      value: 20,
       id: 2,
     },
     {
       displayName: "50",
-      value: 3,
+      value: 50,
       id: 3,
     },
     {
       displayName: "100",
-      value: 4,
+      value: 100,
       id: 4,
     },
   ];
@@ -114,11 +118,10 @@ const MemoPagination = ({
               <button
                 key={index}
                 disabled={typeof page === "string"}
-                className={`page-number ${
-                  typeof page === "number" && page - 1 === currentPage
-                    ? "active"
-                    : "hover"
-                }`}
+                className={`page-number ${typeof page === "number" && page - 1 === currentPage
+                  ? "active"
+                  : "hover"
+                  }`}
                 onClick={() =>
                   handlePageChange(typeof page === "number" ? page - 1 : page)
                 }
@@ -164,7 +167,12 @@ const MemoPagination = ({
         <div className="row-select-box">
           <SelectInput
             options={selectOptions}
-            setValue={() => {}}
+            setValue={
+              (value: number) => {
+                setPageSize(value);
+              }
+            }
+            selected={pageSize}
             openDirection="up"
             placeholder="10"
           />

@@ -70,6 +70,7 @@ const OutageOperationSections = ({
     description: "",
   });
   const [chosenRows, setChosenRows] = useState<number[]>([]);
+
   return (
     <>
       <NotificationModal

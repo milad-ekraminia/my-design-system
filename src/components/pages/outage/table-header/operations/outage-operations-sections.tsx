@@ -76,7 +76,7 @@ const OutageOperationSections = ({
         isOpen={isModalOpen}
         onClose={handleCloseModal}
         title={modalValues.title}
-        description={modalValues.description}
+        // description={modalValues.description}
         onConfirm={() => {
           handleConfirm({ chosenRows: selectedRows, formValues });
         }}

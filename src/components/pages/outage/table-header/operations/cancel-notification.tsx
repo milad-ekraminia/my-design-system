@@ -110,42 +110,46 @@ const CancelNotification = ({
       [key]: value,
     }));
   };
+
+  console.log("selectedRows:  ", selectedRows, "modalValues : ", modalValues)
+
   const renderContent = () => {
     if (cancelationStep == 0 || modalValues?.type != "cancel-notif") {
-      if (selectedRows?.length == 1) {
+      // if (selectedRows?.length == 1) {
         return <p className="operation-notif-body">{modalValues?.text}</p>;
-      } else {
-        const tableData =
-          modalValues?.type === "planned-outage"
-            ? plannedOutageData
-            : modalValues?.type === "archive-notif"
-              ? archiveOutageData
-              : cancellationData;
+      // } 
+      // else {
+      //   const tableData =
+      //     modalValues?.type === "planned-outage"
+      //       ? plannedOutageData
+      //       : modalValues?.type === "archive-notif"
+      //         ? archiveOutageData
+      //         : cancellationData;
         
-        const tableColumns =
-          modalValues?.type === "planned-outage"
-            ? plannedOutageColumn
-            : modalValues?.type === "archive-notif"
-              ? archiveOutageColumn
-              : outageColumns;
+      //   const tableColumns =
+      //     modalValues?.type === "planned-outage"
+      //       ? plannedOutageColumn
+      //       : modalValues?.type === "archive-notif"
+      //         ? archiveOutageColumn
+      //         : outageColumns;
 
-        return (
-          <div className="multiple-cancel-notification">
-            <Table
-              data={tableData}
-              columns={tableColumns}
-              isLoading={false}
-              renderLoading={() => <div>Loading...</div>}
-              maxHeight="400px"
-              hasPagination={false}
-              hasCheckbox={true}
-              selectRowsHandler={selectRowsHandler}
-              selectedRows={chosenRows}
-              idKey="outageID"
-            />
-          </div>
-        );
-      }
+      //   return (
+      //     <div className="multiple-cancel-notification">
+      //       <Table
+      //         data={tableData}
+      //         columns={tableColumns}
+      //         isLoading={false}
+      //         renderLoading={() => <div>Loading...</div>}
+      //         maxHeight="400px"
+      //         hasPagination={false}
+      //         hasCheckbox={true}
+      //         selectRowsHandler={selectRowsHandler}
+      //         selectedRows={chosenRows}
+      //         idKey="outageID"
+      //       />
+      //     </div>
+      //   );
+      // }
     } else {
       return (
         <div className="outage-cancelation__reason">

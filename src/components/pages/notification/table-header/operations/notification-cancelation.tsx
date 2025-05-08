@@ -1,9 +1,7 @@
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
-import Table from "@/components/ui/Table/table";
 import {
-  cancelationReasonsOptions,
-  notificationColumns as notificationColumnsConfig,
+  cancelationReasonsOptions
 } from "@/helpers/data/notification";
 import { useNotifcation } from "@/hooks/notifications";
 import { openDrawer } from "@/store/app/drawer-slice";
@@ -40,32 +38,33 @@ const NotificationCancelation = ({
       setChosenRows([...cancellationData.map((row) => row?.notificationID)]);
     }
   }, [cancellationData, setChosenRows]);
-  const handleRowClick = () => {
-    dispatch(openDrawer({ title: "TBC524", type: "notification" }));
-  };
-  const notificationColumns = notificationColumnsConfig(handleRowClick);
 
-  const selectRowsHandler = (id: number, isAll = false) => {
-    if (isAll) {
-      if (chosenRows?.length === cancellationData?.length) {
-        deselectAllRows();
-      } else {
-        selectAllRows();
-      }
-    } else {
-      if (chosenRows?.includes(id)) {
-        setChosenRows(chosenRows?.filter((rowId) => rowId !== id));
-      } else {
-        setChosenRows([...chosenRows, id]);
-      }
-    }
-  };
-  const selectAllRows = () => {
-    setChosenRows(cancellationData?.map((row) => row?.notificationID));
-  };
-  const deselectAllRows = () => {
-    setChosenRows([]);
-  };
+  // const handleRowClick = () => {
+  //   dispatch(openDrawer({ title: "TBC524", type: "notification" }));
+  // };
+  // const notificationColumns = notificationColumnsConfig(handleRowClick);
+
+  // const selectRowsHandler = (id: number, isAll = false) => {
+  //   if (isAll) {
+  //     if (chosenRows?.length === cancellationData?.length) {
+  //       deselectAllRows();
+  //     } else {
+  //       selectAllRows();
+  //     }
+  //   } else {
+  //     if (chosenRows?.includes(id)) {
+  //       setChosenRows(chosenRows?.filter((rowId) => rowId !== id));
+  //     } else {
+  //       setChosenRows([...chosenRows, id]);
+  //     }
+  //   }
+  // };
+  // const selectAllRows = () => {
+  //   setChosenRows(cancellationData?.map((row) => row?.notificationID));
+  // };
+  // const deselectAllRows = () => {
+  //   setChosenRows([]);
+  // };
   const handleIdClick = () => {
     dispatch(openDrawer({ title: "TBC524", type: "notification" }));
     handleCancel();
@@ -80,30 +79,50 @@ const NotificationCancelation = ({
     <div className="notification-cancelation">
       {cancelationStep === 0 ? (
         <>
-          {selectedRows?.length > 1 ? (
+          {/* {selectedRows?.length > 1 ? (
             <p className="notification-cancelation__description">
               Seçtiğiniz bildirimlerin iptal edilmesi durumunda aşağida
               belirtilen bilgiler değişecektır. Onalıyor musunuz?
             </p>
-          ) : (
-            <p className="notification-cancelation__description">
-              Seçtiğiniz{" "}
-              <button
-                className="notification-cancelation__description-item-id"
-                onClick={handleIdClick}
-              >
-                {selectedRows[0]}
-              </button>{" "}
-              nolu bildirimin iptal edilmesi durumunda aşağida belirtilen
-              bilgiler değişecektır. Onalıyor musunuz?
-            </p>
-          )}
+          ) : ( */}
+          <p className="notification-cancelation__description">
+            {/* Seçtiğiniz{" "} */}
+
+            {
+              selectedRows && selectedRows?.length > 1 ?
+                <div className="notification-cancelation__description-button-list">
+                  {
+                    selectedRows?.map((row, index) => (
+                      <div key={row}>
+                        <button
+                          className="notification-cancelation__description-item-id"
+                          onClick={handleIdClick}
+                        >
+                          {row}
+                        </button>{index !== selectedRows?.length - 1 && <span>, </span>}
+                      </div>
+                    ))
+                  }
+                </div> :
+                <button
+                  className="notification-cancelation__description-item-id"
+                  onClick={handleIdClick}
+                >
+                  {selectedRows?.[0]}
+                </button>
+            }
+            {
+              selectedRows && selectedRows?.length > 1 ?
+                "numaralı bildirimler iptal edilecektir. Onaylıyor musunuz?" : "numaralı bildirim iptal edilecektir. Onaylıyor musunuz?"
+            }
+          </p>
+
           {/* <Table
             data={interuptionsNotificationData}
             columns={interuptionsNotificationColumn}
             hasPagination={false}
           /> */}
-          {selectedRows?.length > 1 ? (
+          {/* {selectedRows?.length > 1 ? (
             <div className="notification-cancelation__list">
               <span className="notification-cancelation__list-title">
                 Bildirim Listesi
@@ -118,7 +137,7 @@ const NotificationCancelation = ({
                 idKey="notificationID"
               />
             </div>
-          ) : null}
+          ) : null} */}
         </>
       ) : (
         <div className="notification-cancelation__reason">

@@ -114,7 +114,38 @@ export const useOutageActions = () => {
           type: "cancel-notif",
           text: (
             <>
-              <button
+              {
+                selectedRows && selectedRows?.length > 1 ?
+                  <div className="operation-notif-body__button-list">
+                    {
+                      selectedRows?.map((row, index) => (
+                        <div key={row}>
+                          <button
+                            className="operation-notif-body__item-id"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                              handleCloseModal();
+                            }}
+                          >
+                            {row}
+                          </button>{index !== selectedRows?.length - 1 && <span>, </span>}
+                        </div>
+                      ))
+                    }
+                  </div> :
+                  <button
+                    className="operation-notif-body__item-id"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                      handleCloseModal();
+                    }}
+                  >
+                    {selectedRows?.[0]}{" "}
+                  </button>
+              }
+              {/* <button
                 type="button"
                 className="operation-notif-body__item-id"
                 onClick={(e) => {
@@ -123,9 +154,17 @@ export const useOutageActions = () => {
                   handleCloseModal();
                 }}
               >
-                {selectedRows?.[0]}
-              </button>{" "}
-              numaralı kesinti iptal edilecektir. Onaylıyor musunuz?
+                {
+                  selectedRows && selectedRows?.length > 1 ?
+                    selectedRows?.join(' , ') :
+                    selectedRows?.[0]}
+              </button>{" "} */}
+              {
+                selectedRows && selectedRows?.length > 1 ?
+                  "numaralı kesintiler iptal edilecektir. Onaylıyor musunuz?" :
+                  "numaralı kesinti iptal edilecektir. Onaylıyor musunuz?"
+              }
+              {/* numaralı kesinti iptal edilecektir. Onaylıyor musunuz? */}
             </>
           ),
         });

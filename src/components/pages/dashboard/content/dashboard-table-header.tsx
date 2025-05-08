@@ -29,15 +29,18 @@ const DashboardTableHeader = ({ title, data, provinceValue, setProvinceValue, ci
             setCityValue(-1)
           }}
           placeholder="İl seçiniz" />
-        <SelectInput
-          options={cities?.map((elem: any) => ({
-            id: elem?.district,
-            value: elem?.district,
-            displayName: elem?.district
-          }))}
-          selected={cityValue > 0 ? cityValue : undefined}
-          setValue={setCityValue}
-          placeholder="İlçe seçiniz" />
+        {
+          provinceValue > 0 &&
+          <SelectInput
+            options={cities?.map((elem: any) => ({
+              id: elem?.district,
+              value: elem?.district,
+              displayName: elem?.district
+            }))}
+            selected={cityValue > 0 ? cityValue : undefined}
+            setValue={setCityValue}
+            placeholder="İlçe seçiniz" />
+        }
         <Button variant="full" leftIcon={<DownloadSvg />}>
           Dışa Aktar
         </Button>

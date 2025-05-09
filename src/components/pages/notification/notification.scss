@@ -163,7 +163,7 @@
     @include flex-center(flex-start, flex-start);
     flex-direction: column;
     gap: var(--spacing-lg);
-    .select-input__dropdown{
+    .select-input__dropdown {
       height: unset;
     }
   }
@@ -179,9 +179,12 @@
       text-underline-offset: auto;
       text-underline-position: from-font;
       margin: 0 var(--spacing-xxs);
+      cursor: pointer;
     }
     &-button-list {
-      display: flex;
+      span {
+        cursor: pointer;
+      }
     }
   }
 }

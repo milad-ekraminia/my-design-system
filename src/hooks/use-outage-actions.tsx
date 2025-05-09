@@ -2,7 +2,7 @@
 import { useToast } from "@/providers/toast-provider";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useDispatch } from "react-redux";
 import { useDeleteOutage } from "./outage";
 
@@ -114,27 +114,30 @@ export const useOutageActions = () => {
           type: "cancel-notif",
           text: (
             <>
-              {
-                selectedRows && selectedRows?.length > 1 ?
-                  <div className="operation-notif-body__button-list">
-                    {
-                      selectedRows?.map((row, index) => (
-                        <div key={row}>
-                          <button
-                            className="operation-notif-body__item-id"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              dispatch(openDrawer({ title: "TBC524", type: "outage" }));
-                              handleCloseModal();
-                            }}
-                          >
-                            {row}
-                          </button>{index !== selectedRows?.length - 1 && <span>, </span>}
-                        </div>
-                      ))
-                    }
-                  </div> :
-                  <button
+              {selectedRows && selectedRows?.length > 1 ? (
+                <div className="operation-notif-body__button-list">
+                  {selectedRows?.map((row, index) => (
+                    <Fragment key={row}>
+                      <span
+                        className="operation-notif-body__item-id"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          dispatch(
+                            openDrawer({ title: "TBC524", type: "outage" })
+                          );
+                          handleCloseModal();
+                        }}
+                      >
+                        {row}
+                      </span>
+                      {index !== selectedRows?.length - 1 && <>, </>}
+                    </Fragment>
+                  ))}
+                  {` numaralı kesintiler iptal edilecektir. Onaylıyor musunuz?`}
+                </div>
+              ) : (
+                <>
+                  <span
                     className="operation-notif-body__item-id"
                     onClick={(e) => {
                       e.stopPropagation();
@@ -142,9 +145,11 @@ export const useOutageActions = () => {
                       handleCloseModal();
                     }}
                   >
-                    {selectedRows?.[0]}{" "}
-                  </button>
-              }
+                    {selectedRows?.[0]}
+                  </span>
+                  {` numaralı kesinti iptal edilecektir. Onaylıyor musunuz?`}
+                </>
+              )}
               {/* <button
                 type="button"
                 className="operation-notif-body__item-id"
@@ -159,11 +164,7 @@ export const useOutageActions = () => {
                     selectedRows?.join(' , ') :
                     selectedRows?.[0]}
               </button>{" "} */}
-              {
-                selectedRows && selectedRows?.length > 1 ?
-                  "numaralı kesintiler iptal edilecektir. Onaylıyor musunuz?" :
-                  "numaralı kesinti iptal edilecektir. Onaylıyor musunuz?"
-              }
+
               {/* numaralı kesinti iptal edilecektir. Onaylıyor musunuz? */}
             </>
           ),

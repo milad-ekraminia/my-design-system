@@ -95,8 +95,10 @@
     margin: 0 var(--spacing-xxs);
   }
   &__button-list {
-      display: flex;
+    span {
+      cursor: pointer;
     }
+  }
 }
 .multiple-cancel-notification {
   display: flex;
@@ -551,7 +553,7 @@
   }
 }
 .update-data-modal {
-  width:100%;
+  width: 100%;
   padding: var(--spacing-xl);
   @include flex-center(flex-start, flex-start);
   flex-direction: column;

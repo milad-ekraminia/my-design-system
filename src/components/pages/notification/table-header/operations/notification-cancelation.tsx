@@ -1,11 +1,9 @@
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
-import {
-  cancelationReasonsOptions
-} from "@/helpers/data/notification";
+import { cancelationReasonsOptions } from "@/helpers/data/notification";
 import { useNotifcation } from "@/hooks/notifications";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { useEffect } from "react";
+import { Fragment, useEffect } from "react";
 import { useDispatch } from "react-redux";
 interface NotificationCancelationProps {
   selectedRows: number[];
@@ -88,33 +86,32 @@ const NotificationCancelation = ({
           <p className="notification-cancelation__description">
             {/* Seçtiğiniz{" "} */}
 
-            {
-              selectedRows && selectedRows?.length > 1 ?
-                <div className="notification-cancelation__description-button-list">
-                  {
-                    selectedRows?.map((row, index) => (
-                      <div key={row}>
-                        <button
-                          className="notification-cancelation__description-item-id"
-                          onClick={handleIdClick}
-                        >
-                          {row}
-                        </button>{index !== selectedRows?.length - 1 && <span>, </span>}
-                      </div>
-                    ))
-                  }
-                </div> :
-                <button
+            {selectedRows && selectedRows?.length > 1 ? (
+              <div className="notification-cancelation__description-button-list">
+                {selectedRows?.map((row, index) => (
+                  <Fragment key={row}>
+                    <span
+                      className="notification-cancelation__description-item-id"
+                      onClick={handleIdClick}
+                    >
+                      {row}
+                    </span>
+                    {index !== selectedRows?.length - 1 && <>, </>}
+                  </Fragment>
+                ))}
+                {` numaralı bildirimler iptal edilecektir. Onaylıyor musunuz?`}
+              </div>
+            ) : (
+              <>
+                <span
                   className="notification-cancelation__description-item-id"
                   onClick={handleIdClick}
                 >
                   {selectedRows?.[0]}
-                </button>
-            }
-            {
-              selectedRows && selectedRows?.length > 1 ?
-                "numaralı bildirimler iptal edilecektir. Onaylıyor musunuz?" : "numaralı bildirim iptal edilecektir. Onaylıyor musunuz?"
-            }
+                </span>
+                {` numaralı bildirim iptal edilecektir. Onaylıyor musunuz?`}
+              </>
+            )}
           </p>
 
           {/* <Table

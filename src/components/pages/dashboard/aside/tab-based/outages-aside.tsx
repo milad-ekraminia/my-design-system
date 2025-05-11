@@ -8,12 +8,12 @@ import SideChartContainer from "../side-chart-container";
 const OutagesAside = () => {
 
   const today = new Date();
-  const nextMonth = new Date(today);
-  nextMonth.setMonth(today.getMonth() + 1);
+  const prevMonth = new Date(today);
+  prevMonth.setMonth(today.getMonth() - 1);
 
   // Handle cases like Jan 31 → Feb (invalid date adjustment)
-  if (nextMonth.getDate() !== today.getDate()) {
-    nextMonth.setDate(0); // fallback to last valid day of next month
+  if (prevMonth.getDate() !== today.getDate()) {
+    prevMonth.setDate(0); // fallback to last valid day of next month
   }
 
   const formatDate = (date: Date) => {
@@ -24,8 +24,8 @@ const OutagesAside = () => {
     return date.toISOString().split("T")[0];
   };
 
-  const [datePeriod, setDatePeriod] = useState<[Date, Date]>([today, nextMonth]);
-  const [datePeriod2, setDatePeriod2] = useState<[Date, Date]>([today, nextMonth]);
+  const [datePeriod, setDatePeriod] = useState<[Date, Date]>([prevMonth, today]);
+  const [datePeriod2, setDatePeriod2] = useState<[Date, Date]>([prevMonth, today]);
 
   const dateInputChange = (date: [Date | string, Date | string], handler: (date: [Date, Date]) => void) => {
     const [startRaw, endRaw] = date;

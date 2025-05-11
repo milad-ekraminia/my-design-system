@@ -27,6 +27,7 @@ const DashboardMap = ({ title, legendItems, isLoading, data }: DashboardMapProps
     6: <SirnakSvg data={data?.find(elem => elem.city === "ŞIRNAK")} />,
   };
 
+  console.log("mapComponents : ", data?.find(elem => elem.city === "ŞANLIURFA"))
   return (
     <div className="dashboard-map-container">
       <div className="dashboard-map-container__main">

@@ -113,6 +113,10 @@
               background: none;
               padding: 0;
               color: var(--text-tertiary-600);
+              text-overflow: ellipsis;
+              overflow: hidden; 
+              width: 100%; 
+              white-space: nowrap;
               @include flex-center(flex-start, center);
               gap: var(--spacing-sm);
 

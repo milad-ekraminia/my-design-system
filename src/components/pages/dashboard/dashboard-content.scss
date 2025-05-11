@@ -201,6 +201,7 @@
         .subs-container {
           display: flex;
           align-items: center;
+          justify-content: space-between;
           gap: var(--spacing-4xl);
           width: 100%;
           .subs-info {

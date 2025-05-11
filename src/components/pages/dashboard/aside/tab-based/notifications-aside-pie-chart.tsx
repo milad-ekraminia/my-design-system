@@ -34,11 +34,10 @@ const NotificationsAsidePieChart = () => {
                   </div>
                   <p className="stat">{data?.withInstallation ?? 0}</p>
                 </div>
-                <div className="info">
+                {/* <div className="info">
                   <p>Dün Aynı Saatte 90</p>
-                  {/* TODO add prev data */}
                   <span className="percent">{withInstallationChangePercent ?? 0}%</span>
-                </div>
+                </div> */}
               </li>
               <li className="subs-info">
                 <div className="legends">
@@ -53,11 +52,10 @@ const NotificationsAsidePieChart = () => {
                   </div>
                   <p className="stat">{data?.withoutInstallation ?? 0}</p>
                 </div>
-                <div className="info">
+                {/* <div className="info">
                   <p>Dün Aynı Saatte 8</p> 
-                  {/* TODO add prev data */}
                   <span className="percent">{withoutInstallationChangePercent ?? 0}%</span>
-                </div>
+                </div> */}
               </li>
             </ul>
           </>

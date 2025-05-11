@@ -53,6 +53,7 @@
       }
     }
     .subs-container {
+      justify-content: space-between;
       .legends {
         @include flex-center(flex-start, center);
         gap: var(--spacing-lg);

@@ -1,5 +1,9 @@
 import { fetchActiveNotificationCount } from "@/services/dashboard/cards";
-import { fetchCancelNotificationCount, fetchOutagesAssignedNotificationCount } from "@/services/notifications/cards";
+import {
+  fetchCancelNotificationCount,
+  fetchOutagesAssignedNotificationCount,
+} from "@/services/notifications/cards";
+import { PostOutagesCancellation } from "@/services/notifications/createUnplannedOutage";
 import { PostNotificationCancellation } from "@/services/notifications/notificationCancellation";
 import { fetchNotificationGrid } from "@/services/notifications/notificationGrid";
 import { CardParams } from "@/types/services/cards";
@@ -45,9 +49,10 @@ export const useNotificationCards = (params: CardParams) => {
       data: useFetchOutagesAssignedNotificationCount().data,
       isLoading: useFetchOutagesAssignedNotificationCount().isLoading,
       error: useFetchOutagesAssignedNotificationCount().error,
-    }
+    },
   };
-};export const useNotifcation = (page: number = 1, pageSize = 10) => {
+};
+export const useNotifcation = (page: number = 1, pageSize = 10) => {
   return useQuery({
     queryKey: ["NotificationGrid", page, pageSize],
     queryFn: () => fetchNotificationGrid({ page: page + 1, pageSize }),
@@ -62,5 +67,10 @@ export const useDeleteNotification = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["notificattion"] });
     },
+  });
+};
+export const useCreateUnplannedOutage = () => {
+  return useMutation({
+    mutationFn: PostOutagesCancellation,
   });
 };

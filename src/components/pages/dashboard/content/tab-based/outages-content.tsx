@@ -25,8 +25,6 @@ const OutagesContent = () => {
 
   const province = districts.find((elem) => elem.value === provinceValue);
 
-  console.log("province : ", province)
-
   let filteredList = provinceValue > 0 ?
     data?.find((elem: any) => elem?.city === province?.id)?.districts :
     data ?? [];
@@ -34,7 +32,6 @@ const OutagesContent = () => {
   if (cityValue !== -1) {
     filteredList = filteredList?.filter((elem: any) => elem?.district === cityValue);
   }
-
   return (
     <>
       <DashboardMap
@@ -43,24 +40,40 @@ const OutagesContent = () => {
         data={data}
         title="Kesinti Sürelerine Göre Toplam Kesinti Sayısı"
       />
-      {/* <Table
+      <Table
         data={provinceValue === -1 ? filteredList?.map((elem: any, index: number) => ({
           ...elem,
           id: index + 1,
           name: elem?.city,
+          period0: elem?.hoursGroups?.find((elem: { durationGroup: string, count: number }) => elem?.durationGroup === "0-1")?.count ?? 0,
+          period1: elem?.hoursGroups?.find((elem: { durationGroup: string, count: number }) => elem?.durationGroup === "1-2")?.count ?? 0,
+          period2: elem?.hoursGroups?.find((elem: { durationGroup: string, count: number }) => elem?.durationGroup === "2-5")?.count ?? 0,
+          period5: elem?.hoursGroups?.find((elem: { durationGroup: string, count: number }) => elem?.durationGroup === "5-10")?.count ?? 0,
+          period10: elem?.hoursGroups?.find((elem: { durationGroup: string, count: number }) => elem?.durationGroup === "10+")?.count ?? 0,
           children: elem?.districts?.map((child: any, index: number) => ({
             ...child,
             id: index + 1,
             name: child?.district,
+            period0: child?.outages?.find((elem: { durationGroup: string, count: number }) => elem?.durationGroup === "0-1")?.totalOutages ?? 0,
+            period1: child?.outages?.find((elem: { durationGroup: string, count: number }) => elem?.durationGroup === "1-2")?.totalOutages ?? 0,
+            period2: child?.outages?.find((elem: { durationGroup: string, count: number }) => elem?.durationGroup === "2-5")?.totalOutages ?? 0,
+            period5: child?.outages?.find((elem: { durationGroup: string, count: number }) => elem?.durationGroup === "5-10")?.totalOutages ?? 0,
+            period10: child?.outages?.find((elem: { durationGroup: string, count: number }) => elem?.durationGroup === "10+")?.totalOutages ?? 0,
           }))
         })) :
           filteredList?.map((child: any, index: number) => ({
             ...child,
             id: index + 1,
             name: child?.district,
+            period0: child?.outages?.find((elem: { durationGroup: string, count: number }) => elem?.durationGroup === "0-1")?.totalOutages ?? 0,
+            period1: child?.outages?.find((elem: { durationGroup: string, count: number }) => elem?.durationGroup === "1-2")?.totalOutages ?? 0,
+            period2: child?.outages?.find((elem: { durationGroup: string, count: number }) => elem?.durationGroup === "2-5")?.totalOutages ?? 0,
+            period5: child?.outages?.find((elem: { durationGroup: string, count: number }) => elem?.durationGroup === "5-10")?.totalOutages ?? 0,
+            period10: child?.outages?.find((elem: { durationGroup: string, count: number }) => elem?.durationGroup === "10+")?.totalOutages ?? 0,
           }))}
         columns={outagesCountColumns}
-        isLoading={false}
+        isLoading={isLoading}
+        hasPagination={false}
         renderLoading={() => <div>Loading...</div>}
         maxHeight="150px"
         headerChildren={<DashboardTableHeader
@@ -70,7 +83,7 @@ const OutagesContent = () => {
           setCityValue={setCityValue}
           data={data}
           title="İllere Göre Kesinti" />}
-      /> */}
+      />
     </>
   );
 };

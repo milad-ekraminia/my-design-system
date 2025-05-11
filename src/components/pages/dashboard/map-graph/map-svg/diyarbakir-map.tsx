@@ -35,8 +35,6 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
   const getValue = (cityName: string) => {
     return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.[activeTab === "outages" ? "totalCount" : "totalNotifications"]
   }
-  
-  console.log("mapData : ", mapData)
 
   return (
     <div className="map-graph">

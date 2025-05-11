@@ -118,7 +118,7 @@ const OutageOperationSections = ({
         size={drawerValues?.type == "data" ? "lg" : "md"}
         closeBtnText={
           drawerValues?.type == "energy" ||
-            drawerValues?.type == "redirect-outage"
+          drawerValues?.type == "redirect-outage"
             ? "Vazgeç "
             : undefined
         }
@@ -136,8 +136,8 @@ const OutageOperationSections = ({
         {drawerValues?.type == "energy" ? <EnergyDrawer /> : null}
         {drawerValues?.type == "redirect-outage" ? <RedirectOutage /> : null}
         {drawerValues?.type != "data" &&
-          drawerValues?.type != "energy" &&
-          drawerValues?.type != "redirect-outage" ? (
+        drawerValues?.type != "energy" &&
+        drawerValues?.type != "redirect-outage" ? (
           <DrawerForms drawerValues={drawerValues} />
         ) : null}
       </Drawer>
@@ -148,11 +148,13 @@ const OutageOperationSections = ({
         size={modalSize}
         hasHeader={false}
       >
-        <TreeChart
-          title="Tek Hat Gösterimi"
-          selectedRows={selectedRows}
-          modalSizeHanlder={modalSizeHanlder}
-        />
+        {treeChartModal ? (
+          <TreeChart
+            title="Tek Hat Gösterimi"
+            selectedRows={selectedRows}
+            modalSizeHanlder={modalSizeHanlder}
+          />
+        ) : null}
       </Drawer>
     </>
   );

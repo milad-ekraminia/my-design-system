@@ -3,7 +3,7 @@ import {
   fetchCancelNotificationCount,
   fetchOutagesAssignedNotificationCount,
 } from "@/services/notifications/cards";
-import { PostOutagesCancellation } from "@/services/notifications/createUnplannedOutage";
+import { PostCreateUnplannedOutage, PostOutagesCancellation } from "@/services/notifications/createUnplannedOutage";
 import { PostNotificationCancellation } from "@/services/notifications/notificationCancellation";
 import { fetchNotificationGrid } from "@/services/notifications/notificationGrid";
 import { fetchStationWithAddress } from "@/services/notifications/stationWithAddres";
@@ -72,7 +72,7 @@ export const useDeleteNotification = () => {
 };
 export const useCreateUnplannedOutage = () => {
   return useMutation({
-    mutationFn: PostOutagesCancellation,
+    mutationFn: PostCreateUnplannedOutage,
   });
 };
 export const useStationWithAddress = ({

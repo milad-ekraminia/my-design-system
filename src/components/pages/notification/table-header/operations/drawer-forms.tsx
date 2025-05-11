@@ -99,6 +99,7 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
 
   const onSubmit = () => {
     const dataParams = {
+      cbsId: form?.cbsId,
       subjectType: form.complaint,
       priorityType: form.importance,
       description: form.description,
@@ -107,7 +108,6 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
     createUnplannedOutage.mutate(
       {
         dataParams,
-        cbsId: form.cbsId,
       },
       {
         onSuccess: () => {
@@ -115,9 +115,20 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
         },
       }
     );
+
+    setForm({
+      city: "",
+      district: "",
+      neighborhood: "",
+      cell: "",
+      complaint: "",
+      importance: "",
+      description: "",
+      cbsId: "",
+      stationId: "",
+    });
     onClose();
   };
-  console.log('form' , form)
   return (
     <Drawer
       isOpen={isOpen}
@@ -170,7 +181,8 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
                 selected={form?.cbsId}
                 setValue={(val: string | number) => updateForm("cbsId", val)}
                 options={
-                  (stationData && stationData?.length > 0 &&
+                  (stationData &&
+                    stationData?.length > 0 &&
                     stationData?.map(
                       (item: { ompName: string; cbsid: number }) => ({
                         displayName: item?.ompName,

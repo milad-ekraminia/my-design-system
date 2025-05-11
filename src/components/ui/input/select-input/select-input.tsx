@@ -6,8 +6,8 @@ import "./select-input.scss";
 
 interface DropDownOptionsType {
   displayName: string;
-  value: number;
-  id: string;
+  value: number | string;
+  id: string | number;
 }
 
 interface DropDownProps {
@@ -17,8 +17,8 @@ interface DropDownProps {
   setValue?: any;
   disabled?: boolean;
   openDirection?: "up" | "down";
-  selected?: number;
-  dummySet?: (e: number | undefined) => void;
+  selected?: number | string;
+  dummySet?: (e: number | string | undefined) => void;
 }
 
 const SelectInput = ({
@@ -33,7 +33,9 @@ const SelectInput = ({
 }: DropDownProps) => {
   const selectRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [selectedOption, setSelectedOption] = useState<number | string | undefined>(selected);
+  const [selectedOption, setSelectedOption] = useState<
+    number | string | undefined
+  >(selected);
 
   const handleOpenDropdown = () => {
     if (!disabled) setIsOpen(!isOpen);
@@ -76,22 +78,24 @@ const SelectInput = ({
       >
         {selectedOption
           ? options.find((option) => option.value === selectedOption)
-            ?.displayName
+              ?.displayName
           : placeholder}
         <ChevronDownSvg />
       </button>
       {isOpen && (
         <ul
-          className={`select-input__dropdown ${openDirection === "up" ? "dropdown-up" : "dropdown-down"
-            }`}
+          className={`select-input__dropdown ${
+            openDirection === "up" ? "dropdown-up" : "dropdown-down"
+          }`}
         >
           {options.map((option) => (
             <li className="dropdown-item" key={option.id}>
               <button
-                className={`dropdown-option ${selectedOption === option.value
-                  ? "dropdown-option-selected"
-                  : ""
-                  }`}
+                className={`dropdown-option ${
+                  selectedOption === option.value
+                    ? "dropdown-option-selected"
+                    : ""
+                }`}
                 onClick={() => handleSelectOption(option)}
               >
                 {option.displayName}

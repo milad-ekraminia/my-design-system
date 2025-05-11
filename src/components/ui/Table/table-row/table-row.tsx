@@ -8,7 +8,7 @@ import React, { useEffect, useRef } from "react";
 
 interface ITableRowProps<T>
   extends Pick<ITableProps<T>, "columns">,
-  React.HTMLProps<HTMLTableRowElement> {
+    React.HTMLProps<HTMLTableRowElement> {
   rowIndex: number;
   rowVirtualizer: Virtualizer<HTMLDivElement, Element>;
   row: Row<T>;
@@ -35,7 +35,7 @@ const TableRowMemo = <T,>({
   selectRowsHandler,
   selectedRows = [],
   hasRadio = false,
-  setRadioSelect = () => { },
+  setRadioSelect = () => {},
   selectedItem,
   handleContextMenu,
   idKey,
@@ -140,7 +140,14 @@ const TableRowMemo = <T,>({
                 }}
               />
             ) : null}
-            {flexRender(cell.column.columnDef.cell, cell.getContext())}
+            <div
+              ref={(el) => {
+                spanRefs.current[cellIndex] = el;
+              }}
+              className="cell-content"
+            >
+              {flexRender(cell.column.columnDef.cell, cell.getContext())}
+            </div>{" "}
           </div>
         ))}
       </td>

@@ -2,7 +2,7 @@ import { fetchActiveNotificationCount, fetchActivePlannedOutage, fetchActiveUnpl
 import { fetchNotificationByCity, fetchNotificationSourceSystemCount, fetchPlumbedNotificationRate } from "@/services/dashboard/notifications-tab";
 import { fetchCountByHourWithCity, fetchNotificationSourceRate } from "@/services/dashboard/notificationSourceRate";
 import { fetchNumberOfOutagesCityAndDistrict } from "@/services/dashboard/numberOfOutagesCityAndDistrict";
-import { fetchNumberOfInterruptionsByDay } from "@/services/dashboard/outages-tab";
+import { fetchNumberOfInterruptionsByDay, fetchOutageByCityWithHour } from "@/services/dashboard/outages-tab";
 import { fetchPlannedAndUnplannedOutageRate } from "@/services/dashboard/plannedAndUnplannedOutageRate";
 import { fetchSubscriberWithoutEnergyCount } from "@/services/dashboard/subsciberWithoutEnergyCount";
 import { CardParams } from "@/types/services/cards";
@@ -148,6 +148,14 @@ export const useNotificationByCity = (params: numberOfInterruptionsByDayParams) 
         end: params.end
       }
     }),
+    staleTime: 1000 * 15, // 15 seconds
+  });
+};
+
+export const useGetOutageByCityWithHourGroup = () => {
+  return useQuery({
+    queryKey: ["GetOutageByCityWithHourGroup"], // cache will vary by param
+    queryFn: fetchOutageByCityWithHour,
     staleTime: 1000 * 15, // 15 seconds
   });
 };

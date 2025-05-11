@@ -1,7 +1,3 @@
-import {
-  sirnakNotificationMockData,
-  sirnakOutageMockData,
-} from "@/helpers/data/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import { DataProps, DistrictsProps, GeneralTooltipDataType } from "@/types/components/pages/dashboard";
 import { useMemo, useState } from "react";
@@ -12,11 +8,8 @@ export const SirnakSvg = ({ data }: { data?: DataProps }) => {
   const [tooltip, setTooltip] = useState<GeneralTooltipDataType | null>(null);
 
   const mapData: any = useMemo(
-    () =>
-      activeTab === "outages"
-        ? sirnakOutageMockData
-        : data,
-    [activeTab]
+    () => data,
+    [activeTab, data]
   );
 
   const getOutageColor = (value: number): string => {
@@ -40,8 +33,9 @@ export const SirnakSvg = ({ data }: { data?: DataProps }) => {
     activeTab === "outages" ? getOutageColor : getNotificationColor;
 
   const getValue = (cityName: string) => {
-    return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.totalNotifications
+    return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.[activeTab === "outages" ? "totalCount" : "totalNotifications"]
   }
+
   return (
     <div className="map-graph">
       <div className="map-graph__svg">
@@ -133,7 +127,7 @@ export const SirnakSvg = ({ data }: { data?: DataProps }) => {
                 y: e.clientY,
                 info: getValue("BEYTÜŞŞEBAP")
               })
-              }
+            }
             onMouseLeave={() => setTooltip(null)}
           />
           <path

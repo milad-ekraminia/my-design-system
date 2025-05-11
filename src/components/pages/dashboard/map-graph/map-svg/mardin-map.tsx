@@ -11,10 +11,7 @@ export const MardinSvg = ({ data }: { data?: DataProps }) => {
   const [tooltip, setTooltip] = useState<GeneralTooltipDataType | null>(null);
 
   const mapData: any = useMemo(
-    () =>
-      activeTab === "outages"
-        ? mardinOutageMockData
-        : data,
+    () => data,
     [activeTab, data]
   );
 
@@ -39,7 +36,7 @@ export const MardinSvg = ({ data }: { data?: DataProps }) => {
     activeTab === "outages" ? getOutageColor : getNotificationColor;
 
   const getValue = (cityName: string) => {
-    return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.totalNotifications
+    return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.[activeTab === "outages" ? "totalCount" : "totalNotifications"]
   }
 
   return (

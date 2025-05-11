@@ -1,6 +1,3 @@
-import {
-  batmanOutageMockData
-} from "@/helpers/data/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import { DataProps, DistrictsProps, GeneralTooltipDataType } from "@/types/components/pages/dashboard";
 import { useMemo, useState } from "react";
@@ -11,10 +8,7 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
   const [tooltip, setTooltip] = useState<GeneralTooltipDataType | null>(null);
 
   const mapData: any = useMemo(
-    () =>
-      activeTab === "outages"
-        ? batmanOutageMockData
-        : data,
+    () => data,
     [activeTab, data]
   );
 
@@ -39,8 +33,8 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
     activeTab === "outages" ? getOutageColor : getNotificationColor;
 
   const getValue = (cityName: string) => {
-    return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.totalNotifications
-  }
+    return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.[activeTab === "outages" ? "totalCount" : "totalNotifications"]
+    }
 
   return (
     <div className="map-graph">

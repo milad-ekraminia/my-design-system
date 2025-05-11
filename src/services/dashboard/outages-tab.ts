@@ -1,12 +1,6 @@
 import { getData } from "@/lib/api-method/api-method-functions";
 import { numberOfInterruptionsByDayParams } from "@/types/services/chart.type";
-interface OutageParams {
-  dataParams: {
-    start?: string;
-    end: string;
-    statusId: number;
-  };
-}
+
 export async function fetchOutageByCityWithHour() {
   return await getData({
     endPoint: `outage-by-city-with-hour-group`,

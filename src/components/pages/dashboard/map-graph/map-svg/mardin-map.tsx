@@ -54,12 +54,12 @@ export const MardinSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("DERİK"))}
+            fill={getColor(getValue("DERİK") ?? 0)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("DERİK")
+                info: getValue("DERİK") ?? 0
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -73,12 +73,12 @@ export const MardinSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("MAZIDAĞI"))}
+            fill={getColor(getValue("MAZIDAĞI") ?? 0)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("MAZIDAĞI")
+                info: getValue("MAZIDAĞI") ?? 0
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -92,12 +92,12 @@ export const MardinSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("SAVUR"))}
+            fill={getColor(getValue("SAVUR") ?? 0)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("SAVUR")
+                info: getValue("SAVUR") ?? 0
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -111,12 +111,12 @@ export const MardinSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("KIZILTEPE"))}
+            fill={getColor(getValue("KIZILTEPE") ?? 0)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("KIZILTEPE")
+                info: getValue("KIZILTEPE") ?? 0
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -130,12 +130,12 @@ export const MardinSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("YEŞİLLİ"))}
+            fill={getColor(getValue("YEŞİLLİ") ?? 0)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("YEŞİLLİ")
+                info: getValue("YEŞİLLİ") ?? 0
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -149,12 +149,12 @@ export const MardinSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("ÖMERLİ"))}
+            fill={getColor(getValue("ÖMERLİ") ?? 0)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("ÖMERLİ")
+                info: getValue("ÖMERLİ") ?? 0
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -168,12 +168,12 @@ export const MardinSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("NUSAYBİN"))}
+            fill={getColor(getValue("NUSAYBİN") ?? 0)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("NUSAYBİN")
+                info: getValue("NUSAYBİN") ?? 0
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -187,12 +187,12 @@ export const MardinSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("MİDYAT"))}
+            fill={getColor(getValue("MİDYAT") ?? 0)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("MİDYAT")
+                info: getValue("MİDYAT") ?? 0
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -206,12 +206,12 @@ export const MardinSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("DARGEÇİT"))}
+            fill={getColor(getValue("DARGEÇİT") ?? 0)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("DARGEÇİT")
+                info: getValue("DARGEÇİT") ?? 0
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -225,12 +225,12 @@ export const MardinSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("ARTUKLU"))}
+            fill={getColor(getValue("ARTUKLU") ?? 0)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("ARTUKLU")
+                info: getValue("ARTUKLU") ?? 0
               })
             }
             onMouseLeave={() => setTooltip(null)}

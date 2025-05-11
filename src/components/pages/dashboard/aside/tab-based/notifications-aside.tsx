@@ -34,20 +34,6 @@ const NotificationsAside = () => {
   const [clickedOnce, setClickedOnce] = useState(false);
   const [breadcrumbs, setBreadcrumbs] = useState<string[]>([]);
 
-  const dateInputChange = (date: [Date | string, Date | string], handler: (date: [Date, Date]) => void) => {
-    const [startRaw, endRaw] = date;
-
-    const start = new Date(startRaw);
-    const end = new Date(endRaw);
-
-    if (isNaN(start.getTime()) || isNaN(end.getTime())) {
-      console.warn("Invalid date range selected:", startRaw, endRaw);
-      return;
-    }
-
-    handler([start, end]);
-  }
-
   const { data, isLoading } = useNotificationByCity({
     start: formatDate(datePeriod[0]),
     end: formatDate(datePeriod[1]),
@@ -63,6 +49,20 @@ const NotificationsAside = () => {
     setBreadcrumbs([])
     setClickedOnce(false);
   }, [data, setSeriesData])
+
+  const dateInputChange = (date: [Date | string, Date | string], handler: (date: [Date, Date]) => void) => {
+    const [startRaw, endRaw] = date;
+
+    const start = new Date(startRaw);
+    const end = new Date(endRaw);
+
+    if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+      console.warn("Invalid date range selected:", startRaw, endRaw);
+      return;
+    }
+
+    handler([start, end]);
+  }
 
   const cityDistrictsMap: Record<string, TreeMapData[]> = {
     ŞANLIURFA: data?.find((elem: any) => elem?.city === "ŞANLIURFA")?.districts?.map((elem: any) => ({ x: elem.district, y: elem.totalNotifications })) || [],
@@ -112,7 +112,6 @@ const NotificationsAside = () => {
     }
   };
 
-  console.log("seriesData :  ", seriesData)
   return (
     <>
       <SideChartContainer

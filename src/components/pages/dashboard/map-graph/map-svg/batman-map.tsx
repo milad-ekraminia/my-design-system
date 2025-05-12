@@ -34,7 +34,7 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
 
   const getValue = (cityName: string) => {
     return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.[activeTab === "outages" ? "totalCount" : "totalNotifications"]
-    }
+  }
 
   return (
     <div className="map-graph">

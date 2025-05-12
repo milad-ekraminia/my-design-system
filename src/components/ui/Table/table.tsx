@@ -33,6 +33,8 @@ const Table = <T,>({
   pageChangeHanlder,
   setCurrentPage,
   currentPage,
+  pageSize,
+  setPageSize
 }: ITableProps<T>) => {
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const totalPages = totalPagesProp ?? 10;
@@ -182,6 +184,8 @@ const Table = <T,>({
           totalPages={totalPages}
           onPageChange={handlePageChange}
           hasCount={true}
+          setPageSize={setPageSize}
+          pageSize={pageSize}
         />
       ) : null}
     </div>

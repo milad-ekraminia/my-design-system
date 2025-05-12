@@ -1,17 +1,17 @@
-import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
-import CancelNotification from "./cancel-notification";
-import { DrawerTable } from "./drawer-table";
 import Drawer from "@/components/ui/drawer/drawer";
+import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import TreeChart from "@/components/ui/tree-chart/tree-chart";
-import { DrawerForms } from "./drawer-forms";
-import DetailsDrawer from "./details-drawer";
-import EnergyDrawer from "./energy-drawer";
-import RedirectOutage from "./redirect-outage";
 import {
   outageOperationColumns,
   outageOperationData,
 } from "@/helpers/data/outage";
 import { useState } from "react";
+import CancelNotification from "./cancel-notification";
+import DetailsDrawer from "./details-drawer";
+import { DrawerForms } from "./drawer-forms";
+import { DrawerTable } from "./drawer-table";
+import EnergyDrawer from "./energy-drawer";
+import RedirectOutage from "./redirect-outage";
 
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -70,15 +70,16 @@ const OutageOperationSections = ({
     description: "",
   });
   const [chosenRows, setChosenRows] = useState<number[]>([]);
+
   return (
     <>
       <NotificationModal
         isOpen={isModalOpen}
         onClose={handleCloseModal}
         title={modalValues.title}
-        description={modalValues.description}
+        // description={modalValues.description}
         onConfirm={() => {
-          handleConfirm({chosenRows, formValues});
+          handleConfirm({ chosenRows: selectedRows, formValues });
         }}
         onCancel={handleCancel}
         submitButtonText={"Onayla"}
@@ -147,11 +148,13 @@ const OutageOperationSections = ({
         size={modalSize}
         hasHeader={false}
       >
-        <TreeChart
-          title="Tek Hat Gösterimi"
-          selectedRows={selectedRows}
-          modalSizeHanlder={modalSizeHanlder}
-        />
+        {treeChartModal ? (
+          <TreeChart
+            title="Tek Hat Gösterimi"
+            selectedRows={selectedRows}
+            modalSizeHanlder={modalSizeHanlder}
+          />
+        ) : null}
       </Drawer>
     </>
   );

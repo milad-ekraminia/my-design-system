@@ -46,12 +46,12 @@ export const DrawerForms = ({ isOpen, onClose, title }: DrawerProps) => {
                 setValue={() => {}}
                 options={[]}
               />
-              <SelectInput
+              {/* <SelectInput
                 placeholder="Cadde/Sokak seçiniz"
                 label="Cadde/Sokak"
                 setValue={() => {}}
                 options={[]}
-              />
+              /> */}
               <SelectInput
                 placeholder="İstasyonunuzu giriniz"
                 label="İstasyon"
@@ -66,11 +66,11 @@ export const DrawerForms = ({ isOpen, onClose, title }: DrawerProps) => {
               />
               <SelectInput
                 placeholder="Hücrenizi seçiniz"
-                label="Hücre"
+                label="Kesinti Noktaları"
                 setValue={() => {}}
                 options={[]}
               />
-              <Input label="CBS ID" placeholder="CBS ID giriniz" />
+              <Input readOnly label="CBS ID" placeholder="CBS ID giriniz" />
               <div className="drawer-forms-cotainer__content-adres-dates">
                 <Input type="date" label="Başlangıç Tarihi" />
                 <Input type="date" label="Başlangıç Tarihi" />

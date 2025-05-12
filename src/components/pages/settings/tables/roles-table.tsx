@@ -1,10 +1,10 @@
 import Table from "@/components/ui/Table/table";
 import {
-  settingsRolesTableData,
   createTableColumns,
+  settingsRolesTableData,
 } from "@/helpers/data/settings";
-import RolesTableHeader from "./roles-table-header";
 import { useState } from "react";
+import RolesTableHeader from "./roles-table-header";
 
 interface SettingsRolesTableProps {
   handlebackClick: (section: string) => void;
@@ -57,14 +57,14 @@ const RolesTable = ({
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
-      if (selectedRows.length === settingsRolesTableData.length) {
+      if (selectedRows?.length === settingsRolesTableData.length) {
         deselectAllRows();
       } else {
         selectAllRows();
       }
     } else {
-      if (selectedRows.includes(id)) {
-        setSelectedRows(selectedRows.filter((rowId) => rowId !== id));
+      if (selectedRows?.includes(id)) {
+        setSelectedRows(selectedRows?.filter((rowId) => rowId !== id));
       } else {
         setSelectedRows([...selectedRows, id]);
       }

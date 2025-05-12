@@ -5,11 +5,11 @@ import { EmailSvg } from "@/assets/icons/email-svg";
 import { FolderArchiveSvg } from "@/assets/icons/folder-archive-svg";
 import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { NavigationSvg } from "@/assets/icons/navigation-svg";
+import { NetworkSvg } from "@/assets/icons/network-svg";
 import { OutageEnergySvg } from "@/assets/icons/outage-energy-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import AssignToInterruption from "./assign-to-interruption";
 import CreateLevel from "./create-level";
-import { NetworkSvg } from "@/assets/icons/network-svg";
 
 interface OperationsProps {
   selectedRows: number[];
@@ -126,7 +126,7 @@ const OutageOperationContent = ({
         className={getClassNames("menu-item", [
           [selectedRows?.length < 1, "disabled"],
         ])}
-        disabled={selectedRows.length < 1}
+        disabled={selectedRows?.length < 1}
         onClick={() => {
           optionsHandler("cancel-notif", selectedRows);
         }}

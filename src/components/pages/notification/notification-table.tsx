@@ -1,15 +1,15 @@
+import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import NotificationTableHeader from "./table-header/notification-table-header";
-import { useRef, useState } from "react";
-import "./notification.scss";
 import { notificationColumns as notificationColumnsConfig } from "@/helpers/data/notification";
+import { useNotifcation } from "@/hooks/notifications";
+import { useNotificationOperations } from "@/hooks/use-notification-action";
+import { openDrawer } from "@/store/app/drawer-slice";
+import { useRef, useState } from "react";
+import { useDispatch } from "react-redux";
+import "./notification.scss";
+import NotificationTableHeader from "./table-header/notification-table-header";
 import NotificationOperationsContent from "./table-header/operations/notification-operations-content";
 import NotificationOperationsSections from "./table-header/operations/notification-operations-sections";
-import { openDrawer } from "@/store/app/drawer-slice";
-import { useDispatch } from "react-redux";
-import { useNotificationOperations } from "@/hooks/use-notification-action";
-import { useNotifcation } from "@/hooks/notifications";
-import { Loader } from "@/components/ui/loader/loader";
 
 const NotificationTable = () => {
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
@@ -40,10 +40,13 @@ const NotificationTable = () => {
     setTableDrawer,
     setForwardDrawer,
   } = useNotificationOperations();
+
   const handleRowClick = (rowData: number) => {
     dispatch(openDrawer({ title: "TBC524", type: "notification" }));
   };
+
   const [page, setPage] = useState<number>(0);
+
   const pageSize = 10;
   const { data, isLoading } = useNotifcation(page, pageSize);
   const notificationColumns = notificationColumnsConfig(handleRowClick);
@@ -79,7 +82,7 @@ const NotificationTable = () => {
       y = window.innerHeight - menuHeight - 10;
     }
 
-    if (selectedRows.length === 0 && rowId !== undefined) {
+    if (selectedRows?.length === 0 && rowId !== undefined) {
       setSelectedRows([rowId]);
     }
 
@@ -100,15 +103,16 @@ const NotificationTable = () => {
   };
 
   const selectRowsHandler = (id: number, isAll = false) => {
+    console.log("selectRowsHandler : ", id, isAll, selectedRows)
     if (isAll) {
-      if (selectedRows.length === data?.items.length) {
+      if (selectedRows?.length === data?.items.length) {
         deselectAllRows();
       } else {
         selectAllRows();
       }
     } else {
-      if (selectedRows.includes(id)) {
-        setSelectedRows(selectedRows.filter((rowId) => rowId !== id));
+      if (selectedRows?.includes(id)) {
+        setSelectedRows(selectedRows?.filter((rowId) => rowId !== id));
       } else {
         setSelectedRows([...selectedRows, id]);
       }

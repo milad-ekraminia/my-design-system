@@ -1,7 +1,10 @@
 import { getData } from "@/lib/api-method/api-method-functions";
 import { CardParams } from "@/types/services/cards";
 
-export async function fetchActiveNotificationCount({ referenceDate, dateType }: CardParams) {
+export async function fetchActiveNotificationCount({
+  referenceDate,
+  dateType,
+}: CardParams) {
   return await getData({
     endPoint: `${dateType}/active-notification-count`,
     type: "get",

@@ -44,7 +44,7 @@ const DonutChart = ({ series, title, stats }: DonutChartProps) => {
     },
     tooltip: {
       custom: function ({ series, seriesIndex, w }) {
-        const value = series?.[seriesIndex] + "%";
+        const value = series?.[seriesIndex];
         const label = w.config.labels?.[seriesIndex];
         return `
           <div class="donut-tooltip">

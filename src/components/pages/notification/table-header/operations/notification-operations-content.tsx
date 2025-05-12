@@ -20,12 +20,12 @@ const NotificationOperationsContent = ({
   optionsHandler,
   toggleDropdown,
 }: OperationsProps) => {
-  const IsMultiple = selectedRows.length > 1;
+  const IsMultiple = selectedRows?.length > 1;
 
   return (
     <div className="menu-container">
-      <button className="menu-item" onClick={toggleDropdown}>
-        <div className={`menu-item-text ${isDropdownOpen ? "active" : ""}`}>
+      <button className="menu-item">
+        <div className={`menu-item-text ${isDropdownOpen ? "active" : ""}`} onClick={toggleDropdown}>
           <div className="menu-item-text-title">
             <NoPowerSvg />
             <span>Kesinti Oluştur</span>

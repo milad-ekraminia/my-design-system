@@ -1,6 +1,7 @@
 @use "/src/assets/styles/mixins" as *;
 .select-input {
   @include flex-center(flex-start, flex-start);
+  min-width: 120px;
   flex-direction: column;
   gap: var(--spacing-md);
   align-self: stretch;

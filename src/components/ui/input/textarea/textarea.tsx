@@ -15,19 +15,21 @@ export const TextArea: React.FC<InputProps> = ({
   label,
   error,
   placeholder,
-  rows = 6, 
+  rows = 6,
   placeholderItems = [],
   placeholderItemsHandler = (item: string) => {},
   textAreaHandler = (e: React.ChangeEvent<HTMLTextAreaElement>) => {},
+  value,
   ...props
 }) => {
   return (
     <div className="textarea-container">
       {label && <label htmlFor={props.id ?? props.name}>{label}</label>}
       <textarea
+        value={value}
         {...(props as React.TextareaHTMLAttributes<HTMLTextAreaElement>)}
         placeholder={placeholder}
-        rows={rows} 
+        rows={rows}
         className={`textarea ${error ? "textarea-error" : ""} `}
         onChange={(e) => {
           textAreaHandler(e);

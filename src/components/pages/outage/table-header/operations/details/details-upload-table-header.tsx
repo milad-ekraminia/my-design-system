@@ -1,12 +1,12 @@
+import { DangerSvg } from "@/assets/icons/danger-svg";
+import { DownloadSvgIcon } from "@/assets/icons/download-svg-icon";
 import { TrashSvg } from "@/assets/icons/trash-svg";
+import { UploadSvgIcon } from "@/assets/icons/upload-svg-icon";
 import { Button } from "@/components/ui/button/button";
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
+import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { useState } from "react";
 import DownloadModal from "./download-modal";
-import { UploadSvgIcon } from "@/assets/icons/upload-svg-icon";
-import { DownloadSvgIcon } from "@/assets/icons/download-svg-icon";
-import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
-import { DangerSvg } from "@/assets/icons/danger-svg";
 interface DetailsUploadTableHeaderProps {
   selectedRows: number[];
   setIsDeleteModalOpen: any;
@@ -14,7 +14,7 @@ interface DetailsUploadTableHeaderProps {
 }
 const DetailsUploadTableHeader = ({
   selectedRows,
-  setIsDeleteModalOpen,isDeleteModalOpen
+  setIsDeleteModalOpen, isDeleteModalOpen
 }: DetailsUploadTableHeaderProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const handleCloseDeleteModal = () => {
@@ -43,7 +43,7 @@ const DetailsUploadTableHeader = ({
             variant="primary"
             leftIcon={<DownloadSvgIcon />}
             disabled={selectedRows?.length == 0}
-            onClick={() => {}}
+            onClick={() => { }}
           >
             İndir
           </Button>
@@ -70,7 +70,7 @@ const DetailsUploadTableHeader = ({
         footerType="confirmationError"
         icon={<DangerSvg />}
       >
-        {selectedRows.length > 1 ? (
+        {selectedRows?.length > 1 ? (
           <p className="settings-rol-alert-notification-body">
             {selectedRows?.length} dokümanı silmek istediğinizden emin misiniz?
           </p>

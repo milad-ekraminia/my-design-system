@@ -1,10 +1,10 @@
 import Drawer from "@/components/ui/drawer/drawer";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import Table from "@/components/ui/Table/table";
-import { useState } from "react";
-import InteruptionsNotification from "./interuptions-notification";
-import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
+import { useState } from "react";
+import { useDispatch } from "react-redux";
+import InteruptionsNotification from "./interuptions-notification";
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -16,6 +16,13 @@ interface DrawerProps {
     title: string;
     type: string;
   };
+  isLoading?: boolean
+  hasPagination?: boolean,
+  pageChangeHanlder?: (page: number) => void;
+  currentPage?: number
+  totalPagesProp?: number
+  pageSize?: number
+  setPageSize?: (pageSize: number) => void;
 }
 
 export const DrawerTable = ({
@@ -27,6 +34,13 @@ export const DrawerTable = ({
     title: "",
     type: "",
   },
+  isLoading,
+  hasPagination,
+  pageChangeHanlder,
+  currentPage,
+  totalPagesProp,
+  pageSize,
+  setPageSize
 }: DrawerProps) => {
   const [chosenValue, setChosenValue] = useState<number>();
   const [showNotificationModal, setShowNotificationModal] = useState(false);
@@ -111,12 +125,18 @@ export const DrawerTable = ({
           <Table
             data={data}
             columns={columns}
-            isLoading={false}
+            isLoading={isLoading}
             renderLoading={() => <div>Loading...</div>}
             maxHeight="400px"
             hasRadio
             selectedItem={chosenValue}
             setRadioSelect={setChosenValue}
+            hasPagination={hasPagination}
+            pageChangeHanlder={pageChangeHanlder}
+            currentPage={currentPage}
+            totalPagesProp={totalPagesProp}
+            pageSize={pageSize}
+            setPageSize={setPageSize}
           />
         </div>
       </Drawer>

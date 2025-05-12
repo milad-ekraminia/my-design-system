@@ -1,44 +1,79 @@
 import TreeMap from "@/components/ui/charts/tree-map";
-import SideChartContainer from "../side-chart-container";
-import PieChart from "@/components/ui/charts/pie-chart";
-import { useState } from "react";
-import {
-  batmanDistricts,
-  diyarbakirDistricts,
-  mardinDistricts,
-  sanliurfaDistricts,
-  siirtDistricts,
-  sirnakDistricts,
-  treeMapProvinces,
-} from "@/helpers/data/tree-map";
 import DateInput from "@/components/ui/input/date-input/date-input";
-interface NotificationsAsideProps {
-  tesisatlı: number;
-  tesisatsız: number;
-  time: number;
-}
+import { Loader } from "@/components/ui/loader/loader";
+import { useNotificationByCity } from "@/hooks/dashboard";
+import { useEffect, useState } from "react";
+import SideChartContainer from "../side-chart-container";
+import NotificationsAsidePieChart from "./notifications-aside-pie-chart";
+
 interface TreeMapData {
   x: string;
   y: number;
 }
 
-const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
-  const series = [1500, 420];
-  const labels = ["Tesisatlı", "Tesisatsız"];
-  const percentegates = [65, 35];
-  const [seriesData, setSeriesData] = useState(treeMapProvinces);
-  const [clickedOnce, setClickedOnce] = useState(false);
-  const [breadcrumbs, setBreadcrumbs] = useState<string[]>([]);
-  const cityDistrictsMap: Record<string, TreeMapData[]> = {
-    "Şanlıurfa(2k)": sanliurfaDistricts,
-    "Diyarbakır(8k)": diyarbakirDistricts,
-    "Mardin(2k)": mardinDistricts,
-    "Batman(120)": batmanDistricts,
-    "Siirt(100)": siirtDistricts,
-    "Şırnak(8k)": sirnakDistricts,
+const NotificationsAside = () => {
+  const today = new Date();
+  const prevMonth = new Date(today);
+  prevMonth.setMonth(today.getMonth() - 1);
+
+  // Handle cases like Jan 31 → Feb (invalid date adjustment)
+  if (prevMonth.getDate() !== today.getDate()) {
+    prevMonth.setDate(0); // fallback to last valid day of next month
+  }
+
+  const formatDate = (date: Date) => {
+    if (!(date instanceof Date) || isNaN(date.getTime())) {
+      console.warn("Invalid date:", date);
+      return "";
+    }
+    return date.toISOString().split("T")[0];
   };
 
-  const handleCityClick = (event: any, chartContext: any, config: any) => {
+  const [datePeriod, setDatePeriod] = useState<[Date, Date]>([prevMonth, today]);
+  const [seriesData, setSeriesData] = useState([]);
+  const [clickedOnce, setClickedOnce] = useState(false);
+  const [breadcrumbs, setBreadcrumbs] = useState<string[]>([]);
+
+  const { data, isLoading } = useNotificationByCity({
+    start: formatDate(datePeriod[0]),
+    end: formatDate(datePeriod[1]),
+  });
+
+  useEffect(() => {
+    setSeriesData(
+      data?.map((elem: any) => ({
+        x: elem.city,
+        y: elem.totalCityNotifications,
+      })) || []
+    )
+    setBreadcrumbs([])
+    setClickedOnce(false);
+  }, [data, setSeriesData])
+
+  const dateInputChange = (date: [Date | string, Date | string], handler: (date: [Date, Date]) => void) => {
+    const [startRaw, endRaw] = date;
+
+    const start = new Date(startRaw);
+    const end = new Date(endRaw);
+
+    if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+      console.warn("Invalid date range selected:", startRaw, endRaw);
+      return;
+    }
+
+    handler([start, end]);
+  }
+
+  const cityDistrictsMap: Record<string, TreeMapData[]> = {
+    ŞANLIURFA: data?.find((elem: any) => elem?.city === "ŞANLIURFA")?.districts?.map((elem: any) => ({ x: elem.district, y: elem.totalNotifications })) || [],
+    DİYARBAKIR: data?.find((elem: any) => elem?.city === "DİYARBAKIR")?.districts?.map((elem: any) => ({ x: elem.district, y: elem.totalNotifications })) || [],
+    MARDİN: data?.find((elem: any) => elem?.city === "MARDİN")?.districts?.map((elem: any) => ({ x: elem.district, y: elem.totalNotifications })) || [],
+    BATMAN: data?.find((elem: any) => elem?.city === "BATMAN")?.districts?.map((elem: any) => ({ x: elem.district, y: elem.totalNotifications })) || [],
+    SİİRT: data?.find((elem: any) => elem?.city === "SİİRT")?.districts?.map((elem: any) => ({ x: elem.district, y: elem.totalNotifications })) || [],
+    ŞIRNAK: data?.find((elem: any) => elem?.city === "ŞIRNAK")?.districts?.map((elem: any) => ({ x: elem.district, y: elem.totalNotifications })) || [],
+  };
+
+  const handleCityClick = (_event: any, _chartContext: any, config: any) => {
     if (clickedOnce) return;
 
     const clickedIndex = config?.dataPointIndex;
@@ -54,14 +89,20 @@ const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
     const clickedCity = seriesData[clickedIndex]?.x;
     if (!clickedCity) return;
 
-    const newSeriesData = cityDistrictsMap[clickedCity] || sanliurfaDistricts;
+    const newSeriesData = cityDistrictsMap[clickedCity] || [];
+
     setSeriesData(newSeriesData);
     setBreadcrumbs((prev) => [...prev, clickedCity]);
     setClickedOnce(true);
   };
+
   const handleBreadcrumbClick = (index: number) => {
+    console.log("index : ", index)
     if (index === -1) {
-      setSeriesData(treeMapProvinces);
+      setSeriesData(data?.map((elem: any) => ({
+        x: elem.city,
+        y: elem.totalCityNotifications,
+      })) || []);
       setBreadcrumbs([]);
       setClickedOnce(false);
     } else {
@@ -70,59 +111,26 @@ const NotificationsAside = ({ data }: { data: NotificationsAsideProps }) => {
       setBreadcrumbs(newBreadcrumbs);
     }
   };
+
   return (
     <>
       <SideChartContainer
         title="İllere Göre Bildirim"
-        options={<DateInput dateFormat="MMMM dd" onChange={() => {}} range />}
+        options={<DateInput
+          dateFormat="MMMM DD"
+          onChange={(date: [Date | string, Date | string]) => dateInputChange(date, setDatePeriod)}
+          range />}
         showBreadCrumb={true}
         handleBreadcrumbClick={handleBreadcrumbClick}
         breadcrumbs={breadcrumbs}
       >
-        <TreeMap handleCityClick={handleCityClick} seriesData={seriesData} />
+        {
+          isLoading ? <Loader /> :
+            <TreeMap handleCityClick={handleCityClick} seriesData={seriesData} />
+        }
       </SideChartContainer>
       <div className="dashboard-aside__line"></div>
-      <SideChartContainer title="Tesisatlı Bildirim Oranı">
-        <PieChart series={percentegates} labels={labels} height={220} />
-        <ul className="subs-container">
-          <li className="subs-info">
-            <div className="legends">
-              <div>
-                <span
-                  className="legend-point"
-                  style={{
-                    backgroundColor: "#2E90FA",
-                  }}
-                ></span>
-                <span className="legend-label">{labels[0]}</span>
-              </div>
-              <p className="stat">{series[0]}</p>
-            </div>
-            <div className="info">
-              <p>Dün Aynı Saatte 90</p>
-              <span className="percent">{percentegates[0]}%</span>
-            </div>
-          </li>
-          <li className="subs-info">
-            <div className="legends">
-              <div>
-                <span
-                  className="legend-point"
-                  style={{
-                    backgroundColor: "#B2DDFF",
-                  }}
-                ></span>
-                <span className="legend-label">{labels[1]}</span>
-              </div>
-              <p className="stat">{series[1]}</p>
-            </div>
-            <div className="info">
-              <p>Dün Aynı Saatte 8</p>
-              <span className="percent">{percentegates[1]}%</span>
-            </div>
-          </li>
-        </ul>
-      </SideChartContainer>
+      <NotificationsAsidePieChart />
     </>
   );
 };

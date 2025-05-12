@@ -1,16 +1,16 @@
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
-import NotificationCancelation from "./notification-cancelation";
-import { DrawerForms } from "./drawer-forms";
-import { DrawerTable } from "./drawer-table";
-import DetailsDrawer from "./details-drawer";
-import ForwardNotification from "./forward-notification-drawer";
 import {
-  outageColumns as outageColumnsConfig,
-  outageData,
+  outageColumns as outageColumnsConfig
 } from "@/helpers/data/outage";
-import { useDispatch } from "react-redux";
+import { useOutages } from "@/hooks/outage";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import DetailsDrawer from "./details-drawer";
+import { DrawerForms } from "./drawer-forms";
+import { DrawerTable } from "./drawer-table";
+import ForwardNotification from "./forward-notification-drawer";
+import NotificationCancelation from "./notification-cancelation";
 interface OperationsSectionProps {
   selectedRows: number[];
   isModalOpen: boolean;
@@ -54,16 +54,29 @@ const NotificationOperationsSections = ({
   setForwardDrawer,
   setTableDrawer,
 }: OperationsSectionProps) => {
+
+  console.log("selectedRows : ", selectedRows)
+
   const dispatch = useDispatch();
   const [chosenRows, setChosenRows] = useState<number[]>([]);
-    const [formValues, setFormValues] = useState({
-      reason: -1,
-      description: "",
-    });
+  const [formValues, setFormValues] = useState({
+    reason: -1,
+    description: "",
+  });
+  const [currentPage, setCurrentPage] = useState(0);
+  const [pageSize, setPageSize] = useState(10);
+
+
   const handleRowClick = (rowData: number) => {
     dispatch(openDrawer({ title: "TBC524", type: "outage" }));
   };
   const outageColumns = outageColumnsConfig(handleRowClick);
+
+
+  const { data, isLoading } = useOutages(currentPage, pageSize);
+
+  console.log("data : ", data, "gio");
+
   return (
     <>
       <NotificationModal
@@ -71,7 +84,7 @@ const NotificationOperationsSections = ({
         onClose={handleCloseModal}
         title={"Bildirimi İptal Et"}
         onConfirm={() => {
-          handleConfirm({ chosenRows, formValues });
+          handleConfirm({ chosenRows: selectedRows, formValues });
         }}
         onCancel={handleCancel}
         submitButtonText="Onayla"
@@ -95,15 +108,23 @@ const NotificationOperationsSections = ({
           setIsDrawerOpen(false);
         }}
         isOpen={isDrawerOpen}
+        
       />
       <DrawerTable
         onClose={() => {
           setTableDrawer(false);
         }}
         isOpen={tableDrawer}
-        data={outageData}
+        data={data?.data?.items ?? []}
         columns={outageColumns}
         drawerValues={drawerValues}
+        hasPagination={data?.totalPages > 10}
+        pageChangeHanlder={(page: number) => setCurrentPage(page)}
+        currentPage={currentPage}
+        totalPagesProp={data?.totalPages}
+        pageSize={pageSize}
+        setPageSize={setPageSize}
+        isLoading={isLoading}
       />
       <DetailsDrawer
         isOpen={isDetailsDrawerOpen}

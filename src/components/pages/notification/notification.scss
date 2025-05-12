@@ -163,11 +163,12 @@
     @include flex-center(flex-start, flex-start);
     flex-direction: column;
     gap: var(--spacing-lg);
-    .select-input__dropdown{
+    .select-input__dropdown {
       height: unset;
     }
   }
   &__description {
+    display: inline-flex;
     &-item-id {
       @include text-style(text-brand-secondary-700, text-md, 400, text-md);
       background: none;
@@ -178,6 +179,12 @@
       text-underline-offset: auto;
       text-underline-position: from-font;
       margin: 0 var(--spacing-xxs);
+      cursor: pointer;
+    }
+    &-button-list {
+      span {
+        cursor: pointer;
+      }
     }
   }
 }

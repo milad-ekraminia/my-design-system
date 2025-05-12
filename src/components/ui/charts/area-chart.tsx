@@ -10,12 +10,14 @@ interface AreaChartProps {
     | "linestep"
     | "monotoneCubic"
     | ("straight" | "smooth" | "stepline" | "linestep" | "monotoneCubic")[]
-    | undefined;
+  | undefined;
+  type?: "numeric" | "category" | "datetime";
 }
 const AreaChart = ({
   data,
   categories,
   curveType = "straight",
+  type = "category",
 }: AreaChartProps) => {
   const series = [
     {
@@ -26,7 +28,7 @@ const AreaChart = ({
   const options: ApexOptions = {
     chart: {
       type: "area",
-      height: 150,
+      height: 320,
       zoom: {
         enabled: false,
       },
@@ -43,7 +45,7 @@ const AreaChart = ({
       width: 2,
     },
     xaxis: {
-      type: "category",
+      type: type,
       categories: categories,
       tickAmount: Math.min(12, categories.length),
       labels: {
@@ -65,7 +67,7 @@ const AreaChart = ({
 
   return (
     <div className="fill-map-wrapper ">
-      <Chart options={options} series={series} type="area" height="100%" />
+      <Chart options={options} series={series} type="area" height="320" />
     </div>
   );
 };

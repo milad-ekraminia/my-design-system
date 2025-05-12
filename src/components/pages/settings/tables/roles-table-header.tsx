@@ -35,9 +35,9 @@ const RolesTableHeader = ({
         <Button
           variant="primary"
           leftIcon={
-            <AddPlusSvg stroke={selectedRows.length > 0 ? "#98a2b3" : "#fff"} />
+            <AddPlusSvg stroke={selectedRows?.length > 0 ? "#98a2b3" : "#fff"} />
           }
-          disabled={selectedRows.length > 0}
+          disabled={selectedRows?.length > 0}
           onClick={() => {
             handleEdit();
           }}
@@ -47,7 +47,7 @@ const RolesTableHeader = ({
 
         <Button
           variant={"danger"}
-          disabled={selectedRows.length === 0}
+          disabled={selectedRows?.length === 0}
           leftIcon={<TrashSvg stroke={"#fff"} />}
           onClick={() => {
             handleDelete();

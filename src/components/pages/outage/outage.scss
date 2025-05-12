@@ -81,8 +81,8 @@
 }
 .operation-notif-body {
   padding: 0 var(--spacing-4xl);
-  &__item-id,
-  .item-id {
+  display: inline-flex;
+  &__item-id {
     @include text-style(text-brand-secondary-700, text-md, 400, text-md);
     background: none;
 
@@ -93,6 +93,11 @@
     text-underline-offset: auto;
     text-underline-position: from-font;
     margin: 0 var(--spacing-xxs);
+  }
+  &__button-list {
+    span {
+      cursor: pointer;
+    }
   }
 }
 .multiple-cancel-notification {
@@ -548,7 +553,7 @@
   }
 }
 .update-data-modal {
-  width:100%;
+  width: 100%;
   padding: var(--spacing-xl);
   @include flex-center(flex-start, flex-start);
   flex-direction: column;

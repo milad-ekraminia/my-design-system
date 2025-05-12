@@ -9,6 +9,8 @@ import { getDynamicPathClass, transformTreeData } from "@/helpers/tree-utils";
 import { renderOutageNode } from "./node";
 import { useOutages } from "@/hooks/outage";
 import { fetchTreeNodes } from "@/services/tree/treeNodes";
+import { useTreeData } from "@/hooks/outage/use-tree-data";
+import { Loader } from "../loader/loader";
 
 interface TreeChartProps {
   title: string;
@@ -40,35 +42,42 @@ const TreeChart = ({
     );
   };
 
-  async function getTree() {
-    try {
-      const selectedRowData = outages?.data?.data?.items.find((item: any) =>
-        selectedRows?.includes(item.outageID)
-      );
-      if (
-        selectedRowData?.networkElementId !== undefined &&
-        selectedRowData?.outageID !== undefined
-      ) {
-        const res = await fetchTreeNodes({
-          outageId: selectedRowData?.outageID,
-          ompId: selectedRowData?.networkElementId,
-          requestReason: 1,
-        });
-        const transformedData = transformTreeData(res);
-        console.log(transformedData);
-        setData(transformedData);
-        setRenderKey((prev) => prev + 1);
-      }
-    } catch (error: any) {
-      console.log("Fetch error:", error.response);
-    }
-  }
+  // async function getTree() {
+  //   try {
+  //     const selectedRowData = outages?.data?.data?.items.find((item: any) =>
+  //       selectedRows?.includes(item.outageID)
+  //     );
+  //     if (
+  //       selectedRowData?.networkElementId !== undefined &&
+  //       selectedRowData?.outageID !== undefined
+  //     ) {
+  //       const { data, isLoading, isError, refetch } = useTreeData({
+  //         outages,
+  //         selectedRows,
+  //       });
+  //       const res = await fetchTreeNodes({
+  //         outageId: selectedRowData?.outageID,
+  //         ompId: selectedRowData?.networkElementId,
+  //         requestReason: 1,
+  //       });
+  //       const transformedData = transformTreeData(res);
+  //       console.log(transformedData);
+  //       setData(transformedData);
+  //       setRenderKey((prev) => prev + 1);
+  //     }
+  //   } catch (error: any) {
+  //     console.log("Fetch error:", error.response);
+  //   }
+  // }
+
+  const { data: treeData, isLoading } = useTreeData({ outages, selectedRows });
 
   useEffect(() => {
-    if (selectedRows && selectedRows?.length > 0) {
-      getTree();
+    if (treeData) {
+      setData(treeData);
+      setRenderKey((prev) => prev + 1);
     }
-  }, [selectedRows?.toString()]);
+  }, [treeData]);
 
   const getParentNode = async () => {
     const parentId = data[0].parentId;
@@ -114,8 +123,9 @@ const TreeChart = ({
           </Button>
         </div>
       </div>
-
-      {data.length > 0 ? (
+      {isLoading ? (
+        <Loader />
+      ) : data.length > 0 ? (
         <Tree
           key={renderKey}
           zoom={1}

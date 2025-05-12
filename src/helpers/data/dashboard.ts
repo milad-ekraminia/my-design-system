@@ -17,18 +17,18 @@ export const dashboardTabs = [
 ];
 
 export type District = {
-  displayName : string,
-  value : number,
-  id : number,
-}
+  displayName: string;
+  value: number;
+  id: string;
+};
 
 export const districts: District[] = [
-  { displayName: "Şanliurfa", value: 1, id: 1 },
-  { displayName: "Diyarbakir", value: 2, id: 2 },
-  { displayName: "Mardin", value: 3, id: 3 },
-  { displayName: "Batman", value: 4, id: 4 },
-  { displayName: "Siirt", value: 5, id: 5 },
-  { displayName: "Şirnak", value: 6, id: 6 },
+  { displayName: "ŞANLIURFA", value: 1, id: "ŞANLIURFA" },
+  { displayName: "DİYARBAKIR", value: 2, id: "DİYARBAKIR" },
+  { displayName: "MARDİN", value: 3, id: "MARDİN" },
+  { displayName: "BATMAN", value: 4, id: "BATMAN" },
+  { displayName: "SİİRT", value: 5, id: "SİİRT" },
+  { displayName: "ŞIRNAK", value: 6, id: "ŞIRNAK" },
 ];
 
 export const dashboardTabsOverall = [
@@ -215,9 +215,9 @@ export const notificationCountMockaData = [
 
 export const notificationCountColumns = [
   { header: "İl", accessorKey: "name" },
-  { header: "CRM", accessorKey: "CRM" },
-  { header: "OSOS", accessorKey: "OSOS" },
-  { header: "SCADA", accessorKey: "SCADA" },
+  { header: "CRM", accessorKey: "crmNotifications" },
+  { header: "OSOS", accessorKey: "ososNotifications" },
+  { header: "SCADA", accessorKey: "scadaNotifications" },
 ];
 
 export const sanliurfaOutageMapMockData = {

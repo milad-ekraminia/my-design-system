@@ -10,7 +10,7 @@ const NotificationCards = () => {
   const context = useTabContext();
   const response = useNotificationCards({
     referenceDate: getTodayDate("-"),
-    dateType: context?.activePeriod ?? 2,
+    dateType: context?.activePeriod ?? 4,
   });
 
   const cardConfigs = [
@@ -19,7 +19,8 @@ const NotificationCards = () => {
       title: "Aktif Bildirim Sayısı",
       loader: response?.activeNotificationCount?.isLoading,
       current: response?.activeNotificationCount?.data?.activeNotificationCount,
-      previous: response?.activeNotificationCount?.data?.previousNotificationCount,
+      previous:
+        response?.activeNotificationCount?.data?.previousNotificationCount,
     },
     {
       key: "activePlannedOutage",
@@ -32,19 +33,23 @@ const NotificationCards = () => {
       key: "energizedOutage",
       title: "Kesintiye Atanan Bildirim Sayısı",
       loader: response?.outagesAssignedNotificationCount?.isLoading,
-      current: response?.outagesAssignedNotificationCount?.data?.outagesAssignedNotificationCount,
+      current:
+        response?.outagesAssignedNotificationCount?.data
+          ?.outagesAssignedNotificationCount,
       previous: response?.outagesAssignedNotificationCount?.data?.previousCount,
     },
   ];
 
-
   return (
     <CardsWrapper variant="notification-outage">
       {cardConfigs.map(({ key, title, current, previous, loader }) => {
-        if (loader) return <CardWithLoader />
+        if (loader) return <CardWithLoader />;
         if (current == null || previous == null) return null;
 
-        const { percentageChange, isIncrease } = calculateChange(current, previous);
+        const { percentageChange, isIncrease } = calculateChange(
+          current,
+          previous
+        );
 
         return (
           <Card

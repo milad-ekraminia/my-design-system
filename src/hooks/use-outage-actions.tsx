@@ -1,10 +1,10 @@
 // useOutageActions.ts
-import { useState } from "react";
-import { useDispatch } from "react-redux";
-import { openDrawer } from "@/store/app/drawer-slice";
-import { useDeleteOutage } from "./outage";
 import { useToast } from "@/providers/toast-provider";
+import { openDrawer } from "@/store/app/drawer-slice";
 import { useQueryClient } from "@tanstack/react-query";
+import { Fragment, useState } from "react";
+import { useDispatch } from "react-redux";
+import { useDeleteOutage } from "./outage";
 
 interface DrawerValues {
   title: string;
@@ -108,13 +108,49 @@ export const useOutageActions = () => {
         setModalValues({
           title: "Kesinti İptali",
           description:
-            selectedRows && selectedRows.length > 1
+            selectedRows && selectedRows?.length > 1
               ? "Seçili kesinti veya kesintiler iptal edilip bu kesinti/kesintilere bağlı bildirimler açığa çıkacaktır. Onaylıyor musunuz?"
               : "",
           type: "cancel-notif",
           text: (
             <>
-              <button
+              {selectedRows && selectedRows?.length > 1 ? (
+                <div className="operation-notif-body__button-list">
+                  {selectedRows?.map((row, index) => (
+                    <Fragment key={row}>
+                      <span
+                        className="operation-notif-body__item-id"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          dispatch(
+                            openDrawer({ title: "TBC524", type: "outage" })
+                          );
+                          handleCloseModal();
+                        }}
+                      >
+                        {row}
+                      </span>
+                      {index !== selectedRows?.length - 1 && <>, </>}
+                    </Fragment>
+                  ))}
+                  {` numaralı kesintiler iptal edilecektir. Onaylıyor musunuz?`}
+                </div>
+              ) : (
+                <>
+                  <span
+                    className="operation-notif-body__item-id"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                      handleCloseModal();
+                    }}
+                  >
+                    {selectedRows?.[0]}
+                  </span>
+                  {` numaralı kesinti iptal edilecektir. Onaylıyor musunuz?`}
+                </>
+              )}
+              {/* <button
                 type="button"
                 className="operation-notif-body__item-id"
                 onClick={(e) => {
@@ -123,9 +159,13 @@ export const useOutageActions = () => {
                   handleCloseModal();
                 }}
               >
-                {selectedRows?.[0]}
-              </button>{" "}
-              numaralı kesinti iptal edilecektir. Onaylıyor musunuz?
+                {
+                  selectedRows && selectedRows?.length > 1 ?
+                    selectedRows?.join(' , ') :
+                    selectedRows?.[0]}
+              </button>{" "} */}
+
+              {/* numaralı kesinti iptal edilecektir. Onaylıyor musunuz? */}
             </>
           ),
         });
@@ -135,7 +175,7 @@ export const useOutageActions = () => {
         setModalValues({
           title: "Kesintiyi Arşivle",
           description:
-            selectedRows && selectedRows.length > 1
+            selectedRows && selectedRows?.length > 1
               ? "Seçtiğiniz kesintiler arşivlenecektir. Onaylıyor musunuz?"
               : "",
           type: "archive-notif",
@@ -189,7 +229,7 @@ export const useOutageActions = () => {
         setModalValues({
           title: "Planlı Kesintiyi Onayla",
           description:
-            selectedRows && selectedRows.length > 1
+            selectedRows && selectedRows?.length > 1
               ? "Seçtiğiniz planlı kesintiler onaylanacaktır. Onaylıyor musunuz?"
               : "",
           type: "planned-outage",

@@ -41,7 +41,7 @@
       }
     }
     &__select {
-      width: 14%;
+      width: 200px;
     }
   }
 
@@ -201,6 +201,7 @@
         .subs-container {
           display: flex;
           align-items: center;
+          justify-content: space-between;
           gap: var(--spacing-4xl);
           width: 100%;
           .subs-info {
@@ -216,10 +217,20 @@
             }
             .percent {
               &-inc {
-              @include text-style(text-success-primary-600, text-sm, 500, text-sm);
+                @include text-style(
+                  text-success-primary-600,
+                  text-sm,
+                  500,
+                  text-sm
+                );
               }
               &-dec {
-                @include text-style(text-error-primary-600, text-sm, 500, text-sm);
+                @include text-style(
+                  text-error-primary-600,
+                  text-sm,
+                  500,
+                  text-sm
+                );
               }
             }
           }

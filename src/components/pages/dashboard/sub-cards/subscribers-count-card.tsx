@@ -4,10 +4,12 @@ import { calculatePortion } from "@/helpers/calculateChange";
 import { useSubscriberWithoutEnergyCount } from "@/hooks/dashboard";
 
 const SubscribersCountCard = () => {
-
   const response = useSubscriberWithoutEnergyCount();
 
-  const percentage = calculatePortion(Number(response?.data?.affectedByTheOutageCount ?? 0), Number(response?.data?.totalSubscriberCount ?? 0));
+  const percentage = calculatePortion(
+    Number(response?.data?.affectedByTheOutageCount ?? 0),
+    Number(response?.data?.totalSubscriberCount ?? 0)
+  );
 
   if (response?.isLoading) {
     return <Loader />;
@@ -20,7 +22,17 @@ const SubscribersCountCard = () => {
       </div>
       <div className="progress-bar-container">
         <div className="progress-bar">
-          <span style={{ width: `${Number(percentage.toFixed(1)) > 100 ? 100 : percentage.toFixed(1) }%` }}>{percentage.toFixed(1)}%</span>
+          <span
+            style={{
+              width: `${
+                Number(percentage.toFixed(1)) > 100
+                  ? 100
+                  : percentage.toFixed(1)
+              }%`,
+            }}
+          >
+            {percentage.toFixed(1)}%
+          </span>
         </div>
         <div className="color-indicator"></div>
         <div className="icon-indicator">
@@ -37,11 +49,19 @@ const SubscribersCountCard = () => {
       <div className="extra-info">
         <div>
           <p>Enerjisiz Abone Sayısı</p>
-          <span>{response?.data?.affectedByTheOutageCount > 1000 ? `${(response?.data?.affectedByTheOutageCount ?? 0) / 1000}K` : response?.data?.affectedByTheOutageCount}</span>
+          <span>
+            {response?.data?.affectedByTheOutageCount > 1000
+              ? `${(response?.data?.affectedByTheOutageCount ?? 0) / 1000}`
+              : response?.data?.affectedByTheOutageCount}
+          </span>
         </div>
         <div>
           <p>Toplam Abone Sayısı</p>
-          <span>{response?.data?.totalSubscriberCount > 1000 ? `${(response?.data?.totalSubscriberCount ?? 0) / 1000}K` : response?.data?.totalSubscriberCount}</span>
+          <span>
+            {response?.data?.totalSubscriberCount > 1000
+              ? `${(response?.data?.totalSubscriberCount ?? 0) / 1000}`
+              : response?.data?.totalSubscriberCount}
+          </span>
         </div>
       </div>
     </div>

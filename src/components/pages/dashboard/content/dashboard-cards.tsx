@@ -7,10 +7,10 @@ import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 
 const DashboardCards = () => {
   const context = useTabContext();
-  console.log("context : ", context)
+  console.log("context : ", context);
   const response = useDashboardCards({
     referenceDate: context?.activeDate,
-    dateType: context?.activePeriod ?? 2,
+    dateType: context?.activePeriod ?? 4,
   });
 
   const cardConfigs = [
@@ -40,17 +40,21 @@ const DashboardCards = () => {
       title: "Aktif Bildirim",
       loader: response?.activeNotificationCount?.isLoading,
       current: response?.activeNotificationCount?.data?.activeNotificationCount,
-      previous: response?.activeNotificationCount?.data?.previousNotificationCount,
+      previous:
+        response?.activeNotificationCount?.data?.previousNotificationCount,
     },
   ];
 
   return (
     <CardsWrapper variant="dashboard">
       {cardConfigs.map(({ key, title, current, previous, loader }) => {
-        if (loader) return <CardWithLoader />
+        if (loader) return <CardWithLoader />;
         if (current == null || previous == null) return null;
 
-        const { percentageChange, isIncrease } = calculateChange(current, previous);
+        const { percentageChange, isIncrease } = calculateChange(
+          current,
+          previous
+        );
 
         return (
           <Card

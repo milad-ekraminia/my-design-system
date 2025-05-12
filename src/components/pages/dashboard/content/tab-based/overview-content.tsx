@@ -15,6 +15,8 @@ const OverviewContent = () => {
       <DashboardMap
         title="İl Bazlı Kesinti Sayıları"
         legendItems={overviewLegendItems}
+        isLoading={false}
+        data={[]}
       />
       <DashboardSubCards />
     </>

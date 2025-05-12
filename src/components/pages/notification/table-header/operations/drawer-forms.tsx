@@ -117,6 +117,9 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
           showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
           queryClient.invalidateQueries({ queryKey: ["NotificationGrid"] });
         },
+        onError: () => {
+          showToast("İşlem Başarısız", "error");
+        },
       }
     );
 

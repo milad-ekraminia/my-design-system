@@ -4,8 +4,9 @@ interface OutageParams {
   dataParams: any;
 }
 export async function PostCreateUnplannedOutage({ dataParams }: OutageParams) {
+  const { cbsId } = dataParams;
   return await getData({
-    endPoint: `manual-notification`,
+    endPoint: `manual-notification/${cbsId}`,
     type: "post",
     dataParams,
   });

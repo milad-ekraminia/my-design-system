@@ -36,6 +36,8 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps }) => {
     return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.[activeTab === "outages" ? "totalCount" : "totalNotifications"]
   }
 
+  console.log("mapData : ", mapData)
+
   return (
     <div className="map-graph">
       <div className="map-graph__svg">

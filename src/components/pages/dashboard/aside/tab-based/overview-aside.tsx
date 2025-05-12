@@ -25,7 +25,7 @@ const OverviewAside = () => {
 
   const response = useAsideChartApi({
     referenceDate: context?.activeDate,
-    dateType: context?.activePeriod ?? 1,
+    dateType: context?.activePeriod ?? 4,
   });
 
   const getDonutData = () => {
@@ -34,10 +34,10 @@ const OverviewAside = () => {
 
     const series = isNotification
       ? [
-        data.crmNotificationCount,
-        data.ososNotificationCount,
-        data.scadaNotificationCount,
-      ]
+          data.crmNotificationCount,
+          data.ososNotificationCount,
+          data.scadaNotificationCount,
+        ]
       : [data.crmOutageCount, data.ososOutageCount, data.scadaOutageCount];
 
     setDonutChartSeries(series.map((val: unknown) => Number(val) || 0));

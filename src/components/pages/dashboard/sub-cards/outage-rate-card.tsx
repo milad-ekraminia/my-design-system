@@ -16,7 +16,7 @@ const OutageRateCard = () => {
 
   const response = usePlannedAndUnplannedOutageRate({
     referenceDate: context?.activeDate,
-    dateType: context?.activePeriod ?? 1,
+    dateType: context?.activePeriod ?? 4,
   });
 
   if (response?.isLoading) {

@@ -3,9 +3,10 @@ import {
   fetchCancelNotificationCount,
   fetchOutagesAssignedNotificationCount,
 } from "@/services/notifications/cards";
-import { PostOutagesCancellation } from "@/services/notifications/createUnplannedOutage";
+import { PostCreateUnplannedOutage, PostOutagesCancellation } from "@/services/notifications/createUnplannedOutage";
 import { PostNotificationCancellation } from "@/services/notifications/notificationCancellation";
 import { fetchNotificationGrid } from "@/services/notifications/notificationGrid";
+import { fetchStationWithAddress } from "@/services/notifications/stationWithAddres";
 import { CardParams } from "@/types/services/cards";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
@@ -71,6 +72,27 @@ export const useDeleteNotification = () => {
 };
 export const useCreateUnplannedOutage = () => {
   return useMutation({
-    mutationFn: PostOutagesCancellation,
+    mutationFn: PostCreateUnplannedOutage,
+  });
+};
+export const useStationWithAddress = ({
+  city,
+  district,
+  neighborhood,
+  stationId,
+}: {
+  city: string;
+  district: string;
+  neighborhood: string;
+  stationId: string | number;
+}) => {
+  return useQuery({
+    queryKey: ["StationWithAddress", city, district, neighborhood],
+    queryFn: () =>
+      fetchStationWithAddress({
+        stationId,
+      }),
+    enabled: !!city && !!district && !!neighborhood && !!stationId, // only run if all are filled
+    staleTime: 1000 * 60 * 5,
   });
 };

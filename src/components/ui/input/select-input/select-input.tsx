@@ -35,7 +35,11 @@ const SelectInput = ({
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [selectedOption, setSelectedOption] = useState<
     number | string | undefined
-  >(selected);
+  >();
+
+  useEffect(() => {
+    setSelectedOption(selected);
+  }, [selected]);
 
   const handleOpenDropdown = () => {
     if (!disabled) setIsOpen(!isOpen);
@@ -43,9 +47,10 @@ const SelectInput = ({
 
   const handleSelectOption = (option: DropDownOptionsType) => {
     setIsOpen(false);
-    setSelectedOption(option.value);
+    setSelectedOption(option.value || option?.id);
+  
     if (dummySet) dummySet(option.value);
-    setValue(option.value);
+    setValue(option.value || option?.id);
   };
   const closeDropdown = () => setIsOpen(false);
   useEffect(() => {
@@ -61,7 +66,6 @@ const SelectInput = ({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
   return (
     <div className="select-input" ref={selectRef}>
       {label && (
@@ -77,8 +81,9 @@ const SelectInput = ({
         onClick={handleOpenDropdown}
       >
         {selectedOption
-          ? options.find((option) => option.value === selectedOption)
-              ?.displayName
+          ? options?.find((option) => option.value === selectedOption)
+              ?.displayName ||
+            options?.find((option) => option?.id === selectedOption)?.label
           : placeholder}
         <ChevronDownSvg />
       </button>
@@ -92,13 +97,14 @@ const SelectInput = ({
             <li className="dropdown-item" key={option.id}>
               <button
                 className={`dropdown-option ${
-                  selectedOption === option.value
+                  selectedOption === option.value ||
+                  selectedOption === option.id
                     ? "dropdown-option-selected"
                     : ""
                 }`}
                 onClick={() => handleSelectOption(option)}
               >
-                {option.displayName}
+                {option.displayName || option?.label}
                 {selectedOption === option.value && <CheckIconSvg />}
               </button>
             </li>

@@ -16,7 +16,7 @@ const OutageRateCard = () => {
 
   const response = usePlannedAndUnplannedOutageRate({
     referenceDate: context?.activeDate,
-    dateType: context?.activePeriod ?? 2,
+    dateType: context?.activePeriod ?? 1,
   });
 
   if (response?.isLoading) {
@@ -29,12 +29,16 @@ const OutageRateCard = () => {
   const formatChangeIsIncrease = (current: number, previous: number) =>
     calculateChange(Number(current), Number(previous))?.isIncrease;
 
-  console.log("response OutageRateCard : ", response?.data)
-
   const outageData = response?.data || {};
 
-  const plannedOutagePercent = calculatePortion(Number(outageData?.plannedOutageCount), Number(outageData?.totalOutage));
-  const unplannedOutagePercent = calculatePortion(Number(outageData?.unplannedOutageCount), Number(outageData?.totalOutage));
+  const plannedOutagePercent = calculatePortion(
+    Number(outageData?.plannedOutageCount),
+    Number(outageData?.totalOutage)
+  );
+  const unplannedOutagePercent = calculatePortion(
+    Number(outageData?.unplannedOutageCount),
+    Number(outageData?.totalOutage)
+  );
 
   return (
     <div className="outage-rate-card">
@@ -44,31 +48,75 @@ const OutageRateCard = () => {
         </div>
         <div className="extra-info">
           <ul className="subs-container">
-            {["plannedOutageCount", "unplannedOutageCount"].map((key, index) => (
-              <li key={key} className="subs-info">
-                <div className="legends">
-                  <div>
-                    <span
-                      className="legend-point"
-                      style={{
-                        backgroundColor: index === 0 ? "#2E90FA" : "#B2DDFF",
-                      }}
-                    ></span>
-                    <span className="legend-label">{labels[index]}</span>
+            {["plannedOutageCount", "unplannedOutageCount"].map(
+              (key, index) => (
+                <li key={key} className="subs-info">
+                  <div className="legends">
+                    <div>
+                      <span
+                        className="legend-point"
+                        style={{
+                          backgroundColor: index === 0 ? "#2E90FA" : "#B2DDFF",
+                        }}
+                      ></span>
+                      <span className="legend-label">{labels[index]}</span>
+                    </div>
+                    <p className="stat">{outageData[key]}</p>
                   </div>
-                  <p className="stat">{outageData[key]}</p>
-                </div>
-                <div className="info">
-                  <p>
-                    {context && context?.activePeriod
-                      ? cardText[context?.activePeriod - 1]
-                      : "Dün Aynı Zamanda"}{" "}
-                    {outageData[`previous${key.charAt(0).toUpperCase() + key.slice(1)}`]}
-                  </p>
-                  <span className={getClassNames("percent", [[formatChangeIsIncrease(outageData[key], outageData[`previous${key.charAt(0).toUpperCase() + key.slice(1)}`]), "inc"], [!formatChangeIsIncrease(outageData[key], outageData[`previous${key.charAt(0).toUpperCase() + key.slice(1)}`]), "dec"]])}>{formatChange(outageData[key], outageData[`previous${key.charAt(0).toUpperCase() + key.slice(1)}`])}%</span>
-                </div>
-              </li>
-            ))}          </ul>
+                  <div className="info">
+                    <p>
+                      {context && context?.activePeriod
+                        ? cardText[context?.activePeriod - 1]
+                        : "Dün Aynı Zamanda"}{" "}
+                      {
+                        outageData[
+                          `previous${
+                            key.charAt(0).toUpperCase() + key.slice(1)
+                          }`
+                        ]
+                      }
+                    </p>
+                    <span
+                      className={getClassNames("percent", [
+                        [
+                          formatChangeIsIncrease(
+                            outageData[key],
+                            outageData[
+                              `previous${
+                                key.charAt(0).toUpperCase() + key.slice(1)
+                              }`
+                            ]
+                          ),
+                          "inc",
+                        ],
+                        [
+                          !formatChangeIsIncrease(
+                            outageData[key],
+                            outageData[
+                              `previous${
+                                key.charAt(0).toUpperCase() + key.slice(1)
+                              }`
+                            ]
+                          ),
+                          "dec",
+                        ],
+                      ])}
+                    >
+                      {formatChange(
+                        outageData[key],
+                        outageData[
+                          `previous${
+                            key.charAt(0).toUpperCase() + key.slice(1)
+                          }`
+                        ]
+                      )}
+                      %
+                    </span>
+                  </div>
+                </li>
+              )
+            )}{" "}
+          </ul>
         </div>
       </div>
       <div className="chart">

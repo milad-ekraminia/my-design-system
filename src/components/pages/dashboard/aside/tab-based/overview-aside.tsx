@@ -25,7 +25,7 @@ const OverviewAside = () => {
 
   const response = useAsideChartApi({
     referenceDate: context?.activeDate,
-    dateType: context?.activePeriod ?? 2,
+    dateType: context?.activePeriod ?? 1,
   });
 
   const getDonutData = () => {
@@ -33,32 +33,47 @@ const OverviewAside = () => {
     if (!data) return;
 
     const series = isNotification
-      ? [data.crmNotificationCount, data.ososNotificationCount, data.scadaNotificationCount]
+      ? [
+          data.crmNotificationCount,
+          data.ososNotificationCount,
+          data.scadaNotificationCount,
+        ]
       : [data.crmOutageCount, data.ososOutageCount, data.scadaOutageCount];
 
     setDonutChartSeries(series.map((val: unknown) => Number(val) || 0));
   };
 
   const getHourlyOutageData = () => {
-    const data: OutageData[] | undefined = response?.getCountByHourWithCity?.data;
+    const data: OutageData[] | undefined =
+      response?.getCountByHourWithCity?.data;
     if (!data) return;
 
-    const selectedDistrict: District | undefined = districts.find(d => d.id === selectedCity);
-    const cityData = data.find(d => d.il === selectedDistrict?.displayName);
+    const selectedDistrict: District | undefined = districts.find(
+      (d) => d.id === selectedCity
+    );
+    const cityData = data.find((d) => d.il === selectedDistrict?.displayName);
 
     if (cityData?.outageByHour) {
-      setOutageByHour(cityData.outageByHour.map(d => d.hour));
-      setOutageByHourCount(cityData.outageByHour.map(d => d.outageCount));
+      setOutageByHour(cityData.outageByHour.map((d) => d.hour));
+      setOutageByHourCount(cityData.outageByHour.map((d) => d.outageCount));
     } else {
       setOutageByHour([...Array(25).keys()]);
       setOutageByHourCount(Array(25).fill(0));
     }
   };
 
-  useEffect(getDonutData, [response?.getNotificationSourceRate?.data, isNotification]);
-  useEffect(getHourlyOutageData, [response?.getCountByHourWithCity?.data, selectedCity]);
+  useEffect(getDonutData, [
+    response?.getNotificationSourceRate?.data,
+    isNotification,
+  ]);
+  useEffect(getHourlyOutageData, [
+    response?.getCountByHourWithCity?.data,
+    selectedCity,
+  ]);
 
-  const donutTitle = isNotification ? "Bildirim Kaynak Sistem Sayısı" : "Kesinti Kaynak Sistem Oranı";
+  const donutTitle = isNotification
+    ? "Bildirim Kaynak Sistem Sayısı"
+    : "Kesinti Kaynak Sistem Oranı";
   const legendTitle = isNotification ? "Bildirim Sayısı" : "Kesinti Sayısı";
 
   return (
@@ -104,7 +119,8 @@ const OverviewAside = () => {
             data={outageByHourCount}
             categories={outageByHour}
             curveType="smooth"
-          />)}
+          />
+        )}
       </SideChartContainer>
     </>
   );

@@ -10,7 +10,7 @@ const OutageCards = () => {
   const context = useTabContext();
   const response = useOutageCards({
     referenceDate: getTodayDate("-"),
-    dateType: context?.activePeriod ?? 2,
+    dateType: context?.activePeriod ?? 1,
   });
 
   const cardConfigs = [
@@ -37,14 +37,16 @@ const OutageCards = () => {
     },
   ];
 
-  console.log("response : ", response)
   return (
     <CardsWrapper variant="notification-outage">
       {cardConfigs.map(({ key, title, current, previous, loader }) => {
-        if (loader) return <CardWithLoader />
+        if (loader) return <CardWithLoader />;
         if (current == null || previous == null) return null;
 
-        const { percentageChange, isIncrease } = calculateChange(current, previous);
+        const { percentageChange, isIncrease } = calculateChange(
+          current,
+          previous
+        );
 
         return (
           <Card

@@ -28,7 +28,7 @@ const SideChartContainer = ({
             className="breadcrumb-item"
             onClick={() => handleBreadcrumbClick(-1)}
           >
-            Ana Sayfa
+            İller
           </span>
           {breadcrumbs.map((crumb, index) => (
             <span

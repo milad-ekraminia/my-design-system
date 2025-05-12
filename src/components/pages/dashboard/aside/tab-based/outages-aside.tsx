@@ -6,7 +6,6 @@ import { useState } from "react";
 import SideChartContainer from "../side-chart-container";
 
 const OutagesAside = () => {
-
   const today = new Date();
   const prevMonth = new Date(today);
   prevMonth.setMonth(today.getMonth() - 1);
@@ -24,10 +23,19 @@ const OutagesAside = () => {
     return date.toISOString().split("T")[0];
   };
 
-  const [datePeriod, setDatePeriod] = useState<[Date, Date]>([prevMonth, today]);
-  const [datePeriod2, setDatePeriod2] = useState<[Date, Date]>([prevMonth, today]);
+  const [datePeriod, setDatePeriod] = useState<[Date, Date]>([
+    prevMonth,
+    today,
+  ]);
+  const [datePeriod2, setDatePeriod2] = useState<[Date, Date]>([
+    prevMonth,
+    today,
+  ]);
 
-  const dateInputChange = (date: [Date | string, Date | string], handler: (date: [Date, Date]) => void) => {
+  const dateInputChange = (
+    date: [Date | string, Date | string],
+    handler: (date: [Date, Date]) => void
+  ) => {
     const [startRaw, endRaw] = date;
 
     const start = new Date(startRaw);
@@ -39,7 +47,7 @@ const OutagesAside = () => {
     }
 
     handler([start, end]);
-  }
+  };
 
   const responseStatusId1 = useNumberOfInterruptionsByDay({
     start: formatDate(datePeriod[0]),
@@ -53,7 +61,6 @@ const OutagesAside = () => {
     statusId: 2,
   });
 
-
   const responseStatusId1Data = responseStatusId1?.data ?? {};
   const responseStatusId2Data = responseStatusId2?.data ?? {};
 
@@ -61,17 +68,32 @@ const OutagesAside = () => {
     <>
       <SideChartContainer
         title="Günlere Göre Plansız Kesinti"
-        options={<DateInput
-          dateFormat="MMMM DD"
-          onChange={(date: [Date | string, Date | string]) => dateInputChange(date, setDatePeriod)}
-          range />}
-      >
-        {
-          responseStatusId1?.isLoading ?
-            <Loader /> :
-            <AreaChart type="datetime" data={responseStatusId1Data?.map((elem: { count: number }) => elem?.count)} categories={responseStatusId1Data?.map((elem: { date: string }) => elem?.date)} curveType={"smooth"} />
+        options={
+          <DateInput
+            dateFormat="MMMM DD"
+            onChange={(date: [Date | string, Date | string]) =>
+              dateInputChange(date, setDatePeriod)
+            }
+            range
+          />
         }
-
+      >
+        {responseStatusId2?.isLoading ? (
+          <div className="dv-area-chart-loader-box">
+            <Loader />
+          </div>
+        ) : (
+          <AreaChart
+            type="datetime"
+            data={responseStatusId2Data?.map(
+              (elem: { count: number }) => elem?.count
+            )}
+            categories={responseStatusId2Data?.map(
+              (elem: { date: string }) => elem?.date
+            )}
+            curveType={"smooth"}
+          />
+        )}
       </SideChartContainer>
       <div className="dashboard-aside__line"></div>
       <SideChartContainer
@@ -79,16 +101,29 @@ const OutagesAside = () => {
         options={
           <DateInput
             dateFormat="MMMM DD"
-            onChange={(date: [Date | string, Date | string]) => dateInputChange(date, setDatePeriod2)}
+            onChange={(date: [Date | string, Date | string]) =>
+              dateInputChange(date, setDatePeriod2)
+            }
             range
           />
         }
       >
-        {
-          responseStatusId2?.isLoading ?
-            <Loader /> :
-            <AreaChart type="datetime" data={responseStatusId2Data?.map((elem: { count: number }) => elem?.count)} categories={responseStatusId2Data?.map((elem: { date: string }) => elem?.date)} curveType={"smooth"} />
-        }
+        {responseStatusId1?.isLoading ? (
+          <div className="dv-area-chart-loader-box">
+            <Loader />
+          </div>
+        ) : (
+          <AreaChart
+            type="datetime"
+            data={responseStatusId1Data?.map(
+              (elem: { count: number }) => elem?.count
+            )}
+            categories={responseStatusId1Data?.map(
+              (elem: { date: string }) => elem?.date
+            )}
+            curveType={"smooth"}
+          />
+        )}
       </SideChartContainer>
     </>
   );

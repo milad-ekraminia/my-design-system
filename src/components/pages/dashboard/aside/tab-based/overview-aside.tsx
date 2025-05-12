@@ -34,10 +34,10 @@ const OverviewAside = () => {
 
     const series = isNotification
       ? [
-          data.crmNotificationCount,
-          data.ososNotificationCount,
-          data.scadaNotificationCount,
-        ]
+        data.crmNotificationCount,
+        data.ososNotificationCount,
+        data.scadaNotificationCount,
+      ]
       : [data.crmOutageCount, data.ososOutageCount, data.scadaOutageCount];
 
     setDonutChartSeries(series.map((val: unknown) => Number(val) || 0));
@@ -49,8 +49,9 @@ const OverviewAside = () => {
     if (!data) return;
 
     const selectedDistrict: District | undefined = districts.find(
-      (d) => d.id === selectedCity
+      (d) => d.value === selectedCity
     );
+
     const cityData = data.find((d) => d.il === selectedDistrict?.displayName);
 
     if (cityData?.outageByHour) {

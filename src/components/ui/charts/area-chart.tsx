@@ -28,7 +28,7 @@ const AreaChart = ({
   const options: ApexOptions = {
     chart: {
       type: "area",
-      height: 150,
+      height: 320,
       zoom: {
         enabled: false,
       },
@@ -67,7 +67,7 @@ const AreaChart = ({
 
   return (
     <div className="fill-map-wrapper ">
-      <Chart options={options} series={series} type="area" height="100%" />
+      <Chart options={options} series={series} type="area" height="320" />
     </div>
   );
 };

@@ -17,18 +17,18 @@ export const dashboardTabs = [
 ];
 
 export type District = {
-  displayName: string,
-  value: number,
-  id: string,
-}
+  displayName: string;
+  value: number;
+  id: string;
+};
 
 export const districts: District[] = [
-  { displayName: "Şanliurfa", value: 1, id: "ŞANLIURFA" },
-  { displayName: "Diyarbakir", value: 2, id: "DİYARBAKIR" },
-  { displayName: "Mardin", value: 3, id: "MARDİN" },
-  { displayName: "Batman", value: 4, id: "BATMAN" },
-  { displayName: "Siirt", value: 5, id: "SİİRT" },
-  { displayName: "Şirnak", value: 6, id: "ŞIRNAK" },
+  { displayName: "ŞANLIURFA", value: 1, id: "ŞANLIURFA" },
+  { displayName: "DİYARBAKIR", value: 2, id: "DİYARBAKIR" },
+  { displayName: "MARDİN", value: 3, id: "MARDİN" },
+  { displayName: "BATMAN", value: 4, id: "BATMAN" },
+  { displayName: "SİİRT", value: 5, id: "SİİRT" },
+  { displayName: "ŞIRNAK", value: 6, id: "ŞIRNAK" },
 ];
 
 export const dashboardTabsOverall = [

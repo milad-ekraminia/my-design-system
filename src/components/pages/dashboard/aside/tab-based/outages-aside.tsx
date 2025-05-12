@@ -67,42 +67,12 @@ const OutagesAside = () => {
   return (
     <>
       <SideChartContainer
-        title="Günlere Göre Plansız Kesinti"
-        options={
-          <DateInput
-            dateFormat="MMMM DD"
-            onChange={(date: [Date | string, Date | string]) =>
-              dateInputChange(date, setDatePeriod)
-            }
-            range
-          />
-        }
-      >
-        {responseStatusId2?.isLoading ? (
-          <div className="dv-area-chart-loader-box">
-            <Loader />
-          </div>
-        ) : (
-          <AreaChart
-            type="datetime"
-            data={responseStatusId2Data?.map(
-              (elem: { count: number }) => elem?.count
-            )}
-            categories={responseStatusId2Data?.map(
-              (elem: { date: string }) => elem?.date
-            )}
-            curveType={"smooth"}
-          />
-        )}
-      </SideChartContainer>
-      <div className="dashboard-aside__line"></div>
-      <SideChartContainer
         title="Günlere Göre Planlı Kesinti"
         options={
           <DateInput
             dateFormat="MMMM DD"
             onChange={(date: [Date | string, Date | string]) =>
-              dateInputChange(date, setDatePeriod2)
+              dateInputChange(date, setDatePeriod)
             }
             range
           />
@@ -119,6 +89,36 @@ const OutagesAside = () => {
               (elem: { count: number }) => elem?.count
             )}
             categories={responseStatusId1Data?.map(
+              (elem: { date: string }) => elem?.date
+            )}
+            curveType={"smooth"}
+          />
+        )}
+      </SideChartContainer>
+      <div className="dashboard-aside__line"></div>
+      <SideChartContainer
+        title="Günlere Göre Plansız Kesinti"
+        options={
+          <DateInput
+            dateFormat="MMMM DD"
+            onChange={(date: [Date | string, Date | string]) =>
+              dateInputChange(date, setDatePeriod2)
+            }
+            range
+          />
+        }
+      >
+        {responseStatusId2?.isLoading ? (
+          <div className="dv-area-chart-loader-box">
+            <Loader />
+          </div>
+        ) : (
+          <AreaChart
+            type="datetime"
+            data={responseStatusId2Data?.map(
+              (elem: { count: number }) => elem?.count
+            )}
+            categories={responseStatusId2Data?.map(
               (elem: { date: string }) => elem?.date
             )}
             curveType={"smooth"}

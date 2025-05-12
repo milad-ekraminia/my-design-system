@@ -12,6 +12,7 @@ import {
 import { useToast } from "@/providers/toast-provider";
 import { useEffect, useState } from "react";
 import locationData from "@/helpers/data/converted_output.json";
+import { useQueryClient } from "@tanstack/react-query";
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -51,6 +52,8 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
   ];
 
   const createUnplannedOutage = useCreateUnplannedOutage();
+  const queryClient = useQueryClient();
+
   const addressSelectOptions = drawerFormsSelectOptions[0];
   const ompSelectOptions = drawerFormsSelectOptions[1];
   useEffect(() => {
@@ -112,6 +115,7 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
       {
         onSuccess: () => {
           showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+          queryClient.invalidateQueries({ queryKey: ["NotificationGrid"] });
         },
       }
     );

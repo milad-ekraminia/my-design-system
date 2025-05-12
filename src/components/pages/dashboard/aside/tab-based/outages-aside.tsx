@@ -68,7 +68,9 @@ const OutagesAside = () => {
       >
         {
           responseStatusId1?.isLoading ?
-            <Loader /> :
+            <div className="dv-area-chart-loader-box">
+              <Loader />
+            </div> :
             <AreaChart type="datetime" data={responseStatusId1Data?.map((elem: { count: number }) => elem?.count)} categories={responseStatusId1Data?.map((elem: { date: string }) => elem?.date)} curveType={"smooth"} />
         }
 
@@ -86,7 +88,9 @@ const OutagesAside = () => {
       >
         {
           responseStatusId2?.isLoading ?
-            <Loader /> :
+            <div className="dv-area-chart-loader-box">
+              <Loader />
+            </div> :
             <AreaChart type="datetime" data={responseStatusId2Data?.map((elem: { count: number }) => elem?.count)} categories={responseStatusId2Data?.map((elem: { date: string }) => elem?.date)} curveType={"smooth"} />
         }
       </SideChartContainer>

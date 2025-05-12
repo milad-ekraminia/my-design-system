@@ -12,12 +12,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
     [activeTab, data]
   );
 
-  const getOutageColor = (value: number): string => {
-    if (value === 0) return "#E4E7EC";
-    if (value > 0 && value <= 1) return "#D1E9FF";
-    if (value > 1 && value <= 2) return "#84CAFF";
-    if (value > 2 && value <= 5) return "#FEC84B";
-    if (value > 5 && value <= 10) return "#DC6803";
+  const getOutageColor = (value: string): string => {
+    if (value === '0') return "#E4E7EC";
+    if (value === '0-1') return "#D1E9FF";
+    if (value === '1-2') return "#84CAFF";
+    if (value === '2-5') return "#FEC84B";
+    if (value === '5-10') return "#DC6803";
     return "#B42318";
   };
 
@@ -29,11 +29,26 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
     return "#1570EF";
   };
 
-  const getColor =
-    activeTab === "outages" ? getOutageColor : getNotificationColor;
+  const getColor = (value: number | string) => {
+    return activeTab === "outages" ?
+      getOutageColor(value as string)
+      : getNotificationColor(value as number)
+  }
 
-  const getValue = (cityName: string) => {
-    return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.[activeTab === "outages" ? "totalCount" : "totalNotifications"]
+  const getValue = (cityName: string, type?: string) => {
+    if (activeTab === "outages")
+      return getOutageValue(cityName)?.[type === "group" ? 'durationGroup' : 'totalOutages'] ?? "0"
+    else {
+      return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.totalNotifications ?? 0
+    }
+  }
+
+  const getOutageValue = (cityName: string) => {
+    const outages = mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.outages
+    const maxOutageGroup = outages?.reduce((max: any, curr: any) =>
+      curr?.totalOutages > max?.totalOutages ? curr : max
+    );
+    return maxOutageGroup
   }
 
   return (
@@ -71,12 +86,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("DİCLE") ?? 0)}
+            fill={getColor(getValue("DİCLE", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("DİCLE") ?? 0,
+                info: getValue("DİCLE"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -90,12 +105,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("KOCAKÖY") ?? 0)}
+            fill={getColor(getValue("KOCAKÖY", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("KOCAKÖY") ?? 0,
+                info: getValue("KOCAKÖY"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -109,12 +124,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("HAZRO") ?? 0)}
+            fill={getColor(getValue("HAZRO", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("HAZRO") ?? 0,
+                info: getValue("HAZRO"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -128,12 +143,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("ÇÜNGÜŞ") ?? 0 ?? 0)}
+            fill={getColor(getValue("ÇÜNGÜŞ", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("ÇÜNGÜŞ") ?? 0,
+                info: getValue("ÇÜNGÜŞ"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -147,12 +162,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("ÇERMİK") ?? 0)}
+            fill={getColor(getValue("ÇERMİK", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("ÇERMİK") ?? 0,
+                info: getValue("ÇERMİK"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -166,12 +181,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("BAĞLAR") ?? 0)}
+            fill={getColor(getValue("BAĞLAR", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("BAĞLAR") ?? 0,
+                info: getValue("BAĞLAR"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -185,12 +200,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("SUR") ?? 0)}
+            fill={getColor(getValue("SUR", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("SUR") ?? 0,
+                info: getValue("SUR"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -204,12 +219,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("ÇINAR") ?? 0)}
+            fill={getColor(getValue("ÇINAR", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("ÇINAR") ?? 0,
+                info: getValue("ÇINAR"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -223,12 +238,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("KULP") ?? 0)}
+            fill={getColor(getValue("KULP", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("KULP") ?? 0,
+                info: getValue("KULP"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -242,12 +257,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("LİCE") ?? 0)}
+            fill={getColor(getValue("LİCE", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("LİCE") ?? 0,
+                info: getValue("LİCE"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -261,12 +276,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("HANİ") ?? 0)}
+            fill={getColor(getValue("HANİ", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("HANİ") ?? 0,
+                info: getValue("HANİ"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -280,12 +295,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("EĞİL") ?? 0)}
+            fill={getColor(getValue("EĞİL", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("EĞİL") ?? 0,
+                info: getValue("EĞİL"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -299,12 +314,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("SİLVAN") ?? 0)}
+            fill={getColor(getValue("SİLVAN", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("SİLVAN") ?? 0,
+                info: getValue("SİLVAN"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -318,12 +333,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("BİSMİL") ?? 0)}
+            fill={getColor(getValue("BİSMİL", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("BİSMİL") ?? 0,
+                info: getValue("BİSMİL"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -337,12 +352,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("KAYAPINAR") ?? 0)}
+            fill={getColor(getValue("KAYAPINAR", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("KAYAPINAR") ?? 0,
+                info: getValue("KAYAPINAR"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -356,12 +371,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("YENİŞEHİR") ?? 0)}
+            fill={getColor(getValue("YENİŞEHİR", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("YENİŞEHİR") ?? 0,
+                info: getValue("YENİŞEHİR"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -376,12 +391,12 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("ERGANİ") ?? 0)}
+            fill={getColor(getValue("ERGANİ", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("ERGANİ") ?? 0,
+                info: getValue("ERGANİ"),
               })
             }
             onMouseLeave={() => setTooltip(null)}

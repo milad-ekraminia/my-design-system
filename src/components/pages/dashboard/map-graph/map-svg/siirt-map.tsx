@@ -12,12 +12,12 @@ export const SiirtSvg = ({ data }: { data?: DataProps }) => {
     [activeTab, data]
   );
 
-  const getOutageColor = (value: number): string => {
-    if (value === 0) return "#E4E7EC";
-    if (value > 0 && value <= 1) return "#D1E9FF";
-    if (value > 1 && value <= 2) return "#84CAFF";
-    if (value > 2 && value <= 5) return "#FEC84B";
-    if (value > 5 && value <= 10) return "#DC6803";
+  const getOutageColor = (value: string): string => {
+    if (value === '0') return "#E4E7EC";
+    if (value === '0-1') return "#D1E9FF";
+    if (value === '1-2') return "#84CAFF";
+    if (value === '2-5') return "#FEC84B";
+    if (value === '5-10') return "#DC6803";
     return "#B42318";
   };
 
@@ -29,11 +29,25 @@ export const SiirtSvg = ({ data }: { data?: DataProps }) => {
     return "#1570EF";
   };
 
-  const getColor =
-    activeTab === "outages" ? getOutageColor : getNotificationColor;
+  const getColor = (value: number | string) => {
+    return activeTab === "outages" ?
+      getOutageColor(value as string)
+      : getNotificationColor(value as number)
+  }
 
-  const getValue = (cityName: string) => {
-    return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.[activeTab === "outages" ? "totalCount" : "totalNotifications"]
+  const getValue = (cityName: string, type?: string) => {
+    if (activeTab === "outages")
+      return getOutageValue(cityName)?.[type === "group" ? 'durationGroup' : 'totalOutages'] ?? "0"
+    else {
+      return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.totalNotifications ?? 0
+    }
+  }
+  const getOutageValue = (cityName: string) => {
+    const outages = mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.outages
+    const maxOutageGroup = outages?.reduce((max: any, curr: any) =>
+      curr?.totalOutages > max?.totalOutages ? curr : max
+    );
+    return maxOutageGroup
   }
 
   return (
@@ -51,12 +65,12 @@ export const SiirtSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(getValue("BAYKAN") ?? 0)}
+            fill={getColor(getValue("BAYKAN","group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("BAYKAN") ?? 0
+                info: getValue("BAYKAN")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -70,12 +84,12 @@ export const SiirtSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(getValue("ŞİRVAN") ?? 0)}
+            fill={getColor(getValue("ŞİRVAN","group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("ŞİRVAN") ?? 0
+                info: getValue("ŞİRVAN")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -89,12 +103,12 @@ export const SiirtSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(getValue("PERVARİ") ?? 0)}
+            fill={getColor(getValue("PERVARİ","group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("PERVARİ") ?? 0
+                info: getValue("PERVARİ")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -108,12 +122,12 @@ export const SiirtSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(getValue("TİLLO") ?? 0)}
+            fill={getColor(getValue("TİLLO","group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("TİLLO") ?? 0
+                info: getValue("TİLLO")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -127,12 +141,12 @@ export const SiirtSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(getValue("SİİRT MERKEZ") ?? 0)}
+            fill={getColor(getValue("SİİRT MERKEZ","group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("SİİRT MERKEZ") ?? 0
+                info: getValue("SİİRT MERKEZ")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -146,12 +160,12 @@ export const SiirtSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(getValue("KURTALAN") ?? 0)}
+            fill={getColor(getValue("KURTALAN","group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("KURTALAN") ?? 0
+                info: getValue("KURTALAN")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -165,12 +179,12 @@ export const SiirtSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(getValue("ERUH") ?? 0)}
+            fill={getColor(getValue("ERUH","group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("ERUH") ?? 0
+                info: getValue("ERUH")
               })
             }
             onMouseLeave={() => setTooltip(null)}

@@ -12,12 +12,12 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
     [activeTab, data]
   );
 
-  const getOutageColor = (value: number): string => {
-    if (value === 0) return "#E4E7EC";
-    if (value > 0 && value <= 1) return "#D1E9FF";
-    if (value > 1 && value <= 2) return "#84CAFF";
-    if (value > 2 && value <= 5) return "#FEC84B";
-    if (value > 5 && value <= 10) return "#DC6803";
+  const getOutageColor = (value: string): string => {
+    if (value === '0') return "#E4E7EC";
+    if (value === '0-1') return "#D1E9FF";
+    if (value === '1-2') return "#84CAFF";
+    if (value === '2-5') return "#FEC84B";
+    if (value === '5-10') return "#DC6803";
     return "#B42318";
   };
 
@@ -29,11 +29,26 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
     return "#1570EF";
   };
 
-  const getColor =
-    activeTab === "outages" ? getOutageColor : getNotificationColor;
+  const getColor = (value: number | string) => {
+    return activeTab === "outages" ?
+      getOutageColor(value as string)
+      : getNotificationColor(value as number)
+  }
 
-  const getValue = (cityName: string) => {
-    return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.[activeTab === "outages" ? "totalCount" : "totalNotifications"]
+  const getValue = (cityName: string, type?: string) => {
+    if (activeTab === "outages")
+      return getOutageValue(cityName)?.[type === "group" ? 'durationGroup' : 'totalOutages'] ?? "0"
+    else {
+      return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.totalNotifications ?? 0
+    }
+  }
+
+  const getOutageValue = (cityName: string) => {
+    const outages = mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.outages
+    const maxOutageGroup = outages?.reduce((max: any, curr: any) =>
+      curr?.totalOutages > max?.totalOutages ? curr : max
+    );
+    return maxOutageGroup
   }
 
   return (
@@ -53,12 +68,12 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("BEŞİRİ") ?? 0)}
+            fill={getColor(getValue("BEŞİRİ", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("BEŞİRİ") ?? 0
+                info: getValue("BEŞİRİ")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -72,12 +87,12 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("SASON") ?? 0)}
+            fill={getColor(getValue("SASON", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("SASON") ?? 0
+                info: getValue("SASON")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -93,12 +108,12 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("KOZLUK") ?? 0)}
+            fill={getColor(getValue("KOZLUK", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("KOZLUK") ?? 0
+                info: getValue("KOZLUK")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -114,12 +129,12 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("GERCÜŞ") ?? 0)}
+            fill={getColor(getValue("GERCÜŞ", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("GERCÜŞ") ?? 0
+                info: getValue("GERCÜŞ")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -135,12 +150,12 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("HASANKEYF") ?? 0)}
+            fill={getColor(getValue("HASANKEYF", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("HASANKEYF") ?? 0
+                info: getValue("HASANKEYF")
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -156,12 +171,12 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("BATMAN MERKEZ") ?? 0)}
+            fill={getColor(getValue("BATMAN MERKEZ", "group"))}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("BATMAN MERKEZ") ?? 0
+                info: getValue("BATMAN MERKEZ")
               })
             }
             onMouseLeave={() => setTooltip(null)}

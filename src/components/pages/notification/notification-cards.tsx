@@ -10,7 +10,7 @@ const NotificationCards = () => {
   const context = useTabContext();
   const response = useNotificationCards({
     referenceDate: getTodayDate("-"),
-    dateType: context?.activePeriod ?? 4,
+    dateType: context?.activePeriod ?? 1,
   });
 
   const cardConfigs = [

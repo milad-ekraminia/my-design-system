@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, {useEffect, useState} from "react";
 import { Layer, TileBaseLayer } from "./types";
+import L from "leaflet";
 
 type Props = {
     baseLayers: TileBaseLayer[];
@@ -18,8 +19,20 @@ export const LayerSymbolTree: React.FC<Props> = ({
                                                  }) => {
     const [open, setOpen] = useState(true);
 
+    useEffect(() => {
+        const div = L.DomUtil.get('layer-symbol-tree-root');
+        if (div) {
+            L.DomEvent.on(div, 'mousewheel', L.DomEvent.stopPropagation);
+            L.DomEvent.on(div, 'wheel', L.DomEvent.stopPropagation);
+            L.DomEvent.on(div, 'mousedown', L.DomEvent.stopPropagation);
+            //L.DomEvent.on(div, 'click', L.DomEvent.stopPropagation);
+            L.DomEvent.on(div, 'dblclick', L.DomEvent.stopPropagation);
+        }
+    }, [open]);
+
     return (
         <div
+            id="layer-symbol-tree-root"
             style={{
                 position: "absolute",
                 top: 24,

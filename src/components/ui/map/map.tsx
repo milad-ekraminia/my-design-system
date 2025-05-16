@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, {useEffect, useState} from "react";
 import { MapContainer, TileLayer, WMSTileLayer } from "react-leaflet";
 import { useLayerTree } from "./useLayerTree";
 import { LayerTreeControl } from "./LayerTreeControl";
@@ -6,6 +6,8 @@ import { GetFeatureInfoPopup } from "./GetFeatureInfoPopup";
 import { TileBaseLayer } from "./types";
 import "leaflet/dist/leaflet.css";
 import "./map.scss";
+import { SearchBox } from "./SearchBox";
+import "./SearchBox.scss";
 
 const WMS_BASE_URL = import.meta.env.VITE_GEOSERVER_WMS_BASE_URL;
 
@@ -61,6 +63,8 @@ export const OutageMap: React.FC = () => {
         borderRadius: "4px",
       }}
     >
+      <SearchBox />
+
       {selectedBase && (
           <TileLayer
               key={selectedBase.id}

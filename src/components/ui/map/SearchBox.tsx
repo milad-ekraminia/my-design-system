@@ -20,7 +20,12 @@ const LAYER_NAMES = [
 ];
 const SEARCH_LIMIT = 20;
 
-export const SearchBox: React.FC = () => {
+// Add prop for setting highlighted geometry
+type SearchBoxProps = {
+    onHighlight?: (feature: { geometry: any, layer: string }) => void;
+};
+
+export const SearchBox: React.FC<SearchBoxProps> = ({ onHighlight }) => {
     const map = useMap();
     const [open, setOpen] = useState(false);
     const [q, setQ] = useState("");
@@ -29,6 +34,7 @@ export const SearchBox: React.FC = () => {
     const timer = useRef<NodeJS.Timeout | null>(null);
 
     const handleSearch = (value: string) => {
+
         const upperValue = value.toUpperCase();
         if (upperValue.length < 3) {
             setResults([]);
@@ -73,6 +79,7 @@ export const SearchBox: React.FC = () => {
 
     // Debounce input
     const onInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (onHighlight) onHighlight(null);
         const value = e.target.value;
         setQ(value);
         if (timer.current) clearTimeout(timer.current);
@@ -95,7 +102,7 @@ export const SearchBox: React.FC = () => {
 
         if (geom.type === "Point") {
             const [lng, lat] = geom.coordinates;
-            map.setView([lat, lng], 28, { animate: true });
+            map.setView([lat, lng], 21, { animate: true });
         } else if (geom.type === "LineString") {
             // Fit to bounds of all points in the line
             const latlngs = geom.coordinates.map(([lng, lat]) => [lat, lng]);
@@ -124,7 +131,14 @@ export const SearchBox: React.FC = () => {
         }
 
         // map.setView([lat, lng], 18, { animate: true });
+
         // Optionally: Add a marker or popup here
+
+        // If result contains geometry, pass to parent
+        if (geom && onHighlight) {
+            onHighlight({ geometry: geom, layer: result.layer });
+        }
+        setOpen(false);
     };
 
     useEffect(() => {

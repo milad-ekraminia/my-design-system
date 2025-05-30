@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Layer } from "./types";
+import { type Layer } from "./types";
 
 const WMS_BASE_URL = import.meta.env.VITE_GEOSERVER_WMS_BASE_URL;
 

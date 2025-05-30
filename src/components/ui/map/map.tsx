@@ -1,15 +1,15 @@
-import React, {useEffect, useState} from "react";
-import { MapContainer, TileLayer, WMSTileLayer, useMapEvent } from "react-leaflet";
+import React, { useState } from "react";
+import { MapContainer, TileLayer, useMapEvent } from "react-leaflet";
 import { useLayerTree } from "./useLayerTree";
 import { LayerTreeControl } from "./LayerTreeControl";
-import { GetFeatureInfoPopup } from "./GetFeatureInfoPopup";
-import { TileBaseLayer } from "./types";
+import { type TileBaseLayer } from "./types";
 import "leaflet/dist/leaflet.css";
 import "./map.scss";
 import { SearchBox } from "./SearchBox";
 import "./SearchBox.scss";
 import { VectorTileLayer } from "./VectorTileLayer";
 import { GeoJSON } from "react-leaflet";
+import L from "leaflet";
 
 const WMS_BASE_URL = import.meta.env.VITE_GEOSERVER_WMS_BASE_URL;
 const VECTOR_TILES_BASE_URL = WMS_BASE_URL.replace("/wms", "/gwc/service/tms/1.0.0");
@@ -48,13 +48,13 @@ const LAYER_LABELS = LAYER_NAMES.map((l) => l.split(":")[1]);
 
 export const OutageMap: React.FC = () => {
   const [layerTree, toggleLayer] = useLayerTree(LAYER_NAMES, LAYER_LABELS);
-  const visibleLayers = layerTree.filter((l) => l.visible).map((l) => l.name);
   const position: [number, number] = [37.7, 40.5];
 
   const [baseLayerId, setBaseLayerId] = useState<string>(BASE_LAYERS[0].id);
   const selectedBase = BASE_LAYERS.find(bl => bl.id === baseLayerId)!;
 
   const [highlightedFeature, setHighlightedFeature] = useState<{ geometry: any, layer: string } | null>(null);
+  const [highlightedFeatures, setHighlightedFeatures] = useState<Array<{ geometry: any, layer: string }> | null>(null);
 
   return (
     <MapContainer
@@ -69,7 +69,10 @@ export const OutageMap: React.FC = () => {
       }}
     >
       <SearchBox
-          onHighlight={(feature) => setHighlightedFeature(feature)}
+          onHighlight={(feature) => {
+              setHighlightedFeature(feature);
+              setHighlightedFeatures(null);
+          }}
       />
 
       {selectedBase && (
@@ -105,6 +108,10 @@ export const OutageMap: React.FC = () => {
                   url={`${VECTOR_TILES_BASE_URL}/${layer.name}@EPSG:900913@pbf/{z}/{x}/{y}.pbf`}
                   zIndex={layer.zIndex}
                   layerName={layer.name.split(":")[1]} // this is the vector tile layer's name for styling
+                  onHighlight={(features) => {
+                      setHighlightedFeatures(features);
+                      setHighlightedFeature(null);
+                  }}
               />
           ))
       }
@@ -119,16 +126,19 @@ export const OutageMap: React.FC = () => {
           onToggle={toggleLayer}
       />
 
-      <MapClickClearHighlight onClear={() => setHighlightedFeature(null)} />
+      <MapClickClearHighlight onClear={() => {
+          setHighlightedFeature(null);
+          setHighlightedFeatures(null);
+      }} />
 
-      {/* --- Cyan highlight overlay --- */}
+      {/* --- Cyan highlight overlay for single feature --- */}
       {highlightedFeature && highlightedFeature.geometry && (
           <GeoJSON
               data={{
                 type: "Feature",
                 geometry: highlightedFeature.geometry,
                 properties: {},
-              }}
+              } as any}
               style={{
                 color: "cyan",
                 weight: 3,
@@ -138,7 +148,7 @@ export const OutageMap: React.FC = () => {
               }}
               interactive={false}
               // This also makes points cyan, default was a marker on points
-              pointToLayer={(feature, latlng) =>
+              pointToLayer={(_feature, latlng) =>
                   L.circleMarker(latlng, {
                     radius: 8,
                     color: "cyan",
@@ -148,6 +158,41 @@ export const OutageMap: React.FC = () => {
                   })
               }
           />
+      )}
+
+      {/* --- Multiple features highlight overlay --- */}
+      {highlightedFeatures && highlightedFeatures.length > 0 && (
+          <>
+              {highlightedFeatures.map((feature, index) => (
+                  feature.geometry && (
+                      <GeoJSON
+                          key={`highlight-${index}`}
+                          data={{
+                              type: "Feature",
+                              geometry: feature.geometry,
+                              properties: {},
+                          } as any}
+                          style={{
+                              color: "#FF6B6B",
+                              weight: 3,
+                              opacity: 1,
+                              fillColor: "#FF6B6B",
+                              fillOpacity: 0.4
+                          }}
+                          interactive={false}
+                          pointToLayer={(_feature, latlng) =>
+                              L.circleMarker(latlng, {
+                                  radius: 8,
+                                  color: "#FF6B6B",
+                                  fillColor: "#FF6B6B",
+                                  fillOpacity: 0.8,
+                                  weight: 2
+                              })
+                          }
+                      />
+                  )
+              ))}
+          </>
       )}
 
     </MapContainer>

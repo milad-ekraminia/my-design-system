@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from "react";
-import { Layer, TileBaseLayer } from "./types";
+import { type Layer, type TileBaseLayer } from "./types";
 import L from "leaflet";
 
 type Props = {
@@ -150,7 +150,7 @@ export const LayerSymbolTree: React.FC<Props> = ({
                             name="__basemap"
                             checked={!baseLayerId}
                             id="basemap-radio-none"
-                            onChange={() => onBaseLayerChange(undefined)}
+                            onChange={() => onBaseLayerChange('')}
                             style={{
                                 width: 17,
                                 height: 17,

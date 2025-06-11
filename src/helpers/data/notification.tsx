@@ -400,50 +400,25 @@ export const drawerFormsSelectOptions = [
     ],
   },
 ];
-export const interuptionsNotificationData = [
-  {
-    id: 1,
-    bilgiler: "Kesinti Durumu",
-    mevcut: "Başladı",
-    yeni: "İptal Edildi",
-  },
-  {
-    id: 2,
-    bilgiler: "Kesinti Başlangıc Tarihi ",
-    mevcut: "2024-10-22 18:00 ",
-    yeni: "2024-10-22 18:00",
-  },
-  {
-    id: 3,
-    bilgiler: "Kesinti Bitiş Tarihi ",
-    mevcut: "2024-10-22 18:00 ",
-    yeni: "2024-10-22 18:00",
-  },
-  {
-    id: 3,
-    bilgiler: "Kesintinin kaynağı ",
-    mevcut: "OSOS ",
-    yeni: "OSOS",
-  },
-];
+
 export const interuptionsNotificationColumn = [
   {
     header: "Değişen Bilgiler",
     accessorKey: "bilgiler",
     flex: "unset",
-    size: 100,
+    size: 220,
   },
   {
     header: "Mevcut Durum",
     accessorKey: "mevcut",
     flex: "unset",
-    size: 100,
+    size: 220,
   },
   {
     header: "Yeni Durum",
     accessorKey: "yeni",
     flex: "unset",
-    size: 150,
+    size: 220,
   },
 ];
 export const notificationDetailsData = [

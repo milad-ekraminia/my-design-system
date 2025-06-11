@@ -1,9 +1,13 @@
 import { fetchActiveNotificationCount } from "@/services/dashboard/cards";
+import { fetchAssignToInterruption, PostAssignToInterruptiopn } from "@/services/notifications/assignToInterruption";
 import {
   fetchCancelNotificationCount,
   fetchOutagesAssignedNotificationCount,
 } from "@/services/notifications/cards";
-import { PostCreateUnplannedOutage, PostOutagesCancellation } from "@/services/notifications/createUnplannedOutage";
+import {
+  PostCreateUnplannedOutage,
+  PostOutagesCancellation,
+} from "@/services/notifications/createUnplannedOutage";
 import { PostNotificationCancellation } from "@/services/notifications/notificationCancellation";
 import { fetchNotificationGrid } from "@/services/notifications/notificationGrid";
 import { fetchStationWithAddress } from "@/services/notifications/stationWithAddres";
@@ -94,5 +98,28 @@ export const useStationWithAddress = ({
       }),
     enabled: !!city && !!district && !!neighborhood && !!stationId, // only run if all are filled
     staleTime: 1000 * 60 * 5,
+  });
+};
+export const useAssignToInterruption = ({
+  notificationIds,
+  outageId,
+}: {
+  notificationIds: number[];
+  outageId?: number;
+}) => {
+  return useQuery({
+    queryKey: ["ConnectNotificationChange", notificationIds, outageId],
+    queryFn: () =>
+      fetchAssignToInterruption({
+        notificationIds,
+        outageId,
+      }),
+    enabled: notificationIds?.length > 0 && !!outageId,
+    staleTime: 1000 * 60 * 5,
+  });
+};
+export const useAssignToInterruptionPost = () => {
+  return useMutation({
+    mutationFn: PostAssignToInterruptiopn,
   });
 };

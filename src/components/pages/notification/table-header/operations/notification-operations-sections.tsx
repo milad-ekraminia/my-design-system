@@ -108,7 +108,6 @@ const NotificationOperationsSections = ({
           setIsDrawerOpen(false);
         }}
         isOpen={isDrawerOpen}
-        
       />
       <DrawerTable
         onClose={() => {
@@ -125,6 +124,7 @@ const NotificationOperationsSections = ({
         pageSize={pageSize}
         setPageSize={setPageSize}
         isLoading={isLoading}
+        selectedRows={selectedRows}
       />
       <DetailsDrawer
         isOpen={isDetailsDrawerOpen}

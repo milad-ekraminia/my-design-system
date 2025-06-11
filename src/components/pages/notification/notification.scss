@@ -73,6 +73,13 @@
   padding: 0 var(--spacing-4xl);
   &__title {
     @include text-style(text-tertiary-600, text-md, 400, text-md);
+    @include flex-center(flex-start, center);
+    gap: var(--spacing-xxs);
+    flex-wrap: wrap;
+
+    &-items {
+      @include flex-center(flex-start, center);
+    }
   }
   .item-id {
     @include text-style(text-brand-secondary-700, text-md, 400, text-md);

@@ -25,7 +25,7 @@ const OverviewAside = () => {
 
   const response = useAsideChartApi({
     referenceDate: context?.activeDate,
-    dateType: context?.activePeriod ?? 4,
+    dateType: context?.activePeriod ?? 1,
   });
 
   const getDonutData = () => {

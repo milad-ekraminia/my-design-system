@@ -10,7 +10,7 @@ const DashboardCards = () => {
   console.log("context : ", context);
   const response = useDashboardCards({
     referenceDate: context?.activeDate,
-    dateType: context?.activePeriod ?? 4,
+    dateType: context?.activePeriod ?? 1,
   });
 
   const cardConfigs = [

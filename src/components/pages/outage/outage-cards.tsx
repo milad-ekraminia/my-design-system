@@ -10,7 +10,7 @@ const OutageCards = () => {
   const context = useTabContext();
   const response = useOutageCards({
     referenceDate: getTodayDate("-"),
-    dateType: context?.activePeriod ?? 4,
+    dateType: context?.activePeriod ?? 1,
   });
 
   const cardConfigs = [

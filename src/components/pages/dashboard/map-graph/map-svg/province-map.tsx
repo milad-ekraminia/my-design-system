@@ -17,7 +17,7 @@ export const ProvinceMap = () => {
 
   const response = useNumberOfOutagesCityAndDistrict({
     referenceDate: context?.activeDate,
-    dateType: context?.activePeriod ?? 4,
+    dateType: context?.activePeriod ?? 1,
   });
 
   console.log("response?.data : ", response?.data);

@@ -118,9 +118,7 @@
               white-space: nowrap;
               @include flex-center(flex-start, center);
               gap: var(--spacing-sm);
-              overflow: hidden;
-              text-overflow: ellipsis;
-              white-space: nowrap;
+             
               display: flex;
               align-items: center;
               .cell-content {

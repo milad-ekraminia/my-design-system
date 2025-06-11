@@ -71,6 +71,19 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
     setForm(emptyForm);
   }, [activeTab]);
   useEffect(() => {
+    const emptyForm = {
+      district: "",
+      neighborhood: "",
+      cell: "",
+      complaint: "",
+      importance: "",
+      description: "",
+      cbsId: "",
+      stationId: "",
+    };
+    setForm((prev) => ({ ...prev, ...emptyForm }));
+  }, [form?.city]);
+  useEffect(() => {
     setCities([...locationData.il]);
   }, []);
 

@@ -24,8 +24,8 @@ const ForwardNotification = ({
     onClose();
   };
   const dispatch = useDispatch();
-  const idClickHandler = () => {
-    dispatch(openDrawer({ title: "TBC524", type: "notification" }));
+  const idClickHandler = (value: any) => {
+    dispatch(openDrawer({ title: "TBC524", type: "notification", id: value }));
   };
   return (
     <Drawer
@@ -56,7 +56,7 @@ const ForwardNotification = ({
           <div className="forward-notification__forwarding-header">
             <span className="title">Yönlendirilecek Birim</span>
             <p className="description">
-              <button className="item-id" onClick={idClickHandler}>
+              <button className="item-id" onClick={() => idClickHandler(84832)}>
                 84832
               </button>{" "}
               nolu bildirim seçtiğiniz operasyon birimine yönlendirilecektir.

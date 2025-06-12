@@ -22,8 +22,13 @@ import DataDetails from "./details/data-details";
 import DetailsUploadTableHeader from "./details/details-upload-table-header";
 interface DetailsDrawerProps {
   onClose: () => void;
+  selectedRows: any;
 }
-const DetailsDrawer = ({ onClose }: DetailsDrawerProps) => {
+const DetailsDrawer = ({
+  onClose,
+  selectedRows: chosenRows,
+}: DetailsDrawerProps) => {
+  console.log("🚀 ~ DetailsDrawer ~ chosenRows:", chosenRows);
   const [activeTab, setActiveTab] = useState("data");
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [activeTableData, setActiveTableData] = useState(tabTwoData);
@@ -33,7 +38,7 @@ const DetailsDrawer = ({ onClose }: DetailsDrawerProps) => {
   const handleRowClick = (rowData: number, type: string) => {
     setActiveTab("data");
     dispatch(closeDrawer());
-    dispatch(openDrawer({ title: "TBC524", type }));
+    dispatch(openDrawer({ title: "TBC524", type, id: rowData }));
     onClose();
   };
   const tabThreeColumn = tabThreeColumnConfig(handleRowClick);

@@ -9,7 +9,6 @@ import { CardParams } from "@/types/services/cards";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export const useOutages = (page: number = 0, pageSize = 10) => {
-  console.log("outages", page, pageSize)
   return useQuery({
     queryKey: ["outages", page, pageSize],
 

@@ -44,8 +44,7 @@ const NotificationTable = () => {
   } = useNotificationOperations();
 
   const handleRowClick = (rowData: number) => {
-    console.log("🚀 ~ handleRowClick ~ rowData:", rowData);
-    dispatch(openDrawer({ title: "TBC524", type: "notification" }));
+    dispatch(openDrawer({ title: "TBC524", type: "notification" , id: rowData }));
   };
 
   const [page, setPage] = useState<number>(0);

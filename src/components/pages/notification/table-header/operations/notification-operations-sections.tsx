@@ -79,14 +79,11 @@ const NotificationOperationsSections = ({
   };
 
   const handleRowClick = (rowData: number) => {
-    console.log("🚀 ~ handleRowClick ~ rowData:", rowData);
-    dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+    dispatch(openDrawer({ title: "TBC524", type: "outage", id: rowData }));
   };
   const outageColumns = outageColumnsConfig(handleRowClick);
 
   const { data, isLoading } = useOutages(currentPage, pageSize);
-
-  console.log("data : ", data, "gio");
 
   return (
     <>

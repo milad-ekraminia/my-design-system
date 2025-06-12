@@ -48,16 +48,15 @@ export const SeperateInterruption = ({
         onError: () => {
           showToast("İşlem Başarısız", "error");
           onClose();
-
         },
       }
     );
   };
 
   const dispatch = useDispatch();
-  const idClickHandler = (type: string) => {
+  const idClickHandler = (type: string, id: any) => {
     onClose();
-    dispatch(openDrawer({ title: "TBC524", type }));
+    dispatch(openDrawer({ title: "TBC524", type, id }));
   };
   const {
     data: assignModalData,
@@ -77,7 +76,7 @@ export const SeperateInterruption = ({
               <button
                 className="item-id"
                 onClick={() => {
-                  idClickHandler("notification");
+                  idClickHandler("notification", item);
                 }}
               >
                 {item}
@@ -90,7 +89,7 @@ export const SeperateInterruption = ({
       <button
         className="item-id"
         onClick={() => {
-          idClickHandler("outage");
+          idClickHandler("outage", outageId);
         }}
       >
         {outageId}
@@ -109,7 +108,7 @@ export const SeperateInterruption = ({
               <button
                 className="item-id"
                 onClick={() => {
-                  idClickHandler("notification");
+                  idClickHandler("notification", item);
                 }}
               >
                 {item}
@@ -122,7 +121,7 @@ export const SeperateInterruption = ({
       <button
         className="item-id"
         onClick={() => {
-          idClickHandler("outage");
+          idClickHandler("outage", outageId);
         }}
       >
         {outageId}

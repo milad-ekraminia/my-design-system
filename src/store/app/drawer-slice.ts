@@ -4,12 +4,14 @@ interface DrawerState {
   isOpen: boolean;
   title?: string;
   type?: "outage" | "notification" | string;
+  id: number | undefined;
 }
 
 const initialState: DrawerState = {
   isOpen: false,
   title: undefined,
   type: undefined,
+  id: undefined,
 };
 
 const drawerSlice = createSlice({
@@ -18,16 +20,18 @@ const drawerSlice = createSlice({
   reducers: {
     openDrawer: (
       state,
-      action: PayloadAction<{ title: string; type?: string }>
+      action: PayloadAction<{ title: string; type?: string; id: number }>
     ) => {
       state.isOpen = true;
       state.title = action.payload.title;
       state.type = action.payload.type;
+      state.id = action.payload.id;
     },
     closeDrawer: (state) => {
       state.isOpen = false;
       state.title = undefined;
       state.type = undefined;
+      state.id = undefined;
     },
   },
 });

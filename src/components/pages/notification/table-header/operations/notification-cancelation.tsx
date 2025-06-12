@@ -27,18 +27,20 @@ const NotificationCancelation = ({
   const dispatch = useDispatch();
   const { data } = useNotifcation();
 
-  const cancellationData = data?.data?.items?.filter((item) =>
+  const cancellationData = data?.data?.items?.filter((item: any) =>
     selectedRows?.includes(item?.notificationID)
   );
 
   useEffect(() => {
     if (cancellationData?.length > 0) {
-      setChosenRows([...cancellationData.map((row) => row?.notificationID)]);
+      setChosenRows([
+        ...cancellationData.map((row: any) => row?.notificationID),
+      ]);
     }
   }, [cancellationData, setChosenRows]);
 
-  const handleIdClick = () => {
-    dispatch(openDrawer({ title: "TBC524", type: "notification" }));
+  const handleIdClick = (id: number) => {
+    dispatch(openDrawer({ title: "TBC524", type: "notification", id }));
     handleCancel();
   };
   const handleChange = (key: "reason" | "description", value: string) => {
@@ -59,7 +61,7 @@ const NotificationCancelation = ({
                 <Fragment key={row}>
                   <span
                     className="notification-cancelation__description-item-id"
-                    onClick={handleIdClick}
+                    onClick={() => handleIdClick(row)}
                   >
                     {row}
                   </span>
@@ -72,7 +74,7 @@ const NotificationCancelation = ({
             <>
               <span
                 className="notification-cancelation__description-item-id"
-                onClick={handleIdClick}
+                onClick={() => handleIdClick(selectedRows?.[0])}
               >
                 {selectedRows?.[0]}
               </span>

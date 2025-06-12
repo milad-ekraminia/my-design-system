@@ -90,9 +90,9 @@ export const DrawerTable = ({
   };
 
   const dispatch = useDispatch();
-  const idClickHandler = (type: string) => {
+  const idClickHandler = (type: string, item: any) => {
     handleCloseModal();
-    dispatch(openDrawer({ title: "TBC524", type }));
+    dispatch(openDrawer({ title: "TBC524", type, id: item }));
   };
   const {
     data: assignModalData,
@@ -111,7 +111,7 @@ export const DrawerTable = ({
               <button
                 className="item-id"
                 onClick={() => {
-                  idClickHandler("notification");
+                  idClickHandler("notification", item);
                 }}
               >
                 {item}
@@ -124,7 +124,7 @@ export const DrawerTable = ({
       <button
         className="item-id"
         onClick={() => {
-          idClickHandler("outage");
+          idClickHandler("outage", chosenValue);
         }}
       >
         {chosenValue}
@@ -144,7 +144,7 @@ export const DrawerTable = ({
               <button
                 className="item-id"
                 onClick={() => {
-                  idClickHandler("notification");
+                  idClickHandler("notification", item);
                 }}
               >
                 {item}
@@ -157,7 +157,7 @@ export const DrawerTable = ({
       <button
         className="item-id"
         onClick={() => {
-          idClickHandler("outage");
+          idClickHandler("outage", chosenValue);
         }}
       >
         {chosenValue}

@@ -123,7 +123,11 @@ export const useOutageActions = () => {
                         onClick={(e) => {
                           e.stopPropagation();
                           dispatch(
-                            openDrawer({ title: "TBC524", type: "outage" })
+                            openDrawer({
+                              title: "TBC524",
+                              type: "outage",
+                              id: row,
+                            })
                           );
                           handleCloseModal();
                         }}
@@ -141,7 +145,13 @@ export const useOutageActions = () => {
                     className="operation-notif-body__item-id"
                     onClick={(e) => {
                       e.stopPropagation();
-                      dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                      dispatch(
+                        openDrawer({
+                          title: "TBC524",
+                          type: "outage",
+                          id: selectedRows?.[0],
+                        })
+                      );
                       handleCloseModal();
                     }}
                   >
@@ -186,7 +196,9 @@ export const useOutageActions = () => {
                 className="operation-notif-body__item-id"
                 onClick={(e) => {
                   e.stopPropagation();
-                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                  dispatch(
+                    openDrawer({ title: "TBC524", type: "outage", id: 12345 })
+                  );
                   handleCloseModal();
                 }}
               >
@@ -240,7 +252,9 @@ export const useOutageActions = () => {
                 className="operation-notif-body__item-id"
                 onClick={(e) => {
                   e.stopPropagation();
-                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                  dispatch(
+                    openDrawer({ title: "TBC524", type: "outage", id: 12345 })
+                  );
                   handleCloseModal();
                 }}
               >
@@ -264,7 +278,9 @@ export const useOutageActions = () => {
                 className="operation-notif-body__item-id"
                 onClick={(e) => {
                   e.stopPropagation();
-                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+                  dispatch(
+                    openDrawer({ title: "TBC524", type: "outage", id: 12345 })
+                  );
                   handleCloseModal();
                 }}
               >

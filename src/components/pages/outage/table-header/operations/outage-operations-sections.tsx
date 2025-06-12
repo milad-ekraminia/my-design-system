@@ -5,7 +5,7 @@ import {
   outageOperationColumns,
   outageOperationData,
 } from "@/helpers/data/outage";
-import { useState } from "react";
+import { JSX, useState } from "react";
 import CancelNotification from "./cancel-notification";
 import DetailsDrawer from "./details-drawer";
 import { DrawerForms } from "./drawer-forms";
@@ -131,6 +131,7 @@ const OutageOperationSections = ({
             onClose={() => {
               setIsDrawerOpen(false);
             }}
+            selectedRows={selectedRows}
           />
         ) : null}
         {drawerValues?.type == "energy" ? <EnergyDrawer /> : null}

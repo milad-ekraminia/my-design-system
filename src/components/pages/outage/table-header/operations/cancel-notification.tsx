@@ -41,12 +41,11 @@ const CancelNotification = ({
   chosenRows,
   setChosenRows,
 }: CancelNotificationProps) => {
-
   const dispatch = useDispatch();
 
   const handleRowClick = (rowData: number, type: string) => {
     handleCloseModal();
-    dispatch(openDrawer({ title: "TBC524", type }));
+    dispatch(openDrawer({ title: "TBC524", type, id: rowData }));
   };
 
   const archiveOutageColumn = archiveOutageColumnConfig(handleRowClick);
@@ -99,7 +98,7 @@ const CancelNotification = ({
   };
 
   const handleOutageRowClick = (rowData: number) => {
-    dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+    dispatch(openDrawer({ title: "TBC524", type: "outage", id: rowData }));
   };
 
   const outageColumns = outageColumnsConfig(handleOutageRowClick);
@@ -111,13 +110,13 @@ const CancelNotification = ({
     }));
   };
 
-  console.log("selectedRows:  ", selectedRows, "modalValues : ", modalValues)
+  console.log("selectedRows:  ", selectedRows, "modalValues : ", modalValues);
 
   const renderContent = () => {
     if (cancelationStep == 0 || modalValues?.type != "cancel-notif") {
       // if (selectedRows?.length == 1) {
-        return <p className="operation-notif-body">{modalValues?.text}</p>;
-      // } 
+      return <p className="operation-notif-body">{modalValues?.text}</p>;
+      // }
       // else {
       //   const tableData =
       //     modalValues?.type === "planned-outage"
@@ -125,7 +124,7 @@ const CancelNotification = ({
       //       : modalValues?.type === "archive-notif"
       //         ? archiveOutageData
       //         : cancellationData;
-        
+
       //   const tableColumns =
       //     modalValues?.type === "planned-outage"
       //       ? plannedOutageColumn

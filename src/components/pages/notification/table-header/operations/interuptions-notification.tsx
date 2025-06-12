@@ -1,23 +1,21 @@
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import {
-  interuptionsNotificationColumn,
-  
-} from "@/helpers/data/notification";
+import { interuptionsNotificationColumn } from "@/helpers/data/notification";
 import { dateFormater } from "@/helpers/format-data";
 import { JSX } from "react";
 interface InteruptionsNotificationProps {
   text: JSX.Element | null;
-  data: any[];
+  data: any;
   isLoading: boolean;
+  drawerValues?: any;
 }
 const InteruptionsNotification = ({
   text,
   data,
   isLoading,
+  drawerValues,
 }: InteruptionsNotificationProps) => {
-  console.log("🚀 ~ datadaws:", data)
-  const mappedRows = [
+  const baseRows = [
     {
       bilgiler: "Kesinti Başlangıc Tarihi",
       mevcut: dateFormater(data?.currentStartOutageDate),
@@ -29,6 +27,15 @@ const InteruptionsNotification = ({
       yeni: data?.newSourceSystemId,
     },
   ];
+
+  const extraRow = {
+    bilgiler: "Kesinti Durumu",
+    mevcut: data?.currentOutageStatus,
+    yeni: data?.newOutageStatus,
+  };
+
+  const mappedRows =
+    drawerValues?.type == "ayir" ? [extraRow, ...baseRows] : baseRows;
   return (
     <div className="interuptions-notification">
       <span className="interuptions-notification__title">{text}</span>

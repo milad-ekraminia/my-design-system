@@ -11,6 +11,7 @@ interface NotificationTableHeaderProps {
   setSelectedColumnKeys: React.Dispatch<React.SetStateAction<string[]>>;
   columnOrder: string[];
   setColumnOrder: React.Dispatch<React.SetStateAction<string[]>>;
+  data:any
 }
 const NotificationTableHeader = ({
   selectedRows,
@@ -18,15 +19,16 @@ const NotificationTableHeader = ({
   selectedColumnKeys,
   columnOrder,
   setColumnOrder,
+  data
 }: NotificationTableHeaderProps) => {
   return (
     <div className="table-wrapper__header">
       <span className="table-wrapper__header-title">Bildirimler Listesi</span>
 
       <div className="table-wrapper__header-actions">
-        <NotificationOperations selectedRows={selectedRows} />
+        <NotificationOperations selectedRows={selectedRows} data={data} />
         <Button onClick={() => {}} leftIcon={<DownloadSvg />}>
-          <span >Dışa Aktar</span>
+          <span>Dışa Aktar</span>
         </Button>
         <DropdownWrapper
           title="Listelenecek Sütunlar"

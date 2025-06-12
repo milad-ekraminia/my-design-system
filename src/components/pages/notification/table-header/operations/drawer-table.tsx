@@ -11,6 +11,7 @@ import {
 } from "@/hooks/notifications";
 import { Loader } from "@/components/ui/loader/loader";
 import { useToast } from "@/providers/toast-provider";
+import { useQueryClient } from "@tanstack/react-query";
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -48,16 +49,11 @@ export const DrawerTable = ({
   setPageSize,
   selectedRows,
 }: DrawerProps) => {
+  const queryClient = useQueryClient();
+
   const { showToast } = useToast();
   const [chosenValue, setChosenValue] = useState<number>();
   const [showNotificationModal, setShowNotificationModal] = useState(false);
-  console.log("ayirsecs", drawerValues?.type, drawerValues?.type == "ayir");
-  useEffect(() => {
-    if (drawerValues?.type == "ayir") {
-      console.log('adawdawd');
-      setShowNotificationModal(true);
-    }
-  }, []);
   const submitHandler = () => {
     setShowNotificationModal(true);
   };
@@ -71,23 +67,26 @@ export const DrawerTable = ({
   const assignToInterruptionMutation = useAssignToInterruptionPost();
 
   const handleConfirm = () => {
-    if (drawerValues?.type == "ata") {
-      assignToInterruptionMutation?.mutate(
-        {
-          outageId: chosenValue as number,
-          notificationIds: selectedRows,
+    assignToInterruptionMutation?.mutate(
+      {
+        outageId: chosenValue as number,
+        notificationIds: selectedRows,
+      },
+      {
+        onSuccess: () => {
+          showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+          queryClient.invalidateQueries({ queryKey: ["NotificationGrid"] });
+
+          setShowNotificationModal(false);
+          onClose();
         },
-        {
-          onSuccess: () => {
-            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-            setShowNotificationModal(false);
-            onClose();
-          },
-        }
-      );
-    }
-    setShowNotificationModal(false);
-    onClose();
+        onError: () => {
+          showToast("İşlem Başarısız", "error");
+          onClose();
+          setShowNotificationModal(false);
+        },
+      }
+    );
   };
 
   const dispatch = useDispatch();
@@ -103,64 +102,38 @@ export const DrawerTable = ({
     notificationIds: selectedRows,
     outageId: chosenValue,
   });
-  const notifText =
-    drawerValues?.type == "ata" ? (
-      <span className="interuptions-notification__title">
-        <span>Seçtiğiniz</span>
-        {selectedRows?.length > 0
-          ? selectedRows?.map((item: number, index: number) => (
-              <span
-                key={item}
-                className="interuptions-notification__title-items"
+  const notifText = (
+    <span className="interuptions-notification__title">
+      <span>Seçtiğiniz</span>
+      {selectedRows?.length > 0
+        ? selectedRows?.map((item: number, index: number) => (
+            <span key={item} className="interuptions-notification__title-items">
+              <button
+                className="item-id"
+                onClick={() => {
+                  idClickHandler("notification");
+                }}
               >
-                <button
-                  className="item-id"
-                  onClick={() => {
-                    idClickHandler("notification");
-                  }}
-                >
-                  {item}
-                </button>
-                {index < selectedRows.length - 1 && <span>, </span>}
-              </span>
-            ))
-          : null}
-        <span>numaralı bildirim</span>
-        <button
-          className="item-id"
-          onClick={() => {
-            idClickHandler("outage");
-          }}
-        >
-          {chosenValue}
-        </button>{" "}
-        <span>numaralı kesintiye </span>
-        <span>bağlanacaktır.</span>
-        <span> Onaylıyor musunuz?</span>
-      </span>
-    ) : (
-      <span className="interuptions-notification__title">
-        Seçtiğiniz{" "}
-        <button
-          className="item-id"
-          onClick={() => {
-            idClickHandler("notification");
-          }}
-        >
-          1234
-        </button>{" "}
-        numaralı bildirim
-        <button
-          className="item-id"
-          onClick={() => {
-            idClickHandler("outage");
-          }}
-        >
-          3456
-        </button>{" "}
-        numaralı kesintiden ayrılacaktır. Onaylıyor musunuz?
-      </span>
-    );
+                {item}
+              </button>
+              {index < selectedRows.length - 1 && <span>, </span>}
+            </span>
+          ))
+        : null}
+      <span>numaralı bildirim</span>
+      <button
+        className="item-id"
+        onClick={() => {
+          idClickHandler("outage");
+        }}
+      >
+        {chosenValue}
+      </button>{" "}
+      <span>numaralı kesintiye </span>
+      <span>bağlanacaktır.</span>
+      <span> Onaylıyor musunuz?</span>
+    </span>
+  );
 
   const ataNoDataText = (
     <span className="interuptions-notification__title">

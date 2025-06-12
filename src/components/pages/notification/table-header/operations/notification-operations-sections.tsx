@@ -1,7 +1,5 @@
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
-import {
-  outageColumns as outageColumnsConfig
-} from "@/helpers/data/outage";
+import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage";
 import { useOutages } from "@/hooks/outage";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useState } from "react";
@@ -11,6 +9,7 @@ import { DrawerForms } from "./drawer-forms";
 import { DrawerTable } from "./drawer-table";
 import ForwardNotification from "./forward-notification-drawer";
 import NotificationCancelation from "./notification-cancelation";
+import { SeperateInterruption } from "./seperate-interruption";
 interface OperationsSectionProps {
   selectedRows: number[];
   isModalOpen: boolean;
@@ -18,6 +17,7 @@ interface OperationsSectionProps {
   isDetailsDrawerOpen: boolean;
   tableDrawer: boolean;
   forwardDrawer: boolean;
+  seperateInterruptionShow: boolean;
   drawerValues: {
     title: string;
     type: string;
@@ -27,6 +27,7 @@ interface OperationsSectionProps {
   setIsDetailsDrawerOpen: (value: boolean) => void;
   setForwardDrawer: (value: boolean) => void;
   setTableDrawer: (value: boolean) => void;
+  setSeperateInterruptionShow: (value: boolean) => void;
   handleCloseModal: () => void;
   handleConfirm: ({
     chosenRows,
@@ -36,6 +37,7 @@ interface OperationsSectionProps {
     formValues: { reason: number; description: string };
   }) => void;
   handleCancel: () => void;
+  notifData: any;
 }
 const NotificationOperationsSections = ({
   selectedRows,
@@ -46,6 +48,7 @@ const NotificationOperationsSections = ({
   forwardDrawer,
   cancelationStep,
   drawerValues,
+  seperateInterruptionShow,
   setIsDrawerOpen,
   setIsDetailsDrawerOpen,
   handleCloseModal,
@@ -53,10 +56,9 @@ const NotificationOperationsSections = ({
   handleCancel,
   setForwardDrawer,
   setTableDrawer,
+  setSeperateInterruptionShow,
+  notifData,
 }: OperationsSectionProps) => {
-
-  console.log("selectedRows : ", selectedRows)
-
   const dispatch = useDispatch();
   const [chosenRows, setChosenRows] = useState<number[]>([]);
   const [formValues, setFormValues] = useState({
@@ -66,12 +68,21 @@ const NotificationOperationsSections = ({
   const [currentPage, setCurrentPage] = useState(0);
   const [pageSize, setPageSize] = useState(10);
 
+  const outageId = () => {
+    let outageId = "";
+    if (selectedRows.length == 1) {
+      outageId = notifData?.find(
+        (item: any) => item.notificationID === selectedRows[0]
+      )?.outageID;
+    }
+    return outageId;
+  };
 
   const handleRowClick = (rowData: number) => {
+    console.log("🚀 ~ handleRowClick ~ rowData:", rowData);
     dispatch(openDrawer({ title: "TBC524", type: "outage" }));
   };
   const outageColumns = outageColumnsConfig(handleRowClick);
-
 
   const { data, isLoading } = useOutages(currentPage, pageSize);
 
@@ -139,6 +150,15 @@ const NotificationOperationsSections = ({
           setForwardDrawer(false);
         }}
         drawerValues={drawerValues}
+      />
+      <SeperateInterruption
+        onClose={() => {
+          setSeperateInterruptionShow(false);
+        }}
+        isOpen={seperateInterruptionShow}
+        drawerValues={drawerValues}
+        selectedRows={selectedRows}
+        outageId={outageId()}
       />
     </>
   );

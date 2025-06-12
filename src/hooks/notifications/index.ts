@@ -1,15 +1,19 @@
 import { fetchActiveNotificationCount } from "@/services/dashboard/cards";
-import { fetchAssignToInterruption, PostAssignToInterruptiopn } from "@/services/notifications/assignToInterruption";
+import {
+  fetchAssignToInterruption,
+  PostAssignToInterruptiopn,
+} from "@/services/notifications/assignToInterruption";
 import {
   fetchCancelNotificationCount,
   fetchOutagesAssignedNotificationCount,
 } from "@/services/notifications/cards";
-import {
-  PostCreateUnplannedOutage,
-  PostOutagesCancellation,
-} from "@/services/notifications/createUnplannedOutage";
+import { PostCreateUnplannedOutage } from "@/services/notifications/createUnplannedOutage";
 import { PostNotificationCancellation } from "@/services/notifications/notificationCancellation";
 import { fetchNotificationGrid } from "@/services/notifications/notificationGrid";
+import {
+  fetchSeperateInterruption,
+  PostSeperateInterruption,
+} from "@/services/notifications/seperateInterruption";
 import { fetchStationWithAddress } from "@/services/notifications/stationWithAddres";
 import { CardParams } from "@/types/services/cards";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -121,5 +125,28 @@ export const useAssignToInterruption = ({
 export const useAssignToInterruptionPost = () => {
   return useMutation({
     mutationFn: PostAssignToInterruptiopn,
+  });
+};
+export const useSeperateInterruption = ({
+  notificationIds,
+  outageId,
+}: {
+  notificationIds: number[];
+  outageId?: number;
+}) => {
+  return useQuery({
+    queryKey: ["ConnectNotificationChange", notificationIds, outageId],
+    queryFn: () =>
+      fetchSeperateInterruption({
+        notificationIds,
+        outageId,
+      }),
+    enabled: notificationIds?.length > 0 && !!outageId,
+    staleTime: 1000 * 60 * 5,
+  });
+};
+export const useSeperateToInterruptionPost = () => {
+  return useMutation({
+    mutationFn: PostSeperateInterruption,
   });
 };

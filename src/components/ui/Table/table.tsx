@@ -59,8 +59,8 @@ const Table = <T,>({
 
     getCoreRowModel: getCoreRowModel(),
     getExpandedRowModel: getExpandedRowModel(),
-    getSubRows: (row) => row?.children,
-    getRowCanExpand: (row) => !!row.original?.children,
+    getSubRows: (row:any) => row?.children,
+    getRowCanExpand: (row:any) => !!row.original?.children,
     state: {
       expanded: expanded,
     },

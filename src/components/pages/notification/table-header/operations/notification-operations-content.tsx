@@ -13,19 +13,32 @@ interface OperationsProps {
   isDropdownOpen: boolean;
   optionsHandler: (type: string) => void;
   toggleDropdown: () => void;
+  data: any;
 }
 const NotificationOperationsContent = ({
   selectedRows,
   isDropdownOpen,
   optionsHandler,
   toggleDropdown,
+  data,
 }: OperationsProps) => {
   const IsMultiple = selectedRows?.length > 1;
-
+  const outageId = () => {
+    let outageId = "";
+    if (selectedRows.length == 1) {
+      outageId = data?.find(
+        (item: any) => item.notificationID === selectedRows[0]
+      )?.outageID;
+    }
+    return outageId;
+  };
   return (
     <div className="menu-container">
       <button className="menu-item">
-        <div className={`menu-item-text ${isDropdownOpen ? "active" : ""}`} onClick={toggleDropdown}>
+        <div
+          className={`menu-item-text ${isDropdownOpen ? "active" : ""}`}
+          onClick={toggleDropdown}
+        >
           <div className="menu-item-text-title">
             <NoPowerSvg />
             <span>Kesinti Oluştur</span>
@@ -50,9 +63,9 @@ const NotificationOperationsContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length == 0, "disabled"],
+          [selectedRows?.length != 1 || !!outageId(), "disabled"],
         ])}
-        disabled={selectedRows?.length == 0}
+        disabled={selectedRows?.length != 1 || !!outageId()}
         onClick={() => {
           optionsHandler("ata");
         }}
@@ -66,9 +79,9 @@ const NotificationOperationsContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length == 0, "disabled"],
+          [selectedRows?.length != 1 || !outageId(), "disabled"],
         ])}
-        disabled={selectedRows?.length == 0}
+        disabled={selectedRows?.length != 1 || !outageId()}
         onClick={() => {
           optionsHandler("ayir");
         }}

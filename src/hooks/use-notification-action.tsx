@@ -16,6 +16,7 @@ interface UseNotificationOperationsReturn {
   isDetailsDrawerOpen: boolean;
   tableDrawer: boolean;
   forwardDrawer: boolean;
+  seperateInterruptionShow: boolean;
   drawerValues: DrawerValues;
   cancelationStep: number;
   toggleDropdown: () => void;
@@ -33,6 +34,7 @@ interface UseNotificationOperationsReturn {
   setIsDetailsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setTableDrawer: React.Dispatch<React.SetStateAction<boolean>>;
   setForwardDrawer: React.Dispatch<React.SetStateAction<boolean>>;
+  setSeperateInterruptionShow: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export const useNotificationOperations =
@@ -50,7 +52,8 @@ export const useNotificationOperations =
       type: "",
     });
     const [cancelationStep, setCancelationStep] = useState(0);
-
+    const [seperateInterruptionShow, setSeperateInterruptionShow] =
+      useState(false);
     const toggleDropdown = () => {
       setIsDropdownOpen((prev) => !prev);
     };
@@ -113,7 +116,8 @@ export const useNotificationOperations =
           setIsModalOpen((prev) => !prev);
           break;
         case "ayir":
-          setTableDrawer((prev) => !prev);
+          console.log('first sefsef')
+          setSeperateInterruptionShow((prev) => !prev);
           setDrawerValues({
             title: "Kesintiden Ayır",
             type: "ayir",
@@ -145,6 +149,7 @@ export const useNotificationOperations =
       }
     };
 
+    console.log("🚀 ~ seperateInterruptionShow:", seperateInterruptionShow);
     return {
       isDropdownOpen,
       isModalOpen,
@@ -154,6 +159,7 @@ export const useNotificationOperations =
       forwardDrawer,
       drawerValues,
       cancelationStep,
+      seperateInterruptionShow,
       toggleDropdown,
       handleCancel,
       handleCloseModal,
@@ -163,5 +169,6 @@ export const useNotificationOperations =
       setIsDetailsDrawerOpen,
       setTableDrawer,
       setForwardDrawer,
+      setSeperateInterruptionShow,
     };
   };

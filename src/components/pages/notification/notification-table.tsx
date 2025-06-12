@@ -30,6 +30,7 @@ const NotificationTable = () => {
     forwardDrawer,
     drawerValues,
     cancelationStep,
+    seperateInterruptionShow,
     toggleDropdown,
     handleCancel,
     handleCloseModal,
@@ -39,9 +40,11 @@ const NotificationTable = () => {
     setIsDetailsDrawerOpen,
     setTableDrawer,
     setForwardDrawer,
+    setSeperateInterruptionShow,
   } = useNotificationOperations();
 
   const handleRowClick = (rowData: number) => {
+    console.log("🚀 ~ handleRowClick ~ rowData:", rowData);
     dispatch(openDrawer({ title: "TBC524", type: "notification" }));
   };
 
@@ -103,9 +106,8 @@ const NotificationTable = () => {
   };
 
   const selectRowsHandler = (id: number, isAll = false) => {
-    console.log("selectRowsHandler : ", id, isAll, selectedRows)
     if (isAll) {
-      if (selectedRows?.length === data?.items.length) {
+      if (selectedRows?.length === data?.data?.items.length) {
         deselectAllRows();
       } else {
         selectAllRows();
@@ -120,7 +122,7 @@ const NotificationTable = () => {
   };
 
   const selectAllRows = () => {
-    setSelectedRows(data?.data?.items.map((row) => row.notificationID));
+    setSelectedRows(data?.data?.items.map((row: any) => row.notificationID));
   };
 
   const deselectAllRows = () => {
@@ -154,6 +156,7 @@ const NotificationTable = () => {
               selectedColumnKeys={selectedColumnKeys}
               columnOrder={columnOrder}
               setColumnOrder={setColumnOrder}
+              data={data?.data?.items ?? []}
             />
           }
           selectRowsHandler={selectRowsHandler}
@@ -187,6 +190,7 @@ const NotificationTable = () => {
               selectedRows={selectedRows}
               toggleDropdown={toggleDropdown}
               isDropdownOpen={isDropdownOpen}
+              data={data?.data?.items ?? []}
             />
           </div>
         )}
@@ -207,6 +211,9 @@ const NotificationTable = () => {
         handleCancel={handleCancel}
         handleConfirm={handleConfirm}
         handleCloseModal={handleCloseModal}
+        seperateInterruptionShow={seperateInterruptionShow}
+        setSeperateInterruptionShow={setSeperateInterruptionShow}
+        notifData={data?.data?.items ?? []}
       />
     </>
   );

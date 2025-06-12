@@ -1,3 +1,4 @@
+import { JSX } from "react";
 
 export interface ITableProps<T> {
   // todo will add type based on api
@@ -30,7 +31,8 @@ export interface ITableProps<T> {
   hasPagination?: boolean;
   handleContextMenu?: (
     event: React.MouseEvent<HTMLDivElement>, // Accepts both row and div elements
-    rowId?: number
+    rowId?: number,
+    secondaryValue?: any
   ) => void;
   idKey?: string;
   totalPagesProp?: number;

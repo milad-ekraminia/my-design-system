@@ -2,7 +2,7 @@ import Drawer from "@/components/ui/drawer/drawer";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import Table from "@/components/ui/Table/table";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useDispatch } from "react-redux";
 import InteruptionsNotification from "./interuptions-notification";
 import {
@@ -28,7 +28,7 @@ interface DrawerProps {
   currentPage?: number;
   totalPagesProp?: number;
   pageSize?: number;
-  setPageSize?: (pageSize: number) => void;
+  setPageSize: (pageSize: number) => void;
 }
 
 export const DrawerTable = ({
@@ -193,7 +193,7 @@ export const DrawerTable = ({
               currentPage={currentPage}
               totalPagesProp={totalPagesProp}
               pageSize={pageSize}
-              setPageSize={setPageSize}
+              setPageSize={(num: any) => setPageSize(num)}
               idKey={drawerValues?.type == "ata" ? "outageID" : undefined}
             />
           </div>

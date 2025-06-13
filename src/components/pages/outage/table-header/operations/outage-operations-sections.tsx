@@ -7,11 +7,11 @@ import {
 } from "@/helpers/data/outage";
 import { JSX, useState } from "react";
 import CancelNotification from "./cancel-notification";
-import DetailsDrawer from "./details-drawer";
 import { DrawerForms } from "./drawer-forms";
 import { DrawerTable } from "./drawer-table";
 import EnergyDrawer from "./energy-drawer";
 import RedirectOutage from "./redirect-outage";
+import { DetailDrawerWrapper } from "./details/details-drawer-wrapper";
 
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -114,8 +114,8 @@ const OutageOperationSections = ({
           setIsDrawerOpen(false);
         }}
         title={drawerValues?.title}
-        hasFooter={drawerValues?.type !== "data"}
-        size={drawerValues?.type == "data" ? "lg" : "md"}
+        hasFooter={true}
+        size={"md"}
         closeBtnText={
           drawerValues?.type == "energy" ||
           drawerValues?.type == "redirect-outage"
@@ -126,14 +126,6 @@ const OutageOperationSections = ({
           drawerValues?.type == "energy" ? "Enerji Ver" : undefined
         }
       >
-        {drawerValues?.type == "data" ? (
-          <DetailsDrawer
-            onClose={() => {
-              setIsDrawerOpen(false);
-            }}
-            selectedRows={selectedRows}
-          />
-        ) : null}
         {drawerValues?.type == "energy" ? <EnergyDrawer /> : null}
         {drawerValues?.type == "redirect-outage" ? <RedirectOutage /> : null}
         {drawerValues?.type != "data" &&
@@ -142,6 +134,15 @@ const OutageOperationSections = ({
           <DrawerForms drawerValues={drawerValues} />
         ) : null}
       </Drawer>
+      {drawerValues?.type == "data" ? (
+        <DetailDrawerWrapper
+          selectedRows={selectedRows}
+          isDrawerOpen={isDrawerOpen}
+          closeDrawer={() => {
+            setIsDrawerOpen(false);
+          }}
+        />
+      ) : null}
       <Drawer
         isOpen={treeChartModal}
         onClose={closeDrawer}

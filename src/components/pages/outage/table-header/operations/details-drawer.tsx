@@ -9,10 +9,7 @@ import {
   tabFourColumn,
   tabFourData,
   tabSixColumn,
-  tabSixData,
-  tabThreeColumn as tabThreeColumnConfig,
-  tabThreeData,
-  tabTwoColumn as tabTwoColumnConfig,
+  tabSixData,  
   tabTwoData,
 } from "@/helpers/data/outage";
 import { closeDrawer, openDrawer } from "@/store/app/drawer-slice";
@@ -20,15 +17,21 @@ import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import DataDetails from "./details/data-details";
 import DetailsUploadTableHeader from "./details/details-upload-table-header";
+import { DetailInterruptions } from "./details/detail-interruptions";
+import { DetailNotifications } from "./details/detail-notifications";
 interface DetailsDrawerProps {
   onClose: () => void;
   selectedRows: any;
+  detailData?: any;
+  isDetailLoading?: boolean;
 }
 const DetailsDrawer = ({
   onClose,
   selectedRows: chosenRows,
+  detailData,
+  isDetailLoading,
 }: DetailsDrawerProps) => {
-  console.log("🚀 ~ DetailsDrawer ~ chosenRows:", chosenRows);
+  console.log("🚀 ~ detailData:", chosenRows);
   const [activeTab, setActiveTab] = useState("data");
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [activeTableData, setActiveTableData] = useState(tabTwoData);
@@ -41,8 +44,6 @@ const DetailsDrawer = ({
     dispatch(openDrawer({ title: "TBC524", type, id: rowData }));
     onClose();
   };
-  const tabThreeColumn = tabThreeColumnConfig(handleRowClick);
-  const tabTwoColumn = tabTwoColumnConfig(handleRowClick);
   const tabFiveColumn = tabFiveColumnConfig(handleRowClick);
   useEffect(() => {
     setActiveTableData(tabContent[activeTab]?.data);
@@ -71,6 +72,7 @@ const DetailsDrawer = ({
     setSelectedRows([]);
   };
   const handleDelete = (id: number) => {
+    console.log("🚀 ~ handleDelete ~ id:", id);
     setIsDeleteModalOpen(true);
   };
 
@@ -81,17 +83,15 @@ const DetailsDrawer = ({
     onDelete: handleDelete,
     onDownload: handleDownload,
   });
-  // todo will add type after api
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const tabContent: Record<string, { data: any[]; column: any[] }> = {
-    interruptions: {
-      data: [...tabTwoData],
-      column: [...tabTwoColumn],
-    },
-    notifications: {
-      data: [...tabThreeData],
-      column: [...tabThreeColumn],
-    },
+    // interruptions: {
+    //   data: [...tabTwoData],
+    //   column: [...tabTwoColumn],
+    // },
+    // notifications: {
+    //   data: [...tabThreeData],
+    //   column: [...tabThreeColumn],
+    // },
     devices: {
       data: [...tabFourData],
       column: [...tabFourColumn],
@@ -119,10 +119,25 @@ const DetailsDrawer = ({
       />
 
       {activeTab == "data" ? (
-        <DataDetails />
-      ) : (
+        <DataDetails data={detailData} isDetailLoading={isDetailLoading} />
+      ) : null}
+      {activeTab == "interruptions" ? (
+        <DetailInterruptions
+          chosenRows={chosenRows[0]}
+          handleRowClick={handleRowClick}
+        />
+      ) : null}
+      {activeTab == "notifications" ? (
+        <DetailNotifications
+          chosenRows={chosenRows[0]}
+          handleRowClick={handleRowClick}
+        />
+      ) : null}
+      {activeTab !== "interruptions" &&
+      activeTab !== "data" &&
+      activeTab !== "notifications" ? (
         <Table
-          data={tabContent[activeTab]?.data}
+          data={tabContent[activeTab]?.data ?? []}
           columns={tabContent[activeTab]?.column}
           isLoading={false}
           renderLoading={() => <div>Loading...</div>}
@@ -140,7 +155,7 @@ const DetailsDrawer = ({
             ) : undefined
           }
         />
-      )}
+      ) : null}
     </div>
   );
 };

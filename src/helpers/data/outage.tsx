@@ -455,16 +455,12 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
     flex: "unset",
     size: 250,
     cell: (info) => {
-      const raw = info.getValue(); // your ISO date string
-
-      // no value?
+      const raw = info.getValue();
       if (!raw) return "-";
 
-      // pull out the year and bail if < 2000
       const year = Number(raw.slice(0, 4));
       if (year < 2000) return "-";
 
-      // otherwise format as normal
       return dateFormater(raw);
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
@@ -1523,54 +1519,54 @@ export const detailsOutageData = [
   {
     id: 1,
     title: "Kesinti Numarası",
-    value: "24215852",
+    value: "outageId",
   },
   {
     id: 2,
-    title: "İstasyon ID",
-    value: "TBC524",
+    title: "İstasyon Adı",
+    value: "stationName",
   },
   {
     id: 3,
-    title: "Hücre ID",
-    value: "H3",
+    title: "Kesinti Noktası",
+    value: "ompName",
   },
   {
     id: 4,
     title: "Seviye",
-    value: "57",
+    value: "treeLevel",
   },
   {
     id: 5,
     title: "İzlenme Durumu",
-    value: "1",
+    value: "outageStatusTypeId",
   },
   {
     id: 6,
-    title: "Üst İstasyon Adı",
-    value: "TAD593",
+    title: "Kesinti Kaynağı",
+    value: "parentStationName",
   },
   {
     id: 7,
-    title: "Üst Hücresi",
-    value: "H1",
+    title: "Üst Kesinti Noktası",
+    value: "parentOmpName",
   },
   {
     id: 8,
     title: "CBS ID",
-    value: "123456",
+    value: "cbsId",
   },
   {
     id: 9,
-    title: "Etkilenen Müşteri Sayısını",
-    value: "123456",
+    title: "Etkilenen Abone Sayısı",
+    value: "affectedCustomerCount",
   },
 ];
 export const detailsLocationData = [
   {
     id: 1,
     title: "İl",
-    value: "Diyarbakır",
+    value: "stationId",
   },
   {
     id: 2,
@@ -1582,26 +1578,26 @@ export const detailsLocationData = [
     title: "Mahalle",
     value: "Peyas",
   },
-  {
-    id: 4,
-    title: "Cadde",
-    value: "Kayapınar",
-  },
-  {
-    id: 5,
-    title: "Sokak",
-    value: "470",
-  },
-  {
-    id: 6,
-    title: "Bina No",
-    value: "10",
-  },
-  {
-    id: 7,
-    title: "Açık Adres",
-    value: "Peyas Mah. 470. Sk. XX Market yanı Kayapınar/Diyarbakır",
-  },
+  // {
+  //   id: 4,
+  //   title: "Cadde",
+  //   value: "Kayapınar",
+  // },
+  // {
+  //   id: 5,
+  //   title: "Sokak",
+  //   value: "470",
+  // },
+  // {
+  //   id: 6,
+  //   title: "Bina No",
+  //   value: "10",
+  // },
+  // {
+  //   id: 7,
+  //   title: "Açık Adres",
+  //   value: "Peyas Mah. 470. Sk. XX Market yanı Kayapınar/Diyarbakır",
+  // },
 ];
 export const detailsCompletionData = [
   {
@@ -1723,10 +1719,10 @@ export const tabTwoColumn = (
 ) => [
   {
     header: "Kesinti Numarası",
-    accessorKey: "kesintiNumarası",
+    accessorKey: "outageId",
     flex: "unset",
     size: 200,
-    cell: ({ getValue }) => (
+    cell: ({ getValue }: any) => (
       <button
         className="outage-document-cell"
         onClick={() => handleRowClick(getValue(), "outage")}
@@ -1745,38 +1741,56 @@ export const tabTwoColumn = (
 
   {
     header: "Birleştiği Kesinti Numarası",
-    accessorKey: "province",
+    accessorKey: "mergedOutageId",
     flex: "unset",
     size: 200,
   },
 
   {
     header: "Başlangıç Zamanı",
-    accessorKey: "district",
+    accessorKey: "startDateTime",
     flex: "unset",
     size: 150,
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+
+      const year = Number(raw.slice(0, 4));
+      if (year < 2000) return "-";
+
+      return dateFormater(raw);
+    },
   },
   {
     header: "Bitiş Tarihi",
-    accessorKey: "neighbourhood",
+    accessorKey: "endDateTime",
     flex: "unset",
     size: 150,
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+
+      const year = Number(raw.slice(0, 4));
+      if (year < 2000) return "-";
+
+      return dateFormater(raw);
+    },
   },
   {
     header: "OMP Numarası",
-    accessorKey: "number",
+    accessorKey: "ompId",
     flex: "unset",
     size: 100,
   },
   {
     header: "OMP Adı",
-    accessorKey: "name",
+    accessorKey: "ompName",
     flex: "unset",
     size: 100,
   },
   {
     header: "Birleşme Tipi",
-    accessorKey: "type",
+    accessorKey: "outageStatusType",
     flex: "unset",
     size: 100,
   },
@@ -1871,9 +1885,9 @@ export const tabThreeColumn = (
 ) => [
   {
     header: "Bildirim Numarası",
-    accessorKey: "kesintiNumarası",
+    accessorKey: "notificationId",
     flex: "unset",
-    cell: ({ getValue }) => (
+    cell: ({ getValue }: any) => (
       <button
         className="outage-document-cell"
         onClick={() => handleRowClick(getValue(), "notification")}
@@ -1892,9 +1906,9 @@ export const tabThreeColumn = (
 
   {
     header: "Kesinti Numarası",
-    accessorKey: "province",
+    accessorKey: "outageId",
     flex: "unset",
-    cell: ({ getValue }) => (
+    cell: ({ getValue }: any) => (
       <button
         className="outage-document-cell"
         onClick={() => handleRowClick(getValue(), "outage")}
@@ -1913,38 +1927,65 @@ export const tabThreeColumn = (
 
   {
     header: "Bildirim Zamanı",
-    accessorKey: "district",
+    accessorKey: "startDateTime",
+    flex: "unset",
+    size: 150,
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+
+      const year = Number(raw.slice(0, 4));
+      if (year < 2000) return "-";
+
+      return dateFormater(raw);
+    },
+  },
+  {
+    header: "Bildirimin Kaynağı",
+    accessorKey: "sourceSystemId",
     flex: "unset",
     size: 150,
   },
   {
-    header: "Bildirimin Kaynağı",
-    accessorKey: "neighbourhood",
+    header: "il",
+    accessorKey: "",
     flex: "unset",
-    size: 150,
+    size: 100,
+  },
+  {
+    header: "ilçe",
+    accessorKey: "",
+    flex: "unset",
+    size: 100,
+  },
+  {
+    header: "mahalle ",
+    accessorKey: "",
+    flex: "unset",
+    size: 100,
   },
 
   {
     header: "OMP Adı",
-    accessorKey: "type",
-    flex: "unset",
-    size: 100,
-  },
-  {
-    header: "Modem IMEI",
-    accessorKey: "modem",
+    accessorKey: "ompName",
     flex: "unset",
     size: 200,
   },
   {
-    header: "CBS ID",
-    accessorKey: "cbsId",
+    header: "Tesisat Numarası",
+    accessorKey: "installationId",
+    flex: "unset",
+    size: 200,
+  },
+  {
+    header: "Enerji Durumu",
+    accessorKey: "energyState",
     flex: "unset",
     size: 100,
   },
   {
-    header: "Etkilenen Müşteri Sayısı ",
-    accessorKey: "affected",
+    header: "CBS ID",
+    accessorKey: "cbsId",
     flex: "unset",
     size: 250,
   },

@@ -1,16 +1,13 @@
 import { AlertSvg } from "@/assets/icons/alert-svg";
-import { EditPenSvg } from "@/assets/icons/edit-pen-svg";
 import { PinSvg } from "@/assets/icons/pin-svg";
-import {
-  detailsCompletionData,
-  detailsLocationData,
-  detailsOutageData,
-} from "@/helpers/data/outage";
+import { detailsLocationData, detailsOutageData } from "@/helpers/data/outage";
 import { useState } from "react";
 import UpdateDataModal from "./update-data-modal";
 import Drawer from "@/components/ui/drawer/drawer";
+import { Loader } from "@/components/ui/loader/loader";
 
-const DataDetails = () => {
+const DataDetails = ({ data, isDetailLoading }: any) => {
+  console.log("🚀 ~ DataDetaisefsels ~ data:", data);
   const [showModal, setShowModal] = useState(false);
   const handleCloseModal = () => {
     setShowModal(false);
@@ -20,7 +17,9 @@ const DataDetails = () => {
     setShowModal(false);
   };
 
-  return (
+  return isDetailLoading ? (
+    <Loader />
+  ) : (
     <>
       <div className="data-details">
         <div className="data-details__item">
@@ -31,12 +30,14 @@ const DataDetails = () => {
             <span className="title">Kesinti Detayları</span>
           </div>
           <div className="data-details__item-body">
-            {detailsOutageData?.map((item) => (
-              <div className="item" key={item?.id}>
-                <span className="title">{item?.title}</span>
-                <span className="value">{item?.value}</span>
-              </div>
-            ))}
+            {detailsOutageData?.map((item) => {
+              return (
+                <div className="item" key={item?.id}>
+                  <span className="title">{item?.title}</span>
+                  <span className="value">{data?.[item?.value] ?? "-"}</span>
+                </div>
+              );
+            })}
           </div>
         </div>
         <div className="data-details__item">
@@ -50,12 +51,14 @@ const DataDetails = () => {
             {detailsLocationData?.map((item) => (
               <div className="item" key={item?.id}>
                 <span className="title">{item?.title}</span>
-                <span className="value">{item?.value}</span>
+                <span className="value">
+                  {data?.[item?.value] ?? item?.value}
+                </span>
               </div>
             ))}
           </div>
         </div>
-        <div className="data-details__item">
+        {/* <div className="data-details__item">
           <div className="data-details__item-header data-details__item-header-with-action">
             <div className="header-title">
               <div className="icon">
@@ -81,7 +84,7 @@ const DataDetails = () => {
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
       </div>
       <Drawer
         isOpen={showModal}

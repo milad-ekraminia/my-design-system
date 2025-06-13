@@ -10,3 +10,41 @@ export async function fetchOutageDetailWithOutage({
     type: "get",
   });
 }
+export async function fetchOutageDetailCombinedDeductions({
+  outageId,
+  page,
+  pageSize,
+}: {
+  outageId: number;
+  page: number;
+  pageSize: number;
+}) {
+  return await getData({
+    endPoint: `merged-outages-from-outage`,
+    type: "get",
+    dataParams: {
+      SkipCount: page,
+      MaxResultCount: pageSize,
+      OutageId: outageId,
+    },
+  });
+}
+export async function fetchOutageDetailNotifications({
+  outageId,
+  page,
+  pageSize,
+}: {
+  outageId: number;
+  page: number;
+  pageSize: number;
+}) {
+  return await getData({
+    endPoint: `notifications-for-an-outage`,
+    type: "get",
+    dataParams: {
+      SkipCount: page,
+      MaxResultCount: pageSize,
+      OutageId: outageId,
+    },
+  });
+}

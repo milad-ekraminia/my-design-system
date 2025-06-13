@@ -1,11 +1,61 @@
-import { fetchOutageDetailWithOutage } from "@/services/outages/outageDetail";
+import {
+  fetchOutageDetailCombinedDeductions,
+  fetchOutageDetailNotifications,
+  fetchOutageDetailWithOutage,
+} from "@/services/outages/outageDetail";
 import { useQuery } from "@tanstack/react-query";
 
-export const useOutageDetailWithOutage = () => {
+export const useOutageDetailWithOutage = ({
+  outageId,
+}: {
+  outageId: number;
+}) => {
   return useQuery({
-    queryKey: ["GetOutageDetailWithOutage"],
+    queryKey: ["GetOutageDetailWithOutage", outageId],
 
-    queryFn: () => fetchOutageDetailWithOutage,
+    queryFn: () => fetchOutageDetailWithOutage({ outageId }),
+    staleTime: 1000 * 60 * 5,
+  });
+};
+export const useOutageDetailCombinedDeductions = ({
+  outageId,
+  page = 1,
+  pageSize = 10,
+}: {
+  outageId: number;
+  page?: number;
+  pageSize?: number;
+}) => {
+  return useQuery({
+    queryKey: ["GetMergedOutagesFromOutage", outageId, page, pageSize],
+
+    queryFn: () =>
+      fetchOutageDetailCombinedDeductions({
+        outageId,
+        page: page + 1,
+        pageSize,
+      }),
+    staleTime: 1000 * 60 * 5,
+  });
+};
+export const useOutageDetailNotifications = ({
+  outageId,
+  page = 1,
+  pageSize = 10,
+}: {
+  outageId: number;
+  page?: number;
+  pageSize?: number;
+}) => {
+  return useQuery({
+    queryKey: ["GetNotificationsForAnOutage", outageId, page, pageSize],
+
+    queryFn: () =>
+      fetchOutageDetailNotifications({
+        outageId,
+        page: page + 1,
+        pageSize,
+      }),
     staleTime: 1000 * 60 * 5,
   });
 };

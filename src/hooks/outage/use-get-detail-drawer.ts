@@ -1,6 +1,7 @@
 import {
   fetchOutageDetailCombinedDeductions,
   fetchOutageDetailDevices,
+  fetchOutageDetailListDocuments,
   fetchOutageDetailNotifications,
   fetchOutageDetailWithOutage,
 } from "@/services/outages/outageDetail";
@@ -61,14 +62,15 @@ export const useOutageDetailNotifications = ({
   });
 };
 export const useOutageDetailDevices = ({
-  outageId,OmpId,
+  outageId,
+  OmpId,
   page = 1,
   pageSize = 10,
 }: {
   outageId: number;
   page?: number;
   pageSize?: number;
-  OmpId:number;
+  OmpId: number;
 }) => {
   return useQuery({
     queryKey: ["GetMonitoringSystemList", outageId, page, pageSize, OmpId],
@@ -79,6 +81,27 @@ export const useOutageDetailDevices = ({
         page: page + 1,
         pageSize,
         OmpId,
+      }),
+    staleTime: 1000 * 60 * 5,
+  });
+};
+export const useOutageDetailListDocuments = ({
+  outageId,
+  page = 1,
+  pageSize = 10,
+}: {
+  outageId: number;
+  page?: number;
+  pageSize?: number;
+}) => {
+  return useQuery({
+    queryKey: ["GetMonitoringSystemList", outageId, page, pageSize],
+
+    queryFn: () =>
+      fetchOutageDetailListDocuments({
+        outageId,
+        page: page + 1,
+        pageSize,
       }),
     staleTime: 1000 * 60 * 5,
   });

@@ -6,8 +6,6 @@ import {
   outageDetailsUploadData,
   tabFiveColumn as tabFiveColumnConfig,
   tabFiveData,
-  tabFourColumn,
-  tabFourData,
   tabSixColumn,
   tabSixData,
   tabTwoData,
@@ -20,6 +18,7 @@ import DetailsUploadTableHeader from "./details/details-upload-table-header";
 import { DetailInterruptions } from "./details/detail-interruptions";
 import { DetailNotifications } from "./details/detail-notifications";
 import { DetailDevices } from "./details/detail-devices";
+import { DetailListDocuments } from "./details/detail-list-documents";
 interface DetailsDrawerProps {
   onClose: () => void;
   selectedRows: any;
@@ -95,10 +94,10 @@ const DetailsDrawer = ({
     //   data: [...tabThreeData],
     //   column: [...tabThreeColumn],
     // },
-    devices: {
-      data: [...tabFourData],
-      column: [...tabFourColumn],
-    },
+    // devices: {
+    //   data: [...tabFourData],
+    //   column: [...tabFourColumn],
+    // },
     levels: {
       data: [...tabFiveData],
       column: [...tabFiveColumn],
@@ -138,6 +137,16 @@ const DetailsDrawer = ({
       ) : null}
       {activeTab == "devices" ? (
         <DetailDevices chosenRows={chosenRows[0]} />
+      ) : null}
+      {activeTab == "documents" ? (
+        <DetailListDocuments
+          setIsDeleteModalOpen={setIsDeleteModalOpen}
+          isDeleteModalOpen={isDeleteModalOpen}
+          chosenRows={chosenRows[0]}
+          selectedRows={selectedRows}
+          handleDelete={handleDelete}
+          handleDownload={handleDownload}
+        />
       ) : null}
       {activeTab !== "interruptions" &&
       activeTab !== "data" &&

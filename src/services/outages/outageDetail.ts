@@ -70,3 +70,22 @@ export async function fetchOutageDetailDevices({
     },
   });
 }
+export async function fetchOutageDetailListDocuments({
+  outageId,
+  page,
+  pageSize,
+}: {
+  outageId: number;
+  page: number;
+  pageSize: number;
+}) {
+  return await getData({
+    endPoint: `check-outage-document-list/${outageId}`,
+    type: "get",
+    dataParams: {
+      SkipCount: page,
+      MaxResultCount: pageSize,
+      OutageId: outageId,
+    },
+  });
+}

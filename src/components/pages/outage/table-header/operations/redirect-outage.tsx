@@ -9,8 +9,9 @@ import { useDispatch } from "react-redux";
 
 const RedirectOutage = () => {
   const dispatch = useDispatch();
+  // TODO add rowdata after api setting
   const idClickHandler = (id: number) => {
-    dispatch(openDrawer({ title: "TBC524", type: "outage", id }));
+    dispatch(openDrawer({ title: "TBC524", type: "outage", id,rowData:id }));
   };
   return (
     <div className="redirect-outage">

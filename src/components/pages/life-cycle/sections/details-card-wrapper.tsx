@@ -14,7 +14,7 @@ const DetailsCardWrapper = ({ data }: DetailsCardWrapperProps) => {
   const dispatch = useDispatch();
 
   const handleRowClick = (value: any) => {
-    dispatch(openDrawer({ title: "TBC524", type: "outage", id: value }));
+    dispatch(openDrawer({ title: "TBC524", type: "outage", id: value ,rowData:value }));
   };
   return (
     <ul className="life-cycle-card">

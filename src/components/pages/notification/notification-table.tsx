@@ -43,8 +43,16 @@ const NotificationTable = () => {
     setSeperateInterruptionShow,
   } = useNotificationOperations();
 
-  const handleRowClick = (rowData: number) => {
-    dispatch(openDrawer({ title: "TBC524", type: "notification" , id: rowData }));
+  const handleRowClick = (rowData: any) => {
+    console.log("🚀 ~ handleRowClick ~ rowData:", rowData);
+    dispatch(
+      openDrawer({
+        title: "TBC524",
+        type: "notification",
+        id: rowData?.notificationID,
+        rowData: rowData,
+      })
+    );
   };
 
   const [page, setPage] = useState<number>(0);

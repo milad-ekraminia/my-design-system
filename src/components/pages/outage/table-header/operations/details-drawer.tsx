@@ -9,7 +9,7 @@ import {
   tabFourColumn,
   tabFourData,
   tabSixColumn,
-  tabSixData,  
+  tabSixData,
   tabTwoData,
 } from "@/helpers/data/outage";
 import { closeDrawer, openDrawer } from "@/store/app/drawer-slice";
@@ -38,10 +38,12 @@ const DetailsDrawer = ({
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const dispatch = useDispatch();
 
-  const handleRowClick = (rowData: number, type: string) => {
+  const handleRowClick = (rowData: any, type: string) => {
     setActiveTab("data");
     dispatch(closeDrawer());
-    dispatch(openDrawer({ title: "TBC524", type, id: rowData }));
+    dispatch(
+      openDrawer({ title: "TBC524", type, id: rowData?.outageNumber, rowData })
+    );
     onClose();
   };
   const tabFiveColumn = tabFiveColumnConfig(handleRowClick);

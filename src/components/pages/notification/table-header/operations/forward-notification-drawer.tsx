@@ -24,8 +24,10 @@ const ForwardNotification = ({
     onClose();
   };
   const dispatch = useDispatch();
+  
+  // TODO add rowdata after api setting
   const idClickHandler = (value: any) => {
-    dispatch(openDrawer({ title: "TBC524", type: "notification", id: value }));
+    dispatch(openDrawer({ title: "TBC524", type: "notification", id: value ,rowData:value}));
   };
   return (
     <Drawer

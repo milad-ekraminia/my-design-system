@@ -68,18 +68,25 @@ const NotificationOperationsSections = ({
   const [currentPage, setCurrentPage] = useState(0);
   const [pageSize, setPageSize] = useState(10);
 
-  const outageId = () => {
-    let outageId = "";
+  const outageRow = () => {
+    let outageId ;
     if (selectedRows.length == 1) {
       outageId = notifData?.find(
         (item: any) => item.notificationID === selectedRows[0]
-      )?.outageID;
+      );
     }
     return outageId;
   };
 
   const handleRowClick = (rowData: number) => {
-    dispatch(openDrawer({ title: "TBC524", type: "outage", id: rowData }));
+    dispatch(
+      openDrawer({
+        title: "TBC524",
+        type: "outage",
+        id: rowData,
+        rowData: outageRow(),
+      })
+    );
   };
   const outageColumns = outageColumnsConfig(handleRowClick);
 
@@ -155,7 +162,7 @@ const NotificationOperationsSections = ({
         isOpen={seperateInterruptionShow}
         drawerValues={drawerValues}
         selectedRows={selectedRows}
-        outageId={outageId()}
+        outageId={outageRow()}
       />
     </>
   );

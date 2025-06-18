@@ -122,11 +122,14 @@ export const useOutageActions = () => {
                         className="operation-notif-body__item-id"
                         onClick={(e) => {
                           e.stopPropagation();
+                          // TODO add rowdata after api setting
+
                           dispatch(
                             openDrawer({
                               title: "TBC524",
                               type: "outage",
                               id: row,
+                              rowData: row,
                             })
                           );
                           handleCloseModal();
@@ -145,11 +148,14 @@ export const useOutageActions = () => {
                     className="operation-notif-body__item-id"
                     onClick={(e) => {
                       e.stopPropagation();
+                      // TODO add rowdata after api setting
+
                       dispatch(
                         openDrawer({
                           title: "TBC524",
                           type: "outage",
                           id: selectedRows?.[0],
+                          rowData: selectedRows?.[0],
                         })
                       );
                       handleCloseModal();
@@ -196,8 +202,15 @@ export const useOutageActions = () => {
                 className="operation-notif-body__item-id"
                 onClick={(e) => {
                   e.stopPropagation();
+                  // TODO add rowdata after api setting
+
                   dispatch(
-                    openDrawer({ title: "TBC524", type: "outage", id: 12345 })
+                    openDrawer({
+                      title: "TBC524",
+                      type: "outage",
+                      id: 12345,
+                      rowData: 123,
+                    })
                   );
                   handleCloseModal();
                 }}
@@ -252,8 +265,15 @@ export const useOutageActions = () => {
                 className="operation-notif-body__item-id"
                 onClick={(e) => {
                   e.stopPropagation();
+                  // TODO add rowdata after api setting
+
                   dispatch(
-                    openDrawer({ title: "TBC524", type: "outage", id: 12345 })
+                    openDrawer({
+                      title: "TBC524",
+                      type: "outage",
+                      id: 12345,
+                      rowData: 123,
+                    })
                   );
                   handleCloseModal();
                 }}

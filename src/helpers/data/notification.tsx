@@ -25,7 +25,6 @@ const defaultDropdownOptions = [
   },
 ];
 
-
 export const notificationColumns = (handleRowClick: (rowData: number) => void) => [
   // 2. Bildirim ID - Dropdown
   {
@@ -40,21 +39,40 @@ export const notificationColumns = (handleRowClick: (rowData: number) => void) =
         />
       </div>
     ),
-    cell: ({ getValue }) => (
-      <button
-        className="outage-document-cell"
-        onClick={() => handleRowClick(getValue())}
-        style={{
-          cursor: "pointer",
-          color: "blue",
-          background: "none",
-          fontSize: "16px",
-          textDecorationLine: "underline",
-        }}
-      >
-        <span>{getValue()}</span>
-      </button>
-    ),
+    // cell: ({ getValue }: any) => (
+    //   <button
+    //     className="outage-document-cell"
+    //     onClick={() => handleRowClick(getValue())}
+    //     style={{
+    //       cursor: "pointer",
+    //       color: "blue",
+    //       background: "none",
+    //       fontSize: "16px",
+    //       textDecorationLine: "underline",
+    //     }}
+    //   >
+    //     <span>{getValue()}</span>
+    //   </button>
+    // ),
+    cell: ({ row }: any) => {
+      const info = row.original;
+
+      return (
+        <button
+          className="outage-document-cell"
+          onClick={() => handleRowClick(info)}
+          style={{
+            cursor: "pointer",
+            color: "blue",
+            background: "none",
+            fontSize: "16px",
+            textDecorationLine: "underline",
+          }}
+        >
+          <span>{info?.notificationID}</span>
+        </button>
+      );
+    },
   },
   // 3. Kaynak Kodu - Dropdown
   {

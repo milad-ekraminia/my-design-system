@@ -419,21 +419,40 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
       </div>
     ),
 
-    cell: ({ getValue }) => (
-      <button
-        className="outage-document-cell"
-        onClick={() => handleRowClick(getValue())}
-        style={{
-          cursor: "pointer",
-          color: "blue",
-          background: "none",
-          fontSize: "16px",
-          textDecorationLine: "underline",
-        }}
-      >
-        <span>{getValue()}</span>
-      </button>
-    ),
+    // cell: ({ getValue }) => (
+    //   <button
+    //     className="outage-document-cell"
+    //     onClick={() => handleRowClick(getValue())}
+    //     style={{
+    //       cursor: "pointer",
+    //       color: "blue",
+    //       background: "none",
+    //       fontSize: "16px",
+    //       textDecorationLine: "underline",
+    //     }}
+    //   >
+    //     <span>{getValue()}</span>
+    //   </button>
+    // ),
+    cell: ({ row }: any) => {
+      const info = row.original;
+
+      return (
+        <button
+          className="outage-document-cell"
+          onClick={() => handleRowClick(info)}
+          style={{
+            cursor: "pointer",
+            color: "blue",
+            background: "none",
+            fontSize: "16px",
+            textDecorationLine: "underline",
+          }}
+        >
+          <span>{info?.outageID}</span>
+        </button>
+      );
+    },
   },
   {
     header: "Wfm Dış ID",
@@ -2212,21 +2231,40 @@ export const tabFiveColumn = (
     flex: "unset",
     size: 200,
     sortType: "numeric", // Sort behavior
-    cell: ({ getValue }) => (
-      <button
-        className="outage-document-cell"
-        onClick={() => handleRowClick(getValue(), "outage")}
-        style={{
-          cursor: "pointer",
-          color: "blue",
-          background: "none",
-          fontSize: "16px",
-          textDecorationLine: "underline",
-        }}
-      >
-        <span>{getValue()}</span>
-      </button>
-    ),
+    // cell: ({ getValue }) => (
+    //   <button
+    //     className="outage-document-cell"
+    //     onClick={() => handleRowClick(getValue(), "outage")}
+    //     style={{
+    //       cursor: "pointer",
+    //       color: "blue",
+    //       background: "none",
+    //       fontSize: "16px",
+    //       textDecorationLine: "underline",
+    //     }}
+    //   >
+    //     <span>{getValue()}</span>
+    //   </button>
+    // ),
+    cell: ({ row }: any) => {
+      const info = row.original;
+
+      return (
+        <button
+          className="outage-document-cell"
+          onClick={() => handleRowClick(info, "outage")}
+          style={{
+            cursor: "pointer",
+            color: "blue",
+            background: "none",
+            fontSize: "16px",
+            textDecorationLine: "underline",
+          }}
+        >
+          <span>{info?.outageNumber}</span>
+        </button>
+      );
+    },
   },
   {
     header: "Başlangıç Tarihi",

@@ -41,22 +41,24 @@ const OutageTable = () => {
   const [page, setPage] = useState<number>(0);
   const pageSize = 10;
 
-  const handleRowClick = (rowData: number) => {
-    dispatch(openDrawer({ title: "TBC524", type: "outage", id: rowData }));
+  const handleRowClick = (rowData: any) => {
+    dispatch(
+      openDrawer({ title: "TBC524", type: "outage", id: rowData?.outageID, rowData })
+    );
   };
   const outageColumns = outageColumnsConfig(handleRowClick);
   const { data, isLoading } = useOutages(page, pageSize);
-  const [columnOrder, setColumnOrder] = useState<string[]>(
+  const [columnOrder, setColumnOrder] = useState<any>(
     outageColumns?.map((col) => col.accessorKey)
   );
 
-  const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
+  const [selectedColumnKeys, setSelectedColumnKeys] = useState<any>(
     outageColumns?.map((col) => col?.accessorKey)
   );
 
   const effectiveColumns = columnOrder
-    .filter((accessorKey) => selectedColumnKeys.includes(accessorKey))
-    .map((accessorKey) =>
+    .filter((accessorKey:any) => selectedColumnKeys.includes(accessorKey))
+    .map((accessorKey:any) =>
       outageColumns?.find((col) => col.accessorKey === accessorKey)
     )
     .filter(Boolean) as typeof outageColumns;
@@ -103,7 +105,7 @@ const OutageTable = () => {
   };
 
   const selectAllRows = () => {
-    setSelectedRows(data?.items?.map((row) => row.outageID));
+    setSelectedRows(data?.items?.map((row:any) => row.outageID));
   };
 
   const deselectAllRows = () => {

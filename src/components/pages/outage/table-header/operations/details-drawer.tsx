@@ -19,6 +19,7 @@ import DataDetails from "./details/data-details";
 import DetailsUploadTableHeader from "./details/details-upload-table-header";
 import { DetailInterruptions } from "./details/detail-interruptions";
 import { DetailNotifications } from "./details/detail-notifications";
+import { DetailDevices } from "./details/detail-devices";
 interface DetailsDrawerProps {
   onClose: () => void;
   selectedRows: any;
@@ -135,8 +136,12 @@ const DetailsDrawer = ({
           handleRowClick={handleRowClick}
         />
       ) : null}
+      {activeTab == "devices" ? (
+        <DetailDevices chosenRows={chosenRows[0]} />
+      ) : null}
       {activeTab !== "interruptions" &&
       activeTab !== "data" &&
+      activeTab !== "devices" &&
       activeTab !== "notifications" ? (
         <Table
           data={tabContent[activeTab]?.data ?? []}

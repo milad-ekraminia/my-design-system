@@ -48,3 +48,25 @@ export async function fetchOutageDetailNotifications({
     },
   });
 }
+export async function fetchOutageDetailDevices({
+  outageId,
+  page,
+  pageSize,
+  OmpId,
+}: {
+  outageId: number;
+  OmpId: number;
+  page: number;
+  pageSize: number;
+}) {
+  return await getData({
+    endPoint: `monitoring-system-list`,
+    type: "get",
+    dataParams: {
+      SkipCount: page,
+      MaxResultCount: pageSize,
+      OutageId: outageId,
+      OmpId,
+    },
+  });
+}

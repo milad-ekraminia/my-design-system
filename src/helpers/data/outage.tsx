@@ -2053,34 +2053,52 @@ export const tabFourData = [
 ];
 export const tabFourColumn = [
   {
-    header: "Cihaz Seri Numarasıı",
-    accessorKey: "kesintiNumarası",
+    header: "Cihaz Seri Numarası",
+    accessorKey: "sourceSystemDeviceId",
     flex: "unset",
     size: 200,
   },
 
   {
     header: "OMP Numarası",
-    accessorKey: "province",
+    accessorKey: "ompId",
     flex: "unset",
     size: 200,
   },
 
   {
     header: "OMP Adı",
-    accessorKey: "district",
-    flex: "unset",
-    size: 150,
-  },
-  {
-    header: "Kesinti Kaynağı",
-    accessorKey: "source",
+    accessorKey: "ompName",
     flex: "unset",
     size: 150,
   },
   {
     header: "CBS ID",
     accessorKey: "cbsId",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Kaynak Sistem",
+    accessorKey: "sourceSystemId",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Enerji Gitti Bildirimi",
+    accessorKey: "isIncomingFalse",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Enerji Geldi Bildirimi",
+    accessorKey: "isIncomingTrue",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Periyodik Sorgu",
+    accessorKey: "isCesData",
     flex: "unset",
     size: 150,
   },

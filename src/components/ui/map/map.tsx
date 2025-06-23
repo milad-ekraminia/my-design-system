@@ -173,18 +173,18 @@ export const OutageMap: React.FC = () => {
                               properties: {},
                           } as any}
                           style={{
-                              color: "#FF6B6B",
+                              color: "cyan",
                               weight: 3,
                               opacity: 1,
-                              fillColor: "#FF6B6B",
+                              fillColor: "cyan",
                               fillOpacity: 0.4
                           }}
                           interactive={false}
                           pointToLayer={(_feature, latlng) =>
                               L.circleMarker(latlng, {
                                   radius: 8,
-                                  color: "#FF6B6B",
-                                  fillColor: "#FF6B6B",
+                                  color: "cyan",
+                                  fillColor: "cyan",
                                   fillOpacity: 0.8,
                                   weight: 2
                               })

@@ -17,15 +17,18 @@ type FeaturePopupProps = {
 const FeaturePopup: React.FC<FeaturePopupProps> = ({ position, properties, layerName, onClose, onHighlight }) => {
     const [loading, setLoading] = useState<'upstream' | 'downstream' | null>(null);
     const [streamResults, setStreamResults] = useState<TopologyItem[] | null>(null);
+    const [streamEdges, setStreamEdges] = useState<TopologyItem[] | null>(null);
     const [streamType, setStreamType] = useState<'upstream' | 'downstream' | null>(null);
     const [appendMode, setAppendMode] = useState(false);
-    const [resultsHistory, setResultsHistory] = useState<Array<{items: TopologyItem[], type: 'upstream' | 'downstream'}>>([]);
+    const [resultsHistory, setResultsHistory] = useState<Array<{items: TopologyItem[], edges: TopologyItem[], type: 'upstream' | 'downstream'}>>([]);
 
-    // Function to fetch geometries for stream results
-    const fetchGeometries = async (items: TopologyItem[]): Promise<Array<{ geometry: any, layer: string }>> => {
+    // Function to fetch geometries for stream results (including edges)
+    const fetchGeometries = async (items: TopologyItem[], edges: TopologyItem[] = []): Promise<Array<{ geometry: any, layer: string }>> => {
+        // Combine nodes and edges for geometry fetching
+        const allItems = [...items, ...edges];
         
         // Group items by layer to make fewer requests
-        const itemsByLayer = items.reduce((acc, item) => {
+        const itemsByLayer = allItems.reduce((acc, item) => {
             const layer = item.layer || '';
             if (!acc[layer]) acc[layer] = [];
             acc[layer].push(item.gis_id);
@@ -74,21 +77,24 @@ const FeaturePopup: React.FC<FeaturePopupProps> = ({ position, properties, layer
         setLoading('upstream');
         if (!appendMode) {
             setStreamResults(null);
+            setStreamEdges(null);
             setResultsHistory([]);
         }
         
         const response = await topologyService.getUpstream(gisId);
         
-        if (response.success && response.data.length > 0) {
+        if (response.success && (response.data.length > 0 || response.edges.length > 0)) {
             if (appendMode && streamResults) {
                 // Append mode: add new results to existing ones
-                const combined = [...streamResults, ...response.data];
-                setStreamResults(combined);
-                setResultsHistory([...resultsHistory, { items: response.data, type: 'upstream' }]);
+                const combinedNodes = [...streamResults, ...response.data];
+                const combinedEdges = [...(streamEdges || []), ...response.edges];
+                setStreamResults(combinedNodes);
+                setStreamEdges(combinedEdges);
+                setResultsHistory([...resultsHistory, { items: response.data, edges: response.edges, type: 'upstream' }]);
                 
-                // Fetch geometries and highlight them
+                // Fetch geometries and highlight them (including edges)
                 if (onHighlight) {
-                    const geometries = await fetchGeometries(combined);
+                    const geometries = await fetchGeometries(combinedNodes, combinedEdges);
                     if (geometries.length > 0) {
                         onHighlight(geometries);
                     }
@@ -96,12 +102,13 @@ const FeaturePopup: React.FC<FeaturePopupProps> = ({ position, properties, layer
             } else {
                 // Replace mode: set new results
                 setStreamResults(response.data);
+                setStreamEdges(response.edges);
                 setStreamType('upstream');
-                setResultsHistory([{ items: response.data, type: 'upstream' }]);
+                setResultsHistory([{ items: response.data, edges: response.edges, type: 'upstream' }]);
                 
-                // Fetch geometries and highlight them
+                // Fetch geometries and highlight them (including edges)
                 if (onHighlight) {
-                    const geometries = await fetchGeometries(response.data);
+                    const geometries = await fetchGeometries(response.data, response.edges);
                     if (geometries.length > 0) {
                         onHighlight(geometries);
                     }
@@ -124,21 +131,24 @@ const FeaturePopup: React.FC<FeaturePopupProps> = ({ position, properties, layer
         setLoading('downstream');
         if (!appendMode) {
             setStreamResults(null);
+            setStreamEdges(null);
             setResultsHistory([]);
         }
         
         const response = await topologyService.getDownstream(gisId);
         
-        if (response.success && response.data.length > 0) {
+        if (response.success && (response.data.length > 0 || response.edges.length > 0)) {
             if (appendMode && streamResults) {
                 // Append mode: add new results to existing ones
-                const combined = [...streamResults, ...response.data];
-                setStreamResults(combined);
-                setResultsHistory([...resultsHistory, { items: response.data, type: 'downstream' }]);
+                const combinedNodes = [...streamResults, ...response.data];
+                const combinedEdges = [...(streamEdges || []), ...response.edges];
+                setStreamResults(combinedNodes);
+                setStreamEdges(combinedEdges);
+                setResultsHistory([...resultsHistory, { items: response.data, edges: response.edges, type: 'downstream' }]);
                 
-                // Fetch geometries and highlight them
+                // Fetch geometries and highlight them (including edges)
                 if (onHighlight) {
-                    const geometries = await fetchGeometries(combined);
+                    const geometries = await fetchGeometries(combinedNodes, combinedEdges);
                     if (geometries.length > 0) {
                         onHighlight(geometries);
                     }
@@ -146,12 +156,13 @@ const FeaturePopup: React.FC<FeaturePopupProps> = ({ position, properties, layer
             } else {
                 // Replace mode: set new results
                 setStreamResults(response.data);
+                setStreamEdges(response.edges);
                 setStreamType('downstream');
-                setResultsHistory([{ items: response.data, type: 'downstream' }]);
+                setResultsHistory([{ items: response.data, edges: response.edges, type: 'downstream' }]);
                 
-                // Fetch geometries and highlight them
+                // Fetch geometries and highlight them (including edges)
                 if (onHighlight) {
-                    const geometries = await fetchGeometries(response.data);
+                    const geometries = await fetchGeometries(response.data, response.edges);
                     if (geometries.length > 0) {
                         onHighlight(geometries);
                     }
@@ -226,13 +237,15 @@ const FeaturePopup: React.FC<FeaturePopupProps> = ({ position, properties, layer
                                     const newHistory = resultsHistory.slice(0, -1);
                                     setResultsHistory(newHistory);
                                     
-                                    // Recalculate all items from history
+                                    // Recalculate all items and edges from history
                                     const allItems = newHistory.flatMap(h => h.items);
+                                    const allEdges = newHistory.flatMap(h => h.edges);
                                     setStreamResults(allItems);
+                                    setStreamEdges(allEdges);
                                     
                                     // Update highlights
-                                    if (onHighlight && allItems.length > 0) {
-                                        fetchGeometries(allItems).then(geometries => {
+                                    if (onHighlight && (allItems.length > 0 || allEdges.length > 0)) {
+                                        fetchGeometries(allItems, allEdges).then(geometries => {
                                             if (geometries.length > 0) {
                                                 onHighlight(geometries);
                                             }
@@ -243,6 +256,7 @@ const FeaturePopup: React.FC<FeaturePopupProps> = ({ position, properties, layer
                                 } else {
                                     // Clear all if only one result
                                     setStreamResults(null);
+                                    setStreamEdges(null);
                                     setResultsHistory([]);
                                     if (onHighlight) {
                                         onHighlight(null);
@@ -258,6 +272,7 @@ const FeaturePopup: React.FC<FeaturePopupProps> = ({ position, properties, layer
                             className="clear-btn"
                             onClick={() => {
                                 setStreamResults(null);
+                                setStreamEdges(null);
                                 setResultsHistory([]);
                                 setStreamType(null);
                                 if (onHighlight) {

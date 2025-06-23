@@ -17,12 +17,28 @@ const LAYER_TYPE_MAP: Record<number, string> = {
   9: 'pole',
   10: 'distribution_box',
   11: 'rekortman',
-  12: 'lv_breaker'
+  12: 'lv_breaker',
+  101: 'hv_lines',  // hv_line edges
+  102: 'lv_lines',  // lv_line edges
+  103: 'rekortman'  // rekortman edges
 };
+
+export interface RawTopologyItem {
+  si: string;
+  st: number;
+  ei: string;
+  et: number;
+}
+
+export interface RawTopologyResponse {
+  nodes: RawTopologyItem[];
+  edges: RawTopologyItem[];
+}
 
 export interface TopologyResponse {
   success: boolean;
   data: TopologyItem[];
+  edges: TopologyItem[];
   message?: string;
 }
 
@@ -37,17 +53,17 @@ export const topologyService = {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
       
-      const data = await response.json();
+      const data: RawTopologyResponse = await response.json();
       
       console.log('Upstream API Response:', data);
       
-      // Transform the response based on actual API structure
-      // The API returns si for gis_id and st (number) for layer type
-      let transformedData: TopologyItem[] = [];
+      // Transform the response based on new API structure with nodes and edges
+      let transformedNodes: TopologyItem[] = [];
+      let transformedEdges: TopologyItem[] = [];
       
-      if (Array.isArray(data)) {
-        transformedData = data.map(item => {
-          // Get the layer name from the numeric st value
+      // Transform nodes
+      if (data.nodes && Array.isArray(data.nodes)) {
+        transformedNodes = data.nodes.map(item => {
           const layerType = LAYER_TYPE_MAP[item.st] || `unknown_type_${item.st}`;
           const fullLayerName = `soms_dicle_gis_ws:${layerType}`;
           
@@ -57,32 +73,33 @@ export const topologyService = {
             properties: item
           };
         });
-      } else if (data && typeof data === 'object') {
-        // If data is wrapped in an object, check for common property names
-        const items = data.data || data.items || data.results || data.features || [];
-        if (Array.isArray(items)) {
-          transformedData = items.map(item => {
-            const layerType = LAYER_TYPE_MAP[item.st] || `unknown_type_${item.st}`;
-            const fullLayerName = `soms_dicle_gis_ws:${layerType}`;
-            
-            return {
-              gis_id: item.si || '',
-              layer: fullLayerName,
-              properties: item
-            };
-          });
-        }
+      }
+      
+      // Transform edges
+      if (data.edges && Array.isArray(data.edges)) {
+        transformedEdges = data.edges.map(item => {
+          const layerType = LAYER_TYPE_MAP[item.st] || `unknown_type_${item.st}`;
+          const fullLayerName = `soms_dicle_gis_ws:${layerType}`;
+          
+          return {
+            gis_id: item.si || '',
+            layer: fullLayerName,
+            properties: item
+          };
+        });
       }
       
       return {
         success: true,
-        data: transformedData
+        data: transformedNodes,
+        edges: transformedEdges
       };
     } catch (error) {
       console.error('Error fetching upstream data:', error);
       return {
         success: false,
         data: [],
+        edges: [],
         message: error instanceof Error ? error.message : 'Failed to fetch upstream data'
       };
     }
@@ -96,17 +113,17 @@ export const topologyService = {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
       
-      const data = await response.json();
+      const data: RawTopologyResponse = await response.json();
       
       console.log('Downstream API Response:', data);
       
-      // Transform the response based on actual API structure
-      // The API returns si for gis_id and st (number) for layer type
-      let transformedData: TopologyItem[] = [];
+      // Transform the response based on new API structure with nodes and edges
+      let transformedNodes: TopologyItem[] = [];
+      let transformedEdges: TopologyItem[] = [];
       
-      if (Array.isArray(data)) {
-        transformedData = data.map(item => {
-          // Get the layer name from the numeric st value
+      // Transform nodes
+      if (data.nodes && Array.isArray(data.nodes)) {
+        transformedNodes = data.nodes.map(item => {
           const layerType = LAYER_TYPE_MAP[item.st] || `unknown_type_${item.st}`;
           const fullLayerName = `soms_dicle_gis_ws:${layerType}`;
           
@@ -116,32 +133,33 @@ export const topologyService = {
             properties: item
           };
         });
-      } else if (data && typeof data === 'object') {
-        // If data is wrapped in an object, check for common property names
-        const items = data.data || data.items || data.results || data.features || [];
-        if (Array.isArray(items)) {
-          transformedData = items.map(item => {
-            const layerType = LAYER_TYPE_MAP[item.st] || `unknown_type_${item.st}`;
-            const fullLayerName = `soms_dicle_gis_ws:${layerType}`;
-            
-            return {
-              gis_id: item.si || '',
-              layer: fullLayerName,
-              properties: item
-            };
-          });
-        }
+      }
+      
+      // Transform edges
+      if (data.edges && Array.isArray(data.edges)) {
+        transformedEdges = data.edges.map(item => {
+          const layerType = LAYER_TYPE_MAP[item.st] || `unknown_type_${item.st}`;
+          const fullLayerName = `soms_dicle_gis_ws:${layerType}`;
+          
+          return {
+            gis_id: item.si || '',
+            layer: fullLayerName,
+            properties: item
+          };
+        });
       }
       
       return {
         success: true,
-        data: transformedData
+        data: transformedNodes,
+        edges: transformedEdges
       };
     } catch (error) {
       console.error('Error fetching downstream data:', error);
       return {
         success: false,
         data: [],
+        edges: [],
         message: error instanceof Error ? error.message : 'Failed to fetch downstream data'
       };
     }

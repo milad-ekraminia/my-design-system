@@ -18,6 +18,8 @@ const FeaturePopup: React.FC<FeaturePopupProps> = ({ position, properties, layer
     const [loading, setLoading] = useState<'upstream' | 'downstream' | null>(null);
     const [streamResults, setStreamResults] = useState<TopologyItem[] | null>(null);
     const [streamType, setStreamType] = useState<'upstream' | 'downstream' | null>(null);
+    const [appendMode, setAppendMode] = useState(false);
+    const [resultsHistory, setResultsHistory] = useState<Array<{items: TopologyItem[], type: 'upstream' | 'downstream'}>>([]);
 
     // Function to fetch geometries for stream results
     const fetchGeometries = async (items: TopologyItem[]): Promise<Array<{ geometry: any, layer: string }>> => {
@@ -70,19 +72,39 @@ const FeaturePopup: React.FC<FeaturePopupProps> = ({ position, properties, layer
         }
 
         setLoading('upstream');
-        setStreamResults(null);
+        if (!appendMode) {
+            setStreamResults(null);
+            setResultsHistory([]);
+        }
         
         const response = await topologyService.getUpstream(gisId);
         
         if (response.success && response.data.length > 0) {
-            setStreamResults(response.data);
-            setStreamType('upstream');
-            
-            // Fetch geometries and highlight them
-            if (onHighlight) {
-                const geometries = await fetchGeometries(response.data);
-                if (geometries.length > 0) {
-                    onHighlight(geometries);
+            if (appendMode && streamResults) {
+                // Append mode: add new results to existing ones
+                const combined = [...streamResults, ...response.data];
+                setStreamResults(combined);
+                setResultsHistory([...resultsHistory, { items: response.data, type: 'upstream' }]);
+                
+                // Fetch geometries and highlight them
+                if (onHighlight) {
+                    const geometries = await fetchGeometries(combined);
+                    if (geometries.length > 0) {
+                        onHighlight(geometries);
+                    }
+                }
+            } else {
+                // Replace mode: set new results
+                setStreamResults(response.data);
+                setStreamType('upstream');
+                setResultsHistory([{ items: response.data, type: 'upstream' }]);
+                
+                // Fetch geometries and highlight them
+                if (onHighlight) {
+                    const geometries = await fetchGeometries(response.data);
+                    if (geometries.length > 0) {
+                        onHighlight(geometries);
+                    }
                 }
             }
         } else {
@@ -100,19 +122,39 @@ const FeaturePopup: React.FC<FeaturePopupProps> = ({ position, properties, layer
         }
 
         setLoading('downstream');
-        setStreamResults(null);
+        if (!appendMode) {
+            setStreamResults(null);
+            setResultsHistory([]);
+        }
         
         const response = await topologyService.getDownstream(gisId);
         
         if (response.success && response.data.length > 0) {
-            setStreamResults(response.data);
-            setStreamType('downstream');
-            
-            // Fetch geometries and highlight them
-            if (onHighlight) {
-                const geometries = await fetchGeometries(response.data);
-                if (geometries.length > 0) {
-                    onHighlight(geometries);
+            if (appendMode && streamResults) {
+                // Append mode: add new results to existing ones
+                const combined = [...streamResults, ...response.data];
+                setStreamResults(combined);
+                setResultsHistory([...resultsHistory, { items: response.data, type: 'downstream' }]);
+                
+                // Fetch geometries and highlight them
+                if (onHighlight) {
+                    const geometries = await fetchGeometries(combined);
+                    if (geometries.length > 0) {
+                        onHighlight(geometries);
+                    }
+                }
+            } else {
+                // Replace mode: set new results
+                setStreamResults(response.data);
+                setStreamType('downstream');
+                setResultsHistory([{ items: response.data, type: 'downstream' }]);
+                
+                // Fetch geometries and highlight them
+                if (onHighlight) {
+                    const geometries = await fetchGeometries(response.data);
+                    if (geometries.length > 0) {
+                        onHighlight(geometries);
+                    }
                 }
             }
         } else {
@@ -168,6 +210,64 @@ const FeaturePopup: React.FC<FeaturePopupProps> = ({ position, properties, layer
                                 </svg>
                             )}
                             Downstream
+                        </button>
+                        <button 
+                            className={`toggle-btn ${appendMode ? 'active' : ''}`}
+                            onClick={() => setAppendMode(!appendMode)}
+                            title={appendMode ? 'Append mode: ON' : 'Append mode: OFF'}
+                        >
+                            +
+                        </button>
+                        <button 
+                            className="remove-btn"
+                            onClick={() => {
+                                if (resultsHistory.length > 1) {
+                                    // Remove the last result
+                                    const newHistory = resultsHistory.slice(0, -1);
+                                    setResultsHistory(newHistory);
+                                    
+                                    // Recalculate all items from history
+                                    const allItems = newHistory.flatMap(h => h.items);
+                                    setStreamResults(allItems);
+                                    
+                                    // Update highlights
+                                    if (onHighlight && allItems.length > 0) {
+                                        fetchGeometries(allItems).then(geometries => {
+                                            if (geometries.length > 0) {
+                                                onHighlight(geometries);
+                                            }
+                                        });
+                                    } else if (onHighlight) {
+                                        onHighlight(null);
+                                    }
+                                } else {
+                                    // Clear all if only one result
+                                    setStreamResults(null);
+                                    setResultsHistory([]);
+                                    if (onHighlight) {
+                                        onHighlight(null);
+                                    }
+                                }
+                            }}
+                            disabled={!streamResults || streamResults.length === 0}
+                            title="Remove last result"
+                        >
+                            -
+                        </button>
+                        <button 
+                            className="clear-btn"
+                            onClick={() => {
+                                setStreamResults(null);
+                                setResultsHistory([]);
+                                setStreamType(null);
+                                if (onHighlight) {
+                                    onHighlight(null);
+                                }
+                            }}
+                            disabled={!streamResults || streamResults.length === 0}
+                            title="Clear all results"
+                        >
+                            x
                         </button>
                     </div>
                     

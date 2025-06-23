@@ -118,6 +118,51 @@
         }
       }
 
+      &.toggle-btn {
+        flex: 0 0 auto;
+        min-width: 40px;
+        width: 40px;
+        padding: 10px 0;
+        background: #e0e0e0;
+        color: #495057;
+        font-weight: 700;
+        font-size: 18px;
+
+        &:hover:not(:disabled) {
+          background: #d0d0d0;
+        }
+
+        &.active {
+          background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+          color: white;
+
+          &:hover:not(:disabled) {
+            background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+          }
+        }
+      }
+
+      &.remove-btn,
+      &.clear-btn {
+        flex: 0 0 auto;
+        min-width: 40px;
+        width: 40px;
+        padding: 10px 0;
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+        color: white;
+        font-weight: 700;
+        font-size: 16px;
+
+        &:hover:not(:disabled) {
+          background: linear-gradient(135deg, #ff5252 0%, #ff1744 100%);
+        }
+
+        &:disabled {
+          background: #e0e0e0;
+          color: #aaa;
+        }
+      }
+
       .spinner {
         display: inline-block;
         width: 16px;

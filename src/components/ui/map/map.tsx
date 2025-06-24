@@ -10,6 +10,7 @@ import "./SearchBox.scss";
 import { VectorTileLayer } from "./VectorTileLayer";
 import { GeoJSON } from "react-leaflet";
 import L from "leaflet";
+import { RefreshToggle } from "./RefreshToggle";
 
 const WMS_BASE_URL = import.meta.env.VITE_GEOSERVER_WMS_BASE_URL;
 const VECTOR_TILES_BASE_URL = WMS_BASE_URL.replace("/wms", "/gwc/service/tms/1.0.0");
@@ -68,6 +69,8 @@ export const OutageMap: React.FC = () => {
         borderRadius: "4px",
       }}
     >
+      <RefreshToggle />
+
       <SearchBox
           onHighlight={(feature) => {
               setHighlightedFeature(feature);

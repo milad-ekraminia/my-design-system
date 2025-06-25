@@ -1,7 +1,7 @@
 import React from "react";
 import "./textarea.scss";
 
-interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+interface InputProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
   error?: string;
   placeholder?: string;
@@ -17,39 +17,42 @@ export const TextArea: React.FC<InputProps> = ({
   placeholder,
   rows = 6,
   placeholderItems = [],
-  placeholderItemsHandler = (item: string) => {},
-  textAreaHandler = (e: React.ChangeEvent<HTMLTextAreaElement>) => {},
+  placeholderItemsHandler = () => {},
+  textAreaHandler,
   value,
+  onChange,
   ...props
 }) => {
+  const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    if (onChange) onChange(e); // RHF or parent form control
+    if (textAreaHandler) textAreaHandler(e); // Optional custom logic
+  };
+
   return (
     <div className="textarea-container">
       {label && <label htmlFor={props.id ?? props.name}>{label}</label>}
       <textarea
+        {...props}
         value={value}
-        {...(props as React.TextareaHTMLAttributes<HTMLTextAreaElement>)}
         placeholder={placeholder}
         rows={rows}
-        className={`textarea ${error ? "textarea-error" : ""} `}
-        onChange={(e) => {
-          textAreaHandler(e);
-        }}
+        className={`textarea ${error ? "textarea-error" : ""}`}
+        onChange={handleChange}
       />
-      {placeholderItems?.length > 0 ? (
+      {placeholderItems.length > 0 && (
         <div className="placeholder-items">
           {placeholderItems.map((item, index) => (
             <button
+              type="button"
               className="placeholder-item"
               key={index}
-              onClick={() => {
-                placeholderItemsHandler(item);
-              }}
+              onClick={() => placeholderItemsHandler(item)}
             >
               {item}
             </button>
           ))}
         </div>
-      ) : null}
+      )}
       {error && <span className="input-error-message">{error}</span>}
     </div>
   );

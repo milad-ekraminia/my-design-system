@@ -10,6 +10,7 @@ interface OutageTableHeaderProps {
   setSelectedColumnKeys: React.Dispatch<React.SetStateAction<string[]>>;
   columnOrder: string[];
   setColumnOrder: React.Dispatch<React.SetStateAction<string[]>>;
+  outageData:any;
 }
 const OutageTableHeader = ({
   selectedRows,
@@ -17,15 +18,16 @@ const OutageTableHeader = ({
   selectedColumnKeys,
   columnOrder,
   setColumnOrder,
+  outageData,
 }: OutageTableHeaderProps) => {
   return (
     <div className="table-wrapper__header">
       <span className="table-wrapper__header-title">Kesintiler Listesi</span>
 
       <div className="table-wrapper__header-actions">
-        <OutageOperations selectedRows={selectedRows} />
+        <OutageOperations selectedRows={selectedRows} outageData={outageData} />
         <Button onClick={() => {}} leftIcon={<DownloadSvg />}>
-          <span >Dışa Aktar</span>
+          <span>Dışa Aktar</span>
         </Button>
         <DropdownWrapper
           title="Listelenecek Sütunlar"

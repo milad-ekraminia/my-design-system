@@ -21,6 +21,7 @@ const DateInput = ({
   onlyYearPicker,
   range = false,
   calendarPosition,
+  error,
 }: {
   periodType?: string;
   dateFormat?: string;
@@ -38,6 +39,7 @@ const DateInput = ({
   range?: boolean;
   placeHolder?: string;
   calendarPosition?: string;
+  error?: string;
 }) => {
   const periodTypeDataValue = hasAllOption
     ? parseInt(periodType)
@@ -107,7 +109,7 @@ const DateInput = ({
         }
         render={(value, openCalendar) => {
           return (
-            <div className="custom-date-input">
+            <div className={`custom-date-input ${error ? "has-error" : ""}`}>
               <input
                 placeholder={placeHolder}
                 onClick={openCalendar}
@@ -118,6 +120,7 @@ const DateInput = ({
           );
         }}
       />
+      {error && <p className="date-input__error">{error}</p>}
     </div>
   );
 };

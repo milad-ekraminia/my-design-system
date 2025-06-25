@@ -28,6 +28,14 @@
     &-placeholder {
       @include text-style(text-placeholder, text-md, 400, text-md);
     }
+    &-error {
+      border-color: var(--border-error) !important;
+      background-color: var(--bg-error-light);
+    }
+  }
+  &__error-message {
+    @include text-style(text-error-primary-600, text-sm, 400, text-sm);
+
   }
 
   &__dropdown {

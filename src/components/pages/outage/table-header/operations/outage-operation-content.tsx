@@ -26,6 +26,7 @@ interface OperationsProps {
   >;
   isDrawerOpen: boolean;
   tableDrawer: boolean;
+  outageData: any;
 }
 const OutageOperationContent = ({
   selectedRows,
@@ -35,7 +36,12 @@ const OutageOperationContent = ({
   isDrawerOpen,
   setTableDrawer,
   tableDrawer,
+  outageData,
 }: OperationsProps) => {
+  const chosenData = outageData?.find(
+    (item: any) => selectedRows[0] == item.outageID
+  );
+
   return (
     <div className="menu-container">
       <AssignToInterruption
@@ -70,7 +76,10 @@ const OutageOperationContent = ({
       />
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
+          [
+            selectedRows?.length != 1 || chosenData?.status !== "Open",
+            "disabled",
+          ],
         ])}
         disabled={selectedRows?.length != 1}
         onClick={() => {
@@ -78,7 +87,14 @@ const OutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          {selectedRows?.length != 1 ? (
+            <span>
+              İlgili aksiyon sadece tek bir kesinti için yapılabilir.{" "}
+            </span>
+          ) : null}
+          {selectedRows?.length == 1 && chosenData?.status !== "Open" ? (
+            <span>Sadece açık olan kesintiler enerjilendirilebilir.</span>
+          ) : null}
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">

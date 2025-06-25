@@ -54,7 +54,7 @@ importers:
         specifier: ^19.1.0
         version: 19.1.0(react@19.1.0)
       react-hook-form:
-        specifier: ^7.56.1
+        specifier: ^7.56.3
         version: 7.56.3(react@19.1.0)
       react-i18next:
         specifier: ^15.5.1

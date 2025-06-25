@@ -19,6 +19,7 @@ interface DropDownProps {
   openDirection?: "up" | "down";
   selected?: number | string;
   dummySet?: (e: number | string | undefined) => void;
+  error?: string;
 }
 
 const SelectInput = ({
@@ -30,6 +31,7 @@ const SelectInput = ({
   openDirection = "down",
   selected = undefined,
   dummySet,
+  error,
 }: DropDownProps) => {
   const selectRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -48,7 +50,7 @@ const SelectInput = ({
   const handleSelectOption = (option: DropDownOptionsType) => {
     setIsOpen(false);
     setSelectedOption(option.value || option?.id);
-  
+
     if (dummySet) dummySet(option.value);
     setValue(option.value || option?.id);
   };
@@ -77,8 +79,10 @@ const SelectInput = ({
         id="dropdown"
         className={getClassNames("select-input__select", [
           [!selectedOption, "placeholder"],
+          [!!error, "error"],
         ])}
         onClick={handleOpenDropdown}
+        type="button"
       >
         {selectedOption
           ? options?.find((option) => option.value === selectedOption)
@@ -111,6 +115,7 @@ const SelectInput = ({
           ))}
         </ul>
       )}
+      {error && <span className="select-input__error-message">{error}</span>}
     </div>
   );
 };

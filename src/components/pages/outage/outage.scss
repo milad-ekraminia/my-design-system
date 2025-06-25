@@ -322,6 +322,11 @@
   @include flex-center(flex-start, flex-start);
   flex-direction: column;
   gap: var(--spacing-xl);
+  .date-input{
+    width: 100%;
+    gap: var(--spacing-md);
+  
+  }
 }
 .redirect-outage {
   @include flex-center(flex-start, flex-start);

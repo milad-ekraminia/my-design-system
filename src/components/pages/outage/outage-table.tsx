@@ -43,7 +43,12 @@ const OutageTable = () => {
 
   const handleRowClick = (rowData: any) => {
     dispatch(
-      openDrawer({ title: "TBC524", type: "outage", id: rowData?.outageID, rowData })
+      openDrawer({
+        title: "TBC524",
+        type: "outage",
+        id: rowData?.outageID,
+        rowData,
+      })
     );
   };
   const outageColumns = outageColumnsConfig(handleRowClick);
@@ -57,8 +62,8 @@ const OutageTable = () => {
   );
 
   const effectiveColumns = columnOrder
-    .filter((accessorKey:any) => selectedColumnKeys.includes(accessorKey))
-    .map((accessorKey:any) =>
+    .filter((accessorKey: any) => selectedColumnKeys.includes(accessorKey))
+    .map((accessorKey: any) =>
       outageColumns?.find((col) => col.accessorKey === accessorKey)
     )
     .filter(Boolean) as typeof outageColumns;
@@ -105,7 +110,7 @@ const OutageTable = () => {
   };
 
   const selectAllRows = () => {
-    setSelectedRows(data?.items?.map((row:any) => row.outageID));
+    setSelectedRows(data?.items?.map((row: any) => row.outageID));
   };
 
   const deselectAllRows = () => {
@@ -153,6 +158,7 @@ const OutageTable = () => {
               selectedColumnKeys={selectedColumnKeys}
               columnOrder={columnOrder}
               setColumnOrder={setColumnOrder}
+              outageData={data?.data?.items ?? []}
             />
           }
           selectRowsHandler={selectRowsHandler}
@@ -189,6 +195,7 @@ const OutageTable = () => {
               setDrawerValues={setDrawerValues}
               setIsDrawerOpen={setIsDrawerOpen}
               isDrawerOpen={isDrawerOpen}
+              outageData={data?.data?.items ?? []}
             />
           </div>
         )}
@@ -210,6 +217,7 @@ const OutageTable = () => {
         modalSizeHanlder={modalSizeHanlder}
         closeDrawer={closeDrawer}
         cancelationStep={cancelationStep}
+        outageData={data?.data?.items ?? []}
       />
     </>
   );

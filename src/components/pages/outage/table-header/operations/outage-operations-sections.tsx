@@ -12,7 +12,7 @@ import { DrawerTable } from "./drawer-table";
 import EnergyDrawer from "./energy-drawer";
 import RedirectOutage from "./redirect-outage";
 import { DetailDrawerWrapper } from "./details/details-drawer-wrapper";
-
+import { DrawerForms as NotificationForm } from "@/components/pages/notification/table-header/operations/drawer-forms";
 interface OperationsSectionProps {
   selectedRows: number[];
   isModalOpen: boolean;
@@ -32,7 +32,6 @@ interface OperationsSectionProps {
   };
   modalSize: "lg" | "full";
   cancelationStep: number;
-
   setIsDrawerOpen: (value: boolean) => void;
   setTableDrawer: (value: boolean) => void;
   handleCloseModal: () => void;
@@ -46,6 +45,7 @@ interface OperationsSectionProps {
   handleCancel: () => void;
   modalSizeHanlder: () => void;
   closeDrawer: () => void;
+  outageData: any;
 }
 const OutageOperationSections = ({
   selectedRows,
@@ -64,12 +64,14 @@ const OutageOperationSections = ({
   setTableDrawer,
   modalSizeHanlder,
   closeDrawer,
+  outageData,
 }: OperationsSectionProps) => {
   const [formValues, setFormValues] = useState({
     reason: -1,
     description: "",
   });
   const [chosenRows, setChosenRows] = useState<number[]>([]);
+  console.log("🚀 ~ chosenRows:", drawerValues);
 
   return (
     <>
@@ -98,7 +100,15 @@ const OutageOperationSections = ({
           setChosenRows={setChosenRows}
         />
       </NotificationModal>
-
+      {drawerValues?.formType == "plansız" ? (
+        <NotificationForm
+          drawerValues={drawerValues}
+          onClose={() => {
+            setIsDrawerOpen(false);
+          }}
+          isOpen={isDrawerOpen}
+        />
+      ) : null}
       <DrawerTable
         title="Kesintiye Ata"
         onClose={() => {
@@ -108,32 +118,43 @@ const OutageOperationSections = ({
         data={outageOperationData}
         columns={outageOperationColumns}
       />
-      <Drawer
-        isOpen={isDrawerOpen}
-        onClose={() => {
-          setIsDrawerOpen(false);
-        }}
-        title={drawerValues?.title}
-        hasFooter={true}
-        size={"md"}
-        closeBtnText={
-          drawerValues?.type == "energy" ||
-          drawerValues?.type == "redirect-outage"
-            ? "Vazgeç "
-            : undefined
-        }
-        submitBtnText={
-          drawerValues?.type == "energy" ? "Enerji Ver" : undefined
-        }
-      >
-        {drawerValues?.type == "energy" ? <EnergyDrawer /> : null}
-        {drawerValues?.type == "redirect-outage" ? <RedirectOutage /> : null}
-        {drawerValues?.type != "data" &&
-        drawerValues?.type != "energy" &&
-        drawerValues?.type != "redirect-outage" ? (
-          <DrawerForms drawerValues={drawerValues} />
-        ) : null}
-      </Drawer>
+      {drawerValues?.type == "energy" ? (
+        <EnergyDrawer
+          isDrawerOpen={isDrawerOpen}
+          setIsDrawerOpen={setIsDrawerOpen}
+          drawerValues={drawerValues}
+          selectedRows={selectedRows}
+          outageData={outageData}
+        />
+      ) : null}
+      {drawerValues?.formType !== "plansız" &&
+      drawerValues?.type !== "energy" ? (
+        <Drawer
+          isOpen={isDrawerOpen}
+          onClose={() => {
+            setIsDrawerOpen(false);
+          }}
+          title={drawerValues?.title}
+          hasFooter={true}
+          size={"md"}
+          closeBtnText={
+            drawerValues?.type == "energy" ||
+            drawerValues?.type == "redirect-outage"
+              ? "Vazgeç "
+              : undefined
+          }
+          submitBtnText={
+            drawerValues?.type == "energy" ? "Enerji Ver" : undefined
+          }
+        >
+          {drawerValues?.type == "redirect-outage" ? <RedirectOutage /> : null}
+          {drawerValues?.type != "data" &&
+          drawerValues?.type != "energy" &&
+          drawerValues?.type != "redirect-outage" ? (
+            <DrawerForms drawerValues={drawerValues} />
+          ) : null}
+        </Drawer>
+      ) : null}
       {drawerValues?.type == "data" ? (
         <DetailDrawerWrapper
           selectedRows={selectedRows}

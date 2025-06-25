@@ -30,4 +30,11 @@
       top: 9px;
     }
   }
+  &__error {
+    @include text-style(text-error-primary-600, text-sm, 400, text-sm);
+  }
+}
+.custom-date-input.has-error input {
+  border-color: var(--border-error) !important;
+  background-color: var(--bg-error-light);
 }

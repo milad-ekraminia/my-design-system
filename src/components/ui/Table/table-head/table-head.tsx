@@ -25,8 +25,9 @@ const TableHeaderMemo = ({
   const thRef = useRef<HTMLTableCellElement>(null);
 
   const checkCategoryStatus = () => {
-    const total = data.length;
-    const activeCount = selectedRows?.length;
+    const total = data?.length ?? 0;
+    const activeCount = selectedRows?.length ?? 0;
+    if (total === 0) return "deactive";
 
     if (activeCount === total) return "active";
     if (activeCount === 0) return "deactive";

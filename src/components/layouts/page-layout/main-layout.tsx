@@ -49,19 +49,19 @@ const MainLayout = ({
           <Footer />
         </div>
       </div>
-      <Drawer
-        isOpen={isOpen}
-        onClose={() => dispatch(closeDrawer())}
-        title={drawerTitle}
-        size={"lg"}
-        hasFooter={false}
-      >
-        {type !== "outage" ? (
+      {type !== "outage" ? (
+        <Drawer
+          isOpen={isOpen}
+          onClose={() => dispatch(closeDrawer())}
+          title={drawerTitle}
+          size={"lg"}
+          hasFooter={false}
+        >
           <div className="outage-details-drawer">
             <Details />
           </div>
-        ) : null}
-      </Drawer>
+        </Drawer>
+      ) : null}
       {type == "outage" ? (
         <DetailDrawerWrapper
           selectedRows={[id as number]}

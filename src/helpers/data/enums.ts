@@ -35,11 +35,6 @@ export const OutageTypesEnum = [
 ];
 export const SubjectTypes = [
   {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
-  {
     id: 1,
     eng: "Subscriber Cable Fault",
     tr: "Abone Kablo Arızası",
@@ -216,11 +211,6 @@ export const PriorityTypes = [
 
 export const PlannedStatusTypes = [
   {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
-  {
     id: 1,
     eng: "Pending Approval",
     tr: "Onay Bekliyor",
@@ -248,11 +238,6 @@ export const PlannedStatusTypes = [
 ];
 
 export const PlannedReasonTypes = [
-  {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
   {
     id: 1,
     eng: "First And Second Level Maintenance",
@@ -297,11 +282,6 @@ export const PlannedReasonTypes = [
 
 export const WorkForceStatusTypes = [
   {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
-  {
     id: 1,
     eng: "Work Order Opened",
     tr: "İş Emri Açıldı",
@@ -335,11 +315,6 @@ export const WorkForceStatusTypes = [
 
 export const MessageChannelTypes = [
   {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
-  {
     id: 1,
     eng: "SMS",
     tr: "SMS",
@@ -356,12 +331,7 @@ export const MessageChannelTypes = [
   },
 ];
 
-export const OutageCauseTypes = [
-  {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
+export const outageCauseTypes = [
   {
     id: 1,
     eng: "Network Operator",
@@ -384,12 +354,7 @@ export const OutageCauseTypes = [
   },
 ];
 
-export const OutageReasonTypes = [
-  {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
+export const outageReasonTypes = [
   {
     id: 1,
     eng: "Disconnect Mechanism Adjustment",
@@ -844,11 +809,6 @@ export const OutageReasonTypes = [
 
 export const MessageCategorieses = [
   {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
-  {
     id: 1,
     eng: "Planned Planned",
     tr: "Planlı Planlandı",
@@ -892,11 +852,6 @@ export const MessageCategorieses = [
 
 export const TriggerTypes = [
   {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
-  {
     id: 1,
     eng: "Automatic",
     tr: "Otomatik",
@@ -909,11 +864,6 @@ export const TriggerTypes = [
 ];
 
 export const OutageStatusTypesEnum = [
-  {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
   {
     id: 1,
     eng: "Open",
@@ -958,11 +908,6 @@ export const OutageStatusTypesEnum = [
 
 export const OutageEndTypes = [
   {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
-  {
     id: 1,
     eng: "Notification",
     tr: "Bildirim",
@@ -985,11 +930,6 @@ export const OutageEndTypes = [
 ];
 
 export const SourceSystemsEnum = [
-  {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
   {
     id: 1,
     eng: "SCADA",
@@ -1029,11 +969,6 @@ export const SourceSystemsEnum = [
 
 export const SourceSystemDeviceTypesEnum = [
   {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
-  {
     id: 1,
     eng: "Customer OSOS",
     tr: "Müşteri OSOS",
@@ -1056,11 +991,6 @@ export const SourceSystemDeviceTypesEnum = [
 ];
 export const OsosDeviceType = [
   {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
-  {
     id: 0,
     eng: "Other",
     tr: "Diğer",
@@ -1072,11 +1002,6 @@ export const OsosDeviceType = [
   },
 ];
 export const NotificationTypesEnum = [
-  {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
   {
     id: 1,
     eng: "Notification",
@@ -1110,11 +1035,6 @@ export const NotificationTypesEnum = [
 ];
 
 export const NotificationStatus = [
-  {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
   {
     id: 0,
     eng: "Unknown",
@@ -1159,11 +1079,6 @@ export const NotificationStatus = [
 
 export const OutageActivityTypes = [
   {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
-  {
     id: 1,
     eng: "Waiting Approvement",
     tr: "Onay Bekleniyor",
@@ -1192,11 +1107,6 @@ export const OutageActivityTypes = [
 
 export const SourceSystemCategoriesEnum = [
   {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
-  {
     id: 1,
     eng: "SCADA Systems",
     tr: "SCADA Sistemleri",
@@ -1220,11 +1130,6 @@ export const SourceSystemCategoriesEnum = [
 
 export const CheckEnergyStateReason = [
   {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
-  {
     id: 1,
     eng: "Periodic Control",
     tr: "Periyodik Kontrol",
@@ -1247,11 +1152,6 @@ export const CheckEnergyStateReason = [
 ];
 export const EnergyStates = [
   {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
-  {
     id: -1,
     eng: "Not Controlled Yet",
     tr: "Kontrol Edilmedi",
@@ -1270,11 +1170,6 @@ export const EnergyStates = [
 
 export const FeedingTypesEnum = [
   {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
-  {
     id: 1,
     eng: "OG",
     tr: "Orta Gerilim",
@@ -1286,11 +1181,6 @@ export const FeedingTypesEnum = [
   },
 ];
 export const OmpStatus = [
-  {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
   {
     id: 1,
     eng: "Active",
@@ -1304,11 +1194,6 @@ export const OmpStatus = [
 ];
 export const MonitoringSystemStatus = [
   {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
-  {
     id: 1,
     eng: "Active",
     tr: "Aktif",
@@ -1320,11 +1205,6 @@ export const MonitoringSystemStatus = [
   },
 ];
 export const ModemDataType = [
-  {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
   {
     id: 0,
     eng: "Supply",
@@ -1353,11 +1233,6 @@ export const ModemDataType = [
 ];
 export const TreeRequestReason = [
   {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
-  {
     id: 0,
     eng: "Simulation",
     tr: "Simülasyon",
@@ -1374,11 +1249,6 @@ export const TreeRequestReason = [
   },
 ];
 export const ModemEnergyCheckReq = [
-  {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
   {
     id: 0,
     eng: "Has No Energy",
@@ -1401,11 +1271,6 @@ export const ModemEnergyCheckReq = [
   },
 ];
 export const StationTypeEnum = [
-  {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
   {
     id: 1,
     eng: "Downstream Distribution Center",
@@ -1438,11 +1303,6 @@ export const StationTypeEnum = [
   },
 ];
 export const OmpValidity = [
-  {
-    id: "ıd",
-    eng: "eng",
-    tr: "tr",
-  },
   {
     id: 1,
     eng: "Valid",

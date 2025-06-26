@@ -10,6 +10,7 @@ import DateInput from "@/components/ui/input/date-input/date-input";
 import { useEnergizeInterruption } from "@/hooks/outage/use-energize-interruption";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
+import { outageCauseTypes, outageReasonTypes } from "@/helpers/data/enums";
 
 const schema = yup.object().shape({
   outageReason: yup.string().required("Kesinti sebebi zorunludur."),
@@ -67,7 +68,7 @@ const EnergyDrawer = ({
           queryClient.invalidateQueries({ queryKey: ["outages"] });
           showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
           reset();
-        setIsDrawerOpen(false);
+          setIsDrawerOpen(false);
         },
         onError: () => {
           showToast("İşlem Başarısız", "error");
@@ -117,7 +118,11 @@ const EnergyDrawer = ({
             <SelectInput
               placeholder="Kesinti sebebi seçiniz"
               label="Kesinti Sebebi"
-              options={energySelectOptions?.reason}
+              options={outageReasonTypes?.map((item) => ({
+                id: item.id,
+                value: item.tr,
+                displayName: item.tr,
+              }))}
               setValue={field.onChange}
               selected={field.value}
               error={errors.outageReason?.message}
@@ -132,7 +137,11 @@ const EnergyDrawer = ({
             <SelectInput
               placeholder="Kesinti kaynağı seçiniz"
               label="Kesinti Kaynağı"
-              options={energySelectOptions?.source}
+              options={outageCauseTypes?.map((item) => ({
+                id: item.id,
+                value: item.tr,
+                displayName: item.tr,
+              }))}
               setValue={field.onChange}
               selected={field.value}
               error={errors.outageCause?.message}

@@ -93,7 +93,7 @@ export const useOutageDetailListDocuments = ({
   pageSize?: number;
 }) => {
   return useQuery({
-    queryKey: ["GetMonitoringSystemList", outageId],
+    queryKey: ["CheckOutageDocumentList", outageId],
 
     queryFn: () =>
       fetchOutageDetailListDocuments({

@@ -970,27 +970,27 @@ export const getOutageDetailsColumns = ({
 }) => [
   {
     header: "Doküman Id",
-    accessorKey: "documentId",
+    accessorKey: "id",
     flex: "unset",
     size: 200,
-    cell: ({ getValue }) => (
+    cell: ({ getValue }: any) => (
       <div className="outage-document-cell">
         <PdfFileSvg />
         <span>{getValue()}</span>
       </div>
     ),
   },
-  { header: "Doküman Adı", accessorKey: "documentName", flex: "unset" },
-  { header: "Doküman Tipi", accessorKey: "documentType", flex: "unset" },
+  { header: "Doküman Adı", accessorKey: "fileName", flex: "unset" },
+  { header: "Doküman Tipi", accessorKey: "documentTypeId", flex: "unset" },
   { header: "Doküman Boyutu", accessorKey: "documentSize", flex: "unset" },
-  { header: "Oluşturulma Tarihi", accessorKey: "createDate", flex: "unset" },
-  { header: "Dokümanı Oluşturan", accessorKey: "creator", flex: "unset" },
+  { header: "Oluşturulma Tarihi", accessorKey: "creationTime", flex: "unset" },
+  { header: "Dokümanı Oluşturan", accessorKey: "userId", flex: "unset" },
   {
     header: "İşlemler",
     accessorKey: "actions",
     flex: "unset",
     size: 150,
-    cell: ({ row }) => (
+    cell: ({ row }: any) => (
       <div className="outage-document-column-action">
         <button className="submit" onClick={() => onDelete(row.original.id)}>
           Sil

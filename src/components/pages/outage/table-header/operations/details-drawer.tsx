@@ -9,7 +9,6 @@ import { closeDrawer, openDrawer } from "@/store/app/drawer-slice";
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import DataDetails from "./details/data-details";
-import DetailsUploadTableHeader from "./details/details-upload-table-header";
 import { DetailInterruptions } from "./details/detail-interruptions";
 import { DetailNotifications } from "./details/detail-notifications";
 import { DetailDevices } from "./details/detail-devices";
@@ -30,7 +29,6 @@ const DetailsDrawer = ({
   const [activeTab, setActiveTab] = useState("data");
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [activeTableData, setActiveTableData] = useState<any>([]);
-  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const dispatch = useDispatch();
 
   const handleRowClick = (rowData: any, type: string) => {
@@ -68,14 +66,7 @@ const DetailsDrawer = ({
   const deselectAllRows = () => {
     setSelectedRows([]);
   };
-  const handleDelete = (id: number) => {
-    console.log("🚀 ~ handleDelete ~ id:", id);
-    setIsDeleteModalOpen(true);
-  };
 
-  const handleDownload = (id: number) => {
-    console.log("Downloading document with ID:", id);
-  };
 
   const tabContent: Record<string, { data: any[]; column: any[] }> = {
     levels: {
@@ -117,12 +108,10 @@ const DetailsDrawer = ({
       ) : null}
       {activeTab == "documents" ? (
         <DetailListDocuments
-          setIsDeleteModalOpen={setIsDeleteModalOpen}
-          isDeleteModalOpen={isDeleteModalOpen}
+
           chosenRows={chosenRows[0]}
           selectedRows={selectedRows}
-          handleDelete={handleDelete}
-          handleDownload={handleDownload}
+
         />
       ) : null}
       {activeTab !== "interruptions" &&
@@ -139,15 +128,7 @@ const DetailsDrawer = ({
           selectRowsHandler={selectRowsHandler}
           hasCheckbox
           selectedRows={selectedRows}
-          headerChildren={
-            activeTab === "documents" ? (
-              <DetailsUploadTableHeader
-                selectedRows={selectedRows}
-                setIsDeleteModalOpen={setIsDeleteModalOpen}
-                isDeleteModalOpen={isDeleteModalOpen}
-              />
-            ) : undefined
-          }
+         
         />
       ) : null}
     </div>

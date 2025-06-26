@@ -14,13 +14,14 @@ export const DetailDrawerWrapper = ({
   const { data, isLoading, isPending } = useOutageDetailWithOutage({
     outageId: selectedRows[0],
   });
+  console.log("🚀 ~ daewrgfvergta:", data);
   return (
     <Drawer
       isOpen={isDrawerOpen}
       onClose={() => {
         closeDrawer();
       }}
-      title={data?.stationName ?? "yükleniyor..."}
+      title={isLoading ? "yükleniyor..." : data?.stationName ?? "---"}
       hasFooter={false}
       size={"lg"}
       closeBtnText={undefined}

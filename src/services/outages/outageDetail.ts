@@ -1,4 +1,4 @@
-import { getData } from "@/lib/api-method/api-method-functions";
+import { getData, getFormDataPost } from "@/lib/api-method/api-method-functions";
 
 export async function fetchOutageDetailWithOutage({
   outageId,
@@ -19,13 +19,28 @@ export async function fetchOutageDetailCombinedDeductions({
   page: number;
   pageSize: number;
 }) {
-  return await getData({
-    endPoint: `merged-outages-from-outage`,
-    type: "get",
-    dataParams: {
-      SkipCount: page,
-      MaxResultCount: pageSize,
-      OutageId: outageId,
+  return await getFormDataPost({
+    endPoint: `check-merged-outages-from-outage`,
+    type: "post",
+    // dataParams: {
+    //   SkipCount: page,
+    //   MaxResultCount: pageSize,
+    //   OutageId: outageId,
+    // },
+    formData: {
+      filtersAndSorting: {
+        filters: [
+          {
+            key: "",
+            value: "",
+            filterType: "",
+          },
+        ],
+        pageNumber: page,
+        pageSize: pageSize,
+        sorting: "",
+        OutageId: outageId,
+      },
     },
   });
 }
@@ -38,13 +53,28 @@ export async function fetchOutageDetailNotifications({
   page: number;
   pageSize: number;
 }) {
-  return await getData({
-    endPoint: `notifications-for-an-outage`,
-    type: "get",
-    dataParams: {
-      SkipCount: page,
-      MaxResultCount: pageSize,
-      OutageId: outageId,
+  return await getFormDataPost({
+    endPoint: `check-notifications-for-an-outage`,
+    type: "post",
+    // dataParams: {
+    //   SkipCount: page,
+    //   MaxResultCount: pageSize,
+    //   OutageId: outageId,
+    // },
+    formData: {
+      filtersAndSorting: {
+        filters: [
+          {
+            key: "",
+            value: "",
+            filterType: "",
+          },
+        ],
+        pageNumber: page,
+        pageSize: pageSize,
+        sorting: "",
+        OutageId: outageId,
+      },
     },
   });
 }
@@ -59,12 +89,28 @@ export async function fetchOutageDetailDevices({
   page: number;
   pageSize: number;
 }) {
-  return await getData({
-    endPoint: `monitoring-system-list`,
-    type: "get",
-    dataParams: {
-      SkipCount: page,
-      MaxResultCount: pageSize,
+  return await getFormDataPost({
+    endPoint: `check-monitoring-system-list`,
+    type: "post",
+    // dataParams: {
+    //   SkipCount: page,
+    //   MaxResultCount: pageSize,
+    //   OutageId: outageId,
+    //   OmpId,
+    // },
+    formData: {
+      filtersAndSorting: {
+        filters: [
+          {
+            key: "",
+            value: "",
+            filterType: "",
+          },
+        ],
+        pageNumber: page,
+        pageSize: pageSize,
+        sorting: "",
+      },
       OutageId: outageId,
       OmpId,
     },
@@ -72,20 +118,22 @@ export async function fetchOutageDetailDevices({
 }
 export async function fetchOutageDetailListDocuments({
   outageId,
-  page,
-  pageSize,
+
 }: {
   outageId: number;
-  page: number;
-  pageSize: number;
+
 }) {
-  return await getData({
+  return await getFormDataPost({
     endPoint: `check-outage-document-list/${outageId}`,
-    type: "get",
-    dataParams: {
-      SkipCount: page,
-      MaxResultCount: pageSize,
-      OutageId: outageId,
+    type: "post",
+    formData: {
+      filters: [
+        {
+          key: "",
+          value: "",
+          filterType: "",
+        },
+      ],
     },
   });
 }

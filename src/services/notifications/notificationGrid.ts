@@ -1,4 +1,4 @@
-import { getData } from "@/lib/api-method/api-method-functions";
+import {  getFormDataPost } from "@/lib/api-method/api-method-functions";
 
 export async function fetchNotificationGrid({
   page,
@@ -7,9 +7,22 @@ export async function fetchNotificationGrid({
   page: number;
   pageSize: number;
 }) {
-  return await getData({
-    endPoint: `notification-grid`,
-    type: "get",
-    dataParams: { SkipCount: page, MaxResultCount: pageSize },
+  return await getFormDataPost({
+    endPoint: `check-notification-grid`,
+    type: "post",
+    formData: {
+      filtersAndSorting: {
+        filters: [
+          {
+            key: "",
+            value: "",
+            filterType: "",
+          },
+        ],
+        pageNumber: page,
+        pageSize: pageSize,
+        sorting: "",
+      },
+    },
   });
 }

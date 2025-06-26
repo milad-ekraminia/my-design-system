@@ -1,14 +1,9 @@
 import Table from "@/components/ui/Table/table";
 import Tabs from "@/components/ui/tabs/tabs";
 import {
-  getOutageDetailsColumns,
   outageDetailsTabs,
-  outageDetailsUploadData,
   tabFiveColumn as tabFiveColumnConfig,
-  tabFiveData,
   tabSixColumn,
-  tabSixData,
-  tabTwoData,
 } from "@/helpers/data/outage";
 import { closeDrawer, openDrawer } from "@/store/app/drawer-slice";
 import { useEffect, useState } from "react";
@@ -34,7 +29,7 @@ const DetailsDrawer = ({
   console.log("🚀 ~ detailData:", chosenRows);
   const [activeTab, setActiveTab] = useState("data");
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
-  const [activeTableData, setActiveTableData] = useState(tabTwoData);
+  const [activeTableData, setActiveTableData] = useState<any>([]);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const dispatch = useDispatch();
 
@@ -68,7 +63,7 @@ const DetailsDrawer = ({
     }
   };
   const selectAllRows = () => {
-    setSelectedRows(activeTableData.map((row) => row.id));
+    setSelectedRows(activeTableData.map((row: any) => row.id));
   };
   const deselectAllRows = () => {
     setSelectedRows([]);
@@ -81,33 +76,15 @@ const DetailsDrawer = ({
   const handleDownload = (id: number) => {
     console.log("Downloading document with ID:", id);
   };
-  const columns = getOutageDetailsColumns({
-    onDelete: handleDelete,
-    onDownload: handleDownload,
-  });
+
   const tabContent: Record<string, { data: any[]; column: any[] }> = {
-    // interruptions: {
-    //   data: [...tabTwoData],
-    //   column: [...tabTwoColumn],
-    // },
-    // notifications: {
-    //   data: [...tabThreeData],
-    //   column: [...tabThreeColumn],
-    // },
-    // devices: {
-    //   data: [...tabFourData],
-    //   column: [...tabFourColumn],
-    // },
     levels: {
-      data: [...tabFiveData],
+      data: [],
       column: [...tabFiveColumn],
     },
-    documents: {
-      data: [...outageDetailsUploadData],
-      column: [...columns],
-    },
+
     logs: {
-      data: [...tabSixData],
+      data: [],
       column: [...tabSixColumn],
     },
   };
@@ -151,7 +128,8 @@ const DetailsDrawer = ({
       {activeTab !== "interruptions" &&
       activeTab !== "data" &&
       activeTab !== "devices" &&
-      activeTab !== "notifications" ? (
+      activeTab !== "notifications" &&
+      activeTab !== "documents" ? (
         <Table
           data={tabContent[activeTab]?.data ?? []}
           columns={tabContent[activeTab]?.column}

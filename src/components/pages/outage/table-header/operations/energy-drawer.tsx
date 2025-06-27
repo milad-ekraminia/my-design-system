@@ -3,21 +3,19 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 
 import SelectInput from "@/components/ui/input/select-input/select-input";
-import { energySelectOptions } from "@/helpers/data/outage";
 import Drawer from "@/components/ui/drawer/drawer";
-import { TextArea } from "@/components/ui/input/textarea/textarea";
 import DateInput from "@/components/ui/input/date-input/date-input";
 import { useEnergizeInterruption } from "@/hooks/outage/use-energize-interruption";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
 import { outageCauseTypes, outageReasonTypes } from "@/helpers/data/enums";
+import { OutageSourceTypes } from "@/definitions/enum";
 
 const schema = yup.object().shape({
   outageReason: yup.string().required("Kesinti sebebi zorunludur."),
   outageCause: yup.string().required("Kesinti kaynağı zorunludur."),
-  object: yup.string().required("Kesintinin nesne türü zorunludur."),
-  energizeTime: yup.date().required("Kesinti Bitiş Zamanı zorunludur."),
-  description: yup.string().required("Kesinti Nedeni zorunludur."),
+  outageSource: yup.string().required("Kesintinin nesne türü zorunludur."),
+  energizeTime: yup.string().required("Kesinti Bitiş Zamanı zorunludur."),
 });
 
 const EnergyDrawer = ({
@@ -59,8 +57,7 @@ const EnergyDrawer = ({
           energizeTime: data.energizeTime,
           outageReason: data.outageReason,
           outageCause: data.outageCause,
-          object: data.object,
-          description: data.description,
+          outageSource: data.outageSource,
         },
       },
       {
@@ -75,12 +72,18 @@ const EnergyDrawer = ({
         },
       }
     );
-    // handle drawer form submission
   };
 
   const allValues = watch();
   console.log("Form values:", allValues);
-
+  const outageSourceTypeOptions = Object.entries(OutageSourceTypes)
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  .filter(([key, value]) => typeof value === "number")
+  .map(([key, value]) => ({
+    id: value,
+    value: value,
+      displayName: key, // you could also make this human readable like "Dağıtım AG"
+    }));
   return (
     <Drawer
       isOpen={isDrawerOpen}
@@ -105,7 +108,14 @@ const EnergyDrawer = ({
               dateFormat="YYYY/MM/DD"
               hasTime={false}
               value={field.value}
-              onChange={field.onChange}
+              onChange={(val: any) => {
+                const formatted =
+                  typeof val?.format === "function"
+                    ? val.format("YYYY-MM-DD")
+                    : val;
+
+                field.onChange(formatted);
+              }}
               error={errors.energizeTime?.message}
             />
           )}
@@ -120,7 +130,7 @@ const EnergyDrawer = ({
               label="Kesinti Sebebi"
               options={outageReasonTypes?.map((item) => ({
                 id: item.id,
-                value: item.tr,
+                value: item.id,
                 displayName: item.tr,
               }))}
               setValue={field.onChange}
@@ -139,7 +149,7 @@ const EnergyDrawer = ({
               label="Kesinti Kaynağı"
               options={outageCauseTypes?.map((item) => ({
                 id: item.id,
-                value: item.tr,
+                value: item.id,
                 displayName: item.tr,
               }))}
               setValue={field.onChange}
@@ -151,28 +161,15 @@ const EnergyDrawer = ({
 
         <Controller
           control={control}
-          name="object"
+          name="outageSource"
           render={({ field }) => (
             <SelectInput
               placeholder="Kesinti nesne türü seçiniz"
               label="Kesintinin Nesne Türü"
-              options={energySelectOptions?.object}
+              options={outageSourceTypeOptions}
               setValue={field.onChange}
               selected={field.value}
-              error={errors.object?.message}
-            />
-          )}
-        />
-
-        <Controller
-          control={control}
-          name="description"
-          render={({ field }) => (
-            <TextArea
-              {...field}
-              label="Kesinti Nedeni"
-              placeholder="Metin giriniz"
-              error={errors.description?.message}
+              error={errors.outageSource?.message}
             />
           )}
         />

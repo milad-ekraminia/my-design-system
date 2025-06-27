@@ -41,6 +41,7 @@ const OutageOperationContent = ({
   const chosenData = outageData?.find(
     (item: any) => selectedRows[0] == item.outageID
   );
+  console.log("🚀 ~ chosenData:", chosenData)
 
   return (
     <div className="menu-container">

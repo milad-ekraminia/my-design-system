@@ -7,9 +7,10 @@ export async function postEnergizeInterruption({
   outageId: number;
   formData: any;
 }) {
+    console.log("🚀 ~ formData:", formData)
   return await getData({
     endPoint: `energize-the-interruption/${outageId}`,
     type: "post",
-    dataParams: { formData },
+    dataParams:  formData ,
   });
 }

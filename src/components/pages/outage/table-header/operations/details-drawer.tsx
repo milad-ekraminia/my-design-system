@@ -31,13 +31,11 @@ const DetailsDrawer = ({
   const [activeTableData, setActiveTableData] = useState<any>([]);
   const dispatch = useDispatch();
 
-  const handleRowClick = (id:any,rowData: any, type: string) => {
+  const handleRowClick = (id: any, rowData: any, type: string) => {
     console.log("🚀 ~ handleRowClick ~ rowData:", rowData, type);
     setActiveTab("data");
     dispatch(closeDrawer());
-    dispatch(
-      openDrawer({ title: "TBC524", type, id, rowData })
-    );
+    dispatch(openDrawer({ title: "TBC524", type, id, rowData }));
     onClose();
   };
   const tabFiveColumn = tabFiveColumnConfig(handleRowClick);
@@ -67,7 +65,6 @@ const DetailsDrawer = ({
   const deselectAllRows = () => {
     setSelectedRows([]);
   };
-
 
   const tabContent: Record<string, { data: any[]; column: any[] }> = {
     levels: {
@@ -109,10 +106,8 @@ const DetailsDrawer = ({
       ) : null}
       {activeTab == "documents" ? (
         <DetailListDocuments
-
           chosenRows={chosenRows[0]}
           selectedRows={selectedRows}
-
         />
       ) : null}
       {activeTab !== "interruptions" &&
@@ -129,7 +124,6 @@ const DetailsDrawer = ({
           selectRowsHandler={selectRowsHandler}
           hasCheckbox
           selectedRows={selectedRows}
-         
         />
       ) : null}
     </div>

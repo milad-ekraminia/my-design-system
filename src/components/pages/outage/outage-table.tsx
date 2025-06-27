@@ -10,9 +10,11 @@ import "./outage.scss";
 import OutageOperationContent from "./table-header/operations/outage-operation-content";
 import OutageOperationSections from "./table-header/operations/outage-operations-sections";
 import OutageTableHeader from "./table-header/outage-table-header";
+import { useTranslation } from "react-i18next";
 
 const OutageTable = () => {
   const dispatch = useDispatch();
+  const { t } = useTranslation();
   const {
     isModalOpen,
     treeChartModal,
@@ -51,7 +53,7 @@ const OutageTable = () => {
       })
     );
   };
-  const outageColumns = outageColumnsConfig(handleRowClick);
+  const outageColumns = outageColumnsConfig(handleRowClick, t);
   const { data, isLoading } = useOutages(page, pageSize);
   const [columnOrder, setColumnOrder] = useState<any>(
     outageColumns?.map((col) => col.accessorKey)

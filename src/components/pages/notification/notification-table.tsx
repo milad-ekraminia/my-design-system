@@ -10,9 +10,11 @@ import "./notification.scss";
 import NotificationTableHeader from "./table-header/notification-table-header";
 import NotificationOperationsContent from "./table-header/operations/notification-operations-content";
 import NotificationOperationsSections from "./table-header/operations/notification-operations-sections";
+import { useTranslation } from "react-i18next";
 
 const NotificationTable = () => {
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
+  const { t } = useTranslation();
 
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [contextMenu, setContextMenu] = useState<{
@@ -58,7 +60,7 @@ const NotificationTable = () => {
 
   const pageSize = 10;
   const { data, isLoading } = useNotifcation(page, pageSize);
-  const notificationColumns = notificationColumnsConfig(handleRowClick);
+  const notificationColumns = notificationColumnsConfig(handleRowClick, t);
   const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
     notificationColumns.map((col) => col.accessorKey)
   );

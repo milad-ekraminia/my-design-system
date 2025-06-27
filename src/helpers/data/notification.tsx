@@ -2,6 +2,12 @@ import DateInput from "@/components/ui/input/date-input/date-input";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { dateFormater } from "../format-data";
+import {
+  OutageStatusTypes,
+  PriorityTypes,
+  SourceSystems,
+  SubjectTypes,
+} from "@/definitions/enum";
 const defaultDropdownOptions = [
   {
     displayName: "İçerir",
@@ -25,7 +31,10 @@ const defaultDropdownOptions = [
   },
 ];
 
-export const notificationColumns = (handleRowClick: (rowData: number) => void) => [
+export const notificationColumns = (
+  handleRowClick: (rowData: number) => void,
+  t: any
+) => [
   // 2. Bildirim ID - Dropdown
   {
     header: "Bildirim ID",
@@ -78,6 +87,11 @@ export const notificationColumns = (handleRowClick: (rowData: number) => void) =
   {
     header: "Kaynak Kodu",
     accessorKey: "sourceName",
+    cell: ({ row }: any) => {
+      const raw = row.original; // your ISO date string
+
+      return <>{t(SourceSystems[raw?.sourceName] ?? "-") ?? "-"}</>;
+    },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
@@ -122,6 +136,11 @@ export const notificationColumns = (handleRowClick: (rowData: number) => void) =
   {
     header: "Bağlantı Durumu",
     accessorKey: "outageStatus",
+    cell: ({ row }: any) => {
+      const raw = row.original; // your ISO date string
+      // const value = t(NotificationStatus[raw?.outageStatus]); 
+      return <>{t(raw?.outageStatus ?? '-') ?? "-"}</>;
+    },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <DateInput
@@ -135,7 +154,7 @@ export const notificationColumns = (handleRowClick: (rowData: number) => void) =
   {
     header: "Oluşturulma Tarihi",
     accessorKey: "createdAt",
-    cell: (info) => {
+    cell: (info: any) => {
       const raw = info.getValue(); // your ISO date string
 
       // no value?
@@ -245,6 +264,11 @@ export const notificationColumns = (handleRowClick: (rowData: number) => void) =
   {
     header: "Bildirim Konu Kodu",
     accessorKey: "subjectCode",
+    cell: ({ row }: any) => {
+      const raw = row.original; // your ISO date string
+
+      return <>{t(SubjectTypes[raw?.subjectCode] ?? "-") ?? "-"}</>;
+    },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
@@ -259,6 +283,11 @@ export const notificationColumns = (handleRowClick: (rowData: number) => void) =
   {
     header: "Durum Kodu",
     accessorKey: "statusCode",
+    cell: ({ row }: any) => {
+      const raw = row.original; // your ISO date string
+
+      return <>{t(OutageStatusTypes[raw?.outageStatus] ?? "-") ?? "-"}</>;
+    },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
@@ -274,6 +303,11 @@ export const notificationColumns = (handleRowClick: (rowData: number) => void) =
   {
     header: "Öncelik",
     accessorKey: "priority",
+    cell: ({ row }: any) => {
+      const raw = row.original; // your ISO date string
+
+      return <>{t(PriorityTypes[raw?.priority] ?? "-") ?? "-"}</>;
+    },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
         <SelectInput
@@ -288,7 +322,7 @@ export const notificationColumns = (handleRowClick: (rowData: number) => void) =
   {
     header: "Kayıt Tarihi",
     accessorKey: "recordedAt",
-    cell: (info) => {
+    cell: (info:any) => {
       const raw = info.getValue(); // your ISO date string
 
       // no value?

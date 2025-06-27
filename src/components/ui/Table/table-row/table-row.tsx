@@ -42,7 +42,6 @@ const TableRowMemo = <T,>({
 }: ITableRowProps<T>) => {
   const isExpanded = row.getIsExpanded();
   const rowRef = useRef<HTMLTableRowElement>(null);
-
   useEffect(() => {
     if (rowRef.current) {
       rowVirtualizer.measureElement(rowRef.current);
@@ -67,9 +66,9 @@ const TableRowMemo = <T,>({
 
   // const isChecked = selectedRows?.includes(Number(row?.original?.id));
   const hasChildren =
-    Array.isArray(row.original.children) && row.original.children.length > 0;
+    Array.isArray(row.original?.children) && row.original.children.length > 0;
   const isParentRow =
-    Array.isArray(row.original.children) && row.original.children.length > 0;
+    Array.isArray(row.original?.children) && row.original.children.length > 0;
 
   const isChildRow = row.depth > 0;
   const isStandalone = !hasChildren && !isChildRow;

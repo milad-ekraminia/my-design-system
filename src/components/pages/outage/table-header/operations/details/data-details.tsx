@@ -5,6 +5,8 @@ import { useState } from "react";
 import UpdateDataModal from "./update-data-modal";
 import Drawer from "@/components/ui/drawer/drawer";
 import { Loader } from "@/components/ui/loader/loader";
+import { OutageStatusTypes } from "@/definitions/enum";
+import { useTranslation } from "react-i18next";
 
 const DataDetails = ({ data, isDetailLoading }: any) => {
   const [showModal, setShowModal] = useState(false);
@@ -15,6 +17,7 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
   const handleConfirm = () => {
     setShowModal(false);
   };
+  const { t } = useTranslation();
 
   return isDetailLoading ? (
     <Loader />
@@ -30,10 +33,16 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
           </div>
           <div className="data-details__item-body">
             {detailsOutageData?.map((item) => {
+              let returnedValue = data?.[item?.value];
+              if (returnedValue) {
+                if (item?.value === "outageStatusTypeId") {
+                  returnedValue = OutageStatusTypes[returnedValue];
+                }
+              }
               return (
                 <div className="item" key={item?.id}>
                   <span className="title">{item?.title}</span>
-                  <span className="value">{data?.[item?.value] ?? "-"}</span>
+                  <span className="value">{t(returnedValue ?? "-")}</span>
                 </div>
               );
             })}

@@ -3,12 +3,10 @@ import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import { useEffect, useRef, useState } from "react";
 import "./select-input.scss";
-import { useTranslation } from "react-i18next";
 interface DropDownOptionsType {
   displayName: string;
   value: number | string;
   id: string | number;
-  label?: string;
 }
 
 interface DropDownProps {
@@ -39,7 +37,6 @@ const SelectInput = ({
   const [selectedOption, setSelectedOption] = useState<
     number | string | undefined
   >();
-  const { t } = useTranslation();
 
   useEffect(() => {
     setSelectedOption(selected);
@@ -73,10 +70,8 @@ const SelectInput = ({
   return (
     <div className="select-input" ref={selectRef}>
       {label && (
-          //Todo: Uncomment the line below when translation is ready
         <label className="select-input__label" htmlFor="dropdown">
-          {/* {t(`Enum.${label}`)} */}
-        {label}
+          {label}
         </label>
       )}
       <button
@@ -89,25 +84,10 @@ const SelectInput = ({
         type="button"
       >
         {selectedOption
-          ? t(
-              `Enum.${
-                options?.find((option: any) => option.value === selectedOption)
-                  ?.displayName ||
-                options?.find((option) => option?.id === selectedOption)
-                  ?.label ||
-                ""
-              }`,
-              {
-                defaultValue:
-                  options?.find(
-                    (option: any) => option.value === selectedOption
-                  )?.displayName ||
-                  options?.find((option) => option?.id === selectedOption)
-                    ?.label ||
-                  "",
-              }
-            )
-          : t(placeholder || "")}
+          ? options?.find((option) => option.value === selectedOption)
+              ?.displayName ||
+            options?.find((option) => option?.id === selectedOption)?.label
+          : placeholder}
         <ChevronDownSvg />
       </button>
       {isOpen && (
@@ -116,7 +96,7 @@ const SelectInput = ({
             openDirection === "up" ? "dropdown-up" : "dropdown-down"
           }`}
         >
-          {options.map((option: any) => (
+          {options.map((option) => (
             <li className="dropdown-item" key={option.id}>
               <button
                 className={`dropdown-option ${
@@ -127,15 +107,14 @@ const SelectInput = ({
                 }`}
                 onClick={() => handleSelectOption(option)}
               >
-                {t(`Enum.${option.displayName ?? option?.label}`)}
-
+                {option.displayName || option?.label}
                 {selectedOption === option.value && <CheckIconSvg />}
               </button>
             </li>
           ))}
         </ul>
       )}
-      {error && <span className="select-input__error-message">{t(error)}</span>}
+      {error && <span className="select-input__error-message">{error}</span>}
     </div>
   );
 };

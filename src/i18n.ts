@@ -8,7 +8,7 @@ i18n.use(initReactI18next).init({
     en: { translation: en?.translation },
     tr: { translation: tr?.translation },
   },
-  lng: "en", 
+  lng: "tr", 
   fallbackLng: "en",
   interpolation: {
     escapeValue: false,

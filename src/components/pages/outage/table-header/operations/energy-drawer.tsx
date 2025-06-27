@@ -10,6 +10,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
 import { OutageCauseTypes, OutageReasonTypes, OutageSourceTypes } from "@/definitions/enum";
 import { enumToOptions } from "@/helpers/enum-converter";
+import { useTranslation } from "react-i18next";
 
 const schema = yup.object().shape({
   outageReason: yup.string().required("Kesinti sebebi zorunludur."),
@@ -31,6 +32,8 @@ const EnergyDrawer = ({
   selectedRows: any;
   outageData: any;
 }) => {
+  const { t } = useTranslation();
+
   const queryClient = useQueryClient();
   const { showToast } = useToast();
 
@@ -120,7 +123,10 @@ const EnergyDrawer = ({
             <SelectInput
               placeholder="Kesinti sebebi seçiniz"
               label="Kesinti Sebebi"
-              options={enumToOptions(OutageReasonTypes)}
+              options={enumToOptions(OutageReasonTypes).map((o) => ({
+                ...o,
+                displayName: t(`Enum.${o.displayName}`),
+              }))}
               setValue={field.onChange}
               selected={field.value}
               error={errors.outageReason?.message}
@@ -135,7 +141,10 @@ const EnergyDrawer = ({
             <SelectInput
               placeholder="Kesinti kaynağı seçiniz"
               label="Kesinti Kaynağı"
-              options={enumToOptions(OutageCauseTypes)}
+              options={enumToOptions(OutageCauseTypes).map((o) => ({
+                ...o,
+                displayName: t(`Enum.${o.displayName}`), // fallback to value if missing
+              }))}
               setValue={field.onChange}
               selected={field.value}
               error={errors.outageCause?.message}
@@ -150,7 +159,10 @@ const EnergyDrawer = ({
             <SelectInput
               placeholder="Kesinti nesne türü seçiniz"
               label="Kesintinin Nesne Türü"
-              options={enumToOptions(OutageSourceTypes)}
+              options={enumToOptions(OutageSourceTypes).map((o) => ({
+                ...o,
+                displayName: t(`Enum.${o.displayName}`),
+              }))}
               setValue={field.onChange}
               selected={field.value}
               error={errors.outageSource?.message}

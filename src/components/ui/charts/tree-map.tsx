@@ -1,61 +1,21 @@
 import { ApexOptions } from "apexcharts";
 import Chart from "react-apexcharts";
 import "./charts.scss";
-// import { useState } from "react";
-// import {
-//   batmanDistricts,
-//   diyarbakirDistricts,
-//   mardinDistricts,
-//   sanliurfaDistricts,
-//   siirtDistricts,
-//   sirnakDistricts,
-//   treeMapProvinces,
-// } from "@/helpers/data/tree-map";
 
-// interface treeMapData {
-//   x: string;
-//   y: number;
-// }
 interface TreeMapProps {
   seriesData: any;
   handleCityClick: (event: any, chartContext: any, config: any) => void;
 }
 // TODO: Implement types here
 const TreeMap = ({ handleCityClick, seriesData }: TreeMapProps) => {
-  // const [seriesData, setSeriesData] = useState(treeMapProvinces);
-  // const [clickedOnce, setClickedOnce] = useState(false);
+  const MIN_Y_VALUE = 50; // or any minimum area threshold
 
-  // const cityDistrictsMap: Record<string, treeMapData[]> = {
-  //   "Şanlıurfa(2k)": sanliurfaDistricts,
-  //   "Diyarbakır(8k)": diyarbakirDistricts,
-  //   "Mardin(2k)": mardinDistricts,
-  //   "Batman(120)": batmanDistricts,
-  //   "Siirt(100)": siirtDistricts,
-  //   "Şırnak(8k)": sirnakDistricts,
-  // };
+  const normalizedData = seriesData.map((item: { x: string; y: number }) => ({
+    ...item,
+    y: Math.max(item.y, MIN_Y_VALUE),
+  }));
 
-  // const handleCityClick = (event: any, chartContext: any, config: any) => {
-  //   if (clickedOnce) return;
-
-  //   const clickedIndex = config?.dataPointIndex;
-
-  //   if (
-  //     clickedIndex === undefined ||
-  //     clickedIndex < 0 ||
-  //     clickedIndex >= seriesData.length
-  //   ) {
-  //     return;
-  //   }
-
-  //   const clickedCity = seriesData[clickedIndex]?.x;
-  //   if (!clickedCity) return;
-
-  //   const newSeriesData = cityDistrictsMap[clickedCity] || sanliurfaDistricts;
-  //   setSeriesData(newSeriesData);
-  //   setClickedOnce(true);
-  // };
-
-  const series = [{ data: seriesData }];
+  const series = [{ data: normalizedData }];
   const chartOptions: ApexOptions = {
     chart: {
       type: "treemap",

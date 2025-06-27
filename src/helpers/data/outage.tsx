@@ -167,7 +167,7 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
     accessorKey: "endTime", // (Datepicker)
     flex: "unset",
     size: 250,
-    cell: (info) => {
+    cell: (info:any) => {
       const raw = info.getValue(); // your ISO date string
 
       // no value?
@@ -195,7 +195,7 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
     accessorKey: "OutageDurationSeconds", // Use `id` instead of `accessorKey` for computed columns
     size: 150,
     sortType: "numeric",
-    cell: ({ row }) => {
+    cell: ({ row }:any) => {
       const start = new Date(row.original.startTime);
       const end = new Date(row.original.endTime);
 
@@ -214,7 +214,7 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
         "0"
       )}`;
     },
-    filterComponent: (onFilterChange) => (
+    filterComponent: (onFilterChange:any) => (
       <div className="table-header-filter-content">
         <Input
           placeholder="Değeri Gir (Dakika)"
@@ -335,7 +335,7 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
     accessorKey: "plannedStart", // (Datepicker)
     flex: "unset",
     size: 250,
-    cell: (info) => {
+    cell: (info:any) => {
       const raw = info.getValue(); // your ISO date string
 
       // no value?
@@ -362,7 +362,7 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
     accessorKey: "plannedEnd", // (Datepicker)
     flex: "unset",
     size: 250,
-    cell: (info) => {
+    cell: (info:any) => {
       const raw = info.getValue(); // your ISO date string
 
       // no value?
@@ -467,7 +467,7 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
     accessorKey: "createdAt", // (Datepicker)
     flex: "unset",
     size: 250,
-    cell: (info) => {
+    cell: (info:any) => {
       const raw = info.getValue(); // your ISO date string
 
       // no value?
@@ -494,7 +494,7 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
     accessorKey: "updatedAt", // (Datepicker)
     flex: "unset",
     size: 250,
-    cell: (info) => {
+    cell: (info:any) => {
       const raw = info.getValue(); // your ISO date string
 
       // no value?
@@ -552,7 +552,7 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
     accessorKey: "", // (Dropdown)
     flex: "unset",
     size: 150,
-    cell: ({ row }) => {
+    cell: ({ row }:any) => {
       const station = row.original.stationName || "-";
       const component = row.original.componentName || "-";
       return `${station} / ${component}`;
@@ -601,7 +601,8 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
     header: "Kullanıcı Adı",
     id: "customUserName", // use `id` instead of `accessorKey`
     size: 150,
-    cell: ({ row }) => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    cell: ({ row }:any) => {
       return "System"; // or whatever logic you want here
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
@@ -794,7 +795,7 @@ export const plannedOutageColumn = (
     flex: "unset",
     size: 150,
 
-    cell: ({ getValue }) => (
+    cell: ({ getValue }:any) => (
       <button
         className="outage-document-cell"
         onClick={() => handleRowClick(getValue(), "outage")}
@@ -853,7 +854,7 @@ export const archiveOutageColumn = (
     flex: "unset",
     size: 150,
 
-    cell: ({ getValue }) => (
+    cell: ({ getValue }:any) => (
       <button
         className="outage-document-cell"
         onClick={() => handleRowClick(getValue(), "outage")}
@@ -1214,7 +1215,7 @@ export const tabTwoColumn = (
 ];
 
 export const tabThreeColumn = (
-  handleRowClick: (id: any, rowData: number, type: string) => void
+  handleRowClick: (id: any, rowData: any, type: string) => void
 ) => [
   {
     header: "Bildirim Numarası",

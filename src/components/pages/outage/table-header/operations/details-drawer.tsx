@@ -5,7 +5,7 @@ import {
   tabFiveColumn as tabFiveColumnConfig,
   tabSixColumn,
 } from "@/helpers/data/outage";
-import { closeDrawer, openDrawer } from "@/store/app/drawer-slice";
+import {  openDrawer } from "@/store/app/drawer-slice";
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import DataDetails from "./details/data-details";
@@ -34,9 +34,8 @@ const DetailsDrawer = ({
   const handleRowClick = (id: any, rowData: any, type: string) => {
     console.log("🚀 ~ handleRowClick ~ rowData:", rowData, type);
     setActiveTab("data");
-    dispatch(closeDrawer());
-    dispatch(openDrawer({ title: "TBC524", type, id, rowData }));
     onClose();
+    dispatch(openDrawer({ title: "TBC524", type, id, rowData }));
   };
   const tabFiveColumn = tabFiveColumnConfig(handleRowClick);
   useEffect(() => {

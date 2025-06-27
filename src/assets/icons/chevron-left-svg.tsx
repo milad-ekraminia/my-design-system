@@ -17,9 +17,9 @@ export const ChevronLeftSvg = ({
       <path
         d="M11.6667 6.66663L8.33337 9.99996L11.6667 13.3333"
         stroke={stroke}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

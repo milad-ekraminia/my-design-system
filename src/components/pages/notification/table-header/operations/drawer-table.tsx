@@ -92,7 +92,8 @@ export const DrawerTable = ({
   const dispatch = useDispatch();
   const idClickHandler = (type: string, item: any) => {
     handleCloseModal();
-    dispatch(openDrawer({ title: "TBC524", type, id: item }));
+    // TODO add rowDAta
+    dispatch(openDrawer({ title: "TBC524", type, id: item , rowData: {} }));
   };
   const {
     data: assignModalData,

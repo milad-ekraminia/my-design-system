@@ -1,4 +1,3 @@
-import React from "react";
 
 export const CircledWarningSvg = () => {
   return (
@@ -13,23 +12,23 @@ export const CircledWarningSvg = () => {
         <path
           d="M6 19C6 11.8203 11.8203 6 19 6C26.1797 6 32 11.8203 32 19C32 26.1797 26.1797 32 19 32C11.8203 32 6 26.1797 6 19Z"
           stroke="#1570EF"
-          stroke-width="2"
+          strokeWidth="2"
         />
       </g>
       <g opacity="0.1">
         <path
           d="M1 19C1 9.05888 9.05888 1 19 1C28.9411 1 37 9.05888 37 19C37 28.9411 28.9411 37 19 37C9.05888 37 1 28.9411 1 19Z"
           stroke="#1570EF"
-          stroke-width="2"
+          strokeWidth="2"
         />
       </g>
-      <g clip-path="url(#clip0_5042_33532)">
+      <g clipPath="url(#clip0_5042_33532)">
         <path
           d="M19 22.3327V18.9993M19 15.666H19.0083M27.3333 18.9993C27.3333 23.6017 23.6023 27.3327 19 27.3327C14.3976 27.3327 10.6666 23.6017 10.6666 18.9993C10.6666 14.397 14.3976 10.666 19 10.666C23.6023 10.666 27.3333 14.397 27.3333 18.9993Z"
           stroke="#1570EF"
-          stroke-width="1.66667"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="1.66667"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </g>
       <defs>

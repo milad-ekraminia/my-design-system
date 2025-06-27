@@ -431,12 +431,30 @@ export const interuptionsNotificationColumn = [
     accessorKey: "mevcut",
     flex: "unset",
     size: 220,
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+
+      const year = Number(raw.slice(0, 4));
+      if (year < 2000) return "-";
+
+      return dateFormater(raw);
+    },
   },
   {
     header: "Yeni Durum",
     accessorKey: "yeni",
     flex: "unset",
     size: 220,
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+
+      const year = Number(raw.slice(0, 4));
+      if (year < 2000) return "-";
+
+      return dateFormater(raw);
+    },
   },
 ];
 export const notificationDetailsData = [

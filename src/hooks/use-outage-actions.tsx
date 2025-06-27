@@ -2,7 +2,7 @@
 import { useToast } from "@/providers/toast-provider";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useQueryClient } from "@tanstack/react-query";
-import { Fragment, useState } from "react";
+import { Fragment, JSX, useState } from "react";
 import { useDispatch } from "react-redux";
 import { useDeleteOutage } from "./outage";
 
@@ -62,7 +62,12 @@ export const useOutageActions = () => {
     setModalValues({ title: "", description: "", type: "", text: null });
   };
   const deleteOutageMutation = useDeleteOutage();
-
+  const keysToInvalidate = [
+    ["OutageGrid"],
+    ["ActiveUnplannedOutage"],
+    ["ActivePlannedOutage"],
+    ["EnergizedOutage"],
+  ];
   const handleConfirm = ({
     chosenRows,
     formValues,
@@ -82,7 +87,9 @@ export const useOutageActions = () => {
         {
           onSuccess: () => {
             showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-            queryClient.invalidateQueries({ queryKey: ["OutageGrid"] });
+            keysToInvalidate.forEach((key) =>
+              queryClient.invalidateQueries({ queryKey: key })
+            );
             if (modalValues.type === "cancel-notif") {
               setCancelationStep(0);
               setIsModalOpen(false);
@@ -299,7 +306,12 @@ export const useOutageActions = () => {
                 onClick={(e) => {
                   e.stopPropagation();
                   dispatch(
-                    openDrawer({ title: "TBC524", type: "outage", id: 12345 })
+                    openDrawer({
+                      title: "TBC524",
+                      type: "outage",
+                      id: 12345,
+                      rowData: {},
+                    })
                   );
                   handleCloseModal();
                 }}

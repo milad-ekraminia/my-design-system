@@ -144,7 +144,7 @@ export const outageColumns = (handleRowClick: (rowData: number) => void) => [
     accessorKey: "startTime", // (Datepicker)
     flex: "unset",
     size: 250,
-    cell: (info) => {
+    cell: (info:any) => {
       const raw = info.getValue();
       if (!raw) return "-";
 

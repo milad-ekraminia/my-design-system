@@ -16,9 +16,9 @@ export const ChevronRighDoubletSvg = ({
       <path
         d="M6.5 17L11.5 12L6.5 7M13.5 17L18.5 12L13.5 7"
         stroke="#475467"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

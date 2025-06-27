@@ -113,7 +113,7 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
     }
   };
   const keysToInvalidate = [
-    ["notification"],
+    ["NotificationGrid"],
     ["ActiveNotificationCount"],
     ["CancelNotificationCount"],
     ["OutagesAssignedNotificationCount"],

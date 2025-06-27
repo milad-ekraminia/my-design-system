@@ -4,7 +4,7 @@ import { notificationColumns as notificationColumnsConfig } from "@/helpers/data
 import { useNotifcation } from "@/hooks/notifications";
 import { useNotificationOperations } from "@/hooks/use-notification-action";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import "./notification.scss";
 import NotificationTableHeader from "./table-header/notification-table-header";
@@ -44,7 +44,6 @@ const NotificationTable = () => {
   } = useNotificationOperations();
 
   const handleRowClick = (rowData: any) => {
-    console.log("🚀 ~ handleRowClick ~ rowData:", rowData);
     dispatch(
       openDrawer({
         title: "TBC524",
@@ -138,6 +137,9 @@ const NotificationTable = () => {
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };
+  useEffect(() => {
+    setSelectedRows([]);
+  }, [page]);
   return (
     <>
       <div

@@ -67,7 +67,7 @@
   }
 }
 .interuptions-notification {
-  @include flex-center(flex-start, center);
+  @include flex-center(flex-start, flex-start);
   flex-direction: column;
   gap: var(--spacing-xl);
   padding: 0 var(--spacing-4xl);

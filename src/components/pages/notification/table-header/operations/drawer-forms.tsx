@@ -112,7 +112,12 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
       setForm((prev) => ({ ...prev, stationId: station?.station_idd }));
     }
   };
-
+  const keysToInvalidate = [
+    ["notification"],
+    ["ActiveNotificationCount"],
+    ["CancelNotificationCount"],
+    ["OutagesAssignedNotificationCount"],
+  ];
   const onSubmit = () => {
     const dataParams = {
       cbsId: form?.cbsId,
@@ -128,7 +133,9 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
       {
         onSuccess: () => {
           showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-          queryClient.invalidateQueries({ queryKey: ["NotificationGrid"] });
+          keysToInvalidate.forEach((key) =>
+            queryClient.invalidateQueries({ queryKey: key })
+          );
         },
         onError: () => {
           showToast("İşlem Başarısız", "error");

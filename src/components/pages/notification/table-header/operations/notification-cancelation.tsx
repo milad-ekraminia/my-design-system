@@ -40,7 +40,7 @@ const NotificationCancelation = ({
   }, [cancellationData, setChosenRows]);
 
   const handleIdClick = (id: number) => {
-    dispatch(openDrawer({ title: "TBC524", type: "notification", id }));
+    dispatch(openDrawer({ title: "TBC524", type: "notification", id ,rowData:id }));
     handleCancel();
   };
   const handleChange = (key: "reason" | "description", value: string) => {

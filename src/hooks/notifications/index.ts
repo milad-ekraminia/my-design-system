@@ -68,13 +68,21 @@ export const useNotifcation = (page: number = 1, pageSize = 10) => {
     staleTime: 1000 * 60 * 5,
   });
 };
+const keysToInvalidate = [
+  ["NotificationGrid"],
+  ["ActiveNotificationCount"],
+  ["CancelNotificationCount"],
+  ["OutagesAssignedNotificationCount"],
+];
 export const useDeleteNotification = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: PostNotificationCancellation,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["notificattion"] });
+      keysToInvalidate.forEach((key) =>
+        queryClient.invalidateQueries({ queryKey: key })
+      );
     },
   });
 };

@@ -5,10 +5,10 @@ import tr from "@/language/tr.json";
 
 i18n.use(initReactI18next).init({
   resources: {
-    en: { translation: en?.translation?.Enum },
-    tr: { translation: tr?.translation?.Enum },
+    en: { translation: en?.translation },
+    tr: { translation: tr?.translation },
   },
-  lng: "tr", // default language
+  lng: "en", 
   fallbackLng: "en",
   interpolation: {
     escapeValue: false,

@@ -315,9 +315,13 @@ export const outageColumns = (
     flex: "unset",
     size: 150,
     cell: ({ row }: any) => {
-      const raw = row.original; // your ISO date string
+      const raw = row.original;
+      const statusKey = OutageStatusTypes[raw?.status]; // e.g., "Planned"
+      const translated = statusKey
+        ? t(`Enum.${statusKey}`, { defaultValue: statusKey })
+        : "-";
 
-      return <>{t(OutageStatusTypes[raw?.status] ?? "-") ?? "-"}</>;
+      return <>{translated}</>;
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
@@ -333,15 +337,21 @@ export const outageColumns = (
 
   {
     header: "Planlı Kesinti Neden Kodu",
+    
     accessorKey: "plannedOutageReason", // (Dropdown)
     flex: "unset",
     size: 250,
     cell: ({ row }: any) => {
       const raw = row.original; // your ISO date string
+      const plannedOutageReason = PlannedReasonTypes[raw?.plannedOutageReason]; // e.g., "Planned"
+      console.log("🚀 ~ plannedOutageReason:", plannedOutageReason)
+      const translated = plannedOutageReason
+        ? t(`Enum.${plannedOutageReason}`, {
+            defaultValue: plannedOutageReason,
+          })
+        : "-";
 
-      return (
-        <>{t(PlannedReasonTypes[raw?.plannedOutageReason] ?? "-") ?? "-"}</>
-      );
+      return <>{translated}</>;
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
@@ -415,8 +425,14 @@ export const outageColumns = (
     size: 150,
     cell: ({ row }: any) => {
       const raw = row.original; // your ISO date string
+      const outageType = OutageTypes[raw?.outageType]; // e.g., "Planned"
+      const translated = outageType
+        ? t(`Enum.${outageType}`, {
+            defaultValue: outageType,
+          })
+        : "-";
 
-      return <>{t(OutageTypes[raw?.outageType] ?? "-") ?? "-"}</>;
+      return <>{translated}</>;
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
@@ -436,8 +452,14 @@ export const outageColumns = (
     size: 150,
     cell: ({ row }: any) => {
       const raw = row.original; // your ISO date string
+      const outageSource = OutageSourceTypes[raw?.outageSource]; // e.g., "Planned"
+      const translated = outageSource
+        ? t(`Enum.${outageSource}`, {
+            defaultValue: outageSource,
+          })
+        : "-";
 
-      return <>{t(OutageSourceTypes[raw?.outageSource] ?? "-") ?? "-"}</>;
+      return <>{translated}</>;
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
@@ -573,8 +595,14 @@ export const outageColumns = (
     cell: ({ row }: any) => {
       const raw = row.original; // your ISO date string
 
+      const source = OutageSourceTypes[raw?.source]; // e.g., "Planned"
+      const translated = source
+        ? t(`Enum.${source}`, {
+            defaultValue: source,
+          })
+        : "-";
 
-      return <>{t(OutageSourceTypes[raw?.source] ?? "-") ?? "-"}</>;
+      return <>{translated}</>;
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
@@ -663,7 +691,14 @@ export const outageColumns = (
     size: 150,
     cell: ({ row }: any) => {
       const info = row.original;
-      return <>{t(OutageCauseTypes[info.cause] ?? "-") ?? "-"}</>;
+      const cause = OutageCauseTypes[info?.cause]; // e.g., "Planned"
+      const translated = cause
+        ? t(`Enum.${cause}`, {
+            defaultValue: cause,
+          })
+        : "-";
+
+      return <>{translated}</>;
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
@@ -683,8 +718,14 @@ export const outageColumns = (
     size: 350,
     cell: ({ row }: any) => {
       const raw = row.original; // your ISO date string
+      const reason = OutageReasonTypes[raw?.reason]; // e.g., "Planned"
+      const translated = reason
+        ? t(`Enum.${reason}`, {
+            defaultValue: reason,
+          })
+        : "-";
 
-      return <>{t(OutageReasonTypes[raw?.reason] ?? "-") ?? "-"}</>;
+      return <>{translated}</>;
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">

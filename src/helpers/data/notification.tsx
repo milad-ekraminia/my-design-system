@@ -89,8 +89,11 @@ export const notificationColumns = (
     accessorKey: "sourceName",
     cell: ({ row }: any) => {
       const raw = row.original; // your ISO date string
-
-      return <>{t(SourceSystems[raw?.sourceName] ?? "-") ?? "-"}</>;
+      const sourceKey = SourceSystems[raw?.sourceName]; // e.g., "WFM"
+      const translated = sourceKey
+        ? t(`Enum.${sourceKey}`, { defaultValue: sourceKey })
+        : "-";
+      return <>{translated}</>;
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
@@ -138,8 +141,8 @@ export const notificationColumns = (
     accessorKey: "outageStatus",
     cell: ({ row }: any) => {
       const raw = row.original; // your ISO date string
-      // const value = t(NotificationStatus[raw?.outageStatus]); 
-      return <>{t(raw?.outageStatus ?? '-') ?? "-"}</>;
+      // const value = t(NotificationStatus[raw?.outageStatus]);
+      return <>{t(raw?.outageStatus ?? "-") ?? "-"}</>;
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
@@ -266,8 +269,11 @@ export const notificationColumns = (
     accessorKey: "subjectCode",
     cell: ({ row }: any) => {
       const raw = row.original; // your ISO date string
-
-      return <>{t(SubjectTypes[raw?.subjectCode] ?? "-") ?? "-"}</>;
+      const subjectCode = SubjectTypes[raw?.subjectCode]; // e.g., "WFM"
+      const translated = subjectCode
+        ? t(`Enum.${subjectCode}`, { defaultValue: subjectCode })
+        : "-";
+      return <>{translated}</>;
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
@@ -285,8 +291,12 @@ export const notificationColumns = (
     accessorKey: "statusCode",
     cell: ({ row }: any) => {
       const raw = row.original; // your ISO date string
-
-      return <>{t(OutageStatusTypes[raw?.outageStatus] ?? "-") ?? "-"}</>;
+      const outageStatus = OutageStatusTypes[raw?.statusCode]; // e.g., "WFM"
+      console.log("🚀 ~ outageStatus:", outageStatus)
+      const translated = outageStatus
+        ? t(`Enum.${outageStatus}`, { defaultValue: outageStatus })
+        : "-";
+      return <>{translated}</>;
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
@@ -305,8 +315,12 @@ export const notificationColumns = (
     accessorKey: "priority",
     cell: ({ row }: any) => {
       const raw = row.original; // your ISO date string
-
-      return <>{t(PriorityTypes[raw?.priority] ?? "-") ?? "-"}</>;
+      const priority = PriorityTypes[raw?.priority]; // e.g., "WFM"
+      console.log("🚀 ~ priority:", priority)
+      const translated = priority
+        ? t(`Enum.${priority}`, { defaultValue: priority })
+        : "-";
+      return <>{translated}</>;
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">
@@ -322,7 +336,7 @@ export const notificationColumns = (
   {
     header: "Kayıt Tarihi",
     accessorKey: "recordedAt",
-    cell: (info:any) => {
+    cell: (info: any) => {
       const raw = info.getValue(); // your ISO date string
 
       // no value?

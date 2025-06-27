@@ -42,7 +42,11 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
               return (
                 <div className="item" key={item?.id}>
                   <span className="title">{item?.title}</span>
-                  <span className="value">{t(returnedValue ?? "-")}</span>
+                  <span>
+                    {t(`Enum.${returnedValue}`, {
+                      defaultValue: returnedValue ?? "-",
+                    })}
+                  </span>
                 </div>
               );
             })}

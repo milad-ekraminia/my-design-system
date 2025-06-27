@@ -70,12 +70,13 @@ const SelectInput = ({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-  console.log('translated' , t(options[0]?.displayName || ""));
   return (
     <div className="select-input" ref={selectRef}>
       {label && (
+          //Todo: Uncomment the line below when translation is ready
         <label className="select-input__label" htmlFor="dropdown">
-          {t(label)}
+          {/* {t(`Enum.${label}`)} */}
+        {label}
         </label>
       )}
       <button
@@ -89,11 +90,22 @@ const SelectInput = ({
       >
         {selectedOption
           ? t(
-              options?.find((option: any) => option.value === selectedOption)
-                ?.displayName ||
+              `Enum.${
+                options?.find((option: any) => option.value === selectedOption)
+                  ?.displayName ||
                 options?.find((option) => option?.id === selectedOption)
                   ?.label ||
                 ""
+              }`,
+              {
+                defaultValue:
+                  options?.find(
+                    (option: any) => option.value === selectedOption
+                  )?.displayName ||
+                  options?.find((option) => option?.id === selectedOption)
+                    ?.label ||
+                  "",
+              }
             )
           : t(placeholder || "")}
         <ChevronDownSvg />
@@ -115,7 +127,7 @@ const SelectInput = ({
                 }`}
                 onClick={() => handleSelectOption(option)}
               >
-                {t(option.displayName ?? option?.label)}
+                {t(`Enum.${option.displayName ?? option?.label}`)}
 
                 {selectedOption === option.value && <CheckIconSvg />}
               </button>

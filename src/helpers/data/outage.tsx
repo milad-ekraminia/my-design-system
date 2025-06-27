@@ -785,8 +785,6 @@ export const drawerFormsSelectOptions = [
   },
 ];
 
-
-
 export const plannedOutageColumn = (
   handleRowClick: (rowData: number, type: string) => void
 ) => [
@@ -845,7 +843,6 @@ export const plannedOutageColumn = (
     size: 100,
   },
 ];
-
 
 export const archiveOutageColumn = (
   handleRowClick: (rowData: number, type: string) => void
@@ -1251,48 +1248,58 @@ export const tabTwoColumn = (
 ];
 
 export const tabThreeColumn = (
-  handleRowClick: (rowData: number, type: string) => void
+  handleRowClick: (id: any, rowData: number, type: string) => void
 ) => [
   {
     header: "Bildirim Numarası",
     accessorKey: "notificationId",
     flex: "unset",
-    cell: ({ getValue }: any) => (
-      <button
-        className="outage-document-cell"
-        onClick={() => handleRowClick(getValue(), "notification")}
-        style={{
-          cursor: "pointer",
-          color: "blue",
-          background: "none",
-          fontSize: "16px",
-          textDecorationLine: "underline",
-        }}
-      >
-        <span>{getValue()}</span>
-      </button>
-    ),
+    cell: ({ row }: any) => {
+      const info = row.original;
+
+      return (
+        <button
+          className="outage-document-cell"
+          onClick={() =>
+            handleRowClick(info?.notificationId, info, "notification")
+          }
+          style={{
+            cursor: "pointer",
+            color: "blue",
+            background: "none",
+            fontSize: "16px",
+            textDecorationLine: "underline",
+          }}
+        >
+          <span>{info?.notificationId}</span>
+        </button>
+      );
+    },
   },
 
   {
     header: "Kesinti Numarası",
     accessorKey: "outageId",
     flex: "unset",
-    cell: ({ getValue }: any) => (
-      <button
-        className="outage-document-cell"
-        onClick={() => handleRowClick(getValue(), "outage")}
-        style={{
-          cursor: "pointer",
-          color: "blue",
-          background: "none",
-          fontSize: "16px",
-          textDecorationLine: "underline",
-        }}
-      >
-        <span>{getValue()}</span>
-      </button>
-    ),
+    cell: ({ row }: any) => {
+      const info = row.original;
+
+      return (
+        <button
+          className="outage-document-cell"
+          onClick={() => handleRowClick(info?.outageId, info, "outage")}
+          style={{
+            cursor: "pointer",
+            color: "blue",
+            background: "none",
+            fontSize: "16px",
+            textDecorationLine: "underline",
+          }}
+        >
+          <span>{info?.outageId}</span>
+        </button>
+      );
+    },
   },
 
   {
@@ -1413,7 +1420,6 @@ export const tabFourColumn = [
     size: 150,
   },
 ];
-
 
 export const tabFiveColumn = (
   handleRowClick: (rowData: number, type: string) => void
@@ -1538,4 +1544,3 @@ export const tabSixColumn = [
     size: 150,
   },
 ];
-

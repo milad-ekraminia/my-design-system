@@ -46,10 +46,11 @@ export const DetailListDocuments = ({
     outageId: chosenRows,
   });
 
+        console.log("🚀 ~ datwefwefa:", data)
   return (
     <>
       <Table
-        data={data?.data?.items ?? []}
+        data={data?.responseList[0]?.data?.items ?? []}
         columns={columns}
         isLoading={isLoading || isPending}
         renderLoading={() => <Loader />}

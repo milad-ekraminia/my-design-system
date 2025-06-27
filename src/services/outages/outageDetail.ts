@@ -1,4 +1,7 @@
-import { getData, getFormDataPost } from "@/lib/api-method/api-method-functions";
+import {
+  getData,
+  getFormDataPost,
+} from "@/lib/api-method/api-method-functions";
 
 export async function fetchOutageDetailWithOutage({
   outageId,
@@ -118,10 +121,8 @@ export async function fetchOutageDetailDevices({
 }
 export async function fetchOutageDetailListDocuments({
   outageId,
-
 }: {
   outageId: number;
-
 }) {
   return await getFormDataPost({
     endPoint: `check-outage-document-list/${outageId}`,
@@ -129,9 +130,9 @@ export async function fetchOutageDetailListDocuments({
     formData: {
       filters: [
         {
-          key: "",
-          value: "",
-          filterType: "",
+          key: "OutageId",
+          value: `${outageId}`,
+          filterType: "equals",
         },
       ],
     },

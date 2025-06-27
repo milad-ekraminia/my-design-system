@@ -31,11 +31,12 @@ const DetailsDrawer = ({
   const [activeTableData, setActiveTableData] = useState<any>([]);
   const dispatch = useDispatch();
 
-  const handleRowClick = (rowData: any, type: string) => {
+  const handleRowClick = (id:any,rowData: any, type: string) => {
+    console.log("🚀 ~ handleRowClick ~ rowData:", rowData, type);
     setActiveTab("data");
     dispatch(closeDrawer());
     dispatch(
-      openDrawer({ title: "TBC524", type, id: rowData?.outageNumber, rowData })
+      openDrawer({ title: "TBC524", type, id, rowData })
     );
     onClose();
   };

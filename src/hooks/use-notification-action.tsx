@@ -116,7 +116,6 @@ export const useNotificationOperations =
           setIsModalOpen((prev) => !prev);
           break;
         case "ayir":
-          console.log('first sefsef')
           setSeperateInterruptionShow((prev) => !prev);
           setDrawerValues({
             title: "Kesintiden Ayır",
@@ -149,7 +148,6 @@ export const useNotificationOperations =
       }
     };
 
-    console.log("🚀 ~ seperateInterruptionShow:", seperateInterruptionShow);
     return {
       isDropdownOpen,
       isModalOpen,

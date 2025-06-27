@@ -31,7 +31,6 @@ export const DetailListDocuments = ({
     setIsDeleteModalOpen(false);
   };
   const handleDelete = (id: number) => {
-    console.log("🚀 ~ handleDelete ~ id:", id);
     setIsDeleteModalOpen(true);
   };
 
@@ -46,7 +45,6 @@ export const DetailListDocuments = ({
     outageId: chosenRows,
   });
 
-        console.log("🚀 ~ datwefwefa:", data)
   return (
     <>
       <Table

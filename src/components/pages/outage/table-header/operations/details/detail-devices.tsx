@@ -16,7 +16,6 @@ export const DetailDevices= ({
  
     rowData
   } = useSelector((state: RootState) => state.drawer);
-    console.log("🚀 ~ rowDasefsefta:", rowData)
   const [page, setPage] = useState<number>(0);
   const pageSize = 10;
   const { data, isLoading, isPending } = useOutageDetailDevices({

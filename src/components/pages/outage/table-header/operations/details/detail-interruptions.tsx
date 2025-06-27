@@ -20,7 +20,6 @@ export const DetailInterruptions = ({
     pageSize,
     outageId: chosenRows,
   });
-  console.log("🚀 ~ dawefswewfta:", data)
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };

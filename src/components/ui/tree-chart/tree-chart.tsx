@@ -88,7 +88,6 @@ const TreeChart = ({
       });
 
       const transformedData = transformTreeData(res);
-      console.log(transformedData);
       setData(transformedData);
     } catch (error) {
       console.error(error);

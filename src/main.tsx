@@ -4,11 +4,12 @@ import { createRoot } from "react-dom/client";
 import { ReduxStoreProvider } from "./providers/redux-store-provider.tsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { I18nextProvider } from "react-i18next";
-import i18next from "i18next";
 import routes from "./routes/routes.tsx";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./lib/react-query.ts";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import i18n from "./i18n"; // ✅ Import i18n configuration
+
 const router = createBrowserRouter(routes, {
   basename: "/ui",
 });
@@ -17,7 +18,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <ReduxStoreProvider>
-        <I18nextProvider i18n={i18next}>
+        <I18nextProvider i18n={i18n}>
           <RouterProvider router={router} />
         </I18nextProvider>
       </ReduxStoreProvider>

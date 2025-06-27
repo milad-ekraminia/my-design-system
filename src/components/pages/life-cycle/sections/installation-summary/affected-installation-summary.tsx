@@ -3,7 +3,6 @@ import { stepData as stepDataConfig } from "@/helpers/data/life-cycle";
 import { StepperDataWrapper } from "../details-wrapper";
 const AffectedInstallationSummary = () => {
   const handleRowClick = (rowData: number, type: string) => {
-    console.log("rowData", rowData);
   };
   const stepData = stepDataConfig(handleRowClick);
   const data = stepData[2];

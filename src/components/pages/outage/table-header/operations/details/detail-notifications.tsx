@@ -20,7 +20,6 @@ export const DetailNotifications = ({
     pageSize,
     outageId: chosenRows,
   });
-  console.log("🚀 ~ wefsefsefdata:", data);
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };

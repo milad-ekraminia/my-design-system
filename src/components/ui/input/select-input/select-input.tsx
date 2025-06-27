@@ -3,11 +3,12 @@ import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import { useEffect, useRef, useState } from "react";
 import "./select-input.scss";
-
+import { useTranslation } from "react-i18next";
 interface DropDownOptionsType {
   displayName: string;
   value: number | string;
   id: string | number;
+  label?: string;
 }
 
 interface DropDownProps {
@@ -38,6 +39,7 @@ const SelectInput = ({
   const [selectedOption, setSelectedOption] = useState<
     number | string | undefined
   >();
+  const { t } = useTranslation();
 
   useEffect(() => {
     setSelectedOption(selected);
@@ -68,11 +70,12 @@ const SelectInput = ({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+  console.log('translated' , t(options[0]?.displayName || ""));
   return (
     <div className="select-input" ref={selectRef}>
       {label && (
         <label className="select-input__label" htmlFor="dropdown">
-          {label}
+          {t(label)}
         </label>
       )}
       <button
@@ -85,10 +88,14 @@ const SelectInput = ({
         type="button"
       >
         {selectedOption
-          ? options?.find((option) => option.value === selectedOption)
-              ?.displayName ||
-            options?.find((option) => option?.id === selectedOption)?.label
-          : placeholder}
+          ? t(
+              options?.find((option: any) => option.value === selectedOption)
+                ?.displayName ||
+                options?.find((option) => option?.id === selectedOption)
+                  ?.label ||
+                ""
+            )
+          : t(placeholder || "")}
         <ChevronDownSvg />
       </button>
       {isOpen && (
@@ -97,7 +104,7 @@ const SelectInput = ({
             openDirection === "up" ? "dropdown-up" : "dropdown-down"
           }`}
         >
-          {options.map((option) => (
+          {options.map((option: any) => (
             <li className="dropdown-item" key={option.id}>
               <button
                 className={`dropdown-option ${
@@ -108,14 +115,15 @@ const SelectInput = ({
                 }`}
                 onClick={() => handleSelectOption(option)}
               >
-                {option.displayName || option?.label}
+                {t(option.displayName ?? option?.label)}
+
                 {selectedOption === option.value && <CheckIconSvg />}
               </button>
             </li>
           ))}
         </ul>
       )}
-      {error && <span className="select-input__error-message">{error}</span>}
+      {error && <span className="select-input__error-message">{t(error)}</span>}
     </div>
   );
 };

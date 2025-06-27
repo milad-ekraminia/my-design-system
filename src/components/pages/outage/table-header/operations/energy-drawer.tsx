@@ -8,8 +8,8 @@ import DateInput from "@/components/ui/input/date-input/date-input";
 import { useEnergizeInterruption } from "@/hooks/outage/use-energize-interruption";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
-import { outageCauseTypes, outageReasonTypes } from "@/helpers/data/enums";
-import { OutageSourceTypes } from "@/definitions/enum";
+import { OutageCauseTypes, OutageReasonTypes, OutageSourceTypes } from "@/definitions/enum";
+import { enumToOptions } from "@/helpers/enum-converter";
 
 const schema = yup.object().shape({
   outageReason: yup.string().required("Kesinti sebebi zorunludur."),
@@ -43,7 +43,6 @@ const EnergyDrawer = ({
     handleSubmit,
     formState: { errors },
     reset,
-    watch,
   } = useForm({
     resolver: yupResolver(schema),
   });
@@ -74,16 +73,9 @@ const EnergyDrawer = ({
     );
   };
 
-  const allValues = watch();
-  console.log("Form values:", allValues);
-  const outageSourceTypeOptions = Object.entries(OutageSourceTypes)
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  .filter(([key, value]) => typeof value === "number")
-  .map(([key, value]) => ({
-    id: value,
-    value: value,
-      displayName: key, // you could also make this human readable like "Dağıtım AG"
-    }));
+
+
+
   return (
     <Drawer
       isOpen={isDrawerOpen}
@@ -128,11 +120,7 @@ const EnergyDrawer = ({
             <SelectInput
               placeholder="Kesinti sebebi seçiniz"
               label="Kesinti Sebebi"
-              options={outageReasonTypes?.map((item) => ({
-                id: item.id,
-                value: item.id,
-                displayName: item.tr,
-              }))}
+              options={enumToOptions(OutageReasonTypes)}
               setValue={field.onChange}
               selected={field.value}
               error={errors.outageReason?.message}
@@ -147,11 +135,7 @@ const EnergyDrawer = ({
             <SelectInput
               placeholder="Kesinti kaynağı seçiniz"
               label="Kesinti Kaynağı"
-              options={outageCauseTypes?.map((item) => ({
-                id: item.id,
-                value: item.id,
-                displayName: item.tr,
-              }))}
+              options={enumToOptions(OutageCauseTypes)}
               setValue={field.onChange}
               selected={field.value}
               error={errors.outageCause?.message}
@@ -166,7 +150,7 @@ const EnergyDrawer = ({
             <SelectInput
               placeholder="Kesinti nesne türü seçiniz"
               label="Kesintinin Nesne Türü"
-              options={outageSourceTypeOptions}
+              options={enumToOptions(OutageSourceTypes)}
               setValue={field.onChange}
               selected={field.value}
               error={errors.outageSource?.message}

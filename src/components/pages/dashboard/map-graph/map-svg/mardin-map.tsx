@@ -13,7 +13,6 @@ export const MardinSvg = ({ data }: { data?: DataProps }) => {
   );
 
   const getOutageColor = (value: string): string => {
-    console.log("getOutageColor value : ", value)
     if (value === '0') return "#E4E7EC";
     if (value === '0-1') return "#D1E9FF";
     if (value === '1-2') return "#84CAFF";

@@ -25,14 +25,12 @@ const DetailsDrawer = ({
   detailData,
   isDetailLoading,
 }: DetailsDrawerProps) => {
-  console.log("🚀 ~ detailData:", chosenRows);
   const [activeTab, setActiveTab] = useState("data");
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [activeTableData, setActiveTableData] = useState<any>([]);
   const dispatch = useDispatch();
 
   const handleRowClick = (id: any, rowData: any, type: string) => {
-    console.log("🚀 ~ handleRowClick ~ rowData:", rowData, type);
     setActiveTab("data");
     onClose();
     dispatch(openDrawer({ title: "TBC524", type, id, rowData }));

@@ -7,7 +7,6 @@ import Drawer from "@/components/ui/drawer/drawer";
 import { Loader } from "@/components/ui/loader/loader";
 
 const DataDetails = ({ data, isDetailLoading }: any) => {
-  console.log("🚀 ~ DataDetaisefsels ~ data:", data);
   const [showModal, setShowModal] = useState(false);
   const handleCloseModal = () => {
     setShowModal(false);

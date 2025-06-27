@@ -71,7 +71,6 @@ const OutageOperationSections = ({
     description: "",
   });
   const [chosenRows, setChosenRows] = useState<number[]>([]);
-  console.log("🚀 ~ chosenRows:", drawerValues);
 
   return (
     <>
@@ -118,7 +117,7 @@ const OutageOperationSections = ({
         data={outageOperationData}
         columns={outageOperationColumns}
       />
-      {/* {drawerValues?.type == "energy" ? ( */}
+      {drawerValues?.type == "energy" ? (
         <EnergyDrawer
           isDrawerOpen={isDrawerOpen}
           setIsDrawerOpen={setIsDrawerOpen}
@@ -126,7 +125,7 @@ const OutageOperationSections = ({
           selectedRows={selectedRows}
           outageData={outageData}
         />
-      {/* // ) : null} */}
+      ) : null}
       {drawerValues?.formType !== "plansız" &&
       drawerValues?.type !== "energy" ? (
         <Drawer

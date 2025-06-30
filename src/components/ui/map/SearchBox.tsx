@@ -20,7 +20,12 @@ const LAYER_NAMES = [
 ];
 const SEARCH_LIMIT = 20;
 
-export const SearchBox: React.FC = () => {
+// Add prop for setting highlighted geometry
+type SearchBoxProps = {
+    onHighlight?: (feature: { geometry: any, layer: string } | null) => void;
+};
+
+export const SearchBox: React.FC<SearchBoxProps> = ({ onHighlight }) => {
     const map = useMap();
     const [open, setOpen] = useState(false);
     const [q, setQ] = useState("");
@@ -29,6 +34,7 @@ export const SearchBox: React.FC = () => {
     const timer = useRef<NodeJS.Timeout | null>(null);
 
     const handleSearch = (value: string) => {
+
         const upperValue = value.toUpperCase();
         if (upperValue.length < 3) {
             setResults([]);
@@ -73,6 +79,7 @@ export const SearchBox: React.FC = () => {
 
     // Debounce input
     const onInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (onHighlight) onHighlight(null);
         const value = e.target.value;
         setQ(value);
         if (timer.current) clearTimeout(timer.current);
@@ -95,28 +102,28 @@ export const SearchBox: React.FC = () => {
 
         if (geom.type === "Point") {
             const [lng, lat] = geom.coordinates;
-            map.setView([lat, lng], 28, { animate: true });
+            map.setView([lat, lng], 21, { animate: true });
         } else if (geom.type === "LineString") {
             // Fit to bounds of all points in the line
-            const latlngs = geom.coordinates.map(([lng, lat]) => [lat, lng]);
+            const latlngs = geom.coordinates.map(([lng, lat]: [number, number]) => [lat, lng]);
             map.fitBounds(latlngs, {  });
         } else if (geom.type === "Polygon") {
             // Fit to bounds of the outer ring (first ring is outer in GeoJSON)
-            const ring = geom.coordinates[0].map(([lng, lat]) => [lat, lng]);
+            const ring = geom.coordinates[0].map(([lng, lat]: [number, number]) => [lat, lng]);
             map.fitBounds(ring, {  });
         } else if (geom.type === "MultiPolygon") {
             // Flatten all outer rings and fit bounds
-            const rings = geom.coordinates.map(poly => poly[0].map(([lng, lat]) => [lat, lng]));
+            const rings = geom.coordinates.map((poly: any) => poly[0].map(([lng, lat]: [number, number]) => [lat, lng]));
             // Merge all latlngs from all polygons
-            const allLatlngs = [].concat(...rings);
+            const allLatlngs = ([] as any[]).concat(...rings);
             map.fitBounds(allLatlngs, {  });
         } else if (geom.type === "MultiLineString") {
             // Combine all lines' points
-            const latlngs = [].concat(...geom.coordinates.map(line => line.map(([lng, lat]) => [lat, lng])));
+            const latlngs = ([] as any[]).concat(...geom.coordinates.map((line: any) => line.map(([lng, lat]: [number, number]) => [lat, lng])));
             map.fitBounds(latlngs, {  });
         } else if (geom.type === "MultiPoint") {
             // Fit to all points
-            const latlngs = geom.coordinates.map(([lng, lat]) => [lat, lng]);
+            const latlngs = geom.coordinates.map(([lng, lat]: [number, number]) => [lat, lng]);
             map.fitBounds(latlngs, { maxZoom: 21 }); // adjust maxZoom if you need
         } else {
             alert("Unsupported geometry type.");
@@ -124,7 +131,14 @@ export const SearchBox: React.FC = () => {
         }
 
         // map.setView([lat, lng], 18, { animate: true });
+
         // Optionally: Add a marker or popup here
+
+        // If result contains geometry, pass to parent
+        if (geom && onHighlight) {
+            onHighlight({ geometry: geom, layer: result.layer });
+        }
+        setOpen(false);
     };
 
     useEffect(() => {

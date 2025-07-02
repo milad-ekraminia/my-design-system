@@ -46,12 +46,7 @@ export const DrawerForms = ({ isOpen, onClose, title }: DrawerProps) => {
                 setValue={() => {}}
                 options={[]}
               />
-              {/* <SelectInput
-                placeholder="Cadde/Sokak seçiniz"
-                label="Cadde/Sokak"
-                setValue={() => {}}
-                options={[]}
-              /> */}
+             
               <SelectInput
                 placeholder="İstasyonunuzu giriniz"
                 label="İstasyon"

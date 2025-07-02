@@ -200,19 +200,7 @@ export const notificationColumns = (
       </div>
     ),
   },
-  // 3. Cadde/Sokak - Input
-  {
-    header: "Cadde/Sokak",
-    accessorKey: "street",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
+
 
   // 6. Tesisat Id - Input
   {
@@ -690,12 +678,7 @@ export const notificationCancelationColumn = [
     flex: "unset",
     size: 100,
   },
-  {
-    header: "Cadde/Sokak",
-    accessorKey: "streetType",
-    flex: "unset",
-    size: 100,
-  },
+
   {
     header: "Başlangıç Tarihi",
     accessorKey: "startDate",

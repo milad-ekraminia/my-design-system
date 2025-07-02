@@ -286,20 +286,7 @@ export const outageColumns = (
       </div>
     ),
   },
-  {
-    header: "Cadde/Sokak",
-    accessorKey: "street", // (Input)
-    flex: "unset",
-    size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
+
   {
     header: "Açıklama",
     accessorKey: "description", // (Textarea)
@@ -755,7 +742,6 @@ export const outageOperationColumns = [
   { header: "İl", accessorKey: "province", flex: "unset" },
   { header: "İlçe", accessorKey: "district", flex: "unset" },
   { header: "Mahalle", accessorKey: "neighbourhood", flex: "unset" },
-  { header: "Sokak/Cadde", accessorKey: "street", flex: "unset" },
 ];
 export const outageOperationData = [
   {
@@ -926,12 +912,7 @@ export const plannedOutageColumn = (
     flex: "unset",
     size: 100,
   },
-  {
-    header: "Cadde/Sokak",
-    accessorKey: "street",
-    flex: "unset",
-    size: 100,
-  },
+
   {
     header: "CBS ID",
     accessorKey: "cbsId",
@@ -985,12 +966,7 @@ export const archiveOutageColumn = (
     flex: "unset",
     size: 100,
   },
-  {
-    header: "Cadde/Sokak",
-    accessorKey: "street",
-    flex: "unset",
-    size: 100,
-  },
+
   {
     header: "CBS ID",
     accessorKey: "cbsId",
@@ -1069,14 +1045,13 @@ export const getOutageDetailsColumns = ({
     cell: ({ row }: any) => {
       const info = row?.original;
       const itemType = DocumentTypes[info?.documentTypeId];
-      console.log("🚀 ~ itemType:", itemType)
-     const iconHandler = () =>{
-      let icon = <DocxFileSvg />;
-      if (itemType == "Pdf") icon = <PdfFileSvg />;
-      else if (itemType == "Xlsx") icon = <XlsFileSvg />;
-      else if (itemType == "Jpg") icon = <JpegFileSvg />;
-      return icon
-     }
+      const iconHandler = () => {
+        let icon = <DocxFileSvg />;
+        if (itemType == "Pdf") icon = <PdfFileSvg />;
+        else if (itemType == "Xlsx") icon = <XlsFileSvg />;
+        else if (itemType == "Jpg") icon = <JpegFileSvg />;
+        return icon;
+      };
 
       return (
         <div className="outage-document-cell">
@@ -1574,11 +1549,7 @@ export const tabFiveColumn = (
     accessorKey: "neighbourhood",
     flex: "unset",
   },
-  {
-    header: "Sokak/Cadde",
-    accessorKey: "street",
-    flex: "unset",
-  },
+
   {
     header: "CBS ID",
     accessorKey: "cbsId",

@@ -13,6 +13,9 @@ import { useToast } from "@/providers/toast-provider";
 import { useEffect, useState } from "react";
 import locationData from "@/helpers/data/converted_output.json";
 import { useQueryClient } from "@tanstack/react-query";
+import { unplannedOutageSchema } from "@/validations/notifications/drawer-forms";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { Controller, useForm } from "react-hook-form";
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -21,31 +24,60 @@ interface DrawerProps {
     type: string;
   };
 }
-
+type DrawerFormValues = {
+  city: string;
+  district: string;
+  neighborhood: string;
+  stationId: string | number;
+  cbsId: string;
+  complaint: string;
+  importance: string;
+  description: string;
+};
 export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
   const [activeTab, setActiveTab] = useState("Address");
-  const [cities, setCities] = useState<any[]>([]);
-  const [districts, setDistricts] = useState<any[]>([]);
-  const [neighborhoods, setNeighborhoods] = useState<any[]>([]);
-  const [form, setForm] = useState({
+  const defaultValues: DrawerFormValues = {
     city: "",
     district: "",
     neighborhood: "",
-    cell: "",
+    stationId: "",
+    cbsId: "",
     complaint: "",
     importance: "",
     description: "",
-    cbsId: "",
-    stationId: "",
+  };
+  const {
+    control,
+    handleSubmit,
+    watch,
+    reset,
+    setValue,
+    formState: { errors },
+  } = useForm<DrawerFormValues>({
+    resolver: yupResolver(unplannedOutageSchema),
+    defaultValues,
   });
-  const { showToast } = useToast();
-  const { data: stationData } = useStationWithAddress({
-    city: form.city,
-    district: form.district,
-    neighborhood: form.neighborhood,
-    stationId: form.stationId,
-  });
+  const [cities, setCities] = useState<any[]>([]);
+  const [districts, setDistricts] = useState<any[]>([]);
+  const [neighborhoods, setNeighborhoods] = useState<any[]>([]);
 
+  const { showToast } = useToast();
+  const city = watch("city");
+  const district = watch("district");
+  const neighborhood = watch("neighborhood");
+  const stationId = watch("stationId");
+  const { data: stationData } = useStationWithAddress({
+    city,
+    district,
+    neighborhood,
+    stationId,
+  });
+  useEffect(() => {
+    const station = neighborhoods.find((item) => item?.id == neighborhood);
+    if (station) {
+      setValue("stationId", station?.station_idd);
+    }
+  }, [neighborhood]);
   const tabs = [
     { id: 0, title: "Adres", active: true, value: "Address" },
     { id: 1, title: "CBS ID", active: false, value: "OMP" },
@@ -61,69 +93,59 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
       city: "",
       district: "",
       neighborhood: "",
-      cell: "",
       complaint: "",
       importance: "",
       description: "",
       cbsId: "",
       stationId: "",
     };
-    setForm(emptyForm);
+    reset(emptyForm);
   }, [activeTab]);
   useEffect(() => {
     const emptyForm = {
       district: "",
       neighborhood: "",
-      cell: "",
       complaint: "",
       importance: "",
       description: "",
       cbsId: "",
       stationId: "",
     };
-    setForm((prev) => ({ ...prev, ...emptyForm }));
-  }, [form?.city]);
+    reset((prev) => ({ ...prev, ...emptyForm }));
+  }, [city]);
   useEffect(() => {
     setCities([...locationData.il]);
   }, []);
 
   useEffect(() => {
-    const chosenCity = cities?.find((item) => item?.id == form?.city);
+    const chosenCity = cities?.find((item) => item?.id == city);
     const districts = locationData?.ilce.filter((item) => {
       return item?.parentId == chosenCity?.id;
     });
     setDistricts([...districts]);
-  }, [form?.city]);
+  }, [city]);
 
   useEffect(() => {
-    const chosenDistrict = districts?.find(
-      (item) => item?.id == form?.district
-    );
+    const chosenDistrict = districts?.find((item) => item?.id == district);
     const neighborhoods = locationData?.mahalle.filter(
       (item) => item?.parentId == chosenDistrict?.id
     );
     setNeighborhoods([...neighborhoods]);
-  }, [form?.district]);
+  }, [district]);
 
-  const updateForm = (key: keyof typeof form, value: string) => {
-    setForm((prev) => ({ ...prev, [key]: value }));
-    if (key == "neighborhood") {
-      const station = neighborhoods.find((item) => item?.id == value);
-      setForm((prev) => ({ ...prev, stationId: station?.station_idd }));
-    }
-  };
   const keysToInvalidate = [
     ["NotificationGrid"],
     ["ActiveNotificationCount"],
     ["CancelNotificationCount"],
     ["OutagesAssignedNotificationCount"],
   ];
-  const onSubmit = () => {
+  const onSubmit = (values: DrawerFormValues) => {
+    console.log("fsfsefsefse");
     const dataParams = {
-      cbsId: form?.cbsId,
-      subjectType: form.complaint,
-      priorityType: form.importance,
-      description: form.description,
+      cbsId: values.cbsId,
+      subjectType: values.complaint,
+      priorityType: values.importance,
+      description: values.description,
     };
 
     createUnplannedOutage.mutate(
@@ -143,11 +165,10 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
       }
     );
 
-    setForm({
+    reset({
       city: "",
       district: "",
       neighborhood: "",
-      cell: "",
       complaint: "",
       importance: "",
       description: "",
@@ -160,7 +181,7 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
     <Drawer
       isOpen={isOpen}
       onClose={onClose}
-      onSubmit={onSubmit}
+      onSubmit={handleSubmit(onSubmit)}
       title={drawerValues?.title}
     >
       <div className="notification-drawer-forms-cotainer">
@@ -172,87 +193,159 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
         >
           {activeTab === "Address" ? (
             <div className="notification-drawer-forms-cotainer__content-adress">
-              <SelectInput
-                placeholder="İl seçiniz"
-                label="İl"
-                selected={form.city}
-                setValue={(val: string | number) => updateForm("city", val)}
-                options={cities ?? []}
+              {/* City */}
+              <Controller
+                name="city"
+                control={control}
+                render={({ field }) => (
+                  <SelectInput
+                    {...field}
+                    label="İl"
+                    placeholder="İl seçiniz"
+                    options={cities}
+                    selected={field.value}
+                    setValue={field.onChange}
+                    error={errors.city?.message}
+                  />
+                )}
               />
-              <SelectInput
-                placeholder="İlçe seçiniz"
-                label="İlçe"
-                selected={form.district}
-                setValue={(val: string | number) => updateForm("district", val)}
-                options={districts ?? []}
+
+              {/* District */}
+              <Controller
+                name="district"
+                control={control}
+                render={({ field }) => (
+                  <SelectInput
+                    {...field}
+                    label="İlçe"
+                    placeholder="İlçe seçiniz"
+                    options={districts ?? []}
+                    selected={field.value}
+                    setValue={field.onChange}
+                    error={errors.district?.message}
+                  />
+                )}
               />
-              <SelectInput
-                placeholder="Mahalle seçiniz"
-                label="Mahalle"
-                selected={form.neighborhood}
-                setValue={(val: string | number) =>
-                  updateForm("neighborhood", val)
-                }
-                options={neighborhoods ?? []}
+
+              {/* Neighborhood */}
+              <Controller
+                name="neighborhood"
+                control={control}
+                render={({ field }) => (
+                  <SelectInput
+                    {...field}
+                    label="Mahalle"
+                    placeholder="Mahalle seçiniz"
+                    options={neighborhoods || []}
+                    selected={field.value}
+                    setValue={field.onChange}
+                    error={errors.neighborhood?.message}
+                  />
+                )}
               />
-              <Input
-                readOnly
-                label="İstasyon"
-                placeholder="İstasyon giriniz"
-                value={form.stationId}
-                onChange={(e) => updateForm("stationId", e.target.value)}
+
+              <Controller
+                name="stationId"
+                control={control}
+                render={({ field }) => (
+                  <Input
+                    {...field}
+                    readOnly
+                    label="İstasyon"
+                    placeholder="İstasyon giriniz"
+                    value={field.value}
+                    // onChange={(e: any) => field.onChange(e.target.value)}
+                    error={errors.stationId?.message}
+                  />
+                )}
               />
-              <SelectInput
-                placeholder="Hücre seçiniz"
-                label="Kesinti Noktaları"
-                selected={form?.cbsId}
-                setValue={(val: string | number) => updateForm("cbsId", val)}
-                options={
-                  (stationData &&
-                    stationData?.length > 0 &&
-                    stationData?.map(
-                      (item: { ompName: string; cbsid: number }) => ({
-                        displayName: item?.ompName,
-                        value: item?.cbsid,
-                        id: item?.cbsid,
-                      })
-                    )) ??
-                  []
-                }
-                disabled={!stationData}
+              <Controller
+                name="cbsId"
+                control={control}
+                render={({ field }) => (
+                  <SelectInput
+                    {...field}
+                    placeholder="Hücre seçiniz"
+                    label="Kesinti Noktaları"
+                    options={
+                      (stationData &&
+                        stationData?.length > 0 &&
+                        stationData?.map(
+                          (item: { ompName: string; cbsid: number }) => ({
+                            displayName: item?.ompName,
+                            value: item?.cbsid,
+                            id: item?.cbsid,
+                          })
+                        )) ??
+                      []
+                    }
+                    selected={field.value}
+                    setValue={(val: any) => field.onChange(val)}
+                    disabled={!stationData}
+                    error={errors.cbsId?.message}
+                  />
+                )}
               />
-              <Input
-                readOnly
-                label="CBS ID"
-                placeholder="CBS ID giriniz"
-                value={form.cbsId}
-                // value={stationData?.find((item)=>(item?.cbsId))}
+              <Controller
+                name="cbsId"
+                control={control}
+                render={({ field }) => (
+                  <Input
+                    {...field}
+                    readOnly
+                    label="CBS ID"
+                    placeholder="CBS ID giriniz"
+                    value={field.value}
+                    error={errors.cbsId?.message}
+
+                    // onChange={(e: any) => field.onChange(e.target.value)}
+                  />
+                )}
               />
-              <SelectInput
-                placeholder="Şikayet türü seçiniz"
-                label="Şikayet Türü"
-                selected={form.complaint}
-                setValue={(val: string | number) =>
-                  updateForm("complaint", val)
-                }
-                options={addressSelectOptions.sikayat ?? []}
+              <Controller
+                name="complaint"
+                control={control}
+                render={({ field }) => (
+                  <SelectInput
+                    {...field}
+                    placeholder="Şikayet türü seçiniz"
+                    label="Şikayet Türü"
+                    options={addressSelectOptions.sikayat ?? []}
+                    selected={field.value}
+                    setValue={(val: any) => field.onChange(val)}
+                    error={errors.complaint?.message}
+                  />
+                )}
               />
-              <SelectInput
-                placeholder="Önem derecesi seçiniz"
-                label="Önem Derecesi"
-                selected={form.importance}
-                setValue={(val: string | number) =>
-                  updateForm("importance", val)
-                }
-                options={addressSelectOptions.onem ?? []}
+              <Controller
+                name="importance"
+                control={control}
+                render={({ field }) => (
+                  <SelectInput
+                    {...field}
+                    placeholder="Önem derecesi seçiniz"
+                    label="Önem Derecesi"
+                    options={addressSelectOptions.onem ?? []}
+                    selected={field.value}
+                    setValue={(val: any) => field.onChange(val)}
+                    error={errors.importance?.message}
+                  />
+                )}
               />
-              <TextArea
-                label="Açıklama"
-                placeholder="Metin giriniz"
-                value={form.description}
-                textAreaHandler={(e) =>
-                  updateForm("description", e.target.value)
-                }
+
+              <Controller
+                name="description"
+                control={control}
+                render={({ field }) => (
+                  <TextArea
+                    {...field}
+                    label="Açıklama"
+                    placeholder="Metin giriniz"
+                    value={field.value}
+                    textAreaHandler={field.onChange}
+                    error={errors.description?.message}
+                  />
+                )}
               />
               <div className="info">
                 <div className="info__icon">
@@ -267,38 +360,67 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
             </div>
           ) : (
             <div className="notification-drawer-forms-cotainer__content-omp">
-              <Input
-                label="CBS ID"
-                placeholder="CBS ID giriniz"
-                value={form.cbsId}
-                onChange={(e) => updateForm("cbsId", e.target.value)}
+              <Controller
+                name="cbsId"
+                control={control}
+                render={({ field }) => (
+                  <Input
+                    {...field}
+                    label="CBS ID"
+                    placeholder="CBS ID giriniz"
+                    value={field.value}
+                    onChange={(e: any) => field.onChange(e.target.value)}
+                    error={errors.cbsId?.message}
+                  />
+                )}
               />
-              <SelectInput
-                placeholder="Şikayet türü seçiniz"
-                label="Şikayet Türü"
-                selected={form.complaint}
-                setValue={(val: string | number) =>
-                  updateForm("complaint", val)
-                }
-                options={ompSelectOptions?.sikayat ?? []}
+
+              <Controller
+                name="complaint"
+                control={control}
+                render={({ field }) => (
+                  <SelectInput
+                    {...field}
+                    placeholder="Şikayet türü seçiniz"
+                    label="Şikayet Türü"
+                    options={ompSelectOptions?.sikayat ?? []}
+                    selected={field.value}
+                    setValue={(val: any) => field.onChange(val)}
+                    error={errors.complaint?.message}
+                  />
+                )}
               />
-              <SelectInput
-                placeholder="Önem derecesi seçiniz"
-                label="Önem Derecesi"
-                selected={form.importance}
-                setValue={(val: string | number) =>
-                  updateForm("importance", val)
-                }
-                options={ompSelectOptions?.onem ?? []}
+              <Controller
+                name="importance"
+                control={control}
+                render={({ field }) => (
+                  <SelectInput
+                    {...field}
+                    placeholder="Önem derecesi seçiniz"
+                    label="Önem Derecesi"
+                    options={ompSelectOptions?.onem ?? []}
+                    selected={field.value}
+                    setValue={(val: any) => field.onChange(val)}
+                    error={errors.importance?.message}
+                  />
+                )}
               />
-              <TextArea
-                label="Açıklama"
-                placeholder="Metin giriniz."
-                value={form.description}
-                textAreaHandler={(e) =>
-                  updateForm("description", e.target.value)
-                }
+
+              <Controller
+                name="description"
+                control={control}
+                render={({ field }) => (
+                  <TextArea
+                    {...field}
+                    label="Açıklama"
+                    placeholder="Metin giriniz"
+                    value={field.value}
+                    textAreaHandler={field.onChange}
+                    error={errors.description?.message}
+                  />
+                )}
               />
+
               <div className="info">
                 <div className="info__icon">
                   <TableAlertSvg />

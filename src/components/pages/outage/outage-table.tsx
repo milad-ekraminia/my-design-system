@@ -4,7 +4,7 @@ import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage";
 import { useOutages } from "@/hooks/outage";
 import { useOutageActions } from "@/hooks/use-outage-actions";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import "./outage.scss";
 import OutageOperationContent from "./table-header/operations/outage-operation-content";
@@ -135,6 +135,9 @@ const OutageTable = () => {
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };
+  useEffect(()=>{
+    setSelectedRows([])
+  },[page])
   return (
     <>
       <div
@@ -151,7 +154,7 @@ const OutageTable = () => {
           data={data?.data?.items ?? []}
           columns={effectiveColumns}
           renderLoading={() => <Loader />}
-          maxHeight="400px"
+          maxHeight="420px"
           isLoading={isLoading}
           headerChildren={
             <OutageTableHeader

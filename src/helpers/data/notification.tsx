@@ -48,21 +48,6 @@ export const notificationColumns = (
         />
       </div>
     ),
-    // cell: ({ getValue }: any) => (
-    //   <button
-    //     className="outage-document-cell"
-    //     onClick={() => handleRowClick(getValue())}
-    //     style={{
-    //       cursor: "pointer",
-    //       color: "blue",
-    //       background: "none",
-    //       fontSize: "16px",
-    //       textDecorationLine: "underline",
-    //     }}
-    //   >
-    //     <span>{getValue()}</span>
-    //   </button>
-    // ),
     cell: ({ row }: any) => {
       const info = row.original;
 
@@ -158,16 +143,10 @@ export const notificationColumns = (
     header: "Oluşturulma Tarihi",
     accessorKey: "createdAt",
     cell: (info: any) => {
-      const raw = info.getValue(); // your ISO date string
-
-      // no value?
+      const raw = info.getValue(); 
       if (!raw) return "-";
-
-      // pull out the year and bail if < 2000
       const year = Number(raw.slice(0, 4));
       if (year < 2000) return "-";
-
-      // otherwise format as normal
       return dateFormater(raw);
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
@@ -292,7 +271,6 @@ export const notificationColumns = (
     cell: ({ row }: any) => {
       const raw = row.original; // your ISO date string
       const outageStatus = OutageStatusTypes[raw?.statusCode]; // e.g., "WFM"
-      console.log("🚀 ~ outageStatus:", outageStatus)
       const translated = outageStatus
         ? t(`Enum.${outageStatus}`, { defaultValue: outageStatus })
         : "-";

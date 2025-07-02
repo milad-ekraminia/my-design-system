@@ -1,7 +1,6 @@
 import React from 'react';
 import { useMap } from 'react-leaflet';
-import { Layer } from "./types";
-import { TileBaseLayer } from "./types";
+import { type Layer, type TileBaseLayer } from "./types";
 import { LayerSymbolTree } from './LayerSymbolTree';
 
 type Props = {

@@ -1,15 +1,18 @@
-import React, {useEffect, useState} from "react";
-import { MapContainer, TileLayer, WMSTileLayer } from "react-leaflet";
+import React, { useState } from "react";
+import { MapContainer, TileLayer, useMapEvent, GeoJSON } from "react-leaflet";
 import { useLayerTree } from "./useLayerTree";
 import { LayerTreeControl } from "./LayerTreeControl";
-import { GetFeatureInfoPopup } from "./GetFeatureInfoPopup";
-import { TileBaseLayer } from "./types";
+import { type TileBaseLayer } from "./types";
 import "leaflet/dist/leaflet.css";
 import "./map.scss";
 import { SearchBox } from "./SearchBox";
 import "./SearchBox.scss";
+import { VectorTileLayer } from "./VectorTileLayer";
+import L from "leaflet";
+import { RefreshToggle } from "./RefreshToggle";
 
-const WMS_BASE_URL = import.meta.env.VITE_GEOSERVER_WMS_BASE_URL;
+const VECTOR_TILES_BASE_URL =
+  import.meta.env.VITE_GEOSERVER_URL + "gwc/service/tms/1.0.0";
 
 const LAYER_NAMES = [
   "soms_dicle_gis_ws:lv_breaker",
@@ -23,7 +26,7 @@ const LAYER_NAMES = [
   "soms_dicle_gis_ws:transformer",
   "soms_dicle_gis_ws:switchgear",
   "soms_dicle_gis_ws:station",
-  "soms_dicle_gis_ws:city"
+  "soms_dicle_gis_ws:city",
 ];
 
 const BASE_LAYERS: TileBaseLayer[] = [
@@ -31,30 +34,39 @@ const BASE_LAYERS: TileBaseLayer[] = [
     id: "osm",
     label: "OpenStreetMap",
     url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-    previewUrl: "https://tile.openstreetmap.org/12/2048/1364.png"
+    previewUrl: "https://tile.openstreetmap.org/12/2048/1364.png",
   },
   {
     id: "esri",
     label: "ESRI World Imagery",
     url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    previewUrl: "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/12/1280/3054"
-  }
+    previewUrl:
+      "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/12/1280/3054",
+  },
 ];
 
 const LAYER_LABELS = LAYER_NAMES.map((l) => l.split(":")[1]);
 
 export const OutageMap: React.FC = () => {
   const [layerTree, toggleLayer] = useLayerTree(LAYER_NAMES, LAYER_LABELS);
-  const visibleLayers = layerTree.filter((l) => l.visible).map((l) => l.name);
   const position: [number, number] = [37.7, 40.5];
 
   const [baseLayerId, setBaseLayerId] = useState<string>(BASE_LAYERS[0].id);
-  const selectedBase = BASE_LAYERS.find(bl => bl.id === baseLayerId)!;
+  const selectedBase = BASE_LAYERS.find((bl) => bl.id === baseLayerId)!;
+
+  const [highlightedFeature, setHighlightedFeature] = useState<{
+    geometry: any;
+    layer: string;
+  } | null>(null);
+  const [highlightedFeatures, setHighlightedFeatures] = useState<Array<{
+    geometry: any;
+    layer: string;
+  }> | null>(null);
 
   return (
     <MapContainer
       center={position}
-      zoom={8}
+      zoom={9}
       maxZoom={25}
       style={{
         height: "100%",
@@ -63,16 +75,24 @@ export const OutageMap: React.FC = () => {
         borderRadius: "4px",
       }}
     >
-      <SearchBox />
+      <RefreshToggle />
+
+      <SearchBox
+        onHighlight={(feature) => {
+          setHighlightedFeature(feature);
+          setHighlightedFeatures(null);
+        }}
+      />
 
       {selectedBase && (
-          <TileLayer
-              key={selectedBase.id}
-              url={selectedBase.url}
-              attribution={selectedBase.label}
-          />
+        <TileLayer
+          key={selectedBase.id}
+          url={selectedBase.url}
+          attribution={selectedBase.label}
+        />
       )}
 
+      {/*
       {layerTree
         .filter((layer) => layer.visible)
         .map((layer) => (
@@ -87,16 +107,115 @@ export const OutageMap: React.FC = () => {
             zIndex={layer.zIndex}
           />
         ))}
+      */}
 
-      <GetFeatureInfoPopup wmsUrl={WMS_BASE_URL} layers={visibleLayers} />
+      {layerTree
+        .filter((layer) => layer.visible)
+        .map((layer) => (
+          <VectorTileLayer
+            key={layer.name}
+            url={`${VECTOR_TILES_BASE_URL}/${layer.name}@EPSG:900913@pbf/{z}/{x}/{y}.pbf`}
+            zIndex={layer.zIndex}
+            layerName={layer.name.split(":")[1]} // this is the vector tile layer's name for styling
+            onHighlight={(features) => {
+              setHighlightedFeatures(features);
+              setHighlightedFeature(null);
+            }}
+          />
+        ))}
+
+      {/*<GetFeatureInfoPopup wmsUrl={WMS_BASE_URL} layers={visibleLayers} />*/}
 
       <LayerTreeControl
-          baseLayers={BASE_LAYERS}
-          baseLayerId={baseLayerId}
-          onBaseLayerChange={setBaseLayerId}
-          layers={layerTree}
-          onToggle={toggleLayer}
+        baseLayers={BASE_LAYERS}
+        baseLayerId={baseLayerId}
+        onBaseLayerChange={setBaseLayerId}
+        layers={layerTree}
+        onToggle={toggleLayer}
       />
+
+      <MapClickClearHighlight
+        onClear={() => {
+          setHighlightedFeature(null);
+          setHighlightedFeatures(null);
+        }}
+      />
+
+      {/* --- Cyan highlight overlay for single feature --- */}
+      {highlightedFeature && highlightedFeature.geometry && (
+        <GeoJSON
+          data={
+            {
+              type: "Feature",
+              geometry: highlightedFeature.geometry,
+              properties: {},
+            } as any
+          }
+          style={{
+            color: "cyan",
+            weight: 3,
+            opacity: 1,
+            fillColor: "cyan",
+            fillOpacity: 0.4,
+          }}
+          interactive={false}
+          // This also makes points cyan, default was a marker on points
+          pointToLayer={(_feature, latlng) =>
+            L.circleMarker(latlng, {
+              radius: 8,
+              color: "cyan",
+              fillColor: "cyan",
+              fillOpacity: 0.8,
+              weight: 2,
+            })
+          }
+        />
+      )}
+
+      {/* --- Multiple features highlight overlay --- */}
+      {highlightedFeatures && highlightedFeatures.length > 0 && (
+        <>
+          {highlightedFeatures.map(
+            (feature, index) =>
+              feature.geometry && (
+                <GeoJSON
+                  key={`highlight-${index}`}
+                  data={
+                    {
+                      type: "Feature",
+                      geometry: feature.geometry,
+                      properties: {},
+                    } as any
+                  }
+                  style={{
+                    color: "cyan",
+                    weight: 3,
+                    opacity: 1,
+                    fillColor: "cyan",
+                    fillOpacity: 0.4,
+                  }}
+                  interactive={false}
+                  pointToLayer={(_feature, latlng) =>
+                    L.circleMarker(latlng, {
+                      radius: 8,
+                      color: "cyan",
+                      fillColor: "cyan",
+                      fillOpacity: 0.8,
+                      weight: 2,
+                    })
+                  }
+                />
+              )
+          )}
+        </>
+      )}
     </MapContainer>
   );
 };
+
+function MapClickClearHighlight({ onClear }: { onClear: () => void }) {
+  useMapEvent("click", () => {
+    onClear();
+  });
+  return null;
+}

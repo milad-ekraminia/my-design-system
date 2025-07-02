@@ -10,6 +10,7 @@ import { DrawerTable } from "./drawer-table";
 import ForwardNotification from "./forward-notification-drawer";
 import NotificationCancelation from "./notification-cancelation";
 import { SeperateInterruption } from "./seperate-interruption";
+import { useTranslation } from "react-i18next";
 interface OperationsSectionProps {
   selectedRows: number[];
   isModalOpen: boolean;
@@ -67,9 +68,10 @@ const NotificationOperationsSections = ({
   });
   const [currentPage, setCurrentPage] = useState(0);
   const [pageSize, setPageSize] = useState(10);
+  const { t } = useTranslation();
 
   const outageRow = () => {
-    let outageId ;
+    let outageId;
     if (selectedRows.length == 1) {
       outageId = notifData?.find(
         (item: any) => item.notificationID === selectedRows[0]
@@ -88,7 +90,7 @@ const NotificationOperationsSections = ({
       })
     );
   };
-  const outageColumns = outageColumnsConfig(handleRowClick);
+  const outageColumns = outageColumnsConfig(handleRowClick, t);
 
   const { data, isLoading } = useOutages(currentPage, pageSize);
 

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Popup, useMapEvent } from "react-leaflet";
 import L from "leaflet";
-import { FeatureInfoResponse, PopupState } from "./types";
+import { type FeatureInfoResponse, type PopupState } from "./types";
 
 type Props = {
   wmsUrl: string;

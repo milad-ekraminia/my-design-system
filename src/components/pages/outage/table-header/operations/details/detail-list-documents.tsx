@@ -9,6 +9,9 @@ import DownloadModal from "./download-modal";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { DangerSvg } from "@/assets/icons/danger-svg";
 import { useState } from "react";
+import { useFileDelete } from "@/hooks/use-file-delete";
+import { useQueryClient } from "@tanstack/react-query";
+import { useToast } from "@/providers/toast-provider";
 
 export const DetailListDocuments = ({
   chosenRows,
@@ -17,21 +20,42 @@ export const DetailListDocuments = ({
   chosenRows: any;
   selectedRows: any;
 }) => {
-  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  console.log("🚀 ~ selectedRows:", selectedRows)
+  const queryClient = useQueryClient();
+  const { showToast } = useToast();
+
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<any>(null);
 
   const [isOpen, setIsOpen] = useState(false);
   const fileDownload = useFileDownload({ queryKey: "CheckOutageDocumentList" });
+  const fileDelete = useFileDelete();
   const handleCloseDeleteModal = () => {
-    setIsDeleteModalOpen(false);
+    setIsDeleteModalOpen(null);
   };
   const handleDeleteCancel = () => {
-    setIsDeleteModalOpen(false);
+    setIsDeleteModalOpen(null);
   };
   const handleDeleteConfirm = () => {
-    setIsDeleteModalOpen(false);
+    fileDelete.mutate(
+      {
+        fileId: isDeleteModalOpen,
+      },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries({
+            queryKey: ["CheckOutageDocumentList"],
+          });
+          showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+          setIsDeleteModalOpen(null);
+        },
+        onError: () => {
+          showToast("İşlem Başarısız", "error");
+        },
+      }
+    );
   };
   const handleDelete = (id: number) => {
-    setIsDeleteModalOpen(true);
+    setIsDeleteModalOpen(id);
   };
 
   const handleDownload = (id: number) => {
@@ -71,7 +95,7 @@ export const DetailListDocuments = ({
         icon={<DangerSvg />}
       >
         <p className="settings-rol-alert-notification-body">
-          Doküman 12345-001’i silmek istediğinizden emin misiniz?{" "}
+          Doküman {isDeleteModalOpen}’i silmek istediğinizden emin misiniz?{" "}
         </p>
       </NotificationModal>
     </>

@@ -8,6 +8,7 @@ import { TextArea } from "@/components/ui/input/textarea/textarea";
 import { dateFormater } from "../format-data";
 import { getTodayDate } from "../get-today-date";
 import {
+  DocumentTypes,
   OutageCauseTypes,
   OutageReasonTypes,
   OutageSourceTypes,
@@ -16,6 +17,10 @@ import {
   PlannedReasonTypes,
 } from "@/definitions/enum";
 import { TFunction } from "i18next";
+import { DownloadSvgIcon } from "@/assets/icons/download-svg-icon";
+import { XlsFileSvg } from "@/assets/icons/xls-file-svg";
+import { JpegFileSvg } from "@/assets/icons/jpeg-file-svg";
+import { DocxFileSvg } from "@/assets/icons/docx-file-svg";
 
 const todayDate = getTodayDate();
 const citySelectOptions = [
@@ -337,14 +342,14 @@ export const outageColumns = (
 
   {
     header: "Planlı Kesinti Neden Kodu",
-    
+
     accessorKey: "plannedOutageReason", // (Dropdown)
     flex: "unset",
     size: 250,
     cell: ({ row }: any) => {
       const raw = row.original; // your ISO date string
       const plannedOutageReason = PlannedReasonTypes[raw?.plannedOutageReason]; // e.g., "Planned"
-      console.log("🚀 ~ plannedOutageReason:", plannedOutageReason)
+      console.log("🚀 ~ plannedOutageReason:", plannedOutageReason);
       const translated = plannedOutageReason
         ? t(`Enum.${plannedOutageReason}`, {
             defaultValue: plannedOutageReason,
@@ -1061,12 +1066,25 @@ export const getOutageDetailsColumns = ({
     accessorKey: "id",
     flex: "unset",
     size: 200,
-    cell: ({ getValue }: any) => (
-      <div className="outage-document-cell">
-        <PdfFileSvg />
-        <span>{getValue()}</span>
-      </div>
-    ),
+    cell: ({ row }: any) => {
+      const info = row?.original;
+      const itemType = DocumentTypes[info?.documentTypeId];
+      console.log("🚀 ~ itemType:", itemType)
+     const iconHandler = () =>{
+      let icon = <DocxFileSvg />;
+      if (itemType == "Pdf") icon = <PdfFileSvg />;
+      else if (itemType == "Xlsx") icon = <XlsFileSvg />;
+      else if (itemType == "Jpg") icon = <JpegFileSvg />;
+      return icon
+     }
+
+      return (
+        <div className="outage-document-cell">
+          {iconHandler()}
+          <span>{info?.id}</span>
+        </div>
+      );
+    },
   },
   { header: "Doküman Adı", accessorKey: "fileName", flex: "unset" },
   { header: "Doküman Tipi", accessorKey: "documentTypeId", flex: "unset" },
@@ -1081,10 +1099,10 @@ export const getOutageDetailsColumns = ({
     cell: ({ row }: any) => (
       <div className="outage-document-column-action">
         <button className="submit" onClick={() => onDelete(row.original.id)}>
-          Sil
+          <TrashSvg stroke="#D92D20" />
         </button>
         <button className="submit" onClick={() => onDownload(row.original.id)}>
-          İndir
+          <DownloadSvgIcon stroke="#1570EF" />
         </button>
       </div>
     ),

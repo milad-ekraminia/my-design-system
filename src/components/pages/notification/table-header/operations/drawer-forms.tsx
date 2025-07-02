@@ -140,21 +140,51 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
     ["OutagesAssignedNotificationCount"],
   ];
   const onSubmit = (values: DrawerFormValues) => {
-    console.log("fsfsefsefse");
     const dataParams = {
       cbsId: values.cbsId,
       subjectType: values.complaint,
       priorityType: values.importance,
       description: values.description,
     };
-
     createUnplannedOutage.mutate(
+      { dataParams },
       {
-        dataParams,
-      },
-      {
-        onSuccess: () => {
+        onSuccess: (response) => {
+          const { responseStatusCode, responseMessage } = response || {};
+
+          // DURUM 1
+          if (responseStatusCode === 600) {
+            showToast(
+              responseMessage ||
+                "Seçtiğiniz şebeke unsurunda XX numaralı kesinti devam etmektedir. Aynı şebeke unsuruna birden fazla plansız kesinti oluşturulamaz!",
+              "error"
+            );
+            return;
+          }
+
+          // DURUM 2
+          if (responseStatusCode === 601) {
+            showToast(
+              responseMessage ||
+                "Seçtiğiniz şebeke unsurunun üst hiyerarşisinde XX numaralı kesinti devam etmektedir. Mevcutta kesinti bulunan bir şebeke unsurunda tekrar plansız bir kesinti oluşturulamaz!",
+              "error"
+            );
+            return;
+          }
+
+          // DURUM 3
+          if (responseStatusCode === 602) {
+            showToast(
+              responseMessage ||
+                "Seçtiğiniz şebeke unsurunun alt hiyerarşisinde XX numaralı kesinti devam etmektedir. Devam edilmesi durumunda belirtilen kesintiler yeni oluşturulacak kesinti ile birleştirilecektir!",
+              "error" // or "error", depending on your UI style
+            );
+            return;
+          }
+
+          // Default success
           showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+
           keysToInvalidate.forEach((key) =>
             queryClient.invalidateQueries({ queryKey: key })
           );

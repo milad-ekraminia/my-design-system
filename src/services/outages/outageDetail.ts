@@ -125,15 +125,15 @@ export async function fetchOutageDetailListDocuments({
   outageId: number;
 }) {
   return await getFormDataPost({
-    endPoint: `check-outage-document-list/${outageId}`,
+    endPoint: `check-outage-document-list/${0}`,
     type: "post",
     formData: {
       filters: [
-        {
-          key: "OutageId",
-          value: `${outageId}`,
-          filterType: "equals",
-        },
+        // {
+        //   key: "OutageId",
+        //   value: `${outageId}`,
+        //   filterType: "equals",
+        // },
       ],
     },
   });

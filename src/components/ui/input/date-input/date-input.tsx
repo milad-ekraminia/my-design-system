@@ -22,6 +22,8 @@ const DateInput = ({
   range = false,
   calendarPosition,
   error,
+  hideSeconds = true,
+  minuteStep=5
 }: {
   periodType?: string;
   dateFormat?: string;
@@ -37,9 +39,11 @@ const DateInput = ({
   onlyMonthPicker?: boolean;
   onlyYearPicker?: boolean;
   range?: boolean;
+  hideSeconds?: boolean;
   placeHolder?: string;
   calendarPosition?: string;
   error?: string;
+  minuteStep?: number;
 }) => {
   const periodTypeDataValue = hasAllOption
     ? parseInt(periodType)
@@ -101,8 +105,8 @@ const DateInput = ({
                 <TimePicker
                   key={"timePicker"}
                   position="bottom"
-                  hideSeconds={true}
-                  mStep={5}
+                  hideSeconds={hideSeconds}
+                  mStep={minuteStep}
                 />,
               ]
             : []

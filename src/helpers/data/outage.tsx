@@ -1041,7 +1041,7 @@ export const getOutageDetailsColumns = ({
     header: "Doküman Id",
     accessorKey: "id",
     flex: "unset",
-    size: 200,
+    size: 150,
     cell: ({ row }: any) => {
       const info = row?.original;
       const itemType = DocumentTypes[info?.documentTypeId];

@@ -13,6 +13,8 @@ import EnergyDrawer from "./energy-drawer";
 import RedirectOutage from "./redirect-outage";
 import { DetailDrawerWrapper } from "./details/details-drawer-wrapper";
 import { DrawerForms as NotificationForm } from "@/components/pages/notification/table-header/operations/drawer-forms";
+import ArchiveOutage from "./archive-outage";
+
 interface OperationsSectionProps {
   selectedRows: number[];
   isModalOpen: boolean;
@@ -74,31 +76,49 @@ const OutageOperationSections = ({
 
   return (
     <>
-      <NotificationModal
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
-        title={modalValues.title}
-        // description={modalValues.description}
-        onConfirm={() => {
-          handleConfirm({ chosenRows: selectedRows, formValues });
-        }}
-        onCancel={handleCancel}
-        submitButtonText={"Onayla"}
-        cancelButtonText="Vazgeç"
-        footerType="confirmationNotif"
-        modalSize="md"
-      >
-        <CancelNotification
+      {modalValues?.type == "cancel-notif" ? (
+        <NotificationModal
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+          title={modalValues.title}
+          onConfirm={() => {
+            handleConfirm({ chosenRows: selectedRows, formValues });
+          }}
+          onCancel={handleCancel}
+          submitButtonText={"Onayla"}
+          cancelButtonText="Vazgeç"
+          footerType="confirmationNotif"
+          modalSize="md"
+        >
+          <CancelNotification
+            selectedRows={selectedRows}
+            modalValues={modalValues}
+            cancelationStep={cancelationStep}
+            handleCloseModal={handleCloseModal}
+            formValues={formValues}
+            setFormValues={setFormValues}
+            chosenRows={chosenRows}
+            setChosenRows={setChosenRows}
+          />
+        </NotificationModal>
+      ) : null}
+      {modalValues?.type == "archive-notif" ? (
+        <ArchiveOutage
           selectedRows={selectedRows}
           modalValues={modalValues}
-          cancelationStep={cancelationStep}
-          handleCloseModal={handleCloseModal}
+          outageData={outageData}
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+          title={modalValues.title}
+          handleConfirm={handleConfirm}
+          onCancel={handleCancel}
+          submitButtonText={"Onayla"}
+          cancelButtonText="Vazgeç"
+          footerType="confirmationNotif"
+          modalSize="md"
           formValues={formValues}
-          setFormValues={setFormValues}
-          chosenRows={chosenRows}
-          setChosenRows={setChosenRows}
         />
-      </NotificationModal>
+      ) : null}
       {drawerValues?.formType == "plansız" ? (
         <NotificationForm
           drawerValues={drawerValues}
@@ -137,13 +157,7 @@ const OutageOperationSections = ({
           hasFooter={true}
           size={"md"}
           closeBtnText={
-            drawerValues?.type == "energy" ||
-            drawerValues?.type == "redirect-outage"
-              ? "Vazgeç "
-              : undefined
-          }
-          submitBtnText={
-            drawerValues?.type == "energy" ? "Enerji Ver" : undefined
+            drawerValues?.type == "redirect-outage" ? "Vazgeç " : undefined
           }
         >
           {drawerValues?.type == "redirect-outage" ? <RedirectOutage /> : null}

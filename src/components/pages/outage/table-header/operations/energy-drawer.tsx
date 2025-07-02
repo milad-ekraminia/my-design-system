@@ -8,7 +8,11 @@ import DateInput from "@/components/ui/input/date-input/date-input";
 import { useEnergizeInterruption } from "@/hooks/outage/use-energize-interruption";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
-import { OutageCauseTypes, OutageReasonTypes, OutageSourceTypes } from "@/definitions/enum";
+import {
+  OutageCauseTypes,
+  OutageReasonTypes,
+  OutageSourceTypes,
+} from "@/definitions/enum";
 import { enumToOptions } from "@/helpers/enum-converter";
 import { useTranslation } from "react-i18next";
 
@@ -51,7 +55,6 @@ const EnergyDrawer = ({
   });
 
   const onSubmit = (data: any) => {
-    console.log("Valid data:", data);
     energizeInterruption.mutate(
       {
         outageId: chosenData?.outageID,
@@ -76,9 +79,6 @@ const EnergyDrawer = ({
     );
   };
 
-
-
-
   return (
     <Drawer
       isOpen={isDrawerOpen}
@@ -100,14 +100,32 @@ const EnergyDrawer = ({
           render={({ field }) => (
             <DateInput
               label="Kesinti Bitiş Zamanı"
-              dateFormat="YYYY/MM/DD"
-              hasTime={false}
+              dateFormat="YYYY/MM/DD HH:mm:ss"
               value={field.value}
+              minDate={new Date()}
+              hideSeconds={false}
+              hasTime={true}
+              minuteStep={1}
               onChange={(val: any) => {
-                const formatted =
-                  typeof val?.format === "function"
-                    ? val.format("YYYY-MM-DD")
-                    : val;
+                let formatted = "";
+
+                if (val?.format && typeof val.format === "function") {
+                  const hasTime =
+                    val.hour !== undefined &&
+                    val.minute !== undefined &&
+                    val.second !== undefined;
+
+                  if (hasTime) {
+                    formatted = val.format("YYYY-MM-DD HH:mm:ss");
+                  } else {
+                    // Append default time
+                    formatted = val.format("YYYY-MM-DD") + " 00:00:00";
+                  }
+                } else if (typeof val === "string") {
+                  formatted = val.includes(" ") ? val : val + " 00:00:00";
+                } else {
+                  formatted = val;
+                }
 
                 field.onChange(formatted);
               }}

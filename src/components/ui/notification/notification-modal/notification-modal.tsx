@@ -40,8 +40,8 @@ export const NotificationModal: React.FC<ModalProps> = ({
   submitButtonText = "Confirm",
   cancelButtonText = "Cancel",
   footerType = "confirmationNotif",
-  icon = <AlertSvg fill="#FEF0C7" />,
   modalSize = "sm",
+  icon = <AlertSvg fill="#FEF0C7" />,
   disabled = false,
 }) => {
   if (!isOpen) return null;

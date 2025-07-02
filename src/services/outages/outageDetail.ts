@@ -125,7 +125,7 @@ export async function fetchOutageDetailListDocuments({
   outageId: number;
 }) {
   return await getFormDataPost({
-    endPoint: `check-outage-document-list/${0}`,
+    endPoint: `check-outage-document-list/${outageId}`,
     type: "post",
     formData: {
       filters: [

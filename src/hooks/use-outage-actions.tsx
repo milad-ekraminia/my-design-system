@@ -75,28 +75,30 @@ export const useOutageActions = () => {
     chosenRows: number[];
     formValues: { reason: number; description: string };
   }) => {
-    if (cancelationStep === 0 && modalValues.type === "cancel-notif") {
-      setCancelationStep(1);
-    } else {
-      deleteOutageMutation.mutate(
-        {
-          list: chosenRows,
-          status: formValues.reason,
-          description: formValues.description,
-        },
-        {
-          onSuccess: () => {
-            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-            keysToInvalidate.forEach((key) =>
-              queryClient.invalidateQueries({ queryKey: key })
-            );
-            if (modalValues.type === "cancel-notif") {
-              setCancelationStep(0);
-              setIsModalOpen(false);
-            }
+    if (modalValues.type === "cancel-notif") {
+      if (cancelationStep === 0) {
+        setCancelationStep(1);
+      } else {
+        deleteOutageMutation.mutate(
+          {
+            list: chosenRows,
+            status: formValues.reason,
+            description: formValues.description,
           },
-        }
-      );
+          {
+            onSuccess: () => {
+              showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+              keysToInvalidate.forEach((key) =>
+                queryClient.invalidateQueries({ queryKey: key })
+              );
+              if (modalValues.type === "cancel-notif") {
+                setCancelationStep(0);
+                setIsModalOpen(false);
+              }
+            },
+          }
+        );
+      }
       if (modalValues.type !== "cancel-notif") {
         setCancelationStep(0);
         setIsModalOpen(false);
@@ -161,7 +163,7 @@ export const useOutageActions = () => {
                         openDrawer({
                           title: "TBC524",
                           type: "outage",
-                          id: selectedRows?.[0],
+                          id: selectedRows?.[0] ?? 0,
                           rowData: selectedRows?.[0],
                         })
                       );

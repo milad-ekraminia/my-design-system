@@ -5,6 +5,8 @@ import { SortSvg } from "@/assets/icons/sort-svg";
 import { Button } from "@/components/ui/button/button";
 import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
+import { TableFilter } from "@/types/table-filter";
+
 interface IHeaderProps {
   headerGroups: HeaderGroup<any>[];
   data: any;
@@ -12,6 +14,14 @@ interface IHeaderProps {
   hasCheckbox: boolean;
   selectedRows?: number[];
   hasRadio: boolean;
+  appliedFilters?: TableFilter[]; // Current applied filters sent from parent
+  onFilterChange?: (
+    key: string,
+    filterType: string,
+    value: string | number
+  ) => void; // Called on filter input change (local working filters)
+  onFilterSubmit?: () => void; // Called when user submits filter
+  onFilterClear?: () => void; // Called when user clears filters
 }
 
 const TableHeaderMemo = ({
@@ -21,8 +31,17 @@ const TableHeaderMemo = ({
   selectedRows,
   data,
   hasRadio,
+  appliedFilters = [],
+  onFilterChange,
+  onFilterSubmit,
+  onFilterClear,
 }: IHeaderProps) => {
   const thRef = useRef<HTMLTableCellElement>(null);
+
+  // Utility to get filter value for a column from appliedFilters
+  const getFilterForColumn = (key: string) => {
+    return appliedFilters.find((filter) => filter.key === key) || null;
+  };
 
   const checkCategoryStatus = () => {
     const total = data?.length ?? 0;
@@ -33,16 +52,19 @@ const TableHeaderMemo = ({
     if (activeCount === 0) return "deactive";
     return "semi";
   };
-  const onFilterChange = (id: number, value: number | string) => {
-    console.log(id, value);
-  };
+
   return (
     <thead className="table-head" data-testid="header">
       {headerGroups.map((headerGroup) => (
         <tr key={headerGroup.id} className="table-head__row">
           {headerGroup.headers.map((header, index) => {
+            const columnId = header.column.id as string;
             const filterComponent =
               (header?.column?.columnDef as any)?.filterComponent || null;
+
+            // Find current filter for this column if any
+            const currentFilter = getFilterForColumn(columnId);
+
             return (
               <th
                 key={header.id}
@@ -59,7 +81,7 @@ const TableHeaderMemo = ({
                       gap: "10px",
                     }}
                   >
-                    {hasCheckbox && index == 0 ? (
+                    {hasCheckbox && index === 0 ? (
                       <td>
                         <Checkbox
                           onChange={() => {
@@ -68,14 +90,14 @@ const TableHeaderMemo = ({
                             }
                           }}
                           checked={
-                            checkCategoryStatus() == "active" ||
-                            checkCategoryStatus() == "semi"
+                            checkCategoryStatus() === "active" ||
+                            checkCategoryStatus() === "semi"
                           }
                           status={checkCategoryStatus()}
                         />
                       </td>
                     ) : null}
-                    {hasRadio && index == 0 ? <td></td> : null}
+                    {hasRadio && index === 0 ? <td></td> : null}
                     {flexRender(
                       header.column.columnDef.header,
                       header.getContext()
@@ -88,18 +110,28 @@ const TableHeaderMemo = ({
                     closeButton={false}
                     leftOffset={-170}
                     bottomButtons={
-                      <div>
-                        <Button variant="primary">Filtre</Button>
-                        <Button variant="secondary">Sil</Button>
+                      <div style={{ display: "flex", gap: "10px" }}>
+                        <Button variant="primary" onClick={onFilterSubmit}>
+                          Apply Filter
+                        </Button>
+                        <Button variant="secondary" onClick={onFilterClear}>
+                          Clear Filter
+                        </Button>
                       </div>
                     }
                   >
-                    {filterComponent((value: string | number) =>
-                      onFilterChange(Number(header.column.id), value)
+                    {filterComponent(
+                      (value: string | number) =>
+                        onFilterChange?.(
+                          columnId,
+                          currentFilter?.filterType || "string",
+                          value
+                        ),
+                      currentFilter?.value 
                     )}
                   </PortalDropdownWrapper>
                 )}
-                <div className={`sort-icon `}>
+                <div className={`sort-icon`}>
                   <SortSvg />
                 </div>
               </th>

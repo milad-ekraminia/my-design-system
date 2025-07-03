@@ -1,6 +1,6 @@
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage";
+import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage-table-column";
 import { useOutages } from "@/hooks/outage";
 import { useOutageActions } from "@/hooks/use-outage-actions";
 import { openDrawer } from "@/store/app/drawer-slice";
@@ -11,6 +11,7 @@ import OutageOperationContent from "./table-header/operations/outage-operation-c
 import OutageOperationSections from "./table-header/operations/outage-operations-sections";
 import OutageTableHeader from "./table-header/outage-table-header";
 import { useTranslation } from "react-i18next";
+import { TableFilter } from "@/types/table-filter";
 
 const OutageTable = () => {
   const dispatch = useDispatch();
@@ -53,7 +54,24 @@ const OutageTable = () => {
       })
     );
   };
-  const outageColumns = outageColumnsConfig(handleRowClick, t);
+  const [appliedFilters, setAppliedFilters] = useState<TableFilter[]>([]);
+  const handleFilterChange = (
+    key: string,
+    filterType: string,
+    value: string | number
+  ) => {
+    setAppliedFilters((prev) => {
+      const withoutCurrent = prev.filter((f) => f.key !== key);
+      if (value === "" || value == null) return withoutCurrent; // Remove filter if empty
+      return [...withoutCurrent, { key, filterType, value }];
+    });
+  };
+  const outageColumns = outageColumnsConfig(
+    handleRowClick,
+    t,
+    appliedFilters,
+    handleFilterChange
+  );
   const { data, isLoading } = useOutages(page, pageSize);
   const [columnOrder, setColumnOrder] = useState<any>(
     outageColumns?.map((col) => col.accessorKey)
@@ -62,6 +80,34 @@ const OutageTable = () => {
   const [selectedColumnKeys, setSelectedColumnKeys] = useState<any>(
     outageColumns?.map((col) => col?.accessorKey)
   );
+
+  // This holds the **working** filters inside the filter UI before submit
+  const [workingFilters, setWorkingFilters] = useState<{
+    [key: string]: TableFilter;
+  }>({});
+
+  // Called on filter input change, updates workingFilters
+  const onFilterChange = (
+    key: string,
+    filterType: string,
+    value: string | number
+  ) => {
+    setWorkingFilters((prev) => ({
+      ...prev,
+      [key]: { key, filterType, value },
+    }));
+  };
+
+  // Called when user presses Submit in the filter dropdown
+  const onFilterSubmit = () => {
+    setAppliedFilters(Object.values(workingFilters));
+    // now you can send `appliedFilters` to your backend
+    console.log("Submit filters:", Object.values(workingFilters));
+  };
+  const onFilterClear = () => {
+    setWorkingFilters({});
+    setAppliedFilters([]);
+  };
 
   const effectiveColumns = columnOrder
     .filter((accessorKey: any) => selectedColumnKeys.includes(accessorKey))
@@ -175,6 +221,10 @@ const OutageTable = () => {
           pageChangeHanlder={handlePageChange}
           setCurrentPage={setPage}
           currentPage={page}
+          appliedFilters={appliedFilters}
+          onFilterChange={onFilterChange}
+          onFilterSubmit={onFilterSubmit}
+          onFilterClear={onFilterClear}
         />
         {contextMenu && (
           <div

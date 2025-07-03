@@ -1,5 +1,5 @@
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
-import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage";
+import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage-table-column";
 import { useOutages } from "@/hooks/outage";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useState } from "react";

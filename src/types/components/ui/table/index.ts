@@ -1,3 +1,4 @@
+import { TableFilter } from "@/types/table-filter";
 import { JSX } from "react";
 
 export interface ITableProps<T> {
@@ -40,5 +41,13 @@ export interface ITableProps<T> {
   setCurrentPage?: React.Dispatch<React.SetStateAction<number>>;
   setPageSize?: React.Dispatch<React.SetStateAction<number>>;
   pageSize?: number;
+  appliedFilters?: TableFilter[]; // Current applied filters sent from parent
+  onFilterChange?: (
+    key: string,
+    filterType: string,
+    value: string | number
+  ) => void; // Called on filter input change (local working filters)
+  onFilterSubmit?: () => void; // Called when user submits filter
+  onFilterClear?: () => void; // Called when user clears filters
 }
 export type ExpandedState = true | Record<string, boolean>;

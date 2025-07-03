@@ -36,6 +36,10 @@ const Table = <T,>({
   currentPage,
   pageSize,
   setPageSize,
+  appliedFilters,
+  onFilterChange,
+  onFilterSubmit,
+  onFilterClear,
 }: ITableProps<T>) => {
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const totalPages = totalPagesProp ?? 10;
@@ -142,6 +146,10 @@ const Table = <T,>({
             selectedRows={selectedRows}
             data={data}
             hasRadio={hasRadio}
+            appliedFilters={appliedFilters}
+            onFilterChange={onFilterChange}
+            onFilterSubmit={onFilterSubmit}
+            onFilterClear={onFilterClear}
           />
           <tbody
             className="table-body"

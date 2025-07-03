@@ -200,9 +200,10 @@ export const useOutageActions = () => {
         setModalValues({
           title: "Kesintiyi Arşivle",
           description:
-            selectedRows && selectedRows?.length > 1
-              ? "Seçtiğiniz kesintiler arşivlenecektir. Onaylıyor musunuz?"
-              : "",
+            // selectedRows && selectedRows?.length > 1
+
+            "Seçtiğiniz kesintiler arşivlenecektir. Onaylıyor musunuz?",
+          // : "",
           type: "archive-notif",
           text: (
             <>

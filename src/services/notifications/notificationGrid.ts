@@ -21,7 +21,7 @@ export async function fetchNotificationGrid({
         ],
         pageNumber: page,
         pageSize: pageSize,
-        sorting: "",
+        sorting: "notificationId Desc",
       },
     },
   });

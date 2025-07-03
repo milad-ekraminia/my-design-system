@@ -21,7 +21,7 @@ export async function fetchOutageGrid({
         ],
         pageNumber: page,
         pageSize: pageSize,
-        sorting: "",
+        sorting: "outageId Desc",
       },
     },
   });

@@ -1589,3 +1589,229 @@ export const tabSixColumn = [
     size: 150,
   },
 ];
+export const outageArchiveTableColumns = (
+  handleRowClick: (rowData: number) => void,
+  t: TFunction
+) => [
+  {
+    header: "Kesinti ID",
+    accessorKey: "outageID",
+    flex: "unset",
+    size: 200,
+    sortType: "numeric",
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <Input
+          placeholder="Değeri Gir"
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
+    cell: ({ row }: any) => {
+      const info = row.original;
+
+      return (
+        <button
+          className="outage-document-cell"
+          onClick={() => handleRowClick(info)}
+          style={{
+            cursor: "pointer",
+            color: "blue",
+            background: "none",
+            fontSize: "16px",
+            textDecorationLine: "underline",
+          }}
+        >
+          <span>{info?.outageID}</span>
+        </button>
+      );
+    },
+  },
+  {
+    header: "İl",
+    accessorKey: "city", // (Dropdown)
+    flex: "unset",
+    size: 150,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={citySelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
+      </div>
+    ),
+  },
+  {
+    header: "İlçe",
+    accessorKey: "district", // (Dropdown)
+    flex: "unset",
+    size: 150,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={districtSelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
+      </div>
+    ),
+  },
+  {
+    header: "Mahalle",
+    accessorKey: "neighborhood", // (Input)
+    flex: "unset",
+    size: 150,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <Input
+          placeholder="Değeri Gir"
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
+  },
+  {
+    header: "Başlangıç Zamanı",
+    accessorKey: "startTime", // (Datepicker)
+    flex: "unset",
+    size: 250,
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+
+      const year = Number(raw.slice(0, 4));
+      if (year < 2000) return "-";
+
+      return dateFormater(raw);
+    },
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <DateInput
+          value={todayDate}
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
+  },
+  {
+    header: "Bitiş Zamanı",
+    accessorKey: "endTime", // (Datepicker)
+    flex: "unset",
+    size: 250,
+    cell: (info: any) => {
+      const raw = info.getValue(); // your ISO date string
+
+      // no value?
+      if (!raw) return "-";
+
+      // pull out the year and bail if < 2000
+      const year = Number(raw.slice(0, 4));
+      if (year < 2000) return "-";
+
+      // otherwise format as normal
+      return dateFormater(raw);
+    },
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <DateInput
+          value={todayDate}
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
+  },
+  {
+    header: "Kesinti Sebebi",
+    accessorKey: "OutageCauseTypeId", // (Dropdown)
+    flex: "unset",
+    size: 150,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={outageTypeIdSelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
+      </div>
+    ),
+  },
+  {
+    header: "Kesinti Kaynağı",
+    accessorKey: "outageSource", // (Dropdown)
+    flex: "unset",
+    size: 150,
+    cell: ({ row }: any) => {
+      const raw = row.original; // your ISO date string
+      const outageSource = OutageSourceTypes[raw?.outageSource]; // e.g., "Planned"
+      const translated = outageSource
+        ? t(`Enum.${outageSource}`, {
+            defaultValue: outageSource,
+          })
+        : "-";
+
+      return <>{translated}</>;
+    },
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={outageTypeIdSelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
+      </div>
+    ),
+  },
+  {
+    header: "Kesinti Nedeni",
+    accessorKey: "OutageReasonTypeId", // (Dropdown)
+    flex: "unset",
+    size: 150,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={outageTypeIdSelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
+      </div>
+    ),
+  },
+  {
+    header: "Durum",
+    accessorKey: "", // (Dropdown)
+    flex: "unset",
+    size: 150,
+    cell: ({ row }: any) => {
+      const raw = row.original;
+      let shownText = true;
+      if (
+        !raw?.OutageReasonTypeId ||
+        !raw?.outageSource ||
+        !raw?.OutageCauseTypeId
+      ){
+        shownText = false;
+      }
+        return (
+          <span style={{ color: shownText ? "#067647" : "#ce0000" }}>
+            {shownText ? "ARŞİVE UYGUN" : "EKSİK VERİ VAR"}
+          </span>
+        );
+    },
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={outageStatusTypeIdSelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
+      </div>
+    ),
+  },
+];

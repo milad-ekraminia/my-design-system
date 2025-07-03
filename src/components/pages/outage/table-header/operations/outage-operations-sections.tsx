@@ -112,10 +112,6 @@ const OutageOperationSections = ({
           title={modalValues.title}
           handleConfirm={handleConfirm}
           onCancel={handleCancel}
-          submitButtonText={"Onayla"}
-          cancelButtonText="Vazgeç"
-          footerType="confirmationNotif"
-          modalSize="md"
           formValues={formValues}
         />
       ) : null}

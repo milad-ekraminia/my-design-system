@@ -568,6 +568,10 @@
   flex-direction: column;
   gap: var(--spacing-xl);
 }
+.archive-outage-wrapper{
+  padding: 0 var(--spacing-xl);
+  max-width:1298px;
+}
 .archive-outage {
   @include flex-center(flex-start, flex-start);
   flex-direction: column;

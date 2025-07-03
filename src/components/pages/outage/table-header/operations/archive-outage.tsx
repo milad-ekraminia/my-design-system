@@ -1,7 +1,14 @@
-import {  JSX } from "react";
+import { JSX, useState } from "react";
 import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
+import Table from "@/components/ui/Table/table";
+import { outageArchiveTableColumns as outageColumnsConfig } from "@/helpers/data/outage";
+import { useTranslation } from "react-i18next";
+import { useArchiveOutage } from "@/hooks/outage/use-archive-outages";
+import { useQueryClient } from "@tanstack/react-query";
+import { useToast } from "@/providers/toast-provider";
+
 interface ArchiveProps {
   selectedRows: number[];
   outageData: any;
@@ -15,17 +22,9 @@ interface ArchiveProps {
   onClose: () => void;
   title: string;
 
-  handleConfirm:any;
+  handleConfirm: any;
   onCancel: () => void;
-  submitButtonText?: string;
-  cancelButtonText?: string;
-  modalSize?: "sm" | "md" | "lg" | "full";
-  footerType?:
-    | "confirmationNotif"
-    | "confirmationError"
-    | "fullNotif"
-    | "addNotif"
-    | "noFooter";
+
   formValues: any;
 }
 const ArchiveOutage = ({
@@ -38,14 +37,16 @@ const ArchiveOutage = ({
   formValues,
   handleConfirm,
   onCancel,
-  submitButtonText = "Confirm",
-  cancelButtonText = "Cancel",
-  footerType = "confirmationNotif",
-  modalSize = "sm",
 }: ArchiveProps) => {
-  console.log("🚀 ~ modalValues:", modalValues)
+  const queryClient = useQueryClient();
+  const { showToast } = useToast();
   const dispatch = useDispatch();
+  const { t } = useTranslation();
+  const [selectedArchiveRows, setSelectedArchiveRows] = useState<number[]>([]);
 
+  const tableRows = selectedRows?.map((selectedRow) => {
+    return outageData?.find((item: any) => item?.outageID == selectedRow);
+  });
   const outageRow = (id: any) => {
     const outageId = outageData?.find((item: any) => item.outageId === id);
     return outageId;
@@ -60,11 +61,48 @@ const ArchiveOutage = ({
         rowData: outageRow(rowData),
       })
     );
-    onCancel()
+    onCancel();
   };
-  const onConfirm = ()=>{
-    handleConfirm({ chosenRows: selectedRows, formValues });
-  }
+  const handleTableRowClick = (rowData: any) => {
+    dispatch(
+      openDrawer({
+        title: "TBC524",
+        type: "outage",
+        id: rowData?.outageID,
+        rowData,
+      })
+    );
+    onCancel();
+  };
+  const archiveOutage = useArchiveOutage();
+
+  const onConfirm = () => {
+    archiveOutage.mutate(
+      {
+        list: selectedArchiveRows,
+      },
+      {
+        onSuccess: (data) => {
+          queryClient.invalidateQueries({ queryKey: ["outages"] });
+          const { responseMessage, responseStatusCode } = data ?? {};
+          if (responseStatusCode === 600) {
+            showToast(responseMessage, "success");
+          } else {
+            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+          }
+          onClose();
+        },
+        onError: (error: any) => {
+          const responseMessage =
+            error?.response?.data?.responseMessage ?? "İşlem Başarısız"; // Fallback message
+
+          showToast(responseMessage, "error");
+          onClose();
+        },
+      }
+    );
+    // handleConfirm({ chosenRows: selectedRows, formValues });
+  };
   const notifText = (
     <span className="archive-outage__title">
       <span>Seçtiğiniz</span>
@@ -89,10 +127,35 @@ const ArchiveOutage = ({
       <span> Onaylıyor musunuz?</span>
     </span>
   );
+  const selectRowsHandler = (id: number, isAll = false) => {
+    if (isAll) {
+      if (selectedArchiveRows?.length === tableRows.length) {
+        deselectAllRows();
+      } else {
+        selectAllRows();
+      }
+    } else {
+      if (selectedArchiveRows?.includes(id)) {
+        setSelectedArchiveRows(
+          selectedArchiveRows?.filter((rowId) => rowId !== id)
+        );
+      } else {
+        setSelectedArchiveRows([...selectedArchiveRows, id]);
+      }
+    }
+  };
 
+  const selectAllRows = () => {
+    setSelectedArchiveRows(tableRows?.map((row: any) => row.outageID));
+  };
+
+  const deselectAllRows = () => {
+    setSelectedArchiveRows([]);
+  };
   const renderContent = () => {
     return <p className="archive-outage">{notifText}</p>;
   };
+  const outageColumns = outageColumnsConfig(handleTableRowClick, t);
 
   return (
     <NotificationModal
@@ -101,12 +164,25 @@ const ArchiveOutage = ({
       title={title}
       onConfirm={onConfirm}
       onCancel={onCancel}
-      submitButtonText={submitButtonText}
-      cancelButtonText={cancelButtonText}
-      footerType={footerType}
-      modalSize={modalSize}
+      submitButtonText={"Uygun Olan Kesintileri Arşivle"}
+      cancelButtonText="Vazgeç"
+      footerType="confirmationNotif"
+      // modalSize={"md"}
+      description={modalValues?.description}
+      disabled={selectedArchiveRows?.length < 1}
     >
-      {renderContent()}{" "}
+      <div className="archive-outage-wrapper">
+        <Table
+          data={tableRows ?? []}
+          columns={outageColumns}
+          maxHeight="320px"
+          idKey="outageID"
+          hasPagination={false}
+          selectRowsHandler={selectRowsHandler}
+          hasCheckbox
+          selectedRows={selectedArchiveRows}
+        />
+      </div>
     </NotificationModal>
   );
 };

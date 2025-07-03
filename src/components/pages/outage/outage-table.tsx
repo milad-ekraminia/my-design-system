@@ -97,7 +97,7 @@ const OutageTable = () => {
 
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
-      if (selectedRows?.length === data?.items.length) {
+      if (selectedRows?.length === data?.data?.items.length) {
         deselectAllRows();
       } else {
         selectAllRows();
@@ -112,7 +112,7 @@ const OutageTable = () => {
   };
 
   const selectAllRows = () => {
-    setSelectedRows(data?.items?.map((row: any) => row.outageID));
+    setSelectedRows(data?.data?.items?.map((row: any) => row.outageID));
   };
 
   const deselectAllRows = () => {
@@ -135,9 +135,9 @@ const OutageTable = () => {
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };
-  useEffect(()=>{
-    setSelectedRows([])
-  },[page])
+  useEffect(() => {
+    setSelectedRows([]);
+  }, [page]);
   return (
     <>
       <div

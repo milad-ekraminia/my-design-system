@@ -4,14 +4,14 @@ import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage-tabl
 import { useOutages } from "@/hooks/outage";
 import { useOutageActions } from "@/hooks/use-outage-actions";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { useEffect, useRef, useState } from "react";
+import {  useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import "./outage.scss";
 import OutageOperationContent from "./table-header/operations/outage-operation-content";
 import OutageOperationSections from "./table-header/operations/outage-operations-sections";
 import OutageTableHeader from "./table-header/outage-table-header";
 import { useTranslation } from "react-i18next";
-import { TableFilter } from "@/types/table-filter";
+import { useTableFilters } from "@/hooks/use-table-filters";
 
 const OutageTable = () => {
   const dispatch = useDispatch();
@@ -54,38 +54,25 @@ const OutageTable = () => {
       })
     );
   };
-  const [appliedFilters, setAppliedFilters] = useState<TableFilter[]>([]);
-  console.log("🚀 ~ OutageTable ~ appliedFilters:", appliedFilters)
-  const handleFilterChange = (
-    key: string,
-    filterType: string,
-    value: string | number | { start?: string; end?: string }
-  ) => {
-    console.log("🚀 ~  FiltersItem:", key,filterType,value);
-    setAppliedFilters((prev) => {
-      const withoutCurrent = prev.filter((f) => f.key !== key);
+  const tableName = "outage";
+  const {
+    filters: appliedFilters,
+    setFilter: onFilterChange,
+    clearFilters: onFilterClear,
+    removeFilterByKey,
+  } = useTableFilters(tableName);
 
-      // handle empty date ranges or empty values
-      if (
-        value === "" ||
-        value == null ||
-        (typeof value === "object" &&
-          !value.start?.trim() &&
-          !value.end?.trim())
-      ) {
-        return withoutCurrent;
-      }
-
-      return [...withoutCurrent, { key, filterType, value }];
-    });
-  };
   const outageColumns = outageColumnsConfig(
     handleRowClick,
     t,
     appliedFilters,
-    handleFilterChange
+    onFilterChange
   );
-  const { data, isLoading } = useOutages(page, pageSize);
+  const { data, isLoading, refetch } = useOutages(
+    page,
+    pageSize,
+    appliedFilters
+  );
   const [columnOrder, setColumnOrder] = useState<any>(
     outageColumns?.map((col) => col.accessorKey)
   );
@@ -94,33 +81,13 @@ const OutageTable = () => {
     outageColumns?.map((col) => col?.accessorKey)
   );
 
-  // This holds the **working** filters inside the filter UI before submit
-  const [workingFilters, setWorkingFilters] = useState<{
-    [key: string]: TableFilter;
-  }>({});
 
-  // Called on filter input change, updates workingFilters
-  const onFilterChange = (
-    key: string,
-    filterType: string,
-    value: string | number
-  ) => {
-    setWorkingFilters((prev) => ({
-      ...prev,
-      [key]: { key, filterType, value },
-    }));
-  };
 
-  // Called when user presses Submit in the filter dropdown
   const onFilterSubmit = () => {
-    setAppliedFilters(Object.values(workingFilters));
-    // now you can send `appliedFilters` to your backend
-    console.log("Submit filters:", Object.values(workingFilters));
+    setPage(0); // Reset to first page on filter submit
+    refetch();
   };
-  const onFilterClear = () => {
-    setWorkingFilters({});
-    setAppliedFilters([]);
-  };
+
 
   const effectiveColumns = columnOrder
     .filter((accessorKey: any) => selectedColumnKeys.includes(accessorKey))
@@ -193,10 +160,10 @@ const OutageTable = () => {
 
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
-  };
-  useEffect(() => {
     setSelectedRows([]);
-  }, [page]);
+    refetch(); // ✅ manual refetch on page change
+  };
+  
   return (
     <>
       <div
@@ -238,6 +205,7 @@ const OutageTable = () => {
           onFilterChange={onFilterChange}
           onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
+          removeFilterByKey={removeFilterByKey}
         />
         {contextMenu && (
           <div

@@ -22,6 +22,7 @@ interface IHeaderProps {
   ) => void; // Called on filter input change (local working filters)
   onFilterSubmit?: () => void; // Called when user submits filter
   onFilterClear?: () => void; // Called when user clears filters
+  removeFilterByKey?: (id: any) => void;
 }
 
 const TableHeaderMemo = ({
@@ -34,7 +35,9 @@ const TableHeaderMemo = ({
   appliedFilters = [],
   onFilterChange,
   onFilterSubmit,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   onFilterClear,
+  removeFilterByKey,
 }: IHeaderProps) => {
   const thRef = useRef<HTMLTableCellElement>(null);
 
@@ -64,7 +67,10 @@ const TableHeaderMemo = ({
 
             // Find current filter for this column if any
             const currentFilter = getFilterForColumn(columnId);
-
+            const columnDef = header.column.columnDef as {
+              accessorKey?: string;
+            };
+            const accessorKey = columnDef.accessorKey;
             return (
               <th
                 key={header.id}
@@ -114,7 +120,12 @@ const TableHeaderMemo = ({
                         <Button variant="primary" onClick={onFilterSubmit}>
                           Filtre
                         </Button>
-                        <Button variant="secondary" onClick={onFilterClear}>
+                        <Button
+                          variant="secondary"
+                          onClick={() => {
+                            removeFilterByKey?.(accessorKey);
+                          }}
+                        >
                           Sil
                         </Button>
                       </div>

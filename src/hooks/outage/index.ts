@@ -6,13 +6,19 @@ import {
 import { fetchOutageGrid } from "@/services/outages/outageGrid";
 import { PostOutagesCancellation } from "@/services/outages/outagesCancellation";
 import { CardParams } from "@/types/services/cards";
+import { TableFilter } from "@/types/table-filter";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-export const useOutages = (page: number = 0, pageSize = 10) => {
+export const useOutages = (
+  page: number = 0,
+  pageSize = 10,
+  appliedFilters: TableFilter[] = []
+) => {
   return useQuery({
-    queryKey: ["outages", page, pageSize],
+    queryKey: ["outages", page, pageSize, appliedFilters],
 
-    queryFn: () => fetchOutageGrid({ page: page + 1, pageSize }),
+    queryFn: () =>
+      fetchOutageGrid({ page: page + 1, pageSize, appliedFilters }),
     staleTime: 1000 * 60 * 5,
   });
 };

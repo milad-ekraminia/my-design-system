@@ -40,6 +40,7 @@ const Table = <T,>({
   onFilterChange,
   onFilterSubmit,
   onFilterClear,
+  removeFilterByKey,
 }: ITableProps<T>) => {
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const totalPages = totalPagesProp ?? 10;
@@ -123,21 +124,6 @@ const Table = <T,>({
     >
       {headerChildren}
       <div ref={tableContainerRef} className={`table-container`}>
-        {/* {isLoading && (
-          <div
-            className="loading-overlay"
-            style={{
-              position: "absolute",
-              top: "50%",
-              left: "50%",
-              transform: "translate(-50%,-50%) ",
-              zIndex: "100",
-            }}
-          >
-            {renderLoading?.()}
-          </div>
-        )} */}
-
         <table className="table-x">
           <TableHeader
             headerGroups={table.getHeaderGroups()}
@@ -150,6 +136,7 @@ const Table = <T,>({
             onFilterChange={onFilterChange}
             onFilterSubmit={onFilterSubmit}
             onFilterClear={onFilterClear}
+            removeFilterByKey={removeFilterByKey}
           />
           <tbody
             className="table-body"

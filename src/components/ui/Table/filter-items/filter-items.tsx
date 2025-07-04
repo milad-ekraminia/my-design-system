@@ -15,16 +15,16 @@ export const DateRangeFilter = ({
     filterType: string,
     value: string | number | { start?: string; end?: string }
   ) => void;
-  type:string;
+  type: string;
 }) => {
   const handleStartChange = (dateObj: any) => {
     const newStart = dateObj?.format("YYYY-MM-DD HH:mm") || "";
-    console.log("🚀 ~ handleStartChange ~ newStart:", newStart)
+    console.log("🚀 ~ handleStartChange ~ newStart:", newStart);
     onFilterChange(type, "between", {
       ...value,
       start: newStart,
     });
-    console.log("🚀 ~ handleStartChange ~ onFilterChange:", onFilterChange)
+    console.log("🚀 ~ handleStartChange ~ onFilterChange:", onFilterChange);
   };
 
   const handleEndChange = (dateObj: any) => {
@@ -53,7 +53,7 @@ interface TextFilterProps {
     value: string | number | { start?: string; end?: string }
   ) => void;
 }
-  
+
 export function TextFilter({
   columnKey,
   value,
@@ -71,8 +71,13 @@ export function TextFilter({
 
   const handleSelectChange = (newType: string) => {
     setSelectedType(newType);
-    // Send immediately to parent
-    onFilterChange(columnKey, newType, inputValue);
+
+    if (newType === "isNull" || newType === "isNotNull") {
+      setInputValue(""); // Clear the input
+      onFilterChange(columnKey, newType, ""); // Set value as empty string
+    } else {
+      onFilterChange(columnKey, newType, inputValue);
+    }
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -102,4 +107,3 @@ export function TextFilter({
     </div>
   );
 }
-  

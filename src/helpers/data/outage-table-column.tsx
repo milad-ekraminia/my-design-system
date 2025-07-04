@@ -105,7 +105,10 @@ export const outageColumns = (
         (f) => f.key === "startTime" && f.filterType === "between"
       );
 
-      const value = (filter?.value ?? {}) as { start?: string; end?: string };
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
 
       return (
         <DateRangeFilter
@@ -130,7 +133,10 @@ export const outageColumns = (
         (f) => f.key === "endTime" && f.filterType === "between"
       );
 
-      const value = (filter?.value ?? {}) as { start?: string; end?: string };
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
 
       return (
         <DateRangeFilter
@@ -304,7 +310,10 @@ export const outageColumns = (
         (f) => f.key === "plannedStart" && f.filterType === "between"
       );
 
-      const value = (filter?.value ?? {}) as { start?: string; end?: string };
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
 
       return (
         <DateRangeFilter
@@ -328,7 +337,10 @@ export const outageColumns = (
         (f) => f.key === "plannedEnd" && f.filterType === "between"
       );
 
-      const value = (filter?.value ?? {}) as { start?: string; end?: string };
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
 
       return (
         <DateRangeFilter
@@ -455,7 +467,10 @@ export const outageColumns = (
         (f) => f.key === "createdAt" && f.filterType === "between"
       );
 
-      const value = (filter?.value ?? {}) as { start?: string; end?: string };
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
 
       return (
         <DateRangeFilter
@@ -486,7 +501,10 @@ export const outageColumns = (
         (f) => f.key === "updatedAt" && f.filterType === "between"
       );
 
-      const value = (filter?.value ?? {}) as { start?: string; end?: string };
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
 
       return (
         <DateRangeFilter

@@ -106,7 +106,7 @@ const NotificationTable = () => {
   const notificationColumns = notificationColumnsConfig(
     handleRowClick,
     t,
-    appliedFilters,
+    tempFilters,
     setFilter
   );
   const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(

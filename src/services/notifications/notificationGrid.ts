@@ -11,13 +11,29 @@ export async function fetchNotificationGrid({
   appliedFilters: TableFilter[];
 }) {
   const normalizedFilters = appliedFilters.map((filter) => {
+    let normalizedValue = filter.value;
+
+    // If value is an array (e.g. multi-select), join with comma
     if (Array.isArray(filter.value)) {
-      return {
-        ...filter,
-        value: filter.value.join(","),
-      };
+      normalizedValue = filter.value.join(",");
     }
-    return filter;
+
+    // If it's a date range object, convert to "start,end"
+    else if (
+      filter.filterType === "between" &&
+      typeof filter.value === "object" &&
+      filter.value !== null &&
+      ("start" in filter.value || "end" in filter.value)
+    ) {
+      const start = filter.value.start || "";
+      const end = filter.value.end || "";
+      normalizedValue = `${start},${end}`;
+    }
+
+    return {
+      ...filter,
+      value: normalizedValue,
+    };
   });
   return await getFormDataPost({
     endPoint: `check-notification-grid`,

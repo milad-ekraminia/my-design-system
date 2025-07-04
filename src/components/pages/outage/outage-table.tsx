@@ -84,25 +84,25 @@ const OutageTable = () => {
       (Array.isArray(value) && value.length === 0) ||
       (typeof value === "object" &&
         !Array.isArray(value) &&
+        // 🔧 Change: remove filter only if BOTH start and end are empty
         !value.start?.trim() &&
         !value.end?.trim());
 
     setTempFilters((prev) => {
       if (isEmpty) {
-        // Remove filter by key
         return prev.filter((f) => f.key !== key);
       } else {
-        // Replace or add the filter
         const others = prev.filter((f) => f.key !== key);
         return [...others, { key, filterType, value }];
       }
     });
   };
+  
 
   const outageColumns = outageColumnsConfig(
     handleRowClick,
     t,
-    appliedFilters,
+    tempFilters,
     setFilter
   );
 

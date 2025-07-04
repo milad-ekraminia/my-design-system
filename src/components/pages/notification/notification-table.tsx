@@ -11,6 +11,7 @@ import NotificationTableHeader from "./table-header/notification-table-header";
 import NotificationOperationsContent from "./table-header/operations/notification-operations-content";
 import NotificationOperationsSections from "./table-header/operations/notification-operations-sections";
 import { useTranslation } from "react-i18next";
+import { useTableFilters } from "@/hooks/use-table-filters";
 
 const NotificationTable = () => {
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
@@ -44,7 +45,14 @@ const NotificationTable = () => {
     setForwardDrawer,
     setSeperateInterruptionShow,
   } = useNotificationOperations();
-
+  const tableName = "notification";
+  const {
+    filters: appliedFilters,
+    setFilter: onFilterChange,
+    clearFilters: onFilterClear,
+    removeFilterByKey,
+    setRefetchCallback,
+  } = useTableFilters(tableName);
   const handleRowClick = (rowData: any) => {
     dispatch(
       openDrawer({
@@ -59,8 +67,21 @@ const NotificationTable = () => {
   const [page, setPage] = useState<number>(0);
 
   const pageSize = 10;
-  const { data, isLoading } = useNotifcation(page, pageSize);
-  const notificationColumns = notificationColumnsConfig(handleRowClick, t);
+    
+    const { data, isLoading, refetch } = useNotifcation(
+      page,
+      pageSize,
+      appliedFilters
+    );
+    useEffect(() => {
+      setRefetchCallback(refetch);
+    }, [refetch]);
+  const notificationColumns = notificationColumnsConfig(
+    handleRowClick,
+    t,
+    appliedFilters,
+    onFilterChange
+  );
   const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
     notificationColumns.map((col) => col.accessorKey)
   );
@@ -138,10 +159,14 @@ const NotificationTable = () => {
   };
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
-  };
-  useEffect(() => {
     setSelectedRows([]);
-  }, [page]);
+    refetch(); // ✅ manual refetch on page change
+  };
+
+  const onFilterSubmit = () => {
+    setPage(0); // Reset to first page on filter submit
+    refetch();
+  };
   return (
     <>
       <div
@@ -179,6 +204,11 @@ const NotificationTable = () => {
           setCurrentPage={setPage}
           currentPage={page}
           pageChangeHanlder={handlePageChange}
+          appliedFilters={appliedFilters}
+          onFilterChange={onFilterChange}
+          onFilterSubmit={onFilterSubmit}
+          onFilterClear={onFilterClear}
+          removeFilterByKey={removeFilterByKey}
         />
         {contextMenu && (
           <div

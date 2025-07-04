@@ -1,11 +1,20 @@
+import { useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { TableFilter } from "@/types/table-filter";
-import { clearTableFilters, removeTableFilter, setTableFilter } from "@/store/app/filter-slice";
+import {
+  clearTableFilters,
+  removeTableFilter,
+  setTableFilter,
+} from "@/store/app/filter-slice";
 import { RootState } from "@/store/app/store";
 
-export const useTableFilters = (tableName: string, refetch?: () => void) => {
+export const useTableFilters = (tableName: string) => {
   const dispatch = useDispatch();
+  const refetchRef = useRef<() => void | undefined>(undefined);
+  const setRefetchCallback = (cb: () => void) => {
+    refetchRef.current = cb;
+  };
 
   const filters: TableFilter[] =
     useSelector((state: RootState) => state.tableFilters.filters[tableName]) ||
@@ -27,11 +36,13 @@ export const useTableFilters = (tableName: string, refetch?: () => void) => {
         })
       );
     }
+
+    refetchRef.current?.(); // ✅ Trigger refetch after setting filter
   };
 
   const clearFilters = () => {
     dispatch(clearTableFilters(tableName));
-    refetch?.(); // ✅ Trigger refetch if provided
+    refetchRef.current?.(); // ✅ Trigger refetch
   };
 
   const getFilterValue = (key: string) => {
@@ -40,13 +51,15 @@ export const useTableFilters = (tableName: string, refetch?: () => void) => {
 
   const removeFilterByKey = (key: string) => {
     dispatch(removeTableFilter({ table: tableName, key }));
-    refetch?.(); // ✅ Trigger refetch if provided
+    refetchRef.current?.(); // ✅ Trigger refetch
   };
+
   return {
     filters,
     setFilter,
-     clearFilters,
+    clearFilters,
     getFilterValue,
     removeFilterByKey,
+    setRefetchCallback, // ✅ expose it
   };
 };

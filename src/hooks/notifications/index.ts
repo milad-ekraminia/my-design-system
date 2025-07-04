@@ -16,6 +16,7 @@ import {
 } from "@/services/notifications/seperateInterruption";
 import { fetchStationWithAddress } from "@/services/notifications/stationWithAddres";
 import { CardParams } from "@/types/services/cards";
+import { TableFilter } from "@/types/table-filter";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export const useActiveNotificationCount = (params: CardParams) => {
@@ -61,10 +62,15 @@ export const useNotificationCards = (params: CardParams) => {
     },
   };
 };
-export const useNotifcation = (page: number = 1, pageSize = 10) => {
+export const useNotifcation = (
+  page: number = 1,
+  pageSize = 10,
+  appliedFilters: TableFilter[] = []
+) => {
   return useQuery({
     queryKey: ["NotificationGrid", page, pageSize],
-    queryFn: () => fetchNotificationGrid({ page: page + 1, pageSize }),
+    queryFn: () =>
+      fetchNotificationGrid({ page: page + 1, pageSize, appliedFilters }),
     staleTime: 1000 * 60 * 5,
   });
 };

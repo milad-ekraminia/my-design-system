@@ -4,7 +4,7 @@ import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage-tabl
 import { useOutages } from "@/hooks/outage";
 import { useOutageActions } from "@/hooks/use-outage-actions";
 import { openDrawer } from "@/store/app/drawer-slice";
-import {  useRef, useState } from "react";
+import {  useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import "./outage.scss";
 import OutageOperationContent from "./table-header/operations/outage-operation-content";
@@ -60,19 +60,23 @@ const OutageTable = () => {
     setFilter: onFilterChange,
     clearFilters: onFilterClear,
     removeFilterByKey,
+    setRefetchCallback,
   } = useTableFilters(tableName);
-
+  const { data, isLoading, refetch } = useOutages(
+    page,
+    pageSize,
+    appliedFilters
+  );
+  useEffect(() => {
+    setRefetchCallback(refetch);
+  }, [refetch]);
   const outageColumns = outageColumnsConfig(
     handleRowClick,
     t,
     appliedFilters,
     onFilterChange
   );
-  const { data, isLoading, refetch } = useOutages(
-    page,
-    pageSize,
-    appliedFilters
-  );
+
   const [columnOrder, setColumnOrder] = useState<any>(
     outageColumns?.map((col) => col.accessorKey)
   );

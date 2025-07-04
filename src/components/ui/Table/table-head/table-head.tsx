@@ -112,10 +112,10 @@ const TableHeaderMemo = ({
                     bottomButtons={
                       <div style={{ display: "flex", gap: "10px" }}>
                         <Button variant="primary" onClick={onFilterSubmit}>
-                          Apply Filter
+                          Filtre
                         </Button>
                         <Button variant="secondary" onClick={onFilterClear}>
-                          Clear Filter
+                          Sil
                         </Button>
                       </div>
                     }
@@ -127,7 +127,7 @@ const TableHeaderMemo = ({
                           currentFilter?.filterType || "string",
                           value
                         ),
-                      currentFilter?.value 
+                      currentFilter?.value
                     )}
                   </PortalDropdownWrapper>
                 )}

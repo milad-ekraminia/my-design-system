@@ -55,14 +55,27 @@ const OutageTable = () => {
     );
   };
   const [appliedFilters, setAppliedFilters] = useState<TableFilter[]>([]);
+  console.log("🚀 ~ OutageTable ~ appliedFilters:", appliedFilters)
   const handleFilterChange = (
     key: string,
     filterType: string,
-    value: string | number
+    value: string | number | { start?: string; end?: string }
   ) => {
+    console.log("🚀 ~  FiltersItem:", key,filterType,value);
     setAppliedFilters((prev) => {
       const withoutCurrent = prev.filter((f) => f.key !== key);
-      if (value === "" || value == null) return withoutCurrent; // Remove filter if empty
+
+      // handle empty date ranges or empty values
+      if (
+        value === "" ||
+        value == null ||
+        (typeof value === "object" &&
+          !value.start?.trim() &&
+          !value.end?.trim())
+      ) {
+        return withoutCurrent;
+      }
+
       return [...withoutCurrent, { key, filterType, value }];
     });
   };

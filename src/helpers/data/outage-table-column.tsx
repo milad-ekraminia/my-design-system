@@ -1,4 +1,3 @@
-import SelectInput from "@/components/ui/input/select-input/select-input";
 import { enumToOptions } from "../enum-converter";
 import {
   OutageCauseTypes,
@@ -15,16 +14,19 @@ import {
   DateRangeFilter,
   TextFilter,
 } from "@/components/ui/Table/filter-items/filter-items";
+import MultiSelectInput from "@/components/ui/input/multi-select-input/multi-select-input";
+
+const noop = () => {};
 
 export const outageColumns = (
   handleRowClick: (rowData: number) => void,
   t: TFunction,
-  appliedFilters: TableFilter[],
-  onFilterChange: (
+  appliedFilters: TableFilter[] = [],
+  onFilterChange?: (
     key: string,
     filterType: string,
     value: string | number | { start?: string; end?: string }
-  ) => void
+  ) => void 
 ) => [
   {
     header: "Kesinti ID",
@@ -41,7 +43,7 @@ export const outageColumns = (
           columnKey="outageID"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -82,7 +84,7 @@ export const outageColumns = (
           columnKey="wfmExternalId"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -107,7 +109,7 @@ export const outageColumns = (
 
       return (
         <DateRangeFilter
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
           value={value}
           type={"startTime"}
         />
@@ -132,7 +134,7 @@ export const outageColumns = (
 
       return (
         <DateRangeFilter
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
           value={value}
           type={"endTime"}
         />
@@ -165,7 +167,7 @@ export const outageColumns = (
           columnKey="OutageDurationSeconds"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -182,7 +184,7 @@ export const outageColumns = (
           columnKey="city"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -199,7 +201,7 @@ export const outageColumns = (
           columnKey="district"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -218,7 +220,7 @@ export const outageColumns = (
           columnKey="neighborhood"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -229,7 +231,7 @@ export const outageColumns = (
     size: 200,
     filterComponent: () => {
       const existingFilter = appliedFilters.find(
-        (f) => f.key === "neighborhood"
+        (f) => f.key === "description"
       );
 
       return (
@@ -237,7 +239,7 @@ export const outageColumns = (
           columnKey="description"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -252,12 +254,13 @@ export const outageColumns = (
     },
     filterComponent: () => {
       const existingFilter = appliedFilters.find((f) => f.key === "status");
+      console.log("🚀 ~ existingFilter:", existingFilter);
 
       return (
-        <SelectInput
+        <MultiSelectInput
           options={enumToOptions(OutageStatusTypes)}
           placeholder="Eşittir"
-          setValue={(value: any) => onFilterChange("status", "equals", value)}
+          setValue={(value: any) => onFilterChange?.("status", "equals", value)}
           selected={existingFilter?.value as any}
         />
       );
@@ -277,11 +280,11 @@ export const outageColumns = (
       );
 
       return (
-        <SelectInput
+        <MultiSelectInput
           options={enumToOptions(PlannedReasonTypes)}
           placeholder="Eşittir"
           setValue={(value: any) =>
-            onFilterChange("plannedOutageReason", "equals", value)
+            onFilterChange?.("plannedOutageReason", "equals", value)
           }
           selected={existingFilter?.value as any}
         />
@@ -305,7 +308,7 @@ export const outageColumns = (
 
       return (
         <DateRangeFilter
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
           value={value}
           type={"plannedStart"}
         />
@@ -329,7 +332,7 @@ export const outageColumns = (
 
       return (
         <DateRangeFilter
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
           value={value}
           type={"plannedEnd"}
         />
@@ -348,11 +351,11 @@ export const outageColumns = (
       const existingFilter = appliedFilters.find((f) => f.key === "outageType");
 
       return (
-        <SelectInput
+        <MultiSelectInput
           options={enumToOptions(OutageTypes)}
           placeholder="Eşittir"
           setValue={(value: any) =>
-            onFilterChange("outageType", "equals", value)
+            onFilterChange?.("outageType", "equals", value)
           }
           selected={existingFilter?.value as any}
         />
@@ -373,11 +376,11 @@ export const outageColumns = (
       );
 
       return (
-        <SelectInput
+        <MultiSelectInput
           options={enumToOptions(OutageSourceTypes)}
           placeholder="Eşittir"
           setValue={(value: any) =>
-            onFilterChange("outageSource", "equals", value)
+            onFilterChange?.("outageSource", "equals", value)
           }
           selected={existingFilter?.value as any}
         />
@@ -398,7 +401,7 @@ export const outageColumns = (
           columnKey="OutageReasonTypeId"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -417,7 +420,7 @@ export const outageColumns = (
           columnKey="OutageCauseTypeId"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -434,7 +437,7 @@ export const outageColumns = (
           columnKey="gisId"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -456,7 +459,7 @@ export const outageColumns = (
 
       return (
         <DateRangeFilter
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
           value={value}
           type={"createdAt"}
         />
@@ -487,7 +490,7 @@ export const outageColumns = (
 
       return (
         <DateRangeFilter
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
           value={value}
           type={"updatedAt"}
         />
@@ -509,7 +512,7 @@ export const outageColumns = (
           columnKey="totalAffectedSubscribers"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -532,7 +535,7 @@ export const outageColumns = (
           columnKey="source"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -556,7 +559,7 @@ export const outageColumns = (
           columnKey="stationName"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -573,7 +576,7 @@ export const outageColumns = (
           columnKey="gisId"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -590,7 +593,7 @@ export const outageColumns = (
           columnKey="step"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -610,7 +613,7 @@ export const outageColumns = (
           columnKey="customUserName"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -627,10 +630,10 @@ export const outageColumns = (
       const existingFilter = appliedFilters.find((f) => f.key === "cause");
 
       return (
-        <SelectInput
+        <MultiSelectInput
           options={enumToOptions(OutageCauseTypes)}
           placeholder="Eşittir"
-          setValue={(value: any) => onFilterChange("cause", "equals", value)}
+          setValue={(value: any) => onFilterChange?.("cause", "equals", value)}
           selected={existingFilter?.value as any}
         />
       );
@@ -650,10 +653,10 @@ export const outageColumns = (
       const existingFilter = appliedFilters.find((f) => f.key === "reason");
 
       return (
-        <SelectInput
+        <MultiSelectInput
           options={enumToOptions(OutageReasonTypes)}
           placeholder="Eşittir"
-          setValue={(value: any) => onFilterChange("reason", "equals", value)}
+          setValue={(value: any) => onFilterChange?.("reason", "equals", value)}
           selected={existingFilter?.value as any}
         />
       );

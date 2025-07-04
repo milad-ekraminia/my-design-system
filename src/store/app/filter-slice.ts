@@ -80,6 +80,15 @@ const filterSlice = createSlice({
       saveToLocalStorage(state.filters);
     },
 
+    setTableFilters: (
+      state,
+      action: PayloadAction<{ table: string; filters: FilterItem[] }>
+    ) => {
+      const { table, filters } = action.payload;
+      state.filters[table] = filters;
+      saveToLocalStorage(state.filters);
+    },
+
     hydrateAllFiltersFromStorage: (state) => {
       state.filters = loadFromLocalStorage();
     },
@@ -91,6 +100,7 @@ export const {
   removeTableFilter,
   clearTableFilters,
   hydrateAllFiltersFromStorage,
+  setTableFilters,
 } = filterSlice.actions;
 
 export default filterSlice.reducer;

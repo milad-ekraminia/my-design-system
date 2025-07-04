@@ -1,9 +1,9 @@
 import { useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import { TableFilter } from "@/types/table-filter";
 import {
   clearTableFilters,
+  FilterItem,
   removeTableFilter,
   setTableFilter,
 } from "@/store/app/filter-slice";
@@ -16,33 +16,36 @@ export const useTableFilters = (tableName: string) => {
     refetchRef.current = cb;
   };
 
-  const filters: TableFilter[] =
+  const filters: FilterItem[] =
     useSelector((state: RootState) => state.tableFilters.filters[tableName]) ||
     [];
 
-  const setFilter = (key: string, filterType: string, value: any) => {
-    const isEmpty =
-      value === "" ||
-      value == null ||
-      (typeof value === "object" && !value.start?.trim() && !value.end?.trim());
+    const setFilter = (key: string, filterType: string, value: any) => {
+      const isEmpty =
+        value === "" ||
+        value == null ||
+        (Array.isArray(value) && value.length === 0) || // <-- handle empty arrays here
+        (typeof value === "object" &&
+          !Array.isArray(value) && // exclude arrays from this check
+          !value.start?.trim() &&
+          !value.end?.trim());
 
-    if (isEmpty) {
-      dispatch(removeTableFilter({ table: tableName, key }));
-    } else {
-      dispatch(
-        setTableFilter({
-          table: tableName,
-          filter: { key, filterType, value },
-        })
-      );
-    }
+      if (isEmpty) {
+        dispatch(removeTableFilter({ table: tableName, key }));
+      } else {
+        dispatch(
+          setTableFilter({
+            table: tableName,
+            filter: { key, filterType, value },
+          })
+        );
+      }
 
-    refetchRef.current?.(); // ✅ Trigger refetch after setting filter
-  };
+    };
 
   const clearFilters = () => {
     dispatch(clearTableFilters(tableName));
-    refetchRef.current?.(); // ✅ Trigger refetch
+    refetchRef.current?.();
   };
 
   const getFilterValue = (key: string) => {
@@ -50,8 +53,9 @@ export const useTableFilters = (tableName: string) => {
   };
 
   const removeFilterByKey = (key: string) => {
+    console.log("🚀 ~ removeFilterByKey ~ key:", key)
     dispatch(removeTableFilter({ table: tableName, key }));
-    refetchRef.current?.(); // ✅ Trigger refetch
+    refetchRef.current?.(); 
   };
 
   return {

@@ -1,5 +1,4 @@
 
-import SelectInput from "@/components/ui/input/select-input/select-input";
 import { dateFormater } from "../format-data";
 import {
   OutageStatusTypes,
@@ -10,12 +9,14 @@ import {
 import { TableFilter } from "@/types/table-filter";
 import { DateRangeFilter, TextFilter } from "@/components/ui/Table/filter-items/filter-items";
 import { enumToOptions } from "../enum-converter";
+import MultiSelectInput from "@/components/ui/input/multi-select-input/multi-select-input";
 
+const noop = () => {};
 
 export const notificationColumns = (
   handleRowClick: (rowData: number) => void,
   t: any,
-  appliedFilters: TableFilter[],
+  appliedFilters: TableFilter[] = [],
   onFilterChange: (
     key: string,
     filterType: string,
@@ -35,7 +36,7 @@ export const notificationColumns = (
           columnKey="notificationID"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -75,7 +76,7 @@ export const notificationColumns = (
       const existingFilter = appliedFilters.find((f) => f.key === "sourceName");
 
       return (
-        <SelectInput
+        <MultiSelectInput
           options={enumToOptions(SourceSystems)}
           placeholder="Eşittir"
           setValue={(value: any) =>
@@ -101,7 +102,7 @@ export const notificationColumns = (
           columnKey="crmExternalId"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -119,7 +120,7 @@ export const notificationColumns = (
           columnKey="outageID"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -143,7 +144,7 @@ export const notificationColumns = (
           columnKey="outageStatus"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -168,7 +169,7 @@ export const notificationColumns = (
 
       return (
         <DateRangeFilter
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
           value={value}
           type={"createdAt"}
         />
@@ -188,7 +189,7 @@ export const notificationColumns = (
           columnKey="city"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -205,7 +206,7 @@ export const notificationColumns = (
           columnKey="district"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -224,7 +225,7 @@ export const notificationColumns = (
           columnKey="neighborhood"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -242,7 +243,7 @@ export const notificationColumns = (
           columnKey="facilityId"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -262,7 +263,7 @@ export const notificationColumns = (
           columnKey="transformerFacilityId"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -286,7 +287,7 @@ export const notificationColumns = (
       );
 
       return (
-        <SelectInput
+        <MultiSelectInput
           options={enumToOptions(SubjectTypes)}
           placeholder="Eşittir"
           setValue={(value: any) =>
@@ -313,7 +314,7 @@ export const notificationColumns = (
       const existingFilter = appliedFilters.find((f) => f.key === "statusCode");
 
       return (
-        <SelectInput
+        <MultiSelectInput
           options={enumToOptions(OutageStatusTypes)}
           placeholder="Eşittir"
           setValue={(value: any) =>
@@ -341,7 +342,7 @@ export const notificationColumns = (
       const existingFilter = appliedFilters.find((f) => f.key === "priority");
 
       return (
-        <SelectInput
+        <MultiSelectInput
           options={enumToOptions(PriorityTypes)}
           placeholder="Eşittir"
           setValue={(value: any) => onFilterChange("priority", "equals", value)}
@@ -373,7 +374,7 @@ export const notificationColumns = (
 
       return (
         <DateRangeFilter
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
           value={value}
           type={"recordedAt"}
         />
@@ -395,7 +396,7 @@ export const notificationColumns = (
           columnKey="outageNetworkGisId"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -415,7 +416,7 @@ export const notificationColumns = (
           columnKey="notificationNetworkGisId"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -433,7 +434,7 @@ export const notificationColumns = (
           columnKey="ompId"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },

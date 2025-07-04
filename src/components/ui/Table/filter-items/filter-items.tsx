@@ -59,34 +59,35 @@ export function TextFilter({
   value,
   filterType,
   onFilterChange,
-}: TextFilterProps) {
+}: Readonly<TextFilterProps>) {
   const [selectedType, setSelectedType] = useState(filterType || "equals");
   const [inputValue, setInputValue] = useState(value || "");
-
+  
   useEffect(() => {
     // Sync state with props if parent resets them
     setSelectedType(filterType || "equals");
     setInputValue(value || "");
   }, [filterType, value]);
-
+  
   const handleSelectChange = (newType: string) => {
-    setSelectedType(newType);
-
     if (newType === "isNull" || newType === "isNotNull") {
-      setInputValue(""); // Clear the input
-      onFilterChange(columnKey, newType, ""); // Set value as empty string
+      onFilterChange(columnKey, newType, "");
     } else {
-      onFilterChange(columnKey, newType, inputValue);
+      onFilterChange(columnKey, newType, value);
     }
   };
-
+  
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = e.target.value;
     setInputValue(newValue);
     // Send immediately to parent
     onFilterChange(columnKey, selectedType, newValue);
   };
-
+  useEffect(() => {
+    console.log("🚀 ~ selectedType:", selectedType , inputValue , value)
+    setSelectedType(filterType || "equals");
+    setInputValue(value || "");
+  }, [filterType, value]);
   return (
     <div className="table-header-filter-content">
       <SelectInput

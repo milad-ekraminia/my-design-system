@@ -4,7 +4,7 @@ import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage-tabl
 import { useOutages } from "@/hooks/outage";
 import { useOutageActions } from "@/hooks/use-outage-actions";
 import { openDrawer } from "@/store/app/drawer-slice";
-import {  useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import "./outage.scss";
 import OutageOperationContent from "./table-header/operations/outage-operation-content";
@@ -12,6 +12,7 @@ import OutageOperationSections from "./table-header/operations/outage-operations
 import OutageTableHeader from "./table-header/outage-table-header";
 import { useTranslation } from "react-i18next";
 import { useTableFilters } from "@/hooks/use-table-filters";
+import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
 
 const OutageTable = () => {
   const dispatch = useDispatch();
@@ -37,6 +38,7 @@ const OutageTable = () => {
   } = useOutageActions();
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
+  const [tempFilters, setTempFilters] = useState<FilterItem[]>([]);
   const [contextMenu, setContextMenu] = useState<{
     x: number;
     y: number;
@@ -62,7 +64,8 @@ const OutageTable = () => {
     removeFilterByKey,
     setRefetchCallback,
   } = useTableFilters(tableName);
-  const { data, isLoading, refetch } = useOutages(
+  console.log("🚀 ~ OutageTable ~ appliedFilters:", appliedFilters);
+  const { data, isLoading, refetch ,isPending } = useOutages(
     page,
     pageSize,
     appliedFilters
@@ -70,11 +73,37 @@ const OutageTable = () => {
   useEffect(() => {
     setRefetchCallback(refetch);
   }, [refetch]);
+  useEffect(() => {
+    setTempFilters(appliedFilters);
+  }, [appliedFilters]);
+
+  const setFilter = (key: string, filterType: string, value: any) => {
+    const isEmpty =
+      value === "" ||
+      value == null ||
+      (Array.isArray(value) && value.length === 0) ||
+      (typeof value === "object" &&
+        !Array.isArray(value) &&
+        !value.start?.trim() &&
+        !value.end?.trim());
+
+    setTempFilters((prev) => {
+      if (isEmpty) {
+        // Remove filter by key
+        return prev.filter((f) => f.key !== key);
+      } else {
+        // Replace or add the filter
+        const others = prev.filter((f) => f.key !== key);
+        return [...others, { key, filterType, value }];
+      }
+    });
+  };
+
   const outageColumns = outageColumnsConfig(
     handleRowClick,
     t,
     appliedFilters,
-    onFilterChange
+    setFilter
   );
 
   const [columnOrder, setColumnOrder] = useState<any>(
@@ -84,14 +113,10 @@ const OutageTable = () => {
   const [selectedColumnKeys, setSelectedColumnKeys] = useState<any>(
     outageColumns?.map((col) => col?.accessorKey)
   );
-
-
-
   const onFilterSubmit = () => {
-    setPage(0); // Reset to first page on filter submit
-    refetch();
+    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
+    setPage(0); // reset page
   };
-
 
   const effectiveColumns = columnOrder
     .filter((accessorKey: any) => selectedColumnKeys.includes(accessorKey))
@@ -167,7 +192,7 @@ const OutageTable = () => {
     setSelectedRows([]);
     refetch(); // ✅ manual refetch on page change
   };
-  
+
   return (
     <>
       <div
@@ -185,7 +210,7 @@ const OutageTable = () => {
           columns={effectiveColumns}
           renderLoading={() => <Loader />}
           maxHeight="420px"
-          isLoading={isLoading}
+          isLoading={isLoading || isPending}
           headerChildren={
             <OutageTableHeader
               selectedRows={selectedRows}

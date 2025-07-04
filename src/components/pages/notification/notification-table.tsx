@@ -12,12 +12,15 @@ import NotificationOperationsContent from "./table-header/operations/notificatio
 import NotificationOperationsSections from "./table-header/operations/notification-operations-sections";
 import { useTranslation } from "react-i18next";
 import { useTableFilters } from "@/hooks/use-table-filters";
+import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
 
 const NotificationTable = () => {
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
   const { t } = useTranslation();
 
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
+    const [tempFilters, setTempFilters] = useState<FilterItem[]>([]);
+  
   const [contextMenu, setContextMenu] = useState<{
     x: number;
     y: number;
@@ -68,7 +71,7 @@ const NotificationTable = () => {
 
   const pageSize = 10;
     
-    const { data, isLoading, refetch } = useNotifcation(
+    const { data, isLoading, refetch, isPending } = useNotifcation(
       page,
       pageSize,
       appliedFilters
@@ -76,11 +79,35 @@ const NotificationTable = () => {
     useEffect(() => {
       setRefetchCallback(refetch);
     }, [refetch]);
+    useEffect(() => {
+      setTempFilters(appliedFilters);
+    }, [appliedFilters]);
+    const setFilter = (key: string, filterType: string, value: any) => {
+      const isEmpty =
+        value === "" ||
+        value == null ||
+        (Array.isArray(value) && value.length === 0) ||
+        (typeof value === "object" &&
+          !Array.isArray(value) &&
+          !value.start?.trim() &&
+          !value.end?.trim());
+
+      setTempFilters((prev) => {
+        if (isEmpty) {
+          // Remove filter by key
+          return prev.filter((f) => f.key !== key);
+        } else {
+          // Replace or add the filter
+          const others = prev.filter((f) => f.key !== key);
+          return [...others, { key, filterType, value }];
+        }
+      });
+    };
   const notificationColumns = notificationColumnsConfig(
     handleRowClick,
     t,
     appliedFilters,
-    onFilterChange
+    setFilter
   );
   const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
     notificationColumns.map((col) => col.accessorKey)
@@ -163,10 +190,10 @@ const NotificationTable = () => {
     refetch(); // ✅ manual refetch on page change
   };
 
-  const onFilterSubmit = () => {
-    setPage(0); // Reset to first page on filter submit
-    refetch();
-  };
+   const onFilterSubmit = () => {
+     dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
+     setPage(0); // reset page
+   };
   return (
     <>
       <div
@@ -182,7 +209,7 @@ const NotificationTable = () => {
         <Table
           data={data?.data?.items ?? []}
           columns={effectiveColumns}
-          isLoading={isLoading}
+          isLoading={isLoading || isPending}
           renderLoading={() => <Loader />}
           maxHeight="400px"
           headerChildren={

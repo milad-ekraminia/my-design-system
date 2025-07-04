@@ -68,7 +68,7 @@ export const useNotifcation = (
   appliedFilters: TableFilter[] = []
 ) => {
   return useQuery({
-    queryKey: ["NotificationGrid", page, pageSize],
+    queryKey: ["NotificationGrid", page, pageSize, appliedFilters],
     queryFn: () =>
       fetchNotificationGrid({ page: page + 1, pageSize, appliedFilters }),
     staleTime: 1000 * 60 * 5,

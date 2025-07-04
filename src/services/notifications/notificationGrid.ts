@@ -10,12 +10,21 @@ export async function fetchNotificationGrid({
   pageSize: number;
   appliedFilters: TableFilter[];
 }) {
+  const normalizedFilters = appliedFilters.map((filter) => {
+    if (Array.isArray(filter.value)) {
+      return {
+        ...filter,
+        value: filter.value.join(","),
+      };
+    }
+    return filter;
+  });
   return await getFormDataPost({
     endPoint: `check-notification-grid`,
     type: "post",
     formData: {
       filtersAndSorting: {
-        filters: [...appliedFilters],
+        filters: [...normalizedFilters],
         pageNumber: page,
         pageSize: pageSize,
         sorting: "notificationId Desc",

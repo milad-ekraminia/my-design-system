@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.9] - 2025-07-08
+
+- Kesinti Arşivle aksiyonu eklendi. Toplu ve tekil işlemler iş birimiyle tekrar kararlaştırılıp güncellendi.
+- Tablo filtreleri eklendi. Filtresi olan kolonların filtre icon rengi aktif olacak ve ayrıca tüm filtreleri temizle tarzı bir şeyimizin olması lazım. Filtreler sayfa yenilendiğinde veya sitede gezinirken kalmaya devam ediyor. Kolon sıralamalarının da kalıcı olması eklenecek.
+- Datagrid boş veri görünümü güncellendi.
+- Cadde/sokak kaldırıldı.
+- Kesintiye Enerji Ver - Saat seçimi eklendi.
+
 ## [1.0.8] - 2025-06-30
 
 - Bildirimler

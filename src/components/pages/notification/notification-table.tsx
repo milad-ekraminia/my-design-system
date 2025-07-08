@@ -80,7 +80,11 @@ const NotificationTable = () => {
       setRefetchCallback(refetch);
     }, [refetch]);
     useEffect(() => {
-      setTempFilters(appliedFilters);
+      const isEqual =
+        JSON.stringify(tempFilters) === JSON.stringify(appliedFilters);
+      if (!isEqual) {
+        setTempFilters(appliedFilters);
+      }
     }, [appliedFilters]);
     const setFilter = (key: string, filterType: string, value: any) => {
       const isEmpty =

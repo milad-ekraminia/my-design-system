@@ -64,7 +64,6 @@ const OutageTable = () => {
     removeFilterByKey,
     setRefetchCallback,
   } = useTableFilters(tableName);
-  console.log("🚀 ~ OutageTable ~ appliedFilters:", appliedFilters);
   const { data, isLoading, refetch ,isPending } = useOutages(
     page,
     pageSize,
@@ -74,8 +73,17 @@ const OutageTable = () => {
     setRefetchCallback(refetch);
   }, [refetch]);
   useEffect(() => {
-    setTempFilters(appliedFilters);
+    const isEqual =
+      JSON.stringify(tempFilters) === JSON.stringify(appliedFilters);
+    if (!isEqual) {
+      setTempFilters(appliedFilters);
+    }
   }, [appliedFilters]);
+
+  // useEffect(() => {
+  //   setTempFilters(appliedFilters);
+  // }, [appliedFilters]);
+    console.log("🚀 ~ useEffect ~ appliedFilters:", appliedFilters)
 
   const setFilter = (key: string, filterType: string, value: any) => {
     const isEmpty =

@@ -34,12 +34,7 @@ const OutageTableHeader = ({
           toggleBtn={<Button leftIcon={<SettingSvg />} variant="secondary" />}
           closeButton={true}
           leftOffset="-280px"
-          bottomButtons={
-            <div>
-              <Button variant="primary">Filtre</Button>
-              <Button variant="secondary">Sil</Button>
-            </div>
-          }
+       
         >
           <SearchContent
             setSelectedColumnKeys={setSelectedColumnKeys}

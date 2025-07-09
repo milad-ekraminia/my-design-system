@@ -67,10 +67,16 @@ const TableHeaderMemo = ({
 
             // Find current filter for this column if any
             const currentFilter = getFilterForColumn(columnId);
+            console.log(
+              "🚀 ~ {headerGroup.headers.map ~ currentFilter:",
+              currentFilter
+            );
             const columnDef = header.column.columnDef as {
               accessorKey?: string;
             };
             const accessorKey = columnDef.accessorKey;
+            const checked = checkCategoryStatus();
+            const hasRadioBtn = hasRadio && index === 0;
             return (
               <th
                 key={header.id}
@@ -95,15 +101,12 @@ const TableHeaderMemo = ({
                               selectRowsHandler(-1, true);
                             }
                           }}
-                          checked={
-                            checkCategoryStatus() === "active" ||
-                            checkCategoryStatus() === "semi"
-                          }
-                          status={checkCategoryStatus()}
+                          checked={checked === "active" || checked === "semi"}
+                          status={checked}
                         />
                       </td>
                     ) : null}
-                    {hasRadio && index === 0 ? <td></td> : null}
+                    {hasRadioBtn ? <td></td> : null}
                     {flexRender(
                       header.column.columnDef.header,
                       header.getContext()
@@ -112,7 +115,9 @@ const TableHeaderMemo = ({
                 )}
                 {filterComponent && (
                   <PortalDropdownWrapper
-                    toggleBtn={<FilterSvg />}
+                    toggleBtn={
+                      <FilterSvg stroke={currentFilter ? "#000" : undefined} />
+                    }
                     closeButton={false}
                     leftOffset={-170}
                     bottomButtons={

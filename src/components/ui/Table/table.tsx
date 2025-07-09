@@ -124,6 +124,20 @@ const Table = <T,>({
     >
       {headerChildren}
       <div ref={tableContainerRef} className={`table-container`}>
+        {isLoading ? (
+          <div
+            className="loading-overlay"
+            style={{
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              transform: "translate(-50%,-50%) ",
+              zIndex: "100",
+            }}
+          >
+            {renderLoading?.()}
+          </div>
+        ) : null}
         <table className="table-x">
           <TableHeader
             headerGroups={table.getHeaderGroups()}
@@ -149,20 +163,6 @@ const Table = <T,>({
               minHeight: isLoading ? "400px" : "",
             }}
           >
-            {isLoading ? (
-              <tr
-                className="loading-overlay"
-                style={{
-                  position: "absolute",
-                  top: "50%",
-                  left: "50%",
-                  transform: "translate(-50%,-50%) ",
-                  zIndex: "100",
-                }}
-              >
-                {renderLoading?.()}
-              </tr>
-            ) : null}
             {!isLoading && data?.length === 0 ? (
               <tr
                 style={{

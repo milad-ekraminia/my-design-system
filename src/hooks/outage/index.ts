@@ -14,11 +14,7 @@ export const useOutages = (
   pageSize = 10,
   appliedFilters: TableFilter[] = []
 ) => {
-    console.log(
-      "appliedFilters",
 
-      appliedFilters
-    );
   return useQuery({
     queryKey: ["outages", page, pageSize, appliedFilters],
 

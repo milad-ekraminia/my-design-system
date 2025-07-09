@@ -185,6 +185,7 @@ const OutageOperationSections = ({
             title="Tek Hat Gösterimi"
             selectedRows={selectedRows}
             modalSizeHanlder={modalSizeHanlder}
+            outageData={outageData}
           />
         ) : null}
       </Drawer>

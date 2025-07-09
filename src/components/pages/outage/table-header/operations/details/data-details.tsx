@@ -7,6 +7,7 @@ import Drawer from "@/components/ui/drawer/drawer";
 import { Loader } from "@/components/ui/loader/loader";
 import { OutageStatusTypes } from "@/definitions/enum";
 import { useTranslation } from "react-i18next";
+import { useDetailLocation } from "@/hooks/outage/use-detail-location";
 
 const DataDetails = ({ data, isDetailLoading }: any) => {
   const [showModal, setShowModal] = useState(false);
@@ -18,8 +19,11 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
     setShowModal(false);
   };
   const { t } = useTranslation();
-
-  return isDetailLoading ? (
+  const { data: addressData, isLoading } = useDetailLocation({
+    stationId: data?.stationId,
+  });
+  console.log("🚀 ~ DataDetails ~ addressData:", addressData);
+  return isDetailLoading || isLoading ? (
     <Loader />
   ) : (
     <>
@@ -60,14 +64,20 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
             <span className="title">Lokasyon Detayları</span>
           </div>
           <div className="data-details__item-body">
-            {detailsLocationData?.map((item) => (
-              <div className="item" key={item?.id}>
-                <span className="title">{item?.title}</span>
-                <span className="value">
-                  {data?.[item?.value] ?? item?.value}
-                </span>
-              </div>
-            ))}
+            {detailsLocationData?.map((item) => {
+              const returnedValue = addressData?.responseList[0]?.[item?.value];
+              console.log(
+                "🚀 ~ {detailsLocationData?.map ~ returnedValue:",
+                returnedValue,
+                addressData[0]
+              ,item?.value);
+              return (
+                <div className="item" key={item?.id}>
+                  <span className="title">{item?.title}</span>
+                  <span className="value">{returnedValue ?? "-"}</span>
+                </div>
+              );
+            })}
           </div>
         </div>
         {/* <div className="data-details__item">

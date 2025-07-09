@@ -91,8 +91,14 @@ const NotificationOperationsSections = ({
     );
   };
   const outageColumns = outageColumnsConfig(handleRowClick, t);
-
-  const { data, isLoading } = useOutages(currentPage, pageSize);
+  const appliedFilter = [
+    {
+      key: "status",
+      value: "1",
+      filterType: "equals",
+    },
+  ];
+  const { data, isLoading } = useOutages(currentPage, pageSize, appliedFilter);
 
   return (
     <>

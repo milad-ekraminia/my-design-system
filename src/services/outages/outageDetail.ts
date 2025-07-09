@@ -138,3 +138,14 @@ export async function fetchOutageDetailListDocuments({
     },
   });
 }
+export async function fetchOutageDetailAddress({
+  stationId,
+}: {
+  stationId: number;
+}) {
+  return await getData({
+    endPoint: `address-with-station-id/${stationId}`,
+    type: "get",
+    dataParams: {},
+  });
+}

@@ -1,7 +1,7 @@
 import { enumToOptions } from "../enum-converter";
 import {
-  OutageCauseTypes,
-  OutageReasonTypes,
+  // OutageCauseTypes,
+  // OutageReasonTypes,
   OutageSourceTypes,
   OutageStatusTypes,
   OutageTypes,
@@ -260,12 +260,14 @@ export const outageColumns = (
     },
     filterComponent: () => {
       const existingFilter = appliedFilters.find((f) => f.key === "status");
-      console.log("🚀 ~ existingFilter:", existingFilter);
 
       return (
         <MultiSelectInput
-          options={enumToOptions(OutageStatusTypes)}
-          placeholder="Eşittir"
+          options={enumToOptions(OutageStatusTypes).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
           setValue={(value: any) => onFilterChange?.("status", "equals", value)}
           selected={existingFilter?.value as any}
         />
@@ -287,8 +289,11 @@ export const outageColumns = (
 
       return (
         <MultiSelectInput
-          options={enumToOptions(PlannedReasonTypes)}
-          placeholder="Eşittir"
+          options={enumToOptions(PlannedReasonTypes).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
           setValue={(value: any) =>
             onFilterChange?.("plannedOutageReason", "equals", value)
           }
@@ -364,8 +369,11 @@ export const outageColumns = (
 
       return (
         <MultiSelectInput
-          options={enumToOptions(OutageTypes)}
-          placeholder="Eşittir"
+          options={enumToOptions(OutageTypes).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
           setValue={(value: any) =>
             onFilterChange?.("outageType", "equals", value)
           }
@@ -374,31 +382,34 @@ export const outageColumns = (
       );
     },
   },
-  {
-    header: "Kesinti Kaynağı",
-    accessorKey: "outageSource",
-    size: 150,
-    cell: ({ row }: any) => {
-      const key = OutageSourceTypes[row.original.outageSource];
-      return <>{key ? t(`Enum.${key}`) : "-"}</>;
-    },
-    filterComponent: () => {
-      const existingFilter = appliedFilters.find(
-        (f) => f.key === "outageSource"
-      );
+  // {
+  //   header: "Kesinti Kaynağı",
+  //   accessorKey: "outageSource",
+  //   size: 150,
+  //   cell: ({ row }: any) => {
+  //     const key = OutageSourceTypes[row.original.outageSource];
+  //     return <>{key ? t(`Enum.${key}`) : "-"}</>;
+  //   },
+  //   filterComponent: () => {
+  //     const existingFilter = appliedFilters.find(
+  //       (f) => f.key === "outageSource"
+  //     );
 
-      return (
-        <MultiSelectInput
-          options={enumToOptions(OutageSourceTypes)}
-          placeholder="Eşittir"
-          setValue={(value: any) =>
-            onFilterChange?.("outageSource", "equals", value)
-          }
-          selected={existingFilter?.value as any}
-        />
-      );
-    },
-  },
+  //     return (
+  //       <MultiSelectInput
+  //         options={enumToOptions(OutageSourceTypes).map((o) => ({
+  //           ...o,
+  //           displayName: t(`Enum.${o.displayName}`),
+  //         }))}
+  //         placeholder="Seçiniz"
+  //         setValue={(value: any) =>
+  //           onFilterChange?.("outageSource", "equals", value)
+  //         }
+  //         selected={existingFilter?.value as any}
+  //       />
+  //     );
+  //   },
+  // },
   {
     header: "Kesinti Nedeni",
     accessorKey: "OutageReasonTypeId",
@@ -636,48 +647,54 @@ export const outageColumns = (
       );
     },
   },
-  {
-    header: "Neden Kodu",
-    accessorKey: "cause", // Dropdown
-    size: 150,
-    cell: ({ row }: any) => {
-      const cause = OutageCauseTypes[row.original.cause];
-      return <>{cause ? t(`Enum.${cause}`, { defaultValue: cause }) : "-"}</>;
-    },
-    filterComponent: () => {
-      const existingFilter = appliedFilters.find((f) => f.key === "cause");
+  // {
+  //   header: "Neden Kodu",
+  //   accessorKey: "cause", // Dropdown
+  //   size: 150,
+  //   cell: ({ row }: any) => {
+  //     const cause = OutageCauseTypes[row.original.cause];
+  //     return <>{cause ? t(`Enum.${cause}`, { defaultValue: cause }) : "-"}</>;
+  //   },
+  //   filterComponent: () => {
+  //     const existingFilter = appliedFilters.find((f) => f.key === "cause");
 
-      return (
-        <MultiSelectInput
-          options={enumToOptions(OutageCauseTypes)}
-          placeholder="Eşittir"
-          setValue={(value: any) => onFilterChange?.("cause", "equals", value)}
-          selected={existingFilter?.value as any}
-        />
-      );
-    },
-  },
-  {
-    header: "Sebep Kodu",
-    accessorKey: "reason", // Dropdown
-    size: 350,
-    cell: ({ row }: any) => {
-      const reason = OutageReasonTypes[row.original.reason];
-      return (
-        <>{reason ? t(`Enum.${reason}`, { defaultValue: reason }) : "-"}</>
-      );
-    },
-    filterComponent: () => {
-      const existingFilter = appliedFilters.find((f) => f.key === "reason");
+  //     return (
+  //       <MultiSelectInput
+  //         options={enumToOptions(OutageCauseTypes).map((o) => ({
+  //           ...o,
+  //           displayName: t(`Enum.${o.displayName}`),
+  //         }))}
+  //         placeholder="Seçiniz"
+  //         setValue={(value: any) => onFilterChange?.("cause", "equals", value)}
+  //         selected={existingFilter?.value as any}
+  //       />
+  //     );
+  //   },
+  // },
+  // {
+  //   header: "Sebep Kodu",
+  //   accessorKey: "reason", // Dropdown
+  //   size: 350,
+  //   cell: ({ row }: any) => {
+  //     const reason = OutageReasonTypes[row.original.reason];
+  //     return (
+  //       <>{reason ? t(`Enum.${reason}`, { defaultValue: reason }) : "-"}</>
+  //     );
+  //   },
+  //   filterComponent: () => {
+  //     const existingFilter = appliedFilters.find((f) => f.key === "reason");
 
-      return (
-        <MultiSelectInput
-          options={enumToOptions(OutageReasonTypes)}
-          placeholder="Eşittir"
-          setValue={(value: any) => onFilterChange?.("reason", "equals", value)}
-          selected={existingFilter?.value as any}
-        />
-      );
-    },
-  },
+  //     return (
+  //       <MultiSelectInput
+  //         options={enumToOptions(OutageReasonTypes).map((o) => ({
+  //           ...o,
+  //           displayName: t(`Enum.${o.displayName}`),
+  //         }))}
+  //         placeholder="Seçiniz"
+  //         setValue={(value: any) => onFilterChange?.("reason", "equals", value)}
+  //         selected={existingFilter?.value as any}
+  //       />
+  //     );
+  //   },
+  // },
 ];

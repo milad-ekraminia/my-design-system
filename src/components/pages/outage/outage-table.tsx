@@ -243,6 +243,7 @@ const OutageTable = () => {
           onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
           removeFilterByKey={removeFilterByKey}
+          
         />
         {contextMenu && (
           <div

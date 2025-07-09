@@ -18,38 +18,35 @@ export const DateRangeFilter = ({
   type: string;
 }) => {
   const handleStartChange = (dateObj: any) => {
-    const newStart = dateObj?.format("YYYY-MM-DD") || "";
-    console.log("🚀 ~ handleStartChange ~ newStart:", newStart)
+    const newStart = dateObj?.format("YYYY-MM-DD HH:mm") || "";
 
     onFilterChange(type, "between", {
       ...value,
       start: newStart,
     });
-    console.log("🚀 ~ handleStartChange ~ onFilterChange:", value);
   };
 
   const handleEndChange = (dateObj: any) => {
-    const newEnd = dateObj?.format("YYYY-MM-DD") || "";
+    const newEnd = dateObj?.format("YYYY-MM-DD HH:mm") || "";
     onFilterChange(type, "between", {
       ...value,
       end: newEnd,
     });
   };
-  console.log("🚀 ~ handleEndChange ~ value:", value)
 
   return (
     <div className="table-header-filter-content">
       <DateInput
         value={value.start}
         onChange={handleStartChange}
-        // hasTime
-        // dateFormat="YYYY-MM-DD HH:mm"
+        hasTime
+        dateFormat="YYYY-MM-DD HH:mm"
       />
       <DateInput
         value={value.end}
         onChange={handleEndChange}
-        // hasTime
-        // dateFormat="YYYY-MM-DD HH:mm"
+        hasTime
+        dateFormat="YYYY-MM-DD HH:mm"
       />
     </div>
   );
@@ -105,7 +102,7 @@ export function TextFilter({
       <SelectInput
         selected={selectedType}
         setValue={handleSelectChange}
-        placeholder="Eşittir"
+        placeholder="Seçiniz"
         options={tableFilterOptions}
       />
 

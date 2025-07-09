@@ -128,13 +128,33 @@ const ArchiveOutage = ({
     </span>
   );
   const selectRowsHandler = (id: number, isAll = false) => {
+    const rowData = outageRow(id);
+ 
+    const rows = tableRows?.filter((item) => {
+      if (
+        (rowData && !rowData?.OutageReasonTypeId) ||
+        !rowData?.outageSource ||
+        !rowData?.OutageCauseTypeId
+      ) {
+        return;
+      } else {
+        return item;
+      }
+    });
     if (isAll) {
-      if (selectedArchiveRows?.length === tableRows.length) {
+      if (selectedArchiveRows?.length === rows.length) {
         deselectAllRows();
       } else {
         selectAllRows();
       }
     } else {
+      if (
+        (rowData && !rowData?.OutageReasonTypeId) ||
+        !rowData?.outageSource ||
+        !rowData?.OutageCauseTypeId
+      ) {
+        return;
+      }
       if (selectedArchiveRows?.includes(id)) {
         setSelectedArchiveRows(
           selectedArchiveRows?.filter((rowId) => rowId !== id)
@@ -170,6 +190,7 @@ const ArchiveOutage = ({
       // modalSize={"md"}
       description={modalValues?.description}
       disabled={selectedArchiveRows?.length < 1}
+      modalSize="md"
     >
       <div className="archive-outage-wrapper">
         <Table

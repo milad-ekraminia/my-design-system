@@ -6,16 +6,12 @@ import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { dateFormater } from "../format-data";
 import { getTodayDate } from "../get-today-date";
-import {
-  DocumentTypes,
-  OutageSourceTypes,
-} from "@/definitions/enum";
+import { DocumentTypes, OutageSourceTypes } from "@/definitions/enum";
 import { TFunction } from "i18next";
 import { DownloadSvgIcon } from "@/assets/icons/download-svg-icon";
 import { XlsFileSvg } from "@/assets/icons/xls-file-svg";
 import { JpegFileSvg } from "@/assets/icons/jpeg-file-svg";
 import { DocxFileSvg } from "@/assets/icons/docx-file-svg";
-
 
 const todayDate = getTodayDate();
 
@@ -41,7 +37,6 @@ const outageStatusTypeIdSelectOptions = [
   },
 ];
 
-
 const outageTypeIdSelectOptions = [
   {
     displayName: "",
@@ -49,9 +44,6 @@ const outageTypeIdSelectOptions = [
     id: 1,
   },
 ];
-
-
-
 
 export const outageOperationColumns = [
   {
@@ -481,17 +473,17 @@ export const detailsLocationData = [
   {
     id: 1,
     title: "İl",
-    value: "stationId",
+    value: "city",
   },
   {
     id: 2,
     title: "İlçe",
-    value: "Kayapınar",
+    value: "district",
   },
   {
     id: 3,
     title: "Mahalle",
-    value: "Peyas",
+    value: "neighbourhood",
   },
 ];
 export const detailsCompletionData = [
@@ -1115,14 +1107,14 @@ export const outageArchiveTableColumns = (
         !raw?.OutageReasonTypeId ||
         !raw?.outageSource ||
         !raw?.OutageCauseTypeId
-      ){
+      ) {
         shownText = false;
       }
-        return (
-          <span style={{ color: shownText ? "#067647" : "#ce0000" }}>
-            {shownText ? "ARŞİVE UYGUN" : "EKSİK VERİ VAR"}
-          </span>
-        );
+      return (
+        <span style={{ color: shownText ? "#067647" : "#ce0000" }}>
+          {shownText ? "ARŞİVE UYGUN" : "EKSİK VERİ VAR"}
+        </span>
+      );
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
       <div className="table-header-filter-content">

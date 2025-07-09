@@ -77,8 +77,11 @@ export const notificationColumns = (
 
       return (
         <MultiSelectInput
-          options={enumToOptions(SourceSystems)}
-          placeholder="Eşittir"
+          options={enumToOptions(SourceSystems).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
           setValue={(value: any) =>
             onFilterChange("sourceName", "equals", value)
           }
@@ -288,8 +291,11 @@ export const notificationColumns = (
 
       return (
         <MultiSelectInput
-          options={enumToOptions(SubjectTypes)}
-          placeholder="Eşittir"
+          options={enumToOptions(SubjectTypes).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
           setValue={(value: any) =>
             onFilterChange("subjectCode", "equals", value)
           }
@@ -315,8 +321,11 @@ export const notificationColumns = (
 
       return (
         <MultiSelectInput
-          options={enumToOptions(OutageStatusTypes)}
-          placeholder="Eşittir"
+          options={enumToOptions(OutageStatusTypes).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
           setValue={(value: any) =>
             onFilterChange("statusCode", "equals", value)
           }
@@ -343,8 +352,11 @@ export const notificationColumns = (
 
       return (
         <MultiSelectInput
-          options={enumToOptions(PriorityTypes)}
-          placeholder="Eşittir"
+          options={enumToOptions(PriorityTypes).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
           setValue={(value: any) => onFilterChange("priority", "equals", value)}
           selected={existingFilter?.value as any}
         />

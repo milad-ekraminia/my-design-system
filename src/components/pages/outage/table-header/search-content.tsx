@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { DotsGridSvg } from "@/assets/icons/dots-grid-svg";
 import { SearchSvg } from "@/assets/icons/search-svg";
 import { Input } from "@/components/ui/input/Input";
@@ -52,14 +52,15 @@ const SearchContent = ({
   setColumnOrder,
 }: SearchContentProps) => {
   const { t } = useTranslation();
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const outageColumns = outageColumnsConfig(handleRowClick, t);
+  const outageColumns: any = outageColumnsConfig(handleRowClick, t);
   const toggleColumn = (accessorKey: string, isAll = false) => {
     if (isAll) {
       if (selectedColumnKeys.length === outageColumns.length) {
         setSelectedColumnKeys([]);
       } else {
-        setSelectedColumnKeys(outageColumns.map((col) => col.accessorKey));
+        setSelectedColumnKeys(outageColumns.map((col: any) => col.accessorKey));
       }
     } else {
       if (selectedColumnKeys.includes(accessorKey)) {
@@ -94,17 +95,26 @@ const SearchContent = ({
       });
     }
   };
-
+  
+ 
   const orderedColumns = columnOrder
     .map((accessorKey) =>
-      outageColumns.find((col) => col.accessorKey === accessorKey)
+      outageColumns.find((col:any) => col.accessorKey === accessorKey)
     )
     .filter(Boolean) as typeof outageColumns;
+  const filteredColumns = orderedColumns.filter((col:any) =>
+    col.header.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   return (
     <div className="export">
       <div className="second-element"></div>
-      <Input leftIcon={<SearchSvg />} placeholder="Arama" />
+      <Input
+        leftIcon={<SearchSvg />}
+        placeholder="Arama"
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+      />
       <DndContext
         sensors={sensors}
         collisionDetection={closestCenter}
@@ -127,7 +137,7 @@ const SearchContent = ({
                 <span>Tümünü Seç</span>
               </div>
             </SortableItem>
-            {orderedColumns.map((item) => (
+            {filteredColumns.map((item:any) => (
               <SortableItem key={item.accessorKey} id={item.accessorKey}>
                 <div className="export__list-item">
                   <DotsGridSvg />

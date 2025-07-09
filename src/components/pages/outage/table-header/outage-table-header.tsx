@@ -10,7 +10,8 @@ interface OutageTableHeaderProps {
   setSelectedColumnKeys: React.Dispatch<React.SetStateAction<string[]>>;
   columnOrder: string[];
   setColumnOrder: React.Dispatch<React.SetStateAction<string[]>>;
-  outageData:any;
+  outageData: any;
+  onFilterClear: any;
 }
 const OutageTableHeader = ({
   selectedRows,
@@ -19,12 +20,16 @@ const OutageTableHeader = ({
   columnOrder,
   setColumnOrder,
   outageData,
+  onFilterClear,
 }: OutageTableHeaderProps) => {
   return (
     <div className="table-wrapper__header">
       <span className="table-wrapper__header-title">Kesintiler Listesi</span>
 
       <div className="table-wrapper__header-actions">
+        <Button variant="tertiary" onClick={onFilterClear}>
+          Tüm Filtreleri Temizle
+        </Button>
         <OutageOperations selectedRows={selectedRows} outageData={outageData} />
         <Button onClick={() => {}} leftIcon={<DownloadSvg />}>
           <span>Dışa Aktar</span>
@@ -34,7 +39,6 @@ const OutageTableHeader = ({
           toggleBtn={<Button leftIcon={<SettingSvg />} variant="secondary" />}
           closeButton={true}
           leftOffset="-280px"
-       
         >
           <SearchContent
             setSelectedColumnKeys={setSelectedColumnKeys}

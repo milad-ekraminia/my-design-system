@@ -81,6 +81,34 @@ export async function fetchOutageDetailNotifications({
     },
   });
 }
+export async function fetchOutageDetailLogs({
+  outageId,
+  page,
+  pageSize,
+}: {
+  outageId: number;
+  page: number;
+  pageSize: number;
+}) {
+  return await getFormDataPost({
+    endPoint: `check-logs/${outageId}?forOutage=false`,
+    type: "post",
+    formData: {
+      filtersAndSorting: {
+        filters: [
+          {
+            key: "",
+            value: "",
+            filterType: "",
+          },
+        ],
+        pageNumber: page,
+        pageSize: pageSize,
+        sorting: "",
+      },
+    },
+  });
+}
 export async function fetchOutageDetailDevices({
   outageId,
   page,

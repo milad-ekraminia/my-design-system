@@ -2,6 +2,7 @@ import {
   fetchOutageDetailCombinedDeductions,
   fetchOutageDetailDevices,
   fetchOutageDetailListDocuments,
+  fetchOutageDetailLogs,
   fetchOutageDetailNotifications,
   fetchOutageDetailWithOutage,
 } from "@/services/outages/outageDetail";
@@ -54,6 +55,27 @@ export const useOutageDetailNotifications = ({
 
     queryFn: () =>
       fetchOutageDetailNotifications({
+        outageId,
+        page: page + 1,
+        pageSize,
+      }),
+    staleTime: 1000 * 60 * 5,
+  });
+};
+export const useOutageDetailLogs = ({
+  outageId,
+  page = 1,
+  pageSize = 10,
+}: {
+  outageId: number;
+  page?: number;
+  pageSize?: number;
+}) => {
+  return useQuery({
+    queryKey: ["CheckLogs", outageId, page, pageSize],
+
+    queryFn: () =>
+      fetchOutageDetailLogs({
         outageId,
         page: page + 1,
         pageSize,

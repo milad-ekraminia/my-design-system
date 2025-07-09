@@ -5,7 +5,7 @@ import {
   tabFiveColumn as tabFiveColumnConfig,
   tabSixColumn,
 } from "@/helpers/data/outage";
-import {  openDrawer } from "@/store/app/drawer-slice";
+import { openDrawer } from "@/store/app/drawer-slice";
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import DataDetails from "./details/data-details";
@@ -13,6 +13,7 @@ import { DetailInterruptions } from "./details/detail-interruptions";
 import { DetailNotifications } from "./details/detail-notifications";
 import { DetailDevices } from "./details/detail-devices";
 import { DetailListDocuments } from "./details/detail-list-documents";
+import { DetailLogs } from "./details/detail-logs";
 interface DetailsDrawerProps {
   onClose: () => void;
   selectedRows: any;
@@ -107,16 +108,12 @@ const DetailsDrawer = ({
           selectedRows={selectedRows}
         />
       ) : null}
-      {activeTab !== "interruptions" &&
-      activeTab !== "data" &&
-      activeTab !== "devices" &&
-      activeTab !== "notifications" &&
-      activeTab !== "documents" ? (
+      {activeTab == "logs" ? <DetailLogs chosenRows={chosenRows[0]} /> : null}
+      {activeTab == "levels" ? (
         <Table
           data={tabContent[activeTab]?.data ?? []}
           columns={tabContent[activeTab]?.column}
           isLoading={false}
-          renderLoading={() => <div>Loading...</div>}
           maxHeight="400px"
           selectRowsHandler={selectRowsHandler}
           hasCheckbox

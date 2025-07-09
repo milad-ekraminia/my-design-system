@@ -80,10 +80,7 @@ const OutageTable = () => {
     }
   }, [appliedFilters]);
 
-  // useEffect(() => {
-  //   setTempFilters(appliedFilters);
-  // }, [appliedFilters]);
-    console.log("🚀 ~ useEffect ~ appliedFilters:", appliedFilters)
+
 
   const setFilter = (key: string, filterType: string, value: any) => {
     const isEmpty =
@@ -227,6 +224,7 @@ const OutageTable = () => {
               columnOrder={columnOrder}
               setColumnOrder={setColumnOrder}
               outageData={data?.data?.items ?? []}
+              onFilterClear={onFilterClear}
             />
           }
           selectRowsHandler={selectRowsHandler}
@@ -243,7 +241,6 @@ const OutageTable = () => {
           onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
           removeFilterByKey={removeFilterByKey}
-          
         />
         {contextMenu && (
           <div

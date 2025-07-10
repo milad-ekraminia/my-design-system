@@ -4,7 +4,7 @@ import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage-tabl
 import { useOutages } from "@/hooks/outage";
 import { useOutageActions } from "@/hooks/use-outage-actions";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import "./outage.scss";
 import OutageOperationContent from "./table-header/operations/outage-operation-content";
@@ -64,7 +64,7 @@ const OutageTable = () => {
     removeFilterByKey,
     setRefetchCallback,
   } = useTableFilters(tableName);
-  const { data, isLoading, refetch ,isPending } = useOutages(
+  const { data, isLoading, refetch, isPending } = useOutages(
     page,
     pageSize,
     appliedFilters
@@ -79,8 +79,6 @@ const OutageTable = () => {
       setTempFilters(appliedFilters);
     }
   }, []);
-
-
 
   const setFilter = (key: string, filterType: string, value: any) => {
     const isEmpty =
@@ -102,13 +100,16 @@ const OutageTable = () => {
       }
     });
   };
-  
 
-  const outageColumns = outageColumnsConfig(
-    handleRowClick,
-    t,
-    tempFilters,
-    setFilter
+  // const outageColumns = outageColumnsConfig(
+  //   handleRowClick,
+  //   t,
+  //   tempFilters,
+  //   setFilter
+  // );
+  const outageColumns = useMemo(
+    () => outageColumnsConfig(handleRowClick, t, tempFilters, setFilter),
+    [refetch, tempFilters, appliedFilters]
   );
 
   const [columnOrder, setColumnOrder] = useState<any>(
@@ -197,6 +198,11 @@ const OutageTable = () => {
     setSelectedRows([]);
     refetch(); // ✅ manual refetch on page change
   };
+  const removeTempFilterByKey = (key: any) => {
+    const temperoryFilters = tempFilters?.filter((f) => f.key !== key);
+    setTempFilters(temperoryFilters);
+    removeFilterByKey(key);
+  };
 
   return (
     <>
@@ -240,7 +246,7 @@ const OutageTable = () => {
           onFilterChange={onFilterChange}
           onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
-          removeFilterByKey={removeFilterByKey}
+          removeFilterByKey={removeTempFilterByKey}
         />
         {contextMenu && (
           <div

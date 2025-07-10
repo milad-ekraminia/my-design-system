@@ -198,6 +198,11 @@ const NotificationTable = () => {
      dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
      setPage(0); // reset page
    };
+   const removeTempFilterByKey = (key: any) => {
+     const temperoryFilters = tempFilters?.filter((f) => f.key !== key);
+     setTempFilters(temperoryFilters);
+     removeFilterByKey(key);
+   };
   return (
     <>
       <div
@@ -240,7 +245,7 @@ const NotificationTable = () => {
           onFilterChange={onFilterChange}
           onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
-          removeFilterByKey={removeFilterByKey}
+          removeFilterByKey={removeTempFilterByKey}
         />
         {contextMenu && (
           <div

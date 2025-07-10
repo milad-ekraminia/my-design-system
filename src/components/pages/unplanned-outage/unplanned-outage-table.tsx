@@ -56,7 +56,7 @@ const UnplannedOutageTable = () => {
       })
     );
   };
-  const tableName = "outage";
+  const tableName = "unplannedOutage";
   const {
     filters: appliedFilters,
     setFilter: onFilterChange,

@@ -18,7 +18,7 @@ export const DateRangeFilter = ({
   type: string;
 }) => {
   const handleStartChange = (dateObj: any) => {
-    const newStart = dateObj?.format("YYYY-MM-DD HH:mm") || "";
+    const newStart = dateObj?.format("YYYY-MM-DD HH:mm:ss") || "";
 
     onFilterChange(type, "between", {
       ...value,
@@ -27,7 +27,7 @@ export const DateRangeFilter = ({
   };
 
   const handleEndChange = (dateObj: any) => {
-    const newEnd = dateObj?.format("YYYY-MM-DD HH:mm") || "";
+    const newEnd = dateObj?.format("YYYY-MM-DD HH:mm:ss") || "";
     onFilterChange(type, "between", {
       ...value,
       end: newEnd,
@@ -40,13 +40,15 @@ export const DateRangeFilter = ({
         value={value.start}
         onChange={handleStartChange}
         hasTime
-        dateFormat="YYYY-MM-DD HH:mm"
+        dateFormat="YYYY-MM-DD HH:mm:ss"
+        hideSeconds={false}
       />
       <DateInput
         value={value.end}
         onChange={handleEndChange}
         hasTime
-        dateFormat="YYYY-MM-DD HH:mm"
+        dateFormat="YYYY-MM-DD HH:mm:ss"
+        hideSeconds={false}
       />
     </div>
   );

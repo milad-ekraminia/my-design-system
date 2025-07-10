@@ -36,12 +36,28 @@ export async function fetchOutageGrid({
     };
   });
 
+  // Check if "status" filter exists in user-applied filters
+  const hasStatusFilter = normalizedFilters.some(
+    (filter) => filter.key === "status"
+  );
+
+  const filters = hasStatusFilter
+    ? normalizedFilters
+    : [
+        {
+          key: "status",
+          value: "1", // default filter for plansiz kesintiler page
+          filterType: "equals",
+        },
+        ...normalizedFilters,
+      ];
+
   return await getFormDataPost({
     endPoint: `check-outage-grid`,
     type: "post",
     formData: {
       filtersAndSorting: {
-        filters: normalizedFilters,
+        filters,
         pageNumber: page,
         pageSize: pageSize,
         sorting: "outageId Desc",

@@ -873,24 +873,28 @@ export const tabFiveColumn = (
 
 export const tabSixColumn = [
   {
-    header: "Tarih",
-    accessorKey: "date",
+    header: "Kullanıcı",
+    accessorKey: "kullanici",
     flex: "unset",
-    size: 200,
+  },
+  {
+    header: "Tarih",
+    accessorKey: "tarih",
+    flex: "unset",
     sortType: "numeric", // Sort behavior
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+
+      return dateFormater(raw);
+    },
   },
   {
     header: "Açıklama",
-    accessorKey: "opening",
+    accessorKey: "aciklama",
     flex: "unset",
-    size: 200,
+    size: 600,
     sortType: "numeric", // Sort behavior
-  },
-  {
-    header: "Kullanıcı",
-    accessorKey: "closing",
-    flex: "unset",
-    size: 150,
   },
 ];
 export const outageArchiveTableColumns = (
@@ -1020,7 +1024,7 @@ export const outageArchiveTableColumns = (
   },
   {
     header: "Kesinti Sebebi",
-    accessorKey: "OutageCauseTypeId", // (Dropdown)
+    accessorKey: "cause", // (Dropdown)
     flex: "unset",
     size: 150,
     filterComponent: (onFilterChange: (value: string | number) => void) => (
@@ -1036,7 +1040,7 @@ export const outageArchiveTableColumns = (
   },
   {
     header: "Kesinti Kaynağı",
-    accessorKey: "outageSource", // (Dropdown)
+    accessorKey: "source", // (Dropdown)
     flex: "unset",
     size: 150,
     cell: ({ row }: any) => {
@@ -1063,7 +1067,7 @@ export const outageArchiveTableColumns = (
   },
   {
     header: "Kesinti Nedeni",
-    accessorKey: "OutageReasonTypeId", // (Dropdown)
+    accessorKey: "reason", // (Dropdown)
     flex: "unset",
     size: 150,
     filterComponent: (onFilterChange: (value: string | number) => void) => (
@@ -1085,11 +1089,7 @@ export const outageArchiveTableColumns = (
     cell: ({ row }: any) => {
       const raw = row.original;
       let shownText = true;
-      if (
-        !raw?.OutageReasonTypeId ||
-        !raw?.outageSource ||
-        !raw?.OutageCauseTypeId
-      ) {
+      if (!raw?.reason || !raw?.cause || !raw?.source) {
         shownText = false;
       }
       return (

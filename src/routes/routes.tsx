@@ -7,6 +7,7 @@ import KesintiSebeke from "@/pages/kesinti-sebeke/KesintiSebeke";
 import Kesinti from "@/pages/kesinti/Kesinti";
 import { Raporlar } from "@/pages/raporlar/Raporlar";
 import Simulasyon from "@/pages/simulasyon/Simulasyon";
+import UnplannedOutage from "@/pages/unplanned-outages/UnPlannedOutages";
 import YasamDongusu from "@/pages/yasam-dongusu/YasamDongusu";
 import { RouteObject } from "react-router-dom";
 
@@ -21,6 +22,14 @@ const routes: RouteObject[] = [
   },
   {
     path: "/kesintiler",
+    element: <Kesinti />,
+  },
+  {
+    path: "/plansiz-kesintiler",
+    element: <UnplannedOutage />,
+  },
+  {
+    path: "/planli-kesintiler",
     element: <Kesinti />,
   },
   {

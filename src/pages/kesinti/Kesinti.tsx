@@ -5,7 +5,7 @@ import OutageTable from "@/components/pages/outage/outage-table";
 const Kesinti = () => {
   return (
     <MainLayout
-      title="Plansız Kesintiler"
+      title="Kesintiler"
       hasRefresh={true}
       className="layout__page__outage"
     >

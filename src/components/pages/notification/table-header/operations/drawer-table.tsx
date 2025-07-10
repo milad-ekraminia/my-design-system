@@ -70,7 +70,7 @@ export const DrawerTable = ({
     assignToInterruptionMutation?.mutate(
       {
         outageId: chosenValue as number,
-        notificationIds: selectedRows,
+        notificationsId: selectedRows,
       },
       {
         onSuccess: () => {
@@ -93,14 +93,14 @@ export const DrawerTable = ({
   const idClickHandler = (type: string, item: any) => {
     handleCloseModal();
     // TODO add rowDAta
-    dispatch(openDrawer({ title: "TBC524", type, id: item , rowData: {} }));
+    dispatch(openDrawer({ title: "TBC524", type, id: item, rowData: {} }));
   };
   const {
     data: assignModalData,
     isLoading: assignModalLoading,
     isPending: assignModalPending,
   } = useAssignToInterruption({
-    notificationIds: selectedRows,
+    notificationsId: selectedRows,
     outageId: chosenValue,
   });
   const notifText = (

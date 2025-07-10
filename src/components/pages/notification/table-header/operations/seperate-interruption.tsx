@@ -37,7 +37,7 @@ export const SeperateInterruption = ({
     seperateInterruptionMutation?.mutate(
       {
         outageId: outageId?.outageID,
-        notificationIds: selectedRows,
+        notificationsId: selectedRows,
       },
       {
         onSuccess: () => {
@@ -63,7 +63,7 @@ export const SeperateInterruption = ({
     isLoading: assignModalLoading,
     isPending: assignModalPending,
   } = useSeperateInterruption({
-    notificationIds: selectedRows,
+    notificationsId: selectedRows,
     outageId: outageId?.outageID,
   });
 

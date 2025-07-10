@@ -26,7 +26,7 @@ export const outageColumns = (
     key: string,
     filterType: string,
     value: string | number | { start?: string; end?: string }
-  ) => void 
+  ) => void
 ) => [
   {
     header: "Kesinti ID",
@@ -96,8 +96,6 @@ export const outageColumns = (
     cell: (info: any) => {
       const raw = info.getValue();
       if (!raw) return "-";
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
       return dateFormater(raw);
     },
     filterComponent: () => {
@@ -125,7 +123,7 @@ export const outageColumns = (
     size: 250,
     cell: ({ getValue }: any) => {
       const raw = getValue();
-      if (!raw || Number(raw.slice(0, 4)) < 2000) return "-";
+      if (!raw) return "-";
       return dateFormater(raw);
     },
     filterComponent: () => {
@@ -308,7 +306,7 @@ export const outageColumns = (
     size: 250,
     cell: ({ getValue }: any) => {
       const raw = getValue();
-      return raw && Number(raw.slice(0, 4)) >= 2000 ? dateFormater(raw) : "-";
+      return raw && dateFormater(raw);
     },
     filterComponent: () => {
       const filter = appliedFilters.find(
@@ -335,7 +333,8 @@ export const outageColumns = (
     size: 250,
     cell: ({ getValue }: any) => {
       const raw = getValue();
-      return raw && Number(raw.slice(0, 4)) >= 2000 ? dateFormater(raw) : "-";
+      if (!raw) return "-";
+      return dateFormater(raw);
     },
     filterComponent: () => {
       const filter = appliedFilters.find(
@@ -471,7 +470,8 @@ export const outageColumns = (
     size: 250,
     cell: ({ getValue }: any) => {
       const raw = getValue();
-      return raw && Number(raw.slice(0, 4)) >= 2000 ? dateFormater(raw) : "-";
+      if (!raw) return "-";
+      return dateFormater(raw);
     },
     filterComponent: () => {
       const filter = appliedFilters.find(
@@ -503,8 +503,6 @@ export const outageColumns = (
 
       if (!raw) return "-";
 
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
       return dateFormater(raw);
     },
     filterComponent: () => {

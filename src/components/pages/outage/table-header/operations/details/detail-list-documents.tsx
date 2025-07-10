@@ -12,6 +12,7 @@ import { useState } from "react";
 import { useFileDelete } from "@/hooks/use-file-delete";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
+import { base64ToBlob, downloadBlob } from "@/helpers/base-to-blob";
 
 export const DetailListDocuments = ({
   chosenRows,
@@ -20,14 +21,14 @@ export const DetailListDocuments = ({
   chosenRows: any;
   selectedRows: any;
 }) => {
-  console.log("🚀 ~ selectedRows:", selectedRows)
+  console.log("🚀 ~ selectedRows:", selectedRows);
   const queryClient = useQueryClient();
   const { showToast } = useToast();
 
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<any>(null);
 
   const [isOpen, setIsOpen] = useState(false);
-  const fileDownload = useFileDownload({ queryKey: "CheckOutageDocumentList" });
+  const fileDownload = useFileDownload();
   const fileDelete = useFileDelete();
   const handleCloseDeleteModal = () => {
     setIsDeleteModalOpen(null);
@@ -59,7 +60,17 @@ export const DetailListDocuments = ({
   };
 
   const handleDownload = (id: number) => {
-    fileDownload.mutate(id);
+    fileDownload.mutate(id, {
+      onSuccess: (data) => {
+        console.log("🚀 ~ fileDownload.mutate ~ data:", data);
+        const base64 = data?.responseList[0].content;
+        const contentType = data?.responseList[0]?.mimeType ?? "image/png";
+        const fileName = data?.responseList[0]?.fileName ?? "";
+
+        const blob = base64ToBlob(base64, contentType);
+        downloadBlob(blob, fileName);
+      },
+    });
   };
   const columns = getOutageDetailsColumns({
     onDelete: handleDelete,
@@ -80,8 +91,8 @@ export const DetailListDocuments = ({
         hasPagination={false}
         headerChildren={<DetailsUploadTableHeader setIsOpen={setIsOpen} />}
       />
-      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
-        <DownloadModal />
+      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} modalSize="sm">
+        <DownloadModal outageId={chosenRows} onClose={() => setIsOpen(false)} />
       </Modal>
       <NotificationModal
         isOpen={isDeleteModalOpen}

@@ -95,13 +95,6 @@ export async function fetchOutageDetailLogs({
     type: "post",
     formData: {
       filtersAndSorting: {
-        filters: [
-          {
-            key: "",
-            value: "",
-            filterType: "",
-          },
-        ],
         pageNumber: page,
         pageSize: pageSize,
         sorting: "",

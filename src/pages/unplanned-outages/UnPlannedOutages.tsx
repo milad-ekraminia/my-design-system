@@ -1,6 +1,6 @@
 import MainLayout from "@/components/layouts/page-layout/main-layout";
-import OutageCards from "@/components/pages/outage/outage-cards";
-import OutageTable from "@/components/pages/outage/outage-table";
+import UnplannedOutageCards from "@/components/pages/unplanned-outage/unplanned-outage-cards";
+import UnplannedOutageTable from "@/components/pages/unplanned-outage/unplanned-outage-table";
 
 const UnplannedOutage = () => {
   return (
@@ -9,8 +9,8 @@ const UnplannedOutage = () => {
       hasRefresh={true}
       className="layout__page__outage"
     >
-      <OutageCards />
-      <OutageTable />
+      <UnplannedOutageCards />
+      <UnplannedOutageTable />
     </MainLayout>
   );
 };

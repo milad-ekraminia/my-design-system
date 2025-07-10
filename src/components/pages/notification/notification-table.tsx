@@ -85,7 +85,7 @@ const NotificationTable = () => {
       if (!isEqual) {
         setTempFilters(appliedFilters);
       }
-    }, [appliedFilters]);
+    }, []);
     const setFilter = (key: string, filterType: string, value: any) => {
       const isEmpty =
         value === "" ||

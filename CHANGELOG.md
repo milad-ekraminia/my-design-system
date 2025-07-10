@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.10] - 2025-07-10
+
+- Kesinti Detay - statik adres bilgisi güncellendi.
+- Kesinti listesi verileri ve filtreleri güncellendi.
+- Bildirim listesi veriler ve filtreleri güncellendi.
+- Çoklu seçimli ve tarih aralığı seçmek için filtreler eklendi. Saat seçimleri için saat dakika saniye filtrelemeleri aktif hale getirildi.
+- Tablolardaki tüm tarih gösterimlerine saat dakika saniye bilgileri eklendi.
+- Tüm filtreleri temizlemek için fonksiyon eklendi.
+- Fitreler kayıt altına alındı. Kullanıcı filtrelediği parametrelerle görüntülemeye devam edebilecek.
+- Kesintiyi ağaçta göster - istek gönderme problemi düzeltildi.
+- Kesinti Detay - Log Detayı API bağlandı.
+- Kesinti Detay - İzleyen Cihazlar API bağlandı.
+- Kesinti Detay - Dokümanlar API bağlandı. Backend refactorunden dolayı pathler değişmiş o yüzden upload download geçici olarak çalışmıyor. Fixlenecek.
+- Kesinti Arşivle - tablodaki keyler cause, reason, source olarak güncellendi.
+
 ## [1.0.9] - 2025-07-08
 
 - Kesinti Arşivle aksiyonu eklendi. Toplu ve tekil işlemler iş birimiyle tekrar kararlaştırılıp güncellendi.

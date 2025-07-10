@@ -562,9 +562,6 @@ export const tabTwoColumn = (
       const raw = info.getValue();
       if (!raw) return "-";
 
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
-
       return dateFormater(raw);
     },
   },
@@ -576,9 +573,6 @@ export const tabTwoColumn = (
     cell: (info: any) => {
       const raw = info.getValue();
       if (!raw) return "-";
-
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
 
       return dateFormater(raw);
     },
@@ -672,9 +666,6 @@ export const tabThreeColumn = (
     cell: (info: any) => {
       const raw = info.getValue();
       if (!raw) return "-";
-
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
 
       return dateFormater(raw);
     },
@@ -994,10 +985,6 @@ export const outageArchiveTableColumns = (
     cell: (info: any) => {
       const raw = info.getValue();
       if (!raw) return "-";
-
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
-
       return dateFormater(raw);
     },
     filterComponent: (onFilterChange: (value: string | number) => void) => (
@@ -1019,11 +1006,6 @@ export const outageArchiveTableColumns = (
 
       // no value?
       if (!raw) return "-";
-
-      // pull out the year and bail if < 2000
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
-
       // otherwise format as normal
       return dateFormater(raw);
     },

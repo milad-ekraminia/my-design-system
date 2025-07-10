@@ -119,20 +119,20 @@ export const useStationWithAddress = ({
   });
 };
 export const useAssignToInterruption = ({
-  notificationIds,
+  notificationsId,
   outageId,
 }: {
-  notificationIds: number[];
+  notificationsId: number[];
   outageId?: number;
 }) => {
   return useQuery({
-    queryKey: ["ConnectNotificationChange", notificationIds, outageId],
+    queryKey: ["ConnectNotificationChange", notificationsId, outageId],
     queryFn: () =>
       fetchAssignToInterruption({
-        notificationIds,
+        notificationsId,
         outageId,
       }),
-    enabled: notificationIds?.length > 0 && !!outageId,
+    enabled: notificationsId?.length > 0 && !!outageId,
     staleTime: 1000 * 60 * 5,
   });
 };
@@ -142,20 +142,20 @@ export const useAssignToInterruptionPost = () => {
   });
 };
 export const useSeperateInterruption = ({
-  notificationIds,
+  notificationsId,
   outageId,
 }: {
-  notificationIds: number[];
+  notificationsId: number[];
   outageId?: number;
 }) => {
   return useQuery({
-    queryKey: ["ConnectNotificationChange", notificationIds, outageId],
+    queryKey: ["ConnectNotificationChange", notificationsId, outageId],
     queryFn: () =>
       fetchSeperateInterruption({
-        notificationIds,
+        notificationsId,
         outageId,
       }),
-    enabled: notificationIds?.length > 0 && !!outageId,
+    enabled: notificationsId?.length > 0 && !!outageId,
     staleTime: 1000 * 60 * 5,
   });
 };

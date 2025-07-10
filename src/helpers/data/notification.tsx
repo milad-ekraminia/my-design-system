@@ -1,4 +1,3 @@
-
 import { dateFormater } from "../format-data";
 import {
   OutageStatusTypes,
@@ -7,7 +6,10 @@ import {
   SubjectTypes,
 } from "@/definitions/enum";
 import { TableFilter } from "@/types/table-filter";
-import { DateRangeFilter, TextFilter } from "@/components/ui/Table/filter-items/filter-items";
+import {
+  DateRangeFilter,
+  TextFilter,
+} from "@/components/ui/Table/filter-items/filter-items";
 import { enumToOptions } from "../enum-converter";
 import MultiSelectInput from "@/components/ui/input/multi-select-input/multi-select-input";
 
@@ -159,8 +161,6 @@ export const notificationColumns = (
     cell: (info: any) => {
       const raw = info.getValue();
       if (!raw) return "-";
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
       return dateFormater(raw);
     },
     filterComponent: () => {
@@ -369,12 +369,7 @@ export const notificationColumns = (
     accessorKey: "recordedAt",
     cell: (info: any) => {
       const raw = info.getValue();
-
       if (!raw) return "-";
-
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
-
       return dateFormater(raw);
     },
     filterComponent: () => {
@@ -536,10 +531,6 @@ export const interuptionsNotificationColumn = [
     cell: (info: any) => {
       const raw = info.getValue();
       if (!raw) return "-";
-
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
-
       return dateFormater(raw);
     },
   },
@@ -551,10 +542,6 @@ export const interuptionsNotificationColumn = [
     cell: (info: any) => {
       const raw = info.getValue();
       if (!raw) return "-";
-
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
-
       return dateFormater(raw);
     },
   },

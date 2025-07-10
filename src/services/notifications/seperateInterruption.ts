@@ -4,16 +4,16 @@ import {
 } from "@/lib/api-method/api-method-functions";
 
 export async function fetchSeperateInterruption({
-  notificationIds,
+  notificationsId,
   outageId,
 }: {
-  notificationIds: number[];
+  notificationsId: number[];
   outageId?: number;
 }) {
   const dataParams = {
     outageId,
-    ...notificationIds.reduce((acc, id, index) => {
-      acc[`notificationIds[${index}]`] = id;
+    ...notificationsId.reduce((acc, id, index) => {
+      acc[`notificationsId[${index}]`] = id;
       return acc;
     }, {} as Record<string, any>),
   };
@@ -24,15 +24,15 @@ export async function fetchSeperateInterruption({
   });
 }
 export async function PostSeperateInterruption({
-  notificationIds,
+  notificationsId,
   outageId,
 }: {
-  notificationIds: number[];
+  notificationsId: number[];
   outageId?: number;
 }) {
   return await getFormDataPost({
     endPoint: `disconnect-notifications-to-outage?outageId=${outageId}`,
     type: "post",
-    formData: [...notificationIds],
+    formData: [...notificationsId],
   });
 }

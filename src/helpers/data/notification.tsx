@@ -1,6 +1,6 @@
 import { dateFormater } from "../format-data";
 import {
-  OutageStatusTypes,
+  NotificationStatus,
   PriorityTypes,
   SourceSystems,
   SubjectTypes,
@@ -26,8 +26,9 @@ export const notificationColumns = (
   ) => void
 ) => [
   {
-    header: "Bildirim ID",
+    header: "Bildirim Numarası",
     accessorKey: "notificationID",
+    size: 180,
     filterComponent: () => {
       const existingFilter = appliedFilters.find(
         (f) => f.key === "notificationID"
@@ -95,7 +96,8 @@ export const notificationColumns = (
 
   // 5. Crm Dış Id - Dropdown
   {
-    header: "Crm Dış Id",
+    header: "Çağrı Merkezi Numarası",
+    size: 200,
     accessorKey: "crmExternalId",
     filterComponent: () => {
       const existingFilter = appliedFilters.find(
@@ -115,7 +117,7 @@ export const notificationColumns = (
 
   // 8. Kesinti ID - Dropdown
   {
-    header: "Kesinti ID",
+    header: "Kesinti Numarası",
     accessorKey: "outageID",
     filterComponent: () => {
       const existingFilter = appliedFilters.find((f) => f.key === "outageID");
@@ -130,14 +132,16 @@ export const notificationColumns = (
       );
     },
   },
-  // 9. Bağlantı Durumu - Datepicker
+
   {
     header: "Bağlantı Durumu",
     accessorKey: "outageStatus",
     cell: ({ row }: any) => {
-      const raw = row.original; // your ISO date string
-      // const value = t(NotificationStatus[raw?.outageStatus]);
-      return <>{t(raw?.outageStatus ?? "-") ?? "-"}</>;
+      const raw = row.original;
+      const translated = raw?.outageStatus
+        ? t(`Enum.${raw?.outageStatus}`)
+        : "-";
+      return <>{translated}</>;
     },
     filterComponent: () => {
       const existingFilter = appliedFilters.find(
@@ -145,11 +149,24 @@ export const notificationColumns = (
       );
 
       return (
-        <TextFilter
-          columnKey="outageStatus"
-          value={(existingFilter?.value as string) ?? ""}
-          filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange ?? noop}
+        <MultiSelectInput
+          options={[
+            {
+              displayName: "Bağlı",
+              value: "OutageRelated",
+              id: "OutageRelated",
+            },
+            {
+              displayName: "Bağlı Değil",
+              value: "NotOutageRelated",
+              id: "OutageRelated",
+            },
+          ]}
+          placeholder="Seçiniz"
+          setValue={(value: any) =>
+            onFilterChange("outageStatus", "equals", value)
+          }
+          selected={existingFilter?.value as any}
         />
       );
     },
@@ -175,6 +192,30 @@ export const notificationColumns = (
           onFilterChange={onFilterChange ?? noop}
           value={value}
           type={"createdAt"}
+        />
+      );
+    },
+  },
+  {
+    header: "Kayıt Tarihi",
+    accessorKey: "recordedAt",
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+      return dateFormater(raw);
+    },
+    filterComponent: () => {
+      const filter = appliedFilters.find(
+        (f) => f.key === "recordedAt" && f.filterType === "between"
+      );
+
+      const value = (filter?.value ?? {}) as { start?: string; end?: string };
+
+      return (
+        <DateRangeFilter
+          onFilterChange={onFilterChange ?? noop}
+          value={value}
+          type={"recordedAt"}
         />
       );
     },
@@ -216,7 +257,7 @@ export const notificationColumns = (
   },
   // 2. Mahalle/Semt - Input
   {
-    header: "Mahalle/Semt",
+    header: "Mahalle",
     accessorKey: "neighborhood",
     filterComponent: () => {
       const existingFilter = appliedFilters.find(
@@ -236,7 +277,7 @@ export const notificationColumns = (
 
   // 6. Tesisat Id - Input
   {
-    header: "Tesisat Id",
+    header: "Tesisat Numarası",
     accessorKey: "facilityId",
     filterComponent: () => {
       const existingFilter = appliedFilters.find((f) => f.key === "facilityId");
@@ -310,7 +351,7 @@ export const notificationColumns = (
     accessorKey: "statusCode",
     cell: ({ row }: any) => {
       const raw = row.original; // your ISO date string
-      const outageStatus = OutageStatusTypes[raw?.statusCode]; // e.g., "WFM"
+      const outageStatus = NotificationStatus[raw?.statusCode]; // e.g., "WFM"
       const translated = outageStatus
         ? t(`Enum.${outageStatus}`, { defaultValue: outageStatus })
         : "-";
@@ -321,7 +362,7 @@ export const notificationColumns = (
 
       return (
         <MultiSelectInput
-          options={enumToOptions(OutageStatusTypes).map((o) => ({
+          options={enumToOptions(NotificationStatus).map((o) => ({
             ...o,
             displayName: t(`Enum.${o.displayName}`),
           }))}
@@ -363,35 +404,11 @@ export const notificationColumns = (
       );
     },
   },
-  // 13. Kayıt Tarihi - Datepicker
-  {
-    header: "Kayıt Tarihi",
-    accessorKey: "recordedAt",
-    cell: (info: any) => {
-      const raw = info.getValue();
-      if (!raw) return "-";
-      return dateFormater(raw);
-    },
-    filterComponent: () => {
-      const filter = appliedFilters.find(
-        (f) => f.key === "recordedAt" && f.filterType === "between"
-      );
-
-      const value = (filter?.value ?? {}) as { start?: string; end?: string };
-
-      return (
-        <DateRangeFilter
-          onFilterChange={onFilterChange ?? noop}
-          value={value}
-          type={"recordedAt"}
-        />
-      );
-    },
-  },
   // 14. Şebeke Unsuru Id - Input
   {
-    header: "Şebeke Unsuru Id",
+    header: "Şebeke Unsuru Numarası",
     accessorKey: "outageNetworkGisId",
+    size: 200,
     filterComponent: () => {
       // Find existing filter for this column
       const existingFilter = appliedFilters.find(
@@ -410,8 +427,9 @@ export const notificationColumns = (
   },
   // 15. Bileşen CBS Id - Input
   {
-    header: "Bileşen CBS Id",
+    header: "Bileşen CBS Numarası",
     accessorKey: "notificationNetworkGisId",
+    size: 200,
     filterComponent: () => {
       // Find existing filter for this column
       const existingFilter = appliedFilters.find(
@@ -429,9 +447,8 @@ export const notificationColumns = (
     },
   },
   {
-    header: "OMP ID",
+    header: "OMP Numarası",
     accessorKey: "ompId",
-    size: 300,
     filterComponent: () => {
       // Find existing filter for this column
       const existingFilter = appliedFilters.find((f) => f.key === "ompId");
@@ -530,8 +547,11 @@ export const interuptionsNotificationColumn = [
     size: 220,
     cell: (info: any) => {
       const raw = info.getValue();
-      if (!raw) return "-";
-      return dateFormater(raw);
+      if (raw === null || raw === undefined || raw === "") return "-";
+      if (typeof raw === "string" && /\d{4}-\d{2}-\d{2}T/.test(raw)) {
+        return dateFormater(raw);
+      }
+      return raw;
     },
   },
   {
@@ -541,11 +561,15 @@ export const interuptionsNotificationColumn = [
     size: 220,
     cell: (info: any) => {
       const raw = info.getValue();
-      if (!raw) return "-";
-      return dateFormater(raw);
+      if (raw === null || raw === undefined || raw === "") return "-";
+      if (typeof raw === "string" && /\d{4}-\d{2}-\d{2}T/.test(raw)) {
+        return dateFormater(raw);
+      }
+      return raw;
     },
   },
 ];
+
 export const notificationDetailsData = [
   {
     id: 1,

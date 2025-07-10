@@ -88,8 +88,6 @@ const DownloadModal = ({
     setPreviews((prev) => prev.filter((_, i) => i !== indexToRemove));
   };
 
-  
-
   return (
     <div className="outage-download-modal">
       <div className="outage-download-modal__header">

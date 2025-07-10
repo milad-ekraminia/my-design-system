@@ -14,11 +14,7 @@ export const DetailDevices = ({ chosenRows }: { chosenRows: any }) => {
     page,
     pageSize,
     outageId: chosenRows,
-<<<<<<< HEAD
     OmpId: rowData?.ompId,
-=======
-    OmpId: rowData?.ompId ?? rowData?.networkElementId,
->>>>>>> 8006afe7fa5107a947d3fecfd7b090d1445e76b5
   });
   console.log("🚀 ~ OmpId:", rowData);
   const handlePageChange = (newPage: number) => {

@@ -203,6 +203,10 @@ const NotificationTable = () => {
      setTempFilters(temperoryFilters);
      removeFilterByKey(key);
    };
+   const tableWholeFilterClear = () => {
+     setTempFilters([]);
+     onFilterClear();
+   };
   return (
     <>
       <div
@@ -229,7 +233,7 @@ const NotificationTable = () => {
               columnOrder={columnOrder}
               setColumnOrder={setColumnOrder}
               data={data?.data?.items ?? []}
-              onFilterClear={onFilterClear}
+              onFilterClear={tableWholeFilterClear}
             />
           }
           selectRowsHandler={selectRowsHandler}

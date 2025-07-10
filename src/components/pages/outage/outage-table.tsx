@@ -78,7 +78,7 @@ const OutageTable = () => {
     if (!isEqual) {
       setTempFilters(appliedFilters);
     }
-  }, [appliedFilters]);
+  }, []);
 
 
 

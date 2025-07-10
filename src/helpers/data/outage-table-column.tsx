@@ -26,7 +26,7 @@ export const outageColumns = (
     key: string,
     filterType: string,
     value: string | number | { start?: string; end?: string }
-  ) => void 
+  ) => void
 ) => [
   {
     header: "Kesinti ID",
@@ -595,14 +595,14 @@ export const outageColumns = (
   },
   {
     header: "Kesinti Şebeke Unsuru GIS Adı",
-    accessorKey: "gisId", // Text input
+    accessorKey: "gisId1", // Text input
     size: 250,
     filterComponent: () => {
-      const existingFilter = appliedFilters.find((f) => f.key === "gisId");
+      const existingFilter = appliedFilters.find((f) => f.key === "gisId1");
 
       return (
         <TextFilter
-          columnKey="gisId"
+          columnKey="gisId1"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
           onFilterChange={onFilterChange ?? noop}

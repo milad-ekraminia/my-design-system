@@ -38,15 +38,15 @@ export async function fetchOutageGrid({
 
   // Check if "status" filter exists in user-applied filters
   const hasStatusFilter = normalizedFilters.some(
-    (filter) => filter.key === "status"
+    (filter) => filter.key === "outageType"
   );
 
   const filters = hasStatusFilter
     ? normalizedFilters
     : [
         {
-          key: "status",
-          value: "1", // default filter for plansiz kesintiler page
+          key: "outageType",
+          value: "2", // default filter for plansiz kesintiler page
           filterType: "equals",
         },
         ...normalizedFilters,

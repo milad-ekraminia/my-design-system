@@ -126,24 +126,27 @@ export const SeperateInterruption = ({
       >
         {outageId?.outageID}
       </button>{" "}
-      <span>numaralı kesinti</span>
-      <span>uyuşmamaktadır</span>
+      <span>numaralı kesinti aynı</span>
+      <span> hiyerarşide değildir.</span>
+      <span>Bu bildirim bu kesintiye bağlanamaz.</span>
     </span>
   );
+  const isOutageAssignable = assignModalData?.inconsistentList?.length === 0;
+
   return (
     <NotificationModal
       isOpen={isOpen}
       onClose={onClose}
       title={drawerValues?.title}
-      onConfirm={handleConfirm}
+      onConfirm={isOutageAssignable ? handleConfirm : onClose}
       onCancel={onClose}
-      submitButtonText="Onayla"
+      submitButtonText={isOutageAssignable ? "Onayla" : "Kapat"}
       cancelButtonText="Vazgeç"
       footerType="confirmationNotif"
       disabled={!assignModalData || assignModalLoading || assignModalPending}
     >
       <InteruptionsNotification
-        text={assignModalData ? notifText : ataNoDataText}
+        text={isOutageAssignable ? notifText : ataNoDataText}
         data={assignModalData}
         isLoading={assignModalLoading || assignModalPending}
         drawerValues={drawerValues}

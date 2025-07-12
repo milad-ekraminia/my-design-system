@@ -44,8 +44,8 @@ const CancelNotification = ({
       return (
         <div className="outage-cancelation__reason">
           <SelectInput
-            placeholder="İptal Nedeni seçiniz"
-            label="İptal Nedeni"
+            placeholder="Bildirimlere ne yapılacağını seçiniz"
+            label="Bildirim Aksiyonu"
             setValue={(value: string) => handleChange("reason", value)}
             options={cancelationReasonsOptions ?? []}
           />

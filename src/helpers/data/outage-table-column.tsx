@@ -4,7 +4,6 @@ import {
   OutageReasonTypes,
   OutageSourceTypes,
   OutageStatusTypes,
-  OutageTypes,
 } from "@/definitions/enum";
 import { dateFormater } from "../format-data";
 import { TFunction } from "i18next";
@@ -363,27 +362,26 @@ export const outageColumns = (
     },
   }, */
   {
-    header: "Kesinti Tipi",
-    accessorKey: "outageType",
-    size: 150,
+    header: "Kesinti Kaynağı",
+    accessorKey: "outageSource", // Dropdown
+    size: 250,
     cell: ({ row }: any) => {
-      const key = OutageTypes[row.original.outageType];
-      return <>{key ? t(`Enum.${key}`) : "-"}</>;
+      const source = OutageSourceTypes[row.original.outageSource];
+      return (
+        <>{source ? t(`Enum.${source}`, { defaultValue: source }) : "-"}</>
+      );
     },
     filterComponent: () => {
-      const existingFilter = appliedFilters.find((f) => f.key === "outageType");
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "outageSource"
+      );
 
       return (
-        <MultiSelectInput
-          options={enumToOptions(OutageTypes).map((o) => ({
-            ...o,
-            displayName: t(`Enum.${o.displayName}`),
-          }))}
-          placeholder="Seçiniz"
-          setValue={(value: any) =>
-            onFilterChange?.("outageType", "equals", value)
-          }
-          selected={existingFilter?.value as any}
+        <TextFilter
+          columnKey="outageSource"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
         />
       );
     },
@@ -391,7 +389,7 @@ export const outageColumns = (
   {
     header: "Kesinti Nedeni",
     accessorKey: "reason",
-    size: 150,
+    size: 180,
     cell: ({ row }: any) => {
       const reason = OutageReasonTypes[row.original.reason];
       return (
@@ -416,7 +414,7 @@ export const outageColumns = (
   {
     header: "Kesinti Sebebi",
     accessorKey: "cause", // Dropdown
-    size: 150,
+    size: 180,
     cell: ({ row }: any) => {
       const cause = OutageCauseTypes[row.original.cause];
       return <>{cause ? t(`Enum.${cause}`, { defaultValue: cause }) : "-"}</>;
@@ -533,29 +531,7 @@ export const outageColumns = (
       );
     },
   },
-  {
-    header: "Kesinti Kaynağı",
-    accessorKey: "source", // Dropdown
-    size: 250,
-    cell: ({ row }: any) => {
-      const source = OutageSourceTypes[row.original.source];
-      return (
-        <>{source ? t(`Enum.${source}`, { defaultValue: source }) : "-"}</>
-      );
-    },
-    filterComponent: () => {
-      const existingFilter = appliedFilters.find((f) => f.key === "source");
 
-      return (
-        <TextFilter
-          columnKey="source"
-          value={(existingFilter?.value as string) ?? ""}
-          filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange ?? noop}
-        />
-      );
-    },
-  },
   {
     header: "İstasyon İsmi",
     accessorKey: "stationName", // Dropdown-ish but unclear source

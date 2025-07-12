@@ -6,7 +6,12 @@ import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { dateFormater } from "../format-data";
 import { getTodayDate } from "../get-today-date";
-import { DocumentTypes, OutageSourceTypes } from "@/definitions/enum";
+import {
+  DocumentTypes,
+  OutageCauseTypes,
+  OutageReasonTypes,
+  OutageSourceTypes,
+} from "@/definitions/enum";
 import { TFunction } from "i18next";
 import { DownloadSvgIcon } from "@/assets/icons/download-svg-icon";
 import { XlsFileSvg } from "@/assets/icons/xls-file-svg";
@@ -1037,10 +1042,14 @@ export const outageArchiveTableColumns = (
         <div className="second-element"></div>
       </div>
     ),
+    cell: ({ row }: any) => {
+      const cause = OutageCauseTypes[row.original.cause];
+      return <>{cause ? t(`Enum.${cause}`, { defaultValue: cause }) : "-"}</>;
+    },
   },
   {
     header: "Kesinti Kaynağı",
-    accessorKey: "source", // (Dropdown)
+    accessorKey: "outageSource", // (Dropdown)
     flex: "unset",
     size: 150,
     cell: ({ row }: any) => {
@@ -1080,6 +1089,12 @@ export const outageArchiveTableColumns = (
         <div className="second-element"></div>
       </div>
     ),
+    cell: ({ row }: any) => {
+      const reason = OutageReasonTypes[row.original.reason];
+      return (
+        <>{reason ? t(`Enum.${reason}`, { defaultValue: reason }) : "-"}</>
+      );
+    },
   },
   {
     header: "Durum",
@@ -1089,7 +1104,7 @@ export const outageArchiveTableColumns = (
     cell: ({ row }: any) => {
       const raw = row.original;
       let shownText = true;
-      if (!raw?.reason || !raw?.cause || !raw?.source) {
+      if (!raw?.reason || !raw?.cause || !raw?.outageSource) {
         shownText = false;
       }
       return (

@@ -89,7 +89,7 @@ export async function fetchOutageDetailLogs({
   pageSize: number;
 }) {
   return await getFormDataPost({
-    endPoint: `check-logs/${outageId}?forOutage=false`,
+    endPoint: `check-logs/${outageId}?forOutage=true`,
     type: "post",
     formData: {
       filtersAndSorting: {

@@ -252,7 +252,9 @@
       "StartDateTimeUpdated": "Start DateTime Updated",
       "EndDateTimeUpdated": "End DateTime Updated",
       "Merged": "Merged",
-      "LocationChanged": "Location Changed"
+      "LocationChanged": "Location Changed",
+      "OutageRelated": "Bağlı",
+      "NotOutageRelated": "Bağlı Değil"
     }
   }
 }

@@ -4,6 +4,7 @@
   @include flex-center(flex-start, center);
   border-radius: var(--spacing-sm);
   width: var(--spacing-2xl);
+  min-width: var(--spacing-2xl);
   height: var(--spacing-2xl);
   position: relative;
   span {

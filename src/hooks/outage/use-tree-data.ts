@@ -13,18 +13,17 @@ export const useTreeData = ({
     selectedRows?.includes(item.outageID)
   );
 
-
   return useQuery({
     queryKey: ["tree", selectedRowData?.outageID, selectedRows],
     queryFn: async () => {
       const res = await fetchTreeNodes({
         outageId: selectedRowData.outageID,
-        ompId: selectedRowData.networkElementId,
+        ompId: selectedRowData.ompId,
         requestReason: 1,
       });
       return transformTreeData(res);
     },
-    enabled: !!selectedRowData?.outageID && !!selectedRowData?.networkElementId,
+    enabled: !!selectedRowData?.outageID && !!selectedRowData?.ompId,
     staleTime: 5 * 60 * 1000,
   });
 };

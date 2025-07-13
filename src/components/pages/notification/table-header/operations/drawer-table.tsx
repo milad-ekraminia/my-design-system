@@ -162,11 +162,13 @@ export const DrawerTable = ({
         }}
       >
         {chosenValue}
-      </button>{" "}
-      <span>numaralı kesinti</span>
-      <span>uyuşmamaktadır</span>
+      </button>
+      <span>numaralı kesinti aynı</span>
+      <span> hiyerarşide değildir.</span>
+      <span>Bu bildirim bu kesintiye bağlanamaz.</span>
     </span>
   );
+  const isOutageAssignable = assignModalData?.inconsistentList?.length === 0;
   return (
     <>
       {drawerValues?.type == "ata" ? (
@@ -204,15 +206,15 @@ export const DrawerTable = ({
         isOpen={showNotificationModal}
         onClose={handleCloseModal}
         title={drawerValues?.title}
-        onConfirm={handleConfirm}
+        onConfirm={isOutageAssignable ? handleConfirm : handleCancel}
         onCancel={handleCancel}
-        submitButtonText="Onayla"
+        submitButtonText={isOutageAssignable ? "Onayla" : "Kapat"}
         cancelButtonText="Vazgeç"
         footerType="confirmationNotif"
         disabled={!assignModalData || assignModalLoading || assignModalPending}
       >
         <InteruptionsNotification
-          text={assignModalData ? notifText : ataNoDataText}
+          text={isOutageAssignable ? notifText : ataNoDataText}
           data={assignModalData}
           isLoading={assignModalLoading || assignModalPending}
         />

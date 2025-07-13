@@ -129,12 +129,12 @@ const ArchiveOutage = ({
   );
   const selectRowsHandler = (id: number, isAll = false) => {
     const rowData = outageRow(id);
- 
+
     const rows = tableRows?.filter((item) => {
       if (
-        (rowData && !rowData?.OutageReasonTypeId) ||
+        (rowData && !rowData?.reason) ||
         !rowData?.outageSource ||
-        !rowData?.OutageCauseTypeId
+        !rowData?.cause
       ) {
         return;
       } else {
@@ -149,9 +149,9 @@ const ArchiveOutage = ({
       }
     } else {
       if (
-        (rowData && !rowData?.OutageReasonTypeId) ||
+        (rowData && !rowData?.reason) ||
         !rowData?.outageSource ||
-        !rowData?.OutageCauseTypeId
+        !rowData?.cause
       ) {
         return;
       }

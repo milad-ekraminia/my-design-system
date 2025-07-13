@@ -116,7 +116,9 @@ const TableHeaderMemo = ({
                 {filterComponent && (
                   <PortalDropdownWrapper
                     toggleBtn={
-                      <FilterSvg stroke={currentFilter ? "#000" : undefined} />
+                      <FilterSvg
+                        stroke={currentFilter ? "var(--brand-600)" : undefined}
+                      />
                     }
                     closeButton={false}
                     leftOffset={-170}

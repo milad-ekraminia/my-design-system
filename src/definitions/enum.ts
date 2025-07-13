@@ -50,7 +50,7 @@ export enum PriorityTypes {
   Low = 4,
 }
 
-export enum PlannedStatusTypes {
+export enum PlannedOutageStatusTypes {
   PendingApproval = 1,
   Approved = 2,
   Started = 3,

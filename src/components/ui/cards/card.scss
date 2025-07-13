@@ -120,4 +120,10 @@
       opacity: 1;
     }
   }
+  &-planned-outage{
+    height: fit-content !important;
+    .information-cards__content{
+
+    }
+  }
 }

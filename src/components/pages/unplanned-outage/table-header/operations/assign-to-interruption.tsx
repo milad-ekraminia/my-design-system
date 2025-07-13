@@ -1,4 +1,3 @@
-import { AddCalenderSvg } from "@/assets/icons/add-calender-svg";
 import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
 import { NoPowerSvg } from "@/assets/icons/no-power-svg";
@@ -28,25 +27,17 @@ const AssignToInterruption = ({
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen);
   };
-  const optionsHandler = (option: string) => {
-    switch (option) {
-      case "Plansız":
+  const optionsHandler = () => {
+
         setIsDrawerOpen(!isDrawerOpen);
         setDrawerValues({
           title: "Plansız Kesinti Oluştur",
           formType: "plansız",
           type: "form",
         });
-        break;
-      case "Planlı":
-        setIsDrawerOpen(!isDrawerOpen);
-        setDrawerValues({
-          title: "Planlı Kesinti Oluştur",
-          formType: "planlı",
-          type: "form",
-        });
-        break;
-    }
+       
+    
+  
   };
   return (
     <button
@@ -71,23 +62,13 @@ const AssignToInterruption = ({
               [selectedRows?.length != 0, "disabled"],
             ])}
             onClick={() => {
-              optionsHandler("Plansız");
+              optionsHandler();
             }}
           >
             <MinusCalenderSvg />
             <span>Plansız Kesinti Oluştur</span>
           </button>
-          <button
-            className={getClassNames("dropdown-item", [
-              [selectedRows?.length != 0, "disabled"],
-            ])}
-            onClick={() => {
-              optionsHandler("Planlı");
-            }}
-          >
-            <AddCalenderSvg stroke="#475467" />
-            <span>Planlı Kesinti Oluştur</span>
-          </button>
+       
         </div>
       )}
     </button>

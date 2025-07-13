@@ -5,6 +5,7 @@ import Harita from "@/pages/harita/Harita";
 import Home from "@/pages/Home";
 import KesintiSebeke from "@/pages/kesinti-sebeke/KesintiSebeke";
 import Kesinti from "@/pages/kesinti/Kesinti";
+import PlannedOutage from "@/pages/planned-outages/PlannedOutages";
 import { Raporlar } from "@/pages/raporlar/Raporlar";
 import Simulasyon from "@/pages/simulasyon/Simulasyon";
 import UnplannedOutage from "@/pages/unplanned-outages/UnPlannedOutages";
@@ -30,8 +31,9 @@ const routes: RouteObject[] = [
   },
   {
     path: "/planli-kesintiler",
-    element: <Kesinti />,
+    element: <PlannedOutage />,
   },
+
   {
     path: "/harita",
     element: <Harita />,

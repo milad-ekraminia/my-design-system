@@ -3,14 +3,14 @@ import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
 
 import { useOutageActions } from "@/hooks/use-outage-actions";
-import OutageOperationContent from "./outage-operation-content";
 import OutageOperationSections from "./outage-operations-sections";
+import AwaitingOutageOperationContent from "./awaiting-outage-operation-content";
 
 interface OperationsProps {
   selectedRows?: number[];
   outageData: any;
 }
-export const OutageOperations = ({
+export const AwaitingOutageOperations = ({
   selectedRows = [],
   outageData,
 }: OperationsProps) => {
@@ -52,7 +52,7 @@ export const OutageOperations = ({
         closeButton={true}
         leftOffset="-100px"
       >
-        <OutageOperationContent
+        <AwaitingOutageOperationContent
           optionsHandler={optionsHandler}
           selectedRows={selectedRows}
           setTableDrawer={setTableDrawer}

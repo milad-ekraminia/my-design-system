@@ -45,10 +45,14 @@ const ArchiveOutage = ({
   const [selectedArchiveRows, setSelectedArchiveRows] = useState<number[]>([]);
 
   const tableRows = selectedRows?.map((selectedRow) => {
-    return outageData?.find((item: any) => item?.outageID == selectedRow);
+    return outageData?.find(
+      (item: any) => item?.plannedOutageId == selectedRow
+    );
   });
   const outageRow = (id: any) => {
-    const outageId = outageData?.find((item: any) => item.outageId === id);
+    const outageId = outageData?.find(
+      (item: any) => item.plannedOutageId === id
+    );
     return outageId;
   };
 
@@ -68,7 +72,7 @@ const ArchiveOutage = ({
       openDrawer({
         title: "TBC524",
         type: "outage",
-        id: rowData?.outageID,
+        id: rowData?.plannedOutageId,
         rowData,
       })
     );
@@ -166,7 +170,7 @@ const ArchiveOutage = ({
   };
 
   const selectAllRows = () => {
-    setSelectedArchiveRows(tableRows?.map((row: any) => row.outageID));
+    setSelectedArchiveRows(tableRows?.map((row: any) => row.plannedOutageId));
   };
 
   const deselectAllRows = () => {
@@ -197,7 +201,7 @@ const ArchiveOutage = ({
           data={tableRows ?? []}
           columns={outageColumns}
           maxHeight="320px"
-          idKey="outageID"
+          idKey="plannedOutageId"
           hasPagination={false}
           selectRowsHandler={selectRowsHandler}
           hasCheckbox

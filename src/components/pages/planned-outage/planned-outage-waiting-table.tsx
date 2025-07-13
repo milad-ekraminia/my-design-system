@@ -1,18 +1,18 @@
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage-table-column";
-import { useOutages } from "@/hooks/outage";
 import { useOutageActions } from "@/hooks/use-outage-actions";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import "./planned-outage.scss";
-import OutageOperationContent from "./table-header/operations/outage-operation-content";
 import OutageOperationSections from "./table-header/operations/outage-operations-sections";
 import OutageTableHeader from "./table-header/outage-table-header";
 import { useTranslation } from "react-i18next";
 import { useTableFilters } from "@/hooks/use-table-filters";
 import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
+import { usePlannedAwaitingOutages } from "@/hooks/planned-outage";
+import { plannedOutageAwaitingColumns } from "@/helpers/data/outage-awating-planned-outage-column";
+import AwaitingOutageOperationContent from "./table-header/operations/awaiting-outage-operation-content";
 
 const PlannedOutageWaitingTable = () => {
   const dispatch = useDispatch();
@@ -51,7 +51,7 @@ const PlannedOutageWaitingTable = () => {
       openDrawer({
         title: "TBC524",
         type: "outage",
-        id: rowData?.outageID,
+        id: rowData?.plannedOutageId,
         rowData,
       })
     );
@@ -64,7 +64,7 @@ const PlannedOutageWaitingTable = () => {
     removeFilterByKey,
     setRefetchCallback,
   } = useTableFilters(tableName);
-  const { data, isLoading, refetch, isPending } = useOutages(
+  const { data, isLoading, refetch, isPending } = usePlannedAwaitingOutages(
     page,
     pageSize,
     appliedFilters
@@ -101,7 +101,7 @@ const PlannedOutageWaitingTable = () => {
     });
   };
 
-  const outageColumns = outageColumnsConfig(
+  const outageColumns = plannedOutageAwaitingColumns(
     handleRowClick,
     t,
     tempFilters,
@@ -154,7 +154,7 @@ const PlannedOutageWaitingTable = () => {
 
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
-      if (selectedRows?.length === data?.data?.items.length) {
+      if (selectedRows?.length === data?.responseList[0]?.data?.items.length) {
         deselectAllRows();
       } else {
         selectAllRows();
@@ -169,7 +169,9 @@ const PlannedOutageWaitingTable = () => {
   };
 
   const selectAllRows = () => {
-    setSelectedRows(data?.data?.items?.map((row: any) => row.outageID));
+    setSelectedRows(
+      data?.responseList[0]?.data?.items?.map((row: any) => row.plannedOutageId)
+    );
   };
 
   const deselectAllRows = () => {
@@ -208,7 +210,7 @@ const PlannedOutageWaitingTable = () => {
         onBlur={handleClose}
       >
         <Table
-          data={data?.data?.items ?? []}
+          data={data?.responseList[0]?.data?.items ?? []}
           columns={effectiveColumns}
           renderLoading={() => <Loader />}
           maxHeight="125px"
@@ -220,17 +222,20 @@ const PlannedOutageWaitingTable = () => {
               selectedColumnKeys={selectedColumnKeys}
               columnOrder={columnOrder}
               setColumnOrder={setColumnOrder}
-              outageData={data?.data?.items ?? []}
+              outageData={data?.responseList[0]?.data?.items ?? []}
               onFilterClear={onFilterClear}
               title={"Onay Bekleyen Planlı Kesintiler"}
+              direction={"down"}
+              outageColumns={outageColumns}
+              type={"awaiting"}
             />
           }
           selectRowsHandler={selectRowsHandler}
           hasCheckbox
           selectedRows={selectedRows}
           handleContextMenu={handleContextMenu}
-          idKey="outageID"
-          totalPagesProp={data?.totalPages}
+          idKey="plannedOutageId"
+          totalPagesProp={data?.responseList[0]?.totalPages}
           pageChangeHanlder={handlePageChange}
           setCurrentPage={setPage}
           currentPage={page}
@@ -256,7 +261,7 @@ const PlannedOutageWaitingTable = () => {
             }}
             ref={contextMenuRef}
           >
-            <OutageOperationContent
+            <AwaitingOutageOperationContent
               optionsHandler={optionsHandler}
               selectedRows={selectedRows}
               setTableDrawer={setTableDrawer}
@@ -264,7 +269,7 @@ const PlannedOutageWaitingTable = () => {
               setDrawerValues={setDrawerValues}
               setIsDrawerOpen={setIsDrawerOpen}
               isDrawerOpen={isDrawerOpen}
-              outageData={data?.data?.items ?? []}
+              outageData={data?.responseList[0]?.data?.items ?? []}
             />
           </div>
         )}
@@ -286,7 +291,7 @@ const PlannedOutageWaitingTable = () => {
         modalSizeHanlder={modalSizeHanlder}
         closeDrawer={closeDrawer}
         cancelationStep={cancelationStep}
-        outageData={data?.data?.items ?? []}
+        outageData={data?.responseList[0]?.data?.items ?? []}
       />
     </>
   );

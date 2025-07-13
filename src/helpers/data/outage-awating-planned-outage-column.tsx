@@ -1,0 +1,314 @@
+import { enumToOptions } from "../enum-converter";
+import {
+
+  PlannedOutageStatusTypes,
+  PlannedReasonTypes,
+} from "@/definitions/enum";
+import { dateFormater } from "../format-data";
+import { TFunction } from "i18next";
+import { TableFilter } from "@/types/table-filter";
+import {
+  DateRangeFilter,
+  TextFilter,
+} from "@/components/ui/Table/filter-items/filter-items";
+import MultiSelectInput from "@/components/ui/input/multi-select-input/multi-select-input";
+
+const noop = () => {};
+
+export const plannedOutageAwaitingColumns = (
+  handleRowClick: (rowData: number) => void,
+  t: TFunction,
+  appliedFilters: TableFilter[] = [],
+  onFilterChange?: (
+    key: string,
+    filterType: string,
+    value: string | number | { start?: string; end?: string }
+  ) => void
+) => [
+  {
+    header: "Planlı Kesinti Numarası",
+    accessorKey: "plannedOutageId",
+    flex: "unset",
+    size: 200,
+    sortType: "numeric",
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "plannedOutageId"
+      );
+
+      return (
+        <TextFilter
+          columnKey="plannedOutageId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+
+    cell: ({ row }: any) => {
+      const info = row.original;
+
+      return (
+        <button
+          className="outage-document-cell"
+          onClick={() => handleRowClick(info)}
+          style={{
+            cursor: "pointer",
+            color: "blue",
+            background: "none",
+            fontSize: "16px",
+            textDecorationLine: "underline",
+          }}
+        >
+          <span>{info?.plannedOutageId}</span>
+        </button>
+      );
+    },
+  },
+
+  {
+    header: "Planlanan Başlangıç Tarihi",
+    accessorKey: "plannedStartDate",
+    size: 250,
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+      return dateFormater(raw);
+    },
+    filterComponent: () => {
+      const filter = appliedFilters.find(
+        (f) => f.key === "plannedStartDate" && f.filterType === "between"
+      );
+
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
+
+      return (
+        <DateRangeFilter
+          onFilterChange={onFilterChange ?? noop}
+          value={value}
+          type={"plannedStartDate"}
+        />
+      );
+    },
+  },
+  {
+    header: "Planlanan Bitiş Tarihi",
+    accessorKey: "plannedEndDate",
+    size: 250,
+    cell: ({ getValue }: any) => {
+      const raw = getValue();
+      if (!raw) return "-";
+      return dateFormater(raw);
+    },
+    filterComponent: () => {
+      const filter = appliedFilters.find(
+        (f) => f.key === "plannedEndDate" && f.filterType === "between"
+      );
+
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
+
+      return (
+        <DateRangeFilter
+          onFilterChange={onFilterChange ?? noop}
+          value={value}
+          type={"plannedEndDate"}
+        />
+      );
+    },
+  },
+  {
+    header: "Planlanan Kesinti Süresi (S)",
+    accessorKey: "durationInHours",
+    size: 250,
+    sortType: "numeric",
+    // cell: ({ row }: any) => {
+    //   const start: any = new Date(row.original.plannedStartDate);
+    //   const end: any = new Date(row.original.plannedEndDate);
+    //   if (isNaN(start.getTime()) || isNaN(end.getTime())) return "-";
+
+    //   const diffInSeconds = Math.floor(
+    //     (end.getTime() - start.getTime()) / 1000
+    //   );
+    //   if (diffInSeconds < 0) return "-";
+
+    //   const hours = Math.floor(diffInSeconds / 3600);
+    //   const minutes = Math.floor((diffInSeconds % 3600) / 60);
+    //   const seconds = diffInSeconds % 60;
+
+    //   return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(
+    //     2,
+    //     "0"
+    //   )}:${String(seconds).padStart(2, "0")}`;
+    // },
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "durationInHours"
+      );
+
+      return (
+        <TextFilter
+          columnKey="durationInHours"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+  {
+    header: "Şehir",
+    accessorKey: "city",
+    size: 150,
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find((f) => f.key === "city");
+
+      return (
+        <TextFilter
+          columnKey="city"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+  {
+    header: "İlçe",
+    accessorKey: "district",
+    size: 150,
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find((f) => f.key === "district");
+
+      return (
+        <TextFilter
+          columnKey="district"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+  {
+    header: "Mahalle",
+    accessorKey: "neighborhood",
+    size: 150,
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "neighborhood"
+      );
+
+      return (
+        <TextFilter
+          columnKey="neighborhood"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+
+  {
+    header: "Planlanan Kesinti Durumu ",
+    accessorKey: "statusCode",
+    size: 200,
+    cell: ({ row }: any) => {
+      const translated = PlannedOutageStatusTypes[row.original.statusCode];
+      return <>{translated ? t(`Enum.${translated}`) : "-"}</>;
+    },
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find((f) => f.key === "statusCode");
+
+      return (
+        <MultiSelectInput
+          options={enumToOptions(PlannedOutageStatusTypes).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
+          setValue={(value: any) =>
+            onFilterChange?.("statusCode", "equals", value)
+          }
+          selected={existingFilter?.value as any}
+        />
+      );
+    },
+  },
+  {
+    header: "Planlı Kesinti Nedeni",
+    accessorKey: "outageReasonCode",
+    size: 250,
+    cell: ({ row }: any) => {
+      const key = PlannedReasonTypes[row.original.outageReasonCode];
+      return <>{key ? t(`Enum.${key}`) : "-"}</>;
+    },
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "outageReasonCode"
+      );
+
+      return (
+        <MultiSelectInput
+          options={enumToOptions(PlannedReasonTypes).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
+          setValue={(value: any) =>
+            onFilterChange?.("outageReasonCode", "equals", value)
+          }
+          selected={existingFilter?.value as any}
+        />
+      );
+    },
+  },
+
+  {
+    header: "CBS Numarası",
+    accessorKey: "cbsid",
+    size: 200,
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find((f) => f.key === "cbsid");
+
+      return (
+        <TextFilter
+          columnKey="cbsid"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+
+  {
+    header: "Etkilenen abone Sayısı",
+    accessorKey: "affectedCustomerCount", // Numeric Input
+    size: 200,
+    sortType: "numeric",
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "affectedCustomerCount"
+      );
+
+      return (
+        <TextFilter
+          columnKey="affectedCustomerCount"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+  
+];

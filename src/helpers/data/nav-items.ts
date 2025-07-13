@@ -6,13 +6,13 @@ import { NetworkSvg } from "@/assets/icons/network-svg";
 import { MapSvg } from "@/assets/icons/map-svg";
 import { GearSvg } from "@/assets/icons/gear-svg";
 import { RotateArrowSvg } from "@/assets/icons/rotate-arrow-svg";
-// import { ChartAnalyticsSvg } from "@/assets/icons/chart-analytics-svg";
 
 export interface ItemsProps {
   title: string;
-  Icon: (props: SvgProps) => JSX.Element;
-  route: string;
+  Icon: (props: SvgProps) => any;
+  route?: string;
   id: number;
+  children?: ItemsProps[];
 }
 
 export const NAV_ITEMS = [
@@ -23,16 +23,29 @@ export const NAV_ITEMS = [
     id: 1,
   },
   {
-    title: "Bildirimler",
+    title: "Bildirim",
     Icon: BellSvg,
     route: "/bildirimler",
     id: 2,
   },
   {
-    title: "Kesintiler",
+    title: "Kesinti",
     Icon: NetworkSvg,
-    route: "/kesintiler",
     id: 3,
+    children: [
+      {
+        title: "Plansız Kesinti",
+        Icon: BellSvg,
+        route: "/plansiz-kesintiler",
+        id: 31,
+      },
+      {
+        title: "Planlı Kesinti",
+        Icon: BellSvg,
+        route: "/planli-kesintiler",
+        id: 32,
+      },
+    ],
   },
   {
     title: "Harita",

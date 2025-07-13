@@ -67,10 +67,7 @@ const TableHeaderMemo = ({
 
             // Find current filter for this column if any
             const currentFilter = getFilterForColumn(columnId);
-            console.log(
-              "🚀 ~ {headerGroup.headers.map ~ currentFilter:",
-              currentFilter
-            );
+     
             const columnDef = header.column.columnDef as {
               accessorKey?: string;
             };

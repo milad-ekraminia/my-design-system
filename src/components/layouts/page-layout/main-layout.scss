@@ -41,5 +41,10 @@
         grid-template-rows: auto;
       }
     }
+    &__planned-outage {
+      grid-template-rows: 44px 108px auto;
+      gap: var(--spacing-lg) !important;
+
+    }
   }
 }

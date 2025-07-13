@@ -5,7 +5,11 @@ import PlannedOutageWaitingTable from "@/components/pages/planned-outage/planned
 
 const PlannedOutage = () => {
   return (
-    <MainLayout title="Planlı Kesinti" hasRefresh={true}>
+    <MainLayout
+      title="Planlı Kesinti"
+      hasRefresh={true}
+      className="layout__page__planned-outage"
+    >
       <UnplannedOutageCards />
       <PlannedOutageWaitingTable />
       <PlannedOutageApprovedTable />

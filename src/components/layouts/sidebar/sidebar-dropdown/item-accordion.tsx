@@ -1,5 +1,6 @@
 import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { getClassNames } from "@/helpers/get-class-names";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 interface AccordionProps {
@@ -8,8 +9,6 @@ interface AccordionProps {
   icon?: any;
   pathname?: any;
   isActive?: any;
-  toggleAccordion?: any;
-  isExpanded?: any;
 }
 
 const ItemAccordion = ({
@@ -18,9 +17,14 @@ const ItemAccordion = ({
   icon,
   pathname,
   isActive,
-  toggleAccordion,
-  isExpanded,
+  
 }: AccordionProps) => {
+  const [isExpanded, setIsExpanded] = useState<boolean>(false);
+  const toggleAccordion = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsExpanded((prev) => !prev);
+  };
+
   return (
     <button
       className={getClassNames("sidebar-accordion", [[isSelected, "active"]])}

@@ -14,11 +14,7 @@ const Sidebar = () => {
     const stored = localStorage.getItem("sidebarExpanded");
     return stored ? JSON.parse(stored) : false;
   });
-    const [isAccordionExpanded, setIsAccordionExpanded] = useState<boolean>(false);
-    const toggleAccordion = (e: React.MouseEvent) => {
-      e.stopPropagation();
-      setIsAccordionExpanded((prev) => !prev);
-    };
+
   const { pathname } = useLocation();
   const [showSubItem, setShowSubItem] = useState();
   const toggleSidebar = () => {
@@ -100,8 +96,6 @@ const Sidebar = () => {
                             pathname={pathname}
                             isSelected={showSubItem == id}
                             isActive={isActive}
-                            isExpanded={isAccordionExpanded}
-                            toggleAccordion={toggleAccordion}
                           />
                         ) : (
                           <PortalDropdownWrapper

@@ -6,6 +6,7 @@ import { NetworkSvg } from "@/assets/icons/network-svg";
 import { MapSvg } from "@/assets/icons/map-svg";
 import { GearSvg } from "@/assets/icons/gear-svg";
 import { RotateArrowSvg } from "@/assets/icons/rotate-arrow-svg";
+import { OgssSvg } from "@/assets/icons/ogss-svg";
 
 export interface ItemsProps {
   title: string;
@@ -76,5 +77,30 @@ export const NAV_ITEMS = [
     Icon: GearSvg,
     route: "/ayarlar",
     id: 7,
+  },
+  {
+    title: "OGSS",
+    Icon: OgssSvg,
+    id: 8,
+    children: [
+      {
+        title: "Kesintiler",
+        Icon: BellSvg,
+        route: "/ogss-kesintiler",
+        id: 81,
+      },
+      {
+        title: "Simulasyon",
+        Icon: BellSvg,
+        route: "/ogss-simulasyon",
+        id: 82,
+      },
+      {
+        title: "Tarihsel Şebeke",
+        Icon: BellSvg,
+        route: "/ogss-Şebeke",
+        id: 83,
+      },
+    ],
   },
 ] as const;

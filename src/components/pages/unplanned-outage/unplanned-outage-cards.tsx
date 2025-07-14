@@ -3,12 +3,12 @@ import CardWithLoader from "@/components/ui/cards/card-with-loader";
 import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
 import { calculateChange } from "@/helpers/calculateChange";
 import { getTodayDate } from "@/helpers/get-today-date";
-import { useOutageCards } from "@/hooks/outage";
+import { useUnplannedOutageCards } from "@/hooks/unPlanned-outage";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 
 const UnplannedOutageCards = () => {
   const context = useTabContext();
-  const response = useOutageCards({
+  const response = useUnplannedOutageCards({
     referenceDate: getTodayDate("-"),
     dateType: context?.activePeriod ?? 1,
   });
@@ -22,18 +22,18 @@ const UnplannedOutageCards = () => {
       previous: response?.activeUnplannedOutage?.data?.previousUnplannedOutage,
     },
     {
-      key: "activePlannedOutage",
-      title: "Enerjilendirilen Kesinti Sayısı",
-      loader: response?.activePlannedOutage?.isLoading,
-      current: response?.activePlannedOutage?.data?.plannedOutage,
-      previous: response?.activePlannedOutage?.data?.previousPlannedOutage,
-    },
-    {
       key: "energizedOutage",
-      title: "Arşivlenen Kesinti Sayısı",
+      title: "Enerjilendirilen Kesinti Sayısı",
       loader: response?.energizedOutage?.isLoading,
       current: response?.energizedOutage?.data?.energizedOutage,
       previous: response?.energizedOutage?.data?.previousEnergizedOutage,
+    },
+    {
+      key: "archiveOutageCount",
+      title: "Arşivlenen Kesinti Sayısı",
+      loader: response?.archiveOutageCount?.isLoading,
+      current: response?.archiveOutageCount?.data?.responseList[0].count,
+      previous: 0,
     },
   ];
 
@@ -53,7 +53,7 @@ const UnplannedOutageCards = () => {
             key={key}
             title={title}
             count={current}
-            periodicCount={previous}
+            periodicCount={previous ?? 0}
             percent={percentageChange}
             chartStatus={isIncrease}
           />

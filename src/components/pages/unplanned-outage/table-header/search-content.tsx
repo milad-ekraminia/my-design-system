@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { DotsGridSvg } from "@/assets/icons/dots-grid-svg";
 import { SearchSvg } from "@/assets/icons/search-svg";
 import { Input } from "@/components/ui/input/Input";
@@ -21,11 +21,15 @@ import { CSS } from "@dnd-kit/utilities";
 import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage-table-column";
 import { useTranslation } from "react-i18next";
 
+import { useDispatch } from "react-redux";
+import { setOrder, setSelected } from "@/store/app/columns-slice";
+
 interface SearchContentProps {
-  setSelectedColumnKeys: React.Dispatch<React.SetStateAction<string[]>>;
-  selectedColumnKeys: string[];
+  tableName: string; // e.g. "outage"
   columnOrder: string[];
   setColumnOrder: React.Dispatch<React.SetStateAction<string[]>>;
+  selectedColumnKeys: string[];
+  setSelectedColumnKeys: React.Dispatch<React.SetStateAction<string[]>>;
 }
 
 const SortableItem: React.FC<{ id: string; children: React.ReactNode }> = ({
@@ -34,50 +38,60 @@ const SortableItem: React.FC<{ id: string; children: React.ReactNode }> = ({
 }) => {
   const { attributes, listeners, setNodeRef, transform, transition } =
     useSortable({ id });
-  const style = {
-    transform: CSS.Transform.toString(transform),
-    transition,
-  };
+  const style = { transform: CSS.Transform.toString(transform), transition };
   return (
     <div ref={setNodeRef} style={style} {...attributes} {...listeners}>
       {children}
     </div>
   );
 };
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const handleRowClick = (rowData: number) => {};
+
 const SearchContent = ({
-  setSelectedColumnKeys,
-  selectedColumnKeys,
+  tableName,
   columnOrder,
   setColumnOrder,
+  selectedColumnKeys,
+  setSelectedColumnKeys,
 }: SearchContentProps) => {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
   const [searchQuery, setSearchQuery] = useState("");
 
+  // Mirror every local change into Redux:
+  useEffect(() => {
+    dispatch(setOrder({ table: tableName, order: columnOrder }));
+  }, [tableName, columnOrder, dispatch]);
+
+  useEffect(() => {
+    dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
+  }, [tableName, selectedColumnKeys, dispatch]);
+
   const outageColumns: any = outageColumnsConfig(handleRowClick, t);
+
   const toggleColumn = (accessorKey: string, isAll = false) => {
     if (isAll) {
-      if (selectedColumnKeys.length === outageColumns.length) {
-        setSelectedColumnKeys([]);
-      } else {
-        setSelectedColumnKeys(outageColumns.map((col: any) => col.accessorKey));
-      }
+      setSelectedColumnKeys(
+        selectedColumnKeys.length === outageColumns.length
+          ? []
+          : outageColumns.map((c: any) => c.accessorKey)
+      );
     } else {
-      if (selectedColumnKeys.includes(accessorKey)) {
-        setSelectedColumnKeys(
-          selectedColumnKeys.filter((key) => key !== accessorKey)
-        );
-      } else {
-        setSelectedColumnKeys([...selectedColumnKeys, accessorKey]);
-      }
+      setSelectedColumnKeys((prev) =>
+        prev.includes(accessorKey)
+          ? prev.filter((k) => k !== accessorKey)
+          : [...prev, accessorKey]
+      );
     }
   };
 
   const checkStatus = () => {
     const total = outageColumns.length;
-    const activeCount = selectedColumnKeys.length;
-    if (activeCount === total) return "active";
-    if (activeCount === 0) return "deactive";
+    const active = selectedColumnKeys.length;
+    if (active === total) return "active";
+    if (active === 0) return "deactive";
     return "semi";
   };
 
@@ -95,20 +109,17 @@ const SearchContent = ({
       });
     }
   };
-  
- 
+
   const orderedColumns = columnOrder
-    .map((accessorKey) =>
-      outageColumns.find((col:any) => col.accessorKey === accessorKey)
-    )
+    .map((key) => outageColumns.find((c: any) => c.accessorKey === key))
     .filter(Boolean) as typeof outageColumns;
-  const filteredColumns = orderedColumns.filter((col:any) =>
-    col.header.toLowerCase().includes(searchQuery.toLowerCase())
+  const filtered = orderedColumns.filter((c: any) =>
+    c.header.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (
     <div className="export">
-      <div className="second-element"></div>
+      <div className="second-element" />
       <Input
         leftIcon={<SearchSvg />}
         placeholder="Arama"
@@ -129,15 +140,13 @@ const SearchContent = ({
               <div className="export__list-item">
                 <Checkbox
                   onChange={() => toggleColumn("all", true)}
-                  checked={
-                    checkStatus() === "active" || checkStatus() === "semi"
-                  }
+                  checked={checkStatus() !== "deactive"}
                   status={checkStatus()}
                 />
                 <span>Tümünü Seç</span>
               </div>
             </SortableItem>
-            {filteredColumns.map((item:any) => (
+            {filtered.map((item: any) => (
               <SortableItem key={item.accessorKey} id={item.accessorKey}>
                 <div className="export__list-item">
                   <DotsGridSvg />

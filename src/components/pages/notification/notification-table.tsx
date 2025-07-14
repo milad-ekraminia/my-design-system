@@ -234,6 +234,7 @@ const NotificationTable = () => {
               setColumnOrder={setColumnOrder}
               data={data?.data?.items ?? []}
               onFilterClear={tableWholeFilterClear}
+              tableName="notificationGrid"
             />
           }
           selectRowsHandler={selectRowsHandler}

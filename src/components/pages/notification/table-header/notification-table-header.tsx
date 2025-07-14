@@ -13,6 +13,7 @@ interface NotificationTableHeaderProps {
   setColumnOrder: React.Dispatch<React.SetStateAction<string[]>>;
   data: any;
   onFilterClear: any;
+  tableName: any;
 }
 const NotificationTableHeader = ({
   selectedRows,
@@ -22,6 +23,7 @@ const NotificationTableHeader = ({
   setColumnOrder,
   data,
   onFilterClear,
+  tableName
 }: NotificationTableHeaderProps) => {
   return (
     <div className="table-wrapper__header">
@@ -46,6 +48,7 @@ const NotificationTableHeader = ({
             selectedColumnKeys={selectedColumnKeys}
             columnOrder={columnOrder}
             setColumnOrder={setColumnOrder}
+            tableName={tableName}
           />
         </DropdownWrapper>
       </div>

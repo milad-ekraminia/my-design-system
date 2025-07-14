@@ -228,6 +228,7 @@ const PlannedOutageApprovedTable = () => {
               direction={"up"}
               outageColumns={outageColumns}
               type={"approved"}
+              tableName="plannedApprovedOutage"
             />
           }
           selectRowsHandler={selectRowsHandler}

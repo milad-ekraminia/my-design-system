@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { DotsGridSvg } from "@/assets/icons/dots-grid-svg";
 import { SearchSvg } from "@/assets/icons/search-svg";
 import { Input } from "@/components/ui/input/Input";
@@ -21,8 +21,11 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useTranslation } from "react-i18next";
+import { useDispatch } from "react-redux";
+import { setOrder, setSelected } from "@/store/app/columns-slice";
 
 interface SearchContentProps {
+  tableName: string;
   setSelectedColumnKeys: React.Dispatch<React.SetStateAction<string[]>>;
   selectedColumnKeys: string[];
   columnOrder: string[];
@@ -51,9 +54,19 @@ const SearchContent = ({
   selectedColumnKeys,
   columnOrder,
   setColumnOrder,
+  tableName,
 }: SearchContentProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(setOrder({ table: tableName, order: columnOrder }));
+  }, [tableName, columnOrder, dispatch]);
+
+  useEffect(() => {
+    dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
+  }, [tableName, selectedColumnKeys, dispatch]);
 
   const toggleColumn = (accessorKey: string, isAll = false) => {
     if (isAll) {
@@ -99,7 +112,7 @@ const SearchContent = ({
   const handleRowClick = (rowData: number) => {
     console.log("rowData", rowData);
   };
-  
+
   const notificationColumns = notificationColumnsConfig(handleRowClick, t);
 
   const orderedColumns = columnOrder
@@ -107,10 +120,10 @@ const SearchContent = ({
       notificationColumns.find((col) => col.accessorKey === accessorKey)
     )
     .filter(Boolean) as typeof notificationColumns;
-    const filteredColumns = orderedColumns.filter((col) =>
-      col.header.toLowerCase().includes(searchQuery.toLowerCase())
-    );
-  
+  const filteredColumns = orderedColumns.filter((col) =>
+    col.header.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <div className="export">
       <div className="second-element"></div>

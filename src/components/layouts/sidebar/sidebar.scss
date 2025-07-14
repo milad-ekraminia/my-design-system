@@ -58,7 +58,7 @@
       &-expanded {
         align-items: center;
         justify-content: start;
-        padding: var(--spacing-md) var(--spacing-lg);
+        padding: 0;
       }
 
       &-active {
@@ -71,11 +71,76 @@
         @include flex-center(flex-start, center);
         gap: var(--spacing-lg);
         width: 100%;
+        padding: var(--spacing-md) var(--spacing-lg);
       }
       .nav-parent {
         @include flex-center(flex-start, center);
         gap: var(--spacing-lg);
         width: 100%;
+        .icon-parent {
+          width: 100%;
+          .sidebar-accordion {
+            width: 100%;
+            background-color: unset !important;
+            .accordion__header {
+              width: 100%;
+              @include flex-center(space-between, center);
+              padding: var(--spacing-md) var(--spacing-lg);
+              border-radius: var(--radius-sm);
+              .label{
+
+                .title {
+                  width: 100%;
+                  @include flex-center(flex-start, center);
+                  gap: var(--spacing-lg);
+                  @include text-style(text-tertiary-600, text-md, 600, text-md);
+                  white-space: nowrap;
+                  &-active {
+                    color: var(--fg-brand-primary-600);
+                  }
+                }
+              }
+              &-active {
+                background-color: var(--bg-brand-primary);
+              }
+            }
+            .accordion__details {
+              padding: 0;
+              border: none;
+              gap: 0;
+              &-item {
+                display: flex;
+                width: 100%;
+                align-items: flex-start;
+                gap: var(--spacing-md);
+                align-self: stretch;
+                border-radius: var(--radius-sm);
+                background: var(--bg-primary);
+                &-item {
+                  width: 100%;
+                  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-md)
+                  var(--spacing-7xl);
+                  text-align: start;
+                  @include text-style(
+                    text-secondary-700,
+                    text-sm,
+                    500,
+                    text-sm
+                  );
+
+                  &-isActive {
+                    @include text-style(
+                      text-brand-secondary-700,
+                      text-sm,
+                      500,
+                      text-sm
+                    );
+                  }
+                }
+              }
+            }
+          }
+        }
       }
       .side-bar__tooltip {
         display: none;
@@ -309,4 +374,37 @@
   align-items: center;
   gap: var(--spacing-lg);
   align-self: stretch;
+}
+.sideBarDropDownStyles {
+  max-height: 152px;
+  height: fit-content;
+  width: 209px;
+  padding: var(--spacing-xl) 0px;
+  .pages-sidebar__list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xxs);
+    &-item {
+      display: flex;
+      padding: var(--spacing-xxs) var(--spacing-md);
+      align-items: center;
+      gap: var(--spacing-md);
+      align-self: stretch;
+      cursor: pointer;
+      border-radius: var(--radius-md);
+
+      &-isActive {
+        background: var(--bg-primary-hover);
+      }
+      .title-active {
+        display: flex;
+        padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) 10px;
+        align-items: center;
+        gap: var(--spacing-md);
+        flex: 1 0 0;
+        @include text-style(text-primary-900, text-sm, 500, text-sm);
+      }
+    }
+  }
 }

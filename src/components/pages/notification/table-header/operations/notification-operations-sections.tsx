@@ -131,6 +131,8 @@ const NotificationOperationsSections = ({
           setIsDrawerOpen(false);
         }}
         isOpen={isDrawerOpen}
+        data={notifData}
+        selectedRows={selectedRows}
       />
       <DrawerTable
         onClose={() => {

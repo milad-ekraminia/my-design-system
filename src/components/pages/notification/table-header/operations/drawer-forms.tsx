@@ -7,6 +7,7 @@ import Tabs from "@/components/ui/tabs/tabs";
 import { drawerFormsSelectOptions } from "@/helpers/data/notification";
 import {
   useCreateUnplannedOutage,
+  useStationIdFromCbsId,
   useStationWithAddress,
 } from "@/hooks/notifications";
 import { useToast } from "@/providers/toast-provider";
@@ -16,6 +17,12 @@ import { useQueryClient } from "@tanstack/react-query";
 import { unplannedOutageSchema } from "@/validations/notifications/drawer-forms";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Controller, useForm } from "react-hook-form";
+import {
+  useCityAddressData,
+  useDistrictsAddressData,
+  useFullAddresses,
+  useNeighborhoodsAddresses,
+} from "@/hooks/notifications/use-get-address";
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -23,6 +30,8 @@ interface DrawerProps {
     title: string;
     type: string;
   };
+  data: any;
+  selectedRows: any;
 }
 type DrawerFormValues = {
   city: string;
@@ -34,7 +43,13 @@ type DrawerFormValues = {
   importance: string;
   description: string;
 };
-export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
+export const DrawerForms = ({
+  isOpen,
+  onClose,
+  drawerValues,
+  data,
+  selectedRows,
+}: DrawerProps) => {
   const [activeTab, setActiveTab] = useState("Address");
   const defaultValues: DrawerFormValues = {
     city: "",
@@ -57,27 +72,53 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
     resolver: yupResolver(unplannedOutageSchema),
     defaultValues,
   });
-  const [cities, setCities] = useState<any[]>([]);
-  const [districts, setDistricts] = useState<any[]>([]);
-  const [neighborhoods, setNeighborhoods] = useState<any[]>([]);
-
-  const { showToast } = useToast();
   const city = watch("city");
   const district = watch("district");
   const neighborhood = watch("neighborhood");
+
+  const { data: cities, isLoading: loadingCities } = useCityAddressData();
+
+  const { data: districts, isLoading: loadingDistricts } =
+    useDistrictsAddressData({ cityId: city });
+  console.log("🚀 ~ districts:", districts);
+
+  // 3) when a district is picked → get its neighbourhoods
+  const { data: neighbourhoods, isLoading: loadingNeighbourhoods } =
+    useNeighborhoodsAddresses({ cityId: city, districtID: district });
+  const { data: fullAddressData, isLoading: loadingFullAddressData } =
+    useFullAddresses({
+      cityId: city,
+      districtID: district,
+      neighbourhood:neighborhood,
+    });
+    console.log("🚀 ~ fullAddressData:", fullAddressData)
+
+  const cbsIds = selectedRows?.map((selectedRow: any) => {
+    const notifItem = data?.find((item: any) => {
+      return selectedRow == item?.notificationID;
+    });
+    return notifItem;
+  });
+  const getStationId = useStationIdFromCbsId({ cbsIds });
+
+  // const [cities, setCities] = useState<any[]>([]);
+  // const [districts, setDistricts] = useState<any[]>([]);
+  const [neighborhoods, setNeighborhoods] = useState<any[]>([]);
+
+  const { showToast } = useToast();
+
   const stationId = watch("stationId");
   const { data: stationData } = useStationWithAddress({
     city,
     district,
     neighborhood,
-    stationId,
+    stationId: getStationId?.data,
   });
   useEffect(() => {
-    const station = neighborhoods.find((item) => item?.id == neighborhood);
-    if (station) {
-      setValue("stationId", station?.station_idd);
+    if (getStationId?.data) {
+      setValue("stationId", getStationId?.data);
     }
-  }, [neighborhood]);
+  }, [cbsIds]);
   const tabs = [
     { id: 0, title: "Adres", active: true, value: "Address" },
     { id: 1, title: "CBS ID", active: false, value: "OMP" },
@@ -113,20 +154,20 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
     };
     reset((prev) => ({ ...prev, ...emptyForm }));
   }, [city]);
-  useEffect(() => {
-    setCities([...locationData.il]);
-  }, []);
+  // useEffect(() => {
+  //   setCities([...locationData.il]);
+  // }, []);
+
+  // useEffect(() => {
+  //   const chosenCity = cities?.find((item) => item?.id == city);
+  //   const districts = locationData?.ilce.filter((item) => {
+  //     return item?.parentId == chosenCity?.id;
+  //   });
+  //   setDistricts([...districts]);
+  // }, [city]);
 
   useEffect(() => {
-    const chosenCity = cities?.find((item) => item?.id == city);
-    const districts = locationData?.ilce.filter((item) => {
-      return item?.parentId == chosenCity?.id;
-    });
-    setDistricts([...districts]);
-  }, [city]);
-
-  useEffect(() => {
-    const chosenDistrict = districts?.find((item) => item?.id == district);
+    const chosenDistrict = districts?.find((item:any) => item?.id == district);
     const neighborhoods = locationData?.mahalle.filter(
       (item) => item?.parentId == chosenDistrict?.id
     );
@@ -156,7 +197,7 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
           if (responseStatusCode === 600) {
             showToast(
               responseMessage ||
-                "Seçtiğiniz şebeke unsurunda XX numaralı kesinti devam etmektedir. Aynı şebeke unsuruna birden fazla plansız kesinti oluşturulamaz!",
+                `Seçtiğiniz şebeke unsurunda XX numaralı kesinti devam etmektedir. Aynı şebeke unsuruna birden fazla plansız kesinti oluşturulamaz!`,
               "error"
             );
             return;
@@ -166,7 +207,7 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
           if (responseStatusCode === 601) {
             showToast(
               responseMessage ||
-                "Seçtiğiniz şebeke unsurunun üst hiyerarşisinde XX numaralı kesinti devam etmektedir. Mevcutta kesinti bulunan bir şebeke unsurunda tekrar plansız bir kesinti oluşturulamaz!",
+                `Seçtiğiniz şebeke unsurunun üst hiyerarşisinde XX numaralı kesinti devam etmektedir. Mevcutta kesinti bulunan bir şebeke unsurunda tekrar plansız bir kesinti oluşturulamaz!`,
               "error"
             );
             return;
@@ -176,7 +217,7 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
           if (responseStatusCode === 602) {
             showToast(
               responseMessage ||
-                "Seçtiğiniz şebeke unsurunun alt hiyerarşisinde XX numaralı kesinti devam etmektedir. Devam edilmesi durumunda belirtilen kesintiler yeni oluşturulacak kesinti ile birleştirilecektir!",
+                `Seçtiğiniz şebeke unsurunun alt hiyerarşisinde XX numaralı kesinti devam etmektedir. Devam edilmesi durumunda belirtilen kesintiler yeni oluşturulacak kesinti ile birleştirilecektir!`,
               "error" // or "error", depending on your UI style
             );
             return;
@@ -232,7 +273,13 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
                     {...field}
                     label="İl"
                     placeholder="İl seçiniz"
-                    options={cities}
+                    options={
+                      cities?.map((item: any) => ({
+                        displayName: item?.cityName,
+                        value: item?.cityCode,
+                        id: item?.cityCode,
+                      })) as any
+                    }
                     selected={field.value}
                     setValue={field.onChange}
                     error={errors.city?.message}
@@ -249,7 +296,13 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
                     {...field}
                     label="İlçe"
                     placeholder="İlçe seçiniz"
-                    options={districts ?? []}
+                    options={
+                      districts?.map((item: any) => ({
+                        displayName: item?.districtName,
+                        value: item?.districtCode,
+                        id: item?.districtCode,
+                      })) as any
+                    }
                     selected={field.value}
                     setValue={field.onChange}
                     error={errors.district?.message}
@@ -266,7 +319,13 @@ export const DrawerForms = ({ isOpen, onClose, drawerValues }: DrawerProps) => {
                     {...field}
                     label="Mahalle"
                     placeholder="Mahalle seçiniz"
-                    options={neighborhoods || []}
+                    options={
+                      neighbourhoods?.map((item: any) => ({
+                        displayName: item?.neighbourhoodName,
+                        value: item?.neighbourhoodCode,
+                        id: item?.neighbourhoodCode,
+                      })) as any
+                    }
                     selected={field.value}
                     setValue={field.onChange}
                     error={errors.neighborhood?.message}

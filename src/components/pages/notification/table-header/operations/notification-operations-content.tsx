@@ -32,6 +32,18 @@ const NotificationOperationsContent = ({
     }
     return outageId;
   };
+  const createDeduxtionStatus = () => {
+    let status = true;
+    selectedRows?.map((row) => {
+      const isZero = data?.find(
+        (item: any) => item.notificationID === row
+      )?.outageID;
+      if (isZero == 0) status = true;
+      else status = false;
+    });
+
+    return status;
+  };
   return (
     <div className="menu-container">
       <button className="menu-item">
@@ -50,13 +62,28 @@ const NotificationOperationsContent = ({
         {isDropdownOpen && (
           <div className="dropdown">
             <button
-              className="dropdown-item"
+              className={getClassNames("dropdown-item", [
+                [
+                  selectedRows?.length < 1 || !createDeduxtionStatus(),
+                  "disabled",
+                ],
+              ])}
               onClick={() => {
                 optionsHandler("Plansız");
               }}
+              // disabled={selectedRows?.length < 1 || !createDeduxtionStatus()}
             >
-              <MinusCalenderSvg />
-              <span>Plansız Kesinti Oluştur</span>
+              <div className="menu-item__tooltip">
+                <span>
+                  {!createDeduxtionStatus()
+                    ? "Kesintiye bağlı olan bir bildirim için işlem yapılamaz."
+                    : "İlgili aksiyon sadece tek bir kesinti için yapılabilir."}
+                </span>
+              </div>
+              <div className="menu-item-text-title">
+                <MinusCalenderSvg />
+                <span>Plansız Kesinti Oluştur</span>
+              </div>
             </button>
           </div>
         )}
@@ -70,6 +97,9 @@ const NotificationOperationsContent = ({
           optionsHandler("ata");
         }}
       >
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <CursurSwipeRightSvg />
@@ -86,6 +116,9 @@ const NotificationOperationsContent = ({
           optionsHandler("ayir");
         }}
       >
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <CursurSwipeLeftSvg />
@@ -121,7 +154,6 @@ const NotificationOperationsContent = ({
           optionsHandler("data");
         }}
       >
-        {" "}
         <div className="menu-item__tooltip">
           <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
         </div>
@@ -141,6 +173,9 @@ const NotificationOperationsContent = ({
           optionsHandler("notif");
         }}
       >
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <FolderCloseSvg />

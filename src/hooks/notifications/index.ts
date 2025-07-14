@@ -14,10 +14,16 @@ import {
   fetchSeperateInterruption,
   PostSeperateInterruption,
 } from "@/services/notifications/seperateInterruption";
+import { fetchStationIdFromCbsId } from "@/services/notifications/stationIdFromCbsId";
 import { fetchStationWithAddress } from "@/services/notifications/stationWithAddres";
 import { CardParams } from "@/types/services/cards";
 import { TableFilter } from "@/types/table-filter";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+  
+} from "@tanstack/react-query";
 
 export const useActiveNotificationCount = (params: CardParams) => {
   return useQuery({
@@ -95,6 +101,20 @@ export const useDeleteNotification = () => {
 export const useCreateUnplannedOutage = () => {
   return useMutation({
     mutationFn: PostCreateUnplannedOutage,
+  });
+};
+
+
+export const useStationIdFromCbsId = ({ cbsIds }: { cbsIds: number[] }) => {
+  return useQuery({
+    queryKey: ["GetStationIdFromGisId", cbsIds],
+    queryFn: () =>
+      fetchStationIdFromCbsId({
+        cbsIds,
+      }),
+    enabled: cbsIds?.length > 0,
+
+    staleTime: 1000 * 60 * 5,
   });
 };
 export const useStationWithAddress = ({

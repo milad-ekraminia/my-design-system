@@ -17,7 +17,6 @@ interface OutageTableHeaderProps {
   direction: any;
   outageColumns: any;
   type: any;
-  tableName: any;
 }
 const OutageTableHeader = ({
   selectedRows,
@@ -31,7 +30,6 @@ const OutageTableHeader = ({
   direction,
   outageColumns,
   type,
-  tableName,
 }: OutageTableHeaderProps) => {
   console.log("🚀 ~ columnOrder:", columnOrder);
   return (
@@ -69,7 +67,6 @@ const OutageTableHeader = ({
             columnOrder={columnOrder}
             setColumnOrder={setColumnOrder}
             outageColumns={outageColumns}
-            tableName={tableName}
           />
         </DropdownWrapper>
       </div>

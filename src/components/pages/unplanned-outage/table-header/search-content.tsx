@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, {  useState } from "react";
 import { DotsGridSvg } from "@/assets/icons/dots-grid-svg";
 import { SearchSvg } from "@/assets/icons/search-svg";
 import { Input } from "@/components/ui/input/Input";
@@ -21,11 +21,9 @@ import { CSS } from "@dnd-kit/utilities";
 import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage-table-column";
 import { useTranslation } from "react-i18next";
 
-import { useDispatch } from "react-redux";
-import { setOrder, setSelected } from "@/store/app/columns-slice";
+
 
 interface SearchContentProps {
-  tableName: string; // e.g. "outage"
   columnOrder: string[];
   setColumnOrder: React.Dispatch<React.SetStateAction<string[]>>;
   selectedColumnKeys: string[];
@@ -50,24 +48,16 @@ const SortableItem: React.FC<{ id: string; children: React.ReactNode }> = ({
 const handleRowClick = (rowData: number) => {};
 
 const SearchContent = ({
-  tableName,
   columnOrder,
   setColumnOrder,
   selectedColumnKeys,
   setSelectedColumnKeys,
 }: SearchContentProps) => {
+  console.log("🚀 ~ selectedColumnKeys:", columnOrder, selectedColumnKeys);
   const { t } = useTranslation();
-  const dispatch = useDispatch();
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Mirror every local change into Redux:
-  useEffect(() => {
-    dispatch(setOrder({ table: tableName, order: columnOrder }));
-  }, [tableName, columnOrder, dispatch]);
 
-  useEffect(() => {
-    dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
-  }, [tableName, selectedColumnKeys, dispatch]);
 
   const outageColumns: any = outageColumnsConfig(handleRowClick, t);
 

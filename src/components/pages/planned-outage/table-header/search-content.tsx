@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, {  useState } from "react";
 import { DotsGridSvg } from "@/assets/icons/dots-grid-svg";
 import { SearchSvg } from "@/assets/icons/search-svg";
 import { Input } from "@/components/ui/input/Input";
@@ -18,8 +18,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { useDispatch } from "react-redux";
-import { setOrder, setSelected } from "@/store/app/columns-slice";
+
 
 
 interface SearchContentProps {
@@ -28,7 +27,6 @@ interface SearchContentProps {
   columnOrder: string[];
   setColumnOrder: React.Dispatch<React.SetStateAction<string[]>>;
   outageColumns: any;
-  tableName: string;
 }
 
 const SortableItem: React.FC<{ id: string; children: React.ReactNode }> = ({
@@ -53,10 +51,8 @@ const SearchContent = ({
   columnOrder,
   setColumnOrder,
   outageColumns,
-  tableName,
 }: SearchContentProps) => {
   const [searchQuery, setSearchQuery] = useState("");
-    const dispatch = useDispatch();
 
   const toggleColumn = (accessorKey: string, isAll = false) => {
     if (isAll) {
@@ -75,13 +71,7 @@ const SearchContent = ({
       }
     }
   };
-  useEffect(() => {
-    dispatch(setOrder({ table: tableName, order: columnOrder }));
-  }, [tableName, columnOrder, dispatch]);
-
-  useEffect(() => {
-    dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
-  }, [tableName, selectedColumnKeys, dispatch]);
+  
 
   const checkStatus = () => {
     const total = outageColumns.length;

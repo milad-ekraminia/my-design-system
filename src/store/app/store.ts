@@ -1,15 +1,28 @@
-import { configureStore } from "@reduxjs/toolkit";
-import drawerReducer from "./drawer-slice"; // Import drawer slice
+// store.ts
+import { configureStore, combineReducers } from "@reduxjs/toolkit";
+import { persistReducer, persistStore } from "redux-persist";
+import storage from "redux-persist/lib/storage"; // localStorage
+
+import drawerReducer from "./drawer-slice";
 import filterReducer from "./filter-slice";
 import columnsReducer from "./columns-slice";
 
-export const store = configureStore({
-  reducer: {
-    drawer: drawerReducer, // Add drawer to store
-    tableFilters: filterReducer,
-    tableColumns: columnsReducer,
-  },
+const rootReducer = combineReducers({
+  drawer: drawerReducer,
+  tableFilters: filterReducer,
+  columns: columnsReducer,
 });
 
-export type RootState = ReturnType<typeof store.getState>;
-export type AppDispatch = typeof store.dispatch;
+const persistConfig = {
+  key: "root",
+  storage,
+  whitelist: ["columns", "tableFilters"], 
+};
+
+const persistedReducer = persistReducer(persistConfig, rootReducer);
+
+export const store = configureStore({
+  reducer: persistedReducer,
+});
+
+export const persistor = persistStore(store);

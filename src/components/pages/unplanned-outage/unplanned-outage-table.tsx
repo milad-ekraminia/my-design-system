@@ -5,7 +5,7 @@ import { useOutages } from "@/hooks/outage";
 import { useOutageActions } from "@/hooks/use-outage-actions";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useEffect, useRef, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import "./unplanned-outage.scss";
 import OutageOperationContent from "./table-header/operations/outage-operation-content";
 import OutageOperationSections from "./table-header/operations/outage-operations-sections";
@@ -13,6 +13,7 @@ import OutageTableHeader from "./table-header/outage-table-header";
 import { useTranslation } from "react-i18next";
 import { useTableFilters } from "@/hooks/use-table-filters";
 import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
+import { setOrder, setSelected } from "@/store/app/columns-slice";
 
 const UnplannedOutageTable = () => {
   const dispatch = useDispatch();
@@ -111,13 +112,31 @@ const UnplannedOutageTable = () => {
     setFilter
   );
 
-  const [columnOrder, setColumnOrder] = useState<any>(
-    outageColumns?.map((col) => col.accessorKey)
-  );
+    const defaultSelected = outageColumns.map((col) => col.accessorKey);
+    
+    const defultOrder = outageColumns.map((col) => col.accessorKey);
+    
+    const {
+      order: reduxOrder = defultOrder,
+      selected: reduxSelected = defaultSelected,
+    } = useSelector((state: any) => state.columns[tableName] ?? {});
 
-  const [selectedColumnKeys, setSelectedColumnKeys] = useState<any>(
-    outageColumns?.map((col) => col?.accessorKey)
-  );
+    const [columnOrder, setColumnOrder] = useState<any>(reduxOrder);
+
+    const [selectedColumnKeys, setSelectedColumnKeys] =
+    useState<any>(reduxSelected);
+    useEffect(() => {
+      dispatch(setOrder({ table: tableName, order: columnOrder }));
+    }, [columnOrder]);
+    
+    useEffect(() => {
+      dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
+    }, [selectedColumnKeys]);
+    console.log(
+      "🚀 ~ UnplannedOutageTable ~ defaultSelected:",
+      columnOrder,
+      selectedColumnKeys
+    );
   const onFilterSubmit = () => {
     dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
     setPage(0); // reset page

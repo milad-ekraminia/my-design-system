@@ -609,7 +609,7 @@ export const outageColumns = (
   },
   {
     header: "Kullanıcı Adı",
-    id: "customUserName", // Derived column
+    accessorKey: "customUserName", // Derived column
     size: 150,
     cell: () => "System",
     filterComponent: () => {

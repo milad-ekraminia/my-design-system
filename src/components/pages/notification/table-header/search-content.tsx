@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { DotsGridSvg } from "@/assets/icons/dots-grid-svg";
 import { SearchSvg } from "@/assets/icons/search-svg";
 import { Input } from "@/components/ui/input/Input";
@@ -21,11 +21,8 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useTranslation } from "react-i18next";
-import { useDispatch } from "react-redux";
-import { setOrder, setSelected } from "@/store/app/columns-slice";
 
 interface SearchContentProps {
-  tableName: string;
   setSelectedColumnKeys: React.Dispatch<React.SetStateAction<string[]>>;
   selectedColumnKeys: string[];
   columnOrder: string[];
@@ -54,19 +51,10 @@ const SearchContent = ({
   selectedColumnKeys,
   columnOrder,
   setColumnOrder,
-  tableName,
+  
 }: SearchContentProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const { t } = useTranslation();
-  const dispatch = useDispatch();
-
-  useEffect(() => {
-    dispatch(setOrder({ table: tableName, order: columnOrder }));
-  }, [tableName, columnOrder, dispatch]);
-
-  useEffect(() => {
-    dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
-  }, [tableName, selectedColumnKeys, dispatch]);
 
   const toggleColumn = (accessorKey: string, isAll = false) => {
     if (isAll) {

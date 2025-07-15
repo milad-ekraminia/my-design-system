@@ -3,7 +3,7 @@ import Table from "@/components/ui/Table/table";
 import { useOutageActions } from "@/hooks/use-outage-actions";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useEffect, useRef, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import "./planned-outage.scss";
 import OutageOperationSections from "./table-header/operations/outage-operations-sections";
 import OutageTableHeader from "./table-header/outage-table-header";
@@ -13,6 +13,7 @@ import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
 import { usePlannedApprovedOutages } from "@/hooks/planned-outage";
 import { plannedOutageAwaitingColumns } from "@/helpers/data/outage-awating-planned-outage-column";
 import ApprovedOutageOperationContent from "./table-header/operations/approved-outage-operation-content";
+import { setOrder, setSelected } from "@/store/app/columns-slice";
 
 const PlannedOutageApprovedTable = () => {
   const dispatch = useDispatch();
@@ -107,14 +108,26 @@ const PlannedOutageApprovedTable = () => {
     tempFilters,
     setFilter
   );
+  const defaultSelected = outageColumns.map((col) => col.accessorKey);
 
-  const [columnOrder, setColumnOrder] = useState<any>(
-    outageColumns?.map((col) => col.accessorKey)
-  );
+  const defultOrder = outageColumns.map((col) => col.accessorKey);
 
-  const [selectedColumnKeys, setSelectedColumnKeys] = useState<any>(
-    outageColumns?.map((col) => col?.accessorKey)
-  );
+  const {
+    order: reduxOrder = defultOrder,
+    selected: reduxSelected = defaultSelected,
+  } = useSelector((state: any) => state.columns[tableName] ?? {});
+ 
+  const [columnOrder, setColumnOrder] = useState<any>(reduxOrder);
+
+  const [selectedColumnKeys, setSelectedColumnKeys] =
+    useState<any>(reduxSelected);
+    useEffect(() => {
+      dispatch(setOrder({ table: tableName, order: columnOrder }));
+    }, [columnOrder]);
+  
+    useEffect(() => {
+      dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
+    }, [selectedColumnKeys]);
   const onFilterSubmit = () => {
     dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
     setPage(0); // reset page
@@ -228,7 +241,6 @@ const PlannedOutageApprovedTable = () => {
               direction={"up"}
               outageColumns={outageColumns}
               type={"approved"}
-              tableName="plannedApprovedOutage"
             />
           }
           selectRowsHandler={selectRowsHandler}

@@ -45,7 +45,6 @@ const OutageTableHeader = ({
             selectedColumnKeys={selectedColumnKeys}
             columnOrder={columnOrder}
             setColumnOrder={setColumnOrder}
-            tableName="unplannedOutage"
           />
         </DropdownWrapper>
       </div>

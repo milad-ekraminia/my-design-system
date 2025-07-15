@@ -71,13 +71,13 @@ const NotificationOperationsContent = ({
               onClick={() => {
                 optionsHandler("Plansız");
               }}
-              // disabled={selectedRows?.length < 1 || !createDeduxtionStatus()}
+              disabled={selectedRows?.length < 1 || !createDeduxtionStatus()}
             >
               <div className="menu-item__tooltip">
                 <span>
                   {!createDeduxtionStatus()
                     ? "Kesintiye bağlı olan bir bildirim için işlem yapılamaz."
-                    : "İlgili aksiyon sadece tek bir kesinti için yapılabilir."}
+                    : "İşlem yapabilmek için bir bildirim seçiniz."}
                 </span>
               </div>
               <div className="menu-item-text-title">

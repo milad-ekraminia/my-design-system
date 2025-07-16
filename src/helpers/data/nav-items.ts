@@ -86,19 +86,19 @@ export const NAV_ITEMS = [
       {
         title: "Kesintiler",
         Icon: BellSvg,
-        route: "/ogss-kesintiler",
+        route: "/ogss/kesintiler",
         id: 81,
       },
       {
         title: "Simulasyon",
         Icon: BellSvg,
-        route: "/ogss-simulasyon",
+        route: "/ogss/simulasyon",
         id: 82,
       },
       {
         title: "Tarihsel Şebeke",
         Icon: BellSvg,
-        route: "/ogss-Şebeke",
+        route: "/ogss/Şebeke",
         id: 83,
       },
     ],

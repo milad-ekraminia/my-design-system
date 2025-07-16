@@ -63,9 +63,9 @@ export const DetailListDocuments = ({
     fileDownload.mutate(id, {
       onSuccess: (data) => {
         console.log("🚀 ~ fileDownload.mutate ~ data:", data);
-        const base64 = data?.responseList[0].content;
-        const contentType = data?.responseList[0]?.mimeType ?? "image/png";
-        const fileName = data?.responseList[0]?.fileName ?? "";
+        const base64 = data?.responseList?.[0].content;
+        const contentType = data?.responseList?.[0]?.mimeType ?? "image/png";
+        const fileName = data?.responseList?.[0]?.fileName ?? "";
 
         const blob = base64ToBlob(base64, contentType);
         downloadBlob(blob, fileName);
@@ -83,7 +83,7 @@ export const DetailListDocuments = ({
   return (
     <>
       <Table
-        data={data?.responseList[0]?.data?.items ?? []}
+        data={data?.responseList?.[0]?.data?.items ?? []}
         columns={columns}
         isLoading={isLoading || isPending}
         renderLoading={() => <Loader />}

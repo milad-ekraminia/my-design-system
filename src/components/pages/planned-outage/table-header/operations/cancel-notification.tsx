@@ -20,7 +20,6 @@ interface CancelNotificationProps {
   >;
   chosenRows: number[];
   setChosenRows: React.Dispatch<React.SetStateAction<number[]>>;
-  type?:any;
 }
 const CancelNotification = ({
   selectedRows,
@@ -28,7 +27,6 @@ const CancelNotification = ({
   cancelationStep,
   formValues,
   setFormValues,
-  type='approved',
 }: CancelNotificationProps) => {
   const handleChange = (key: "reason" | "description", value: string) => {
     setFormValues((prev) => ({

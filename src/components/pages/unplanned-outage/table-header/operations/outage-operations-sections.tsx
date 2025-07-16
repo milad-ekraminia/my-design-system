@@ -102,6 +102,32 @@ const OutageOperationSections = ({
           />
         </NotificationModal>
       ) : null}
+      {modalValues?.type == "planned-outage" ? (
+        <NotificationModal
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+          title={modalValues.title}
+          onConfirm={() => {
+            handleConfirm({ chosenRows: selectedRows, formValues });
+          }}
+          onCancel={handleCancel}
+          submitButtonText={"Onayla"}
+          cancelButtonText="Vazgeç"
+          footerType="confirmationNotif"
+          modalSize="md"
+        >
+          <CancelNotification
+            selectedRows={selectedRows}
+            modalValues={modalValues}
+            cancelationStep={cancelationStep}
+            handleCloseModal={handleCloseModal}
+            formValues={formValues}
+            setFormValues={setFormValues}
+            chosenRows={chosenRows}
+            setChosenRows={setChosenRows}
+          />
+        </NotificationModal>
+      ) : null}
       {modalValues?.type == "archive-notif" ? (
         <ArchiveOutage
           selectedRows={selectedRows}

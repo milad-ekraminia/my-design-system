@@ -1,12 +1,12 @@
-import { CheckIconSvg } from "@/assets/icons/check-svg";
+// import { CheckIconSvg } from "@/assets/icons/check-svg";
 import { DocumentSvg } from "@/assets/icons/document-svg";
 import { EarthLocationSvg } from "@/assets/icons/earth-location-svg";
-import { EmailSvg } from "@/assets/icons/email-svg";
+// import { EmailSvg } from "@/assets/icons/email-svg";
 import { FolderArchiveSvg } from "@/assets/icons/folder-archive-svg";
 import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
-import { NavigationSvg } from "@/assets/icons/navigation-svg";
+// import { NavigationSvg } from "@/assets/icons/navigation-svg";
 import { NetworkSvg } from "@/assets/icons/network-svg";
-import { OutageEnergySvg } from "@/assets/icons/outage-energy-svg";
+// import { OutageEnergySvg } from "@/assets/icons/outage-energy-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import AssignToInterruption from "./assign-to-interruption";
 import CreateLevel from "./create-level";
@@ -74,7 +74,7 @@ const OutageOperationContent = ({
         setTableDrawer={setTableDrawer}
         tableDrawer={tableDrawer}
       />
-      <button
+      {/* <button
         className={getClassNames("menu-item", [
           [selectedRows?.length != 1 || chosenData?.status !== 1, "disabled"],
         ])}
@@ -99,7 +99,7 @@ const OutageOperationContent = ({
             <span> Kesintiye Enerji Ver</span>
           </div>
         </div>
-      </button>
+      </button> */}
       <button
         className={getClassNames("menu-item", [
           [selectedRows?.length != 1, "disabled"],
@@ -154,7 +154,7 @@ const OutageOperationContent = ({
           </div>
         </div>
       </button>
-      <button
+      {/* <button
         className={getClassNames("menu-item", [
           [selectedRows?.length != 1, "disabled"],
         ])}
@@ -172,14 +172,14 @@ const OutageOperationContent = ({
             <span> Kesintiyi Farklı Birime Yönlendir</span>
           </div>
         </div>
-      </button>
-      <button
+      </button> */}
+      {/* <button
         className={getClassNames("menu-item", [
           [selectedRows?.length < 1, "disabled"],
         ])}
         disabled={selectedRows?.length < 1}
         onClick={() => {
-          optionsHandler("planned-outage");
+          optionsHandler("planned-outage", selectedRows);
         }}
       >
         <div className="menu-item__tooltip">
@@ -191,8 +191,8 @@ const OutageOperationContent = ({
             <span> Planlı Kesintiyi Onayla</span>
           </div>
         </div>
-      </button>
-      <button
+      </button> */}
+      {/* <button
         className={getClassNames("menu-item", [
           [selectedRows?.length != 1, "disabled"],
         ])}
@@ -210,7 +210,7 @@ const OutageOperationContent = ({
             <span> Manuel SMS Gönder</span>
           </div>
         </div>
-      </button>
+      </button> */}
       <button
         className={getClassNames("menu-item", [
           [selectedRows?.length < 1, "disabled"],

@@ -167,7 +167,9 @@ const PlannedOutageApprovedTable = () => {
 
   const selectRowsHandler = (id: number, isAll = false) => {
     if (isAll) {
-      if (selectedRows?.length === data?.responseList[0]?.data?.items.length) {
+      if (
+        selectedRows?.length === data?.responseList?.[0]?.data?.items.length
+      ) {
         deselectAllRows();
       } else {
         selectAllRows();
@@ -183,7 +185,9 @@ const PlannedOutageApprovedTable = () => {
 
   const selectAllRows = () => {
     setSelectedRows(
-      data?.responseList[0]?.data?.items?.map((row: any) => row.plannedOutageId)
+      data?.responseList?.[0]?.data?.items?.map(
+        (row: any) => row.plannedOutageId
+      )
     );
   };
 
@@ -223,7 +227,7 @@ const PlannedOutageApprovedTable = () => {
         onBlur={handleClose}
       >
         <Table
-          data={data?.responseList[0]?.data?.items ?? []}
+          data={data?.responseList?.[0]?.data?.items ?? []}
           columns={effectiveColumns}
           renderLoading={() => <Loader />}
           maxHeight={"200px"}
@@ -235,7 +239,7 @@ const PlannedOutageApprovedTable = () => {
               selectedColumnKeys={selectedColumnKeys}
               columnOrder={columnOrder}
               setColumnOrder={setColumnOrder}
-              outageData={data?.responseList[0]?.data?.items ?? []}
+              outageData={data?.responseList?.[0]?.data?.items ?? []}
               onFilterClear={onFilterClear}
               title="Onaylanan Planlı Kesintiler"
               direction={"up"}
@@ -248,7 +252,7 @@ const PlannedOutageApprovedTable = () => {
           selectedRows={selectedRows}
           handleContextMenu={handleContextMenu}
           idKey="plannedOutageId"
-          totalPagesProp={data?.responseList[0]?.totalPages}
+          totalPagesProp={data?.responseList?.[0]?.totalPages}
           pageChangeHanlder={handlePageChange}
           setCurrentPage={setPage}
           currentPage={page}
@@ -282,7 +286,7 @@ const PlannedOutageApprovedTable = () => {
               setDrawerValues={setDrawerValues}
               setIsDrawerOpen={setIsDrawerOpen}
               isDrawerOpen={isDrawerOpen}
-              outageData={data?.responseList[0]?.data?.items ?? []}
+              outageData={data?.responseList?.[0]?.data?.items ?? []}
             />
           </div>
         )}
@@ -304,7 +308,7 @@ const PlannedOutageApprovedTable = () => {
         modalSizeHanlder={modalSizeHanlder}
         closeDrawer={closeDrawer}
         cancelationStep={cancelationStep}
-        outageData={data?.responseList[0]?.data?.items ?? []}
+        outageData={data?.responseList?.[0]?.data?.items ?? []}
       />
     </>
   );

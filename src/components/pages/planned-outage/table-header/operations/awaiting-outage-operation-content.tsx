@@ -124,7 +124,7 @@ const AwaitingOutageOperationContent = ({
         ])}
         disabled={selectedRows?.length < 1}
         onClick={() => {
-          optionsHandler("planned-outage");
+          optionsHandler("planned-outage", selectedRows);
         }}
       >
         <div className="menu-item__tooltip">

@@ -32,7 +32,7 @@ const UnplannedOutageCards = () => {
       key: "archiveOutageCount",
       title: "Arşivlenen Kesinti Sayısı",
       loader: response?.archiveOutageCount?.isLoading,
-      current: response?.archiveOutageCount?.data?.responseList[0].count,
+      current: response?.archiveOutageCount?.data?.responseList?.[0].count,
       previous: 0,
     },
   ];
@@ -41,7 +41,7 @@ const UnplannedOutageCards = () => {
     <CardsWrapper variant="notification-outage">
       {cardConfigs.map(({ key, title, current, previous, loader }) => {
         if (loader) return <CardWithLoader key={key} />;
-        if (current == null || previous == null) return null;
+        // if (current == null || previous == null) return null;
 
         const { percentageChange, isIncrease } = calculateChange(
           current,

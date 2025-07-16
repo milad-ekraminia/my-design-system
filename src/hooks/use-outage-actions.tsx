@@ -4,7 +4,7 @@ import { openDrawer } from "@/store/app/drawer-slice";
 import { useQueryClient } from "@tanstack/react-query";
 import { Fragment, JSX, useState } from "react";
 import { useDispatch } from "react-redux";
-import { useDeleteAwaitingPlannedOutage, useDeleteOutage } from "./outage";
+import { useDeleteAwaitingPlannedOutage, useDeleteOutage,  usePlannedOutageConfirm } from "./outage";
 
 interface DrawerValues {
   title: string;
@@ -63,12 +63,15 @@ export const useOutageActions = (tableName: any = "approved") => {
   };
   const deleteOutageMutation = useDeleteOutage();
   const deletePlannedAwaitingOutageMutation = useDeleteAwaitingPlannedOutage();
+  const plannedOutageConfirm = usePlannedOutageConfirm();
   const keysToInvalidate = [
     ["approvedPlannedoutages"],
     ["GetPlannedStatusCountOne"],
     ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
     ["GetPlannedStatusCountThree"],
   ];
+                 
+
   const handleConfirm = ({
     chosenRows,
     formValues,
@@ -81,12 +84,12 @@ export const useOutageActions = (tableName: any = "approved") => {
         setCancelationStep(1);
       } else {
         if (tableName == "awaiting") {
-            const keysToInvalidate = [
-              ["awaitingPlannedoutages"],
-              ["GetPlannedStatusCountOne"],
-              ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
-              ["GetPlannedStatusCountThree"],
-            ];
+          const keysToInvalidate = [
+            ["awaitingPlannedoutages"],
+            ["GetPlannedStatusCountOne"],
+            ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
+            ["GetPlannedStatusCountThree"],
+          ];
           deletePlannedAwaitingOutageMutation.mutate(
             {
               list: chosenRows,
@@ -139,6 +142,29 @@ export const useOutageActions = (tableName: any = "approved") => {
         setIsModalOpen(false);
       }
     }
+    if (modalValues.type === "planned-outage") {
+      plannedOutageConfirm.mutate(
+        {
+          list: chosenRows,
+        },
+        {
+          onSuccess: () => {
+            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+            keysToInvalidate.forEach((key) =>
+              queryClient.invalidateQueries({ queryKey: key })
+            );
+            if (modalValues.type === "planned-outage") {
+              setIsModalOpen(false);
+            }
+          },
+        }
+      );
+
+      if (modalValues.type !== "planned-outage") {
+        setCancelationStep(0);
+        setIsModalOpen(false);
+      }
+    }
   };
 
   /**
@@ -146,6 +172,7 @@ export const useOutageActions = (tableName: any = "approved") => {
    * You can pass an optional `selectedRows` array if needed.
    */
   const optionsHandler = (option: string, selectedRows?: number[]) => {
+       console.log("🚀 ~ optionsHandler ~ selectedRows:", selectedRows);
     switch (option) {
       case "cancel-notif":
         setIsModalOpen((prev) => !prev);
@@ -305,29 +332,86 @@ export const useOutageActions = (tableName: any = "approved") => {
           type: "planned-outage",
           text: (
             <>
-              Seçtiğiniz
-              <button
-                className="operation-notif-body__item-id"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  // TODO add rowdata after api setting
+              {selectedRows && selectedRows?.length > 1 ? (
+                <div className="operation-notif-body__button-list">
+                  {selectedRows?.map((row, index) => (
+                    <Fragment key={row}>
+                      <span
+                        className="operation-notif-body__item-id"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          // TODO add rowdata after api setting
 
-                  dispatch(
-                    openDrawer({
-                      title: "TBC524",
-                      type: "outage",
-                      id: 12345,
-                      rowData: 123,
-                    })
-                  );
-                  handleCloseModal();
-                }}
-              >
-                12345
-              </button>{" "}
-              numaralı planlı kesinti onaylanacaktır.Onaylıyor musunuz?
+                          dispatch(
+                            openDrawer({
+                              title: "TBC524",
+                              type: "outage",
+                              id: row,
+                              rowData: row,
+                            })
+                          );
+                          handleCloseModal();
+                        }}
+                      >
+                        {row}
+                      </span>
+                      {index !== selectedRows?.length - 1 && <>, </>}
+                    </Fragment>
+                  ))}
+                  {` numaralı planlı kesinti onaylanacaktır.Onaylıyor musunuz?`}
+                </div>
+              ) : (
+                <>
+                  <span
+                    className="operation-notif-body__item-id"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      // TODO add rowdata after api setting
+
+                      dispatch(
+                        openDrawer({
+                          title: "TBC524",
+                          type: "outage",
+                          id: selectedRows?.[0] ?? 0,
+                          rowData: selectedRows?.[0],
+                        })
+                      );
+                      handleCloseModal();
+                    }}
+                  >
+                    {selectedRows?.[0]}
+                  </span>
+                  {` numaralı planlı kesinti onaylanacaktır.Onaylıyor musunuz?`}
+                </>
+              )}
             </>
           ),
+          // text: (
+
+          //   <>
+          //     Seçtiğiniz
+          //     <button
+          //       className="operation-notif-body__item-id"
+          //       onClick={(e) => {
+          //         e.stopPropagation();
+          //         // TODO add rowdata after api setting
+
+          //         dispatch(
+          //           openDrawer({
+          //             title: "TBC524",
+          //             type: "outage",
+          //             id: 12345,
+          //             rowData: 123,
+          //           })
+          //         );
+          //         handleCloseModal();
+          //       }}
+          //     >
+          //       12345
+          //     </button>{" "}
+          //     numaralı planlı kesinti onaylanacaktır.Onaylıyor musunuz?
+          //   </>
+          // ),
         });
         break;
       case "sms":

@@ -13,19 +13,19 @@ const PlannedOutageCards = () => {
       key: "GetPlannedStatusCountOne",
       title: "Onay Bekleyen Planlı Kesinti Sayısı",
       loader: response?.activeUnplannedOutage?.isLoading,
-      count: response?.activeUnplannedOutage?.data?.responseList[0]?.count,
+      count: response?.activeUnplannedOutage?.data?.responseList?.[0]?.count,
     },
     {
       key: "GetPlannedStatusCountTwo",
       title: "Onaylanmış Planlı Kesinti Sayısı",
       loader: response?.activePlannedOutage?.isLoading,
-      count: response?.activePlannedOutage?.data?.responseList[0]?.count,
+      count: response?.activePlannedOutage?.data?.responseList?.[0]?.count,
     },
     {
       key: "GetPlannedStatusCountThree",
       title: "Devam Eden Planlı Kesinti Sayısı",
       loader: response?.energizedOutage?.isLoading,
-      count: response?.energizedOutage?.data?.responseList[0]?.count,
+      count: response?.energizedOutage?.data?.responseList?.[0]?.count,
     },
   ];
 

@@ -52,7 +52,7 @@ const PlannedOutageWaitingTable = () => {
       openDrawer({
         title: "TBC524",
         type: "outage",
-        id: rowData?.plannedOutageId,
+        id: rowData?.outageId,
         rowData,
       })
     );
@@ -186,9 +186,7 @@ const PlannedOutageWaitingTable = () => {
 
   const selectAllRows = () => {
     setSelectedRows(
-      data?.responseList?.[0]?.data?.items?.map(
-        (row: any) => row.plannedOutageId
-      )
+      data?.responseList?.[0]?.data?.items?.map((row: any) => row.outageId)
     );
   };
 
@@ -231,7 +229,7 @@ const PlannedOutageWaitingTable = () => {
           data={data?.responseList?.[0]?.data?.items ?? []}
           columns={effectiveColumns}
           renderLoading={() => <Loader />}
-          maxHeight="75px"
+          maxHeight="350px"
           isLoading={isLoading || isPending}
           headerChildren={
             <OutageTableHeader
@@ -252,7 +250,7 @@ const PlannedOutageWaitingTable = () => {
           hasCheckbox
           selectedRows={selectedRows}
           handleContextMenu={handleContextMenu}
-          idKey="plannedOutageId"
+          idKey="outageId"
           totalPagesProp={data?.responseList?.[0]?.totalPages}
           pageChangeHanlder={handlePageChange}
           setCurrentPage={setPage}

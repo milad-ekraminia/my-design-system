@@ -49,6 +49,7 @@ export interface ITableProps<T> {
   ) => void; // Called on filter input change (local working filters)
   onFilterSubmit?: () => void; // Called when user submits filter
   onFilterClear?: () => void; // Called when user clears filters
-  removeFilterByKey?: (id:any) => void; // Called when user clears filters
+  removeFilterByKey?: (id: any) => void; // Called when user clears filters
+  noDataPlaceHolder?:string;
 }
 export type ExpandedState = true | Record<string, boolean>;

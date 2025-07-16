@@ -113,6 +113,12 @@ export const useOutageActions = (tableName: any = "approved") => {
             }
           );
         } else {
+             const keysToInvalidate = [
+               ["awaitingPlannedoutages"],
+               ["GetPlannedStatusCountOne"],
+               ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
+               ["GetPlannedStatusCountThree"],
+             ];
           deleteOutageMutation.mutate(
             {
               list: chosenRows,
@@ -172,7 +178,6 @@ export const useOutageActions = (tableName: any = "approved") => {
    * You can pass an optional `selectedRows` array if needed.
    */
   const optionsHandler = (option: string, selectedRows?: number[]) => {
-       console.log("🚀 ~ optionsHandler ~ selectedRows:", selectedRows);
     switch (option) {
       case "cancel-notif":
         setIsModalOpen((prev) => !prev);

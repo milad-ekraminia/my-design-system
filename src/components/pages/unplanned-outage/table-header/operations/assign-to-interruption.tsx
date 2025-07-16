@@ -64,11 +64,11 @@ const AssignToInterruption = ({
             onClick={() => {
               optionsHandler();
             }}
+            disabled={selectedRows?.length != 0}
           >
             <MinusCalenderSvg />
             <span>Plansız Kesinti Oluştur</span>
           </button>
-       
         </div>
       )}
     </button>

@@ -42,7 +42,7 @@ const EnergyDrawer = ({
   const { showToast } = useToast();
 
   const chosenData = outageData?.find(
-    (item: any) => selectedRows[0] == item.plannedOutageId
+    (item: any) => selectedRows[0] == item.outageId
   );
   const energizeInterruption = useEnergizeInterruption();
   const {
@@ -57,7 +57,7 @@ const EnergyDrawer = ({
   const onSubmit = (data: any) => {
     energizeInterruption.mutate(
       {
-        outageId: chosenData?.plannedOutageId,
+        outageId: chosenData?.outageId,
         formData: {
           energizeTime: data.energizeTime,
           outageReason: data.outageReason,

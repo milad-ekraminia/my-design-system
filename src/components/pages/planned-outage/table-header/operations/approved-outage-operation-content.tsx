@@ -35,13 +35,15 @@ const ApprovedOutageOperationContent = ({
   outageData,
 }: OperationsProps) => {
   const chosenData = outageData?.find(
-    (item: any) => selectedRows[0] == item.outageID
+    (item: any) => selectedRows[0] == item.plannedOutageId
   );
+  console.log("🚀 ~ chosenData:", chosenData);
 
   return (
-    <div className="menu-container">
+    <div className="menu-container menu-container-approved ">
       <button
         className={getClassNames("menu-item", [
+          [selectedRows?.length != 1, "bottom-disabled"],
           [selectedRows?.length != 1, "disabled"],
         ])}
         disabled={selectedRows?.length != 1}
@@ -49,7 +51,7 @@ const ApprovedOutageOperationContent = ({
           optionsHandler("tree");
         }}
       >
-        <div className="menu-item__tooltip">
+        <div className="menu-item__tooltip-bottom">
           <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
         </div>
         <div className="menu-item-text">
@@ -62,21 +64,30 @@ const ApprovedOutageOperationContent = ({
 
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length != 1 || chosenData?.status !== 1, "disabled"],
+          [
+            selectedRows?.length != 1 || chosenData?.statusCode !== 3,
+            "bottom-disabled",
+          ],
+          [
+            selectedRows?.length != 1 || chosenData?.statusCode !== 3,
+            "disabled",
+          ],
         ])}
-        disabled={selectedRows?.length != 1 || chosenData?.status !== 1}
+        disabled={selectedRows?.length != 1 || chosenData?.statusCode !== 3}
         onClick={() => {
           optionsHandler("energy");
         }}
       >
-        <div className="menu-item__tooltip">
+        <div className="menu-item__tooltip-bottom">
           {selectedRows?.length != 1 ? (
             <span>
               İlgili aksiyon sadece tek bir kesinti için yapılabilir.{" "}
             </span>
           ) : null}
-          {selectedRows?.length == 1 && chosenData?.status !== "Open" ? (
-            <span>Sadece açık olan kesintiler enerjilendirilebilir.</span>
+          {selectedRows?.length == 1 && chosenData?.statusCode !== 3 ? (
+            <span>
+              İlgili aksiyon sadece planlı kesinti devam ederken yapılabilir.
+            </span>
           ) : null}
         </div>
         <div className="menu-item-text">

@@ -4,7 +4,7 @@ import {
   fetchEnergizedOutage,
 } from "@/services/outages/cards";
 import { fetchOutageGrid } from "@/services/outages/outageGrid";
-import { PostOutagesCancellation } from "@/services/outages/outagesCancellation";
+import { PostOutagesCancellation, PostPlannedAwaitingOutagesCancellation } from "@/services/outages/outagesCancellation";
 import { CardParams } from "@/types/services/cards";
 import { TableFilter } from "@/types/table-filter";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -29,6 +29,16 @@ export const useDeleteOutage = () => {
 
   return useMutation({
     mutationFn: PostOutagesCancellation,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["outages"] });
+    },
+  });
+};
+export const useDeleteAwaitingPlannedOutage = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: PostPlannedAwaitingOutagesCancellation,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["outages"] });
     },

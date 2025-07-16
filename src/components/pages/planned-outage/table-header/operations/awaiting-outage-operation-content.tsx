@@ -35,7 +35,7 @@ const AwaitingOutageOperationContent = ({
   outageData,
 }: OperationsProps) => {
   return (
-    <div className="menu-container">
+    <div className="menu-container menu-container-approved">
       <AssignToInterruption
         setDrawerValues={setDrawerValues}
         setIsDrawerOpen={setIsDrawerOpen}
@@ -44,6 +44,7 @@ const AwaitingOutageOperationContent = ({
       />
       <button
         className={getClassNames("menu-item", [
+          [selectedRows?.length != 1, "bottom-disabled"],
           [selectedRows?.length != 1, "disabled"],
         ])}
         disabled={selectedRows?.length != 1}
@@ -51,7 +52,7 @@ const AwaitingOutageOperationContent = ({
           optionsHandler("tree");
         }}
       >
-        <div className="menu-item__tooltip">
+        <div className="menu-item__tooltip-bottom">
           <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
         </div>
         <div className="menu-item-text">
@@ -64,13 +65,14 @@ const AwaitingOutageOperationContent = ({
       <button
         className={getClassNames("menu-item", [
           [selectedRows?.length != 1, "disabled"],
+          [selectedRows?.length != 1, "bottom-disabled"],
         ])}
         disabled={selectedRows?.length != 1}
         onClick={() => {
           optionsHandler("data");
         }}
       >
-        <div className="menu-item__tooltip">
+        <div className="menu-item__tooltip-bottom">
           <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
         </div>
         <div className="menu-item-text">

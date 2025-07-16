@@ -12,7 +12,12 @@ export const useTreeData = ({
   const selectedRowData = outageData.find((item: any) =>
     selectedRows?.includes(item.outageID)
   );
-
+console.log(
+  " selectedRowData?.outageID && selectedRowData?.ompId",
+  selectedRowData?.outageID,
+  selectedRowData?.ompId,
+  selectedRowData
+);
   return useQuery({
     queryKey: ["tree", selectedRowData?.outageID, selectedRows],
     queryFn: async () => {

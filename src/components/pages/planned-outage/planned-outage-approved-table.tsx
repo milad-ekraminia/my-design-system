@@ -116,18 +116,18 @@ const PlannedOutageApprovedTable = () => {
     order: reduxOrder = defultOrder,
     selected: reduxSelected = defaultSelected,
   } = useSelector((state: any) => state.columns[tableName] ?? {});
- 
+
   const [columnOrder, setColumnOrder] = useState<any>(reduxOrder);
 
   const [selectedColumnKeys, setSelectedColumnKeys] =
     useState<any>(reduxSelected);
-    useEffect(() => {
-      dispatch(setOrder({ table: tableName, order: columnOrder }));
-    }, [columnOrder]);
-  
-    useEffect(() => {
-      dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
-    }, [selectedColumnKeys]);
+  useEffect(() => {
+    dispatch(setOrder({ table: tableName, order: columnOrder }));
+  }, [columnOrder]);
+
+  useEffect(() => {
+    dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
+  }, [selectedColumnKeys]);
   const onFilterSubmit = () => {
     dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
     setPage(0); // reset page
@@ -226,7 +226,7 @@ const PlannedOutageApprovedTable = () => {
           data={data?.responseList[0]?.data?.items ?? []}
           columns={effectiveColumns}
           renderLoading={() => <Loader />}
-          maxHeight="125px"
+          maxHeight={"200px"}
           isLoading={isLoading || isPending}
           headerChildren={
             <OutageTableHeader

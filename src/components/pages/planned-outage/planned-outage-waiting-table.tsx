@@ -36,7 +36,7 @@ const PlannedOutageWaitingTable = () => {
     setTableDrawer,
     setDrawerValues,
     setIsDrawerOpen,
-  } = useOutageActions();
+  } = useOutageActions("awaiting");
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [tempFilters, setTempFilters] = useState<FilterItem[]>([]);
@@ -109,26 +109,26 @@ const PlannedOutageWaitingTable = () => {
     setFilter
   );
 
-    const defaultSelected = outageColumns.map((col) => col.accessorKey);
+  const defaultSelected = outageColumns.map((col) => col.accessorKey);
 
-    const defultOrder = outageColumns.map((col) => col.accessorKey);
+  const defultOrder = outageColumns.map((col) => col.accessorKey);
 
-    const {
-      order: reduxOrder = defultOrder,
-      selected: reduxSelected = defaultSelected,
-    } = useSelector((state: any) => state.columns[tableName] ?? {});
+  const {
+    order: reduxOrder = defultOrder,
+    selected: reduxSelected = defaultSelected,
+  } = useSelector((state: any) => state.columns[tableName] ?? {});
 
-    const [columnOrder, setColumnOrder] = useState<any>(reduxOrder);
+  const [columnOrder, setColumnOrder] = useState<any>(reduxOrder);
 
-    const [selectedColumnKeys, setSelectedColumnKeys] =
-      useState<any>(reduxSelected);
-    useEffect(() => {
-      dispatch(setOrder({ table: tableName, order: columnOrder }));
-    }, [columnOrder]);
+  const [selectedColumnKeys, setSelectedColumnKeys] =
+    useState<any>(reduxSelected);
+  useEffect(() => {
+    dispatch(setOrder({ table: tableName, order: columnOrder }));
+  }, [columnOrder]);
 
-    useEffect(() => {
-      dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
-    }, [selectedColumnKeys]);
+  useEffect(() => {
+    dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
+  }, [selectedColumnKeys]);
   const onFilterSubmit = () => {
     dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
     setPage(0); // reset page
@@ -227,7 +227,7 @@ const PlannedOutageWaitingTable = () => {
           data={data?.responseList[0]?.data?.items ?? []}
           columns={effectiveColumns}
           renderLoading={() => <Loader />}
-          maxHeight="125px"
+          maxHeight="75px"
           isLoading={isLoading || isPending}
           headerChildren={
             <OutageTableHeader

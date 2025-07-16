@@ -4,7 +4,7 @@ import { openDrawer } from "@/store/app/drawer-slice";
 import { useQueryClient } from "@tanstack/react-query";
 import { Fragment, JSX, useState } from "react";
 import { useDispatch } from "react-redux";
-import { useDeleteOutage } from "./outage";
+import { useDeleteAwaitingPlannedOutage, useDeleteOutage } from "./outage";
 
 interface DrawerValues {
   title: string;
@@ -19,7 +19,7 @@ interface ModalValues {
   text: JSX.Element | null;
 }
 
-export const useOutageActions = () => {
+export const useOutageActions = (tableName: any = "approved") => {
   const dispatch = useDispatch();
   const { showToast } = useToast();
   const queryClient = useQueryClient();
@@ -62,11 +62,12 @@ export const useOutageActions = () => {
     setModalValues({ title: "", description: "", type: "", text: null });
   };
   const deleteOutageMutation = useDeleteOutage();
+  const deletePlannedAwaitingOutageMutation = useDeleteAwaitingPlannedOutage();
   const keysToInvalidate = [
-    ["OutageGrid"],
-    ["ActiveUnplannedOutage"],
-    ["ActivePlannedOutage"],
-    ["EnergizedOutage"],
+    ["approvedPlannedoutages"],
+    ["GetPlannedStatusCountOne"],
+    ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
+    ["GetPlannedStatusCountThree"],
   ];
   const handleConfirm = ({
     chosenRows,
@@ -79,25 +80,59 @@ export const useOutageActions = () => {
       if (cancelationStep === 0) {
         setCancelationStep(1);
       } else {
-        deleteOutageMutation.mutate(
-          {
-            list: chosenRows,
-            status: formValues.reason,
-            description: formValues.description,
-          },
-          {
-            onSuccess: () => {
-              showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-              keysToInvalidate.forEach((key) =>
-                queryClient.invalidateQueries({ queryKey: key })
-              );
-              if (modalValues.type === "cancel-notif") {
-                setCancelationStep(0);
-                setIsModalOpen(false);
-              }
+        if (tableName == "awaiting") {
+            const keysToInvalidate = [
+              ["awaitingPlannedoutages"],
+              ["GetPlannedStatusCountOne"],
+              ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
+              ["GetPlannedStatusCountThree"],
+            ];
+          deletePlannedAwaitingOutageMutation.mutate(
+            {
+              list: chosenRows,
+              status: formValues.reason,
+              description: formValues.description,
             },
-          }
-        );
+            {
+              onSuccess: () => {
+                showToast(
+                  "İşleminiz başarıyla gerçekleştirilmiştir.",
+                  "success"
+                );
+                keysToInvalidate.forEach((key) =>
+                  queryClient.invalidateQueries({ queryKey: key })
+                );
+                if (modalValues.type === "cancel-notif") {
+                  setCancelationStep(0);
+                  setIsModalOpen(false);
+                }
+              },
+            }
+          );
+        } else {
+          deleteOutageMutation.mutate(
+            {
+              list: chosenRows,
+              status: formValues.reason,
+              description: formValues.description,
+            },
+            {
+              onSuccess: () => {
+                showToast(
+                  "İşleminiz başarıyla gerçekleştirilmiştir.",
+                  "success"
+                );
+                keysToInvalidate.forEach((key) =>
+                  queryClient.invalidateQueries({ queryKey: key })
+                );
+                if (modalValues.type === "cancel-notif") {
+                  setCancelationStep(0);
+                  setIsModalOpen(false);
+                }
+              },
+            }
+          );
+        }
       }
       if (modalValues.type !== "cancel-notif") {
         setCancelationStep(0);

@@ -31,13 +31,14 @@ const AssignToInterruption = ({
     <button
       className={getClassNames("menu-item", [
         [selectedRows?.length != 0, "disabled"],
+        [selectedRows?.length != 0, "bottom-disabled"],
       ])}
       disabled={selectedRows?.length != 0}
       onClick={() => {
         optionsHandler();
       }}
     >
-      <div className="menu-item__tooltip">
+      <div className="menu-item__tooltip-bottom">
         <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
       </div>
       <div className="menu-item-text">

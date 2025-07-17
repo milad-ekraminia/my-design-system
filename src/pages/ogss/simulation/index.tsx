@@ -1,7 +1,9 @@
-import React from 'react'
+import MainLayout from "@/components/layouts/page-layout/main-layout";
 
 export const TreeSimulation = () => {
   return (
-    <div>TreeSimulation</div>
-  )
+    <MainLayout hasNotification={false} title="OGSS - Simülasyon">
+      TreeSimulation
+    </MainLayout>
+  );
 }

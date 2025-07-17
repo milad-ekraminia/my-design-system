@@ -78,18 +78,18 @@ export const DrawerForms = ({
   const neighborhood = watch("neighborhood");
   const chosenStationId = watch("stationId");
 
-  const { data: cities } = useCityAddressData();
-  const { data: districts } = useDistrictsAddressData({ cityId: city });
-  const { data: neighbourhoods } = useNeighborhoodsAddresses({
+  const { data: cities ,isLoading:isCitiesLoading} = useCityAddressData();
+  const { data: districts ,isLoading:isDistrictsLoading} = useDistrictsAddressData({ cityId: city });
+  const { data: neighbourhoods ,isLoading:isneighbourhoodsLoading} = useNeighborhoodsAddresses({
     cityId: city,
     districtID: district,
   });
-  const { data: fullAddressData } = useFullAddresses({
+  const { data: fullAddressData ,isLoading:isFullAddressLoading} = useFullAddresses({
     cityId: city,
     districtID: district,
     neighbourhood: neighborhood,
   });
-  const { data: ompData } = useOmpAddresses({
+  const { data: ompData ,isLoading:isOmpDataLoading} = useOmpAddresses({
     cityId: city,
     districtID: district,
     neighbourhood: neighborhood,
@@ -264,6 +264,7 @@ export const DrawerForms = ({
                     setValue={field.onChange}
                     error={errors.city?.message}
                     disabled={autoFill}
+                    isLoading={isCitiesLoading}
                   />
                 )}
               />
@@ -288,6 +289,7 @@ export const DrawerForms = ({
                     setValue={field.onChange}
                     error={errors.district?.message}
                     disabled={!city || autoFill}
+                    isLoading={isDistrictsLoading}
                   />
                 )}
               />
@@ -312,6 +314,7 @@ export const DrawerForms = ({
                     setValue={field.onChange}
                     error={errors.neighborhood?.message}
                     disabled={!city || !district || autoFill}
+                    isLoading={isneighbourhoodsLoading}
                   />
                 )}
               />
@@ -334,6 +337,7 @@ export const DrawerForms = ({
                     setValue={field.onChange}
                     error={errors.stationId?.message}
                     disabled={!city || !district || !neighborhood}
+                    isLoading={isFullAddressLoading}
                   />
                 )}
               />
@@ -356,6 +360,7 @@ export const DrawerForms = ({
                     setValue={(val: any) => field.onChange(val)}
                     disabled={ompData?.length < 1 || !chosenStationId}
                     error={errors.cbsId?.message}
+                    isLoading={isOmpDataLoading}
                   />
                 )}
               />

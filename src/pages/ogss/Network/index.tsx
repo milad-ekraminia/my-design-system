@@ -1,7 +1,9 @@
-import React from 'react'
+import MainLayout from '@/components/layouts/page-layout/main-layout';
 
 export const TreeNetwork = () => {
   return (
-    <div>TreeNetwork</div>
-  )
+    <MainLayout hasNotification={false} title="OGSS - Tarihsel Şebeke">
+      TreeNetwork
+    </MainLayout>
+  );
 }

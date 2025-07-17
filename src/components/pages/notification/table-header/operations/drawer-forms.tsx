@@ -177,7 +177,7 @@ export const DrawerForms = ({
           if (responseStatusCode === 600) {
             showToast(
               responseMessage ||
-                `Seçtiğiniz şebeke unsurunda XX numaralı kesinti devam etmektedir. Aynı şebeke unsuruna birden fazla plansız kesinti oluşturulamaz!`,
+                `Seçtiğiniz şebeke unsurunda  numaralı kesinti devam etmektedir. Aynı şebeke unsuruna birden fazla plansız kesinti oluşturulamaz!`,
               "error"
             );
             return;
@@ -187,7 +187,7 @@ export const DrawerForms = ({
           if (responseStatusCode === 601) {
             showToast(
               responseMessage ||
-                `Seçtiğiniz şebeke unsurunun üst hiyerarşisinde XX numaralı kesinti devam etmektedir. Mevcutta kesinti bulunan bir şebeke unsurunda tekrar plansız bir kesinti oluşturulamaz!`,
+                `Seçtiğiniz şebeke unsurunun üst hiyerarşisinde  numaralı kesinti devam etmektedir. Mevcutta kesinti bulunan bir şebeke unsurunda tekrar plansız bir kesinti oluşturulamaz!`,
               "error"
             );
             return;
@@ -197,7 +197,7 @@ export const DrawerForms = ({
           if (responseStatusCode === 602) {
             showToast(
               responseMessage ||
-                `Seçtiğiniz şebeke unsurunun alt hiyerarşisinde XX numaralı kesinti devam etmektedir. Devam edilmesi durumunda belirtilen kesintiler yeni oluşturulacak kesinti ile birleştirilecektir!`,
+                `Seçtiğiniz şebeke unsurunun alt hiyerarşisinde  numaralı kesinti devam etmektedir. Devam edilmesi durumunda belirtilen kesintiler yeni oluşturulacak kesinti ile birleştirilecektir!`,
               "error" // or "error", depending on your UI style
             );
             return;

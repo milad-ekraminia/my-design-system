@@ -12,3 +12,17 @@ export const unplannedOutageSchema = yup.object().shape({
   importance: yup.string().required("Önem derecesi zorunludur"),
   description: yup.string().required("Açıklama zorunludur"),
 });
+
+
+
+export const plannedOutageSchema = yup.object().shape({
+  city: yup.string().required("İl zorunludur"),
+  district: yup.string().required("İlçe zorunludur"),
+  neighborhood: yup.string().required("Mahalle zorunludur"),
+  stationId: yup.mixed<string | number>().optional(),
+  cbsId: yup.string().required("CBS ID zorunludur"),
+  reason: yup.string().required("Kesinti nedenini zorunludur"),
+  description: yup.string().required("Açıklama zorunludur"),
+  startDateTime: yup.string().required("Planlanan Başlangıç Zamanı zorunludur"),
+  endDateTime: yup.string().required("Planlanan Bitiş Zamanı zorunludur"),
+});

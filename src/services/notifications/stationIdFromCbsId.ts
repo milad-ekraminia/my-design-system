@@ -5,7 +5,6 @@ export async function fetchStationIdFromCbsId({
 }: {
   cbsIds: any[];
 }) {
-  console.log("🚀 ~ cbsIds:", cbsIds);
   const ids = cbsIds?.map((item) => {
     return item?.outageNetworkGisId;
   });

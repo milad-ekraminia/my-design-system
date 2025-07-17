@@ -7,7 +7,7 @@ import {
   fetchCancelNotificationCount,
   fetchOutagesAssignedNotificationCount,
 } from "@/services/notifications/cards";
-import { PostCreateUnplannedOutage } from "@/services/notifications/createUnplannedOutage";
+import { PostCreatePlannedOutage, PostCreateUnplannedOutage } from "@/services/notifications/createUnplannedOutage";
 import { PostNotificationCancellation } from "@/services/notifications/notificationCancellation";
 import { fetchNotificationGrid } from "@/services/notifications/notificationGrid";
 import {
@@ -103,9 +103,15 @@ export const useCreateUnplannedOutage = () => {
     mutationFn: PostCreateUnplannedOutage,
   });
 };
+export const useCreatePlannedOutage = () => {
+  console.log('esfsef')
+  return useMutation({
+    mutationFn: PostCreatePlannedOutage,
+  });
+};
 
 
-export const useStationIdFromCbsId = ({ cbsIds }: { cbsIds: number[] }) => {
+export const useStationIdFromCbsId = ({ cbsIds }: { cbsIds: any }) => {
   return useQuery({
     queryKey: ["GetStationIdFromGisId", cbsIds],
     queryFn: () =>

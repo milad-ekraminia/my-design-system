@@ -11,3 +11,12 @@ export async function PostCreateUnplannedOutage({ dataParams }: OutageParams) {
     dataParams,
   });
 }
+export async function PostCreatePlannedOutage({ dataParams }: OutageParams) {
+  const { cbsId } = dataParams;
+  console.log("esfsef");
+  return await getData({
+    endPoint: `planned-outage/${cbsId}`,
+    type: "post",
+    dataParams,
+  });
+}

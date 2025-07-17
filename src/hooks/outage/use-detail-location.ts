@@ -7,6 +7,7 @@ export const useDetailLocation = ({ stationId }: { stationId: number }) => {
 
     queryFn: () => fetchOutageDetailAddress({ stationId }),
     staleTime: 1000 * 60 * 5,
+    enabled: !!stationId,
   });
 };
 

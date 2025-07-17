@@ -239,7 +239,7 @@ const PlannedOutageApprovedTable = () => {
               setColumnOrder={setColumnOrder}
               outageData={data?.responseList?.[0]?.data?.items ?? []}
               onFilterClear={onFilterClear}
-              title="Onaylanan Planlı Kesintiler"
+              title="Planlı Kesintiler"
               direction={"up"}
               outageColumns={outageColumns}
               type={"approved"}

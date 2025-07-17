@@ -6,7 +6,7 @@ import PlannedOutageWaitingTable from "@/components/pages/planned-outage/planned
 const PlannedOutage = () => {
   return (
     <MainLayout
-      title="Planlı Kesinti"
+      title="Planlı Kesintiler"
       hasRefresh={true}
       className="layout__page__planned-outage"
     >

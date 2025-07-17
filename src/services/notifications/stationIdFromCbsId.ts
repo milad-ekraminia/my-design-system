@@ -5,14 +5,12 @@ export async function fetchStationIdFromCbsId({
 }: {
   cbsIds: any[];
 }) {
-  const ids = cbsIds?.map((item) => {
-    return item?.outageNetworkGisId;
-  });
+
   return await getData({
     endPoint: `station-id-from-gis-id`,
     type: "get",
     dataParams: {
-      cbsIds: [ids],
+      cbsIds: [...cbsIds],
     },
   });
 }

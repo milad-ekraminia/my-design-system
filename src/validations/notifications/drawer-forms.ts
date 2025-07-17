@@ -19,9 +19,9 @@ export const unplannedOutageSchema = yup.object().shape({
 
 
 export const plannedOutageSchema = yup.object().shape({
-  city: yup.string().required("İl zorunludur"),
-  district: yup.string().required("İlçe zorunludur"),
-  neighborhood: yup.string().required("Mahalle zorunludur"),
+  city: yup.string().optional(),
+  district: yup.string().optional(),
+  neighborhood: yup.string().optional(),
   stationId: yup.mixed<string | number>().optional(),
   cbsId: yup.string().required("CBS ID zorunludur"),
   reason: yup.string().required("Kesinti nedenini zorunludur"),

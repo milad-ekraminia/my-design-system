@@ -60,6 +60,7 @@ const NotificationOperationsSections = ({
   setSeperateInterruptionShow,
   notifData,
 }: OperationsSectionProps) => {
+
   const dispatch = useDispatch();
   const [chosenRows, setChosenRows] = useState<number[]>([]);
   const [formValues, setFormValues] = useState({
@@ -125,15 +126,17 @@ const NotificationOperationsSections = ({
           setChosenRows={setChosenRows}
         />
       </NotificationModal>
-      <DrawerForms
-        drawerValues={drawerValues}
-        onClose={() => {
-          setIsDrawerOpen(false);
-        }}
-        isOpen={isDrawerOpen}
-        data={notifData}
-        selectedRows={selectedRows}
-      />
+      {drawerValues?.type == "plansız" ? (
+        <DrawerForms
+          drawerValues={drawerValues}
+          onClose={() => {
+            setIsDrawerOpen(false);
+          }}
+          isOpen={isDrawerOpen}
+          data={notifData}
+          selectedRows={selectedRows}
+        />
+      ) : null}
       <DrawerTable
         onClose={() => {
           setTableDrawer(false);

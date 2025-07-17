@@ -154,7 +154,7 @@ export const DrawerForms = ({
 
   const cbsIds = selectedRows?.map((selectedRow: any) => {
     const notifItem = data?.find((item: any) => {
-      return selectedRow == item?.notificationID;
+      return selectedRow == item?.outageId;
     });
     return notifItem?.componentGisId;
   });
@@ -573,81 +573,7 @@ export const DrawerForms = ({
                   />
                 )}
               />
-              {cbsId ? (
-                <>
-                  <Controller
-                    name="city"
-                    control={control}
-                    render={({ field }) => (
-                      <SelectInput
-                        {...field}
-                        label="İl"
-                        placeholder="İl seçiniz"
-                        options={
-                          cities?.map((item: any) => ({
-                            displayName: item?.cityName,
-                            value: item?.cityCode,
-                            id: item?.cityCode,
-                          })) ?? []
-                        }
-                        selected={field.value}
-                        setValue={field.onChange}
-                        error={errors.city?.message}
-                        disabled={autoFill}
-                        isLoading={isCitiesLoading}
-                      />
-                    )}
-                  />
-                  {/* District */}
-                  <Controller
-                    name="district"
-                    control={control}
-                    render={({ field }) => (
-                      <SelectInput
-                        {...field}
-                        label="İlçe"
-                        placeholder="İlçe seçiniz"
-                        options={
-                          districts?.map((item: any) => ({
-                            displayName: item?.districtName,
-                            value: item?.districtCode,
-                            id: item?.districtCode,
-                          })) ?? []
-                        }
-                        selected={field.value}
-                        setValue={field.onChange}
-                        error={errors.district?.message}
-                        disabled={!city || autoFill}
-                        isLoading={isDistrictsLoading}
-                      />
-                    )}
-                  />
-                  {/* Neighborhood */}
-                  <Controller
-                    name="neighborhood"
-                    control={control}
-                    render={({ field }) => (
-                      <SelectInput
-                        {...field}
-                        label="Mahalle"
-                        placeholder="Mahalle seçiniz"
-                        options={
-                          neighbourhoods?.map((item: any) => ({
-                            displayName: item?.neighbourhoodName,
-                            value: item?.neighbourhoodCode,
-                            id: item?.neighbourhoodCode,
-                          })) ?? []
-                        }
-                        selected={field.value}
-                        setValue={field.onChange}
-                        error={errors.neighborhood?.message}
-                        disabled={!city || !district || autoFill}
-                        isLoading={isneighbourhoodsLoading}
-                      />
-                    )}
-                  />
-                </>
-              ) : null}
+         
               <div className="outage-drawer-forms-cotainer__content-adress-dates">
                 <Controller
                   name="startDateTime"

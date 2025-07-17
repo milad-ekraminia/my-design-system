@@ -52,6 +52,7 @@ export const DrawerForms = ({
 }: DrawerProps) => {
   const [activeTab, setActiveTab] = useState("Address");
   const [autoFill, setAutoFill] = useState(false);
+  const [hasAutoFilled, setHasAutoFilled] = useState(false);
   const defaultValues: DrawerFormValues = {
     city: "",
     district: "",
@@ -110,17 +111,6 @@ export const DrawerForms = ({
     stationId: getAddressFromIds?.data,
   });
   const { showToast } = useToast();
-  useEffect(() => {
-    if (cbsIds?.length == selectedRows?.length) {
-      if (getAddressFromIds?.data && autoFilledData?.data) {
-        const data = autoFilledData?.data?.responseList?.[0];
-        setValue("city", data?.cityCode);
-        setValue("district", data?.districtCode);
-        setValue("neighborhood", data?.neighbourhoodCode);
-        setAutoFill(true);
-      }
-    }
-  }, [cbsIds]);
   const tabs = [
     { id: 0, title: "Adres", active: true, value: "Address" },
     { id: 1, title: "CBS ID", active: false, value: "OMP" },
@@ -131,6 +121,54 @@ export const DrawerForms = ({
 
   const addressSelectOptions = drawerFormsSelectOptions[0];
   const ompSelectOptions = drawerFormsSelectOptions[1];
+  // STEP 1 - Set CITY
+  useEffect(() => {
+    const shouldAutofill =
+      cbsIds?.length === selectedRows?.length &&
+      getAddressFromIds?.data &&
+      autoFilledData?.data?.responseList?.length > 0;
+
+    if (shouldAutofill && !hasAutoFilled) {
+      const data = autoFilledData?.data?.responseList?.[0];
+      if (data) {
+        setValue("city", data.cityCode);
+        setAutoFill(true); // let others know autofill is in progress
+        setHasAutoFilled(true); // so we don't autofill again
+      }
+    }
+  }, [
+    cbsIds?.length,
+    selectedRows?.length,
+    getAddressFromIds?.data,
+    autoFilledData?.data,
+    hasAutoFilled,
+    setValue,
+  ]);
+
+  // STEP 2 - Set DISTRICT after city and districts loaded
+  useEffect(() => {
+    const data = autoFilledData?.data?.responseList?.[0];
+    if (!data || !districts?.length) return;
+
+    const exists = districts.some((d) => d.districtCode === data.districtCode);
+    if (exists) {
+      setValue("district", data.districtCode);
+    }
+  }, [districts, autoFilledData?.data, setValue]);
+
+  // STEP 3 - Set NEIGHBORHOOD after district and neighborhoods loaded
+  useEffect(() => {
+    const data = autoFilledData?.data?.responseList?.[0];
+    if (!data || !neighbourhoods?.length) return;
+
+    const exists = neighbourhoods.some(
+      (n) => n.neighbourhoodCode === data.neighbourhoodCode
+    );
+    if (exists) {
+      setValue("neighborhood", data.neighbourhoodCode); // FIXED: this should be "neighborhood", not "neighbourhoodCode"
+    }
+  }, [neighbourhoods, autoFilledData?.data, setValue]);
+
   useEffect(() => {
     const emptyForm = {
       city: "",
@@ -145,6 +183,12 @@ export const DrawerForms = ({
     reset(emptyForm);
   }, [activeTab]);
   useEffect(() => {
+    if (autoFill) {
+      // Skip reset on first autofill
+      setAutoFill(false);
+      return;
+    }
+
     const emptyForm = {
       district: "",
       neighborhood: "",
@@ -229,8 +273,10 @@ export const DrawerForms = ({
       cbsId: "",
       stationId: "",
     });
+    setAutoFill(false);
     onClose();
   };
+    console.log("🚀 ~ onSubmit ~ onClose:", city ,district , neighborhood)
   return (
     <Drawer
       isOpen={isOpen}
@@ -266,7 +312,6 @@ export const DrawerForms = ({
                     selected={field.value}
                     setValue={field.onChange}
                     error={errors.city?.message}
-                    disabled={autoFill}
                     isLoading={isCitiesLoading}
                   />
                 )}
@@ -291,7 +336,7 @@ export const DrawerForms = ({
                     selected={field.value}
                     setValue={field.onChange}
                     error={errors.district?.message}
-                    disabled={!city || autoFill}
+                    disabled={!city}
                     isLoading={isDistrictsLoading}
                   />
                 )}
@@ -316,7 +361,7 @@ export const DrawerForms = ({
                     selected={field.value}
                     setValue={field.onChange}
                     error={errors.neighborhood?.message}
-                    disabled={!city || !district || autoFill}
+                    disabled={!city || !district}
                     isLoading={isneighbourhoodsLoading}
                   />
                 )}

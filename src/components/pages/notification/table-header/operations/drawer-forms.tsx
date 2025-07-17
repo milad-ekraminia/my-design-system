@@ -78,18 +78,21 @@ export const DrawerForms = ({
   const neighborhood = watch("neighborhood");
   const chosenStationId = watch("stationId");
 
-  const { data: cities ,isLoading:isCitiesLoading} = useCityAddressData();
-  const { data: districts ,isLoading:isDistrictsLoading} = useDistrictsAddressData({ cityId: city });
-  const { data: neighbourhoods ,isLoading:isneighbourhoodsLoading} = useNeighborhoodsAddresses({
-    cityId: city,
-    districtID: district,
-  });
-  const { data: fullAddressData ,isLoading:isFullAddressLoading} = useFullAddresses({
-    cityId: city,
-    districtID: district,
-    neighbourhood: neighborhood,
-  });
-  const { data: ompData ,isLoading:isOmpDataLoading} = useOmpAddresses({
+  const { data: cities, isLoading: isCitiesLoading } = useCityAddressData();
+  const { data: districts, isLoading: isDistrictsLoading } =
+    useDistrictsAddressData({ cityId: city });
+  const { data: neighbourhoods, isLoading: isneighbourhoodsLoading } =
+    useNeighborhoodsAddresses({
+      cityId: city,
+      districtID: district,
+    });
+  const { data: fullAddressData, isLoading: isFullAddressLoading } =
+    useFullAddresses({
+      cityId: city,
+      districtID: district,
+      neighbourhood: neighborhood,
+    });
+  const { data: ompData, isLoading: isOmpDataLoading } = useOmpAddresses({
     cityId: city,
     districtID: district,
     neighbourhood: neighborhood,

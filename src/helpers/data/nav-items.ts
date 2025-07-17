@@ -35,13 +35,13 @@ export const NAV_ITEMS = [
     id: 3,
     children: [
       {
-        title: "Plansız Kesinti",
+        title: "Plansız Kesintiler",
         Icon: BellSvg,
         route: "/plansiz-kesintiler",
         id: 31,
       },
       {
-        title: "Planlı Kesinti",
+        title: "Planlı Kesintiler",
         Icon: BellSvg,
         route: "/planli-kesintiler",
         id: 32,

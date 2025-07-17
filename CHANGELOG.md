@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.11] - 2025-07-18
+
+- Planlı/Plansız Kesinti sayfaları ayrıldı.
+- Menüye sub menü eklendi.
+- Planlı/Plansız Kesinti Oluştur formundaki istasyon verisi dropdown olarak güncellendi.
+- Planlı Kesinti sayfası tablo ve kart API'ları bağlandı.
+- Bildirimde Plansız Kesinti Oluşturma sadece bir kesintiye bağlı olmayan bildirimler için aktif hale getirildi.
+- Tablolardaki "Görüntülenecek herhangi bir veri bulunmamaktadır." görünümü kullanıcının her zaman görüntüleyebileceği şekilde ortalandı.
+- Planlı Kesinti operasyonları bağlandı fakat planlı kesinti APIındaki bugdan dolayı test edilemedi. Backend release çıktığında test edilmeli.
+- Onay Bekleyen Planlı Kesinti Listesine; Planlı Kesinti Oluştur, Kesintiyi Ağaçta Göster, Kesintinin Detayına Git, Kesintiyi Arşivle, Planlı Kesintiyi Onayla operasyonları fonksiyonlarıyla birlikte eklendi.
+- Planlı Kesinti Listesine; Kesintiyi Ağaçta Göster, Kesintinin Detayına Git, Kesintiyi Arşivle, Kesintiyi İptal Et operasyonları fonksiyonlarıyla birlikte eklendi.
+
+Known Issues
+
+- Bildirimler/Operasyonlar/Plansız Kesinti Oluştur/ İl İlçe Mahalle levelına kadar auto filling yapıyor. Eğer aynıysa veya tekli seçimse CBS ID levelına kadar doldurmalı
+- Menude tooltipler sadece submenuleri olanları değil tüm menu isimlerini göstermeli.
+- Planlı Kesinti Oluştur API'ı hata veriyor. Backend release çıktıktan sonra tekrar kontrol edilmeli.
+- Planlı Kesinti sayfasındaki 2 tablodan alttaki daha geniş olmalı. Kod olarak atama yapıldı fakat veri eklenemediği için genişliği testi yapılamadı. Bir sonraki aşamada üstteki tabloda veri yoksa ekranda göstermeme gibi bir seçeneği kurgulayabiliriz.
+- Ağaçta Kesinti Göster isteği seçili kesintinin ompId verisini bekliyor. Eğer bu yoksa istek atmıyor. Backende iletildi. Tablolara ompId keyi ile birlikte ekleme yapılmalı. İstek gönderilmiyorsa verisi outageId ve ompIdsi kontrol edilmeli. İstek bu 2 parametreyle çalışıyor.
+
 ## [1.0.10] - 2025-07-10
 
 - Kesinti Detay - statik adres bilgisi güncellendi.

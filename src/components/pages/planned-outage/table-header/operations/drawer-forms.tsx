@@ -1,5 +1,7 @@
+import { AddPlusSvg } from "@/assets/icons/add-plus-svg";
 import { CircledWarningSvg } from "@/assets/icons/circled-warning-svg";
 import { TableAlertSvg } from "@/assets/icons/table-alert-svg";
+import { Button } from "@/components/ui/button/button";
 import DateInput from "@/components/ui/input/date-input/date-input";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
@@ -18,7 +20,26 @@ interface DrawerProps {
 export const DrawerForms = ({ drawerValues }: DrawerProps) => {
   const [activeTab, setActiveTab] = useState("Address");
   const [cbsValue, setCbsValue] = useState("");
+  const [activeStage, setActiveStage] = useState(0);
+  const [stageFormData, setStageFormData] = useState<
+    Record<
+      number,
+      {
+        city: string;
+        district: string;
+        neighborhood: string;
+        stationId: string;
+        ompId: string;
+        cbsId: string;
+        reason: string;
+        startDate: string;
+        endDate: string;
+        description: string;
+      }
+    >
+  >({});
 
+  const [stages, setStages] = useState([{ id: 0, title: "1. Kademe" }]);
   const tabs = [
     { id: 0, title: "Adres", active: true, value: "Address" },
     { id: 1, title: "CBS ID", active: false, value: "OMP" },
@@ -28,10 +49,58 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
   const changeHandler = (e: any) => {
     setCbsValue(e.target.value);
   };
+  const stageHandler = () => {
+    setStages((prev) => {
+      const nextId = prev.length;
+      return [...prev, { id: nextId, title: `${nextId + 1}. Kademe` }];
+    });
+  };
+  const handleStageInputChange = (
+    stageId: number,
+    field: string,
+    value: string
+  ) => {
+    setStageFormData((prev) => ({
+      ...prev,
+      [stageId]: {
+        ...prev[stageId],
+        [field]: value,
+      },
+    }));
+  };
   return (
     <div className="outage-drawer-forms-cotainer">
       <Tabs tabs={tabs} activeTab={activeTab} onTabClick={setActiveTab} />
       <div className="outage-drawer-forms-cotainer__content">
+        {drawerValues?.formType == "planlı" ? (
+          <div className="stage-box">
+            <div className="stage-box__header">
+              <span className="">
+                {stages?.length > 1 ? "Planlı Kademeli Kesinti Oluştur" : null}
+              </span>
+              <Button
+                variant="secondary"
+                leftIcon={<AddPlusSvg stroke="#344054" />}
+                onClick={stageHandler}
+              >
+                Kademe Ekle
+              </Button>
+            </div>
+            {stages?.length > 1 ? (
+              <div className="stage-box__body">
+                {stages?.map((item) => (
+                  <Button
+                    key={item?.id}
+                    onClick={() => setActiveStage(item.id)}
+                    variant={item.id === activeStage ? "primary" : "secondary"}
+                  >
+                    {item?.title}
+                  </Button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
         {drawerValues?.formType == "planlı" ? (
           <div className="warning-box">
             <div className="warning-box__icon">
@@ -48,49 +117,66 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
             <SelectInput
               placeholder="İl seçiniz"
               label="İl"
-              setValue={() => { }}
+              setValue={(val: any) =>
+                handleStageInputChange(activeStage, "city", val)
+              }
+              selected={stageFormData[activeStage]?.city ?? ""}
               options={addressSelectOptions.il ?? []}
             />
             <SelectInput
               placeholder="İlçe seçiniz"
               label="İlçe"
-              setValue={() => { }}
+              setValue={(val: any) =>
+                handleStageInputChange(activeStage, "district", val)
+              }
+              selected={stageFormData[activeStage]?.district ?? ""}
               options={addressSelectOptions.ilce ?? []}
             />
-            
             <SelectInput
               placeholder="Mahalle seçiniz"
               label="Mahalle"
-              setValue={() => { }}
+              setValue={(val: any) =>
+                handleStageInputChange(activeStage, "neighborhood", val)
+              }
+              selected={stageFormData[activeStage]?.neighborhood ?? ""}
               options={addressSelectOptions.mahale ?? []}
             />
-
             <SelectInput
               placeholder="İstasyon seçiniz"
               label="İstasyon"
-              setValue={() => { }}
+              setValue={(val: any) =>
+                handleStageInputChange(activeStage, "stationId", val)
+              }
+              selected={stageFormData[activeStage]?.stationId ?? ""}
               options={addressSelectOptions.istasyon ?? []}
             />
-
             <SelectInput
               placeholder="Hücre seçiniz"
               label="Kesinti Noktaları"
-              setValue={() => { }}
+              setValue={(val: any) =>
+                handleStageInputChange(activeStage, "ompId", val)
+              }
+              selected={stageFormData[activeStage]?.ompId ?? ""}
               options={addressSelectOptions.hucre ?? []}
             />
-            <Input readOnly label="CBS ID" placeholder="CBS ID giriniz" />
+            <Input
+              readOnly
+              label="CBS ID"
+              value={stageFormData[activeStage]?.cbsId ?? ""}
+              placeholder="CBS ID giriniz"
+            />
             {drawerValues.formType == "plansız" ? (
               <>
                 <SelectInput
                   placeholder="Şikayet türü seçiniz"
                   label="Şikayet Türü"
-                  setValue={() => { }}
+                  setValue={() => {}}
                   options={ompSelectOptions?.sikayat ?? []}
                 />
                 <SelectInput
                   placeholder="Önem derecesi seçiniz"
                   label="Önem Derecesi"
-                  setValue={() => { }}
+                  setValue={() => {}}
                   options={ompSelectOptions?.onem ?? []}
                 />
               </>
@@ -100,25 +186,45 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                   <DateInput
                     dateFormat="YYYY/MM/DD HH:mm"
                     hasTime={true}
-                    onChange={() => { }}
                     label="Planlanan Başlangıç Zamanı"
+                    value={stageFormData[activeStage]?.startDate ?? ""}
+                    onChange={(dateStr: string) =>
+                      handleStageInputChange(activeStage, "startDate", dateStr)
+                    }
                   />
                   <DateInput
                     dateFormat="YYYY/MM/DD HH:mm"
                     hasTime={true}
-                    onChange={() => { }}
                     label="Planlanan Bitiş Zamanı"
+                    value={stageFormData[activeStage]?.endDate ?? ""}
+                    onChange={(dateStr: string) =>
+                      handleStageInputChange(activeStage, "endDate", dateStr)
+                    }
                   />
                 </div>
                 <SelectInput
                   placeholder="Kesinti nedenini seçiniz"
                   label="Planlı Kesinti Nedeni"
-                  setValue={() => { }}
+                  setValue={(val: any) =>
+                    handleStageInputChange(activeStage, "reason", val)
+                  }
+                  selected={stageFormData[activeStage]?.reason ?? ""}
                   options={ompSelectOptions?.kesinti ?? []}
                 />
               </>
             )}
-            <TextArea label="Açıklama" placeholder="Metin giriniz." />
+            <TextArea
+              label="Açıklama"
+              placeholder="Metin giriniz."
+              value={stageFormData[activeStage]?.description ?? ""}
+              onChange={(e) =>
+                handleStageInputChange(
+                  activeStage,
+                  "description",
+                  e.target.value
+                )
+              }
+            />{" "}
             <div className="info">
               <div className="info__icon">
                 <TableAlertSvg />
@@ -150,13 +256,13 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                 <SelectInput
                   placeholder="Şikayet seçiniz"
                   label="Şikayet Türü"
-                  setValue={() => { }}
+                  setValue={() => {}}
                   options={ompSelectOptions?.sikayat ?? []}
                 />
                 <SelectInput
                   placeholder="Önem derecesi seçiniz"
                   label="Önem Derecesi"
-                  setValue={() => { }}
+                  setValue={() => {}}
                   options={ompSelectOptions?.onem ?? []}
                 />
               </>
@@ -166,20 +272,20 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                   <DateInput
                     dateFormat="YYYY/MM/DD HH:mm"
                     hasTime={true}
-                    onChange={() => { }}
+                    onChange={() => {}}
                     label="Planlanan Başlangıç Zamanı"
                   />
                   <DateInput
                     dateFormat="YYYY/MM/DD HH:mm"
                     hasTime={true}
-                    onChange={() => { }}
+                    onChange={() => {}}
                     label="Planlanan Bitiş Zamanı"
                   />
                 </div>
                 <SelectInput
                   placeholder="Kesinti nedenini seçiniz"
                   label="Planlı Kesinti Nedeni"
-                  setValue={() => { }}
+                  setValue={() => {}}
                   options={ompSelectOptions?.kesinti ?? []}
                 />
               </>

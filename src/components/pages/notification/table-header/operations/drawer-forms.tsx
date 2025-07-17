@@ -8,11 +8,9 @@ import { drawerFormsSelectOptions } from "@/helpers/data/notification";
 import {
   useCreateUnplannedOutage,
   useStationIdFromCbsId,
-  useStationWithAddress,
 } from "@/hooks/notifications";
 import { useToast } from "@/providers/toast-provider";
 import { useEffect, useState } from "react";
-import locationData from "@/helpers/data/converted_output.json";
 import { useQueryClient } from "@tanstack/react-query";
 import { unplannedOutageSchema } from "@/validations/notifications/drawer-forms";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -22,7 +20,9 @@ import {
   useDistrictsAddressData,
   useFullAddresses,
   useNeighborhoodsAddresses,
+  useOmpAddresses,
 } from "@/hooks/notifications/use-get-address";
+import { useDetailLocation } from "@/hooks/outage/use-detail-location";
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -51,6 +51,7 @@ export const DrawerForms = ({
   selectedRows,
 }: DrawerProps) => {
   const [activeTab, setActiveTab] = useState("Address");
+  const [autoFill, setAutoFill] = useState(false);
   const defaultValues: DrawerFormValues = {
     city: "",
     district: "",
@@ -75,48 +76,46 @@ export const DrawerForms = ({
   const city = watch("city");
   const district = watch("district");
   const neighborhood = watch("neighborhood");
+  const chosenStationId = watch("stationId");
 
-  const { data: cities, isLoading: loadingCities } = useCityAddressData();
-
-  const { data: districts, isLoading: loadingDistricts } =
-    useDistrictsAddressData({ cityId: city });
-  console.log("🚀 ~ districts:", districts);
-
-  // 3) when a district is picked → get its neighbourhoods
-  const { data: neighbourhoods, isLoading: loadingNeighbourhoods } =
-    useNeighborhoodsAddresses({ cityId: city, districtID: district });
-  const { data: fullAddressData, isLoading: loadingFullAddressData } =
-    useFullAddresses({
-      cityId: city,
-      districtID: district,
-      neighbourhood:neighborhood,
-    });
-    console.log("🚀 ~ fullAddressData:", fullAddressData)
+  const { data: cities } = useCityAddressData();
+  const { data: districts } = useDistrictsAddressData({ cityId: city });
+  const { data: neighbourhoods } = useNeighborhoodsAddresses({
+    cityId: city,
+    districtID: district,
+  });
+  const { data: fullAddressData } = useFullAddresses({
+    cityId: city,
+    districtID: district,
+    neighbourhood: neighborhood,
+  });
+  const { data: ompData } = useOmpAddresses({
+    cityId: city,
+    districtID: district,
+    neighbourhood: neighborhood,
+    stationId: chosenStationId,
+  });
 
   const cbsIds = selectedRows?.map((selectedRow: any) => {
     const notifItem = data?.find((item: any) => {
       return selectedRow == item?.notificationID;
     });
-    return notifItem;
+    return notifItem?.componentGisId;
   });
-  const getStationId = useStationIdFromCbsId({ cbsIds });
-
-  // const [cities, setCities] = useState<any[]>([]);
-  // const [districts, setDistricts] = useState<any[]>([]);
-  const [neighborhoods, setNeighborhoods] = useState<any[]>([]);
-
+  const getAddressFromIds = useStationIdFromCbsId({ cbsIds });
+  const autoFilledData = useDetailLocation({
+    stationId: getAddressFromIds?.data,
+  });
   const { showToast } = useToast();
-
-  const stationId = watch("stationId");
-  const { data: stationData } = useStationWithAddress({
-    city,
-    district,
-    neighborhood,
-    stationId: getStationId?.data,
-  });
   useEffect(() => {
-    if (getStationId?.data) {
-      setValue("stationId", getStationId?.data);
+    if (cbsIds?.length == selectedRows?.length) {
+      if (getAddressFromIds?.data && autoFilledData?.data) {
+        const data = autoFilledData?.data?.responseList?.[0];
+        setValue("city", data?.cityCode);
+        setValue("district", data?.districtCode);
+        setValue("neighborhood", data?.neighbourhoodCode);
+        setAutoFill(true);
+      }
     }
   }, [cbsIds]);
   const tabs = [
@@ -154,25 +153,6 @@ export const DrawerForms = ({
     };
     reset((prev) => ({ ...prev, ...emptyForm }));
   }, [city]);
-  // useEffect(() => {
-  //   setCities([...locationData.il]);
-  // }, []);
-
-  // useEffect(() => {
-  //   const chosenCity = cities?.find((item) => item?.id == city);
-  //   const districts = locationData?.ilce.filter((item) => {
-  //     return item?.parentId == chosenCity?.id;
-  //   });
-  //   setDistricts([...districts]);
-  // }, [city]);
-
-  useEffect(() => {
-    const chosenDistrict = districts?.find((item:any) => item?.id == district);
-    const neighborhoods = locationData?.mahalle.filter(
-      (item) => item?.parentId == chosenDistrict?.id
-    );
-    setNeighborhoods([...neighborhoods]);
-  }, [district]);
 
   const keysToInvalidate = [
     ["NotificationGrid"],
@@ -278,11 +258,12 @@ export const DrawerForms = ({
                         displayName: item?.cityName,
                         value: item?.cityCode,
                         id: item?.cityCode,
-                      })) as any
+                      })) ?? []
                     }
                     selected={field.value}
                     setValue={field.onChange}
                     error={errors.city?.message}
+                    disabled={autoFill}
                   />
                 )}
               />
@@ -301,11 +282,12 @@ export const DrawerForms = ({
                         displayName: item?.districtName,
                         value: item?.districtCode,
                         id: item?.districtCode,
-                      })) as any
+                      })) ?? []
                     }
                     selected={field.value}
                     setValue={field.onChange}
                     error={errors.district?.message}
+                    disabled={!city || autoFill}
                   />
                 )}
               />
@@ -324,27 +306,34 @@ export const DrawerForms = ({
                         displayName: item?.neighbourhoodName,
                         value: item?.neighbourhoodCode,
                         id: item?.neighbourhoodCode,
-                      })) as any
+                      })) ?? []
                     }
                     selected={field.value}
                     setValue={field.onChange}
                     error={errors.neighborhood?.message}
+                    disabled={!city || !district || autoFill}
                   />
                 )}
               />
-
               <Controller
                 name="stationId"
                 control={control}
                 render={({ field }) => (
-                  <Input
+                  <SelectInput
                     {...field}
-                    readOnly
                     label="İstasyon"
                     placeholder="İstasyon giriniz"
-                    value={field.value}
-                    // onChange={(e: any) => field.onChange(e.target.value)}
+                    options={
+                      fullAddressData?.map((item: any) => ({
+                        displayName: item?.stationName,
+                        value: item?.stationId,
+                        id: item?.stationId,
+                      })) ?? []
+                    }
+                    selected={field.value}
+                    setValue={field.onChange}
                     error={errors.stationId?.message}
+                    disabled={!city || !district || !neighborhood}
                   />
                 )}
               />
@@ -357,20 +346,15 @@ export const DrawerForms = ({
                     placeholder="Hücre seçiniz"
                     label="Kesinti Noktaları"
                     options={
-                      (stationData &&
-                        stationData?.length > 0 &&
-                        stationData?.map(
-                          (item: { ompName: string; cbsid: number }) => ({
-                            displayName: item?.ompName,
-                            value: item?.cbsid,
-                            id: item?.cbsid,
-                          })
-                        )) ??
-                      []
+                      ompData?.map((item: any) => ({
+                        displayName: item?.ompName,
+                        value: item?.cbsid,
+                        id: item?.cbsid,
+                      })) ?? []
                     }
                     selected={field.value}
                     setValue={(val: any) => field.onChange(val)}
-                    disabled={!stationData}
+                    disabled={ompData?.length < 1 || !chosenStationId}
                     error={errors.cbsId?.message}
                   />
                 )}
@@ -386,8 +370,6 @@ export const DrawerForms = ({
                     placeholder="CBS ID giriniz"
                     value={field.value}
                     error={errors.cbsId?.message}
-
-                    // onChange={(e: any) => field.onChange(e.target.value)}
                   />
                 )}
               />

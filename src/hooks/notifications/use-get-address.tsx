@@ -1,47 +1,10 @@
-import { fetchAddress } from "@/services/notifications/get-address";
+import {
+  fetchAddress,
+  fetchAddressWithStationId,
+} from "@/services/notifications/get-address";
 import { useQuery } from "@tanstack/react-query";
 
-// export interface AddressItem {
-//   cityCode: number;
-//   cityName: string;
-//   districtCode?: number;
-//   districtName?: string;
-//   neighbourhoodCode?: number;
-//   neighbourhoodName?: string;
-//   ompName?: string;
-//   stationId?: number;
-//   cbsId?: number;
-// }
 
-// interface Params {
-//   city?: string | number;
-//   district?: string | number;
-//   neighbourhood?: string | number;
-// }
-
-// export const useAddressData = (
-//   params: Params,
-//   options?: UseQueryOptions<AddressItem[], Error>
-// ) => {
-//   const { city, district, neighbourhood } = params;
-
-//   const defaultEnabled =
-//     city == null && district == null && neighbourhood == null
-//       ? true // no params → get all cities
-//       : neighbourhood != null
-//       ? true // have all three → get full details
-//       : district != null
-//       ? true // city + district → get neighbourhood list
-//       : city != null; // just city → get district list
-
-//   return useQuery<AddressItem[], Error>({
-//     queryKey: ["GetAddressData", city, district, neighbourhood],
-//     queryFn: () => fetchAddress({ city, district, neighbourhood }),
-//     staleTime: 1000 * 60 * 5,
-//     enabled: options?.enabled ?? defaultEnabled,
-//     ...options,
-//   });
-// };
 export const useCityAddressData = () => {
   return useQuery({
     queryKey: ["getCitiesAddresses"],
@@ -90,5 +53,27 @@ export const useFullAddresses = ({
       fetchAddress({ city: cityId, district: districtID, neighbourhood }),
     staleTime: 1000 * 15, // 15 seconds
     enabled: !!cityId && !!districtID && !!neighbourhood,
+  });
+};
+export const useOmpAddresses = ({
+  cityId,
+  districtID,
+  neighbourhood,
+  stationId,
+}: {
+  cityId: number | string;
+  districtID: number | string;
+  neighbourhood: number | string;
+  stationId: number | string;
+}) => {
+  return useQuery({
+    queryKey: ["getOmpAddresses", cityId, districtID, neighbourhood, stationId],
+    queryFn: () =>
+      fetchAddressWithStationId({
+        city: cityId, district: districtID, neighbourhood,
+        stationId,
+      }),
+    staleTime: 1000 * 15, // 15 seconds
+    enabled: !!cityId && !!districtID && !!neighbourhood && !!stationId,
   });
 };

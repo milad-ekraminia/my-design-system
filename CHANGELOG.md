@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.13] - 2025-07-21
+
+- OGSS sayfalarına form elemanları eklendi.
+
 ## [1.0.12] - 2025-07-21
 
 - Kesinti Arşivle checkbox ve button disabled stateleri güncellendi. Hatalar giderildi.

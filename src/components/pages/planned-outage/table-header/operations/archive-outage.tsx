@@ -1,4 +1,4 @@
-import { JSX, useState } from "react";
+import { JSX, useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
@@ -42,13 +42,14 @@ const ArchiveOutage = ({
   const { showToast } = useToast();
   const dispatch = useDispatch();
   const { t } = useTranslation();
-  const [selectedArchiveRows, setSelectedArchiveRows] = useState<number[]>([]);
 
   const tableRows = selectedRows?.map((selectedRow) => {
     return outageData?.find((item: any) => item?.outageId == selectedRow);
   });
   const outageRow = (id: any) => {
-    const outageId = outageData?.find((item: any) => item.outageId === id);
+    const outageId = tableRows?.find((item: any) => {
+      return item.outageId == id;
+    });
     return outageId;
   };
 
@@ -127,20 +128,25 @@ const ArchiveOutage = ({
       <span> Onaylıyor musunuz?</span>
     </span>
   );
+  const [selectedArchiveRows, setSelectedArchiveRows] = useState<number[]>(
+    tableRows?.map((item) => {
+      if (!!item?.reason && !!item?.cause && !!item?.outageSource) {
+        return item?.outageId;
+      }
+    })
+  );
+
   const selectRowsHandler = (id: number, isAll = false) => {
     const rowData = outageRow(id);
- 
+
     const rows = tableRows?.filter((item) => {
-      if (
-        (rowData && !rowData?.OutageReasonTypeId) ||
-        !rowData?.outageSource ||
-        !rowData?.OutageCauseTypeId
-      ) {
+      if (!item?.reason || !item?.cause || !item?.outageSource) {
         return;
       } else {
         return item;
       }
     });
+
     if (isAll) {
       if (selectedArchiveRows?.length === rows.length) {
         deselectAllRows();
@@ -148,11 +154,7 @@ const ArchiveOutage = ({
         selectAllRows();
       }
     } else {
-      if (
-        (rowData && !rowData?.OutageReasonTypeId) ||
-        !rowData?.outageSource ||
-        !rowData?.OutageCauseTypeId
-      ) {
+      if (!rowData?.reason || !rowData?.cause || !rowData?.outageSource) {
         return;
       }
       if (selectedArchiveRows?.includes(id)) {
@@ -166,7 +168,14 @@ const ArchiveOutage = ({
   };
 
   const selectAllRows = () => {
-    setSelectedArchiveRows(tableRows?.map((row: any) => row.outageId));
+    const rows = tableRows?.filter((item) => {
+      if (!item?.reason || !item?.cause || !item?.outageSource) {
+        return;
+      } else {
+        return item;
+      }
+    });
+    setSelectedArchiveRows(rows?.map((row: any) => row.outageId));
   };
 
   const deselectAllRows = () => {

@@ -10,6 +10,7 @@ import { NetworkSvg } from "@/assets/icons/network-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import AssignToInterruption from "./assign-to-interruption";
 import CreateLevel from "./create-level";
+import { OutageEnergySvg } from "@/assets/icons/outage-energy-svg";
 
 interface OperationsProps {
   selectedRows: number[];
@@ -74,7 +75,7 @@ const OutageOperationContent = ({
         setTableDrawer={setTableDrawer}
         tableDrawer={tableDrawer}
       />
-      {/* <button
+      <button
         className={getClassNames("menu-item", [
           [selectedRows?.length != 1 || chosenData?.status !== 1, "disabled"],
         ])}
@@ -99,7 +100,7 @@ const OutageOperationContent = ({
             <span> Kesintiye Enerji Ver</span>
           </div>
         </div>
-      </button> */}
+      </button>
       <button
         className={getClassNames("menu-item", [
           [selectedRows?.length != 1, "disabled"],

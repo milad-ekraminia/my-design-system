@@ -168,7 +168,7 @@ export const DrawerTable = ({
       <span>Bu bildirim bu kesintiye bağlanamaz.</span>
     </span>
   );
-  const isOutageAssignable = assignModalData?.inconsistentList?.length === 0;
+  const isOutageAssignable = !assignModalData?.inconsistentList?.length;
   return (
     <>
       {drawerValues?.type == "ata" ? (

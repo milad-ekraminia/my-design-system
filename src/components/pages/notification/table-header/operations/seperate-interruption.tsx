@@ -99,54 +99,21 @@ export const SeperateInterruption = ({
       <span> Onaylıyor musunuz?</span>
     </span>
   );
-  const ataNoDataText = (
-    <span className="interuptions-notification__title">
-      <span>Seçtiğiniz</span>
-      {selectedRows?.length > 0
-        ? selectedRows?.map((item: number, index: number) => (
-            <span key={item} className="interuptions-notification__title-items">
-              <button
-                className="item-id"
-                onClick={() => {
-                  idClickHandler("notification", item);
-                }}
-              >
-                {item}
-              </button>
-              {index < selectedRows.length - 1 && <span>, </span>}
-            </span>
-          ))
-        : null}
-      <span>numaralı bildirim</span>
-      <button
-        className="item-id"
-        onClick={() => {
-          idClickHandler("outage", outageId?.outageID);
-        }}
-      >
-        {outageId?.outageID}
-      </button>{" "}
-      <span>numaralı kesinti aynı</span>
-      <span> hiyerarşide değildir.</span>
-      <span>Bu bildirim bu kesintiye bağlanamaz.</span>
-    </span>
-  );
-  const isOutageAssignable = assignModalData?.inconsistentList?.length === 0;
 
   return (
     <NotificationModal
       isOpen={isOpen}
       onClose={onClose}
       title={drawerValues?.title}
-      onConfirm={isOutageAssignable ? handleConfirm : onClose}
+      onConfirm={handleConfirm}
       onCancel={onClose}
-      submitButtonText={isOutageAssignable ? "Onayla" : "Kapat"}
+      submitButtonText="Onayla"
       cancelButtonText="Vazgeç"
       footerType="confirmationNotif"
       disabled={!assignModalData || assignModalLoading || assignModalPending}
     >
       <InteruptionsNotification
-        text={isOutageAssignable ? notifText : ataNoDataText}
+        text={notifText}
         data={assignModalData}
         isLoading={assignModalLoading || assignModalPending}
         drawerValues={drawerValues}

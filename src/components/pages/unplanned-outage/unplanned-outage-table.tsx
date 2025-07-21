@@ -65,7 +65,7 @@ const UnplannedOutageTable = () => {
     removeFilterByKey,
     setRefetchCallback,
   } = useTableFilters(tableName);
-  const { data, isLoading, refetch ,isPending } = useOutages(
+  const { data, isLoading, refetch, isPending } = useOutages(
     page,
     pageSize,
     appliedFilters
@@ -80,8 +80,6 @@ const UnplannedOutageTable = () => {
       setTempFilters(appliedFilters);
     }
   }, []);
-
-
 
   const setFilter = (key: string, filterType: string, value: any) => {
     const isEmpty =
@@ -103,7 +101,6 @@ const UnplannedOutageTable = () => {
       }
     });
   };
-  
 
   const outageColumns = outageColumnsConfig(
     handleRowClick,
@@ -112,35 +109,31 @@ const UnplannedOutageTable = () => {
     setFilter
   );
 
-    const defaultSelected = outageColumns.map((col) => col.accessorKey);
-    
-    const defultOrder = outageColumns.map((col) => col.accessorKey);
-    
-    const {
-      order: reduxOrder = defultOrder,
-      selected: reduxSelected = defaultSelected,
-    } = useSelector((state: any) => state.columns[tableName] ?? {});
+  const defaultSelected = outageColumns.map((col) => col.accessorKey);
 
-    const [columnOrder, setColumnOrder] = useState<any>(reduxOrder);
+  const defultOrder = outageColumns.map((col) => col.accessorKey);
 
-    const [selectedColumnKeys, setSelectedColumnKeys] =
+  const {
+    order: reduxOrder = defultOrder,
+    selected: reduxSelected = defaultSelected,
+  } = useSelector((state: any) => state.columns[tableName] ?? {});
+
+  const [columnOrder, setColumnOrder] = useState<any>(reduxOrder);
+
+  const [selectedColumnKeys, setSelectedColumnKeys] =
     useState<any>(reduxSelected);
-    useEffect(() => {
-      dispatch(setOrder({ table: tableName, order: columnOrder }));
-    }, [columnOrder]);
-    
-    useEffect(() => {
-      dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
-    }, [selectedColumnKeys]);
-    console.log(
-      "🚀 ~ UnplannedOutageTable ~ defaultSelected:",
-      columnOrder,
-      selectedColumnKeys
-    );
-  const onFilterSubmit = () => {
-    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-    setPage(0); // reset page
-  };
+  useEffect(() => {
+    dispatch(setOrder({ table: tableName, order: columnOrder }));
+  }, [columnOrder]);
+
+  useEffect(() => {
+    dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
+  }, [selectedColumnKeys]);
+  console.log(
+    "🚀 ~ UnplannedOutageTable ~ defaultSelected:",
+    columnOrder,
+    selectedColumnKeys
+  );
 
   const effectiveColumns = columnOrder
     .filter((accessorKey: any) => selectedColumnKeys.includes(accessorKey))
@@ -216,6 +209,19 @@ const UnplannedOutageTable = () => {
     setSelectedRows([]);
     refetch(); // ✅ manual refetch on page change
   };
+  const onFilterSubmit = () => {
+    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
+    setPage(0); // reset page
+  };
+  const removeTempFilterByKey = (key: any) => {
+    const temperoryFilters = tempFilters?.filter((f) => f.key !== key);
+    setTempFilters(temperoryFilters);
+    removeFilterByKey(key);
+  };
+  const tableWholeFilterClear = () => {
+    setTempFilters([]);
+    onFilterClear();
+  };
 
   return (
     <>
@@ -243,7 +249,7 @@ const UnplannedOutageTable = () => {
               columnOrder={columnOrder}
               setColumnOrder={setColumnOrder}
               outageData={data?.data?.items ?? []}
-              onFilterClear={onFilterClear}
+              onFilterClear={tableWholeFilterClear}
             />
           }
           selectRowsHandler={selectRowsHandler}
@@ -259,7 +265,7 @@ const UnplannedOutageTable = () => {
           onFilterChange={onFilterChange}
           onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
-          removeFilterByKey={removeFilterByKey}
+          removeFilterByKey={removeTempFilterByKey}
         />
         {contextMenu && (
           <div

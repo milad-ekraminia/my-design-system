@@ -131,10 +131,12 @@ const ArchiveOutage = ({
   const [selectedArchiveRows, setSelectedArchiveRows] = useState<number[]>(
     tableRows?.map((item) => {
       if (!!item?.reason && !!item?.cause && !!item?.outageSource) {
+        
         return item?.outageID;
       }
-    })
+    }) ??[]
   );
+  console.log("🚀 ~ selectedArchiveRows:", selectedArchiveRows)
 
   const selectRowsHandler = (id: number, isAll = false) => {
     const rowData = outageRow(id);
@@ -169,9 +171,8 @@ const ArchiveOutage = ({
 
   const selectAllRows = () => {
     const rows = tableRows?.filter((item) => {
-      if (!item?.reason || !item?.cause || !item?.outageSource) {
-        return;
-      } else {
+      if (item?.reason && item?.cause && item?.outageSource) {
+       
         return item;
       }
     });
@@ -198,7 +199,7 @@ const ArchiveOutage = ({
       footerType="confirmationNotif"
       // modalSize={"md"}
       description={modalValues?.description}
-      disabled={selectedArchiveRows?.length < 1}
+      disabled={!selectedArchiveRows[0] || selectedArchiveRows?.length < 1}
       modalSize="md"
     >
       <div className="archive-outage-wrapper">

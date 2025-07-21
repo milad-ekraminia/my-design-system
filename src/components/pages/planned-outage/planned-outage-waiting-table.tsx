@@ -129,10 +129,7 @@ const PlannedOutageWaitingTable = () => {
   useEffect(() => {
     dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
   }, [selectedColumnKeys]);
-  const onFilterSubmit = () => {
-    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-    setPage(0); // reset page
-  };
+
 
   const effectiveColumns = columnOrder
     .filter((accessorKey: any) => selectedColumnKeys.includes(accessorKey))
@@ -213,6 +210,19 @@ const PlannedOutageWaitingTable = () => {
     refetch(); // ✅ manual refetch on page change
   };
 
+  const onFilterSubmit = () => {
+    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
+    setPage(0); // reset page
+  };
+  const removeTempFilterByKey = (key: any) => {
+    const temperoryFilters = tempFilters?.filter((f) => f.key !== key);
+    setTempFilters(temperoryFilters);
+    removeFilterByKey(key);
+  };
+  const tableWholeFilterClear = () => {
+    setTempFilters([]);
+    onFilterClear();
+  };
   return (
     <>
       <div
@@ -239,7 +249,7 @@ const PlannedOutageWaitingTable = () => {
               columnOrder={columnOrder}
               setColumnOrder={setColumnOrder}
               outageData={data?.responseList?.[0]?.data?.items ?? []}
-              onFilterClear={onFilterClear}
+              onFilterClear={tableWholeFilterClear}
               title={"Onay Bekleyen Planlı Kesintiler"}
               direction={"down"}
               outageColumns={outageColumns}
@@ -259,7 +269,7 @@ const PlannedOutageWaitingTable = () => {
           onFilterChange={onFilterChange}
           onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
-          removeFilterByKey={removeFilterByKey}
+          removeFilterByKey={removeTempFilterByKey}
         />
         {contextMenu && (
           <div

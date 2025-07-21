@@ -198,7 +198,7 @@ const ArchiveOutage = ({
       footerType="confirmationNotif"
       // modalSize={"md"}
       description={modalValues?.description}
-      disabled={selectedArchiveRows?.length < 1}
+      disabled={!selectedArchiveRows[0] || selectedArchiveRows?.length < 1}
       modalSize="md"
     >
       <div className="archive-outage-wrapper">

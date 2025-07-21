@@ -7,14 +7,17 @@ const tabList = [
 export const OutageTreeWrapper = () => {
   return (
     <div className="outage-tree-wrapper">
-      <ControllableTabs
+      {/*  <ControllableTabs
         tabList={tabList}
         activeItem={1}
         refreshHandler={() => {}}
         deleteHandler={() => {}}
         clickHanlder={() => {}}
       />
-      <TreeContent />
+      <TreeContent /> */}
+      <div className="tree-outages__wrapper">
+        Lütfen sol taraftan bir kesinti seçiniz.
+      </div>
     </div>
   );
 };

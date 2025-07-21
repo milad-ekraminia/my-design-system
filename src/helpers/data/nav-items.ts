@@ -98,7 +98,7 @@ export const NAV_ITEMS = [
       {
         title: "Tarihsel Şebeke",
         Icon: BellSvg,
-        route: "/ogss/Şebeke",
+        route: "/ogss/tarihsel-sebeke",
         id: 83,
       },
     ],

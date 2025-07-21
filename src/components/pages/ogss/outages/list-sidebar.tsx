@@ -63,7 +63,7 @@ export const ListSideBar = ({
         <Input placeholder={`Kesinti ID`} />
         <Button variant="primary">Ara</Button>
       </div>
-      <div className="list-sidebar__actions">
+      {/*  <div className="list-sidebar__actions">
         <Button variant="secondary">
           <DownloadSvg stroke="#344054" />
         </Button>
@@ -86,7 +86,7 @@ export const ListSideBar = ({
           hasCount={true}
           isFullWidth={false}
         />
-      </div>
+      </div> */}
     </div>
   );
 };

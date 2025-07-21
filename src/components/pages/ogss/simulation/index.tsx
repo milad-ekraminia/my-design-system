@@ -1,7 +1,9 @@
-import React from 'react'
+import { SimulationTreeWrapper } from "./simulation-tree-wrapper";
 
-export const TreeSimulation = () => {
+export const Simulation = () => {
   return (
-    <div>TreeSimulation</div>
-  )
-}
+    <div className="simulation">
+      <SimulationTreeWrapper />
+    </div>
+  );
+};

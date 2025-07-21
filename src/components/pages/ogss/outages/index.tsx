@@ -5,7 +5,7 @@ import { OutageTreeWrapper } from "./outage-tree-wrapper";
 export const TreeOutagesWrapper = () => {
   return (
     <div className="tree-outages">
-      <ActionRows />
+      {/* <ActionRows /> */}
       <div className="tree-outages__content">
         <ListSideBar activeItem={1} itemClickHandler={() => {}} />
         <OutageTreeWrapper />

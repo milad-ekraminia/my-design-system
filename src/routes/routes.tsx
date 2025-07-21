@@ -4,9 +4,9 @@ import Dashboard from "@/pages/dashboard/Dashboard";
 import Harita from "@/pages/harita/Harita";
 import KesintiSebeke from "@/pages/kesinti-sebeke/KesintiSebeke";
 import Kesinti from "@/pages/kesinti/Kesinti";
-import { TreeNetwork } from "@/pages/ogss/Network";
-import { TreeOutages } from "@/pages/ogss/outages";
-import { TreeSimulation } from "@/pages/ogss/simulation";
+import { OGSSHistoricalNetwork } from "@/pages/ogss/historical-network";
+import { OGSSOutages } from "@/pages/ogss/outages";
+import { OGSSSimulation } from "@/pages/ogss/simulation";
 import PlannedOutage from "@/pages/planned-outages/PlannedOutages";
 import { Raporlar } from "@/pages/raporlar/Raporlar";
 import Simulasyon from "@/pages/simulasyon/Simulasyon";
@@ -61,16 +61,16 @@ const routes: RouteObject[] = [
     element: <Simulasyon />,
   },
   {
-    path: "/ogss/simulasyon",
-    element: <TreeSimulation />,
-  },
-  {
     path: "/ogss/kesintiler",
-    element: <TreeOutages />,
+    element: <OGSSOutages />,
   },
   {
-    path: "/ogss/Şebeke",
-    element: <TreeNetwork />,
+    path: "/ogss/simulasyon",
+    element: <OGSSSimulation />,
+  },
+  {
+    path: "/ogss/tarihsel-sebeke",
+    element: <OGSSHistoricalNetwork />,
   },
 ];
 

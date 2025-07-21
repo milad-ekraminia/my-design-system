@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.12] - 2025-07-21
+
+- Kesinti Arşivle checkbox ve button disabled stateleri güncellendi. Hatalar giderildi.
+- Dokümanlar tab tablosunda 'Doküman Tipi' Enum karşılığı kolona eklendi.
+- Bildirimler tab tablosunda 'Bildirim Kaynağı' Enum karşılığı kolona eklendi.
+- OutageID -> outageId , notificationID -> notificationId keyler güncellendi.
+- OGSS sayfaları layoutları eklendi formları da eklenecek.
+- Kesintiden Ayır - bağlantı kontrolü kaldırıldı. Sadece atamada olacak şekilde güncellendi.
+- Plansız Kesintiler - Kesintiye Enerji Ver operasyonu tekrar eklendi.
+- Filtrelerdeki ilk istekte 'Eşittir' ile istek gönderme hatası düzeltildi.
+
 ## [1.0.11] - 2025-07-18
 
 - Planlı/Plansız Kesinti sayfaları ayrıldı.

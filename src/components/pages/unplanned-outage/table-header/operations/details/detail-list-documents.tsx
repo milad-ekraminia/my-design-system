@@ -13,6 +13,7 @@ import { useFileDelete } from "@/hooks/use-file-delete";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
 import { base64ToBlob, downloadBlob } from "@/helpers/base-to-blob";
+import { useTranslation } from "react-i18next";
 
 export const DetailListDocuments = ({
   chosenRows,
@@ -24,6 +25,7 @@ export const DetailListDocuments = ({
   console.log("🚀 ~ selectedRows:", selectedRows);
   const queryClient = useQueryClient();
   const { showToast } = useToast();
+  const { t } = useTranslation();
 
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<any>(null);
 
@@ -75,6 +77,7 @@ export const DetailListDocuments = ({
   const columns = getOutageDetailsColumns({
     onDelete: handleDelete,
     onDownload: handleDownload,
+    t: t,
   });
   const { data, isLoading, isPending } = useOutageDetailListDocuments({
     outageId: chosenRows,

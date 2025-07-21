@@ -11,6 +11,7 @@ import {
   OutageCauseTypes,
   OutageReasonTypes,
   OutageSourceTypes,
+  SourceSystems,
 } from "@/definitions/enum";
 import { TFunction } from "i18next";
 import { DownloadSvgIcon } from "@/assets/icons/download-svg-icon";
@@ -351,9 +352,11 @@ export const outageDetailsTabs = [
 export const getOutageDetailsColumns = ({
   onDelete,
   onDownload,
+  t,
 }: {
   onDelete: (id: number) => void;
   onDownload: (id: number) => void;
+  t: TFunction;
 }) => [
   {
     header: "Doküman Id",
@@ -380,9 +383,34 @@ export const getOutageDetailsColumns = ({
     },
   },
   { header: "Doküman Adı", accessorKey: "fileName", flex: "unset" },
-  { header: "Doküman Tipi", accessorKey: "documentTypeId", flex: "unset" },
+  {
+    header: "Doküman Tipi",
+    accessorKey: "documentTypeId",
+    flex: "unset",
+    cell: ({ row }: any) => {
+      console.log("aaaa");
+      const documentTypeId = DocumentTypes[row.original.documentTypeId];
+      return (
+        <>
+          {documentTypeId
+            ? t(`Enum.${documentTypeId}`, { defaultValue: documentTypeId })
+            : "-"}
+        </>
+      );
+    },
+  },
   { header: "Doküman Boyutu", accessorKey: "documentSize", flex: "unset" },
-  { header: "Oluşturulma Tarihi", accessorKey: "creationTime", flex: "unset" },
+  {
+    header: "Oluşturulma Tarihi",
+    accessorKey: "creationTime",
+    flex: "unset",
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+
+      return dateFormater(raw);
+    },
+  },
   { header: "Dokümanı Oluşturan", accessorKey: "userId", flex: "unset" },
   {
     header: "İşlemler",
@@ -609,7 +637,8 @@ export const tabTwoColumn = (
 ];
 
 export const tabThreeColumn = (
-  handleRowClick: (id: any, rowData: any, type: string) => void
+  handleRowClick: (id: any, rowData: any, type: string) => void,
+  t: TFunction
 ) => [
   {
     header: "Bildirim Numarası",
@@ -680,21 +709,31 @@ export const tabThreeColumn = (
     accessorKey: "sourceSystemId",
     flex: "unset",
     size: 150,
+    cell: ({ row }: any) => {
+      const sourceSystem = SourceSystems[row.original.sourceSystemId];
+      return (
+        <>
+          {sourceSystem
+            ? t(`Enum.${sourceSystem}`, { defaultValue: sourceSystem })
+            : "-"}
+        </>
+      );
+    },
   },
   {
-    header: "il",
+    header: "İl",
     accessorKey: "",
     flex: "unset",
     size: 100,
   },
   {
-    header: "ilçe",
+    header: "İlçe",
     accessorKey: "",
     flex: "unset",
     size: 100,
   },
   {
-    header: "mahalle ",
+    header: "Mahalle ",
     accessorKey: "",
     flex: "unset",
     size: 100,

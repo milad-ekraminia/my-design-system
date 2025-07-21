@@ -60,7 +60,6 @@ const NotificationOperationsSections = ({
   setSeperateInterruptionShow,
   notifData,
 }: OperationsSectionProps) => {
-
   const dispatch = useDispatch();
   const [chosenRows, setChosenRows] = useState<number[]>([]);
   const [formValues, setFormValues] = useState({
@@ -75,7 +74,7 @@ const NotificationOperationsSections = ({
     let outageId;
     if (selectedRows.length == 1) {
       outageId = notifData?.find(
-        (item: any) => item.notificationID === selectedRows[0]
+        (item: any) => item.notificationId === selectedRows[0]
       );
     }
     return outageId;

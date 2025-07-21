@@ -27,16 +27,16 @@ export const notificationColumns = (
 ) => [
   {
     header: "Bildirim Numarası",
-    accessorKey: "notificationID",
+    accessorKey: "notificationId",
     size: 180,
     filterComponent: () => {
       const existingFilter = appliedFilters.find(
-        (f) => f.key === "notificationID"
+        (f) => f.key === "notificationId"
       );
 
       return (
         <TextFilter
-          columnKey="notificationID"
+          columnKey="notificationId"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
           onFilterChange={onFilterChange ?? noop}
@@ -58,7 +58,7 @@ export const notificationColumns = (
             textDecorationLine: "underline",
           }}
         >
-          <span>{info?.notificationID}</span>
+          <span>{info?.notificationId}</span>
         </button>
       );
     },
@@ -118,13 +118,13 @@ export const notificationColumns = (
   // 8. Kesinti ID - Dropdown
   {
     header: "Kesinti Numarası",
-    accessorKey: "outageID",
+    accessorKey: "outageId",
     filterComponent: () => {
-      const existingFilter = appliedFilters.find((f) => f.key === "outageID");
+      const existingFilter = appliedFilters.find((f) => f.key === "outageId");
 
       return (
         <TextFilter
-          columnKey="outageID"
+          columnKey="outageId"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
           onFilterChange={onFilterChange ?? noop}

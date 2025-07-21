@@ -102,7 +102,7 @@ export const DrawerForms = ({
 
   const cbsIds = selectedRows?.map((selectedRow: any) => {
     const notifItem = data?.find((item: any) => {
-      return selectedRow == item?.notificationID;
+      return selectedRow == item?.notificationId;
     });
     return notifItem?.componentGisId;
   });
@@ -276,7 +276,7 @@ export const DrawerForms = ({
     setAutoFill(false);
     onClose();
   };
-    console.log("🚀 ~ onSubmit ~ onClose:", city ,district , neighborhood)
+  console.log("🚀 ~ onSubmit ~ onClose:", city, district, neighborhood);
   return (
     <Drawer
       isOpen={isOpen}

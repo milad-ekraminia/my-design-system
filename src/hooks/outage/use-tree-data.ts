@@ -10,25 +10,25 @@ export const useTreeData = ({
   selectedRows?: number[];
 }) => {
   const selectedRowData = outageData.find((item: any) =>
-    selectedRows?.includes(item.outageID)
+    selectedRows?.includes(item.outageId)
   );
-console.log(
-  " selectedRowData?.outageID && selectedRowData?.ompId",
-  selectedRowData?.outageID,
-  selectedRowData?.ompId,
-  selectedRowData
-);
+  console.log(
+    " selectedRowData?.outageId && selectedRowData?.ompId",
+    selectedRowData?.outageId,
+    selectedRowData?.ompId,
+    selectedRowData
+  );
   return useQuery({
-    queryKey: ["tree", selectedRowData?.outageID, selectedRows],
+    queryKey: ["tree", selectedRowData?.outageId, selectedRows],
     queryFn: async () => {
       const res = await fetchTreeNodes({
-        outageId: selectedRowData.outageID,
+        outageId: selectedRowData.outageId,
         ompId: selectedRowData.ompId,
         requestReason: 1,
       });
       return transformTreeData(res);
     },
-    enabled: !!selectedRowData?.outageID && !!selectedRowData?.ompId,
+    enabled: !!selectedRowData?.outageId && !!selectedRowData?.ompId,
     staleTime: 5 * 60 * 1000,
   });
 };

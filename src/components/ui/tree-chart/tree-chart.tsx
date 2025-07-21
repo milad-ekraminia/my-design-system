@@ -15,7 +15,7 @@ interface TreeChartProps {
   title: string;
   modalSizeHanlder?: () => void;
   selectedRows?: number[];
-  outageData:any;
+  outageData: any;
 }
 const TreeChart = ({
   title,
@@ -45,18 +45,18 @@ const TreeChart = ({
   // async function getTree() {
   //   try {
   //     const selectedRowData = outages?.data?.data?.items.find((item: any) =>
-  //       selectedRows?.includes(item.outageID)
+  //       selectedRows?.includes(item.outageId)
   //     );
   //     if (
   //       selectedRowData?.networkElementId !== undefined &&
-  //       selectedRowData?.outageID !== undefined
+  //       selectedRowData?.outageId !== undefined
   //     ) {
   //       const { data, isLoading, isError, refetch } = useTreeData({
   //         outages,
   //         selectedRows,
   //       });
   //       const res = await fetchTreeNodes({
-  //         outageId: selectedRowData?.outageID,
+  //         outageId: selectedRowData?.outageId,
   //         ompId: selectedRowData?.networkElementId,
   //         requestReason: 1,
   //       });

@@ -28,19 +28,21 @@ const NotificationCancelation = ({
   const { data } = useNotifcation();
 
   const cancellationData = data?.data?.items?.filter((item: any) =>
-    selectedRows?.includes(item?.notificationID)
+    selectedRows?.includes(item?.notificationId)
   );
 
   useEffect(() => {
     if (cancellationData?.length > 0) {
       setChosenRows([
-        ...cancellationData.map((row: any) => row?.notificationID),
+        ...cancellationData.map((row: any) => row?.notificationId),
       ]);
     }
   }, [cancellationData, setChosenRows]);
 
   const handleIdClick = (id: number) => {
-    dispatch(openDrawer({ title: "TBC524", type: "notification", id ,rowData:id }));
+    dispatch(
+      openDrawer({ title: "TBC524", type: "notification", id, rowData: id })
+    );
     handleCancel();
   };
   const handleChange = (key: "reason" | "description", value: string) => {

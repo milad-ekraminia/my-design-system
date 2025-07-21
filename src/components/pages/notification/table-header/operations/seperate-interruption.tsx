@@ -36,7 +36,7 @@ export const SeperateInterruption = ({
   const handleConfirm = () => {
     seperateInterruptionMutation?.mutate(
       {
-        outageId: outageId?.outageID,
+        outageId: outageId?.outageId,
         notificationsId: selectedRows,
       },
       {
@@ -64,7 +64,7 @@ export const SeperateInterruption = ({
     isPending: assignModalPending,
   } = useSeperateInterruption({
     notificationsId: selectedRows,
-    outageId: outageId?.outageID,
+    outageId: outageId?.outageId,
   });
 
   const notifText = (
@@ -89,10 +89,10 @@ export const SeperateInterruption = ({
       <button
         className="item-id"
         onClick={() => {
-          idClickHandler("outage", outageId?.outageID);
+          idClickHandler("outage", outageId?.outageId);
         }}
       >
-        {outageId?.outageID}
+        {outageId?.outageId}
       </button>{" "}
       <span>numaralı kesintiden </span>
       <span>ayrılacaktır.</span>

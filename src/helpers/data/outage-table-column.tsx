@@ -28,17 +28,16 @@ export const outageColumns = (
 ) => [
   {
     header: "Kesinti Numarası",
-    accessorKey: "outageID",
+    accessorKey: "outageId",
     flex: "unset",
     size: 200,
     sortType: "numeric",
     filterComponent: () => {
       // Find existing filter for this column
-      const existingFilter = appliedFilters.find((f) => f.key === "outageID");
-
+      const existingFilter = appliedFilters.find((f) => f.key === "outageId");
       return (
         <TextFilter
-          columnKey="outageID"
+          columnKey="outageId"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
           onFilterChange={onFilterChange ?? noop}
@@ -61,7 +60,7 @@ export const outageColumns = (
             textDecorationLine: "underline",
           }}
         >
-          <span>{info?.outageID}</span>
+          <span>{info?.outageId}</span>
         </button>
       );
     },

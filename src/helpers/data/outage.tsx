@@ -947,7 +947,7 @@ export const outageArchiveTableColumns = (
 ) => [
   {
     header: "Kesinti ID",
-    accessorKey: "outageID",
+    accessorKey: "outageId",
     flex: "unset",
     size: 200,
     sortType: "numeric",
@@ -974,7 +974,7 @@ export const outageArchiveTableColumns = (
             textDecorationLine: "underline",
           }}
         >
-          <span>{info?.outageID}</span>
+          <span>{info?.outageId}</span>
         </button>
       );
     },

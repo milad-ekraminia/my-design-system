@@ -27,8 +27,8 @@ const NotificationOperationsContent = ({
     let outageId = "";
     if (selectedRows.length == 1) {
       outageId = data?.find(
-        (item: any) => item.notificationID === selectedRows[0]
-      )?.outageID;
+        (item: any) => item.notificationId === selectedRows[0]
+      )?.outageId;
     }
     return outageId;
   };
@@ -36,8 +36,8 @@ const NotificationOperationsContent = ({
     let status = true;
     selectedRows?.map((row) => {
       const isZero = data?.find(
-        (item: any) => item.notificationID === row
-      )?.outageID;
+        (item: any) => item.notificationId === row
+      )?.outageId;
       if (isZero == 0) status = true;
       else status = false;
     });

@@ -197,7 +197,7 @@ export const DrawerTable = ({
               totalPagesProp={totalPagesProp}
               pageSize={pageSize}
               setPageSize={(num: any) => setPageSize(num)}
-              idKey={drawerValues?.type == "ata" ? "outageID" : undefined}
+              idKey={drawerValues?.type == "ata" ? "outageId" : undefined}
             />
           </div>
         </Drawer>

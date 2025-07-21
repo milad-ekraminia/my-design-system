@@ -62,7 +62,7 @@ const NotificationTable = () => {
       openDrawer({
         title: "TBC524",
         type: "notification",
-        id: rowData?.notificationID,
+        id: rowData?.notificationId,
         rowData: rowData,
       })
     );
@@ -122,7 +122,7 @@ const NotificationTable = () => {
     order: reduxOrder = defultOrder,
     selected: reduxSelected = defaultSelected,
   } = useSelector((state: any) => state.columns[tableName] ?? {});
- 
+
   const [selectedColumnKeys, setSelectedColumnKeys] =
     useState<string[]>(reduxSelected);
   const [columnOrder, setColumnOrder] = useState<string[]>(reduxOrder);
@@ -195,7 +195,7 @@ const NotificationTable = () => {
   };
 
   const selectAllRows = () => {
-    setSelectedRows(data?.data?.items.map((row: any) => row.notificationID));
+    setSelectedRows(data?.data?.items.map((row: any) => row.notificationId));
   };
 
   const deselectAllRows = () => {
@@ -253,7 +253,7 @@ const NotificationTable = () => {
           hasCheckbox
           selectedRows={selectedRows}
           handleContextMenu={handleContextMenu}
-          idKey="notificationID"
+          idKey="notificationId"
           totalPagesProp={data?.totalPages}
           setCurrentPage={setPage}
           currentPage={page}

@@ -44,11 +44,11 @@ const ArchiveOutage = ({
   const { t } = useTranslation();
 
   const tableRows = selectedRows?.map((selectedRow) => {
-    return outageData?.find((item: any) => item?.outageID == selectedRow);
+    return outageData?.find((item: any) => item?.outageId == selectedRow);
   });
   const outageRow = (id: any) => {
     const outageId = tableRows?.find((item: any) => {
-      return item.outageID == id;
+      return item.outageId == id;
     });
     return outageId;
   };
@@ -69,7 +69,7 @@ const ArchiveOutage = ({
       openDrawer({
         title: "TBC524",
         type: "outage",
-        id: rowData?.outageID,
+        id: rowData?.outageId,
         rowData,
       })
     );
@@ -131,12 +131,11 @@ const ArchiveOutage = ({
   const [selectedArchiveRows, setSelectedArchiveRows] = useState<number[]>(
     tableRows?.map((item) => {
       if (!!item?.reason && !!item?.cause && !!item?.outageSource) {
-        
-        return item?.outageID;
+        return item?.outageId;
       }
-    }) ??[]
+    }) ?? []
   );
-  console.log("🚀 ~ selectedArchiveRows:", selectedArchiveRows)
+  console.log("🚀 ~ selectedArchiveRows:", selectedArchiveRows);
 
   const selectRowsHandler = (id: number, isAll = false) => {
     const rowData = outageRow(id);
@@ -148,7 +147,7 @@ const ArchiveOutage = ({
         return item;
       }
     });
-  
+
     if (isAll) {
       if (selectedArchiveRows?.length === rows.length) {
         deselectAllRows();
@@ -172,11 +171,10 @@ const ArchiveOutage = ({
   const selectAllRows = () => {
     const rows = tableRows?.filter((item) => {
       if (item?.reason && item?.cause && item?.outageSource) {
-       
         return item;
       }
     });
-    setSelectedArchiveRows(rows?.map((row: any) => row.outageID));
+    setSelectedArchiveRows(rows?.map((row: any) => row.outageId));
   };
 
   const deselectAllRows = () => {
@@ -207,7 +205,7 @@ const ArchiveOutage = ({
           data={tableRows ?? []}
           columns={outageColumns}
           maxHeight="320px"
-          idKey="outageID"
+          idKey="outageId"
           hasPagination={false}
           selectRowsHandler={selectRowsHandler}
           hasCheckbox

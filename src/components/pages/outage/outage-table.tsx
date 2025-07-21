@@ -51,7 +51,7 @@ const OutageTable = () => {
       openDrawer({
         title: "TBC524",
         type: "outage",
-        id: rowData?.outageID,
+        id: rowData?.outageId,
         rowData,
       })
     );
@@ -173,7 +173,7 @@ const OutageTable = () => {
   };
 
   const selectAllRows = () => {
-    setSelectedRows(data?.data?.items?.map((row: any) => row.outageID));
+    setSelectedRows(data?.data?.items?.map((row: any) => row.outageId));
   };
 
   const deselectAllRows = () => {
@@ -208,7 +208,6 @@ const OutageTable = () => {
     onFilterClear();
   };
 
-  
   return (
     <>
       <div
@@ -242,7 +241,7 @@ const OutageTable = () => {
           hasCheckbox
           selectedRows={selectedRows}
           handleContextMenu={handleContextMenu}
-          idKey="outageID"
+          idKey="outageId"
           totalPagesProp={data?.totalPages}
           pageChangeHanlder={handlePageChange}
           setCurrentPage={setPage}

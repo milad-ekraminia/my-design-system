@@ -6,17 +6,19 @@ import storage from "redux-persist/lib/storage"; // localStorage
 import drawerReducer from "./drawer-slice";
 import filterReducer from "./filter-slice";
 import columnsReducer from "./columns-slice";
+import outageTabsReducer from "./outage-tabs-slice";
 
 const rootReducer = combineReducers({
   drawer: drawerReducer,
   tableFilters: filterReducer,
   columns: columnsReducer,
+  outageTabs: outageTabsReducer,
 });
 
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["columns", "tableFilters"], 
+  whitelist: ["columns", "tableFilters", "outageTabs"],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

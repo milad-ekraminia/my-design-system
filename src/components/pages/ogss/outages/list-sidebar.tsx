@@ -108,10 +108,9 @@ export const ListSideBar = ({
     });
   };
   console.log("🚀 ~ handleSearch ~ sorting:", data);
-   const handlePageChange = (newPage: number) => {
-     setPage(newPage);
-    
-   };
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+  };
   return (
     <div className="list-sidebar">
       <div className="tab-container">

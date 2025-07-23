@@ -3,17 +3,16 @@ import { RefreshSvg } from "@/assets/icons/refresh-svg";
 
 export const ControllableTabItem = ({
   data,
-  isActive = false,
   refreshHandler,
   deleteHandler,
   clickHandler,
 }: {
   data: any;
-  isActive?: boolean;
   refreshHandler: any;
   deleteHandler: any;
   clickHandler: any;
 }) => {
+  const isActive = data?.isActive;
   return (
     <button
       type="button"

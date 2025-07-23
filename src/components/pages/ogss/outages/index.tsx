@@ -2,33 +2,55 @@ import { useState } from "react";
 import { ActionRows } from "./action-rows";
 import "./index.scss";
 import { ListSideBar } from "./list-sidebar";
-import { OutageTreeWrapper } from "./outage-tree-wrapper";
-import { useDispatch } from "react-redux";
-import { setOutageDataForTab } from "@/store/app/outage-tabs-slice";
+import { getClassNames } from "@/helpers/get-class-names";
+import { ControllableTabs } from "@/components/ui/controllable-tabs";
+import { TreeFilter } from "./tree-filter";
+import OutageTreeChart from "./outage-tree";
+
 export const TreeOutagesWrapper = () => {
-  const dispatch = useDispatch();
-  const [activeItem, setActiveItem] = useState<number | undefined>();
-  const itemTreeClickHandler = (data: any) => {
-    dispatch(
-      setOutageDataForTab({
-        tabId: "3467-BUE82H15",
-        data: {
-          outageId: data?.id,
-          ompId: data?.ompId,
-          requestReason: data?.requestReason,
-        },
-      })
-    );
-  };
+  const [showFull, setShowFull] = useState(false);
+  const [goUp, setGoUp] = useState(false);
+  const [rotate, setRotate] = useState(false);
+  const [showUnWatched, setShowUnWatched] = useState(false);
+  const [showInformation, setShowInformation] = useState(false);
+  const triggerGoUp = () => setGoUp(true);
+  const triggerRotate = () => setRotate(true);
+  console.log("🚀 ~ TreeOutagesWrapper ~ rotate:", rotate);
   return (
     <div className="tree-outages">
-      <ActionRows />
-      <div className="tree-outages__content">
-        <ListSideBar
-          activeItem={activeItem}
-          itemClickHandler={setActiveItem}
-        />
-        <OutageTreeWrapper activeItem={activeItem} />
+      <ActionRows
+        showFull={showFull}
+        setShhowFull={setShowFull}
+        setGoUp={setGoUp}
+        goUp={goUp}
+        setRotate={setRotate}
+        showUnWatched={showUnWatched}
+        setShowUnWatched={setShowUnWatched}
+        setShowInformation={setShowInformation}
+        rotate={rotate}
+      />
+      <div
+        className={getClassNames("tree-outages__content", [
+          [showFull, "show-full"],
+        ])}
+      >
+        <ListSideBar />
+        <div className="outage-tree-wrapper">
+          <ControllableTabs
+            refreshHandler={() => {}}
+            deleteHandler={() => {}}
+            clickHandler={() => {}}
+          />
+          <div className="tree-content">
+            <TreeFilter />
+            <OutageTreeChart
+              rotate={rotate}
+              goUp={goUp}
+              triggerGoUp={triggerGoUp}
+              triggerRotate={triggerRotate}
+            />
+          </div>
+        </div>
       </div>
     </div>
   );

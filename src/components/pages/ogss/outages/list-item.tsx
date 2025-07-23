@@ -3,34 +3,24 @@ import { getClassNames } from "@/helpers/get-class-names";
 import { setOutageDataForTab } from "@/store/app/outage-tabs-slice";
 import { useDispatch } from "react-redux";
 
-export const ListItem = ({
-  isActive,
-  itemClickHandler,
-  data,
-}: {
-  isActive: boolean;
-  itemClickHandler: any;
-  data: any;
-}) => {
-  console.log("🚀 ~ data:", data);
+export const ListItem = ({ data }: { data: any }) => {
   const dispatch = useDispatch();
   const itemTreeClickHandler = (data: any) => {
     dispatch(
       setOutageDataForTab({
-        tabId: `${data?.id}-${data?.ompName}`,
+        tabId: data?.id,
         data: {
           outageId: data?.id,
           ompId: data?.ompId,
-          requestReason: data?.requestReason,
+          requestReason: 1,
+          ompName: data?.ompName,
         },
       })
     );
   };
   return (
     <div
-      className={getClassNames("list-sidebar__list-item", [
-        [isActive, "active"],
-      ])}
+      className={getClassNames("list-sidebar__list-item", [[true, "active"]])}
       key={data.id}
     >
       <span className="title">{data?.ompName}</span>
@@ -58,7 +48,7 @@ export const ListItem = ({
         </div>
       </div>
       <div className="actions">
-        <Button variant="primary" onClick={() => itemClickHandler(data.id)}>
+        <Button variant="primary" onClick={() => {}}>
           Detayı Göster
         </Button>
         <Button variant="secondary" onClick={() => itemTreeClickHandler(data)}>

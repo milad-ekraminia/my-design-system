@@ -16,33 +16,27 @@ const tabs = [
 ];
 const selectOptions = [
   {
-    displayName: "Kesinti Numarasıyla Ara",
+    displayName: "Kesinti Numarasıyla",
     value: 1,
     id: 1,
   },
   {
-    displayName: "Bildirim Numarasıyla Ara",
+    displayName: "Bildirim Numarasıyla",
     value: 2,
     id: 2,
   },
   {
-    displayName: "Omp Adıyla Ara",
+    displayName: "Omp Adıyla",
     value: 3,
     id: 3,
   },
   {
-    displayName: "Başlangıç Zamanıyla Ara",
+    displayName: "Başlangıç Zamanıyla",
     value: 4,
     id: 4,
   },
 ];
-export const ListSideBar = ({
-  activeItem,
-  itemClickHandler,
-}: {
-  activeItem: any;
-  itemClickHandler: any;
-}) => {
+export const ListSideBar = () => {
   const [activeTab, setActiveTab] = useState("active");
   const [chosenValue, setChosenValue] = useState(selectOptions[0].value);
   const [inputValue, setInputValue] = useState("");
@@ -119,7 +113,11 @@ export const ListSideBar = ({
       <div className="list-sidebar__filter-section">
         <SelectInput
           setValue={handleSelectChange}
-          options={selectOptions}
+          options={selectOptions?.map((option) => ({
+            displayName: `${option.displayName} Ara`,
+            value: option.value,
+            id: option.id,
+          }))}
           placeholder="Filtre Seçenekleri"
           selected={chosenValue}
         />
@@ -143,9 +141,13 @@ export const ListSideBar = ({
         ) : (
           <Input
             label={selectOptions[chosenValue - 1]?.displayName}
-            placeholder={`${
-              selectOptions[chosenValue - 1]?.displayName
-            } giriniz`}
+            placeholder={
+              chosenValue == 1
+                ? "Kesinti Numarası Giriniz"
+                : chosenValue == 2
+                ? "Bildirim Numarası Giriniz"
+                : "OMP Adı Giriniz"
+            }
             onChange={handleInputChange}
             value={inputValue}
           />
@@ -166,12 +168,7 @@ export const ListSideBar = ({
         {isPending && <div>Loading...</div>}
         {isSuccess &&
           data?.data?.items?.map((item: any) => (
-            <ListItem
-              key={item.id}
-              isActive={activeItem === item.id}
-              itemClickHandler={itemClickHandler}
-              data={item}
-            />
+            <ListItem key={item.id} data={item} />
           ))}
         {isSuccess && data?.data?.items?.length === 0 && (
           <div>sonuç bulunamadı</div>

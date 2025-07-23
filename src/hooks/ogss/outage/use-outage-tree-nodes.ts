@@ -5,6 +5,6 @@ export const useOutageTreeNodes = (params: TreeParams) => {
   return useQuery({
     queryKey: ["outageTreeNodes", params],
     queryFn: () => fetchTreeNodes(params),
+    enabled: !!params.outageId && !!params.requestReason && !!params.ompId,
   });
 };
-

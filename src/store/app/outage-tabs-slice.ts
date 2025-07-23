@@ -4,6 +4,7 @@ type OutageItem = {
   outageId: string | number;
   ompId: string | number;
   requestReason: string | number;
+  ompName: string | number;
   isActive?: boolean;
 };
 

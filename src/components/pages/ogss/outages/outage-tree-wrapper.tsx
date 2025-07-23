@@ -4,17 +4,17 @@ const tabList = [
   { id: 1, title: "3467-BUE82H15" },
   { id: 2, title: "347-CUE82H15" },
 ];
-export const OutageTreeWrapper = () => {
+export const OutageTreeWrapper = ({ activeItem }: { activeItem: number | undefined }) => {
   return (
     <div className="outage-tree-wrapper">
-      {/*  <ControllableTabs
+      <ControllableTabs
         tabList={tabList}
-        activeItem={1}
+        activeItem={activeItem}
         refreshHandler={() => {}}
         deleteHandler={() => {}}
-        clickHanlder={() => {}}
+        clickHandler={() => {}}
       />
-      <TreeContent /> */}
+      <TreeContent />
       <div className="tree-outages__wrapper">
         Lütfen sol taraftan bir kesinti seçiniz.
       </div>

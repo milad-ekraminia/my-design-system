@@ -6,13 +6,13 @@ export const ControllableTabItem = ({
   isActive = false,
   refreshHandler,
   deleteHandler,
-  clickHanlder,
+  clickHandler,
 }: {
   data: any;
   isActive?: boolean;
   refreshHandler: any;
   deleteHandler: any;
-  clickHanlder: any;
+  clickHandler: any;
 }) => {
   return (
     <button
@@ -20,7 +20,7 @@ export const ControllableTabItem = ({
       className="controllable-tabs-item"
       onClick={() => {
         if (!isActive) {
-          clickHanlder(data?.id);
+          clickHandler(data?.id);
         }
       }}
     >

@@ -5,13 +5,13 @@ export const ControllableTabs = ({
   activeItem,
   refreshHandler,
   deleteHandler,
-  clickHanlder,
+  clickHandler,
 }: {
   tabList: any;
   activeItem: any;
   refreshHandler: any;
   deleteHandler: any;
-  clickHanlder: any;
+  clickHandler: any;
 }) => {
   return (
     <div className="controllable-tabs">
@@ -21,7 +21,7 @@ export const ControllableTabs = ({
             data={item}
             key={item?.id}
             isActive={activeItem == item?.id}
-            clickHanlder={clickHanlder}
+            clickHandler={clickHandler}
             deleteHandler={deleteHandler}
             refreshHandler={refreshHandler}
           />

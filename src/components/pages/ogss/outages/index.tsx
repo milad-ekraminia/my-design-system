@@ -17,41 +17,48 @@ export const TreeOutagesWrapper = () => {
   const triggerRotate = () => setRotate(true);
   console.log("🚀 ~ TreeOutagesWrapper ~ rotate:", rotate);
   return (
-    <div className="tree-outages">
-      <ActionRows
-        showFull={showFull}
-        setShhowFull={setShowFull}
-        setGoUp={setGoUp}
-        goUp={goUp}
-        setRotate={setRotate}
-        showUnWatched={showUnWatched}
-        setShowUnWatched={setShowUnWatched}
-        setShowInformation={setShowInformation}
-        rotate={rotate}
-      />
-      <div
-        className={getClassNames("tree-outages__content", [
-          [showFull, "show-full"],
-        ])}
-      >
-        <ListSideBar />
-        <div className="outage-tree-wrapper">
-          <ControllableTabs
-            refreshHandler={() => {}}
-            deleteHandler={() => {}}
-            clickHandler={() => {}}
-          />
-          <div className="tree-content">
-            <TreeFilter />
-            <OutageTreeChart
-              rotate={rotate}
-              goUp={goUp}
-              triggerGoUp={triggerGoUp}
-              triggerRotate={triggerRotate}
+    <>
+      <div className="tree-outages">
+        <ActionRows
+          showFull={showFull}
+          setShhowFull={setShowFull}
+          setGoUp={setGoUp}
+          goUp={goUp}
+          setRotate={setRotate}
+          showUnWatched={showUnWatched}
+          setShowUnWatched={setShowUnWatched}
+          setShowInformation={setShowInformation}
+          rotate={rotate}
+        />
+        <div
+          className={getClassNames("tree-outages__content", [
+            [showFull, "show-full"],
+          ])}
+        >
+          <ListSideBar />
+          <div className="outage-tree-wrapper">
+            <ControllableTabs
+              refreshHandler={() => {}}
+              deleteHandler={() => {}}
+              clickHandler={() => {}}
             />
+            <div className="tree-content">
+              <TreeFilter />
+              <OutageTreeChart
+                rotate={rotate}
+                goUp={goUp}
+                triggerGoUp={triggerGoUp}
+                triggerRotate={triggerRotate}
+              />
+            </div>
           </div>
         </div>
       </div>
-    </div>
+      {showInformation && (
+        <div className="information-modal">
+          {/* Information modal content goes here */}
+        </div>
+      )}
+    </>
   );
 };

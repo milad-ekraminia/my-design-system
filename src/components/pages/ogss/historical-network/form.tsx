@@ -10,6 +10,7 @@ export const HistoricalNetworkForm = () => {
       <Input placeholder="OMP Adı" />
       <DateInput onChange={() => {}} />
       <Input placeholder="Versiyon" />
+      <Input placeholder="GIS Numarası" />
       <Button>Ara</Button>
     </div>
   );

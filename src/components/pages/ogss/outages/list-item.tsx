@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button/button";
+import { dateFormater } from "@/helpers/format-data";
 import { getClassNames } from "@/helpers/get-class-names";
 import { setOutageDataForTab } from "@/store/app/outage-tabs-slice";
 import { useDispatch } from "react-redux";
@@ -44,7 +45,9 @@ export const ListItem = ({ data }: { data: any }) => {
         </div>
         <div className="content__item">
           <span className="content__item-title">K. Başlangıç</span>
-          <span className="content__item-value">{data?.startDateTime}</span>
+          <span className="content__item-value">
+            {dateFormater(data?.startDateTime)}
+          </span>
         </div>
       </div>
       <div className="actions">

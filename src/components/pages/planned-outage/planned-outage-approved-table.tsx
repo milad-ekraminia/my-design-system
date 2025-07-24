@@ -128,7 +128,6 @@ const PlannedOutageApprovedTable = () => {
   useEffect(() => {
     dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
   }, [selectedColumnKeys]);
-  
 
   const effectiveColumns = columnOrder
     .filter((accessorKey: any) => selectedColumnKeys.includes(accessorKey))
@@ -283,6 +282,7 @@ const PlannedOutageApprovedTable = () => {
               borderRadius: "12px",
               maxHeight: "420px",
               overflowY: "scroll",
+              minWidth: "330px",
             }}
             ref={contextMenuRef}
           >

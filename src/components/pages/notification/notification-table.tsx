@@ -277,6 +277,7 @@ const NotificationTable = () => {
               borderRadius: "12px",
               maxHeight: "420px",
               overflowY: "scroll",
+              minWidth: "330px",
             }}
             ref={contextMenuRef}
           >

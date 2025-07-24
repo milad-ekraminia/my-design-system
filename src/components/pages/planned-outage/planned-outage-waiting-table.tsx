@@ -130,7 +130,6 @@ const PlannedOutageWaitingTable = () => {
     dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
   }, [selectedColumnKeys]);
 
-
   const effectiveColumns = columnOrder
     .filter((accessorKey: any) => selectedColumnKeys.includes(accessorKey))
     .map((accessorKey: any) =>
@@ -284,6 +283,7 @@ const PlannedOutageWaitingTable = () => {
               borderRadius: "12px",
               maxHeight: "420px",
               overflowY: "scroll",
+              minWidth: "330px",
             }}
             ref={contextMenuRef}
           >

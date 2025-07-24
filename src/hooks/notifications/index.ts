@@ -7,7 +7,11 @@ import {
   fetchCancelNotificationCount,
   fetchOutagesAssignedNotificationCount,
 } from "@/services/notifications/cards";
-import { PostCreatePlannedOutage, PostCreateUnplannedOutage } from "@/services/notifications/createUnplannedOutage";
+import {
+  PostCreatePlannedOutage,
+  PostCreateUnplannedOutage,
+  PostUnplannedOutageFromExistingNotifications,
+} from "@/services/notifications/createUnplannedOutage";
 import { PostNotificationCancellation } from "@/services/notifications/notificationCancellation";
 import { fetchNotificationGrid } from "@/services/notifications/notificationGrid";
 import {
@@ -18,12 +22,7 @@ import { fetchStationIdFromCbsId } from "@/services/notifications/stationIdFromC
 import { fetchStationWithAddress } from "@/services/notifications/stationWithAddres";
 import { CardParams } from "@/types/services/cards";
 import { TableFilter } from "@/types/table-filter";
-import {
-  useMutation,
-  useQuery,
-  useQueryClient,
-  
-} from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export const useActiveNotificationCount = (params: CardParams) => {
   return useQuery({
@@ -98,21 +97,25 @@ export const useDeleteNotification = () => {
     },
   });
 };
+export const useUnplannedOutageFromExistingNotifications = () => {
+  return useMutation({
+    mutationFn: PostUnplannedOutageFromExistingNotifications,
+  });
+};
 export const useCreateUnplannedOutage = () => {
   return useMutation({
     mutationFn: PostCreateUnplannedOutage,
   });
 };
 export const useCreatePlannedOutage = () => {
-  console.log('esfsef')
+  console.log("esfsef");
   return useMutation({
     mutationFn: PostCreatePlannedOutage,
   });
 };
 
-
 export const useStationIdFromCbsId = ({ cbsIds }: { cbsIds: any }) => {
-  console.log("🚀 ~ useStationIdFromCbsId ~ cbsIds:", cbsIds)
+  console.log("🚀 ~ useStationIdFromCbsId ~ cbsIds:", cbsIds);
   return useQuery({
     queryKey: ["GetStationIdFromGisId", cbsIds],
     queryFn: () =>

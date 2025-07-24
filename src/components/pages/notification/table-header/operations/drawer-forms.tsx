@@ -8,6 +8,7 @@ import { drawerFormsSelectOptions } from "@/helpers/data/notification";
 import {
   useCreateUnplannedOutage,
   useStationIdFromCbsId,
+  useUnplannedOutageFromExistingNotifications,
 } from "@/hooks/notifications";
 import { useToast } from "@/providers/toast-provider";
 import { useEffect, useState } from "react";
@@ -116,6 +117,8 @@ export const DrawerForms = ({
     { id: 1, title: "CBS ID", active: false, value: "OMP" },
   ];
 
+  const createUnplannedOutageFromExistingNotifications =
+    useUnplannedOutageFromExistingNotifications();
   const createUnplannedOutage = useCreateUnplannedOutage();
   const queryClient = useQueryClient();
 
@@ -208,60 +211,114 @@ export const DrawerForms = ({
     ["OutagesAssignedNotificationCount"],
   ];
   const onSubmit = (values: DrawerFormValues) => {
-    const dataParams = {
+    const dataParams: any = {
       cbsId: values.cbsId,
       subjectType: values.complaint,
       priorityType: values.importance,
       description: values.description,
     };
-    createUnplannedOutage.mutate(
-      { dataParams },
-      {
-        onSuccess: (response) => {
-          const { responseStatusCode, responseMessage } = response || {};
+    // !TODO This condition was added because the same drawer is triggered on both the unplanned outages and the notifications page. Please make sure to review and refactor this part as well.
+    if (!selectedRows.length) {
+      createUnplannedOutage.mutate(
+        { dataParams },
+        {
+          onSuccess: (response) => {
+            const { responseStatusCode, responseMessage } = response || {};
 
-          // DURUM 1
-          if (responseStatusCode === 600) {
-            showToast(
-              responseMessage ||
-                `Seçtiğiniz şebeke unsurunda  numaralı kesinti devam etmektedir. Aynı şebeke unsuruna birden fazla plansız kesinti oluşturulamaz!`,
-              "error"
+            // DURUM 1
+            if (responseStatusCode === 600) {
+              showToast(
+                responseMessage ||
+                  `Seçtiğiniz şebeke unsurunda  numaralı kesinti devam etmektedir. Aynı şebeke unsuruna birden fazla plansız kesinti oluşturulamaz!`,
+                "error"
+              );
+              return;
+            }
+
+            // DURUM 2
+            if (responseStatusCode === 601) {
+              showToast(
+                responseMessage ||
+                  `Seçtiğiniz şebeke unsurunun üst hiyerarşisinde  numaralı kesinti devam etmektedir. Mevcutta kesinti bulunan bir şebeke unsurunda tekrar plansız bir kesinti oluşturulamaz!`,
+                "error"
+              );
+              return;
+            }
+
+            // DURUM 3
+            if (responseStatusCode === 602) {
+              showToast(
+                responseMessage ||
+                  `Seçtiğiniz şebeke unsurunun alt hiyerarşisinde  numaralı kesinti devam etmektedir. Devam edilmesi durumunda belirtilen kesintiler yeni oluşturulacak kesinti ile birleştirilecektir!`,
+                "error" // or "error", depending on your UI style
+              );
+              return;
+            }
+
+            // Default success
+            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+
+            keysToInvalidate.forEach((key) =>
+              queryClient.invalidateQueries({ queryKey: key })
             );
-            return;
-          }
+          },
+          onError: () => {
+            showToast("İşlem Başarısız", "error");
+          },
+        }
+      );
+    } else {
+      // For the notification page, connects the selected notification to an new outage
+      dataParams.notificationIds = selectedRows;
+      createUnplannedOutageFromExistingNotifications.mutate(
+        { dataParams },
+        {
+          onSuccess: (response) => {
+            const { responseStatusCode, responseMessage } = response || {};
 
-          // DURUM 2
-          if (responseStatusCode === 601) {
-            showToast(
-              responseMessage ||
-                `Seçtiğiniz şebeke unsurunun üst hiyerarşisinde  numaralı kesinti devam etmektedir. Mevcutta kesinti bulunan bir şebeke unsurunda tekrar plansız bir kesinti oluşturulamaz!`,
-              "error"
+            // DURUM 1
+            if (responseStatusCode === 600) {
+              showToast(
+                responseMessage ||
+                  `Seçtiğiniz şebeke unsurunda  numaralı kesinti devam etmektedir. Aynı şebeke unsuruna birden fazla plansız kesinti oluşturulamaz!`,
+                "error"
+              );
+              return;
+            }
+
+            // DURUM 2
+            if (responseStatusCode === 601) {
+              showToast(
+                responseMessage ||
+                  `Seçtiğiniz şebeke unsurunun üst hiyerarşisinde  numaralı kesinti devam etmektedir. Mevcutta kesinti bulunan bir şebeke unsurunda tekrar plansız bir kesinti oluşturulamaz!`,
+                "error"
+              );
+              return;
+            }
+
+            // DURUM 3
+            if (responseStatusCode === 602) {
+              showToast(
+                responseMessage ||
+                  `Seçtiğiniz şebeke unsurunun alt hiyerarşisinde  numaralı kesinti devam etmektedir. Devam edilmesi durumunda belirtilen kesintiler yeni oluşturulacak kesinti ile birleştirilecektir!`,
+                "error" // or "error", depending on your UI style
+              );
+              return;
+            }
+
+            // Default success
+            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+
+            keysToInvalidate.forEach((key) =>
+              queryClient.invalidateQueries({ queryKey: key })
             );
-            return;
-          }
-
-          // DURUM 3
-          if (responseStatusCode === 602) {
-            showToast(
-              responseMessage ||
-                `Seçtiğiniz şebeke unsurunun alt hiyerarşisinde  numaralı kesinti devam etmektedir. Devam edilmesi durumunda belirtilen kesintiler yeni oluşturulacak kesinti ile birleştirilecektir!`,
-              "error" // or "error", depending on your UI style
-            );
-            return;
-          }
-
-          // Default success
-          showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-
-          keysToInvalidate.forEach((key) =>
-            queryClient.invalidateQueries({ queryKey: key })
-          );
-        },
-        onError: () => {
-          showToast("İşlem Başarısız", "error");
-        },
-      }
-    );
+          },
+          onError: () => {
+            showToast("İşlem Başarısız", "error");
+          },
+        }
+      );
+    }
 
     reset({
       city: "",
@@ -286,7 +343,6 @@ export const DrawerForms = ({
     >
       <div className="notification-drawer-forms-cotainer">
         <Tabs tabs={tabs} activeTab={activeTab} onTabClick={setActiveTab} />
-
         <div
           className="notification-drawer-forms-cotainer__content"
           // onSubmit={onSubmit}

@@ -32,8 +32,8 @@ const UnplannedOutageCards = () => {
       key: "archiveOutageCount",
       title: "Arşivlenen Kesinti Sayısı",
       loader: response?.archiveOutageCount?.isLoading,
-      current: response?.archiveOutageCount?.data?.responseList?.[0].count,
-      previous: 0,
+      current: response?.archiveOutageCount?.data?.archievedOutage,
+      previous: response?.archiveOutageCount?.data?.previousArchievedOutage,
     },
   ];
 

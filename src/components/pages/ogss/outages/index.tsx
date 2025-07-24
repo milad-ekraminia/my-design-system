@@ -39,7 +39,6 @@ export const TreeOutagesWrapper = () => {
           <div className="outage-tree-wrapper">
             <ControllableTabs
               refreshHandler={() => {}}
-              deleteHandler={() => {}}
               clickHandler={() => {}}
             />
             <div className="tree-content">

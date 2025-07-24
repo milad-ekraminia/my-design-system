@@ -1,0 +1,102 @@
+import Tree, { Orientation } from "react-d3-tree";
+import { useEffect, useRef, useState } from "react";
+
+import { getDynamicPathClass, transformTreeData } from "@/helpers/tree-utils";
+import { createNotificationFromTree } from "@/services/tree/notificationFromTree";
+import { renderSimulationNode } from "@/components/ui/tree-chart/node";
+
+interface TreeChartProps {
+  treeData?: any;
+}
+const SimulationTree = ({ treeData }: TreeChartProps) => {
+  const [data, setData] = useState(treeData ?? []);
+  const [renderKey, setRenderKey] = useState(0);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [translate] = useState({ x: 696, y: 200 });
+  const [orientation, setOrientation] = useState<Orientation>("vertical");
+  const [initialDepth] = useState(100);
+  const [dataKey] = useState("false");
+  const nodeSize = { x: 260, y: 200 };
+  const foreignObjectProps = {
+    width: nodeSize.x,
+    height: nodeSize.y,
+    x: -90,
+    y: -52,
+  };
+  const [cutNotificationList, setCutNotificationList] = useState<any>([]);
+  const [giveNotificationList, setGiveNotificationList] = useState<any>([]);
+
+
+  const sendCutNotification = async (id: number) => {
+    console.log(id);
+    try {
+      await createNotificationFromTree({
+        id,
+        energyState: false,
+      });
+      setCutNotificationList((oldarray: any) => [...oldarray, id]);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const sendGiveNotification = async (id: number) => {
+    console.log(id);
+    try {
+      const res = await createNotificationFromTree({
+        id,
+        energyState: true,
+      });
+      console.log(res);
+      setGiveNotificationList((oldarray: any) => [...oldarray, id]);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    if (treeData) {
+      const transformed = transformTreeData(treeData);
+      setData(transformed);
+      setRenderKey((prev) => prev + 1);
+    } else {
+      setData([]);
+    }
+  }, [treeData]);
+
+  return (
+    <div className="tree" ref={containerRef}>
+
+      {data?.length > 0 ? (
+        <Tree
+          key={renderKey}
+          zoom={1}
+          zoomable={true}
+          data={data}
+          translate={translate}
+          nodeSize={nodeSize}
+          renderCustomNodeElement={(rd3tProps) =>
+            renderSimulationNode({
+              ...rd3tProps,
+              foreignObjectProps,
+              orientation,
+              sendCutNotification,
+              sendGiveNotification,
+              cutNotificationList,
+              giveNotificationList,
+            })
+          }
+          orientation={orientation}
+          pathFunc={"diagonal"}
+          pathClassFunc={getDynamicPathClass}
+          initialDepth={dataKey === "false" ? initialDepth : 0}
+          dataKey={dataKey}
+        />
+      ) : (
+        <div className="tree__message"> Veri bulunamadı.</div>
+      )}
+    </div>
+  );
+};
+
+export default SimulationTree;

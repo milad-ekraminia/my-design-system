@@ -1,6 +1,9 @@
 import "./index.scss";
-export const SimulationTreeWrapper = () => {
+import SimulationTree from "./simulation-tree";
+export const SimulationTreeWrapper = ({ data }: { data: any }) => {
   return (
-    <div className="simulation__tree__wrapper">Lütfen OMP Id giriniz.</div>
+    <div className="simulation__wrapper">
+      {data ? <SimulationTree treeData={data} /> : "Lütfen OMP Id giriniz."}
+    </div>
   );
 };

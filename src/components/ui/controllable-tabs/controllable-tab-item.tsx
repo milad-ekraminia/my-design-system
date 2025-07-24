@@ -1,19 +1,26 @@
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { RefreshSvg } from "@/assets/icons/refresh-svg";
 import { getClassNames } from "@/helpers/get-class-names";
+import { removeOutageTab } from "@/store/app/outage-tabs-slice";
+import { useDispatch } from "react-redux";
 
 export const ControllableTabItem = ({
   data,
   refreshHandler,
-  deleteHandler,
   clickHandler,
 }: {
   data: any;
   refreshHandler: any;
-  deleteHandler: any;
   clickHandler: any;
 }) => {
   const isActive = data?.isActive;
+  const dispatch = useDispatch();
+  const deleteHandler = () => {
+    if (data?.isActive) {
+      dispatch(removeOutageTab(data?.tabId));
+      console.log("🚀 ~ deleteHandler ~ data?.id:", data)
+    }
+  };
   return (
     <button
       type="button"
@@ -27,7 +34,7 @@ export const ControllableTabItem = ({
       }}
     >
       <span>
-        {data?.outageId} - {data?.ompName}
+        {data?.outageId} {data?.ompName ? `- ${data?.ompName}` : ""}
       </span>
       <button
         type="button"
@@ -42,9 +49,7 @@ export const ControllableTabItem = ({
       <button
         type="button"
         onClick={() => {
-          if (isActive) {
-            deleteHandler(data?.id);
-          }
+          deleteHandler();
         }}
       >
         <CloseSvg stroke={isActive ? "#344054" : undefined} />

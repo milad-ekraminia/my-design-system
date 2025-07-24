@@ -15,7 +15,7 @@ export const Simulation = () => {
   const onClickHandler = (params: string) => {
     setParam(params);
   };
-  const { data } = useSimulatiorTreeNodes(param);
+  const { data , isLoading } = useSimulatiorTreeNodes(param);
 
   return (
     <div className="simulation">
@@ -34,7 +34,7 @@ export const Simulation = () => {
           />
         ) : null}
       </div>
-      <SimulationTreeWrapper data={data} />
+      <SimulationTreeWrapper data={data} isLoading={isLoading} />
     </div>
   );
 };

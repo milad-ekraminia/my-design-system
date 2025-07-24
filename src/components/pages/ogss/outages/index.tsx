@@ -6,6 +6,7 @@ import { getClassNames } from "@/helpers/get-class-names";
 import { ControllableTabs } from "@/components/ui/controllable-tabs";
 import { TreeFilter } from "./tree-filter";
 import OutageTreeChart from "./outage-tree";
+import { useQueryClient } from "@tanstack/react-query";
 
 export const TreeOutagesWrapper = () => {
   const [showFull, setShowFull] = useState(false);
@@ -16,6 +17,12 @@ export const TreeOutagesWrapper = () => {
   const triggerGoUp = () => setGoUp(true);
   const triggerRotate = () => setRotate(true);
   console.log("🚀 ~ TreeOutagesWrapper ~ rotate:", rotate);
+  const queryClient = useQueryClient();
+  const handleRefetch = () => {
+    queryClient.invalidateQueries({
+      queryKey: ["outageTreeNodes"],
+    });
+  };
   return (
     <>
       <div className="tree-outages">
@@ -38,7 +45,7 @@ export const TreeOutagesWrapper = () => {
           <ListSideBar />
           <div className="outage-tree-wrapper">
             <ControllableTabs
-              refreshHandler={() => {}}
+              refreshHandler={handleRefetch}
               clickHandler={() => {}}
             />
             <div className="tree-content">

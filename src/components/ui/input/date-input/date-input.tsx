@@ -23,7 +23,8 @@ const DateInput = ({
   calendarPosition,
   error,
   hideSeconds = true,
-  minuteStep=5
+  minuteStep = 5,
+  disabled = false,
 }: {
   periodType?: string;
   dateFormat?: string;
@@ -44,6 +45,7 @@ const DateInput = ({
   calendarPosition?: string;
   error?: string;
   minuteStep?: number;
+  disabled?: boolean;
 }) => {
   const periodTypeDataValue = hasAllOption
     ? parseInt(periodType)
@@ -118,6 +120,7 @@ const DateInput = ({
                 placeholder={placeHolder}
                 onClick={openCalendar}
                 value={value}
+                disabled={disabled}
               />
               {disableDayPicker ? <ClockSvg /> : <CalendarSvg />}
             </div>

@@ -18,7 +18,7 @@ export const ControllableTabItem = ({
   const deleteHandler = () => {
     if (data?.isActive) {
       dispatch(removeOutageTab(data?.tabId));
-      console.log("🚀 ~ deleteHandler ~ data?.id:", data)
+      console.log("🚀 ~ deleteHandler ~ data?.id:", data);
     }
   };
   return (
@@ -29,7 +29,7 @@ export const ControllableTabItem = ({
       ])}
       onClick={() => {
         if (!isActive) {
-          clickHandler(data?.id);
+          clickHandler(data?.tabId);
         }
       }}
     >
@@ -40,7 +40,7 @@ export const ControllableTabItem = ({
         type="button"
         onClick={() => {
           if (isActive) {
-            refreshHandler(data?.id);
+            refreshHandler();
           }
         }}
       >

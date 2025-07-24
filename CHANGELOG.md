@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.14] - 2025-07-24
+
+- [446](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/446/) Operasyonlar menüsündeki tooltip kesilme sorunu düzeltildi.
+- [444](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/444/) Bildirimler - Plansız Kesinti oluştur endpointi güncellendi. /outage-from-existing-notifications
+- Arşivlenen Kesinti Sayısı kartındaki değerler düzeltildi.
+
 ## [1.0.13] - 2025-07-21
 
 - OGSS sayfalarına form elemanları eklendi.

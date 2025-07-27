@@ -7,12 +7,15 @@ import drawerReducer from "./drawer-slice";
 import filterReducer from "./filter-slice";
 import columnsReducer from "./columns-slice";
 import outageTabsReducer from "./outage-tabs-slice";
+import highlightedNodesReducer from "./highlighted-nodes-slice";
+
 
 const rootReducer = combineReducers({
   drawer: drawerReducer,
   tableFilters: filterReducer,
   columns: columnsReducer,
   outageTabs: outageTabsReducer,
+  highlightedNodes: highlightedNodesReducer,
 });
 
 const persistConfig = {

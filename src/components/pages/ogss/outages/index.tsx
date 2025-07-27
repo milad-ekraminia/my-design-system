@@ -6,23 +6,63 @@ import { getClassNames } from "@/helpers/get-class-names";
 import { ControllableTabs } from "@/components/ui/controllable-tabs";
 import { TreeFilter } from "./tree-filter";
 import OutageTreeChart from "./outage-tree";
-import { useQueryClient } from "@tanstack/react-query";
 import { InfoModal } from "./info-modal";
+import { useDispatch, useSelector } from "react-redux";
+import { useOutageTreeNodes } from "@/hooks/ogss/outage/use-outage-tree-nodes";
+import { setHighlightedNodes } from "@/store/app/highlighted-nodes-slice";
+import { getMatchingNodeNames } from "@/helpers/get-matching-node-names";
+import { getNodesByMonitoringSystem } from "@/helpers/get-nodes-by-monitoring-system";
 
 export const TreeOutagesWrapper = () => {
+  const dispatch = useDispatch();
   const [showFull, setShowFull] = useState(false);
   const [goUp, setGoUp] = useState(false);
   const [rotate, setRotate] = useState(false);
   const [showUnWatched, setShowUnWatched] = useState(false);
   const [showInformation, setShowInformation] = useState(false);
-  const triggerGoUp = () => setGoUp(true);
-  const triggerRotate = () => setRotate(true);
-  console.log("🚀 ~ TreeOutagesWrapper ~ rotate:", rotate);
-  const queryClient = useQueryClient();
+  const [searchValue, setSearchValue] = useState("");
+    const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
+
+  const tabs = useSelector((state: any) => state.outageTabs);
+  const activeTab: any = Object.values(tabs).find((tab: any) => tab.isActive);
+  const {
+    data: treeData,
+    isLoading,
+    refetch,
+  } = useOutageTreeNodes({
+    ompId: activeTab?.ompId,
+    outageId: activeTab?.outageId,
+    requestReason: activeTab?.requestReason,
+  });
   const handleRefetch = () => {
-    queryClient.invalidateQueries({
-      queryKey: ["outageTreeNodes"],
-    });
+    refetch();
+  };
+
+  const onSearch = () => {
+    if (treeData) {
+      const matchedNodes = getMatchingNodeNames(treeData, searchValue);
+      dispatch(
+        setHighlightedNodes({ type: "treeSearch", nodeNames: matchedNodes })
+      );
+    }
+  };
+  const toggleCheckbox = (system: string, isChecked: boolean) => {
+    const newChecked = isChecked
+      ? [...checkedSystems, system]
+      : checkedSystems.filter((s) => s !== system);
+
+    setCheckedSystems(newChecked);
+    handleMonitoringChange(system, isChecked);
+  };
+  const handleMonitoringChange = (system: string, checked: boolean) => {
+    if (treeData) {
+      const matched = checked
+        ? getNodesByMonitoringSystem(treeData, system)
+        : [];
+      dispatch(
+        setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
+      );
+    }
   };
   return (
     <>
@@ -47,12 +87,18 @@ export const TreeOutagesWrapper = () => {
           <div className="outage-tree-wrapper">
             <ControllableTabs refreshHandler={handleRefetch} />
             <div className="tree-content">
-              <TreeFilter />
+              <TreeFilter
+                searchValue={searchValue}
+                setSearchValue={setSearchValue}
+                onSearch={onSearch}
+                handleMonitoringChange={toggleCheckbox}
+                checkedSystems={checkedSystems}
+              />
               <OutageTreeChart
                 rotate={rotate}
                 goUp={goUp}
-                triggerGoUp={triggerGoUp}
-                triggerRotate={triggerRotate}
+                treeData={treeData}
+                isLoading={isLoading}
               />
             </div>
           </div>

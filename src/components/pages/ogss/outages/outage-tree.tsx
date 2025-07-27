@@ -4,25 +4,21 @@ import { useEffect, useRef, useState } from "react";
 import { getDynamicPathClass, transformTreeData } from "@/helpers/tree-utils";
 import { fetchTreeNodes } from "@/services/tree/treeNodes";
 import { Loader } from "@/components/ui/loader/loader";
-import { renderOutageNode } from "@/components/ui/tree-chart/node";
-import { useOutageTreeNodes } from "@/hooks/ogss/outage/use-outage-tree-nodes";
 import { useSelector } from "react-redux";
+import { renderOutageNode } from "./tree-node";
 
 interface OutageTreeChartProps {
   rotate?: boolean;
   goUp?: boolean;
-  triggerRotate?: any;
-  triggerGoUp?: any;
+  treeData?: any;
+  isLoading?: boolean;
 }
 const OutageTreeChart = ({
   rotate,
   goUp,
-  triggerRotate,
-  triggerGoUp,
+  isLoading,
+  treeData,
 }: OutageTreeChartProps) => {
-  const tabs = useSelector((state: any) => state.outageTabs);
-  const activeTab: any = Object.values(tabs).find((tab: any) => tab.isActive);
-
   const [data, setData] = useState<any>([]);
   const [renderKey, setRenderKey] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -35,18 +31,13 @@ const OutageTreeChart = ({
     x: -90,
     y: -60,
   };
+  const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
 
   const rotateHandler = () => {
     setOrientation(
       (prev) => (prev === "vertical" ? "horizontal" : "vertical") as Orientation
     );
   };
-
-  const { data: treeData, isLoading } = useOutageTreeNodes({
-    ompId: activeTab?.ompId,
-    outageId: activeTab?.outageId,
-    requestReason: activeTab?.requestReason,
-  });
 
   useEffect(() => {
     if (treeData) {
@@ -70,16 +61,11 @@ const OutageTreeChart = ({
     }
   };
   useEffect(() => {
-
-      getParentNode();
-
-  
+    getParentNode();
   }, [goUp]);
 
   useEffect(() => {
-
-      rotateHandler();
-
+    rotateHandler();
   }, [rotate]);
   return (
     <div className="tree" ref={containerRef}>
@@ -98,6 +84,7 @@ const OutageTreeChart = ({
               ...rd3tProps,
               foreignObjectProps,
               orientation,
+              highlightedNodes,
             })
           }
           orientation={orientation}

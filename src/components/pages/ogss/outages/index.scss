@@ -155,8 +155,21 @@
           align-items: flex-start;
           align-self: stretch;
           border-bottom: 1px solid var(--border-primary);
-          & > .main-input {
-            width: 330px;
+          .input-wrapper {
+            @include flex-center(flex-start, center);
+            gap: var(--spacing-xl);
+            .custom-button-secondary {
+              border: 1px solid var(--button-secondary-color-border);
+              @include text-style(
+                button-secondary-color-fg,
+                text-md,
+                600,
+                text-md
+              );
+            }
+            .main-input {
+              width: 330px;
+            }
           }
           .action-groups {
             width: fit-content;
@@ -180,6 +193,25 @@
         .tree {
           width: 100%;
           height: 100%;
+          .node-tree-search {
+            background-color: #ffeeba;
+          }
+
+          .node-monitoring {
+            background-color: #d1ecf1;
+          }
+
+          .node-notification {
+            background-color: #f8d7da;
+          }
+
+          .node-outage {
+            background-color: #f5c6cb;
+          }
+
+          .node-device {
+            background-color: #d4edda;
+          }
         }
       }
     }
@@ -223,7 +255,6 @@
     padding: var(--spacing-3xl) var(--spacing-3xl) var(--spacing-lg)
       var(--spacing-3xl);
     gap: var(--spacing-xl);
-    align-self: stretch;
     .icon {
       @include flex-center(center, center);
       width: 48px;
@@ -246,7 +277,6 @@
       width: 100%;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      height: 374px;
       & > .column {
         @include flex-center(flex-start, center);
         height: 100%;

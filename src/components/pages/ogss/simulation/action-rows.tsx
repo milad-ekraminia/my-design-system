@@ -14,6 +14,7 @@ export const ActionRows = ({
   showFull,
   goUp,
   rotate,
+  setShowInformation,
 }: {
   showFull: boolean;
   goUp: boolean;
@@ -23,6 +24,7 @@ export const ActionRows = ({
   setRotate: (value: boolean) => void;
   showUnWatched: boolean;
   setShowUnWatched: (value: boolean) => void;
+  setShowInformation: (value: boolean) => void;
 }) => {
   return (
     <div className="action-rows">
@@ -30,6 +32,7 @@ export const ActionRows = ({
         type="button"
         variant="secondary"
         leftIcon={<WardInfoSvg stroke="#344054" />}
+        onClick={() => setShowInformation(true)}
       >
         Bilgiler
       </Button>

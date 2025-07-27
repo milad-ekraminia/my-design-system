@@ -1,19 +1,18 @@
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { RefreshSvg } from "@/assets/icons/refresh-svg";
 import { getClassNames } from "@/helpers/get-class-names";
-import { removeOutageTab } from "@/store/app/outage-tabs-slice";
+import { removeOutageTab, setActiveTab } from "@/store/app/outage-tabs-slice";
 import { useDispatch } from "react-redux";
 
 export const ControllableTabItem = ({
   data,
   refreshHandler,
-  clickHandler,
 }: {
   data: any;
   refreshHandler: any;
-  clickHandler: any;
 }) => {
   const isActive = data?.isActive;
+  console.log("🚀 ~ isActive:", isActive, data);
   const dispatch = useDispatch();
   const deleteHandler = () => {
     if (data?.isActive) {
@@ -29,7 +28,7 @@ export const ControllableTabItem = ({
       ])}
       onClick={() => {
         if (!isActive) {
-          clickHandler(data?.tabId);
+          dispatch(setActiveTab(data?.tabId));
         }
       }}
     >

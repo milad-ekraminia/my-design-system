@@ -24,7 +24,7 @@ export const renderOutageNode = ({
     <foreignObject {...foreignObjectProps}>
       <button
         className={getClassNames("node", [
-          [nodeDatum?.feedingTypeString === "AG", "ag"],
+          [nodeDatum?.feedingTypeString == "AG", "ag"],
         ])}
       >
         <div className="node-item">

@@ -7,6 +7,7 @@ import { ControllableTabs } from "@/components/ui/controllable-tabs";
 import { TreeFilter } from "./tree-filter";
 import OutageTreeChart from "./outage-tree";
 import { useQueryClient } from "@tanstack/react-query";
+import { InfoModal } from "./info-modal";
 
 export const TreeOutagesWrapper = () => {
   const [showFull, setShowFull] = useState(false);
@@ -44,10 +45,7 @@ export const TreeOutagesWrapper = () => {
         >
           <ListSideBar />
           <div className="outage-tree-wrapper">
-            <ControllableTabs
-              refreshHandler={handleRefetch}
-              clickHandler={() => {}}
-            />
+            <ControllableTabs refreshHandler={handleRefetch} />
             <div className="tree-content">
               <TreeFilter />
               <OutageTreeChart
@@ -61,9 +59,7 @@ export const TreeOutagesWrapper = () => {
         </div>
       </div>
       {showInformation && (
-        <div className="information-modal">
-          {/* Information modal content goes here */}
-        </div>
+        <InfoModal setIsOpen={setShowInformation} isOpen={showInformation} />
       )}
     </>
   );

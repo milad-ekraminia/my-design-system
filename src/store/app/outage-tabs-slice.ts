@@ -40,13 +40,14 @@ const outageTabsSlice = createSlice({
       const tabId = action.payload;
 
       for (const key in state) {
-        state[key].isActive = key === tabId;
+        console.log("🚀 ~ setActiveTab ~ key:", key, key == tabId);
+        state[key].isActive = key == tabId;
       }
     },
 
     removeOutageTab(state, action: PayloadAction<string>) {
       const tabId = action.payload;
-      console.log("🚀 ~ removeOutageTab ~ remainingTabs:",tabId)
+      console.log("🚀 ~ removeOutageTab ~ remainingTabs:", tabId);
       const wasActive = state[tabId]?.isActive;
       delete state[tabId];
 
@@ -63,6 +64,20 @@ const outageTabsSlice = createSlice({
     clearAllOutageTabs() {
       return {};
     },
+    replaceAllTabsWith: (
+      state,
+      action: PayloadAction<{
+        tabId: string;
+        data: Omit<OutageItem, "isActive">;
+      }>
+    ) => {
+      return {
+        [action.payload.tabId]: {
+          ...action.payload.data,
+          isActive: true,
+        },
+      };
+    },
   },
 });
 
@@ -71,6 +86,7 @@ export const {
   removeOutageTab,
   clearAllOutageTabs,
   setActiveTab,
+  replaceAllTabsWith,
 } = outageTabsSlice.actions;
 
 export default outageTabsSlice.reducer;

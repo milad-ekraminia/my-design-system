@@ -47,7 +47,7 @@ export const ActionRows = ({
         leftIcon={<RotateSvg stroke="#344054" />}
         onClick={() => setRotate(!rotate)}
       >
-        Yatay Göster
+        {rotate ? "Yatay Göster" : "Dikey Göster"}
       </Button>
       <Button
         type="button"

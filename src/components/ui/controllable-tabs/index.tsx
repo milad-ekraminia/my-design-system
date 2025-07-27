@@ -3,13 +3,10 @@ import { ControllableTabItem } from "./controllable-tab-item";
 import "./controllable-tabs.scss";
 export const ControllableTabs = ({
   refreshHandler,
-  clickHandler,
 }: {
   refreshHandler: any;
-  clickHandler: any;
 }) => {
   const tabs = useSelector((state: any) => state.outageTabs);
-  console.log("🚀 ~ ControllableTabs ~ tabs:", tabs)
   const tabList = Object.entries(tabs).map(([tabId, data]) => ({
     tabId,
     ...(typeof data === "object" && data !== null ? data : {}),
@@ -22,7 +19,6 @@ export const ControllableTabs = ({
           <ControllableTabItem
             data={item}
             key={item?.id}
-            clickHandler={clickHandler}
             refreshHandler={refreshHandler}
           />
         );

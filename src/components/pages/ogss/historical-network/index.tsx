@@ -13,7 +13,6 @@ export const HistoricalNetwork = () => {
   const triggerGoUp = () => setGoUp(true);
   const triggerRotate = () => setRotate(true);
   const onClickHandler = (params: string) => {
-    console.log("🚀 ~ onClickHandler ~ params:", params);
     setParam(params);
   };
   const { data, isLoading } = useSimulatiorTreeNodes(param);

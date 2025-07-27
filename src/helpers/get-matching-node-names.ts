@@ -1,21 +1,24 @@
-export const getMatchingNodeNames = (nodes:any, targetNodeName:any) => {
-  let matched: string[] = [];
+export const searchNodeInTree = (
+  nodes: any[],
+  targetNodeName: string
+): string[] => {
+  let matchedNodes: string[] = [];
 
   for (const node of nodes) {
-    if (
-      String(node.nodeName) === String(targetNodeName) ||
-      String(node.ompStationName) === String(targetNodeName)
-    ) {
-      matched.push(node.nodeName); // or `ompStationName`, depending on what you're displaying
+    const nodeName = String(node.nodeName).toUpperCase();
+    const stationName = String(node.ompStationName).toUpperCase();
+    const target = String(targetNodeName).toUpperCase();
+
+    if (nodeName.includes(target) || stationName.includes(target)) {
+      matchedNodes.push(node.nodeName); // or node.id, depending on your use
     }
 
-    if (node.children?.length > 0) {
-      matched = [
-        ...matched,
-        ...getMatchingNodeNames(node.children, targetNodeName),
-      ];
+    if (node?.children?.length > 0) {
+      matchedNodes = matchedNodes.concat(
+        searchNodeInTree(node.children, target)
+      );
     }
   }
 
-  return matched;
+  return matchedNodes;
 };

@@ -9,8 +9,8 @@ import OutageTreeChart from "./outage-tree";
 import { InfoModal } from "./info-modal";
 import { useDispatch, useSelector } from "react-redux";
 import { useOutageTreeNodes } from "@/hooks/ogss/outage/use-outage-tree-nodes";
-import { setHighlightedNodes } from "@/store/app/highlighted-nodes-slice";
-import { getMatchingNodeNames } from "@/helpers/get-matching-node-names";
+import { clearHighlightedNodes, setHighlightedNodes } from "@/store/app/highlighted-nodes-slice";
+import {  searchNodeInTree } from "@/helpers/get-matching-node-names";
 import { getNodesByMonitoringSystem } from "@/helpers/get-nodes-by-monitoring-system";
 
 export const TreeOutagesWrapper = () => {
@@ -21,7 +21,7 @@ export const TreeOutagesWrapper = () => {
   const [showUnWatched, setShowUnWatched] = useState(false);
   const [showInformation, setShowInformation] = useState(false);
   const [searchValue, setSearchValue] = useState("");
-    const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
+  const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
 
   const tabs = useSelector((state: any) => state.outageTabs);
   const activeTab: any = Object.values(tabs).find((tab: any) => tab.isActive);
@@ -37,14 +37,25 @@ export const TreeOutagesWrapper = () => {
   const handleRefetch = () => {
     refetch();
   };
-
   const onSearch = () => {
-    if (treeData) {
-      const matchedNodes = getMatchingNodeNames(treeData, searchValue);
+    const upperCaseSearchValue = searchValue.toUpperCase();
+    const matchedNodeNames = searchNodeInTree(treeData, upperCaseSearchValue);
+
+    console.log("🚀 ~ onSearch ~ matchedNodeNames:", matchedNodeNames)
+    if (matchedNodeNames.length > 0) {
       dispatch(
-        setHighlightedNodes({ type: "treeSearch", nodeNames: matchedNodes })
+        setHighlightedNodes({
+          type: "treeSearch",
+          nodeNames: matchedNodeNames,
+        })
       );
+    } else {
+      // Optionally show "not found" UI
     }
+  };
+  const onClearSearch = () => {
+    setSearchValue("");
+    dispatch(clearHighlightedNodes("treeSearch"));
   };
   const toggleCheckbox = (system: string, isChecked: boolean) => {
     const newChecked = isChecked
@@ -93,6 +104,7 @@ export const TreeOutagesWrapper = () => {
                 onSearch={onSearch}
                 handleMonitoringChange={toggleCheckbox}
                 checkedSystems={checkedSystems}
+                onClearSearch={onClearSearch}
               />
               <OutageTreeChart
                 rotate={rotate}

@@ -10,12 +10,14 @@ export const TreeFilter = ({
   onSearch,
   handleMonitoringChange,
   checkedSystems,
+  onClearSearch,
 }: {
   searchValue: string;
   setSearchValue: (value: string) => void;
   onSearch: () => void;
   handleMonitoringChange: (value: string, checked: boolean) => void;
   checkedSystems: any;
+  onClearSearch: any;
 }) => {
   return (
     <div className="outage-tree-filter">
@@ -31,10 +33,10 @@ export const TreeFilter = ({
             <Button variant="secondary" onClick={onSearch}>
               Ara
             </Button>
-            <Button variant="secondary">
+            <Button variant="secondary" onClick={onClearSearch}>
               <ArrowLeftSvg />
             </Button>
-            <Button variant="secondary">
+            <Button variant="secondary" onClick={() => setSearchValue("")}>
               <TrashSvg />
             </Button>
           </>

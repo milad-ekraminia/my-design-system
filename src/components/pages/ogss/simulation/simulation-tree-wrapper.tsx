@@ -5,15 +5,36 @@ import { TreeFilter } from "./tree-filter";
 export const SimulationTreeWrapper = ({
   data,
   isLoading,
+  showUnWatched,
+  searchValue,
+  setSearchValue,
+  onSearch,
+  handleMonitoringChange,
+  checkedSystems,
+  onClearSearch,
 }: {
   data: any;
   isLoading: boolean;
+  showUnWatched?: any;
+  searchValue: string;
+  setSearchValue: (value: string) => void;
+  onSearch: () => void;
+  handleMonitoringChange: (value: string, checked: boolean) => void;
+  checkedSystems: any;
+  onClearSearch: any;
 }) => {
   return (
     <div className="simulation__wrapper">
       {data && !isLoading ? (
         <div className="simulation__wrapper-content">
-          <TreeFilter />
+          <TreeFilter
+            searchValue={searchValue}
+            setSearchValue={setSearchValue}
+            onSearch={onSearch}
+            handleMonitoringChange={handleMonitoringChange}
+            checkedSystems={checkedSystems}
+            onClearSearch={onClearSearch}
+          />
           <SimulationTree treeData={data} />
         </div>
       ) : isLoading ? (

@@ -5,7 +5,7 @@ import HistoricalTreeChart from "./historical-network-tree";
 export const HistoricalNetworkTreeWrapper = ({
   data,
   isLoading,
-showUnWatched,
+  showUnWatched,
   searchValue,
   setSearchValue,
   onSearch,

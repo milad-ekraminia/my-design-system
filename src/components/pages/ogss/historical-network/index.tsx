@@ -103,7 +103,13 @@ export const HistoricalNetwork = () => {
           onClose={() => setShowFull(false)}
           isOpen={showFull}
         >
-          <div className="simulation">
+          <div
+            className="simulation"
+            style={{
+              padding: "3rem 1rem",
+              height: "100%",
+            }}
+          >
             <div className="simulation__header">
               <HistoricalNetworkForm onClickHandler={onClickHandler} />
               {data ? (

@@ -1,28 +1,60 @@
+import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
+import { TrashSvg } from "@/assets/icons/trash-svg";
+import { Button } from "@/components/ui/button/button";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
 import { Input } from "@/components/ui/input/Input";
 
-export const TreeFilter = () => {
+export const TreeFilter = ({
+  searchValue,
+  setSearchValue,
+  onSearch,
+  handleMonitoringChange,
+  checkedSystems,
+  onClearSearch,
+}: {
+  searchValue: string;
+  setSearchValue: (value: string) => void;
+  onSearch: () => void;
+  handleMonitoringChange: (value: string, checked: boolean) => void;
+  checkedSystems: any;
+  onClearSearch: any;
+}) => {
   return (
     <div className="outage-tree-filter">
-      <Input placeholder="Ağaçta Ara" />
+      <div className="input-wrapper">
+        <Input
+          placeholder="Ağaçta Ara"
+          value={searchValue}
+          onChange={(e) => setSearchValue(e.target.value)}
+        />
+
+        {searchValue ? (
+          <>
+            <Button variant="secondary" onClick={onSearch}>
+              Ara
+            </Button>
+            <Button variant="secondary" onClick={onClearSearch}>
+              <ArrowLeftSvg />
+            </Button>
+            <Button variant="secondary" onClick={() => setSearchValue("")}>
+              <TrashSvg />
+            </Button>
+          </>
+        ) : null}
+      </div>{" "}
       <div className="action-groups">
         <span className="title">İzleme Sistemleri:</span>
-        <div className="action">
-          <Checkbox onChange={() => {}} checked={false} />
-          SCADA
-        </div>
-        <div className="action">
-          <Checkbox onChange={() => {}} checked={false} />
-          YGVT
-        </div>
-        <div className="action">
-          <Checkbox onChange={() => {}} checked={false} />
-          OSOS
-        </div>
-        <div className="action">
-          <Checkbox onChange={() => {}} checked={false} />
-          İzlenmeyenler
-        </div>
+        {["SCADA", "YGVT", "OSOS", "İzlenmeyenler"].map((system) => (
+          <div className="action" key={system}>
+            <Checkbox
+              onChange={(e: any) =>
+                handleMonitoringChange(system, e.target.checked)
+              }
+              checked={checkedSystems.includes(system)}
+            />
+            {system}
+          </div>
+        ))}
       </div>
     </div>
   );

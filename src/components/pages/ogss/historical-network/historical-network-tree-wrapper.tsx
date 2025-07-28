@@ -5,25 +5,41 @@ import HistoricalTreeChart from "./historical-network-tree";
 export const HistoricalNetworkTreeWrapper = ({
   data,
   isLoading,
-  triggerRotate,
-  triggerGoUp,
+showUnWatched,
+  searchValue,
+  setSearchValue,
+  onSearch,
+  handleMonitoringChange,
+  checkedSystems,
+  onClearSearch,
 }: {
   data: any;
   isLoading: boolean;
-  triggerRotate?: any;
-  triggerGoUp?: any;
+  showUnWatched?: any;
+  searchValue: string;
+  setSearchValue: (value: string) => void;
+  onSearch: () => void;
+  handleMonitoringChange: (value: string, checked: boolean) => void;
+  checkedSystems: any;
+  onClearSearch: any;
 }) => {
   return (
     <div className="historical-network__tree__wrapper">
       <div className="simulation__wrapper">
         {data && !isLoading ? (
           <div className="simulation__wrapper-content">
-            <TreeFilter />
+            <TreeFilter
+              searchValue={searchValue}
+              setSearchValue={setSearchValue}
+              onSearch={onSearch}
+              handleMonitoringChange={handleMonitoringChange}
+              checkedSystems={checkedSystems}
+              onClearSearch={onClearSearch}
+            />
             <HistoricalTreeChart
               treeData={data}
               isLoading={isLoading}
-              triggerGoUp={triggerGoUp}
-              triggerRotate={triggerRotate}
+              showUnWatched={showUnWatched}
             />
           </div>
         ) : isLoading ? (

@@ -4,21 +4,65 @@ import { HistoricalNetworkTreeWrapper } from "./historical-network-tree-wrapper"
 import { useState } from "react";
 import { ActionRows } from "../simulation/action-rows";
 import { InfoModal } from "../outages/info-modal";
+import { searchNodeInTree } from "@/helpers/get-matching-node-names";
+import {
+  clearHighlightedNodes,
+  setHighlightedNodes,
+} from "@/store/app/highlighted-nodes-slice";
+import { useDispatch } from "react-redux";
+import { getNodesByMonitoringSystem } from "@/helpers/get-nodes-by-monitoring-system";
+import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 
 export const HistoricalNetwork = () => {
+  const dispatch = useDispatch();
+
   const [param, setParam] = useState("");
   const [showFull, setShowFull] = useState(false);
   const [goUp, setGoUp] = useState(false);
   const [rotate, setRotate] = useState(false);
   const [showUnWatched, setShowUnWatched] = useState(false);
-    const [showInformation, setShowInformation] = useState(false);
+  const [showInformation, setShowInformation] = useState(false);
+  const [searchValue, setSearchValue] = useState("");
+  const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
 
-  const triggerGoUp = () => setGoUp(true);
-  const triggerRotate = () => setRotate(true);
   const onClickHandler = (params: string) => {
     setParam(params);
   };
   const { data, isLoading } = useSimulatiorTreeNodes(param);
+  const onSearch = () => {
+    const upperCaseSearchValue = searchValue.toUpperCase();
+    const matchedNodeNames = searchNodeInTree(data, upperCaseSearchValue);
+    if (matchedNodeNames.length > 0) {
+      dispatch(
+        setHighlightedNodes({
+          type: "treeSearch",
+          nodeNames: matchedNodeNames,
+        })
+      );
+    } else {
+      // Optionally show "not found" UI
+    }
+  };
+  const onClearSearch = () => {
+    setSearchValue("");
+    dispatch(clearHighlightedNodes("treeSearch"));
+  };
+  const toggleCheckbox = (system: string, isChecked: boolean) => {
+    const newChecked = isChecked
+      ? [...checkedSystems, system]
+      : checkedSystems.filter((s) => s !== system);
+
+    setCheckedSystems(newChecked);
+    handleMonitoringChange(system, isChecked);
+  };
+  const handleMonitoringChange = (system: string, checked: boolean) => {
+    if (data) {
+      const matched = checked ? getNodesByMonitoringSystem(data, system) : [];
+      dispatch(
+        setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
+      );
+    }
+  };
   return (
     <>
       <div className="simulation">
@@ -41,12 +85,54 @@ export const HistoricalNetwork = () => {
         <HistoricalNetworkTreeWrapper
           data={data}
           isLoading={isLoading}
-          triggerGoUp={triggerGoUp}
-          triggerRotate={triggerRotate}
+          showUnWatched={showUnWatched}
+          searchValue={searchValue}
+          setSearchValue={setSearchValue}
+          onSearch={onSearch}
+          handleMonitoringChange={toggleCheckbox}
+          checkedSystems={checkedSystems}
+          onClearSearch={onClearSearch}
         />
       </div>
       {showInformation && (
         <InfoModal setIsOpen={setShowInformation} isOpen={showInformation} />
+      )}
+      {showFull && (
+        <Modal
+          modalSize="full"
+          onClose={() => setShowFull(false)}
+          isOpen={showFull}
+        >
+          <div className="simulation">
+            <div className="simulation__header">
+              <HistoricalNetworkForm onClickHandler={onClickHandler} />
+              {data ? (
+                <ActionRows
+                  showFull={showFull}
+                  setShhowFull={setShowFull}
+                  setGoUp={setGoUp}
+                  goUp={goUp}
+                  setRotate={setRotate}
+                  showUnWatched={showUnWatched}
+                  setShowUnWatched={setShowUnWatched}
+                  rotate={rotate}
+                  setShowInformation={setShowInformation}
+                />
+              ) : null}
+            </div>
+            <HistoricalNetworkTreeWrapper
+              data={data}
+              isLoading={isLoading}
+              showUnWatched={showUnWatched}
+              searchValue={searchValue}
+              setSearchValue={setSearchValue}
+              onSearch={onSearch}
+              handleMonitoringChange={toggleCheckbox}
+              checkedSystems={checkedSystems}
+              onClearSearch={onClearSearch}
+            />
+          </div>
+        </Modal>
       )}
     </>
   );

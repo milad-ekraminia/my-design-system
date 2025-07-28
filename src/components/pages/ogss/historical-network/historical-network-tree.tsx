@@ -4,25 +4,27 @@ import { useEffect, useRef, useState } from "react";
 import { getDynamicPathClass, transformTreeData } from "@/helpers/tree-utils";
 import { fetchTreeNodes } from "@/services/tree/treeNodes";
 import { Loader } from "@/components/ui/loader/loader";
-import { renderOutageNode } from "@/components/ui/tree-chart/node";
-
+import { useSelector } from "react-redux";
+import { renderOutageNode } from "./historical-tree-nodes";
 
 interface HistoricalTreeChartProps {
   rotate?: boolean;
   goUp?: boolean;
-  triggerRotate?: any;
-  triggerGoUp?: any;
   treeData: any;
   isLoading: any;
+  showUnWatched?: any;
 }
 const HistoricalTreeChart = ({
   rotate,
   goUp,
-  triggerRotate,
-  triggerGoUp,
   treeData,
   isLoading,
+  showUnWatched,
 }: HistoricalTreeChartProps) => {
+    const highlightedNodes = useSelector(
+      (state: any) => state.highlightedNodes
+    );
+
   const [data, setData] = useState<any>([]);
   const [renderKey, setRenderKey] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -70,6 +72,26 @@ const HistoricalTreeChart = ({
   useEffect(() => {
     rotateHandler();
   }, [rotate]);
+  const filterUntrackedItems = (data: any) => {
+    return data
+      .map((item: any) => {
+        const newItem = { ...item };
+        if (newItem.children && newItem.children.length > 0) {
+          newItem.children = filterUntrackedItems(newItem.children);
+        }
+        const hasMonitoringData =
+          newItem.monitoringSystemInfoList.monitoringSystemInfoDetails.length >
+          0;
+        if (
+          hasMonitoringData ||
+          (newItem.children && newItem.children.length > 0)
+        ) {
+          return newItem;
+        }
+        return null;
+      })
+      .filter((item: any) => item !== null);
+  };
   return (
     <div className="tree" ref={containerRef}>
       {isLoading ? (
@@ -79,7 +101,7 @@ const HistoricalTreeChart = ({
           key={renderKey}
           zoom={1}
           zoomable={true}
-          data={data as any}
+          data={showUnWatched ? filterUntrackedItems(data) : data}
           translate={translate}
           nodeSize={nodeSize}
           renderCustomNodeElement={(rd3tProps) =>
@@ -87,6 +109,7 @@ const HistoricalTreeChart = ({
               ...rd3tProps,
               foreignObjectProps,
               orientation,
+              highlightedNodes,
             })
           }
           orientation={orientation}

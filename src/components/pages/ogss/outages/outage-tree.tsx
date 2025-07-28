@@ -18,7 +18,8 @@ const OutageTreeChart = ({
   rotate,
   goUp,
   isLoading,
-  treeData,showUnWatched
+  treeData,
+  showUnWatched,
 }: OutageTreeChartProps) => {
   const [data, setData] = useState<any>([]);
   const [renderKey, setRenderKey] = useState(0);
@@ -68,15 +69,16 @@ const OutageTreeChart = ({
   useEffect(() => {
     rotateHandler();
   }, [rotate]);
-   const filterUntrackedItems = (data:any) => {
+  const filterUntrackedItems = (data: any) => {
     return data
-      .map((item:any) => {
+      .map((item: any) => {
         const newItem = { ...item };
         if (newItem.children && newItem.children.length > 0) {
           newItem.children = filterUntrackedItems(newItem.children);
         }
         const hasMonitoringData =
-          newItem.monitoringSystemInfoList.monitoringSystemInfoDetails.length > 0;
+          newItem.monitoringSystemInfoList.monitoringSystemInfoDetails.length >
+          0;
         if (
           hasMonitoringData ||
           (newItem.children && newItem.children.length > 0)
@@ -85,7 +87,7 @@ const OutageTreeChart = ({
         }
         return null;
       })
-      .filter((item:any) => item !== null);
+      .filter((item: any) => item !== null);
   };
   return (
     <div className="tree" ref={containerRef}>

@@ -9,9 +9,13 @@ import OutageTreeChart from "./outage-tree";
 import { InfoModal } from "./info-modal";
 import { useDispatch, useSelector } from "react-redux";
 import { useOutageTreeNodes } from "@/hooks/ogss/outage/use-outage-tree-nodes";
-import { clearHighlightedNodes, setHighlightedNodes } from "@/store/app/highlighted-nodes-slice";
-import {  searchNodeInTree } from "@/helpers/get-matching-node-names";
+import {
+  clearHighlightedNodes,
+  setHighlightedNodes,
+} from "@/store/app/highlighted-nodes-slice";
+import { searchNodeInTree } from "@/helpers/get-matching-node-names";
 import { getNodesByMonitoringSystem } from "@/helpers/get-nodes-by-monitoring-system";
+import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 
 export const TreeOutagesWrapper = () => {
   const dispatch = useDispatch();
@@ -87,11 +91,7 @@ export const TreeOutagesWrapper = () => {
           setShowInformation={setShowInformation}
           rotate={rotate}
         />
-        <div
-          className={getClassNames("tree-outages__content", [
-            [showFull, "show-full"],
-          ])}
-        >
+        <div className={"tree-outages__content"}>
           <ListSideBar />
           <div className="outage-tree-wrapper">
             <ControllableTabs refreshHandler={handleRefetch} />
@@ -117,6 +117,59 @@ export const TreeOutagesWrapper = () => {
       </div>
       {showInformation && (
         <InfoModal setIsOpen={setShowInformation} isOpen={showInformation} />
+      )}
+      {showFull && (
+        <Modal
+          modalSize="full"
+          onClose={() => setShowFull(false)}
+          isOpen={showFull}
+        >
+          <div
+            className="tree-outages"
+            style={{
+              padding: "3rem 1rem",
+            }}
+          >
+            <ActionRows
+              showFull={showFull}
+              setShhowFull={setShowFull}
+              setGoUp={setGoUp}
+              goUp={goUp}
+              setRotate={setRotate}
+              showUnWatched={showUnWatched}
+              setShowUnWatched={setShowUnWatched}
+              setShowInformation={setShowInformation}
+              rotate={rotate}
+            />
+            <div
+              className={getClassNames("tree-outages__content", [
+                [true, "show-full"],
+              ])}
+            >
+              <ListSideBar />
+              <div className="outage-tree-wrapper">
+                <ControllableTabs refreshHandler={handleRefetch} />
+                <div className="tree-content">
+                  <TreeFilter
+                    searchValue={searchValue}
+                    setSearchValue={setSearchValue}
+                    onSearch={onSearch}
+                    handleMonitoringChange={toggleCheckbox}
+                    checkedSystems={checkedSystems}
+                    onClearSearch={onClearSearch}
+                  />
+                  <OutageTreeChart
+                    rotate={rotate}
+                    goUp={goUp}
+                    treeData={treeData}
+                    isLoading={isLoading}
+                    showUnWatched={showUnWatched}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </Modal>
       )}
     </>
   );

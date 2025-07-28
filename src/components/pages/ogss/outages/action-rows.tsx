@@ -66,7 +66,7 @@ export const ActionRows = ({
         leftIcon={<EyeSvg />}
         onClick={() => setShowUnWatched(!showUnWatched)}
       >
-        İzlenmeyenleri Göster
+        {showUnWatched ? "İzlenmeyenleri Gizle" : "İzlenmeyenleri Göster"}
       </Button>
     </div>
   );

@@ -24,6 +24,22 @@
 
     background-color: var(--base-white);
     color: var(--text-secondary-700);
+       .input-wrapper {
+            @include flex-center(flex-start, center);
+            gap: var(--spacing-xl);
+            .custom-button-secondary {
+              border: 1px solid var(--button-secondary-color-border);
+              @include text-style(
+                button-secondary-color-fg,
+                text-md,
+                600,
+                text-md
+              );
+            }
+            .main-input {
+              width: 330px;
+            }
+          }
     &-content {
       @include flex-center(flex-start, center);
       flex-direction: column;

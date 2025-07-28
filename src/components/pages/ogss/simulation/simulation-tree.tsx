@@ -3,12 +3,28 @@ import { useEffect, useRef, useState } from "react";
 
 import { getDynamicPathClass, transformTreeData } from "@/helpers/tree-utils";
 import { createNotificationFromTree } from "@/services/tree/notificationFromTree";
-import { renderSimulationNode } from "@/components/ui/tree-chart/node";
+import { fetchTreeNodes } from "@/services/tree/treeNodes";
+import { renderSimulationNode } from "./simulation-tree-node";
+import { useSelector } from "react-redux";
 
 interface TreeChartProps {
+  rotate?: boolean;
+  goUp?: boolean;
   treeData?: any;
+  isLoading?: boolean;
+  showUnWatched?: any;
 }
-const SimulationTree = ({ treeData }: TreeChartProps) => {
+const SimulationTree = ({
+  rotate,
+  goUp,
+  isLoading,
+  treeData,
+  showUnWatched,
+}: TreeChartProps) => {
+    const highlightedNodes = useSelector(
+      (state: any) => state.highlightedNodes
+    );
+
   const [data, setData] = useState(treeData ?? []);
   const [renderKey, setRenderKey] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -25,7 +41,6 @@ const SimulationTree = ({ treeData }: TreeChartProps) => {
   };
   const [cutNotificationList, setCutNotificationList] = useState<any>([]);
   const [giveNotificationList, setGiveNotificationList] = useState<any>([]);
-
 
   const sendCutNotification = async (id: number) => {
     console.log(id);
@@ -63,16 +78,60 @@ const SimulationTree = ({ treeData }: TreeChartProps) => {
       setData([]);
     }
   }, [treeData]);
+  const getParentNode = async () => {
+    const parentId = data[0].parentId;
+    try {
+      const res = await fetchTreeNodes({
+        ompId: Number(parentId),
+        requestReason: 0,
+      });
 
+      const transformedData = transformTreeData(res);
+      setData(transformedData);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  const rotateHandler = () => {
+    setOrientation(
+      (prev) => (prev === "vertical" ? "horizontal" : "vertical") as Orientation
+    );
+  };
+  useEffect(() => {
+    getParentNode();
+  }, [goUp]);
+
+  useEffect(() => {
+    rotateHandler();
+  }, [rotate]);
+  const filterUntrackedItems = (data: any) => {
+    return data
+      .map((item: any) => {
+        const newItem = { ...item };
+        if (newItem.children && newItem.children.length > 0) {
+          newItem.children = filterUntrackedItems(newItem.children);
+        }
+        const hasMonitoringData =
+          newItem.monitoringSystemInfoList.monitoringSystemInfoDetails.length >
+          0;
+        if (
+          hasMonitoringData ||
+          (newItem.children && newItem.children.length > 0)
+        ) {
+          return newItem;
+        }
+        return null;
+      })
+      .filter((item: any) => item !== null);
+  };
   return (
     <div className="tree" ref={containerRef}>
-
       {data?.length > 0 ? (
         <Tree
           key={renderKey}
           zoom={1}
           zoomable={true}
-          data={data}
+          data={showUnWatched ? filterUntrackedItems(data) : data}
           translate={translate}
           nodeSize={nodeSize}
           renderCustomNodeElement={(rd3tProps) =>
@@ -84,6 +143,7 @@ const SimulationTree = ({ treeData }: TreeChartProps) => {
               sendGiveNotification,
               cutNotificationList,
               giveNotificationList,
+              highlightedNodes,
             })
           }
           orientation={orientation}

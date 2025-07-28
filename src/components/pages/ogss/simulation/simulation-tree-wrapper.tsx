@@ -35,7 +35,7 @@ export const SimulationTreeWrapper = ({
             checkedSystems={checkedSystems}
             onClearSearch={onClearSearch}
           />
-          <SimulationTree treeData={data} />
+          <SimulationTree treeData={data} showUnWatched={showUnWatched} />
         </div>
       ) : isLoading ? (
         <Loader />

@@ -32,6 +32,7 @@ export const Simulation = () => {
   const onSearch = () => {
     const upperCaseSearchValue = searchValue.toUpperCase();
     const matchedNodeNames = searchNodeInTree(data, upperCaseSearchValue);
+    console.log("🚀 ~ onSearch ~ matchedNodeNames:", matchedNodeNames)
     if (matchedNodeNames.length > 0) {
       dispatch(
         setHighlightedNodes({
@@ -110,33 +111,7 @@ export const Simulation = () => {
               height: "100%",
             }}
           >
-            <div className="simulation__header">
-              <SimulationForm onClickHandler={onClickHandler} />
-              {data ? (
-                <ActionRows
-                  showFull={showFull}
-                  setShhowFull={setShowFull}
-                  setGoUp={setGoUp}
-                  goUp={goUp}
-                  setRotate={setRotate}
-                  showUnWatched={showUnWatched}
-                  setShowUnWatched={setShowUnWatched}
-                  rotate={rotate}
-                  setShowInformation={setShowInformation}
-                />
-              ) : null}
-            </div>
-            <SimulationTreeWrapper
-              data={data}
-              isLoading={isLoading}
-              showUnWatched={showUnWatched}
-              searchValue={searchValue}
-              setSearchValue={setSearchValue}
-              onSearch={onSearch}
-              handleMonitoringChange={toggleCheckbox}
-              checkedSystems={checkedSystems}
-              onClearSearch={onClearSearch}
-            />
+           
           </div>
         </Modal>
       )}

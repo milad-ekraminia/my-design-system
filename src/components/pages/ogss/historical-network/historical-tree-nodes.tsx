@@ -1,9 +1,7 @@
 import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
-import { ZapSvg } from "@/assets/icons/zap-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import {
-  energyColors,
-  PowerIconCreator,
+
   stationTypeColors,
 } from "@/helpers/tree-utils";
 import { Orientation } from "react-d3-tree";
@@ -76,12 +74,22 @@ export const renderOutageNode = ({
             <span
               className="node-icon"
               style={{
-                background: PowerIconCreator(energyColors(nodeDatum)),
+                background: "#F2F4F7",
+                color: "#344054",
+                fontSize: "16px",
+                fontWeight: "500",
+                textAlign: "center",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "20px",
+                height: "20px",
+                padding: "4px",
               }}
             >
-              <ZapSvg fill="white" stroke="white" />
+              v
             </span>
-            <h3 className="node-secondary-title">{energyColors(nodeDatum)}</h3>
+            <h3 className="node-secondary-title">{nodeDatum?.version}</h3>
           </div>
           <div className="node-item-monitoring">
             {nodeDatum.monitoringSystemInfoList?.monitoringSystemInfoDetails.map(

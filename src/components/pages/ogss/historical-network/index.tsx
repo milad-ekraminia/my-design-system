@@ -10,7 +10,7 @@ import {
   setHighlightedNodes,
 } from "@/store/app/highlighted-nodes-slice";
 import { useDispatch } from "react-redux";
-import { getNodesByMonitoringSystem } from "@/helpers/get-nodes-by-monitoring-system";
+import { getNodesByMonitoringSystems } from "@/helpers/get-nodes-by-monitoring-system";
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 import type { HighlightType } from "@/store/app/highlighted-nodes-slice";
 
@@ -25,6 +25,7 @@ export const HistoricalNetwork = () => {
   const [showInformation, setShowInformation] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
+  type MonitoringSystem = "OSOS" | "SCADA" | "YGVT";
 
   const onClickHandler = (params: string) => {
     setParam(params);
@@ -54,14 +55,31 @@ export const HistoricalNetwork = () => {
       : checkedSystems.filter((s) => s !== system);
 
     setCheckedSystems(newChecked);
-    handleMonitoringChange(system, isChecked);
-  };
-  const handleMonitoringChange = (system: string, checked: boolean) => {
-    if (data) {
-      const matched = checked ? getNodesByMonitoringSystem(data, system) : [];
-      dispatch(
-        setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
+
+    if (system === "İzlenmeyenler") {
+      if (data) {
+        const matched = isChecked
+          ? getNodesByMonitoringSystems(data, [], true)
+          : [];
+        dispatch(
+          setHighlightedNodes({ type: "unMarkedDevice", nodeNames: matched })
+        );
+      }
+    } else {
+      const validSystems = newChecked.filter((s): s is MonitoringSystem =>
+        ["OSOS", "SCADA", "YGVT"].includes(s)
       );
+
+      if (data && validSystems.length > 0) {
+        const matched = getNodesByMonitoringSystems(data, validSystems, false);
+        dispatch(
+          setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
+        );
+      } else {
+        dispatch(
+          setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] })
+        );
+      }
     }
   };
   useEffect(() => {
@@ -80,7 +98,7 @@ export const HistoricalNetwork = () => {
   }, []);
   return (
     <>
-      <div className="simulation">
+      <div className="simulation history">
         <div className="simulation__header">
           <HistoricalNetworkForm onClickHandler={onClickHandler} />
           {data ? (

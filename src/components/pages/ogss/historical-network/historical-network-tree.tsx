@@ -30,6 +30,8 @@ const HistoricalTreeChart = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate] = useState({ x: 696, y: 200 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
+    const [isParentLoading, setIsParentLoading] = useState(false);
+
   const nodeSize = { x: 260, y: 200 };
   const foreignObjectProps = {
     width: nodeSize.x,
@@ -44,15 +46,20 @@ const HistoricalTreeChart = ({
     );
   };
 
-  useEffect(() => {
-    if (treeData) {
-      setData(treeData);
-      setRenderKey((prev) => prev + 1);
-    }
-  }, [treeData]);
+ useEffect(() => {
+   if (treeData) {
+     const transformed = transformTreeData(treeData);
+     setData(transformed);
+     setRenderKey((prev) => prev + 1);
+   } else {
+     setData([]);
+   }
+ }, [treeData]);
 
   const getParentNode = async () => {
     const parentId = data[0].parentId;
+        setIsParentLoading(true);
+
     try {
       const res = await fetchTreeNodes({
         ompId: Number(parentId),
@@ -63,6 +70,8 @@ const HistoricalTreeChart = ({
       setData(transformedData);
     } catch (error) {
       console.error(error);
+    } finally {
+      setIsParentLoading(false);
     }
   };
   useEffect(() => {
@@ -94,7 +103,7 @@ const HistoricalTreeChart = ({
   };
   return (
     <div className="tree" ref={containerRef}>
-      {isLoading ? (
+      {isLoading || isParentLoading ? (
         <Loader />
       ) : data.length > 0 ? (
         <Tree

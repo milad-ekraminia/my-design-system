@@ -7,7 +7,7 @@ import {
   clearHighlightedNodes,
   setHighlightedNodes,
 } from "@/store/app/highlighted-nodes-slice";
-import { getNodesByMonitoringSystem } from "@/helpers/get-nodes-by-monitoring-system";
+import { getNodesByMonitoringSystems } from "@/helpers/get-nodes-by-monitoring-system";
 import { searchNodeInTree } from "@/helpers/get-matching-node-names";
 import { useDispatch } from "react-redux";
 import { InfoModal } from "../outages/info-modal";
@@ -25,6 +25,7 @@ export const Simulation = () => {
   const [showInformation, setShowInformation] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
+  type MonitoringSystem = "OSOS" | "SCADA" | "YGVT";
 
   const onClickHandler = (params: string) => {
     setParam(params);
@@ -33,7 +34,6 @@ export const Simulation = () => {
   const onSearch = () => {
     const upperCaseSearchValue = searchValue.toUpperCase();
     const matchedNodeNames = searchNodeInTree(data, upperCaseSearchValue);
-    console.log("🚀 ~ onSearch ~ matchedNodeNames:", matchedNodeNames)
     if (matchedNodeNames.length > 0) {
       dispatch(
         setHighlightedNodes({
@@ -55,14 +55,31 @@ export const Simulation = () => {
       : checkedSystems.filter((s) => s !== system);
 
     setCheckedSystems(newChecked);
-    handleMonitoringChange(system, isChecked);
-  };
-  const handleMonitoringChange = (system: string, checked: boolean) => {
-    if (data) {
-      const matched = checked ? getNodesByMonitoringSystem(data, system) : [];
-      dispatch(
-        setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
+
+    if (system === "İzlenmeyenler") {
+      if (data) {
+        const matched = isChecked
+          ? getNodesByMonitoringSystems(data, [], true)
+          : [];
+        dispatch(
+          setHighlightedNodes({ type: "unMarkedDevice", nodeNames: matched })
+        );
+      }
+    } else {
+      const validSystems = newChecked.filter((s): s is MonitoringSystem =>
+        ["OSOS", "SCADA", "YGVT"].includes(s)
       );
+
+      if (data && validSystems.length > 0) {
+        const matched = getNodesByMonitoringSystems(data, validSystems, false);
+        dispatch(
+          setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
+        );
+      } else {
+        dispatch(
+          setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] })
+        );
+      }
     }
   };
     useEffect(() => {

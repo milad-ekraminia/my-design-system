@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button/button";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import Tabs from "@/components/ui/tabs/tabs";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ListItem } from "./list-item";
 import Pagination from "@/components/ui/Table/pagination/Pagination";
 import { useOutageByFilter } from "@/hooks/ogss/outage/use-outage-by-filter";
@@ -44,6 +44,8 @@ export const ListSideBar = () => {
   const [endDate, setEndDate] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
+  const [hasSearched, setHasSearched] = useState(false);
+
   const handleSelectChange = (value: string) => {
     const numericValue = Number(value);
     setChosenValue(numericValue);
@@ -93,6 +95,7 @@ export const ListSideBar = () => {
       });
       sorting = "Id";
     }
+  setHasSearched(true);
 
     applyFilter.mutate({
       appliedFilters: filters,
@@ -105,7 +108,11 @@ export const ListSideBar = () => {
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };
-
+useEffect(() => {
+  if (hasSearched) {
+    handleSearch();
+  }
+}, [page, pageSize]);
   return (
     <div className="list-sidebar">
       <div className="tab-container">

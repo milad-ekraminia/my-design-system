@@ -6,6 +6,7 @@ import { createNotificationFromTree } from "@/services/tree/notificationFromTree
 import { fetchTreeNodes } from "@/services/tree/treeNodes";
 import { renderSimulationNode } from "./simulation-tree-node";
 import { useSelector } from "react-redux";
+import { Loader } from "@/components/ui/loader/loader";
 
 interface TreeChartProps {
   rotate?: boolean;
@@ -41,6 +42,7 @@ const SimulationTree = ({
   };
   const [cutNotificationList, setCutNotificationList] = useState<any>([]);
   const [giveNotificationList, setGiveNotificationList] = useState<any>([]);
+  const [isParentLoading, setIsParentLoading] = useState(false);
 
   const sendCutNotification = async (id: number) => {
     console.log(id);
@@ -80,6 +82,8 @@ const SimulationTree = ({
   }, [treeData]);
   const getParentNode = async () => {
     const parentId = data[0].parentId;
+        setIsParentLoading(true);
+
     try {
       const res = await fetchTreeNodes({
         ompId: Number(parentId),
@@ -90,6 +94,8 @@ const SimulationTree = ({
       setData(transformedData);
     } catch (error) {
       console.error(error);
+    } finally {
+      setIsParentLoading(false);
     }
   };
   const rotateHandler = () => {
@@ -126,7 +132,9 @@ const SimulationTree = ({
   };
   return (
     <div className="tree" ref={containerRef}>
-      {data?.length > 0 ? (
+      {isLoading || isParentLoading ? (
+              <Loader />
+            ) :data?.length > 0 ? (
         <Tree
           key={renderKey}
           zoom={1}

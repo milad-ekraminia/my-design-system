@@ -1,4 +1,4 @@
-import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
+import { CornerUpLeftSvg } from "@/assets/icons/corner-up-left-svg";
 import { TrashSvg } from "@/assets/icons/trash-svg";
 import { Button } from "@/components/ui/button/button";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
@@ -33,10 +33,10 @@ export const TreeFilter = ({
             <Button variant="secondary" onClick={onSearch}>
               Ara
             </Button>
-            <Button variant="secondary" onClick={onClearSearch}>
-              <ArrowLeftSvg />
-            </Button>
             <Button variant="secondary" onClick={() => setSearchValue("")}>
+              <CornerUpLeftSvg />
+            </Button>
+            <Button variant="secondary" onClick={onClearSearch}>
               <TrashSvg />
             </Button>
           </>

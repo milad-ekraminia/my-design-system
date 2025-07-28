@@ -16,14 +16,21 @@ export const getNodesByMonitoringSystems = (
         (d: any) => d.monitoringSystemName || d.monitoringSystemPrefix
       );
 
-      const hasMatch = systems.some((system) => systemNames.includes(system));
-      const isNodeUntracked = systemNames.every(
-        (name:any) => !["OSOS", "SCADA", "YGVT"].includes(name)
+      const hasAllSelectedSystems = systems.every((system) =>
+        systemNames.includes(system)
       );
 
-      // Include node if it matches tracked OR untracked logic
-      if ((isUntracked && isNodeUntracked) || (!isUntracked && hasMatch)) {
-        result.push(node.name); // or node.nodeName if that's the actual ID
+      const isNodeUntracked = !systemNames.some((name: any) =>
+        ["OSOS", "SCADA", "YGVT"].includes(name)
+      );
+
+      // Must satisfy all selected conditions
+      const satisfiesAllConditions =
+        (!systems.length || hasAllSelectedSystems) &&
+        (!isUntracked || isNodeUntracked);
+
+      if (satisfiesAllConditions) {
+        result.push(node.name); // or node.nodeName
       }
 
       if (node.children?.length) {

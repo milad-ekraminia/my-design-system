@@ -27,6 +27,8 @@ const OutageTreeChart = ({
   const [translate] = useState({ x: 696, y: 200 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
   const nodeSize = { x: 260, y: 200 };
+  const [isParentLoading, setIsParentLoading] = useState(false);
+
   const foreignObjectProps = {
     width: nodeSize.x,
     height: nodeSize.y,
@@ -42,15 +44,21 @@ const OutageTreeChart = ({
     );
   };
 
+
   useEffect(() => {
     if (treeData) {
-      setData(treeData);
+      const transformed = transformTreeData(treeData);
+      setData(transformed);
       setRenderKey((prev) => prev + 1);
+    } else {
+      setData([]);
     }
   }, [treeData]);
-
   const getParentNode = async () => {
     const parentId = data[0].parentId;
+    if (!parentId) return;
+
+    setIsParentLoading(true);
     try {
       const res = await fetchTreeNodes({
         ompId: Number(parentId),
@@ -61,6 +69,8 @@ const OutageTreeChart = ({
       setData(transformedData);
     } catch (error) {
       console.error(error);
+    } finally {
+      setIsParentLoading(false);
     }
   };
   useEffect(() => {
@@ -96,11 +106,11 @@ const OutageTreeChart = ({
       })
       .filter(Boolean); // Removes nulls
   };
-  console.log("🚀 ~ filterUntrackedItems:", filterUntrackedItems(data));
 
+ 
   return (
     <div className="tree" ref={containerRef}>
-      {isLoading ? (
+      {isLoading || isParentLoading ? (
         <Loader />
       ) : data.length > 0 && !!activeTab ? (
         (showUnWatched ? filterUntrackedItems(data) : data)?.length > 0 && (

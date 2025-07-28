@@ -73,7 +73,7 @@ export const TreeOutagesWrapper = () => {
           ? getNodesByMonitoringSystems(treeData, [], true)
           : [];
         dispatch(
-          setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
+          setHighlightedNodes({ type: "unMarkedDevice", nodeNames: matched })
         );
       }
     } else {
@@ -81,10 +81,18 @@ export const TreeOutagesWrapper = () => {
         ["OSOS", "SCADA", "YGVT"].includes(s)
       );
 
-      if (treeData) {
-        const matched = getNodesByMonitoringSystems(treeData, validSystems);
+      if (treeData && validSystems.length > 0) {
+        const matched = getNodesByMonitoringSystems(
+          treeData,
+          validSystems,
+          false
+        );
         dispatch(
           setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
+        );
+      } else {
+        dispatch(
+          setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] })
         );
       }
     }

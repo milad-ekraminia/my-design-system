@@ -31,3 +31,12 @@
     }
   }
 }
+.simulation.history{
+  .simulation__header{
+
+    flex-direction: column;
+    .action-rows{
+      align-self: flex-end;
+    }
+  }
+}

@@ -85,6 +85,25 @@
       .tree {
         width: 100%;
         height: 100%;
+        .node-tree-search {
+            background-color: #fbcfcb;
+          }
+
+          .node-monitoring {
+            background-color: #bfdef8;
+          }
+
+          .node-notification {
+            background-color: #bee3ab;
+          }
+
+          .node-outage {
+            background-color: #fad1a3;
+          }
+
+          .node-device {
+            background-color: #e4cef7;
+          }
       }
     }
   }

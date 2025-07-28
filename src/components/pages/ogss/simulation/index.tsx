@@ -48,6 +48,9 @@ export const Simulation = () => {
   const onClearSearch = () => {
     setSearchValue("");
     dispatch(clearHighlightedNodes("treeSearch"));
+    dispatch(setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] }));
+    dispatch(setHighlightedNodes({ type: "unMarkedDevice", nodeNames: [] }));
+    setCheckedSystems([]);
   };
   const toggleCheckbox = (system: string, isChecked: boolean) => {
     const newChecked = isChecked
@@ -82,20 +85,20 @@ export const Simulation = () => {
       }
     }
   };
-    useEffect(() => {
-      return () => {
-        // This runs when component unmounts (page is changed)
-        const highlightTypes: HighlightType[] = [
-          "treeSearch",
-          "monitoringSystems",
-          "markedNotification",
-          "markedOutage",
-          "markedDevice",
-        ];
-  
-        highlightTypes.forEach((type) => dispatch(clearHighlightedNodes(type)));
-      };
-    }, []);
+  useEffect(() => {
+    return () => {
+      // This runs when component unmounts (page is changed)
+      const highlightTypes: HighlightType[] = [
+        "treeSearch",
+        "monitoringSystems",
+        "markedNotification",
+        "markedOutage",
+        "markedDevice",
+      ];
+
+      highlightTypes.forEach((type) => dispatch(clearHighlightedNodes(type)));
+    };
+  }, []);
   return (
     <>
       <div className="simulation">

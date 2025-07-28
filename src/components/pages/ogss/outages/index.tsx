@@ -59,6 +59,15 @@ export const TreeOutagesWrapper = () => {
   const onClearSearch = () => {
     setSearchValue("");
     dispatch(clearHighlightedNodes("treeSearch"));
+     dispatch(
+       setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] })
+     );
+      dispatch(
+        setHighlightedNodes({ type: "unMarkedDevice", nodeNames: [] })
+      );
+             setCheckedSystems([]);
+
+    
   };
   const toggleCheckbox = (system: string, isChecked: boolean) => {
     const newChecked = isChecked

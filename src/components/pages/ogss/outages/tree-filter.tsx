@@ -37,7 +37,7 @@ export const TreeFilter = ({
               <CornerUpLeftSvg />
             </Button>
             <Button variant="secondary" onClick={onClearSearch}>
-              <TrashSvg />
+              <TrashSvg stroke="#344054" />
             </Button>
           </>
         ) : null}

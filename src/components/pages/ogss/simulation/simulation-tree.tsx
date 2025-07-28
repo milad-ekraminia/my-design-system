@@ -31,8 +31,7 @@ const SimulationTree = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate] = useState({ x: 696, y: 200 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
-  const [initialDepth] = useState(100);
-  const [dataKey] = useState("false");
+  
   const nodeSize = { x: 260, y: 200 };
   const foreignObjectProps = {
     width: nodeSize.x,

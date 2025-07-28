@@ -12,12 +12,13 @@ interface OutageTreeChartProps {
   goUp?: boolean;
   treeData?: any;
   isLoading?: boolean;
+  showUnWatched?: any;
 }
 const OutageTreeChart = ({
   rotate,
   goUp,
   isLoading,
-  treeData,
+  treeData,showUnWatched
 }: OutageTreeChartProps) => {
   const [data, setData] = useState<any>([]);
   const [renderKey, setRenderKey] = useState(0);
@@ -67,6 +68,25 @@ const OutageTreeChart = ({
   useEffect(() => {
     rotateHandler();
   }, [rotate]);
+   const filterUntrackedItems = (data:any) => {
+    return data
+      .map((item:any) => {
+        const newItem = { ...item };
+        if (newItem.children && newItem.children.length > 0) {
+          newItem.children = filterUntrackedItems(newItem.children);
+        }
+        const hasMonitoringData =
+          newItem.monitoringSystemInfoList.monitoringSystemInfoDetails.length > 0;
+        if (
+          hasMonitoringData ||
+          (newItem.children && newItem.children.length > 0)
+        ) {
+          return newItem;
+        }
+        return null;
+      })
+      .filter((item:any) => item !== null);
+  };
   return (
     <div className="tree" ref={containerRef}>
       {isLoading ? (
@@ -76,7 +96,7 @@ const OutageTreeChart = ({
           key={renderKey}
           zoom={1}
           zoomable={true}
-          data={data as any}
+          data={showUnWatched ? filterUntrackedItems(data) : data}
           translate={translate}
           nodeSize={nodeSize}
           renderCustomNodeElement={(rd3tProps) =>

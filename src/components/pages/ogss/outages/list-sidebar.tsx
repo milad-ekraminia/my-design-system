@@ -93,6 +93,7 @@ export const ListSideBar = () => {
       });
       sorting = "Id";
     }
+
     applyFilter.mutate({
       appliedFilters: filters,
       page: page,
@@ -101,10 +102,10 @@ export const ListSideBar = () => {
       sorting,
     });
   };
-  console.log("🚀 ~ handleSearch ~ sorting:", data);
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };
+
   return (
     <div className="list-sidebar">
       <div className="tab-container">
@@ -126,17 +127,26 @@ export const ListSideBar = () => {
             <DateInput
               dateFormat="YYYY/MM/DD"
               hasTime={false}
-              onChange={(value) => setStartDate(value)}
+              onChange={(value) => {
+                const newStart = value?.format("YYYY-MM-DD") || "";
+                setStartDate(newStart);
+              }}
               label="Başlangıç Tarihi Seçiniz"
               value={startDate}
             />
             <DateInput
               dateFormat="YYYY/MM/DD"
               hasTime={false}
-              onChange={(value) => setEndDate(value)}
+              onChange={(value) => {
+                const newEnd = value?.format("YYYY-MM-DD") || "";
+                setEndDate(newEnd);
+              }}
               label="Bitiş Tarihi Seçiniz"
               value={endDate}
             />
+            {/* dateFormat="YYYY/MM/DD HH:mm" hasTime={true}
+            label="Planlanan Bitiş Zamanı" value={field.value}
+            onChange={(dateStr: string) => field.onChange(dateStr)} */}
           </>
         ) : (
           <Input

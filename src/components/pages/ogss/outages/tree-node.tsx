@@ -39,7 +39,7 @@ export const renderOutageNode = ({
         <button
           className={getClassNames("node", [
             [nodeDatum?.feedingTypeString == "AG", "ag"],
-            [!!highlightClass, highlightClass ?? ''],
+            [!!highlightClass, highlightClass ?? ""],
           ])}
         >
           <div className="node-item">

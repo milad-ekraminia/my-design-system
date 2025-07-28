@@ -40,8 +40,6 @@ export const TreeOutagesWrapper = () => {
   const onSearch = () => {
     const upperCaseSearchValue = searchValue.toUpperCase();
     const matchedNodeNames = searchNodeInTree(treeData, upperCaseSearchValue);
-
-    console.log("🚀 ~ onSearch ~ matchedNodeNames:", matchedNodeNames)
     if (matchedNodeNames.length > 0) {
       dispatch(
         setHighlightedNodes({
@@ -111,6 +109,7 @@ export const TreeOutagesWrapper = () => {
                 goUp={goUp}
                 treeData={treeData}
                 isLoading={isLoading}
+                showUnWatched={showUnWatched}
               />
             </div>
           </div>

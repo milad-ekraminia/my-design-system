@@ -125,6 +125,8 @@ export const Simulation = () => {
           handleMonitoringChange={toggleCheckbox}
           checkedSystems={checkedSystems}
           onClearSearch={onClearSearch}
+          rotate={rotate}
+          goUp={goUp}
         />
       </div>
       {showInformation && (
@@ -143,7 +145,35 @@ export const Simulation = () => {
               height: "100%",
             }}
           >
-           
+            <div className="simulation__header">
+              <SimulationForm onClickHandler={onClickHandler} />
+              {data ? (
+                <ActionRows
+                  showFull={showFull}
+                  setShhowFull={setShowFull}
+                  setGoUp={setGoUp}
+                  goUp={goUp}
+                  setRotate={setRotate}
+                  showUnWatched={showUnWatched}
+                  setShowUnWatched={setShowUnWatched}
+                  rotate={rotate}
+                  setShowInformation={setShowInformation}
+                />
+              ) : null}
+            </div>
+            <SimulationTreeWrapper
+              data={data}
+              isLoading={isLoading}
+              showUnWatched={showUnWatched}
+              searchValue={searchValue}
+              setSearchValue={setSearchValue}
+              onSearch={onSearch}
+              handleMonitoringChange={toggleCheckbox}
+              checkedSystems={checkedSystems}
+              onClearSearch={onClearSearch}
+              rotate={rotate}
+              goUp={goUp}
+            />
           </div>
         </Modal>
       )}

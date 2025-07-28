@@ -9,11 +9,11 @@ import { useSelector } from "react-redux";
 import { Loader } from "@/components/ui/loader/loader";
 
 interface TreeChartProps {
-  rotate?: boolean;
-  goUp?: boolean;
+  rotate: boolean;
+  goUp: boolean;
   treeData?: any;
   isLoading?: boolean;
-  showUnWatched?: any;
+  showUnWatched: any;
 }
 const SimulationTree = ({
   rotate,
@@ -104,11 +104,15 @@ const SimulationTree = ({
     );
   };
   useEffect(() => {
-    getParentNode();
+    if (goUp) {
+      getParentNode();
+    }
   }, [goUp]);
 
   useEffect(() => {
-    rotateHandler();
+
+      rotateHandler();
+    
   }, [rotate]);
   const filterUntrackedItems = (data: any) => {
     return data
@@ -157,8 +161,8 @@ const SimulationTree = ({
           orientation={orientation}
           pathFunc={"diagonal"}
           pathClassFunc={getDynamicPathClass}
-          initialDepth={dataKey === "false" ? initialDepth : 0}
-          dataKey={dataKey}
+          // initialDepth={dataKey === "false" ? initialDepth : 0}
+          // dataKey={dataKey}
         />
       ) : (
         <div className="tree__message"> Veri bulunamadı.</div>

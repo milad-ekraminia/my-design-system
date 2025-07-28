@@ -15,6 +15,7 @@ type PaginationProps = {
   isFullWidth?: boolean;
   setPageSize?: (pageSize: number) => void;
   pageSize?: number;
+  totalCount?: number;
 };
 
 const MemoPagination = ({
@@ -25,6 +26,7 @@ const MemoPagination = ({
   isFullWidth = true,
   setPageSize,
   pageSize = 10,
+  totalCount = 0,
 }: PaginationProps) => {
   const getPageNumbers = () => {
     const pageNumbers: (number | string)[] = [];
@@ -59,6 +61,17 @@ const MemoPagination = ({
   const handlePageChange = (page: number | string) => {
     onPageChange(Number(page));
   };
+
+  const getRecordInfo = () => {
+    if (!totalCount || totalCount === 0) return null;
+
+    const pageNumber = currentPage + 1;
+    const start = (pageNumber - 1) * pageSize + 1;
+    const end = Math.min(pageNumber * pageSize, totalCount);
+
+    return `Toplam ${totalCount} kayıttan ${start}–${end} arası kayıtlar gösteriliyor.`;
+  };
+
   const selectOptions = [
     {
       displayName: "10",
@@ -163,19 +176,28 @@ const MemoPagination = ({
           {isFullWidth ? <span>ileri</span> : <ArrowRightSvg />}
         </Button> */}
       </div>
-      {hasCount && (
-        <div className="row-select-box">
-          <SelectInput
-            options={selectOptions}
-            setValue={(value: number) => {
-              setPageSize?.(value);
-            }}
-            selected={pageSize}
-            openDirection="up"
-            placeholder="10"
-          />
+      <div className="pagination-wrapper-total-count">
+        <div>
+          {totalCount && totalCount > 0 && (
+            <div className="pagination-wrapper-total-count-info">
+              <span>{getRecordInfo()}</span>
+            </div>
+          )}
         </div>
-      )}
+        {hasCount && (
+          <div className="row-select-box">
+            <SelectInput
+              options={selectOptions}
+              setValue={(value: number) => {
+                setPageSize?.(value);
+              }}
+              selected={pageSize}
+              openDirection="up"
+              placeholder="10"
+            />
+          </div>
+        )}
+      </div>
     </div>
   );
 };

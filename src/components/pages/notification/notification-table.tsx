@@ -77,6 +77,8 @@ const NotificationTable = () => {
     pageSize,
     appliedFilters
   );
+
+  
   useEffect(() => {
     setRefetchCallback(refetch);
   }, [refetch]);
@@ -263,6 +265,7 @@ const NotificationTable = () => {
           onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
           removeFilterByKey={removeTempFilterByKey}
+          totalCount={data?.data.totalCount}
         />
         {contextMenu && (
           <div

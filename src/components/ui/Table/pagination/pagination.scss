@@ -11,9 +11,19 @@
 
   .pagination-wrapper {
     grid-column: span 11;
-    display: flex;
-    justify-content: space-around;
+    @include flex-center(space-between, flex-start);
     width: 100%;
+
+    &-total-count {
+      display: flex;
+      align-items: center;
+      min-width: 510px;
+      gap: 10px;
+
+      &-info {
+        font-size: 15px;
+      }
+    }
     .page-numbers {
       @include flex-center(flex-start, center);
 

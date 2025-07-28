@@ -41,14 +41,15 @@ const Table = <T,>({
   onFilterSubmit,
   onFilterClear,
   removeFilterByKey,
-  noDataPlaceHolder = '',
+  noDataPlaceHolder = "",
+  totalCount, 
 }: ITableProps<T>) => {
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const totalPages = totalPagesProp ?? 10;
   const defaultColumn: Partial<ColumnDef<T>> = {
     cell: (info) => {
       const v = info.getValue();
-      // treat null/undefined/empty-string/empty-object as “no data”
+      // treat null/undefined/empty-string/empty-object as "no data"
       if (
         v == null ||
         (typeof v === "string" && v === "") ||
@@ -90,14 +91,21 @@ const Table = <T,>({
   const renderNotExist = useCallback(
     () => (
       <div className="not-exists-table">
-       {noDataPlaceHolder ? noDataPlaceHolder:<>  <img
-          src={noData}
-          alt={"NoDataAvailable"}
-          className="not-exists-table__image"
-        />
-        <p className="not-exists">
-          Görüntülenecek herhangi bir veri bulunmamaktadır.
-        </p> </>}
+        {noDataPlaceHolder ? (
+          noDataPlaceHolder
+        ) : (
+          <>
+            {" "}
+            <img
+              src={noData}
+              alt={"NoDataAvailable"}
+              className="not-exists-table__image"
+            />
+            <p className="not-exists">
+              Görüntülenecek herhangi bir veri bulunmamaktadır.
+            </p>{" "}
+          </>
+        )}
       </div>
     ),
     []
@@ -218,6 +226,7 @@ const Table = <T,>({
           hasCount={true}
           setPageSize={setPageSize}
           pageSize={pageSize}
+          totalCount={totalCount} 
         />
       ) : null}
     </div>

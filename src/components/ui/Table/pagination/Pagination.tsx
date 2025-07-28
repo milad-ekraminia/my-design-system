@@ -1,8 +1,7 @@
-import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
-import { ArrowRightSvg } from "@/assets/icons/arrow-right-svg";
+// import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
+// import { ArrowRightSvg } from "@/assets/icons/arrow-right-svg";
 import { ChevronRighDoubletSvg } from "@/assets/icons/chevron-right-double-svg";
 import { ChevronRightSvg } from "@/assets/icons/chevron-right-svg";
-import { Button } from "@/components/ui/button/button";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { getClassNames } from "@/helpers/get-class-names";
 import { memo } from "react";
@@ -25,7 +24,7 @@ const MemoPagination = ({
   hasCount = false,
   isFullWidth = true,
   setPageSize,
-  pageSize = 10
+  pageSize = 10,
 }: PaginationProps) => {
   const getPageNumbers = () => {
     const pageNumbers: (number | string)[] = [];
@@ -89,13 +88,13 @@ const MemoPagination = ({
       ])}
     >
       <div className="pagination-wrapper">
-        <Button
+        {/* <Button
           variant="secondary"
           disabled={currentPage === 0}
           onClick={() => handlePageChange(currentPage - 1)}
         >
           {isFullWidth ? <span>Geri</span> : <ArrowLeftSvg />}
-        </Button>
+        </Button> */}
         {isFullWidth && (
           <div className="page-numbers">
             <button
@@ -118,10 +117,11 @@ const MemoPagination = ({
               <button
                 key={index}
                 disabled={typeof page === "string"}
-                className={`page-number ${typeof page === "number" && page - 1 === currentPage
-                  ? "active"
-                  : "hover"
-                  }`}
+                className={`page-number ${
+                  typeof page === "number" && page - 1 === currentPage
+                    ? "active"
+                    : "hover"
+                }`}
                 onClick={() =>
                   handlePageChange(typeof page === "number" ? page - 1 : page)
                 }
@@ -155,23 +155,21 @@ const MemoPagination = ({
           </div>
         )}
 
-        <Button
+        {/* <Button
           variant="secondary"
           disabled={currentPage === totalPages - 1}
           onClick={() => handlePageChange(currentPage + 1)}
         >
           {isFullWidth ? <span>ileri</span> : <ArrowRightSvg />}
-        </Button>
+        </Button> */}
       </div>
       {hasCount && (
         <div className="row-select-box">
           <SelectInput
             options={selectOptions}
-            setValue={
-              (value: number) => {
-                setPageSize?.(value);
-              }
-            }
+            setValue={(value: number) => {
+              setPageSize?.(value);
+            }}
             selected={pageSize}
             openDirection="up"
             placeholder="10"

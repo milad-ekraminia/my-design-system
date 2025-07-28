@@ -34,7 +34,8 @@ const OutageTreeChart = ({
     y: -60,
   };
   const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
-
+  const tabs = useSelector((state: any) => state.outageTabs);
+  const activeTab: any = Object?.values(tabs)?.find((tab: any) => tab.isActive);
   const rotateHandler = () => {
     setOrientation(
       (prev) => (prev === "vertical" ? "horizontal" : "vertical") as Orientation
@@ -69,50 +70,60 @@ const OutageTreeChart = ({
   useEffect(() => {
     rotateHandler();
   }, [rotate]);
-  const filterUntrackedItems = (data: any) => {
+  const filterUntrackedItems = (data: any[]) => {
     return data
-      .map((item: any) => {
+      .map((item) => {
         const newItem = { ...item };
-        if (newItem.children && newItem.children.length > 0) {
+
+        if (newItem?.children && newItem.children.length > 0) {
           newItem.children = filterUntrackedItems(newItem.children);
         }
+
         const hasMonitoringData =
-          newItem.monitoringSystemInfoList.monitoringSystemInfoDetails.length >
-          0;
-        if (
-          hasMonitoringData ||
-          (newItem.children && newItem.children.length > 0)
-        ) {
+          newItem?.monitoringSystemInfoList?.monitoringSystemInfoDetails
+            ?.length > 0;
+
+        const hasValidChildren =
+          Array.isArray(newItem.children) && newItem.children.length > 0;
+
+        if (hasMonitoringData || hasValidChildren) {
+          // ✅ Ensure required props like `name` exist
+          if (!newItem.name) newItem.name = "Unknown";
           return newItem;
         }
+
         return null;
       })
-      .filter((item: any) => item !== null);
+      .filter(Boolean); // Removes nulls
   };
+  console.log("🚀 ~ filterUntrackedItems:", filterUntrackedItems(data));
+
   return (
     <div className="tree" ref={containerRef}>
       {isLoading ? (
         <Loader />
-      ) : data.length > 0 ? (
-        <Tree
-          key={renderKey}
-          zoom={1}
-          zoomable={true}
-          data={showUnWatched ? filterUntrackedItems(data) : data}
-          translate={translate}
-          nodeSize={nodeSize}
-          renderCustomNodeElement={(rd3tProps) =>
-            renderOutageNode({
-              ...rd3tProps,
-              foreignObjectProps,
-              orientation,
-              highlightedNodes,
-            })
-          }
-          orientation={orientation}
-          pathFunc={"diagonal"}
-          pathClassFunc={getDynamicPathClass}
-        />
+      ) : data.length > 0 && !!activeTab ? (
+        (showUnWatched ? filterUntrackedItems(data) : data)?.length > 0 && (
+          <Tree
+            key={renderKey}
+            zoom={1}
+            zoomable={true}
+            data={showUnWatched ? filterUntrackedItems(data) : data}
+            translate={translate}
+            nodeSize={nodeSize}
+            renderCustomNodeElement={(rd3tProps) =>
+              renderOutageNode({
+                ...rd3tProps,
+                foreignObjectProps,
+                orientation,
+                highlightedNodes,
+              })
+            }
+            orientation={orientation}
+            pathFunc={"diagonal"}
+            pathClassFunc={getDynamicPathClass}
+          />
+        )
       ) : (
         <div className="tree__message"> Veri bulunamadı.</div>
       )}

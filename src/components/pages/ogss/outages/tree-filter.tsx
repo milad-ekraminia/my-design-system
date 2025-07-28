@@ -47,9 +47,9 @@ export const TreeFilter = ({
         {["SCADA", "YGVT", "OSOS", "İzlenmeyenler"].map((system) => (
           <div className="action" key={system}>
             <Checkbox
-              onChange={(e: any) =>
-                handleMonitoringChange(system, e.target.checked)
-              }
+              onChange={(checked: any) => {
+                handleMonitoringChange(system, checked);
+              }}
               checked={checkedSystems.includes(system)}
             />
             {system}

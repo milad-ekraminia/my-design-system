@@ -1,7 +1,7 @@
 import { useSimulatiorTreeNodes } from "@/hooks/ogss/simulation/use-get-simulation-data";
 import { HistoricalNetworkForm } from "./form";
 import { HistoricalNetworkTreeWrapper } from "./historical-network-tree-wrapper";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ActionRows } from "../simulation/action-rows";
 import { InfoModal } from "../outages/info-modal";
 import { searchNodeInTree } from "@/helpers/get-matching-node-names";
@@ -12,6 +12,7 @@ import {
 import { useDispatch } from "react-redux";
 import { getNodesByMonitoringSystem } from "@/helpers/get-nodes-by-monitoring-system";
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
+import type { HighlightType } from "@/store/app/highlighted-nodes-slice";
 
 export const HistoricalNetwork = () => {
   const dispatch = useDispatch();
@@ -63,6 +64,20 @@ export const HistoricalNetwork = () => {
       );
     }
   };
+  useEffect(() => {
+    return () => {
+      // This runs when component unmounts (page is changed)
+      const highlightTypes: HighlightType[] = [
+        "treeSearch",
+        "monitoringSystems",
+        "markedNotification",
+        "markedOutage",
+        "markedDevice",
+      ];
+
+      highlightTypes.forEach((type) => dispatch(clearHighlightedNodes(type)));
+    };
+  }, []);
   return (
     <>
       <div className="simulation">

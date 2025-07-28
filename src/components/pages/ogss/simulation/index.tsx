@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SimulationForm } from "./form";
 import { SimulationTreeWrapper } from "./simulation-tree-wrapper";
 import { ActionRows } from "./action-rows";
@@ -12,6 +12,7 @@ import { searchNodeInTree } from "@/helpers/get-matching-node-names";
 import { useDispatch } from "react-redux";
 import { InfoModal } from "../outages/info-modal";
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
+import type { HighlightType } from "@/store/app/highlighted-nodes-slice";
 
 export const Simulation = () => {
   const dispatch = useDispatch();
@@ -64,6 +65,20 @@ export const Simulation = () => {
       );
     }
   };
+    useEffect(() => {
+      return () => {
+        // This runs when component unmounts (page is changed)
+        const highlightTypes: HighlightType[] = [
+          "treeSearch",
+          "monitoringSystems",
+          "markedNotification",
+          "markedOutage",
+          "markedDevice",
+        ];
+  
+        highlightTypes.forEach((type) => dispatch(clearHighlightedNodes(type)));
+      };
+    }, []);
   return (
     <>
       <div className="simulation">

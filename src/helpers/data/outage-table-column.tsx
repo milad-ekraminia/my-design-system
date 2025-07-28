@@ -144,10 +144,9 @@ export const outageColumns = (
   },
   {
     header: "Kesinti Süresi (S)",
-    accessorKey: "OutageDurationSeconds",
+    accessorKey: "durationInHours",
     size: 150,
-    sortType: "numeric",
-    cell: ({ row }: any) => {
+    /* cell: ({ row }: any) => {
       const start: any = new Date(row.original.startTime);
       const end: any = new Date(row.original.endTime);
       if (isNaN(start.getTime()) || isNaN(end.getTime())) return "-";
@@ -165,15 +164,15 @@ export const outageColumns = (
         2,
         "0"
       )}:${String(seconds).padStart(2, "0")}`;
-    },
+    }, */
     filterComponent: () => {
       const existingFilter = appliedFilters.find(
-        (f) => f.key === "OutageDurationSeconds"
+        (f) => f.key === "durationInHours"
       );
 
       return (
         <TextFilter
-          columnKey="OutageDurationSeconds"
+          columnKey="durationInHours"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
           onFilterChange={onFilterChange ?? noop}

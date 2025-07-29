@@ -28,6 +28,7 @@ export const renderOutageNode = ({
       return "notification";
     if (highlightedNodes.markedOutage.includes(name)) return "outage";
     if (highlightedNodes.markedDevice.includes(name)) return "device";
+    if (highlightedNodes?.unMarkedDevice?.includes(name)) return "monitoring";
     return "";
   };
 

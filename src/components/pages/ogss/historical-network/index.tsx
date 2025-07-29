@@ -1,7 +1,7 @@
 import { useSimulatiorTreeNodes } from "@/hooks/ogss/simulation/use-get-simulation-data";
 import { HistoricalNetworkForm } from "./form";
 import { HistoricalNetworkTreeWrapper } from "./historical-network-tree-wrapper";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ActionRows } from "../simulation/action-rows";
 import { InfoModal } from "../outages/info-modal";
 import { searchNodeInTree } from "@/helpers/get-matching-node-names";
@@ -10,8 +10,9 @@ import {
   setHighlightedNodes,
 } from "@/store/app/highlighted-nodes-slice";
 import { useDispatch } from "react-redux";
-import { getNodesByMonitoringSystem } from "@/helpers/get-nodes-by-monitoring-system";
+import { getNodesByMonitoringSystems } from "@/helpers/get-nodes-by-monitoring-system";
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
+import type { HighlightType } from "@/store/app/highlighted-nodes-slice";
 
 export const HistoricalNetwork = () => {
   const dispatch = useDispatch();
@@ -20,10 +21,11 @@ export const HistoricalNetwork = () => {
   const [showFull, setShowFull] = useState(false);
   const [goUp, setGoUp] = useState(false);
   const [rotate, setRotate] = useState(false);
-  const [showUnWatched, setShowUnWatched] = useState(false);
+  const [showUnWatched, setShowUnWatched] = useState(true);
   const [showInformation, setShowInformation] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
+  type MonitoringSystem = "OSOS" | "SCADA";
 
   const onClickHandler = (params: string) => {
     setParam(params);
@@ -46,6 +48,9 @@ export const HistoricalNetwork = () => {
   const onClearSearch = () => {
     setSearchValue("");
     dispatch(clearHighlightedNodes("treeSearch"));
+    dispatch(setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] }));
+    dispatch(setHighlightedNodes({ type: "unMarkedDevice", nodeNames: [] }));
+    setCheckedSystems([]);
   };
   const toggleCheckbox = (system: string, isChecked: boolean) => {
     const newChecked = isChecked
@@ -53,19 +58,50 @@ export const HistoricalNetwork = () => {
       : checkedSystems.filter((s) => s !== system);
 
     setCheckedSystems(newChecked);
-    handleMonitoringChange(system, isChecked);
-  };
-  const handleMonitoringChange = (system: string, checked: boolean) => {
-    if (data) {
-      const matched = checked ? getNodesByMonitoringSystem(data, system) : [];
-      dispatch(
-        setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
+
+    if (system === "İzlenmeyenler") {
+      if (data) {
+        const matched = isChecked
+          ? getNodesByMonitoringSystems(data, [], true)
+          : [];
+        dispatch(
+          setHighlightedNodes({ type: "unMarkedDevice", nodeNames: matched })
+        );
+      }
+    } else {
+      const validSystems = newChecked.filter((s): s is MonitoringSystem =>
+        ["OSOS", "SCADA"].includes(s)
       );
+
+      if (data && validSystems.length > 0) {
+        const matched = getNodesByMonitoringSystems(data, validSystems, false);
+        dispatch(
+          setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
+        );
+      } else {
+        dispatch(
+          setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] })
+        );
+      }
     }
   };
+  useEffect(() => {
+    return () => {
+      // This runs when component unmounts (page is changed)
+      const highlightTypes: HighlightType[] = [
+        "treeSearch",
+        "monitoringSystems",
+        "markedNotification",
+        "markedOutage",
+        "markedDevice",
+      ];
+
+      highlightTypes.forEach((type) => dispatch(clearHighlightedNodes(type)));
+    };
+  }, []);
   return (
     <>
-      <div className="simulation">
+      <div className="simulation history">
         <div className="simulation__header">
           <HistoricalNetworkForm onClickHandler={onClickHandler} />
           {data ? (

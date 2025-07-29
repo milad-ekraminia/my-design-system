@@ -6,7 +6,8 @@ export type HighlightType =
   | "monitoringSystems"
   | "markedNotification"
   | "markedOutage"
-  | "markedDevice";
+  | "markedDevice"
+  | "unMarkedDevice";
 
 export interface HighlightedNodesState {
   treeSearch: string[];
@@ -14,6 +15,7 @@ export interface HighlightedNodesState {
   markedNotification: string[];
   markedOutage: string[];
   markedDevice: string[];
+  unMarkedDevice: string[];
 }
 
 const initialState: HighlightedNodesState = {
@@ -22,6 +24,7 @@ const initialState: HighlightedNodesState = {
   markedNotification: [],
   markedOutage: [],
   markedDevice: [],
+  unMarkedDevice: [],
 };
 
 const highlightedNodesSlice = createSlice({

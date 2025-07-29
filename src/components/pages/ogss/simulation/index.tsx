@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SimulationForm } from "./form";
 import { SimulationTreeWrapper } from "./simulation-tree-wrapper";
 import { ActionRows } from "./action-rows";
@@ -7,11 +7,12 @@ import {
   clearHighlightedNodes,
   setHighlightedNodes,
 } from "@/store/app/highlighted-nodes-slice";
-import { getNodesByMonitoringSystem } from "@/helpers/get-nodes-by-monitoring-system";
+import { getNodesByMonitoringSystems } from "@/helpers/get-nodes-by-monitoring-system";
 import { searchNodeInTree } from "@/helpers/get-matching-node-names";
 import { useDispatch } from "react-redux";
 import { InfoModal } from "../outages/info-modal";
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
+import type { HighlightType } from "@/store/app/highlighted-nodes-slice";
 
 export const Simulation = () => {
   const dispatch = useDispatch();
@@ -20,10 +21,11 @@ export const Simulation = () => {
   const [showFull, setShowFull] = useState(false);
   const [goUp, setGoUp] = useState(false);
   const [rotate, setRotate] = useState(false);
-  const [showUnWatched, setShowUnWatched] = useState(false);
+  const [showUnWatched, setShowUnWatched] = useState(true);
   const [showInformation, setShowInformation] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
+  type MonitoringSystem = "OSOS" | "SCADA";
 
   const onClickHandler = (params: string) => {
     setParam(params);
@@ -32,7 +34,6 @@ export const Simulation = () => {
   const onSearch = () => {
     const upperCaseSearchValue = searchValue.toUpperCase();
     const matchedNodeNames = searchNodeInTree(data, upperCaseSearchValue);
-    console.log("🚀 ~ onSearch ~ matchedNodeNames:", matchedNodeNames)
     if (matchedNodeNames.length > 0) {
       dispatch(
         setHighlightedNodes({
@@ -47,6 +48,9 @@ export const Simulation = () => {
   const onClearSearch = () => {
     setSearchValue("");
     dispatch(clearHighlightedNodes("treeSearch"));
+    dispatch(setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] }));
+    dispatch(setHighlightedNodes({ type: "unMarkedDevice", nodeNames: [] }));
+    setCheckedSystems([]);
   };
   const toggleCheckbox = (system: string, isChecked: boolean) => {
     const newChecked = isChecked
@@ -54,16 +58,47 @@ export const Simulation = () => {
       : checkedSystems.filter((s) => s !== system);
 
     setCheckedSystems(newChecked);
-    handleMonitoringChange(system, isChecked);
-  };
-  const handleMonitoringChange = (system: string, checked: boolean) => {
-    if (data) {
-      const matched = checked ? getNodesByMonitoringSystem(data, system) : [];
-      dispatch(
-        setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
+
+    if (system === "İzlenmeyenler") {
+      if (data) {
+        const matched = isChecked
+          ? getNodesByMonitoringSystems(data, [], true)
+          : [];
+        dispatch(
+          setHighlightedNodes({ type: "unMarkedDevice", nodeNames: matched })
+        );
+      }
+    } else {
+      const validSystems = newChecked.filter((s): s is MonitoringSystem =>
+        ["OSOS", "SCADA"].includes(s)
       );
+
+      if (data && validSystems.length > 0) {
+        const matched = getNodesByMonitoringSystems(data, validSystems, false);
+        dispatch(
+          setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
+        );
+      } else {
+        dispatch(
+          setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] })
+        );
+      }
     }
   };
+  useEffect(() => {
+    return () => {
+      // This runs when component unmounts (page is changed)
+      const highlightTypes: HighlightType[] = [
+        "treeSearch",
+        "monitoringSystems",
+        "markedNotification",
+        "markedOutage",
+        "markedDevice",
+      ];
+
+      highlightTypes.forEach((type) => dispatch(clearHighlightedNodes(type)));
+    };
+  }, []);
   return (
     <>
       <div className="simulation">
@@ -93,6 +128,8 @@ export const Simulation = () => {
           handleMonitoringChange={toggleCheckbox}
           checkedSystems={checkedSystems}
           onClearSearch={onClearSearch}
+          rotate={rotate}
+          goUp={goUp}
         />
       </div>
       {showInformation && (
@@ -111,7 +148,35 @@ export const Simulation = () => {
               height: "100%",
             }}
           >
-           
+            <div className="simulation__header">
+              <SimulationForm onClickHandler={onClickHandler} />
+              {data ? (
+                <ActionRows
+                  showFull={showFull}
+                  setShhowFull={setShowFull}
+                  setGoUp={setGoUp}
+                  goUp={goUp}
+                  setRotate={setRotate}
+                  showUnWatched={showUnWatched}
+                  setShowUnWatched={setShowUnWatched}
+                  rotate={rotate}
+                  setShowInformation={setShowInformation}
+                />
+              ) : null}
+            </div>
+            <SimulationTreeWrapper
+              data={data}
+              isLoading={isLoading}
+              showUnWatched={showUnWatched}
+              searchValue={searchValue}
+              setSearchValue={setSearchValue}
+              onSearch={onSearch}
+              handleMonitoringChange={toggleCheckbox}
+              checkedSystems={checkedSystems}
+              onClearSearch={onClearSearch}
+              rotate={rotate}
+              goUp={goUp}
+            />
           </div>
         </Modal>
       )}

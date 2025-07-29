@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 export const ListItem = ({ data }: { data: any }) => {
+  console.log("🚀 ~ ListItem ~ data:", data);
   const [showContextMenu, setShowContextMenu] = useState(false);
   const [contextMenuPosition, setContextMenuPosition] = useState({
     x: 0,
@@ -20,7 +21,7 @@ export const ListItem = ({ data }: { data: any }) => {
 
   const dispatch = useDispatch();
   const tabs = useSelector((state: any) => state.outageTabs);
-
+ 
   const handleLeftClick = () => {
     dispatch(
       replaceAllTabsWith({
@@ -74,7 +75,9 @@ export const ListItem = ({ data }: { data: any }) => {
   return (
     <>
       <div
-        className={getClassNames("list-sidebar__list-item", [[true, "active"]])}
+        className={getClassNames("list-sidebar__list-item", [
+          [!!tabs[tabId]?.isActive, "active"],
+        ])}
         key={data.id}
       >
         <span className="title">{data?.ompName}</span>

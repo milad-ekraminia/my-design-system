@@ -1,6 +1,9 @@
-export const getNodesByMonitoringSystem = (
+type MonitoringSystem = "OSOS" | "SCADA";
+
+export const getNodesByMonitoringSystems = (
   tree: any[],
-  targetSystem: string
+  systems: MonitoringSystem[], // Selected systems, OR empty if fetching untracked
+  isUntracked = false
 ): string[] => {
   const result: string[] = [];
 
@@ -9,17 +12,28 @@ export const getNodesByMonitoringSystem = (
       const details =
         node?.monitoringSystemInfoList?.monitoringSystemInfoDetails || [];
 
-      const hasSystem = details.some(
-        (item: any) =>
-          item.monitoringSystemName === targetSystem ||
-          item.monitoringSystemPrefix === targetSystem
+      const systemNames = details.map(
+        (d: any) => d.monitoringSystemName || d.monitoringSystemPrefix
       );
 
-      if (hasSystem) {
-        result.push(node.name); // or node.nodeName or whatever is used as the node identifier
+      const hasAllSelectedSystems = systems.every((system) =>
+        systemNames.includes(system)
+      );
+
+      const isNodeUntracked = !systemNames.some((name: any) =>
+        ["OSOS", "SCADA"].includes(name)
+      );
+
+      // Must satisfy all selected conditions
+      const satisfiesAllConditions =
+        (!systems.length || hasAllSelectedSystems) &&
+        (!isUntracked || isNodeUntracked);
+
+      if (satisfiesAllConditions) {
+        result.push(node.name); // or node.nodeName
       }
 
-      if (node.children && node.children.length > 0) {
+      if (node.children?.length) {
         traverse(node.children);
       }
     }

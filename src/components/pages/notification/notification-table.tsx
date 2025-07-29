@@ -69,13 +69,13 @@ const NotificationTable = () => {
   };
 
   const [page, setPage] = useState<number>(0);
-  const [perPage, setPerPage] = useState<number>(10);
+  const [pageSize, setPageSize] = useState<number>(10);
 
   // const pageSize = 10;
 
   const { data, isLoading, refetch, isPending } = useNotifcation(
     page,
-    perPage,
+    pageSize,
     appliedFilters
   );
 
@@ -210,8 +210,8 @@ const NotificationTable = () => {
   };
 
   const handlePerPageChange = (newPage: any) => {
-    setPerPage(newPage);
-    refetch(); 
+    setPageSize(newPage);
+    refetch();
   };
 
   const onFilterSubmit = () => {
@@ -272,6 +272,7 @@ const NotificationTable = () => {
           removeFilterByKey={removeTempFilterByKey}
           totalCount={data?.data.totalCount}
           setPageSize={handlePerPageChange}
+          pageSize={pageSize}
         />
         {contextMenu && (
           <div

@@ -23,7 +23,7 @@ const MemoPagination = ({
   hasCount = false,
   isFullWidth = true,
   setPageSize,
-  pageSize = 10,
+  pageSize = 50,
   totalCount = 0,
 }: PaginationProps) => {
   const getPageNumbers = () => {

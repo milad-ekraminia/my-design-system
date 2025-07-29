@@ -44,7 +44,7 @@ export const TreeFilter = ({
       </div>
       <div className="action-groups">
         <span className="title">İzleme Sistemleri:</span>
-        {["SCADA", "YGVT", "OSOS", "İzlenmeyenler"].map((system) => (
+        {["SCADA", "OSOS", "İzlenmeyenler"].map((system) => (
           <div className="action" key={system}>
             <Checkbox
               onChange={(checked: any) => {

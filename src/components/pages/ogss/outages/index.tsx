@@ -23,11 +23,11 @@ export const TreeOutagesWrapper = () => {
   const [showFull, setShowFull] = useState(false);
   const [goUp, setGoUp] = useState(false);
   const [rotate, setRotate] = useState(false);
-  const [showUnWatched, setShowUnWatched] = useState(false);
+  const [showUnWatched, setShowUnWatched] = useState(true);
   const [showInformation, setShowInformation] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
-  type MonitoringSystem = "OSOS" | "SCADA" | "YGVT";
+  type MonitoringSystem = "OSOS" | "SCADA";
   const tabs = useSelector((state: any) => state.outageTabs);
   const activeTab: any = Object.values(tabs).find((tab: any) => tab.isActive);
   const {
@@ -59,15 +59,9 @@ export const TreeOutagesWrapper = () => {
   const onClearSearch = () => {
     setSearchValue("");
     dispatch(clearHighlightedNodes("treeSearch"));
-     dispatch(
-       setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] })
-     );
-      dispatch(
-        setHighlightedNodes({ type: "unMarkedDevice", nodeNames: [] })
-      );
-             setCheckedSystems([]);
-
-    
+    dispatch(setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] }));
+    dispatch(setHighlightedNodes({ type: "unMarkedDevice", nodeNames: [] }));
+    setCheckedSystems([]);
   };
   const toggleCheckbox = (system: string, isChecked: boolean) => {
     const newChecked = isChecked
@@ -87,7 +81,7 @@ export const TreeOutagesWrapper = () => {
       }
     } else {
       const validSystems = newChecked.filter((s): s is MonitoringSystem =>
-        ["OSOS", "SCADA", "YGVT"].includes(s)
+        ["OSOS", "SCADA"].includes(s)
       );
 
       if (treeData && validSystems.length > 0) {
@@ -110,7 +104,7 @@ export const TreeOutagesWrapper = () => {
 
   //     if (treeData) {
   //        const validSystems = checkedSystems.filter(
-  //          (s): s is MonitoringSystem => ["OSOS", "SCADA", "YGVT"].includes(s)
+  //          (s): s is MonitoringSystem => ["OSOS", "SCADA"].includes(s)
   //        );
   //       const matched = checked
   //         ? getNodesByMonitoringSystems(treeData, validSystems)

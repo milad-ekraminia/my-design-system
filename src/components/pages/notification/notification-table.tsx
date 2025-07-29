@@ -211,7 +211,6 @@ const NotificationTable = () => {
 
   const handlePerPageChange = (newPage: any) => {
     setPageSize(newPage);
-    refetch();
   };
 
   const onFilterSubmit = () => {

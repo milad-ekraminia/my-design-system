@@ -4,6 +4,9 @@ import SelectInput from "@/components/ui/input/select-input/select-input";
 import { getClassNames } from "@/helpers/get-class-names";
 import { memo } from "react";
 import "./pagination.scss";
+import { Button } from "../../button/button";
+import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
+import { ArrowRightSvg } from "@/assets/icons/arrow-right-svg";
 
 type PaginationProps = {
   currentPage: number;
@@ -23,7 +26,7 @@ const MemoPagination = ({
   hasCount = false,
   isFullWidth = true,
   setPageSize,
-  pageSize = 50,
+  pageSize = 10,
   totalCount = 0,
 }: PaginationProps) => {
   const getPageNumbers = () => {
@@ -101,13 +104,13 @@ const MemoPagination = ({
       ])}
     >
       <div className="pagination-wrapper">
-        {/* <Button
+        <Button
           variant="secondary"
           disabled={currentPage === 0}
           onClick={() => handlePageChange(currentPage - 1)}
         >
           {isFullWidth ? <span>Geri</span> : <ArrowLeftSvg />}
-        </Button> */}
+        </Button>
         {isFullWidth && (
           <div className="page-numbers">
             <button
@@ -168,13 +171,13 @@ const MemoPagination = ({
           </div>
         )}
 
-        {/* <Button
+        <Button
           variant="secondary"
           disabled={currentPage === totalPages - 1}
           onClick={() => handlePageChange(currentPage + 1)}
         >
           {isFullWidth ? <span>ileri</span> : <ArrowRightSvg />}
-        </Button> */}
+        </Button>
       </div>
       <div className="pagination-wrapper-total-count">
         <div>

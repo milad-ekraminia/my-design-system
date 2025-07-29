@@ -104,13 +104,15 @@ const MemoPagination = ({
       ])}
     >
       <div className="pagination-wrapper">
-        <Button
-          variant="secondary"
-          disabled={currentPage === 0}
-          onClick={() => handlePageChange(currentPage - 1)}
-        >
-          {isFullWidth ? <span>Geri</span> : <ArrowLeftSvg />}
-        </Button>
+        {!isFullWidth && (
+          <Button
+            variant="secondary"
+            disabled={currentPage === 0}
+            onClick={() => handlePageChange(currentPage - 1)}
+          >
+            <ArrowLeftSvg />
+          </Button>
+        )}
         {isFullWidth && (
           <div className="page-numbers">
             <button
@@ -170,14 +172,15 @@ const MemoPagination = ({
             </span>
           </div>
         )}
-
-        <Button
-          variant="secondary"
-          disabled={currentPage === totalPages - 1}
-          onClick={() => handlePageChange(currentPage + 1)}
-        >
-          {isFullWidth ? <span>ileri</span> : <ArrowRightSvg />}
-        </Button>
+        {!isFullWidth && (
+          <Button
+            variant="secondary"
+            disabled={currentPage === totalPages - 1}
+            onClick={() => handlePageChange(currentPage + 1)}
+          >
+            <ArrowRightSvg />
+          </Button>
+        )}
       </div>
       <div className="pagination-wrapper-total-count">
         <div>

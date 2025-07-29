@@ -5,24 +5,30 @@ import { openDrawer } from "@/store/app/drawer-slice";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import InteruptionsNotification from "./interuptions-notification";
+import {
+  useAssignToInterruption,
+  useAssignToInterruptionPost,
+} from "@/hooks/notifications";
+import { Loader } from "@/components/ui/loader/loader";
+import { useToast } from "@/providers/toast-provider";
+import { useQueryClient } from "@tanstack/react-query";
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   data: any;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   columns: any;
+  selectedRows: any;
   drawerValues?: {
     title: string;
     type: string;
   };
-  isLoading?: boolean
-  hasPagination?: boolean,
+  isLoading?: boolean;
+  hasPagination?: boolean;
   pageChangeHanlder?: (page: number) => void;
-  currentPage?: number
-  totalPagesProp?: number
-  pageSize?: number
-  setPageSize?: (pageSize: number) => void;
+  currentPage?: number;
+  totalPagesProp?: number;
+  pageSize?: number;
+  setPageSize: (pageSize: number) => void;
 }
 
 export const DrawerTable = ({
@@ -40,8 +46,12 @@ export const DrawerTable = ({
   currentPage,
   totalPagesProp,
   pageSize,
-  setPageSize
+  setPageSize,
+  selectedRows,
 }: DrawerProps) => {
+  const queryClient = useQueryClient();
+
+  const { showToast } = useToast();
   const [chosenValue, setChosenValue] = useState<number>();
   const [showNotificationModal, setShowNotificationModal] = useState(false);
   const submitHandler = () => {
@@ -54,103 +64,160 @@ export const DrawerTable = ({
   const handleCloseModal = () => {
     setShowNotificationModal(false);
   };
+  const assignToInterruptionMutation = useAssignToInterruptionPost();
 
   const handleConfirm = () => {
-    setShowNotificationModal(false);
-    onClose();
-  };
-  const dispatch = useDispatch();
-  const idClickHandler = (type: string) => {
-    handleCloseModal();
-    dispatch(openDrawer({ title: "TBC524", type }));
-  };
-  const notifText =
-    drawerValues?.type == "ata" ? (
-      <span className="interuptions-notification__title">
-        Seçtiğiniz{" "}
-        <button
-          className="item-id"
-          onClick={() => {
-            idClickHandler("notification");
-          }}
-        >
-          1234
-        </button>{" "}
-        numaralı bildirim
-        <button
-          className="item-id"
-          onClick={() => {
-            idClickHandler("outage");
-          }}
-        >
-          3456
-        </button>{" "}
-        numaralı kesintiye bağlanacaktır. Onaylıyor musunuz?
-      </span>
-    ) : (
-      <span className="interuptions-notification__title">
-        Seçtiğiniz{" "}
-        <button
-          className="item-id"
-          onClick={() => {
-            idClickHandler("notification");
-          }}
-        >
-          1234
-        </button>{" "}
-        numaralı bildirim
-        <button
-          className="item-id"
-          onClick={() => {
-            idClickHandler("outage");
-          }}
-        >
-          3456
-        </button>{" "}
-        numaralı kesintiden ayrılacaktır. Onaylıyor musunuz?
-      </span>
+    assignToInterruptionMutation?.mutate(
+      {
+        outageId: chosenValue as number,
+        notificationsId: selectedRows,
+      },
+      {
+        onSuccess: () => {
+          showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+          queryClient.invalidateQueries({ queryKey: ["NotificationGrid"] });
+
+          setShowNotificationModal(false);
+          onClose();
+        },
+        onError: () => {
+          showToast("İşlem Başarısız", "error");
+          onClose();
+          setShowNotificationModal(false);
+        },
+      }
     );
+  };
+
+  const dispatch = useDispatch();
+  const idClickHandler = (type: string, item: any) => {
+    handleCloseModal();
+    // TODO add rowDAta
+    dispatch(openDrawer({ title: "TBC524", type, id: item, rowData: {} }));
+  };
+  const {
+    data: assignModalData,
+    isLoading: assignModalLoading,
+    isPending: assignModalPending,
+  } = useAssignToInterruption({
+    notificationsId: selectedRows,
+    outageId: chosenValue,
+  });
+  const notifText = (
+    <span className="interuptions-notification__title">
+      <span>Seçtiğiniz</span>
+      {selectedRows?.length > 0
+        ? selectedRows?.map((item: number, index: number) => (
+            <span key={item} className="interuptions-notification__title-items">
+              <button
+                className="item-id"
+                onClick={() => {
+                  idClickHandler("notification", item);
+                }}
+              >
+                {item}
+              </button>
+              {index < selectedRows.length - 1 && <span>, </span>}
+            </span>
+          ))
+        : null}
+      <span>numaralı bildirim</span>
+      <button
+        className="item-id"
+        onClick={() => {
+          idClickHandler("outage", chosenValue);
+        }}
+      >
+        {chosenValue}
+      </button>{" "}
+      <span>numaralı kesintiye </span>
+      <span>bağlanacaktır.</span>
+      <span> Onaylıyor musunuz?</span>
+    </span>
+  );
+
+  const ataNoDataText = (
+    <span className="interuptions-notification__title">
+      <span>Seçtiğiniz</span>
+      {selectedRows?.length > 0
+        ? selectedRows?.map((item: number, index: number) => (
+            <span key={item} className="interuptions-notification__title-items">
+              <button
+                className="item-id"
+                onClick={() => {
+                  idClickHandler("notification", item);
+                }}
+              >
+                {item}
+              </button>
+              {index < selectedRows.length - 1 && <span>, </span>}
+            </span>
+          ))
+        : null}
+      <span>numaralı bildirim</span>
+      <button
+        className="item-id"
+        onClick={() => {
+          idClickHandler("outage", chosenValue);
+        }}
+      >
+        {chosenValue}
+      </button>
+      <span>numaralı kesinti aynı</span>
+      <span> hiyerarşide değildir.</span>
+      <span>Bu bildirim bu kesintiye bağlanamaz.</span>
+    </span>
+  );
+  const isOutageAssignable = !assignModalData?.inconsistentList?.length;
   return (
     <>
-      <Drawer
-        isOpen={isOpen}
-        onClose={onClose}
-        onSubmit={submitHandler}
-        title={drawerValues?.title}
-      >
-        <div className="notification-interuptions-drawer-table">
-          <span className="notification-interuptions-drawer-table__title">
-            Aktif Kesintiler
-          </span>
-          <Table
-            data={data}
-            columns={columns}
-            isLoading={isLoading}
-            renderLoading={() => <div>Loading...</div>}
-            maxHeight="400px"
-            hasRadio
-            selectedItem={chosenValue}
-            setRadioSelect={setChosenValue}
-            hasPagination={hasPagination}
-            pageChangeHanlder={pageChangeHanlder}
-            currentPage={currentPage}
-            totalPagesProp={totalPagesProp}
-            pageSize={pageSize}
-            setPageSize={setPageSize}
-          />
-        </div>
-      </Drawer>
+      {drawerValues?.type == "ata" ? (
+        <Drawer
+          isOpen={isOpen}
+          onClose={onClose}
+          onSubmit={submitHandler}
+          title={drawerValues?.title}
+        >
+          <div className="notification-interuptions-drawer-table">
+            <span className="notification-interuptions-drawer-table__title">
+              Aktif Kesintiler
+            </span>
+            <Table
+              data={data}
+              columns={columns}
+              isLoading={isLoading}
+              renderLoading={() => <Loader />}
+              maxHeight="600px"
+              hasRadio
+              selectedItem={chosenValue}
+              setRadioSelect={setChosenValue}
+              hasPagination={hasPagination}
+              pageChangeHanlder={pageChangeHanlder}
+              currentPage={currentPage}
+              totalPagesProp={totalPagesProp}
+              pageSize={pageSize}
+              setPageSize={(num: any) => setPageSize(num)}
+              idKey={drawerValues?.type == "ata" ? "outageId" : undefined}
+            />
+          </div>
+        </Drawer>
+      ) : null}
       <NotificationModal
         isOpen={showNotificationModal}
         onClose={handleCloseModal}
         title={drawerValues?.title}
-        onConfirm={handleConfirm}
+        onConfirm={isOutageAssignable ? handleConfirm : handleCancel}
         onCancel={handleCancel}
-        submitButtonText="Onayla"
+        submitButtonText={isOutageAssignable ? "Onayla" : "Kapat"}
         cancelButtonText="Vazgeç"
         footerType="confirmationNotif"
+        disabled={!assignModalData || assignModalLoading || assignModalPending}
       >
-        <InteruptionsNotification text={notifText} />
+        <InteruptionsNotification
+          text={isOutageAssignable ? notifText : ataNoDataText}
+          data={assignModalData}
+          isLoading={assignModalLoading || assignModalPending}
+        />
       </NotificationModal>
     </>
   );

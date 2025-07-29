@@ -3,27 +3,32 @@ import { fetchTreeNodes } from "@/services/tree/treeNodes";
 import { useQuery } from "@tanstack/react-query";
 
 export const useTreeData = ({
-  outages,
+  outageData,
   selectedRows = [],
 }: {
-  outages: any;
+  outageData: any;
   selectedRows?: number[];
 }) => {
-  const selectedRowData = outages?.data?.data?.items.find((item: any) =>
-    selectedRows?.includes(item.outageID)
+  const selectedRowData = outageData.find((item: any) =>
+    selectedRows?.includes(item.outageId)
   );
-
+  console.log(
+    " selectedRowData?.outageId && selectedRowData?.ompId",
+    selectedRowData?.outageId,
+    selectedRowData?.ompId,
+    selectedRowData
+  );
   return useQuery({
-    queryKey: ["tree", selectedRowData?.outageID],
+    queryKey: ["tree", selectedRowData?.outageId, selectedRows],
     queryFn: async () => {
       const res = await fetchTreeNodes({
-        outageId: selectedRowData.outageID,
-        ompId: selectedRowData.networkElementId,
+        outageId: selectedRowData.outageId,
+        ompId: selectedRowData.ompId,
         requestReason: 1,
       });
       return transformTreeData(res);
     },
-    enabled: !!selectedRowData?.outageID && !!selectedRowData?.networkElementId,
+    enabled: !!selectedRowData?.outageId && !!selectedRowData?.ompId,
     staleTime: 5 * 60 * 1000,
   });
 };

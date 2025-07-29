@@ -27,44 +27,22 @@ const NotificationCancelation = ({
   const dispatch = useDispatch();
   const { data } = useNotifcation();
 
-  const cancellationData = data?.data?.items?.filter((item) =>
-    selectedRows?.includes(item?.notificationID)
+  const cancellationData = data?.data?.items?.filter((item: any) =>
+    selectedRows?.includes(item?.notificationId)
   );
 
   useEffect(() => {
     if (cancellationData?.length > 0) {
-      setChosenRows([...cancellationData.map((row) => row?.notificationID)]);
+      setChosenRows([
+        ...cancellationData.map((row: any) => row?.notificationId),
+      ]);
     }
   }, [cancellationData, setChosenRows]);
 
-  // const handleRowClick = () => {
-  //   dispatch(openDrawer({ title: "TBC524", type: "notification" }));
-  // };
-  // const notificationColumns = notificationColumnsConfig(handleRowClick);
-
-  // const selectRowsHandler = (id: number, isAll = false) => {
-  //   if (isAll) {
-  //     if (chosenRows?.length === cancellationData?.length) {
-  //       deselectAllRows();
-  //     } else {
-  //       selectAllRows();
-  //     }
-  //   } else {
-  //     if (chosenRows?.includes(id)) {
-  //       setChosenRows(chosenRows?.filter((rowId) => rowId !== id));
-  //     } else {
-  //       setChosenRows([...chosenRows, id]);
-  //     }
-  //   }
-  // };
-  // const selectAllRows = () => {
-  //   setChosenRows(cancellationData?.map((row) => row?.notificationID));
-  // };
-  // const deselectAllRows = () => {
-  //   setChosenRows([]);
-  // };
-  const handleIdClick = () => {
-    dispatch(openDrawer({ title: "TBC524", type: "notification" }));
+  const handleIdClick = (id: number) => {
+    dispatch(
+      openDrawer({ title: "TBC524", type: "notification", id, rowData: id })
+    );
     handleCancel();
   };
   const handleChange = (key: "reason" | "description", value: string) => {
@@ -76,66 +54,36 @@ const NotificationCancelation = ({
   return (
     <div className="notification-cancelation">
       {cancelationStep === 0 ? (
-        <>
-          {/* {selectedRows?.length > 1 ? (
-            <p className="notification-cancelation__description">
-              Seçtiğiniz bildirimlerin iptal edilmesi durumunda aşağida
-              belirtilen bilgiler değişecektır. Onalıyor musunuz?
-            </p>
-          ) : ( */}
-          <p className="notification-cancelation__description">
-            {/* Seçtiğiniz{" "} */}
+        <p className="notification-cancelation__description">
+          {/* Seçtiğiniz{" "} */}
 
-            {selectedRows && selectedRows?.length > 1 ? (
-              <div className="notification-cancelation__description-button-list">
-                {selectedRows?.map((row, index) => (
-                  <Fragment key={row}>
-                    <span
-                      className="notification-cancelation__description-item-id"
-                      onClick={handleIdClick}
-                    >
-                      {row}
-                    </span>
-                    {index !== selectedRows?.length - 1 && <>, </>}
-                  </Fragment>
-                ))}
-                {` numaralı bildirimler iptal edilecektir. Onaylıyor musunuz?`}
-              </div>
-            ) : (
-              <>
-                <span
-                  className="notification-cancelation__description-item-id"
-                  onClick={handleIdClick}
-                >
-                  {selectedRows?.[0]}
-                </span>
-                {` numaralı bildirim iptal edilecektir. Onaylıyor musunuz?`}
-              </>
-            )}
-          </p>
-
-          {/* <Table
-            data={interuptionsNotificationData}
-            columns={interuptionsNotificationColumn}
-            hasPagination={false}
-          /> */}
-          {/* {selectedRows?.length > 1 ? (
-            <div className="notification-cancelation__list">
-              <span className="notification-cancelation__list-title">
-                Bildirim Listesi
-              </span>
-              <Table
-                data={cancellationData}
-                columns={notificationColumns}
-                hasPagination={false}
-                hasCheckbox={true}
-                selectRowsHandler={selectRowsHandler}
-                selectedRows={chosenRows}
-                idKey="notificationID"
-              />
+          {selectedRows && selectedRows?.length > 1 ? (
+            <div className="notification-cancelation__description-button-list">
+              {selectedRows?.map((row, index) => (
+                <Fragment key={row}>
+                  <span
+                    className="notification-cancelation__description-item-id"
+                    onClick={() => handleIdClick(row)}
+                  >
+                    {row}
+                  </span>
+                  {index !== selectedRows?.length - 1 && <>, </>}
+                </Fragment>
+              ))}
+              {` numaralı bildirimler iptal edilecektir. Onaylıyor musunuz?`}
             </div>
-          ) : null} */}
-        </>
+          ) : (
+            <>
+              <span
+                className="notification-cancelation__description-item-id"
+                onClick={() => handleIdClick(selectedRows?.[0])}
+              >
+                {selectedRows?.[0]}
+              </span>
+              {` numaralı bildirim iptal edilecektir. Onaylıyor musunuz?`}
+            </>
+          )}
+        </p>
       ) : (
         <div className="notification-cancelation__reason">
           <SelectInput

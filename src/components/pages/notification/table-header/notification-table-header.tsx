@@ -11,6 +11,8 @@ interface NotificationTableHeaderProps {
   setSelectedColumnKeys: React.Dispatch<React.SetStateAction<string[]>>;
   columnOrder: string[];
   setColumnOrder: React.Dispatch<React.SetStateAction<string[]>>;
+  data: any;
+  onFilterClear: any;
 }
 const NotificationTableHeader = ({
   selectedRows,
@@ -18,27 +20,27 @@ const NotificationTableHeader = ({
   selectedColumnKeys,
   columnOrder,
   setColumnOrder,
+  data,
+  onFilterClear,
+  
 }: NotificationTableHeaderProps) => {
   return (
     <div className="table-wrapper__header">
       <span className="table-wrapper__header-title">Bildirimler Listesi</span>
 
       <div className="table-wrapper__header-actions">
-        <NotificationOperations selectedRows={selectedRows} />
+        <Button variant="tertiary" onClick={onFilterClear}>
+          Tüm Filtreleri Temizle
+        </Button>
+        <NotificationOperations selectedRows={selectedRows} data={data} />
         <Button onClick={() => {}} leftIcon={<DownloadSvg />}>
-          <span >Dışa Aktar</span>
+          <span>Dışa Aktar</span>
         </Button>
         <DropdownWrapper
           title="Listelenecek Sütunlar"
           toggleBtn={<Button leftIcon={<SettingSvg />} variant="secondary" />}
           closeButton={true}
           leftOffset="-280px"
-          bottomButtons={
-            <div>
-              <Button variant="primary">Filtre</Button>
-              <Button variant="secondary">Sil</Button>
-            </div>
-          }
         >
           <SearchContent
             setSelectedColumnKeys={setSelectedColumnKeys}

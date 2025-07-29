@@ -57,12 +57,7 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
               setValue={() => { }}
               options={addressSelectOptions.ilce ?? []}
             />
-            {/* <SelectInput
-              placeholder="Cadde/Sokak seçiniz"
-              label="Cadde/Sokak"
-              setValue={() => {}}
-              options={addressSelectOptions.sokak ?? []}
-            /> */}
+            
             <SelectInput
               placeholder="Mahalle seçiniz"
               label="Mahalle"
@@ -148,7 +143,6 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                 <Input label="İl" disabled={true} value={"Diyarbakır"} />
                 <Input label="İlçe" disabled={true} value={"Kayapınar"} />
                 <Input label="Mahalle" disabled={true} value={"Peyas"} />
-                {/* <Input label="Cadde/Sokak" disabled={true} value={"Gül"} /> */}
               </>
             ) : null}
             {drawerValues.formType == "plansız" ? (

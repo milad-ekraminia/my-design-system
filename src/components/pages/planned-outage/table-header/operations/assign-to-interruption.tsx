@@ -1,0 +1,54 @@
+import { AddCalenderSvg } from "@/assets/icons/add-calender-svg";
+import { getClassNames } from "@/helpers/get-class-names";
+interface AssignToInterruptionProps {
+  setIsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setDrawerValues: React.Dispatch<
+    React.SetStateAction<{
+      title: string;
+      type: string;
+      formType: string;
+      description?: string;
+    }>
+  >;
+  isDrawerOpen: boolean;
+  selectedRows: number[];
+}
+const AssignToInterruption = ({
+  setDrawerValues,
+  setIsDrawerOpen,
+  isDrawerOpen,
+  selectedRows,
+}: AssignToInterruptionProps) => {
+  const optionsHandler = () => {
+    setIsDrawerOpen(!isDrawerOpen);
+    setDrawerValues({
+      title: "Planlı Kesinti Oluştur",
+      formType: "planlı",
+      type: "form",
+    });
+  };
+  return (
+    <button
+      className={getClassNames("menu-item", [
+        [selectedRows?.length != 0, "disabled"],
+        [selectedRows?.length != 0, "bottom-disabled"],
+      ])}
+      disabled={selectedRows?.length != 0}
+      onClick={() => {
+        optionsHandler();
+      }}
+    >
+      <div className="menu-item__tooltip-bottom">
+        <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+      </div>
+      <div className="menu-item-text">
+        <div className="menu-item-text-title">
+          <AddCalenderSvg stroke="#475467" />
+          <span>Planlı Kesinti Oluştur</span>
+        </div>
+      </div>
+    </button>
+  );
+};
+
+export default AssignToInterruption;

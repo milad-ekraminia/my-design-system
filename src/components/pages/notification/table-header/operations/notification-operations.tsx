@@ -8,9 +8,11 @@ import NotificationOperationsSections from "./notification-operations-sections";
 
 interface OperationsProps {
   selectedRows?: number[];
+  data: any;
 }
 export const NotificationOperations = ({
   selectedRows = [],
+  data,
 }: OperationsProps) => {
   const {
     isDropdownOpen,
@@ -21,6 +23,7 @@ export const NotificationOperations = ({
     forwardDrawer,
     drawerValues,
     cancelationStep,
+    seperateInterruptionShow,
     toggleDropdown,
     handleCancel,
     handleCloseModal,
@@ -30,21 +33,22 @@ export const NotificationOperations = ({
     setIsDetailsDrawerOpen,
     setTableDrawer,
     setForwardDrawer,
+    setSeperateInterruptionShow,
   } = useNotificationOperations();
   return (
     <>
       <DropdownWrapper
         title={
           <div className="operation-title">
-            <span >Operasyonlar</span>
+            <span>Operasyonlar</span>
             <div className="operation-title-amount">
               {selectedRows?.length > 0 ? selectedRows?.length : ""} Bildirim
             </div>
           </div>
         }
         toggleBtn={
-          <Button onClick={() => { }} variant="secondary" leftIcon={<ListSvg />}>
-            <span >Operasyonlar</span>
+          <Button onClick={() => {}} variant="secondary" leftIcon={<ListSvg />}>
+            <span>Operasyonlar</span>
           </Button>
         }
         closeButton={true}
@@ -55,6 +59,7 @@ export const NotificationOperations = ({
           selectedRows={selectedRows}
           toggleDropdown={toggleDropdown}
           isDropdownOpen={isDropdownOpen}
+          data={data}
         />
       </DropdownWrapper>
       <NotificationOperationsSections
@@ -73,6 +78,9 @@ export const NotificationOperations = ({
         handleCancel={handleCancel}
         handleConfirm={handleConfirm}
         handleCloseModal={handleCloseModal}
+        notifData={data}
+        seperateInterruptionShow={seperateInterruptionShow}
+        setSeperateInterruptionShow={setSeperateInterruptionShow}
       />
     </>
   );

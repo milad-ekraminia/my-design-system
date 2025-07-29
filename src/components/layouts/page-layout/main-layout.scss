@@ -41,5 +41,15 @@
         grid-template-rows: auto;
       }
     }
+    &__planned-outage {
+      grid-template-rows: 44px 108px auto;
+      gap: var(--spacing-md) !important;
+
+    }
+    &__ogss-outage {
+      grid-template-rows: 44px  auto;
+      gap: var(--spacing-md) !important;
+
+    }
   }
 }

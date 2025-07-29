@@ -12,6 +12,7 @@ import TableRow from "./table-row/table-row";
 import "./table.scss";
 import Pagination from "@/components/ui/Table/pagination/Pagination";
 import { getClassNames } from "@/helpers/get-class-names";
+import noData from "@/assets/images/no-table-data.svg";
 
 const Table = <T,>({
   isLoading,
@@ -34,7 +35,13 @@ const Table = <T,>({
   setCurrentPage,
   currentPage,
   pageSize,
-  setPageSize
+  setPageSize,
+  appliedFilters,
+  onFilterChange,
+  onFilterSubmit,
+  onFilterClear,
+  removeFilterByKey,
+  noDataPlaceHolder = '',
 }: ITableProps<T>) => {
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const totalPages = totalPagesProp ?? 10;
@@ -59,8 +66,8 @@ const Table = <T,>({
 
     getCoreRowModel: getCoreRowModel(),
     getExpandedRowModel: getExpandedRowModel(),
-    getSubRows: (row) => row?.children,
-    getRowCanExpand: (row) => !!row.original?.children,
+    getSubRows: (row: any) => row?.children,
+    getRowCanExpand: (row: any) => !!row.original?.children,
     state: {
       expanded: expanded,
     },
@@ -82,8 +89,15 @@ const Table = <T,>({
 
   const renderNotExist = useCallback(
     () => (
-      <div className=" no-data">
-        <p>no element was found</p>
+      <div className="not-exists-table">
+       {noDataPlaceHolder ? noDataPlaceHolder:<>  <img
+          src={noData}
+          alt={"NoDataAvailable"}
+          className="not-exists-table__image"
+        />
+        <p className="not-exists">
+          Görüntülenecek herhangi bir veri bulunmamaktadır.
+        </p> </>}
       </div>
     ),
     []
@@ -101,7 +115,8 @@ const Table = <T,>({
       tableContainerRef.current?.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
-
+  const ROW_HEIGHT = 40;
+  const LOADING_ROWS = 8;
   return (
     <div
       className={getClassNames("table-wrapper", [
@@ -110,7 +125,7 @@ const Table = <T,>({
     >
       {headerChildren}
       <div ref={tableContainerRef} className={`table-container`}>
-        {isLoading && (
+        {isLoading ? (
           <div
             className="loading-overlay"
             style={{
@@ -123,8 +138,22 @@ const Table = <T,>({
           >
             {renderLoading?.()}
           </div>
-        )}
-
+        ) : null}
+        {!isLoading && data?.length === 0 ? (
+          <div
+            style={{
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              transform: "translate(-50%,-50%) ",
+              zIndex: "10",
+            }}
+          >
+            <div style={{ height: "100%", width: "100%" }}>
+              {renderNotExist()}
+            </div>
+          </div>
+        ) : null}
         <table className="table-x">
           <TableHeader
             headerGroups={table.getHeaderGroups()}
@@ -133,21 +162,25 @@ const Table = <T,>({
             selectedRows={selectedRows}
             data={data}
             hasRadio={hasRadio}
+            appliedFilters={appliedFilters}
+            onFilterChange={onFilterChange}
+            onFilterSubmit={onFilterSubmit}
+            onFilterClear={onFilterClear}
+            removeFilterByKey={removeFilterByKey}
           />
           <tbody
             className="table-body"
             style={{
               maxHeight: maxHeight,
-              height: `${rowVirtualizer.getTotalSize()}px`,
+              height:
+                isLoading || data?.length === 0
+                  ? `${ROW_HEIGHT * LOADING_ROWS}px`
+                  : `${rowVirtualizer.getTotalSize()}px`,
               minHeight: isLoading ? "400px" : "",
             }}
           >
-            {!isLoading && data?.length === 0 ? (
-              <tr>
-                <td colSpan={columns.length}>{renderNotExist()}</td>
-              </tr>
-            ) : (
-              !isLoading &&
+            {!isLoading &&
+              data?.length !== 0 &&
               rowVirtualizer.getVirtualItems().map((virtualRow) => {
                 const row = rows[virtualRow.index];
 
@@ -173,8 +206,7 @@ const Table = <T,>({
                     />
                   </React.Fragment>
                 );
-              })
-            )}
+              })}
           </tbody>
         </table>
       </div>

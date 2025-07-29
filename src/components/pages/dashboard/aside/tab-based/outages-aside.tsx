@@ -17,7 +17,6 @@ const OutagesAside = () => {
 
   const formatDate = (date: Date) => {
     if (!(date instanceof Date) || isNaN(date.getTime())) {
-      console.warn("Invalid date:", date);
       return "";
     }
     return date.toISOString().split("T")[0];
@@ -42,7 +41,6 @@ const OutagesAside = () => {
     const end = new Date(endRaw);
 
     if (isNaN(start.getTime()) || isNaN(end.getTime())) {
-      console.warn("Invalid date range selected:", startRaw, endRaw);
       return;
     }
 

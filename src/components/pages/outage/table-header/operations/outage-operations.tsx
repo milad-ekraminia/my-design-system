@@ -8,8 +8,12 @@ import OutageOperationSections from "./outage-operations-sections";
 
 interface OperationsProps {
   selectedRows?: number[];
+  outageData: any;
 }
-export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
+export const OutageOperations = ({
+  selectedRows = [],
+  outageData,
+}: OperationsProps) => {
   const {
     isModalOpen,
     treeChartModal,
@@ -41,7 +45,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           </div>
         }
         toggleBtn={
-          <Button onClick={() => { }} variant="secondary" leftIcon={<ListSvg />}>
+          <Button onClick={() => {}} variant="secondary" leftIcon={<ListSvg />}>
             <span>Operasyonlar</span>
           </Button>
         }
@@ -56,6 +60,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
           setDrawerValues={setDrawerValues}
           setIsDrawerOpen={setIsDrawerOpen}
           isDrawerOpen={isDrawerOpen}
+          outageData={outageData}
         />
       </DropdownWrapper>
       <OutageOperationSections
@@ -75,6 +80,7 @@ export const OutageOperations = ({ selectedRows = [] }: OperationsProps) => {
         modalSizeHanlder={modalSizeHanlder}
         closeDrawer={closeDrawer}
         cancelationStep={cancelationStep}
+        outageData={outageData}
       />
     </>
   );

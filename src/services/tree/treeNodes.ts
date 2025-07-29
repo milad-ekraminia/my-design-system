@@ -14,3 +14,9 @@ export async function fetchTreeNodes(params: TreeParams) {
     dataParams: params,
   });
 }
+export async function fetchSimsTreeNodes(params: any) {
+  return await getData({
+    endPoint: `non-recurring-tree-nodes-parallel${params}`,
+    type: "get",
+  });
+}

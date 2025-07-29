@@ -5,13 +5,15 @@ import {
   outageOperationColumns,
   outageOperationData,
 } from "@/helpers/data/outage";
-import { useState } from "react";
+import { JSX, useState } from "react";
 import CancelNotification from "./cancel-notification";
-import DetailsDrawer from "./details-drawer";
 import { DrawerForms } from "./drawer-forms";
 import { DrawerTable } from "./drawer-table";
 import EnergyDrawer from "./energy-drawer";
 import RedirectOutage from "./redirect-outage";
+import { DetailDrawerWrapper } from "./details/details-drawer-wrapper";
+import { DrawerForms as NotificationForm } from "@/components/pages/notification/table-header/operations/drawer-forms";
+import ArchiveOutage from "./archive-outage";
 
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -32,7 +34,6 @@ interface OperationsSectionProps {
   };
   modalSize: "lg" | "full";
   cancelationStep: number;
-
   setIsDrawerOpen: (value: boolean) => void;
   setTableDrawer: (value: boolean) => void;
   handleCloseModal: () => void;
@@ -46,6 +47,7 @@ interface OperationsSectionProps {
   handleCancel: () => void;
   modalSizeHanlder: () => void;
   closeDrawer: () => void;
+  outageData: any;
 }
 const OutageOperationSections = ({
   selectedRows,
@@ -64,6 +66,7 @@ const OutageOperationSections = ({
   setTableDrawer,
   modalSizeHanlder,
   closeDrawer,
+  outageData,
 }: OperationsSectionProps) => {
   const [formValues, setFormValues] = useState({
     reason: -1,
@@ -73,32 +76,54 @@ const OutageOperationSections = ({
 
   return (
     <>
-      <NotificationModal
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
-        title={modalValues.title}
-        // description={modalValues.description}
-        onConfirm={() => {
-          handleConfirm({ chosenRows: selectedRows, formValues });
-        }}
-        onCancel={handleCancel}
-        submitButtonText={"Onayla"}
-        cancelButtonText="Vazgeç"
-        footerType="confirmationNotif"
-        modalSize="md"
-      >
-        <CancelNotification
+      {modalValues?.type == "cancel-notif" ? (
+        <NotificationModal
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+          title={modalValues.title}
+          onConfirm={() => {
+            handleConfirm({ chosenRows: selectedRows, formValues });
+          }}
+          onCancel={handleCancel}
+          submitButtonText={"Onayla"}
+          cancelButtonText="Vazgeç"
+          footerType="confirmationNotif"
+          modalSize="md"
+        >
+          <CancelNotification
+            selectedRows={selectedRows}
+            modalValues={modalValues}
+            cancelationStep={cancelationStep}
+            handleCloseModal={handleCloseModal}
+            formValues={formValues}
+            setFormValues={setFormValues}
+            chosenRows={chosenRows}
+            setChosenRows={setChosenRows}
+          />
+        </NotificationModal>
+      ) : null}
+      {modalValues?.type == "archive-notif" ? (
+        <ArchiveOutage
           selectedRows={selectedRows}
           modalValues={modalValues}
-          cancelationStep={cancelationStep}
-          handleCloseModal={handleCloseModal}
+          outageData={outageData}
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+          title={modalValues.title}
+          handleConfirm={handleConfirm}
+          onCancel={handleCancel}
           formValues={formValues}
-          setFormValues={setFormValues}
-          chosenRows={chosenRows}
-          setChosenRows={setChosenRows}
         />
-      </NotificationModal>
-
+      ) : null}
+      {drawerValues?.formType == "plansız" ? (
+        <NotificationForm
+          drawerValues={drawerValues}
+          onClose={() => {
+            setIsDrawerOpen(false);
+          }}
+          isOpen={isDrawerOpen}
+        />
+      ) : null}
       <DrawerTable
         title="Kesintiye Ata"
         onClose={() => {
@@ -108,39 +133,46 @@ const OutageOperationSections = ({
         data={outageOperationData}
         columns={outageOperationColumns}
       />
-      <Drawer
-        isOpen={isDrawerOpen}
-        onClose={() => {
-          setIsDrawerOpen(false);
-        }}
-        title={drawerValues?.title}
-        hasFooter={drawerValues?.type !== "data"}
-        size={drawerValues?.type == "data" ? "lg" : "md"}
-        closeBtnText={
-          drawerValues?.type == "energy" ||
-          drawerValues?.type == "redirect-outage"
-            ? "Vazgeç "
-            : undefined
-        }
-        submitBtnText={
-          drawerValues?.type == "energy" ? "Enerji Ver" : undefined
-        }
-      >
-        {drawerValues?.type == "data" ? (
-          <DetailsDrawer
-            onClose={() => {
-              setIsDrawerOpen(false);
-            }}
-          />
-        ) : null}
-        {drawerValues?.type == "energy" ? <EnergyDrawer /> : null}
-        {drawerValues?.type == "redirect-outage" ? <RedirectOutage /> : null}
-        {drawerValues?.type != "data" &&
-        drawerValues?.type != "energy" &&
-        drawerValues?.type != "redirect-outage" ? (
-          <DrawerForms drawerValues={drawerValues} />
-        ) : null}
-      </Drawer>
+      {drawerValues?.type == "energy" ? (
+        <EnergyDrawer
+          isDrawerOpen={isDrawerOpen}
+          setIsDrawerOpen={setIsDrawerOpen}
+          drawerValues={drawerValues}
+          selectedRows={selectedRows}
+          outageData={outageData}
+        />
+      ) : null}
+      {drawerValues?.formType !== "plansız" &&
+      drawerValues?.type !== "energy" ? (
+        <Drawer
+          isOpen={isDrawerOpen}
+          onClose={() => {
+            setIsDrawerOpen(false);
+          }}
+          title={drawerValues?.title}
+          hasFooter={true}
+          size={"md"}
+          closeBtnText={
+            drawerValues?.type == "redirect-outage" ? "Vazgeç " : undefined
+          }
+        >
+          {drawerValues?.type == "redirect-outage" ? <RedirectOutage /> : null}
+          {drawerValues?.type != "data" &&
+          drawerValues?.type != "energy" &&
+          drawerValues?.type != "redirect-outage" ? (
+            <DrawerForms drawerValues={drawerValues} />
+          ) : null}
+        </Drawer>
+      ) : null}
+      {drawerValues?.type == "data" ? (
+        <DetailDrawerWrapper
+          selectedRows={selectedRows}
+          isDrawerOpen={isDrawerOpen}
+          closeDrawer={() => {
+            setIsDrawerOpen(false);
+          }}
+        />
+      ) : null}
       <Drawer
         isOpen={treeChartModal}
         onClose={closeDrawer}
@@ -153,6 +185,7 @@ const OutageOperationSections = ({
             title="Tek Hat Gösterimi"
             selectedRows={selectedRows}
             modalSizeHanlder={modalSizeHanlder}
+            outageData={outageData}
           />
         ) : null}
       </Drawer>

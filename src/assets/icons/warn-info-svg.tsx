@@ -1,5 +1,4 @@
 import { SvgProps } from '@/types/icons/types';
-import React from 'react'
 
 export const WardInfoSvg = ({
   width = "20",
@@ -18,25 +17,25 @@ export const WardInfoSvg = ({
       <path
         d="M9.99998 10.9331V7.81641"
         stroke={stroke}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M9.99915 13.4388C9.88415 13.4388 9.79082 13.5321 9.79165 13.6471C9.79165 13.7621 9.88498 13.8555 9.99998 13.8555C10.115 13.8555 10.2083 13.7621 10.2083 13.6471C10.2083 13.5321 10.115 13.4388 9.99915 13.4388"
         stroke={stroke}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M11.6908 3.45062L18.0733 14.6206C18.815 15.919 17.8775 17.5348 16.3825 17.5348H3.61751C2.12167 17.5348 1.18417 15.919 1.92667 14.6206L8.30917 3.45062C9.05667 2.14146 10.9433 2.14146 11.6908 3.45062Z"
         stroke={stroke}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

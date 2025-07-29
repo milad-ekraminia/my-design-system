@@ -23,7 +23,6 @@ const NotificationsAside = () => {
 
   const formatDate = (date: Date) => {
     if (!(date instanceof Date) || isNaN(date.getTime())) {
-      console.warn("Invalid date:", date);
       return "";
     }
     return date.toISOString().split("T")[0];
@@ -57,7 +56,6 @@ const NotificationsAside = () => {
     const end = new Date(endRaw);
 
     if (isNaN(start.getTime()) || isNaN(end.getTime())) {
-      console.warn("Invalid date range selected:", startRaw, endRaw);
       return;
     }
 
@@ -97,7 +95,6 @@ const NotificationsAside = () => {
   };
 
   const handleBreadcrumbClick = (index: number) => {
-    console.log("index : ", index)
     if (index === -1) {
       setSeriesData(data?.map((elem: any) => ({
         x: elem.city,

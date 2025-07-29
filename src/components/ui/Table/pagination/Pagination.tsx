@@ -169,7 +169,7 @@ const MemoPagination = ({
             options={selectOptions}
             setValue={
               (value: number) => {
-                setPageSize(value);
+                setPageSize?.(value);
               }
             }
             selected={pageSize}

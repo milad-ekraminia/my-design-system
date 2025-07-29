@@ -1,335 +1,467 @@
-import DateInput from "@/components/ui/input/date-input/date-input";
-import { Input } from "@/components/ui/input/Input";
-import SelectInput from "@/components/ui/input/select-input/select-input";
 import { dateFormater } from "../format-data";
-const defaultDropdownOptions = [
-  {
-    displayName: "İçerir",
-    value: 1,
-    id: 1,
-  },
-  {
-    displayName: "Elektrik Kesintisi",
-    value: 2,
-    id: 2,
-  },
-  {
-    displayName: "Kablo Arızası",
-    value: 3,
-    id: 3,
-  },
-  {
-    displayName: "Otomatik",
-    value: 4,
-    id: 4,
-  },
-];
+import {
+  NotificationStatus,
+  PriorityTypes,
+  SourceSystems,
+  SubjectTypes,
+} from "@/definitions/enum";
+import { TableFilter } from "@/types/table-filter";
+import {
+  DateRangeFilter,
+  TextFilter,
+} from "@/components/ui/Table/filter-items/filter-items";
+import { enumToOptions } from "../enum-converter";
+import MultiSelectInput from "@/components/ui/input/multi-select-input/multi-select-input";
 
+const noop = () => {};
 
-export const notificationColumns = (handleRowClick: (rowData: number) => void) => [
-  // 2. Bildirim ID - Dropdown
+export const notificationColumns = (
+  handleRowClick: (rowData: number) => void,
+  t: any,
+  appliedFilters: TableFilter[] = [],
+  onFilterChange: (
+    key: string,
+    filterType: string,
+    value: string | number | { start?: string; end?: string }
+  ) => void
+) => [
   {
-    header: "Bildirim ID",
-    accessorKey: "notificationID",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={defaultDropdownOptions}
-          setValue={(value: number) => onFilterChange(value)}
+    header: "Bildirim Numarası",
+    accessorKey: "notificationId",
+    size: 180,
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "notificationId"
+      );
+
+      return (
+        <TextFilter
+          columnKey="notificationId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
         />
-      </div>
-    ),
-    cell: ({ getValue }) => (
-      <button
-        className="outage-document-cell"
-        onClick={() => handleRowClick(getValue())}
-        style={{
-          cursor: "pointer",
-          color: "blue",
-          background: "none",
-          fontSize: "16px",
-          textDecorationLine: "underline",
-        }}
-      >
-        <span>{getValue()}</span>
-      </button>
-    ),
+      );
+    },
+    cell: ({ row }: any) => {
+      const info = row.original;
+
+      return (
+        <button
+          className="outage-document-cell"
+          onClick={() => handleRowClick(info)}
+          style={{
+            cursor: "pointer",
+            color: "blue",
+            background: "none",
+            fontSize: "16px",
+            textDecorationLine: "underline",
+          }}
+        >
+          <span>{info?.notificationId}</span>
+        </button>
+      );
+    },
   },
   // 3. Kaynak Kodu - Dropdown
   {
     header: "Kaynak Kodu",
     accessorKey: "sourceName",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={defaultDropdownOptions}
-          setValue={(value: number) => onFilterChange(value)}
+    cell: ({ row }: any) => {
+      const raw = row.original; // your ISO date string
+      const sourceKey = SourceSystems[raw?.sourceName]; // e.g., "WFM"
+      const translated = sourceKey
+        ? t(`Enum.${sourceKey}`, { defaultValue: sourceKey })
+        : "-";
+      return <>{translated}</>;
+    },
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find((f) => f.key === "sourceName");
+
+      return (
+        <MultiSelectInput
+          options={enumToOptions(SourceSystems).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
+          setValue={(value: any) =>
+            onFilterChange("sourceName", "equals", value)
+          }
+          selected={existingFilter?.value as any}
         />
-      </div>
-    ),
+      );
+    },
   },
 
   // 5. Crm Dış Id - Dropdown
   {
-    header: "Crm Dış Id",
+    header: "Çağrı Merkezi Numarası",
+    size: 200,
     accessorKey: "crmExternalId",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={defaultDropdownOptions}
-          setValue={(value: number) => onFilterChange(value)}
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "crmExternalId"
+      );
+
+      return (
+        <TextFilter
+          columnKey="crmExternalId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
         />
-      </div>
-    ),
+      );
+    },
   },
 
   // 8. Kesinti ID - Dropdown
   {
-    header: "Kesinti ID",
-    accessorKey: "outageID",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={defaultDropdownOptions}
-          setValue={(value: number) => onFilterChange(value)}
+    header: "Kesinti Numarası",
+    accessorKey: "outageId",
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find((f) => f.key === "outageId");
+
+      return (
+        <TextFilter
+          columnKey="outageId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
         />
-      </div>
-    ),
+      );
+    },
   },
-  // 9. Bağlantı Durumu - Datepicker
+
   {
     header: "Bağlantı Durumu",
     accessorKey: "outageStatus",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <DateInput
-          placeHolder="Tarih seçiniz"
-          onChange={(e) => onFilterChange(e.target.value)}
+    cell: ({ row }: any) => {
+      const raw = row.original;
+      const translated = raw?.outageStatus
+        ? t(`Enum.${raw?.outageStatus}`)
+        : "-";
+      return <>{translated}</>;
+    },
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "outageStatus"
+      );
+
+      return (
+        <MultiSelectInput
+          options={[
+            {
+              displayName: "Bağlı",
+              value: "OutageRelated",
+              id: "OutageRelated",
+            },
+            {
+              displayName: "Bağlı Değil",
+              value: "NotOutageRelated",
+              id: "OutageRelated",
+            },
+          ]}
+          placeholder="Seçiniz"
+          setValue={(value: any) =>
+            onFilterChange("outageStatus", "equals", value)
+          }
+          selected={existingFilter?.value as any}
         />
-      </div>
-    ),
+      );
+    },
   },
   // 10. Oluşturulma Tarihi - Datepicker
   {
     header: "Oluşturulma Tarihi",
     accessorKey: "createdAt",
-    cell: (info) => {
-      const raw = info.getValue(); // your ISO date string
-
-      // no value?
+    cell: (info: any) => {
+      const raw = info.getValue();
       if (!raw) return "-";
-
-      // pull out the year and bail if < 2000
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
-
-      // otherwise format as normal
       return dateFormater(raw);
     },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <DateInput
-          placeHolder="Tarih seçiniz"
-          onChange={(e) => onFilterChange(e.target.value)}
+    filterComponent: () => {
+      const filter = appliedFilters.find(
+        (f) => f.key === "createdAt" && f.filterType === "between"
+      );
+
+      const value = (filter?.value ?? {}) as { start?: string; end?: string };
+
+      return (
+        <DateRangeFilter
+          onFilterChange={onFilterChange ?? noop}
+          value={value}
+          type={"createdAt"}
         />
-      </div>
-    ),
+      );
+    },
+  },
+  {
+    header: "Kayıt Tarihi",
+    accessorKey: "recordedAt",
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+      return dateFormater(raw);
+    },
+    filterComponent: () => {
+      const filter = appliedFilters.find(
+        (f) => f.key === "recordedAt" && f.filterType === "between"
+      );
+
+      const value = (filter?.value ?? {}) as { start?: string; end?: string };
+
+      return (
+        <DateRangeFilter
+          onFilterChange={onFilterChange ?? noop}
+          value={value}
+          type={"recordedAt"}
+        />
+      );
+    },
   },
 
   // 12. Şehir - Dropdown
   {
     header: "Şehir",
     accessorKey: "city",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={defaultDropdownOptions}
-          setValue={(value: number) => onFilterChange(value)}
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find((f) => f.key === "city");
+
+      return (
+        <TextFilter
+          columnKey="city"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
         />
-      </div>
-    ),
+      );
+    },
   },
   // 1. İlçe - Dropdown
   {
     header: "İlçe",
     accessorKey: "district",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={defaultDropdownOptions}
-          setValue={(value: number) => onFilterChange(value)}
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find((f) => f.key === "district");
+
+      return (
+        <TextFilter
+          columnKey="district"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
         />
-      </div>
-    ),
+      );
+    },
   },
   // 2. Mahalle/Semt - Input
   {
-    header: "Mahalle/Semt",
+    header: "Mahalle",
     accessorKey: "neighborhood",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "neighborhood"
+      );
+
+      return (
+        <TextFilter
+          columnKey="neighborhood"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
         />
-      </div>
-    ),
-  },
-  // 3. Cadde/Sokak - Input
-  {
-    header: "Cadde/Sokak",
-    accessorKey: "street",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
+      );
+    },
   },
 
   // 6. Tesisat Id - Input
   {
-    header: "Tesisat Id",
+    header: "Tesisat Numarası",
     accessorKey: "facilityId",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find((f) => f.key === "facilityId");
+
+      return (
+        <TextFilter
+          columnKey="facilityId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
         />
-      </div>
-    ),
+      );
+    },
   },
   // 7. Trafo Tesisat Numarası (OSOS) - Input
   {
     header: "Trafo Tesisat Numarası (OSOS)",
     accessorKey: "transformerFacilityId",
     size: 250,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "transformerFacilityId"
+      );
+
+      return (
+        <TextFilter
+          columnKey="transformerFacilityId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
         />
-      </div>
-    ),
+      );
+    },
   },
 
   // 9. Bildirim Konu Kodu - Dropdown
   {
     header: "Bildirim Konu Kodu",
     accessorKey: "subjectCode",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={defaultDropdownOptions}
-          setValue={(value: number) => onFilterChange(value)}
+    cell: ({ row }: any) => {
+      const raw = row.original; // your ISO date string
+      const subjectCode = SubjectTypes[raw?.subjectCode]; // e.g., "WFM"
+      const translated = subjectCode
+        ? t(`Enum.${subjectCode}`, { defaultValue: subjectCode })
+        : "-";
+      return <>{translated}</>;
+    },
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "subjectCode"
+      );
+
+      return (
+        <MultiSelectInput
+          options={enumToOptions(SubjectTypes).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
+          setValue={(value: any) =>
+            onFilterChange("subjectCode", "equals", value)
+          }
+          selected={existingFilter?.value as any}
         />
-      </div>
-    ),
+      );
+    },
   },
   // 10. Durum Kodu - Dropdown
   {
     header: "Durum Kodu",
     accessorKey: "statusCode",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={defaultDropdownOptions}
-          setValue={(value: number) => onFilterChange(value)}
+    cell: ({ row }: any) => {
+      const raw = row.original; // your ISO date string
+      const outageStatus = NotificationStatus[raw?.statusCode]; // e.g., "WFM"
+      const translated = outageStatus
+        ? t(`Enum.${outageStatus}`, { defaultValue: outageStatus })
+        : "-";
+      return <>{translated}</>;
+    },
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find((f) => f.key === "statusCode");
+
+      return (
+        <MultiSelectInput
+          options={enumToOptions(NotificationStatus).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
+          setValue={(value: any) =>
+            onFilterChange("statusCode", "equals", value)
+          }
+          selected={existingFilter?.value as any}
         />
-      </div>
-    ),
+      );
+    },
   },
 
   // 12. Öncelik - Dropdown
   {
     header: "Öncelik",
     accessorKey: "priority",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={defaultDropdownOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-      </div>
-    ),
-  },
-  // 13. Kayıt Tarihi - Datepicker
-  {
-    header: "Kayıt Tarihi",
-    accessorKey: "recordedAt",
-    cell: (info) => {
-      const raw = info.getValue(); // your ISO date string
-
-      // no value?
-      if (!raw) return "-";
-
-      // pull out the year and bail if < 2000
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
-
-      // otherwise format as normal
-      return dateFormater(raw);
+    cell: ({ row }: any) => {
+      const raw = row.original; // your ISO date string
+      const priority = PriorityTypes[raw?.priority]; // e.g., "WFM"
+      const translated = priority
+        ? t(`Enum.${priority}`, { defaultValue: priority })
+        : "-";
+      return <>{translated}</>;
     },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <DateInput
-          placeHolder="Tarih seçiniz"
-          onChange={(e) => onFilterChange(e.target.value)}
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find((f) => f.key === "priority");
+
+      return (
+        <MultiSelectInput
+          options={enumToOptions(PriorityTypes).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
+          setValue={(value: any) => onFilterChange("priority", "equals", value)}
+          selected={existingFilter?.value as any}
         />
-      </div>
-    ),
+      );
+    },
   },
   // 14. Şebeke Unsuru Id - Input
   {
-    header: "Şebeke Unsuru Id",
+    header: "Şebeke Unsuru Numarası",
     accessorKey: "outageNetworkGisId",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
+    size: 200,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "outageNetworkGisId"
+      );
+
+      return (
+        <TextFilter
+          columnKey="outageNetworkGisId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
         />
-      </div>
-    ),
+      );
+    },
   },
   // 15. Bileşen CBS Id - Input
   {
-    header: "Bileşen CBS Id",
+    header: "Bileşen CBS Numarası",
     accessorKey: "notificationNetworkGisId",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
+    size: 200,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "notificationNetworkGisId"
+      );
+
+      return (
+        <TextFilter
+          columnKey="notificationNetworkGisId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
         />
-      </div>
-    ),
+      );
+    },
   },
   {
-    header: "OMP ID",
+    header: "OMP Numarası",
     accessorKey: "ompId",
-    size: 300,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri giriniz"
-          onChange={(e) => onFilterChange(e.target.value)}
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "ompId");
+
+      return (
+        <TextFilter
+          columnKey="ompId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
         />
-      </div>
-    ),
+      );
+    },
   },
 ];
 export const drawerFormsSelectOptions = [
@@ -400,52 +532,44 @@ export const drawerFormsSelectOptions = [
     ],
   },
 ];
-export const interuptionsNotificationData = [
-  {
-    id: 1,
-    bilgiler: "Kesinti Durumu",
-    mevcut: "Başladı",
-    yeni: "İptal Edildi",
-  },
-  {
-    id: 2,
-    bilgiler: "Kesinti Başlangıc Tarihi ",
-    mevcut: "2024-10-22 18:00 ",
-    yeni: "2024-10-22 18:00",
-  },
-  {
-    id: 3,
-    bilgiler: "Kesinti Bitiş Tarihi ",
-    mevcut: "2024-10-22 18:00 ",
-    yeni: "2024-10-22 18:00",
-  },
-  {
-    id: 3,
-    bilgiler: "Kesintinin kaynağı ",
-    mevcut: "OSOS ",
-    yeni: "OSOS",
-  },
-];
+
 export const interuptionsNotificationColumn = [
   {
     header: "Değişen Bilgiler",
     accessorKey: "bilgiler",
     flex: "unset",
-    size: 100,
+    size: 220,
   },
   {
     header: "Mevcut Durum",
     accessorKey: "mevcut",
     flex: "unset",
-    size: 100,
+    size: 220,
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (raw === null || raw === undefined || raw === "") return "-";
+      if (typeof raw === "string" && /\d{4}-\d{2}-\d{2}T/.test(raw)) {
+        return dateFormater(raw);
+      }
+      return raw;
+    },
   },
   {
     header: "Yeni Durum",
     accessorKey: "yeni",
     flex: "unset",
-    size: 150,
+    size: 220,
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (raw === null || raw === undefined || raw === "") return "-";
+      if (typeof raw === "string" && /\d{4}-\d{2}-\d{2}T/.test(raw)) {
+        return dateFormater(raw);
+      }
+      return raw;
+    },
   },
 ];
+
 export const notificationDetailsData = [
   {
     id: 1,
@@ -653,12 +777,7 @@ export const notificationCancelationColumn = [
     flex: "unset",
     size: 100,
   },
-  {
-    header: "Cadde/Sokak",
-    accessorKey: "streetType",
-    flex: "unset",
-    size: 100,
-  },
+
   {
     header: "Başlangıç Tarihi",
     accessorKey: "startDate",

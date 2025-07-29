@@ -4,17 +4,25 @@ import { notificationColumns as notificationColumnsConfig } from "@/helpers/data
 import { useNotifcation } from "@/hooks/notifications";
 import { useNotificationOperations } from "@/hooks/use-notification-action";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { useRef, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useEffect, useRef, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import "./notification.scss";
 import NotificationTableHeader from "./table-header/notification-table-header";
 import NotificationOperationsContent from "./table-header/operations/notification-operations-content";
 import NotificationOperationsSections from "./table-header/operations/notification-operations-sections";
+import { useTranslation } from "react-i18next";
+import { useTableFilters } from "@/hooks/use-table-filters";
+import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
+import { setOrder, setSelected } from "@/store/app/columns-slice";
 
 const NotificationTable = () => {
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
+  const { t } = useTranslation();
+  const tableName = "notification";
 
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
+  const [tempFilters, setTempFilters] = useState<FilterItem[]>([]);
+
   const [contextMenu, setContextMenu] = useState<{
     x: number;
     y: number;
@@ -30,6 +38,7 @@ const NotificationTable = () => {
     forwardDrawer,
     drawerValues,
     cancelationStep,
+    seperateInterruptionShow,
     toggleDropdown,
     handleCancel,
     handleCloseModal,
@@ -39,23 +48,84 @@ const NotificationTable = () => {
     setIsDetailsDrawerOpen,
     setTableDrawer,
     setForwardDrawer,
+    setSeperateInterruptionShow,
   } = useNotificationOperations();
-
-  const handleRowClick = (rowData: number) => {
-    dispatch(openDrawer({ title: "TBC524", type: "notification" }));
+  const {
+    filters: appliedFilters,
+    setFilter: onFilterChange,
+    clearFilters: onFilterClear,
+    removeFilterByKey,
+    setRefetchCallback,
+  } = useTableFilters(tableName);
+  const handleRowClick = (rowData: any) => {
+    dispatch(
+      openDrawer({
+        title: "TBC524",
+        type: "notification",
+        id: rowData?.notificationId,
+        rowData: rowData,
+      })
+    );
   };
 
   const [page, setPage] = useState<number>(0);
 
   const pageSize = 10;
-  const { data, isLoading } = useNotifcation(page, pageSize);
-  const notificationColumns = notificationColumnsConfig(handleRowClick);
-  const [selectedColumnKeys, setSelectedColumnKeys] = useState<string[]>(
-    notificationColumns.map((col) => col.accessorKey)
+
+  const { data, isLoading, refetch, isPending } = useNotifcation(
+    page,
+    pageSize,
+    appliedFilters
   );
-  const [columnOrder, setColumnOrder] = useState<string[]>(
-    notificationColumns.map((col) => col.accessorKey)
+  useEffect(() => {
+    setRefetchCallback(refetch);
+  }, [refetch]);
+  useEffect(() => {
+    const isEqual =
+      JSON.stringify(tempFilters) === JSON.stringify(appliedFilters);
+    if (!isEqual) {
+      setTempFilters(appliedFilters);
+    }
+  }, []);
+  const setFilter = (key: string, filterType: string, value: any) => {
+    const isEmpty =
+      value === "" ||
+      value == null ||
+      (Array.isArray(value) && value.length === 0) ||
+      (typeof value === "object" &&
+        !Array.isArray(value) &&
+        !value.start?.trim() &&
+        !value.end?.trim());
+
+    setTempFilters((prev) => {
+      if (isEmpty) {
+        // Remove filter by key
+        return prev.filter((f) => f.key !== key);
+      } else {
+        // Replace or add the filter
+        const others = prev.filter((f) => f.key !== key);
+        return [...others, { key, filterType, value }];
+      }
+    });
+  };
+  const notificationColumns = notificationColumnsConfig(
+    handleRowClick,
+    t,
+    tempFilters,
+    setFilter
   );
+  const defaultSelected = notificationColumns.map((col) => col.accessorKey);
+
+  const defultOrder = notificationColumns.map((col) => col.accessorKey);
+
+  const {
+    order: reduxOrder = defultOrder,
+    selected: reduxSelected = defaultSelected,
+  } = useSelector((state: any) => state.columns[tableName] ?? {});
+
+  const [selectedColumnKeys, setSelectedColumnKeys] =
+    useState<string[]>(reduxSelected);
+  const [columnOrder, setColumnOrder] = useState<string[]>(reduxOrder);
 
   const effectiveColumns = columnOrder
     .filter((accessorKey) => selectedColumnKeys.includes(accessorKey))
@@ -63,7 +133,13 @@ const NotificationTable = () => {
       notificationColumns.find((col) => col.accessorKey === accessorKey)
     )
     .filter(Boolean) as typeof notificationColumns;
+  useEffect(() => {
+    dispatch(setOrder({ table: tableName, order: columnOrder }));
+  }, [columnOrder]);
 
+  useEffect(() => {
+    dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
+  }, [selectedColumnKeys]);
   const handleContextMenu = (
     event: React.MouseEvent<HTMLElement>,
     rowId?: number
@@ -103,9 +179,8 @@ const NotificationTable = () => {
   };
 
   const selectRowsHandler = (id: number, isAll = false) => {
-    console.log("selectRowsHandler : ", id, isAll, selectedRows)
     if (isAll) {
-      if (selectedRows?.length === data?.items.length) {
+      if (selectedRows?.length === data?.data?.items.length) {
         deselectAllRows();
       } else {
         selectAllRows();
@@ -120,7 +195,7 @@ const NotificationTable = () => {
   };
 
   const selectAllRows = () => {
-    setSelectedRows(data?.data?.items.map((row) => row.notificationID));
+    setSelectedRows(data?.data?.items.map((row: any) => row.notificationId));
   };
 
   const deselectAllRows = () => {
@@ -128,6 +203,22 @@ const NotificationTable = () => {
   };
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
+    setSelectedRows([]);
+    refetch(); // ✅ manual refetch on page change
+  };
+
+  const onFilterSubmit = () => {
+    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
+    setPage(0); // reset page
+  };
+  const removeTempFilterByKey = (key: any) => {
+    const temperoryFilters = tempFilters?.filter((f) => f.key !== key);
+    setTempFilters(temperoryFilters);
+    removeFilterByKey(key);
+  };
+  const tableWholeFilterClear = () => {
+    setTempFilters([]);
+    onFilterClear();
   };
   return (
     <>
@@ -144,7 +235,7 @@ const NotificationTable = () => {
         <Table
           data={data?.data?.items ?? []}
           columns={effectiveColumns}
-          isLoading={isLoading}
+          isLoading={isLoading || isPending}
           renderLoading={() => <Loader />}
           maxHeight="400px"
           headerChildren={
@@ -154,17 +245,24 @@ const NotificationTable = () => {
               selectedColumnKeys={selectedColumnKeys}
               columnOrder={columnOrder}
               setColumnOrder={setColumnOrder}
+              data={data?.data?.items ?? []}
+              onFilterClear={tableWholeFilterClear}
             />
           }
           selectRowsHandler={selectRowsHandler}
           hasCheckbox
           selectedRows={selectedRows}
           handleContextMenu={handleContextMenu}
-          idKey="notificationID"
+          idKey="notificationId"
           totalPagesProp={data?.totalPages}
           setCurrentPage={setPage}
           currentPage={page}
           pageChangeHanlder={handlePageChange}
+          appliedFilters={appliedFilters}
+          onFilterChange={onFilterChange}
+          onFilterSubmit={onFilterSubmit}
+          onFilterClear={onFilterClear}
+          removeFilterByKey={removeTempFilterByKey}
         />
         {contextMenu && (
           <div
@@ -179,6 +277,7 @@ const NotificationTable = () => {
               borderRadius: "12px",
               maxHeight: "420px",
               overflowY: "scroll",
+              minWidth: "330px",
             }}
             ref={contextMenuRef}
           >
@@ -187,6 +286,7 @@ const NotificationTable = () => {
               selectedRows={selectedRows}
               toggleDropdown={toggleDropdown}
               isDropdownOpen={isDropdownOpen}
+              data={data?.data?.items ?? []}
             />
           </div>
         )}
@@ -207,6 +307,9 @@ const NotificationTable = () => {
         handleCancel={handleCancel}
         handleConfirm={handleConfirm}
         handleCloseModal={handleCloseModal}
+        seperateInterruptionShow={seperateInterruptionShow}
+        setSeperateInterruptionShow={setSeperateInterruptionShow}
+        notifData={data?.data?.items ?? []}
       />
     </>
   );

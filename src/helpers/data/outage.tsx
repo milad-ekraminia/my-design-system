@@ -4,340 +4,23 @@ import { TrashSvg } from "@/assets/icons/trash-svg";
 import DateInput from "@/components/ui/input/date-input/date-input";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
-import { TextArea } from "@/components/ui/input/textarea/textarea";
 import { dateFormater } from "../format-data";
 import { getTodayDate } from "../get-today-date";
+import {
+  DocumentTypes,
+  OutageCauseTypes,
+  OutageReasonTypes,
+  OutageSourceTypes,
+  SourceSystems,
+} from "@/definitions/enum";
+import { TFunction } from "i18next";
+import { DownloadSvgIcon } from "@/assets/icons/download-svg-icon";
+import { XlsFileSvg } from "@/assets/icons/xls-file-svg";
+import { JpegFileSvg } from "@/assets/icons/jpeg-file-svg";
+import { DocxFileSvg } from "@/assets/icons/docx-file-svg";
 
 const todayDate = getTodayDate();
-export const outageData = [
-  {
-    id: 1,
-    OutageId: 101,
-    WfmId: 202,
-    CrmStatus: "Open",
-    StartDateTime: "2023-10-01T08:00:00",
-    EndDateTime: "2023-10-01T12:00:00",
-    OutageDurationSeconds: 14400,
-    City: "Istanbul",
-    District: "Kadikoy",
-    Neighborhood: "Moda",
-    Street: "Bağdat Caddesi",
-    Description: "Planned maintenance outage",
-    OutageStatusTypeId: 1,
-    OutageComplaintTypeId: 2,
-    PlannedReasonTypeId: 3,
-    PlannedStartDateTime: "2023-10-01T07:30:00",
-    PlannedEndDateTime: "2023-10-01T12:30:00",
-    OutageTypeId: 4,
-    CbsId: "CBS101",
-    CreationDateTime: "2023-09-25T09:00:00",
-    UpdateDateTime: "2023-09-30T10:00:00",
-    AffectedCustomerCount: 150,
-    SourceCode: "SC101",
-    StationName: "Station A",
-    GisName: "GIS-001",
-    Step: "Step 1",
-    Username: "userA",
-    ReasonCode: "R001",
-    CauseCode: "C001",
-    OmpId: "OMP101",
-  },
-  {
-    id: 2,
-    OutageId: 102,
-    WfmId: 203,
-    CrmStatus: "Closed",
-    StartDateTime: "2023-10-02T09:00:00",
-    EndDateTime: "2023-10-02T11:00:00",
-    OutageDurationSeconds: 7200,
-    City: "Ankara",
-    District: "Cankaya",
-    Neighborhood: "Kizilay",
-    Street: "Atatürk Bulvarı",
-    Description: "Unexpected outage due to technical issues",
-    OutageStatusTypeId: 2,
-    OutageComplaintTypeId: 3,
-    PlannedReasonTypeId: 4,
-    PlannedStartDateTime: "2023-10-02T08:30:00",
-    PlannedEndDateTime: "2023-10-02T11:30:00",
-    OutageTypeId: 5,
-    CbsId: "CBS102",
-    CreationDateTime: "2023-09-26T10:00:00",
-    UpdateDateTime: "2023-10-01T11:00:00",
-    AffectedCustomerCount: 200,
-    SourceCode: "SC102",
-    StationName: "Station B",
-    GisName: "GIS-002",
-    Step: "Step 2",
-    Username: "userB",
-    ReasonCode: "R002",
-    CauseCode: "C002",
-    OmpId: "OMP102",
-  },
-  {
-    id: 3,
-    OutageId: 103,
-    WfmId: 203,
-    CrmStatus: "Closed",
-    StartDateTime: "2023-10-02T09:00:00",
-    EndDateTime: "2023-10-02T11:00:00",
-    OutageDurationSeconds: 7200,
-    City: "Ankara",
-    District: "Cankaya",
-    Neighborhood: "Kizilay",
-    Street: "Atatürk Bulvarı",
-    Description: "Unexpected outage due to technical issues",
-    OutageStatusTypeId: 2,
-    OutageComplaintTypeId: 3,
-    PlannedReasonTypeId: 4,
-    PlannedStartDateTime: "2023-10-02T08:30:00",
-    PlannedEndDateTime: "2023-10-02T11:30:00",
-    OutageTypeId: 5,
-    CbsId: "CBS102",
-    CreationDateTime: "2023-09-26T10:00:00",
-    UpdateDateTime: "2023-10-01T11:00:00",
-    AffectedCustomerCount: 200,
-    SourceCode: "SC102",
-    StationName: "Station B",
-    GisName: "GIS-002",
-    Step: "Step 2",
-    Username: "userB",
-    ReasonCode: "R002",
-    CauseCode: "C002",
-    OmpId: "OMP102",
-  },
-  {
-    id: 4,
-    OutageId: 104,
-    WfmId: 203,
-    CrmStatus: "Closed",
-    StartDateTime: "2023-10-02T09:00:00",
-    EndDateTime: "2023-10-02T11:00:00",
-    OutageDurationSeconds: 7200,
-    City: "Ankara",
-    District: "Cankaya",
-    Neighborhood: "Kizilay",
-    Street: "Atatürk Bulvarı",
-    Description: "Unexpected outage due to technical issues",
-    OutageStatusTypeId: 2,
-    OutageComplaintTypeId: 3,
-    PlannedReasonTypeId: 4,
-    PlannedStartDateTime: "2023-10-02T08:30:00",
-    PlannedEndDateTime: "2023-10-02T11:30:00",
-    OutageTypeId: 5,
-    CbsId: "CBS102",
-    CreationDateTime: "2023-09-26T10:00:00",
-    UpdateDateTime: "2023-10-01T11:00:00",
-    AffectedCustomerCount: 200,
-    SourceCode: "SC102",
-    StationName: "Station B",
-    GisName: "GIS-002",
-    Step: "Step 2",
-    Username: "userB",
-    ReasonCode: "R002",
-    CauseCode: "C002",
-    OmpId: "OMP102",
-  },
-  {
-    id: 5,
-    OutageId: 105,
-    WfmId: 203,
-    CrmStatus: "Closed",
-    StartDateTime: "2023-10-02T09:00:00",
-    EndDateTime: "2023-10-02T11:00:00",
-    OutageDurationSeconds: 7200,
-    City: "Ankara",
-    District: "Cankaya",
-    Neighborhood: "Kizilay",
-    Street: "Atatürk Bulvarı",
-    Description: "Unexpected outage due to technical issues",
-    OutageStatusTypeId: 2,
-    OutageComplaintTypeId: 3,
-    PlannedReasonTypeId: 4,
-    PlannedStartDateTime: "2023-10-02T08:30:00",
-    PlannedEndDateTime: "2023-10-02T11:30:00",
-    OutageTypeId: 5,
-    CbsId: "CBS102",
-    CreationDateTime: "2023-09-26T10:00:00",
-    UpdateDateTime: "2023-10-01T11:00:00",
-    AffectedCustomerCount: 200,
-    SourceCode: "SC102",
-    StationName: "Station B",
-    GisName: "GIS-002",
-    Step: "Step 2",
-    Username: "userB",
-    ReasonCode: "R002",
-    CauseCode: "C002",
-    OmpId: "OMP102",
-  },
-  {
-    id: 6,
-    OutageId: 106,
-    WfmId: 203,
-    CrmStatus: "Closed",
-    StartDateTime: "2023-10-02T09:00:00",
-    EndDateTime: "2023-10-02T11:00:00",
-    OutageDurationSeconds: 7200,
-    City: "Ankara",
-    District: "Cankaya",
-    Neighborhood: "Kizilay",
-    Street: "Atatürk Bulvarı",
-    Description: "Unexpected outage due to technical issues",
-    OutageStatusTypeId: 2,
-    OutageComplaintTypeId: 3,
-    PlannedReasonTypeId: 4,
-    PlannedStartDateTime: "2023-10-02T08:30:00",
-    PlannedEndDateTime: "2023-10-02T11:30:00",
-    OutageTypeId: 5,
-    CbsId: "CBS102",
-    CreationDateTime: "2023-09-26T10:00:00",
-    UpdateDateTime: "2023-10-01T11:00:00",
-    AffectedCustomerCount: 200,
-    SourceCode: "SC102",
-    StationName: "Station B",
-    GisName: "GIS-002",
-    Step: "Step 2",
-    Username: "userB",
-    ReasonCode: "R002",
-    CauseCode: "C002",
-    OmpId: "OMP102",
-  },
-  {
-    id: 7,
-    OutageId: 107,
-    WfmId: 203,
-    CrmStatus: "Closed",
-    StartDateTime: "2023-10-02T09:00:00",
-    EndDateTime: "2023-10-02T11:00:00",
-    OutageDurationSeconds: 7200,
-    City: "Ankara",
-    District: "Cankaya",
-    Neighborhood: "Kizilay",
-    Street: "Atatürk Bulvarı",
-    Description: "Unexpected outage due to technical issues",
-    OutageStatusTypeId: 2,
-    OutageComplaintTypeId: 3,
-    PlannedReasonTypeId: 4,
-    PlannedStartDateTime: "2023-10-02T08:30:00",
-    PlannedEndDateTime: "2023-10-02T11:30:00",
-    OutageTypeId: 5,
-    CbsId: "CBS102",
-    CreationDateTime: "2023-09-26T10:00:00",
-    UpdateDateTime: "2023-10-01T11:00:00",
-    AffectedCustomerCount: 200,
-    SourceCode: "SC102",
-    StationName: "Station B",
-    GisName: "GIS-002",
-    Step: "Step 2",
-    Username: "userB",
-    ReasonCode: "R002",
-    CauseCode: "C002",
-    OmpId: "OMP102",
-  },
-  {
-    id: 8,
-    OutageId: 108,
-    WfmId: 203,
-    CrmStatus: "Closed",
-    StartDateTime: "2023-10-02T09:00:00",
-    EndDateTime: "2023-10-02T11:00:00",
-    OutageDurationSeconds: 7200,
-    City: "Ankara",
-    District: "Cankaya",
-    Neighborhood: "Kizilay",
-    Street: "Atatürk Bulvarı",
-    Description: "Unexpected outage due to technical issues",
-    OutageStatusTypeId: 2,
-    OutageComplaintTypeId: 3,
-    PlannedReasonTypeId: 4,
-    PlannedStartDateTime: "2023-10-02T08:30:00",
-    PlannedEndDateTime: "2023-10-02T11:30:00",
-    OutageTypeId: 5,
-    CbsId: "CBS102",
-    CreationDateTime: "2023-09-26T10:00:00",
-    UpdateDateTime: "2023-10-01T11:00:00",
-    AffectedCustomerCount: 200,
-    SourceCode: "SC102",
-    StationName: "Station B",
-    GisName: "GIS-002",
-    Step: "Step 2",
-    Username: "userB",
-    ReasonCode: "R002",
-    CauseCode: "C002",
-    OmpId: "OMP102",
-  },
-  {
-    id: 9,
-    OutageId: 109,
-    WfmId: 203,
-    CrmStatus: "Closed",
-    StartDateTime: "2023-10-02T09:00:00",
-    EndDateTime: "2023-10-02T11:00:00",
-    OutageDurationSeconds: 7200,
-    City: "Ankara",
-    District: "Cankaya",
-    Neighborhood: "Kizilay",
-    Street: "Atatürk Bulvarı",
-    Description: "Unexpected outage due to technical issues",
-    OutageStatusTypeId: 2,
-    OutageComplaintTypeId: 3,
-    PlannedReasonTypeId: 4,
-    PlannedStartDateTime: "2023-10-02T08:30:00",
-    PlannedEndDateTime: "2023-10-02T11:30:00",
-    OutageTypeId: 5,
-    CbsId: "CBS102",
-    CreationDateTime: "2023-09-26T10:00:00",
-    UpdateDateTime: "2023-10-01T11:00:00",
-    AffectedCustomerCount: 200,
-    SourceCode: "SC102",
-    StationName: "Station B",
-    GisName: "GIS-002",
-    Step: "Step 2",
-    Username: "userB",
-    ReasonCode: "R002",
-    CauseCode: "C002",
-    OmpId: "OMP102",
-  },
-  {
-    id: 10,
-    OutageId: 110,
-    WfmId: 203,
-    CrmStatus: "Closed",
-    StartDateTime: "2023-10-02T09:00:00",
-    EndDateTime: "2023-10-02T11:00:00",
-    OutageDurationSeconds: 7200,
-    City: "Ankara",
-    District: "Cankaya",
-    Neighborhood: "Kizilay",
-    Street: "Atatürk Bulvarı",
-    Description: "Unexpected outage due to technical issues",
-    OutageStatusTypeId: 2,
-    OutageComplaintTypeId: 3,
-    PlannedReasonTypeId: 4,
-    PlannedStartDateTime: "2023-10-02T08:30:00",
-    PlannedEndDateTime: "2023-10-02T11:30:00",
-    OutageTypeId: 5,
-    CbsId: "CBS102",
-    CreationDateTime: "2023-09-26T10:00:00",
-    UpdateDateTime: "2023-10-01T11:00:00",
-    AffectedCustomerCount: 200,
-    SourceCode: "SC102",
-    StationName: "Station B",
-    GisName: "GIS-002",
-    Step: "Step 2",
-    Username: "userB",
-    ReasonCode: "R002",
-    CauseCode: "C002",
-    OmpId: "OMP102",
-  },
-];
-const crmStatusSelectOptions = [
-  {
-    displayName: "",
-    value: 1,
-    id: 1,
-  },
-];
+
 const citySelectOptions = [
   {
     displayName: "",
@@ -360,606 +43,11 @@ const outageStatusTypeIdSelectOptions = [
   },
 ];
 
-const plannedReasonTypeIdSelectOptions = [
-  {
-    displayName: "",
-    value: 1,
-    id: 1,
-  },
-];
-const sourceCodeSelectOptions = [
-  {
-    displayName: "",
-    value: 1,
-    id: 1,
-  },
-];
 const outageTypeIdSelectOptions = [
   {
     displayName: "",
     value: 1,
     id: 1,
-  },
-];
-const stationNameSelectOptions = [
-  {
-    displayName: "",
-    value: 1,
-    id: 1,
-  },
-];
-const reasonCodeSelectOptions = [
-  {
-    displayName: "",
-    value: 1,
-    id: 1,
-  },
-];
-const causeCodeSelectOptions = [
-  {
-    displayName: "",
-    value: 1,
-    id: 1,
-  },
-];
-
-export const outageColumns = (handleRowClick: (rowData: number) => void) => [
-  {
-    header: "Kesinti ID",
-    accessorKey: "outageID",
-    flex: "unset",
-    size: 200,
-    sortType: "numeric",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-
-    cell: ({ getValue }) => (
-      <button
-        className="outage-document-cell"
-        onClick={() => handleRowClick(getValue())}
-        style={{
-          cursor: "pointer",
-          color: "blue",
-          background: "none",
-          fontSize: "16px",
-          textDecorationLine: "underline",
-        }}
-      >
-        <span>{getValue()}</span>
-      </button>
-    ),
-  },
-  {
-    header: "Wfm Dış ID",
-    accessorKey: "wfmExternalId", // (Input)
-    flex: "unset",
-    size: 200,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  {
-    header: "Başlangıç Tarihi",
-    accessorKey: "startTime", // (Datepicker)
-    flex: "unset",
-    size: 250,
-    cell: (info) => {
-      const raw = info.getValue(); // your ISO date string
-
-      // no value?
-      if (!raw) return "-";
-
-      // pull out the year and bail if < 2000
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
-
-      // otherwise format as normal
-      return dateFormater(raw);
-    },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <DateInput
-          value={todayDate}
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  {
-    header: "Bitiş Tarihi",
-    accessorKey: "endTime", // (Datepicker)
-    flex: "unset",
-    size: 250,
-    cell: (info) => {
-      const raw = info.getValue(); // your ISO date string
-
-      // no value?
-      if (!raw) return "-";
-
-      // pull out the year and bail if < 2000
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
-
-      // otherwise format as normal
-      return dateFormater(raw);
-    },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <DateInput
-          value={todayDate}
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-
-  {
-    header: "Kesinti Süresi (S)",
-    accessorKey: "OutageDurationSeconds", // Use `id` instead of `accessorKey` for computed columns
-    size: 150,
-    sortType: "numeric",
-    cell: ({ row }) => {
-      const start = new Date(row.original.startTime);
-      const end = new Date(row.original.endTime);
-
-      if (isNaN(start.getTime()) || isNaN(end.getTime())) return "-";
-
-      const diffInMinutes = Math.floor(
-        (end.getTime() - start.getTime()) / 60000
-      );
-      if (diffInMinutes < 0) return "-";
-
-      const hours = Math.floor(diffInMinutes / 60);
-      const minutes = diffInMinutes % 60;
-
-      return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(
-        2,
-        "0"
-      )}`;
-    },
-    filterComponent: (onFilterChange) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri Gir (Dakika)"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  {
-    header: "Şehir",
-    accessorKey: "city", // (Dropdown)
-    flex: "unset",
-    size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={citySelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
-  },
-  {
-    header: "İlçe",
-    accessorKey: "district", // (Dropdown)
-    flex: "unset",
-    size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={districtSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
-  },
-  {
-    header: "Mahalle/Semt",
-    accessorKey: "neighborhood", // (Input)
-    flex: "unset",
-    size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  {
-    header: "Cadde/Sokak",
-    accessorKey: "street", // (Input)
-    flex: "unset",
-    size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  {
-    header: "Açıklama",
-    accessorKey: "description", // (Textarea)
-    flex: "unset",
-    size: 200,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <TextArea
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  {
-    header: "Durum Kodu",
-    accessorKey: "status", // (Dropdown)
-    flex: "unset",
-    size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={outageStatusTypeIdSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
-  },
-
-  {
-    header: "Planlı Kesinti Neden Kodu",
-    accessorKey: "plannedOutageReason", // (Dropdown)
-    flex: "unset",
-    size: 250,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={plannedReasonTypeIdSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
-  },
-  {
-    header: "Planlanan Başlangıç",
-    accessorKey: "plannedStart", // (Datepicker)
-    flex: "unset",
-    size: 250,
-    cell: (info) => {
-      const raw = info.getValue(); // your ISO date string
-
-      // no value?
-      if (!raw) return "-";
-
-      // pull out the year and bail if < 2000
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
-
-      // otherwise format as normal
-      return dateFormater(raw);
-    },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <DateInput
-          value={todayDate}
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  {
-    header: "Planlanan Bitiş",
-    accessorKey: "plannedEnd", // (Datepicker)
-    flex: "unset",
-    size: 250,
-    cell: (info) => {
-      const raw = info.getValue(); // your ISO date string
-
-      // no value?
-      if (!raw) return "-";
-
-      // pull out the year and bail if < 2000
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
-
-      // otherwise format as normal
-      return dateFormater(raw);
-    },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <DateInput
-          value={todayDate}
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  {
-    header: "Kesinti Tipi",
-    accessorKey: "outageType", // (Dropdown)
-    flex: "unset",
-    size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={outageTypeIdSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
-  },
-  {
-    header: "Kesinti Kaynağı",
-    accessorKey: "outageSourceTypeId", // (Dropdown)
-    flex: "unset",
-    size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={outageTypeIdSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
-  },
-  {
-    header: "Kesinti Nedeni",
-    accessorKey: "OutageReasonTypeId", // (Dropdown)
-    flex: "unset",
-    size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={outageTypeIdSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
-  },
-  {
-    header: "Kesinti Sebebi",
-    accessorKey: "OutageCauseTypeId", // (Dropdown)
-    flex: "unset",
-    size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={outageTypeIdSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
-  },
-  {
-    header: "CBS ID",
-    accessorKey: "gisId", // (Input)
-    flex: "unset",
-    size: 200,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  {
-    header: "Oluşturulma Tarihi",
-    accessorKey: "createdAt", // (Datepicker)
-    flex: "unset",
-    size: 250,
-    cell: (info) => {
-      const raw = info.getValue(); // your ISO date string
-
-      // no value?
-      if (!raw) return "-";
-
-      // pull out the year and bail if < 2000
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
-
-      // otherwise format as normal
-      return dateFormater(raw);
-    },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <DateInput
-          value={todayDate}
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  {
-    header: "Güncelleme Tarihi",
-    accessorKey: "updatedAt", // (Datepicker)
-    flex: "unset",
-    size: 250,
-    cell: (info) => {
-      const raw = info.getValue(); // your ISO date string
-
-      // no value?
-      if (!raw) return "-";
-
-      // pull out the year and bail if < 2000
-      const year = Number(raw.slice(0, 4));
-      if (year < 2000) return "-";
-
-      // otherwise format as normal
-      return dateFormater(raw);
-    },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <DateInput
-          value={todayDate}
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  {
-    header: "Etkilenen Müşteri Sayısı",
-    accessorKey: "totalAffectedSubscribers", // (Input)
-    flex: "unset",
-    size: 200,
-    sortType: "numeric",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  {
-    header: "Kaynak Kodu",
-    accessorKey: "source", // (Dropdown)
-    flex: "unset",
-    size: 250,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={sourceCodeSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
-  },
-  {
-    header: "İstasyon İsmi",
-    accessorKey: "", // (Dropdown)
-    flex: "unset",
-    size: 150,
-    cell: ({ row }) => {
-      const station = row.original.stationName || "-";
-      const component = row.original.componentName || "-";
-      return `${station} / ${component}`;
-    },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={stationNameSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
-  },
-  {
-    header: "Kesinti Şebeke Unsuru GIS Adı",
-    accessorKey: "gisId", // (Input)
-    flex: "unset",
-    size: 250,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  {
-    header: "Kademe",
-    accessorKey: "step", // (Input)
-    flex: "unset",
-    size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-  // todo fix
-  {
-    header: "Kullanıcı Adı",
-    id: "customUserName", // use `id` instead of `accessorKey`
-    size: 150,
-    cell: ({ row }) => {
-      return "System"; // or whatever logic you want here
-    },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
-  },
-
-  // todo unkown
-  {
-    header: "Neden Kodu",
-    accessorKey: "cause", // (Dropdown)
-    flex: "unset",
-    size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={reasonCodeSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
-  },
-  {
-    header: "Sebep Kodu",
-    accessorKey: "reason", // (Dropdown)
-    flex: "unset",
-    size: 350,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={causeCodeSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
   },
 ];
 
@@ -973,7 +61,6 @@ export const outageOperationColumns = [
   { header: "İl", accessorKey: "province", flex: "unset" },
   { header: "İlçe", accessorKey: "district", flex: "unset" },
   { header: "Mahalle", accessorKey: "neighbourhood", flex: "unset" },
-  { header: "Sokak/Cadde", accessorKey: "street", flex: "unset" },
 ];
 export const outageOperationData = [
   {
@@ -1099,75 +186,6 @@ export const drawerFormsSelectOptions = [
   },
 ];
 
-export const plannedOutageData = [
-  {
-    id: 1,
-    kesintiNumarası: "56525583",
-    province: "Diyarbakır",
-    district: "Sur",
-    neighbourhood: "Diyarbakır",
-    street: "Sokak",
-    source: "Kaynak",
-    startDate: "2024-10-22 14:00:00",
-    cbsId: 12345,
-  },
-  {
-    id: 2,
-    kesintiNumarası: "56525583",
-    province: "Diyarbakır",
-    district: "Sur",
-    neighbourhood: "Diyarbakır",
-    street: "Sokak",
-    source: "Kaynak",
-    startDate: "2024-10-22 14:00:00",
-    cbsId: 12345,
-  },
-  {
-    id: 3,
-    kesintiNumarası: "56525583",
-    province: "Diyarbakır",
-    district: "Sur",
-    neighbourhood: "Diyarbakır",
-    street: "Sokak",
-    source: "Kaynak",
-    startDate: "2024-10-22 14:00:00",
-    cbsId: 12345,
-  },
-  {
-    id: 4,
-    kesintiNumarası: "56525583",
-    province: "Diyarbakır",
-    district: "Sur",
-    neighbourhood: "Diyarbakır",
-    street: "Sokak",
-    source: "Kaynak",
-    startDate: "2024-10-22 14:00:00",
-    cbsId: 12345,
-  },
-  {
-    id: 5,
-    kesintiNumarası: "56525583",
-    province: "Diyarbakır",
-    district: "Sur",
-    neighbourhood: "Diyarbakır",
-    street: "Sokak",
-    source: "Kaynak",
-    startDate: "2024-10-22 14:00:00",
-    cbsId: 12345,
-  },
-  {
-    id: 6,
-    kesintiNumarası: "56525583",
-    province: "Diyarbakır",
-    district: "Sur",
-    neighbourhood: "Diyarbakır",
-    street: "Sokak",
-    source: "Kaynak",
-    startDate: "2024-10-22 14:00:00",
-    cbsId: 12345,
-  },
-];
-
 export const plannedOutageColumn = (
   handleRowClick: (rowData: number, type: string) => void
 ) => [
@@ -1177,7 +195,7 @@ export const plannedOutageColumn = (
     flex: "unset",
     size: 150,
 
-    cell: ({ getValue }) => (
+    cell: ({ getValue }: any) => (
       <button
         className="outage-document-cell"
         onClick={() => handleRowClick(getValue(), "outage")}
@@ -1213,91 +231,12 @@ export const plannedOutageColumn = (
     flex: "unset",
     size: 100,
   },
-  {
-    header: "Cadde/Sokak",
-    accessorKey: "street",
-    flex: "unset",
-    size: 100,
-  },
+
   {
     header: "CBS ID",
     accessorKey: "cbsId",
     flex: "unset",
     size: 100,
-  },
-];
-export const archiveOutageData = [
-  {
-    id: 1,
-    kesintiNumarası: "56525583",
-    province: "Diyarbakır",
-    district: "Sur",
-    neighbourhood: "Diyarbakır",
-    street: "Sokak",
-    source: "Kaynak",
-    startDate: "2024-10-22 14:00:00",
-    endDate: "2024-10-22 14:00:00",
-    cbsId: 12345,
-  },
-  {
-    id: 2,
-    kesintiNumarası: "56525583",
-    province: "Diyarbakır",
-    district: "Sur",
-    neighbourhood: "Diyarbakır",
-    street: "Sokak",
-    source: "Kaynak",
-    startDate: "2024-10-22 14:00:00",
-    endDate: "2024-10-22 14:00:00",
-    cbsId: 12345,
-  },
-  {
-    id: 3,
-    kesintiNumarası: "56525583",
-    province: "Diyarbakır",
-    district: "Sur",
-    neighbourhood: "Diyarbakır",
-    street: "Sokak",
-    source: "Kaynak",
-    startDate: "2024-10-22 14:00:00",
-    endDate: "2024-10-22 14:00:00",
-    cbsId: 12345,
-  },
-  {
-    id: 4,
-    kesintiNumarası: "56525583",
-    province: "Diyarbakır",
-    district: "Sur",
-    neighbourhood: "Diyarbakır",
-    street: "Sokak",
-    source: "Kaynak",
-    startDate: "2024-10-22 14:00:00",
-    endDate: "2024-10-22 14:00:00",
-    cbsId: 12345,
-  },
-  {
-    id: 5,
-    kesintiNumarası: "56525583",
-    province: "Diyarbakır",
-    district: "Sur",
-    neighbourhood: "Diyarbakır",
-    street: "Sokak",
-    source: "Kaynak",
-    startDate: "2024-10-22 14:00:00",
-    endDate: "2024-10-22 14:00:00",
-    cbsId: 12345,
-  },
-  {
-    id: 6,
-    kesintiNumarası: "56525583",
-    province: "Diyarbakır",
-    district: "Sur",
-    neighbourhood: "Diyarbakır",
-    street: "Sokak",
-    source: "Kaynak",
-    startDate: "2024-10-22 14:00:00",
-    endDate: "2024-10-22 14:00:00",
-    cbsId: 12345,
   },
 ];
 
@@ -1310,7 +249,7 @@ export const archiveOutageColumn = (
     flex: "unset",
     size: 150,
 
-    cell: ({ getValue }) => (
+    cell: ({ getValue }: any) => (
       <button
         className="outage-document-cell"
         onClick={() => handleRowClick(getValue(), "outage")}
@@ -1346,12 +285,7 @@ export const archiveOutageColumn = (
     flex: "unset",
     size: 100,
   },
-  {
-    header: "Cadde/Sokak",
-    accessorKey: "street",
-    flex: "unset",
-    size: 100,
-  },
+
   {
     header: "CBS ID",
     accessorKey: "cbsId",
@@ -1414,80 +348,82 @@ export const outageDetailsTabs = [
     id: 7,
   },
 ];
-export const outageDetailsUploadData = [
-  {
-    id: 1,
-    documentId: "56525583",
-    documentName: "Açık ",
-    documentType: "foto ",
-    documentSize: "12mb",
-    createDate: "2024-10-22 18:00",
-    creator: "Şırnak",
-  },
-  {
-    id: 2,
-    documentId: "56525583",
-    documentName: "Açık ",
-    documentType: "foto ",
-    documentSize: "12mb",
-    createDate: "2024-10-22 18:00",
-    creator: "Şırnak",
-  },
-  {
-    id: 3,
-    documentId: "56525583",
-    documentName: "Açık ",
-    documentType: "foto ",
-    documentSize: "12mb",
-    createDate: "2024-10-22 18:00",
-    creator: "Şırnak",
-  },
-  {
-    id: 4,
-    documentId: "56525583",
-    documentName: "Açık ",
-    documentType: "foto ",
-    documentSize: "12mb",
-    createDate: "2024-10-22 18:00",
-    creator: "Şırnak",
-  },
-];
+
 export const getOutageDetailsColumns = ({
   onDelete,
   onDownload,
+  t,
 }: {
   onDelete: (id: number) => void;
   onDownload: (id: number) => void;
+  t: TFunction;
 }) => [
   {
     header: "Doküman Id",
-    accessorKey: "documentId",
+    accessorKey: "id",
     flex: "unset",
-    size: 200,
-    cell: ({ getValue }) => (
-      <div className="outage-document-cell">
-        <PdfFileSvg />
-        <span>{getValue()}</span>
-      </div>
-    ),
+    size: 150,
+    cell: ({ row }: any) => {
+      const info = row?.original;
+      const itemType = DocumentTypes[info?.documentTypeId];
+      const iconHandler = () => {
+        let icon = <DocxFileSvg />;
+        if (itemType == "Pdf") icon = <PdfFileSvg />;
+        else if (itemType == "Xlsx") icon = <XlsFileSvg />;
+        else if (itemType == "Jpg") icon = <JpegFileSvg />;
+        return icon;
+      };
+
+      return (
+        <div className="outage-document-cell">
+          {iconHandler()}
+          <span>{info?.id}</span>
+        </div>
+      );
+    },
   },
-  { header: "Doküman Adı", accessorKey: "documentName", flex: "unset" },
-  { header: "Doküman Tipi", accessorKey: "documentType", flex: "unset" },
+  { header: "Doküman Adı", accessorKey: "fileName", flex: "unset" },
+  {
+    header: "Doküman Tipi",
+    accessorKey: "documentTypeId",
+    flex: "unset",
+    cell: ({ row }: any) => {
+      console.log("aaaa");
+      const documentTypeId = DocumentTypes[row.original.documentTypeId];
+      return (
+        <>
+          {documentTypeId
+            ? t(`Enum.${documentTypeId}`, { defaultValue: documentTypeId })
+            : "-"}
+        </>
+      );
+    },
+  },
   { header: "Doküman Boyutu", accessorKey: "documentSize", flex: "unset" },
-  { header: "Oluşturulma Tarihi", accessorKey: "createDate", flex: "unset" },
-  { header: "Dokümanı Oluşturan", accessorKey: "creator", flex: "unset" },
+  {
+    header: "Oluşturulma Tarihi",
+    accessorKey: "creationTime",
+    flex: "unset",
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+
+      return dateFormater(raw);
+    },
+  },
+  { header: "Dokümanı Oluşturan", accessorKey: "userId", flex: "unset" },
   {
     header: "İşlemler",
     accessorKey: "actions",
     flex: "unset",
     size: 150,
-    cell: ({ row }) => (
+    cell: ({ row }: any) => (
       <div className="outage-document-column-action">
         <button className="submit" onClick={() => onDelete(row.original.id)}>
-          Sil
+          <TrashSvg stroke="#D92D20" />
         </button>
         <button className="submit" onClick={() => onDownload(row.original.id)}>
-          İndir
+          <DownloadSvgIcon stroke="#1570EF" />
         </button>
       </div>
     ),
@@ -1523,84 +459,64 @@ export const detailsOutageData = [
   {
     id: 1,
     title: "Kesinti Numarası",
-    value: "24215852",
+    value: "outageId",
   },
   {
     id: 2,
-    title: "İstasyon ID",
-    value: "TBC524",
+    title: "İstasyon Adı",
+    value: "stationName",
   },
   {
     id: 3,
-    title: "Hücre ID",
-    value: "H3",
+    title: "Kesinti Noktası",
+    value: "ompName",
   },
   {
     id: 4,
     title: "Seviye",
-    value: "57",
+    value: "treeLevel",
   },
   {
     id: 5,
     title: "İzlenme Durumu",
-    value: "1",
+    value: "outageStatusTypeId",
   },
   {
     id: 6,
-    title: "Üst İstasyon Adı",
-    value: "TAD593",
+    title: "Kesinti Kaynağı",
+    value: "parentStationName",
   },
   {
     id: 7,
-    title: "Üst Hücresi",
-    value: "H1",
+    title: "Üst Kesinti Noktası",
+    value: "parentOmpName",
   },
   {
     id: 8,
     title: "CBS ID",
-    value: "123456",
+    value: "cbsId",
   },
   {
     id: 9,
-    title: "Etkilenen Müşteri Sayısını",
-    value: "123456",
+    title: "Etkilenen Abone Sayısı",
+    value: "affectedCustomerCount",
   },
 ];
 export const detailsLocationData = [
   {
     id: 1,
     title: "İl",
-    value: "Diyarbakır",
+    value: "city",
   },
   {
     id: 2,
     title: "İlçe",
-    value: "Kayapınar",
+    value: "district",
   },
   {
     id: 3,
     title: "Mahalle",
-    value: "Peyas",
-  },
-  {
-    id: 4,
-    title: "Cadde",
-    value: "Kayapınar",
-  },
-  {
-    id: 5,
-    title: "Sokak",
-    value: "470",
-  },
-  {
-    id: 6,
-    title: "Bina No",
-    value: "10",
-  },
-  {
-    id: 7,
-    title: "Açık Adres",
-    value: "Peyas Mah. 470. Sk. XX Market yanı Kayapınar/Diyarbakır",
+    value: "neighbourhood",
   },
 ];
 export const detailsCompletionData = [
@@ -1637,96 +553,16 @@ export const redirectOutage = [
   },
   { title: "İlçe", value: "Sur" },
 ];
-export const energySelectOptions = {
-  network: [
-    { displayName: "TM", value: 1, id: 1 },
-    { displayName: "FİDER ADI", value: 2, id: 2 },
-    { displayName: "DM", value: 3, id: 3 },
-    { displayName: "DM ÇIKIŞI", value: 4, id: 4 },
-    { displayName: "KÖK", value: 5, id: 5 },
-    { displayName: "KÖK ÇIKIŞI", value: 6, id: 6 },
-    { displayName: "TRAFO", value: 7, id: 7 },
-    { displayName: "TRAFO KOLU", value: 8, id: 8 },
-  ],
-  reason: [
-    { displayName: "Dışsal", value: 1, id: 1 },
-    { displayName: "Güvenlik", value: 2, id: 2 },
-    { displayName: "Şebeke İşletmecisi", value: 3, id: 3 },
-    { displayName: "Mücbir Sebep", value: 4, id: 4 },
-  ],
-  type: [
-    { displayName: "Bildirimli", value: 1, id: 1 },
-    { displayName: "Bildirimsiz", value: 2, id: 2 },
-  ],
-  source: [
-    { displayName: "İletim", value: 1, id: 1 },
-    { displayName: "Dağıtım-OG", value: 2, id: 2 },
-    { displayName: "Dağıtım-AG", value: 3, id: 3 },
-  ],
-  object: [
-    { displayName: "Kesici", value: 1, id: 1 },
-    { displayName: "Ayırıcı", value: 2, id: 2 },
-    { displayName: "Trafo", value: 3, id: 3 },
-    { displayName: "SDK", value: 4, id: 4 },
-    { displayName: "Bina", value: 5, id: 5 },
-    { displayName: "Tesisat", value: 6, id: 6 },
-  ],
-};
-export const tabTwoData = [
-  {
-    id: 1,
-    kesintiNumarası: "12345678",
-    province: "424354",
-    district: "2024-10-22 14:00:00",
-    neighbourhood: "-",
-    number: "233400",
-    name: "BDHD32",
-    type: "Ortak Ata",
-    cbsId: "123456",
-  },
-  {
-    id: 2,
-    kesintiNumarası: "12345678",
-    province: "424354",
-    district: "2024-10-22 14:00:00",
-    neighbourhood: "-",
-    number: "233400",
-    name: "BDHD32",
-    type: "Ortak Ata",
-    cbsId: "123456",
-  },
-  {
-    id: 3,
-    kesintiNumarası: "12345678",
-    province: "424354",
-    district: "2024-10-22 14:00:00",
-    neighbourhood: "-",
-    number: "233400",
-    name: "BDHD32",
-    type: "Ortak Ata",
-    cbsId: "123456",
-  },
-  {
-    id: 4,
-    kesintiNumarası: "12345678",
-    province: "424354",
-    district: "2024-10-22 14:00:00",
-    neighbourhood: "-",
-    number: "233400",
-    name: "BDHD32",
-    type: "Ortak Ata",
-    cbsId: "123456",
-  },
-];
+
 export const tabTwoColumn = (
   handleRowClick: (rowData: number, type: string) => void
 ) => [
   {
     header: "Kesinti Numarası",
-    accessorKey: "kesintiNumarası",
+    accessorKey: "outageId",
     flex: "unset",
     size: 200,
-    cell: ({ getValue }) => (
+    cell: ({ getValue }: any) => (
       <button
         className="outage-document-cell"
         onClick={() => handleRowClick(getValue(), "outage")}
@@ -1745,38 +581,50 @@ export const tabTwoColumn = (
 
   {
     header: "Birleştiği Kesinti Numarası",
-    accessorKey: "province",
+    accessorKey: "mergedOutageId",
     flex: "unset",
     size: 200,
   },
 
   {
     header: "Başlangıç Zamanı",
-    accessorKey: "district",
+    accessorKey: "startDateTime",
     flex: "unset",
     size: 150,
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+
+      return dateFormater(raw);
+    },
   },
   {
     header: "Bitiş Tarihi",
-    accessorKey: "neighbourhood",
+    accessorKey: "endDateTime",
     flex: "unset",
     size: 150,
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+
+      return dateFormater(raw);
+    },
   },
   {
     header: "OMP Numarası",
-    accessorKey: "number",
+    accessorKey: "ompId",
     flex: "unset",
     size: 100,
   },
   {
     header: "OMP Adı",
-    accessorKey: "name",
+    accessorKey: "ompName",
     flex: "unset",
     size: 100,
   },
   {
     header: "Birleşme Tipi",
-    accessorKey: "type",
+    accessorKey: "outageStatusType",
     flex: "unset",
     size: 100,
   },
@@ -1787,234 +635,154 @@ export const tabTwoColumn = (
     size: 150,
   },
 ];
-export const tabThreeData = [
-  {
-    id: 1,
-    kesintiNumarası: "12345",
-    province: "98765",
-    district: "2024-10-22 14:00:00",
-    neighbourhood: "Açık",
-    type: "OMP-001",
-    modem: "356789123456789",
-    cbsId: 12345,
-    affected: 5,
-  },
-  {
-    id: 2,
-    kesintiNumarası: "12345",
-    province: "98765",
-    district: "2024-10-22 14:00:00",
-    neighbourhood: "Açık",
-    type: "OMP-001",
-    modem: "356789123456789",
-    cbsId: 12345,
-    affected: 5,
-  },
-  {
-    id: 3,
-    kesintiNumarası: "12345",
-    province: "98765",
-    district: "2024-10-22 14:00:00",
-    neighbourhood: "Açık",
-    type: "OMP-001",
-    modem: "356789123456789",
-    cbsId: 12345,
-    affected: 5,
-  },
-  {
-    id: 4,
-    kesintiNumarası: "12345",
-    province: "98765",
-    district: "2024-10-22 14:00:00",
-    neighbourhood: "Açık",
-    type: "OMP-001",
-    modem: "356789123456789",
-    cbsId: 12345,
-    affected: 5,
-  },
-  {
-    id: 5,
-    kesintiNumarası: "12345",
-    province: "98765",
-    district: "2024-10-22 14:00:00",
-    neighbourhood: "Açık",
-    type: "OMP-001",
-    modem: "356789123456789",
-    cbsId: 12345,
-    affected: 5,
-  },
-  {
-    id: 6,
-    kesintiNumarası: "12345",
-    province: "98765",
-    district: "2024-10-22 14:00:00",
-    neighbourhood: "Açık",
-    type: "OMP-001",
-    modem: "356789123456789",
-    cbsId: 12345,
-    affected: 5,
-  },
-  {
-    id: 7,
-    kesintiNumarası: "12345",
-    province: "98765",
-    district: "2024-10-22 14:00:00",
-    neighbourhood: "Açık",
-    type: "OMP-001",
-    modem: "356789123456789",
-    cbsId: 12345,
-    affected: 5,
-  },
-];
+
 export const tabThreeColumn = (
-  handleRowClick: (rowData: number, type: string) => void
+  handleRowClick: (id: any, rowData: any, type: string) => void,
+  t: TFunction
 ) => [
   {
     header: "Bildirim Numarası",
-    accessorKey: "kesintiNumarası",
+    accessorKey: "notificationId",
     flex: "unset",
-    cell: ({ getValue }) => (
-      <button
-        className="outage-document-cell"
-        onClick={() => handleRowClick(getValue(), "notification")}
-        style={{
-          cursor: "pointer",
-          color: "blue",
-          background: "none",
-          fontSize: "16px",
-          textDecorationLine: "underline",
-        }}
-      >
-        <span>{getValue()}</span>
-      </button>
-    ),
+    cell: ({ row }: any) => {
+      const info = row.original;
+
+      return (
+        <button
+          className="outage-document-cell"
+          onClick={() =>
+            handleRowClick(info?.notificationId, info, "notification")
+          }
+          style={{
+            cursor: "pointer",
+            color: "blue",
+            background: "none",
+            fontSize: "16px",
+            textDecorationLine: "underline",
+          }}
+        >
+          <span>{info?.notificationId}</span>
+        </button>
+      );
+    },
   },
 
   {
     header: "Kesinti Numarası",
-    accessorKey: "province",
+    accessorKey: "outageId",
     flex: "unset",
-    cell: ({ getValue }) => (
-      <button
-        className="outage-document-cell"
-        onClick={() => handleRowClick(getValue(), "outage")}
-        style={{
-          cursor: "pointer",
-          color: "blue",
-          background: "none",
-          fontSize: "16px",
-          textDecorationLine: "underline",
-        }}
-      >
-        <span>{getValue()}</span>
-      </button>
-    ),
+    cell: ({ row }: any) => {
+      const info = row.original;
+
+      return (
+        <button
+          className="outage-document-cell"
+          onClick={() => handleRowClick(info?.outageId, info, "outage")}
+          style={{
+            cursor: "pointer",
+            color: "blue",
+            background: "none",
+            fontSize: "16px",
+            textDecorationLine: "underline",
+          }}
+        >
+          <span>{info?.outageId}</span>
+        </button>
+      );
+    },
   },
 
   {
     header: "Bildirim Zamanı",
-    accessorKey: "district",
+    accessorKey: "startDateTime",
     flex: "unset",
     size: 150,
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+
+      return dateFormater(raw);
+    },
   },
   {
     header: "Bildirimin Kaynağı",
-    accessorKey: "neighbourhood",
+    accessorKey: "sourceSystemId",
     flex: "unset",
     size: 150,
+    cell: ({ row }: any) => {
+      const sourceSystem = SourceSystems[row.original.sourceSystemId];
+      return (
+        <>
+          {sourceSystem
+            ? t(`Enum.${sourceSystem}`, { defaultValue: sourceSystem })
+            : "-"}
+        </>
+      );
+    },
   },
-
   {
-    header: "OMP Adı",
-    accessorKey: "type",
+    header: "İl",
+    accessorKey: "",
     flex: "unset",
     size: 100,
   },
   {
-    header: "Modem IMEI",
-    accessorKey: "modem",
+    header: "İlçe",
+    accessorKey: "",
+    flex: "unset",
+    size: 100,
+  },
+  {
+    header: "Mahalle ",
+    accessorKey: "",
+    flex: "unset",
+    size: 100,
+  },
+
+  {
+    header: "OMP Adı",
+    accessorKey: "ompName",
     flex: "unset",
     size: 200,
+  },
+  {
+    header: "Tesisat Numarası",
+    accessorKey: "installationId",
+    flex: "unset",
+    size: 200,
+  },
+  {
+    header: "Enerji Durumu",
+    accessorKey: "energyState",
+    flex: "unset",
+    size: 100,
   },
   {
     header: "CBS ID",
     accessorKey: "cbsId",
     flex: "unset",
-    size: 100,
-  },
-  {
-    header: "Etkilenen Müşteri Sayısı ",
-    accessorKey: "affected",
-    flex: "unset",
     size: 250,
   },
 ];
-export const tabFourData = [
-  {
-    id: 1,
-    kesintiNumarası: "SN123456789",
-    province: "OMP-001",
-    district: "OMP-A",
-    source: "SCADA",
-    cbsId: 12345,
-  },
-  {
-    id: 2,
-    kesintiNumarası: "SN123456789",
-    province: "OMP-001",
-    district: "OMP-A",
-    source: "SCADA",
-    cbsId: 12345,
-  },
-  {
-    id: 3,
-    kesintiNumarası: "SN123456789",
-    province: "OMP-001",
-    district: "OMP-A",
-    source: "SCADA",
-    cbsId: 12345,
-  },
-  {
-    id: 4,
-    kesintiNumarası: "SN123456789",
-    province: "OMP-001",
-    district: "OMP-A",
-    source: "SCADA",
-    cbsId: 12345,
-  },
-  {
-    id: 5,
-    kesintiNumarası: "SN123456789",
-    province: "OMP-001",
-    district: "OMP-A",
-    source: "SCADA",
-    cbsId: 12345,
-  },
-];
+
 export const tabFourColumn = [
   {
-    header: "Cihaz Seri Numarasıı",
-    accessorKey: "kesintiNumarası",
+    header: "Cihaz Seri Numarası",
+    accessorKey: "sourceSystemDeviceId",
     flex: "unset",
     size: 200,
   },
 
   {
     header: "OMP Numarası",
-    accessorKey: "province",
+    accessorKey: "ompId",
     flex: "unset",
     size: 200,
   },
 
   {
     header: "OMP Adı",
-    accessorKey: "district",
-    flex: "unset",
-    size: 150,
-  },
-  {
-    header: "Kesinti Kaynağı",
-    accessorKey: "source",
+    accessorKey: "ompName",
     flex: "unset",
     size: 150,
   },
@@ -2024,139 +792,34 @@ export const tabFourColumn = [
     flex: "unset",
     size: 150,
   },
-];
-export const tabFiveData = [
   {
-    id: 1,
-    outageNo: "2343",
-    outageNumber: "56525583",
-    status: "Açık ",
-    outageStartTime: "2024-10-22 14:00",
-    estimatedOutageEndTime: "2024-10-22 18:00",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-    cbsId: 12345,
-    ompId: 567812312,
-    ompName: "OMP-A",
+    header: "Kaynak Sistem",
+    accessorKey: "sourceSystemId",
+    flex: "unset",
+    size: 150,
   },
   {
-    id: 2,
-    outageNo: "2343",
-
-    outageNumber: "56525583",
-    status: "Açık ",
-    outageStartTime: "2024-10-22 14:00",
-    estimatedOutageEndTime: "2024-10-22 18:00",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-    cbsId: 12345,
-    ompId: 567812312,
-    ompName: "OMP-A",
+    header: "Enerji Gitti Bildirimi",
+    accessorKey: "isIncomingFalse",
+    flex: "unset",
+    size: 150,
   },
   {
-    id: 3,
-    outageNo: "2343",
-
-    outageNumber: "56525583",
-    status: "Açık ",
-    outageStartTime: "2024-10-22 14:00",
-    estimatedOutageEndTime: "2024-10-22 18:00",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-    cbsId: 12345,
-    ompId: 567812312,
-    ompName: "OMP-A",
+    header: "Enerji Geldi Bildirimi",
+    accessorKey: "isIncomingTrue",
+    flex: "unset",
+    size: 150,
   },
   {
-    id: 4,
-    outageNo: "2343",
-
-    outageNumber: "56525583",
-    status: "Açık ",
-    outageStartTime: "2024-10-22 14:00",
-    estimatedOutageEndTime: "2024-10-22 18:00",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-    cbsId: 12345,
-    ompId: 567812312,
-    ompName: "OMP-A",
-  },
-  {
-    id: 5,
-    outageNo: "2343",
-
-    outageNumber: "56525583",
-    status: "Açık ",
-    outageStartTime: "2024-10-22 14:00",
-    estimatedOutageEndTime: "2024-10-22 18:00",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-    cbsId: 12345,
-    ompId: 567812312,
-    ompName: "OMP-A",
-  },
-  {
-    id: 6,
-    outageNo: "2343",
-
-    outageNumber: "56525583",
-    status: "Açık ",
-    outageStartTime: "2024-10-22 14:00",
-    estimatedOutageEndTime: "2024-10-22 18:00",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-    cbsId: 12345,
-    ompId: 567812312,
-    ompName: "OMP-A",
-  },
-  {
-    id: 7,
-    outageNo: "2343",
-
-    outageNumber: "56525583",
-    status: "Açık ",
-    outageStartTime: "2024-10-22 14:00",
-    estimatedOutageEndTime: "2024-10-22 18:00",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-    cbsId: 12345,
-    ompId: 567812312,
-    ompName: "OMP-A",
-  },
-  {
-    id: 8,
-    outageNo: "2343",
-
-    outageNumber: "56525583",
-    status: "Açık ",
-    outageStartTime: "2024-10-22 14:00",
-    estimatedOutageEndTime: "2024-10-22 18:00",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-    cbsId: 12345,
-    ompId: 567812312,
-    ompName: "OMP-A",
+    header: "Periyodik Sorgu",
+    accessorKey: "isCesData",
+    flex: "unset",
+    size: 150,
   },
 ];
 
 export const tabFiveColumn = (
-  handleRowClick: (rowData: number, type: string) => void
+  handleRowClick: (id: any, rowData: number, type: string) => void
 ) => [
   {
     header: "Kademe No",
@@ -2171,21 +834,40 @@ export const tabFiveColumn = (
     flex: "unset",
     size: 200,
     sortType: "numeric", // Sort behavior
-    cell: ({ getValue }) => (
-      <button
-        className="outage-document-cell"
-        onClick={() => handleRowClick(getValue(), "outage")}
-        style={{
-          cursor: "pointer",
-          color: "blue",
-          background: "none",
-          fontSize: "16px",
-          textDecorationLine: "underline",
-        }}
-      >
-        <span>{getValue()}</span>
-      </button>
-    ),
+    // cell: ({ getValue }) => (
+    //   <button
+    //     className="outage-document-cell"
+    //     onClick={() => handleRowClick(getValue(), "outage")}
+    //     style={{
+    //       cursor: "pointer",
+    //       color: "blue",
+    //       background: "none",
+    //       fontSize: "16px",
+    //       textDecorationLine: "underline",
+    //     }}
+    //   >
+    //     <span>{getValue()}</span>
+    //   </button>
+    // ),
+    cell: ({ row }: any) => {
+      const info = row.original;
+
+      return (
+        <button
+          className="outage-document-cell"
+          onClick={() => handleRowClick(info?.outageNumber, info, "outage")}
+          style={{
+            cursor: "pointer",
+            color: "blue",
+            background: "none",
+            fontSize: "16px",
+            textDecorationLine: "underline",
+          }}
+        >
+          <span>{info?.outageNumber}</span>
+        </button>
+      );
+    },
   },
   {
     header: "Başlangıç Tarihi",
@@ -2215,11 +897,7 @@ export const tabFiveColumn = (
     accessorKey: "neighbourhood",
     flex: "unset",
   },
-  {
-    header: "Sokak/Cadde",
-    accessorKey: "street",
-    flex: "unset",
-  },
+
   {
     header: "CBS ID",
     accessorKey: "cbsId",
@@ -2239,55 +917,250 @@ export const tabFiveColumn = (
 
 export const tabSixColumn = [
   {
-    header: "Tarih",
-    accessorKey: "date",
+    header: "Kullanıcı",
+    accessorKey: "kullanici",
     flex: "unset",
-    size: 200,
+  },
+  {
+    header: "Tarih",
+    accessorKey: "tarih",
+    flex: "unset",
     sortType: "numeric", // Sort behavior
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+
+      return dateFormater(raw);
+    },
   },
   {
     header: "Açıklama",
-    accessorKey: "opening",
+    accessorKey: "aciklama",
     flex: "unset",
-    size: 200,
+    size: 600,
     sortType: "numeric", // Sort behavior
   },
+];
+export const outageArchiveTableColumns = (
+  handleRowClick: (rowData: number) => void,
+  t: TFunction
+) => [
   {
-    header: "Kullanıcı",
-    accessorKey: "closing",
+    header: "Kesinti ID",
+    accessorKey: "outageId",
+    flex: "unset",
+    size: 200,
+    sortType: "numeric",
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <Input
+          placeholder="Değeri Gir"
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
+    cell: ({ row }: any) => {
+      const info = row.original;
+
+      return (
+        <button
+          className="outage-document-cell"
+          onClick={() => handleRowClick(info)}
+          style={{
+            cursor: "pointer",
+            color: "blue",
+            background: "none",
+            fontSize: "16px",
+            textDecorationLine: "underline",
+          }}
+        >
+          <span>{info?.outageId}</span>
+        </button>
+      );
+    },
+  },
+  {
+    header: "İl",
+    accessorKey: "city", // (Dropdown)
     flex: "unset",
     size: 150,
-  },
-];
-export const tabSixData = [
-  {
-    id: 1,
-    date: "2024-10-22 14:00:00",
-    opening: "Kesinti oluşturuldu",
-    closing: "Otomatik",
-  },
-  {
-    id: 2,
-    date: "2024-10-22 14:00:00",
-    opening: "Kesinti oluşturuldu",
-    closing: "Otomatik",
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={citySelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
+      </div>
+    ),
   },
   {
-    id: 3,
-    date: "2024-10-22 14:00:00",
-    opening: "Kesinti oluşturuldu",
-    closing: "Otomatik",
+    header: "İlçe",
+    accessorKey: "district", // (Dropdown)
+    flex: "unset",
+    size: 150,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={districtSelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
+      </div>
+    ),
   },
   {
-    id: 4,
-    date: "2024-10-22 14:00:00",
-    opening: "Kesinti oluşturuldu",
-    closing: "Otomatik",
+    header: "Mahalle",
+    accessorKey: "neighborhood", // (Input)
+    flex: "unset",
+    size: 150,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <Input
+          placeholder="Değeri Gir"
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
   },
   {
-    id: 5,
-    date: "2024-10-22 14:00:00",
-    opening: "Kesinti oluşturuldu",
-    closing: "Otomatik",
+    header: "Başlangıç Zamanı",
+    accessorKey: "startTime", // (Datepicker)
+    flex: "unset",
+    size: 250,
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+      return dateFormater(raw);
+    },
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <DateInput
+          value={todayDate}
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
+  },
+  {
+    header: "Bitiş Zamanı",
+    accessorKey: "endTime", // (Datepicker)
+    flex: "unset",
+    size: 250,
+    cell: (info: any) => {
+      const raw = info.getValue(); // your ISO date string
+
+      // no value?
+      if (!raw) return "-";
+      // otherwise format as normal
+      return dateFormater(raw);
+    },
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <DateInput
+          value={todayDate}
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+      </div>
+    ),
+  },
+  {
+    header: "Kesinti Sebebi",
+    accessorKey: "cause", // (Dropdown)
+    flex: "unset",
+    size: 150,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={outageTypeIdSelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
+      </div>
+    ),
+    cell: ({ row }: any) => {
+      const cause = OutageCauseTypes[row.original.cause];
+      return <>{cause ? t(`Enum.${cause}`, { defaultValue: cause }) : "-"}</>;
+    },
+  },
+  {
+    header: "Kesinti Kaynağı",
+    accessorKey: "outageSource", // (Dropdown)
+    flex: "unset",
+    size: 150,
+    cell: ({ row }: any) => {
+      const raw = row.original; // your ISO date string
+      const outageSource = OutageSourceTypes[raw?.outageSource]; // e.g., "Planned"
+      const translated = outageSource
+        ? t(`Enum.${outageSource}`, {
+            defaultValue: outageSource,
+          })
+        : "-";
+
+      return <>{translated}</>;
+    },
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={outageTypeIdSelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
+      </div>
+    ),
+  },
+  {
+    header: "Kesinti Nedeni",
+    accessorKey: "reason", // (Dropdown)
+    flex: "unset",
+    size: 150,
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={outageTypeIdSelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
+      </div>
+    ),
+    cell: ({ row }: any) => {
+      const reason = OutageReasonTypes[row.original.reason];
+      return (
+        <>{reason ? t(`Enum.${reason}`, { defaultValue: reason }) : "-"}</>
+      );
+    },
+  },
+  {
+    header: "Durum",
+    accessorKey: "", // (Dropdown)
+    flex: "unset",
+    size: 150,
+    cell: ({ row }: any) => {
+      const raw = row.original;
+      let shownText = true;
+      if (!raw?.reason || !raw?.cause || !raw?.outageSource) {
+        shownText = false;
+      }
+      return (
+        <span style={{ color: shownText ? "#067647" : "#ce0000" }}>
+          {shownText ? "ARŞİVE UYGUN" : "EKSİK VERİ VAR"}
+        </span>
+      );
+    },
+    filterComponent: (onFilterChange: (value: string | number) => void) => (
+      <div className="table-header-filter-content">
+        <SelectInput
+          placeholder="Eşittir"
+          options={outageStatusTypeIdSelectOptions}
+          setValue={(value: number) => onFilterChange(value)}
+        />
+        <div className="second-element"></div>
+      </div>
+    ),
   },
 ];

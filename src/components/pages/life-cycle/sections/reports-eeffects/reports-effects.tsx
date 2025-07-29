@@ -5,7 +5,6 @@ import { useState } from "react";
 import { StepperDataWrapper } from "../details-wrapper";
 const ReportsEffects = () => {
       const handleRowClick = (rowData: number, type: string) => {
-        console.log("rowData", rowData);
       };
       const stepData = stepDataConfig(handleRowClick);
   const data = stepData[3];

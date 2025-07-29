@@ -6,9 +6,9 @@ import Drawer from "@/components/ui/drawer/drawer";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/store/app/store";
 import { closeDrawer } from "@/store/app/drawer-slice";
-import DetailsDrawerOutage from "@/components/pages/outage/table-header/operations/details-drawer";
 import Details from "@/components/pages/notification/table-header/operations/details/details";
 import { ToastProvider } from "@/providers/toast-provider";
+import { DetailDrawerWrapper } from "@/components/pages/outage/table-header/operations/details/details-drawer-wrapper";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -30,6 +30,7 @@ const MainLayout = ({
     isOpen,
     title: drawerTitle,
     type,
+    id,
   } = useSelector((state: RootState) => state.drawer);
 
   return (
@@ -48,21 +49,28 @@ const MainLayout = ({
           <Footer />
         </div>
       </div>
-      <Drawer
-        isOpen={isOpen}
-        onClose={() => dispatch(closeDrawer())}
-        title={drawerTitle}
-        size={"lg"}
-        hasFooter={false}
-      >
-        {type == "outage" ? (
-          <DetailsDrawerOutage onClose={() => {}} />
-        ) : (
+      {type !== "outage" ? (
+        <Drawer
+          isOpen={isOpen}
+          onClose={() => dispatch(closeDrawer())}
+          title={drawerTitle}
+          size={"lg"}
+          hasFooter={false}
+        >
           <div className="outage-details-drawer">
             <Details />
           </div>
-        )}
-      </Drawer>
+        </Drawer>
+      ) : null}
+      {type == "outage" ? (
+        <DetailDrawerWrapper
+          selectedRows={[id as number]}
+          isDrawerOpen={isOpen}
+          closeDrawer={() => {
+            dispatch(closeDrawer());
+          }}
+        />
+      ) : null}
     </ToastProvider>
   );
 };

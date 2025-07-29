@@ -3,7 +3,7 @@ import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import { useEffect, useRef, useState } from "react";
 import "./select-input.scss";
-
+import SkeletonLoader from "../../skeleton/skeleton-loader";
 interface DropDownOptionsType {
   displayName: string;
   value: number | string;
@@ -19,6 +19,8 @@ interface DropDownProps {
   openDirection?: "up" | "down";
   selected?: number | string;
   dummySet?: (e: number | string | undefined) => void;
+  error?: string;
+  isLoading?: boolean;
 }
 
 const SelectInput = ({
@@ -30,6 +32,8 @@ const SelectInput = ({
   openDirection = "down",
   selected = undefined,
   dummySet,
+  error,
+  isLoading=false,
 }: DropDownProps) => {
   const selectRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -48,7 +52,7 @@ const SelectInput = ({
   const handleSelectOption = (option: DropDownOptionsType) => {
     setIsOpen(false);
     setSelectedOption(option.value || option?.id);
-  
+
     if (dummySet) dummySet(option.value);
     setValue(option.value || option?.id);
   };
@@ -67,26 +71,36 @@ const SelectInput = ({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
   return (
-    <div className="select-input" ref={selectRef}>
+    <div
+      className={getClassNames("select-input", [[!!isLoading, "loading"]])}
+      ref={selectRef}
+    >
       {label && (
         <label className="select-input__label" htmlFor="dropdown">
           {label}
         </label>
       )}
-      <button
-        id="dropdown"
-        className={getClassNames("select-input__select", [
-          [!selectedOption, "placeholder"],
-        ])}
-        onClick={handleOpenDropdown}
-      >
-        {selectedOption
-          ? options?.find((option) => option.value === selectedOption)
-              ?.displayName ||
-            options?.find((option) => option?.id === selectedOption)?.label
-          : placeholder}
-        <ChevronDownSvg />
-      </button>
+      {isLoading ? (
+        <SkeletonLoader label="yükleniyor" />
+      ) : (
+        <button
+          id="dropdown"
+          className={getClassNames("select-input__select", [
+            [!selectedOption, "placeholder"],
+            [!!error, "error"],
+            [!!isLoading, "loading"],
+          ])}
+          onClick={handleOpenDropdown}
+          type="button"
+        >
+          {selectedOption
+            ? options?.find((option) => option.value === selectedOption)
+                ?.displayName ||
+              options?.find((option) => option?.id === selectedOption)?.label
+            : placeholder}
+          <ChevronDownSvg />
+        </button>
+      )}
       {isOpen && (
         <ul
           className={`select-input__dropdown ${
@@ -111,6 +125,7 @@ const SelectInput = ({
           ))}
         </ul>
       )}
+      {error && <span className="select-input__error-message">{error}</span>}
     </div>
   );
 };

@@ -3,18 +3,26 @@ import logo from "@/assets/images/logo.svg";
 import { Link, useLocation } from "react-router-dom";
 import { SibdeBarDropdown } from "./sidebar-dropdown/sidebar-dropdown";
 import { ExpandSvg } from "@/assets/icons/finder-browser-svg";
-import { useState } from "react";
-import { ItemsProps, NAV_ITEMS } from "@/helpers/data/nav-items";
+import { useEffect, useState } from "react";
+import { NAV_ITEMS } from "@/helpers/data/nav-items";
 import { getClassNames } from "@/helpers/get-class-names";
+import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
+import ItemAccordion from "./sidebar-dropdown/item-accordion";
 
 const Sidebar = () => {
-  const [isExpanded, setIsExpanded] = useState<boolean>(false);
-  const { pathname } = useLocation();
+  const [isExpanded, setIsExpanded] = useState<boolean>(() => {
+    const stored = localStorage.getItem("sidebarExpanded");
+    return stored ? JSON.parse(stored) : false;
+  });
 
+  const { pathname } = useLocation();
+  const [showSubItem, setShowSubItem] = useState();
   const toggleSidebar = () => {
     setIsExpanded((prev) => !prev);
   };
-
+  useEffect(() => {
+    localStorage.setItem("sidebarExpanded", JSON.stringify(isExpanded));
+  }, [isExpanded]);
   return (
     <>
       <nav className={getClassNames("sidebar", [[isExpanded, "expanded"]])}>
@@ -27,33 +35,113 @@ const Sidebar = () => {
               [isExpanded, "expanded"],
             ])}
           >
-            {NAV_ITEMS.map(({ Icon, id, route, title }: ItemsProps) => {
+            {NAV_ITEMS.map(({ Icon, id, route, title, children }: any) => {
+              let isActive = false;
+              if (pathname === route) {
+                isActive = true;
+              } else {
+                if (children?.length > 0) {
+                  isActive = children?.find((item: any) => {
+                    return item?.route == pathname;
+                  });
+                }
+              }
+              const hasChildren = children?.length > 0;
               return (
                 <li
                   className={getClassNames("sidebar__menu__item", [
-                    [pathname === route, "active"],
+                    [isActive && !hasChildren, "active"],
+                    [isActive && !isExpanded, "active"],
                     [isExpanded, "expanded"],
                   ])}
                   key={id}
                 >
-                  <Link to={route} className={isExpanded ? "nav-link" : ""}>
-                    <span>
-                      <Icon
-                        {...(pathname === route
-                          ? { stroke: "var(--brand-600)" }
-                          : {})}
-                      />
-                    </span>
-                    {isExpanded && (
-                      <h2
-                        className={getClassNames("title", [
-                          [pathname === route, "active"],
-                        ])}
+                  {!!route && !children ? (
+                    <Link to={route} className={isExpanded ? "nav-link" : ""}>
+                      <span>
+                        <Icon
+                          {...(isActive ? { stroke: "var(--brand-600)" } : {})}
+                        />
+                      </span>
+                      {isExpanded && (
+                        <h2
+                          className={getClassNames("title", [
+                            [isActive, "active"],
+                          ])}
+                        >
+                          {title}
+                        </h2>
+                      )}
+                    </Link>
+                  ) : (
+                    <div
+                      className={isExpanded ? "nav-parent" : "nav-wrapper-icon"}
+                    >
+                      <span
+                        className="icon-parent"
+                        onClick={() => {
+                          setShowSubItem(id);
+                        }}
                       >
-                        {title}
-                      </h2>
-                    )}
-                  </Link>
+                        {isExpanded ? (
+                          <ItemAccordion
+                            item={{ title, route, children, id }}
+                            icon={
+                              <Icon
+                                {...(isActive
+                                  ? { stroke: "var(--brand-600)" }
+                                  : {})}
+                              />
+                            }
+                            pathname={pathname}
+                            isSelected={showSubItem == id}
+                            isActive={isActive}
+                          />
+                        ) : (
+                          <PortalDropdownWrapper
+                            toggleBtn={
+                              <Icon
+                                {...(isActive
+                                  ? { stroke: "var(--brand-600)" }
+                                  : {})}
+                              />
+                            }
+                            closeButton={false}
+                            direction="right"
+                            yOffset={-50}
+                            leftOffset={50}
+                            className={"sideBarDropDownStyles"}
+                          >
+                            <ul className="pages-sidebar__list">
+                              {children?.length > 0
+                                ? children.map((item: any) => (
+                                    <Link
+                                      key={item?.id}
+                                      to={item?.route}
+                                      className={getClassNames(
+                                        "pages-sidebar__list-item",
+                                        [[item?.route == pathname, "isActive"]]
+                                      )}
+                                    >
+                                      <h2 className="title-active">
+                                        {item?.title}
+                                      </h2>
+                                    </Link>
+                                  ))
+                                : null}
+                            </ul>
+                          </PortalDropdownWrapper>
+                        )}
+                        <h2
+                          className={getClassNames("side-bar__tooltip", [
+                            [!isExpanded, "active"],
+                          ])}
+                        >
+                          {title}
+                        </h2>
+                      </span>
+                    </div>
+                  )}
                 </li>
               );
             })}
@@ -67,7 +155,7 @@ const Sidebar = () => {
           <button className="profile-info__expand" onClick={toggleSidebar}>
             <ExpandSvg />
           </button>
-          <SibdeBarDropdown isExpanded={isExpanded}/>
+          <SibdeBarDropdown isExpanded={isExpanded} />
         </div>
       </nav>
       {isExpanded && (

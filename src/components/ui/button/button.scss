@@ -83,11 +83,11 @@
       background: var(--bg-disabled);
       box-shadow: 0px 1px 2px 0px var(--shadow-xs);
     }
-     &:not(:disabled):hover {
-    background: var(--button-primary-error-bg-hover);
-    box-shadow: 0px 0px 0px 1px #1018282e inset,
-      0px -2px 0px 0px #1018280d inset, 0px 1px 2px 0px #1018280d;
-  }
+    &:not(:disabled):hover {
+      background: var(--button-primary-error-bg-hover);
+      box-shadow: 0px 0px 0px 1px #1018282e inset,
+        0px -2px 0px 0px #1018280d inset, 0px 1px 2px 0px #1018280d;
+    }
   }
 
   &-rounded {
@@ -97,6 +97,16 @@
     box-shadow: 0px 0px 0px 1px rgba(16, 24, 40, 0.18) inset,
       0px -2px 0px 0px rgba(16, 24, 40, 0.05) inset,
       0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+  }
+  &-tertiary {
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--button-tertiary-fg);
+    background-color: var(--fg-white);
+    cursor: pointer !important;
+    &:hover {
+      background: var(--button-tertiary-bg-hover);
+    }
   }
 
   .icon {

@@ -13,19 +13,44 @@ interface OperationsProps {
   isDropdownOpen: boolean;
   optionsHandler: (type: string) => void;
   toggleDropdown: () => void;
+  data: any;
 }
 const NotificationOperationsContent = ({
   selectedRows,
   isDropdownOpen,
   optionsHandler,
   toggleDropdown,
+  data,
 }: OperationsProps) => {
   const IsMultiple = selectedRows?.length > 1;
+  const outageId = () => {
+    let outageId = "";
+    if (selectedRows.length == 1) {
+      outageId = data?.find(
+        (item: any) => item.notificationId === selectedRows[0]
+      )?.outageId;
+    }
+    return outageId;
+  };
+  const createDeduxtionStatus = () => {
+    let status = true;
+    selectedRows?.map((row) => {
+      const isZero = data?.find(
+        (item: any) => item.notificationId === row
+      )?.outageId;
+      if (isZero == 0) status = true;
+      else status = false;
+    });
 
+    return status;
+  };
   return (
     <div className="menu-container">
       <button className="menu-item">
-        <div className={`menu-item-text ${isDropdownOpen ? "active" : ""}`} onClick={toggleDropdown}>
+        <div
+          className={`menu-item-text ${isDropdownOpen ? "active" : ""}`}
+          onClick={toggleDropdown}
+        >
           <div className="menu-item-text-title">
             <NoPowerSvg />
             <span>Kesinti Oluştur</span>
@@ -37,26 +62,44 @@ const NotificationOperationsContent = ({
         {isDropdownOpen && (
           <div className="dropdown">
             <button
-              className="dropdown-item"
+              className={getClassNames("dropdown-item", [
+                [
+                  selectedRows?.length < 1 || !createDeduxtionStatus(),
+                  "disabled",
+                ],
+              ])}
               onClick={() => {
                 optionsHandler("Plansız");
               }}
+              disabled={selectedRows?.length < 1 || !createDeduxtionStatus()}
             >
-              <MinusCalenderSvg />
-              <span>Plansız Kesinti Oluştur</span>
+              <div className="menu-item__tooltip">
+                <span>
+                  {!createDeduxtionStatus()
+                    ? "Kesintiye bağlı olan bir bildirim için işlem yapılamaz."
+                    : "İşlem yapabilmek için bir bildirim seçiniz."}
+                </span>
+              </div>
+              <div className="menu-item-text-title">
+                <MinusCalenderSvg />
+                <span>Plansız Kesinti Oluştur</span>
+              </div>
             </button>
           </div>
         )}
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length == 0, "disabled"],
+          [selectedRows?.length != 1 || !!outageId(), "disabled"],
         ])}
-        disabled={selectedRows?.length == 0}
+        disabled={selectedRows?.length != 1 || !!outageId()}
         onClick={() => {
           optionsHandler("ata");
         }}
       >
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <CursurSwipeRightSvg />
@@ -66,13 +109,16 @@ const NotificationOperationsContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length == 0, "disabled"],
+          [selectedRows?.length != 1 || !outageId(), "disabled"],
         ])}
-        disabled={selectedRows?.length == 0}
+        disabled={selectedRows?.length != 1 || !outageId()}
         onClick={() => {
           optionsHandler("ayir");
         }}
       >
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <CursurSwipeLeftSvg />
@@ -108,7 +154,6 @@ const NotificationOperationsContent = ({
           optionsHandler("data");
         }}
       >
-        {" "}
         <div className="menu-item__tooltip">
           <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
         </div>
@@ -128,6 +173,9 @@ const NotificationOperationsContent = ({
           optionsHandler("notif");
         }}
       >
+        <div className="menu-item__tooltip">
+          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <FolderCloseSvg />

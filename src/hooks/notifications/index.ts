@@ -1,13 +1,27 @@
 import { fetchActiveNotificationCount } from "@/services/dashboard/cards";
 import {
+  fetchAssignToInterruption,
+  PostAssignToInterruptiopn,
+} from "@/services/notifications/assignToInterruption";
+import {
   fetchCancelNotificationCount,
   fetchOutagesAssignedNotificationCount,
 } from "@/services/notifications/cards";
-import { PostCreateUnplannedOutage, PostOutagesCancellation } from "@/services/notifications/createUnplannedOutage";
+import {
+  PostCreatePlannedOutage,
+  PostCreateUnplannedOutage,
+  PostUnplannedOutageFromExistingNotifications,
+} from "@/services/notifications/createUnplannedOutage";
 import { PostNotificationCancellation } from "@/services/notifications/notificationCancellation";
 import { fetchNotificationGrid } from "@/services/notifications/notificationGrid";
+import {
+  fetchSeperateInterruption,
+  PostSeperateInterruption,
+} from "@/services/notifications/seperateInterruption";
+import { fetchStationIdFromCbsId } from "@/services/notifications/stationIdFromCbsId";
 import { fetchStationWithAddress } from "@/services/notifications/stationWithAddres";
 import { CardParams } from "@/types/services/cards";
+import { TableFilter } from "@/types/table-filter";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export const useActiveNotificationCount = (params: CardParams) => {
@@ -53,26 +67,64 @@ export const useNotificationCards = (params: CardParams) => {
     },
   };
 };
-export const useNotifcation = (page: number = 1, pageSize = 10) => {
+export const useNotifcation = (
+  page: number = 1,
+  pageSize = 10,
+  appliedFilters: TableFilter[] = []
+) => {
   return useQuery({
-    queryKey: ["NotificationGrid", page, pageSize],
-    queryFn: () => fetchNotificationGrid({ page: page + 1, pageSize }),
+    queryKey: ["NotificationGrid", page, pageSize, appliedFilters],
+    queryFn: () =>
+      fetchNotificationGrid({ page: page + 1, pageSize, appliedFilters }),
     staleTime: 1000 * 60 * 5,
   });
 };
+const keysToInvalidate = [
+  ["NotificationGrid"],
+  ["ActiveNotificationCount"],
+  ["CancelNotificationCount"],
+  ["OutagesAssignedNotificationCount"],
+];
 export const useDeleteNotification = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: PostNotificationCancellation,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["notificattion"] });
+      keysToInvalidate.forEach((key) =>
+        queryClient.invalidateQueries({ queryKey: key })
+      );
     },
+  });
+};
+export const useUnplannedOutageFromExistingNotifications = () => {
+  return useMutation({
+    mutationFn: PostUnplannedOutageFromExistingNotifications,
   });
 };
 export const useCreateUnplannedOutage = () => {
   return useMutation({
     mutationFn: PostCreateUnplannedOutage,
+  });
+};
+export const useCreatePlannedOutage = () => {
+  console.log("esfsef");
+  return useMutation({
+    mutationFn: PostCreatePlannedOutage,
+  });
+};
+
+export const useStationIdFromCbsId = ({ cbsIds }: { cbsIds: any }) => {
+  console.log("🚀 ~ useStationIdFromCbsId ~ cbsIds:", cbsIds);
+  return useQuery({
+    queryKey: ["GetStationIdFromGisId", cbsIds],
+    queryFn: () =>
+      fetchStationIdFromCbsId({
+        cbsIds,
+      }),
+    enabled: cbsIds?.length > 0,
+
+    staleTime: 1000 * 60 * 5,
   });
 };
 export const useStationWithAddress = ({
@@ -94,5 +146,51 @@ export const useStationWithAddress = ({
       }),
     enabled: !!city && !!district && !!neighborhood && !!stationId, // only run if all are filled
     staleTime: 1000 * 60 * 5,
+  });
+};
+export const useAssignToInterruption = ({
+  notificationsId,
+  outageId,
+}: {
+  notificationsId: number[];
+  outageId?: number;
+}) => {
+  return useQuery({
+    queryKey: ["ConnectNotificationChange", notificationsId, outageId],
+    queryFn: () =>
+      fetchAssignToInterruption({
+        notificationsId,
+        outageId,
+      }),
+    enabled: notificationsId?.length > 0 && !!outageId,
+    staleTime: 1000 * 60 * 5,
+  });
+};
+export const useAssignToInterruptionPost = () => {
+  return useMutation({
+    mutationFn: PostAssignToInterruptiopn,
+  });
+};
+export const useSeperateInterruption = ({
+  notificationsId,
+  outageId,
+}: {
+  notificationsId: number[];
+  outageId?: number;
+}) => {
+  return useQuery({
+    queryKey: ["ConnectNotificationChange", notificationsId, outageId],
+    queryFn: () =>
+      fetchSeperateInterruption({
+        notificationsId,
+        outageId,
+      }),
+    enabled: notificationsId?.length > 0 && !!outageId,
+    staleTime: 1000 * 60 * 5,
+  });
+};
+export const useSeperateToInterruptionPost = () => {
+  return useMutation({
+    mutationFn: PostSeperateInterruption,
   });
 };

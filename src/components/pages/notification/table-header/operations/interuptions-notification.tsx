@@ -1,20 +1,64 @@
+import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import {
-  interuptionsNotificationColumn,
-  interuptionsNotificationData,
-} from "@/helpers/data/notification";
+import { OutageStatusTypes, SourceSystems } from "@/definitions/enum";
+import { interuptionsNotificationColumn } from "@/helpers/data/notification";
+import { dateFormater } from "@/helpers/format-data";
+import { JSX } from "react";
+import { useTranslation } from "react-i18next";
 interface InteruptionsNotificationProps {
   text: JSX.Element | null;
+  data: any;
+  isLoading: boolean;
+  drawerValues?: any;
 }
-const InteruptionsNotification = ({ text }: InteruptionsNotificationProps) => {
+const InteruptionsNotification = ({
+  text,
+  data,
+  isLoading,
+  drawerValues,
+}: InteruptionsNotificationProps) => {
+  const { t } = useTranslation();
+  const baseRows = [
+    {
+      bilgiler: "Kesinti Başlangıc Tarihi",
+      mevcut: dateFormater(data?.currentStartOutageDate),
+      yeni: dateFormater(data?.newStartOutageDate),
+    },
+    {
+      bilgiler: "Kesintinin kaynağı",
+      mevcut: data?.currentSourceSystemId
+        ? t(`Enum.${SourceSystems[data?.currentSourceSystemId]}`)
+        : "-",
+      yeni: data?.newSourceSystemId
+        ? t(`Enum.${SourceSystems[data?.newSourceSystemId]}`)
+        : "-",
+    },
+  ];
+
+  const extraRow = {
+    bilgiler: "Kesinti Durumu",
+    mevcut: data?.currentOutageStatus
+      ? t(`Enum.${OutageStatusTypes[data?.currentOutageStatus]}`)
+      : "-",
+    yeni: data?.newOutageStatus
+      ? t(`Enum.${OutageStatusTypes[data?.newOutageStatus]}`)
+      : "-",
+  };
+
+  const mappedRows =
+    drawerValues?.type == "ayir" ? [extraRow, ...baseRows] : baseRows;
   return (
     <div className="interuptions-notification">
       <span className="interuptions-notification__title">{text}</span>
-      <Table
-        data={interuptionsNotificationData}
-        columns={interuptionsNotificationColumn}
-        hasPagination={false}
-      />
+      {data?.inconsistentList?.length === 0 && (
+        <Table
+          data={mappedRows ?? []}
+          columns={interuptionsNotificationColumn}
+          hasPagination={false}
+          isLoading={isLoading}
+          renderLoading={() => <Loader />}
+        />
+      )}
     </div>
   );
 };

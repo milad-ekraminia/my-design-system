@@ -13,14 +13,18 @@ interface DetailsCardWrapperProps {
 const DetailsCardWrapper = ({ data }: DetailsCardWrapperProps) => {
   const dispatch = useDispatch();
 
-  const handleRowClick = () => {
-    dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+  const handleRowClick = (value: any) => {
+    dispatch(openDrawer({ title: "TBC524", type: "outage", id: value ,rowData:value }));
   };
   return (
     <ul className="life-cycle-card">
       {data.map((item: DetailsCardType) => {
         return item?.type == "link" ? (
-          <button className="item item-id" key={item?.title} onClick={handleRowClick}>
+          <button
+            className="item item-id"
+            key={item?.title}
+            onClick={() => handleRowClick(item?.value)}
+          >
             <span className="title">{item?.title}</span>
             <span className="value">{item?.value}</span>
           </button>

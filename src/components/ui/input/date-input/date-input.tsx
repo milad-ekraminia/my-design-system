@@ -21,6 +21,10 @@ const DateInput = ({
   onlyYearPicker,
   range = false,
   calendarPosition,
+  error,
+  hideSeconds = true,
+  minuteStep = 5,
+  disabled = false,
 }: {
   periodType?: string;
   dateFormat?: string;
@@ -36,8 +40,12 @@ const DateInput = ({
   onlyMonthPicker?: boolean;
   onlyYearPicker?: boolean;
   range?: boolean;
+  hideSeconds?: boolean;
   placeHolder?: string;
   calendarPosition?: string;
+  error?: string;
+  minuteStep?: number;
+  disabled?: boolean;
 }) => {
   const periodTypeDataValue = hasAllOption
     ? parseInt(periodType)
@@ -99,25 +107,27 @@ const DateInput = ({
                 <TimePicker
                   key={"timePicker"}
                   position="bottom"
-                  hideSeconds={true}
-                  mStep={5}
+                  hideSeconds={hideSeconds}
+                  mStep={minuteStep}
                 />,
               ]
             : []
         }
         render={(value, openCalendar) => {
           return (
-            <div className="custom-date-input">
+            <div className={`custom-date-input ${error ? "has-error" : ""}`}>
               <input
                 placeholder={placeHolder}
                 onClick={openCalendar}
                 value={value}
+                disabled={disabled}
               />
               {disableDayPicker ? <ClockSvg /> : <CalendarSvg />}
             </div>
           );
         }}
       />
+      {error && <p className="date-input__error">{error}</p>}
     </div>
   );
 };

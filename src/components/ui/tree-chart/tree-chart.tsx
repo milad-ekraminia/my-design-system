@@ -7,7 +7,6 @@ import RotateSvg from "@/assets/icons/rotate-svg";
 import CircledArrowTopSvg from "@/assets/icons/circled-arrow-top-svg";
 import { getDynamicPathClass, transformTreeData } from "@/helpers/tree-utils";
 import { renderOutageNode } from "./node";
-import { useOutages } from "@/hooks/outage";
 import { fetchTreeNodes } from "@/services/tree/treeNodes";
 import { useTreeData } from "@/hooks/outage/use-tree-data";
 import { Loader } from "../loader/loader";
@@ -16,18 +15,19 @@ interface TreeChartProps {
   title: string;
   modalSizeHanlder?: () => void;
   selectedRows?: number[];
+  outageData: any;
 }
 const TreeChart = ({
   title,
   modalSizeHanlder,
   selectedRows,
+  outageData,
 }: TreeChartProps) => {
   const [data, setData] = useState<any>([]);
   const [renderKey, setRenderKey] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate] = useState({ x: 696, y: 200 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
-  const outages = useOutages();
   const nodeSize = { x: 260, y: 200 };
   const foreignObjectProps = {
     width: nodeSize.x,
@@ -45,18 +45,18 @@ const TreeChart = ({
   // async function getTree() {
   //   try {
   //     const selectedRowData = outages?.data?.data?.items.find((item: any) =>
-  //       selectedRows?.includes(item.outageID)
+  //       selectedRows?.includes(item.outageId)
   //     );
   //     if (
   //       selectedRowData?.networkElementId !== undefined &&
-  //       selectedRowData?.outageID !== undefined
+  //       selectedRowData?.outageId !== undefined
   //     ) {
   //       const { data, isLoading, isError, refetch } = useTreeData({
   //         outages,
   //         selectedRows,
   //       });
   //       const res = await fetchTreeNodes({
-  //         outageId: selectedRowData?.outageID,
+  //         outageId: selectedRowData?.outageId,
   //         ompId: selectedRowData?.networkElementId,
   //         requestReason: 1,
   //       });
@@ -70,7 +70,10 @@ const TreeChart = ({
   //   }
   // }
 
-  const { data: treeData, isLoading } = useTreeData({ outages, selectedRows });
+  const { data: treeData, isLoading } = useTreeData({
+    outageData,
+    selectedRows,
+  });
 
   useEffect(() => {
     if (treeData) {
@@ -88,7 +91,6 @@ const TreeChart = ({
       });
 
       const transformedData = transformTreeData(res);
-      console.log(transformedData);
       setData(transformedData);
     } catch (error) {
       console.error(error);

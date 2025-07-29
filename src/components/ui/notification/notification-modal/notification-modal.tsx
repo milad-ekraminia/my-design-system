@@ -26,6 +26,7 @@ interface ModalProps {
     | "addNotif"
     | "noFooter";
   icon?: React.ReactNode;
+  disabled?: boolean;
 }
 
 export const NotificationModal: React.FC<ModalProps> = ({
@@ -39,8 +40,9 @@ export const NotificationModal: React.FC<ModalProps> = ({
   submitButtonText = "Confirm",
   cancelButtonText = "Cancel",
   footerType = "confirmationNotif",
-  icon = <AlertSvg fill="#FEF0C7" />,
   modalSize = "sm",
+  icon = <AlertSvg fill="#FEF0C7" />,
+  disabled = false,
 }) => {
   if (!isOpen) return null;
   const footerSection = () => {
@@ -55,7 +57,7 @@ export const NotificationModal: React.FC<ModalProps> = ({
             <Button variant="secondary" onClick={onCancel}>
               {cancelButtonText}
             </Button>
-            <Button variant="primary" onClick={onConfirm}>
+            <Button variant="primary" onClick={onConfirm} disabled={disabled}>
               {submitButtonText}
             </Button>
           </>
@@ -97,7 +99,7 @@ export const NotificationModal: React.FC<ModalProps> = ({
                 footerType != "confirmationNotif" && footerType != "addNotif",
                 "danger",
               ],
-              [footerType == "addNotif" || footerType =='noFooter', "add"],
+              [footerType == "addNotif" || footerType == "noFooter", "add"],
             ])}
           >
             {icon}

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { DotsGridSvg } from "@/assets/icons/dots-grid-svg";
 import { SearchSvg } from "@/assets/icons/search-svg";
 import { Input } from "@/components/ui/input/Input";
@@ -18,7 +18,8 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage";
+import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage-table-column";
+import { useTranslation } from "react-i18next";
 
 interface SearchContentProps {
   setSelectedColumnKeys: React.Dispatch<React.SetStateAction<string[]>>;
@@ -43,22 +44,23 @@ const SortableItem: React.FC<{ id: string; children: React.ReactNode }> = ({
     </div>
   );
 };
- const handleRowClick = (rowData: number) => {
-
- };
- const outageColumns = outageColumnsConfig(handleRowClick);
+const handleRowClick = (rowData: number) => {};
 const SearchContent = ({
   setSelectedColumnKeys,
   selectedColumnKeys,
   columnOrder,
   setColumnOrder,
 }: SearchContentProps) => {
+  const { t } = useTranslation();
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const outageColumns: any = outageColumnsConfig(handleRowClick, t);
   const toggleColumn = (accessorKey: string, isAll = false) => {
     if (isAll) {
       if (selectedColumnKeys.length === outageColumns.length) {
         setSelectedColumnKeys([]);
       } else {
-        setSelectedColumnKeys(outageColumns.map((col) => col.accessorKey));
+        setSelectedColumnKeys(outageColumns.map((col: any) => col.accessorKey));
       }
     } else {
       if (selectedColumnKeys.includes(accessorKey)) {
@@ -93,17 +95,26 @@ const SearchContent = ({
       });
     }
   };
-
+  
+ 
   const orderedColumns = columnOrder
     .map((accessorKey) =>
-      outageColumns.find((col) => col.accessorKey === accessorKey)
+      outageColumns.find((col:any) => col.accessorKey === accessorKey)
     )
     .filter(Boolean) as typeof outageColumns;
+  const filteredColumns = orderedColumns.filter((col:any) =>
+    col.header.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   return (
     <div className="export">
       <div className="second-element"></div>
-      <Input leftIcon={<SearchSvg />} placeholder="Arama" />
+      <Input
+        leftIcon={<SearchSvg />}
+        placeholder="Arama"
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+      />
       <DndContext
         sensors={sensors}
         collisionDetection={closestCenter}
@@ -126,7 +137,7 @@ const SearchContent = ({
                 <span>Tümünü Seç</span>
               </div>
             </SortableItem>
-            {orderedColumns.map((item) => (
+            {filteredColumns.map((item:any) => (
               <SortableItem key={item.accessorKey} id={item.accessorKey}>
                 <div className="export__list-item">
                   <DotsGridSvg />

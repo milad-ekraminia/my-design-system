@@ -10,7 +10,6 @@ const Kesinti = () => {
       className="layout__page__outage"
     >
       <OutageCards />
-
       <OutageTable />
     </MainLayout>
   );

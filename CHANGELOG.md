@@ -2,6 +2,77 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.15] - 2025-07-29
+
+- [456](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/456/) Kesinti Süresi durationInHours olarak backende bağlandı.
+- [319](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/320/) OGSS Kesintiler sayfası eklendi.
+- [320](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/320/) OGSS Simülasyon sayfası eklendi.
+- [321](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/321/) OGSS Tarihsel Şebeke sayfası eklendi.
+
+## [1.0.14] - 2025-07-24
+
+- [446](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/446/) Operasyonlar menüsündeki tooltip kesilme sorunu düzeltildi.
+- [444](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/444/) Bildirimler - Plansız Kesinti oluştur endpointi güncellendi. /outage-from-existing-notifications
+- Arşivlenen Kesinti Sayısı kartındaki değerler düzeltildi.
+
+## [1.0.13] - 2025-07-21
+
+- OGSS sayfalarına form elemanları eklendi.
+
+## [1.0.12] - 2025-07-21
+
+- Kesinti Arşivle checkbox ve button disabled stateleri güncellendi. Hatalar giderildi.
+- Dokümanlar tab tablosunda 'Doküman Tipi' Enum karşılığı kolona eklendi.
+- Bildirimler tab tablosunda 'Bildirim Kaynağı' Enum karşılığı kolona eklendi.
+- OutageID -> outageId , notificationID -> notificationId keyler güncellendi.
+- OGSS sayfaları layoutları eklendi formları da eklenecek.
+- Kesintiden Ayır - bağlantı kontrolü kaldırıldı. Sadece atamada olacak şekilde güncellendi.
+- Plansız Kesintiler - Kesintiye Enerji Ver operasyonu tekrar eklendi.
+- Filtrelerdeki ilk istekte 'Eşittir' ile istek gönderme hatası düzeltildi.
+
+## [1.0.11] - 2025-07-18
+
+- Planlı/Plansız Kesinti sayfaları ayrıldı.
+- Menüye sub menü eklendi.
+- Planlı/Plansız Kesinti Oluştur formundaki istasyon verisi dropdown olarak güncellendi.
+- Planlı Kesinti sayfası tablo ve kart API'ları bağlandı.
+- Bildirimde Plansız Kesinti Oluşturma sadece bir kesintiye bağlı olmayan bildirimler için aktif hale getirildi.
+- Tablolardaki "Görüntülenecek herhangi bir veri bulunmamaktadır." görünümü kullanıcının her zaman görüntüleyebileceği şekilde ortalandı.
+- Planlı Kesinti operasyonları bağlandı fakat planlı kesinti APIındaki bugdan dolayı test edilemedi. Backend release çıktığında test edilmeli.
+- Onay Bekleyen Planlı Kesinti Listesine; Planlı Kesinti Oluştur, Kesintiyi Ağaçta Göster, Kesintinin Detayına Git, Kesintiyi Arşivle, Planlı Kesintiyi Onayla operasyonları fonksiyonlarıyla birlikte eklendi.
+- Planlı Kesinti Listesine; Kesintiyi Ağaçta Göster, Kesintinin Detayına Git, Kesintiyi Arşivle, Kesintiyi İptal Et operasyonları fonksiyonlarıyla birlikte eklendi.
+
+Known Issues
+
+- Bildirimler/Operasyonlar/Plansız Kesinti Oluştur/ İl İlçe Mahalle levelına kadar auto filling yapıyor. Eğer aynıysa veya tekli seçimse CBS ID levelına kadar doldurmalı
+- Menude tooltipler sadece submenuleri olanları değil tüm menu isimlerini göstermeli.
+- Planlı Kesinti Oluştur API'ı hata veriyor. Backend release çıktıktan sonra tekrar kontrol edilmeli.
+- Planlı Kesinti sayfasındaki 2 tablodan alttaki daha geniş olmalı. Kod olarak atama yapıldı fakat veri eklenemediği için genişliği testi yapılamadı. Bir sonraki aşamada üstteki tabloda veri yoksa ekranda göstermeme gibi bir seçeneği kurgulayabiliriz.
+- Ağaçta Kesinti Göster isteği seçili kesintinin ompId verisini bekliyor. Eğer bu yoksa istek atmıyor. Backende iletildi. Tablolara ompId keyi ile birlikte ekleme yapılmalı. İstek gönderilmiyorsa verisi outageId ve ompIdsi kontrol edilmeli. İstek bu 2 parametreyle çalışıyor.
+
+## [1.0.10] - 2025-07-10
+
+- Kesinti Detay - statik adres bilgisi güncellendi.
+- Kesinti listesi verileri ve filtreleri güncellendi.
+- Bildirim listesi veriler ve filtreleri güncellendi.
+- Çoklu seçimli ve tarih aralığı seçmek için filtreler eklendi. Saat seçimleri için saat dakika saniye filtrelemeleri aktif hale getirildi.
+- Tablolardaki tüm tarih gösterimlerine saat dakika saniye bilgileri eklendi.
+- Tüm filtreleri temizlemek için fonksiyon eklendi.
+- Fitreler kayıt altına alındı. Kullanıcı filtrelediği parametrelerle görüntülemeye devam edebilecek.
+- Kesintiyi ağaçta göster - istek gönderme problemi düzeltildi.
+- Kesinti Detay - Log Detayı API bağlandı.
+- Kesinti Detay - İzleyen Cihazlar API bağlandı.
+- Kesinti Detay - Dokümanlar API bağlandı. Backend refactorunden dolayı pathler değişmiş o yüzden upload download geçici olarak çalışmıyor. Fixlenecek.
+- Kesinti Arşivle - tablodaki keyler cause, reason, source olarak güncellendi.
+
+## [1.0.9] - 2025-07-08
+
+- Kesinti Arşivle aksiyonu eklendi. Toplu ve tekil işlemler iş birimiyle tekrar kararlaştırılıp güncellendi.
+- Tablo filtreleri eklendi. Filtresi olan kolonların filtre icon rengi aktif olacak ve ayrıca tüm filtreleri temizle tarzı bir şeyimizin olması lazım. Filtreler sayfa yenilendiğinde veya sitede gezinirken kalmaya devam ediyor. Kolon sıralamalarının da kalıcı olması eklenecek.
+- Datagrid boş veri görünümü güncellendi.
+- Cadde/sokak kaldırıldı.
+- Kesintiye Enerji Ver - Saat seçimi eklendi.
+
 ## [1.0.8] - 2025-06-30
 
 - Bildirimler

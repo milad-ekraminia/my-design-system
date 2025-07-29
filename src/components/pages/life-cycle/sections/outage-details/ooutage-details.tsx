@@ -11,11 +11,15 @@ import { openDrawer } from "@/store/app/drawer-slice";
 import { useDispatch } from "react-redux";
 
 const OutageDetails = () => {
-      const dispatch = useDispatch();
-      const handleRowClick = (rowData: number, type: string) => {
-        dispatch(openDrawer({ title: "TBC524", type }));
-      };
-      const stepData = stepDataConfig(handleRowClick);
+  const dispatch = useDispatch();
+  // TODO add rowdata after api setting
+
+  const handleRowClick = (rowData: number, type: string) => {
+    dispatch(
+      openDrawer({ title: "TBC524", type, id: rowData, rowData: rowData })
+    );
+  };
+  const stepData = stepDataConfig(handleRowClick);
   const data = stepData[1];
   const [activeTab, setActiveTab] = useState<string>(data.tabs[0].value);
   return (

@@ -16,7 +16,6 @@ const DashboardTableHeader = ({ title, data, provinceValue, setProvinceValue, ci
   const province = districts.find((elem) => elem.value === provinceValue);
   const cities = data?.find((elem: any) => elem?.city === province?.id)?.districts;
 
-  // console.log(list)
   return (
     <div className="dashboard-content-table-header">
       <h3>{title}</h3>

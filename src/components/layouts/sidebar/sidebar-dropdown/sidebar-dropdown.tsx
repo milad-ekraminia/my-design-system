@@ -72,7 +72,7 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
 
   return (
     <>
-      <button className="expand-button">
+      <div className="expand-button">
         <PortalDropdownWrapper
           toggleBtn={<UserAvatar isExpanded={isExpanded} />}
           closeButton={false}
@@ -83,7 +83,7 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
         >
           {dropdownContent}
         </PortalDropdownWrapper>
-      </button>
+      </div>
       <Drawer
         isOpen={showModal}
         onClose={() => {

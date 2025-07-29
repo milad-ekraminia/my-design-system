@@ -9,8 +9,9 @@ import { useDispatch } from "react-redux";
 
 const RedirectOutage = () => {
   const dispatch = useDispatch();
-  const idClickHandler = () => {
-    dispatch(openDrawer({ title: "TBC524", type: "outage" }));
+  // TODO add rowdata after api setting
+  const idClickHandler = (id: number) => {
+    dispatch(openDrawer({ title: "TBC524", type: "outage", id,rowData:id }));
   };
   return (
     <div className="redirect-outage">
@@ -34,7 +35,7 @@ const RedirectOutage = () => {
         <div className="redirect-outage__redirecting-header">
           <span className="title">Yönlendirilecek Birim</span>
           <p className="description">
-            <button className="item-id" onClick={idClickHandler}>
+            <button className="item-id" onClick={() => idClickHandler(84832)}>
               84832
             </button>{" "}
             nolu bildirim seçtiğiniz operasyon birimine yönlendirilecektir.

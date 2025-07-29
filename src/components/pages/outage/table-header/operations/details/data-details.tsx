@@ -1,16 +1,15 @@
 import { AlertSvg } from "@/assets/icons/alert-svg";
-import { EditPenSvg } from "@/assets/icons/edit-pen-svg";
 import { PinSvg } from "@/assets/icons/pin-svg";
-import {
-  detailsCompletionData,
-  detailsLocationData,
-  detailsOutageData,
-} from "@/helpers/data/outage";
+import { detailsLocationData, detailsOutageData } from "@/helpers/data/outage";
 import { useState } from "react";
 import UpdateDataModal from "./update-data-modal";
 import Drawer from "@/components/ui/drawer/drawer";
+import { Loader } from "@/components/ui/loader/loader";
+import { OutageStatusTypes } from "@/definitions/enum";
+import { useTranslation } from "react-i18next";
+import { useDetailLocation } from "@/hooks/outage/use-detail-location";
 
-const DataDetails = () => {
+const DataDetails = ({ data, isDetailLoading }: any) => {
   const [showModal, setShowModal] = useState(false);
   const handleCloseModal = () => {
     setShowModal(false);
@@ -19,8 +18,14 @@ const DataDetails = () => {
   const handleConfirm = () => {
     setShowModal(false);
   };
-
-  return (
+  const { t } = useTranslation();
+  const { data: addressData, isLoading } = useDetailLocation({
+    stationId: data?.stationId,
+  });
+  console.log("🚀 ~ DataDetails ~ addressData:", addressData);
+  return isDetailLoading || isLoading ? (
+    <Loader />
+  ) : (
     <>
       <div className="data-details">
         <div className="data-details__item">
@@ -31,12 +36,24 @@ const DataDetails = () => {
             <span className="title">Kesinti Detayları</span>
           </div>
           <div className="data-details__item-body">
-            {detailsOutageData?.map((item) => (
-              <div className="item" key={item?.id}>
-                <span className="title">{item?.title}</span>
-                <span className="value">{item?.value}</span>
-              </div>
-            ))}
+            {detailsOutageData?.map((item) => {
+              let returnedValue = data?.[item?.value];
+              if (returnedValue) {
+                if (item?.value === "outageStatusTypeId") {
+                  returnedValue = OutageStatusTypes[returnedValue];
+                }
+              }
+              return (
+                <div className="item" key={item?.id}>
+                  <span className="title">{item?.title}</span>
+                  <span>
+                    {t(`Enum.${returnedValue}`, {
+                      defaultValue: returnedValue ?? "-",
+                    })}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
         <div className="data-details__item">
@@ -47,15 +64,25 @@ const DataDetails = () => {
             <span className="title">Lokasyon Detayları</span>
           </div>
           <div className="data-details__item-body">
-            {detailsLocationData?.map((item) => (
-              <div className="item" key={item?.id}>
-                <span className="title">{item?.title}</span>
-                <span className="value">{item?.value}</span>
-              </div>
-            ))}
+            {detailsLocationData?.map((item) => {
+              const returnedValue =
+                addressData?.responseList?.[0]?.[item?.value];
+              console.log(
+                "🚀 ~ {detailsLocationData?.map ~ returnedValue:",
+                returnedValue,
+                addressData[0],
+                item?.value
+              );
+              return (
+                <div className="item" key={item?.id}>
+                  <span className="title">{item?.title}</span>
+                  <span className="value">{returnedValue ?? "-"}</span>
+                </div>
+              );
+            })}
           </div>
         </div>
-        <div className="data-details__item">
+        {/* <div className="data-details__item">
           <div className="data-details__item-header data-details__item-header-with-action">
             <div className="header-title">
               <div className="icon">
@@ -81,7 +108,7 @@ const DataDetails = () => {
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
       </div>
       <Drawer
         isOpen={showModal}

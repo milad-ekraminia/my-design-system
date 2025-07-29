@@ -10,6 +10,8 @@ interface OutageTableHeaderProps {
   setSelectedColumnKeys: React.Dispatch<React.SetStateAction<string[]>>;
   columnOrder: string[];
   setColumnOrder: React.Dispatch<React.SetStateAction<string[]>>;
+  outageData: any;
+  onFilterClear: any;
 }
 const OutageTableHeader = ({
   selectedRows,
@@ -17,27 +19,26 @@ const OutageTableHeader = ({
   selectedColumnKeys,
   columnOrder,
   setColumnOrder,
+  outageData,
+  onFilterClear,
 }: OutageTableHeaderProps) => {
   return (
     <div className="table-wrapper__header">
       <span className="table-wrapper__header-title">Kesintiler Listesi</span>
 
       <div className="table-wrapper__header-actions">
-        <OutageOperations selectedRows={selectedRows} />
+        <Button variant="tertiary" onClick={onFilterClear}>
+          Tüm Filtreleri Temizle
+        </Button>
+        <OutageOperations selectedRows={selectedRows} outageData={outageData} />
         <Button onClick={() => {}} leftIcon={<DownloadSvg />}>
-          <span >Dışa Aktar</span>
+          <span>Dışa Aktar</span>
         </Button>
         <DropdownWrapper
           title="Listelenecek Sütunlar"
           toggleBtn={<Button leftIcon={<SettingSvg />} variant="secondary" />}
           closeButton={true}
           leftOffset="-280px"
-          bottomButtons={
-            <div>
-              <Button variant="primary">Filtre</Button>
-              <Button variant="secondary">Sil</Button>
-            </div>
-          }
         >
           <SearchContent
             setSelectedColumnKeys={setSelectedColumnKeys}

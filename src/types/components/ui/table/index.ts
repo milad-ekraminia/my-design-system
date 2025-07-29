@@ -1,3 +1,5 @@
+import { TableFilter } from "@/types/table-filter";
+import { JSX } from "react";
 
 export interface ITableProps<T> {
   // todo will add type based on api
@@ -30,7 +32,8 @@ export interface ITableProps<T> {
   hasPagination?: boolean;
   handleContextMenu?: (
     event: React.MouseEvent<HTMLDivElement>, // Accepts both row and div elements
-    rowId?: number
+    rowId?: number,
+    secondaryValue?: any
   ) => void;
   idKey?: string;
   totalPagesProp?: number;
@@ -38,5 +41,15 @@ export interface ITableProps<T> {
   setCurrentPage?: React.Dispatch<React.SetStateAction<number>>;
   setPageSize?: React.Dispatch<React.SetStateAction<number>>;
   pageSize?: number;
+  appliedFilters?: TableFilter[]; // Current applied filters sent from parent
+  onFilterChange?: (
+    key: string,
+    filterType: string,
+    value: string | number
+  ) => void; // Called on filter input change (local working filters)
+  onFilterSubmit?: () => void; // Called when user submits filter
+  onFilterClear?: () => void; // Called when user clears filters
+  removeFilterByKey?: (id: any) => void; // Called when user clears filters
+  noDataPlaceHolder?:string;
 }
 export type ExpandedState = true | Record<string, boolean>;

@@ -266,6 +266,7 @@ const UnplannedOutageTable = () => {
           onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
           removeFilterByKey={removeTempFilterByKey}
+          totalCount={data?.data.totalCount}
         />
         {contextMenu && (
           <div

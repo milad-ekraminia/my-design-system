@@ -1,5 +1,3 @@
-// import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
-// import { ArrowRightSvg } from "@/assets/icons/arrow-right-svg";
 import { ChevronRighDoubletSvg } from "@/assets/icons/chevron-right-double-svg";
 import { ChevronRightSvg } from "@/assets/icons/chevron-right-svg";
 import SelectInput from "@/components/ui/input/select-input/select-input";

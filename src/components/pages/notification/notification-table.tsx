@@ -69,16 +69,16 @@ const NotificationTable = () => {
   };
 
   const [page, setPage] = useState<number>(0);
+  const [perPage, setPerPage] = useState<number>(10);
 
-  const pageSize = 10;
+  // const pageSize = 10;
 
   const { data, isLoading, refetch, isPending } = useNotifcation(
     page,
-    pageSize,
+    perPage,
     appliedFilters
   );
 
-  
   useEffect(() => {
     setRefetchCallback(refetch);
   }, [refetch]);
@@ -209,6 +209,11 @@ const NotificationTable = () => {
     refetch(); // ✅ manual refetch on page change
   };
 
+  const handlePerPageChange = (newPage: any) => {
+    setPerPage(newPage);
+    refetch(); 
+  };
+
   const onFilterSubmit = () => {
     dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
     setPage(0); // reset page
@@ -266,6 +271,7 @@ const NotificationTable = () => {
           onFilterClear={onFilterClear}
           removeFilterByKey={removeTempFilterByKey}
           totalCount={data?.data.totalCount}
+          setPageSize={handlePerPageChange}
         />
         {contextMenu && (
           <div

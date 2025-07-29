@@ -10,18 +10,18 @@
   gap: var(--spacing-lg);
 
   .pagination-wrapper {
-    grid-column: span 11;
-    @include flex-center(space-between, flex-start);
+    grid-column: span 7;
+    @include flex-center(flex-end, center);
     width: 100%;
 
     &-total-count {
-      display: flex;
-      align-items: center;
-      min-width: 510px;
-      gap: 10px;
+      @include flex-center(flex-end, center);
+      grid-column: span 5;
+      gap: var(--spacing-lg);
 
       &-info {
-        font-size: 15px;
+        font-size: 13px;
+        color: var(--gray-light-600);
       }
     }
     .page-numbers {

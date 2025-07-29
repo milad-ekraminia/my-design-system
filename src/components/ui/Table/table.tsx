@@ -42,7 +42,7 @@ const Table = <T,>({
   onFilterClear,
   removeFilterByKey,
   noDataPlaceHolder = "",
-  totalCount, 
+  totalCount,
 }: ITableProps<T>) => {
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const totalPages = totalPagesProp ?? 10;
@@ -123,6 +123,11 @@ const Table = <T,>({
       tableContainerRef.current?.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
+
+  const handlePerPageChange = (newPageSize: number) => {
+    setPageSize?.(newPageSize);
+  };
+
   const ROW_HEIGHT = 40;
   const LOADING_ROWS = 8;
   return (
@@ -224,9 +229,9 @@ const Table = <T,>({
           totalPages={totalPages}
           onPageChange={handlePageChange}
           hasCount={true}
-          setPageSize={setPageSize}
+          setPageSize={handlePerPageChange}
           pageSize={pageSize}
-          totalCount={totalCount} 
+          totalCount={totalCount}
         />
       ) : null}
     </div>

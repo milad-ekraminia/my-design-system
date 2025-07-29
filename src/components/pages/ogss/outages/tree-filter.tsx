@@ -1,4 +1,4 @@
-import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
+import { CornerUpLeftSvg } from "@/assets/icons/corner-up-left-svg";
 import { TrashSvg } from "@/assets/icons/trash-svg";
 import { Button } from "@/components/ui/button/button";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
@@ -33,23 +33,23 @@ export const TreeFilter = ({
             <Button variant="secondary" onClick={onSearch}>
               Ara
             </Button>
-            <Button variant="secondary" onClick={onClearSearch}>
-              <ArrowLeftSvg />
-            </Button>
             <Button variant="secondary" onClick={() => setSearchValue("")}>
-              <TrashSvg />
+              <CornerUpLeftSvg />
+            </Button>
+            <Button variant="secondary" onClick={onClearSearch}>
+              <TrashSvg stroke="#344054" />
             </Button>
           </>
         ) : null}
       </div>
       <div className="action-groups">
         <span className="title">İzleme Sistemleri:</span>
-        {["SCADA", "YGVT", "OSOS", "İzlenmeyenler"].map((system) => (
+        {["SCADA", "OSOS", "İzlenmeyenler"].map((system) => (
           <div className="action" key={system}>
             <Checkbox
-              onChange={(e: any) =>
-                handleMonitoringChange(system, e.target.checked)
-              }
+              onChange={(checked: any) => {
+                handleMonitoringChange(system, checked);
+              }}
               checked={checkedSystems.includes(system)}
             />
             {system}

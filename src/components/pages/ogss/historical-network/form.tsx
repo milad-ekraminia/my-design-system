@@ -16,9 +16,8 @@ export const HistoricalNetworkForm = ({
   const [date, setDate] = useState("");
 
   // Disable logic for OMP/GIS fields
-  const disableOmpId = !!ompName;
-  const disableGisId = !!ompName;
-  console.log("🚀 ~ disableGisId:", disableGisId, ompName);
+  const disableOmpId = !!ompName || !!gisNumber;
+  const disableGisId = !!ompName || !!ompNumber;
   const disableOmpName = !!ompNumber || !!gisNumber;
 
   // Disable logic for date/version fields

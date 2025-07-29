@@ -14,7 +14,7 @@ export async function PostOutageByFilter({
   sorting?: string;
 }) {
   return await getFormDataPost({
-    endPoint: `outages-by-filter?${isActive}`,
+    endPoint: `outages-by-filter?isActive=${isActive}`,
     type: "post",
     formData: {
       filtersAndSorting: {

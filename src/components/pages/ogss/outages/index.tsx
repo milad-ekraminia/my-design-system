@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ActionRows } from "./action-rows";
 import "./index.scss";
 import { ListSideBar } from "./list-sidebar";
@@ -14,19 +14,20 @@ import {
   setHighlightedNodes,
 } from "@/store/app/highlighted-nodes-slice";
 import { searchNodeInTree } from "@/helpers/get-matching-node-names";
-import { getNodesByMonitoringSystem } from "@/helpers/get-nodes-by-monitoring-system";
+import { getNodesByMonitoringSystems } from "@/helpers/get-nodes-by-monitoring-system";
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
-
+import type { HighlightType } from "@/store/app/highlighted-nodes-slice";
+import { clearAllOutageTabs } from "@/store/app/outage-tabs-slice";
 export const TreeOutagesWrapper = () => {
   const dispatch = useDispatch();
   const [showFull, setShowFull] = useState(false);
   const [goUp, setGoUp] = useState(false);
   const [rotate, setRotate] = useState(false);
-  const [showUnWatched, setShowUnWatched] = useState(false);
+  const [showUnWatched, setShowUnWatched] = useState(true);
   const [showInformation, setShowInformation] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
-
+  type MonitoringSystem = "OSOS" | "SCADA";
   const tabs = useSelector((state: any) => state.outageTabs);
   const activeTab: any = Object.values(tabs).find((tab: any) => tab.isActive);
   const {
@@ -58,6 +59,9 @@ export const TreeOutagesWrapper = () => {
   const onClearSearch = () => {
     setSearchValue("");
     dispatch(clearHighlightedNodes("treeSearch"));
+    dispatch(setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] }));
+    dispatch(setHighlightedNodes({ type: "unMarkedDevice", nodeNames: [] }));
+    setCheckedSystems([]);
   };
   const toggleCheckbox = (system: string, isChecked: boolean) => {
     const newChecked = isChecked
@@ -65,18 +69,67 @@ export const TreeOutagesWrapper = () => {
       : checkedSystems.filter((s) => s !== system);
 
     setCheckedSystems(newChecked);
-    handleMonitoringChange(system, isChecked);
-  };
-  const handleMonitoringChange = (system: string, checked: boolean) => {
-    if (treeData) {
-      const matched = checked
-        ? getNodesByMonitoringSystem(treeData, system)
-        : [];
-      dispatch(
-        setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
+
+    if (system === "İzlenmeyenler") {
+      if (treeData) {
+        const matched = isChecked
+          ? getNodesByMonitoringSystems(treeData, [], true)
+          : [];
+        dispatch(
+          setHighlightedNodes({ type: "unMarkedDevice", nodeNames: matched })
+        );
+      }
+    } else {
+      const validSystems = newChecked.filter((s): s is MonitoringSystem =>
+        ["OSOS", "SCADA"].includes(s)
       );
+
+      if (treeData && validSystems.length > 0) {
+        const matched = getNodesByMonitoringSystems(
+          treeData,
+          validSystems,
+          false
+        );
+        dispatch(
+          setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
+        );
+      } else {
+        dispatch(
+          setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] })
+        );
+      }
     }
   };
+  // const handleMonitoringChange = ( checked: boolean) => {
+
+  //     if (treeData) {
+  //        const validSystems = checkedSystems.filter(
+  //          (s): s is MonitoringSystem => ["OSOS", "SCADA"].includes(s)
+  //        );
+  //       const matched = checked
+  //         ? getNodesByMonitoringSystems(treeData, validSystems)
+  //         : [];
+  //       console.log("🚀 ~ handleMonitoringChange ~ matched:", matched);
+  //       dispatch(
+  //         setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
+  //       );
+  //     }
+  // };
+  useEffect(() => {
+    return () => {
+      // This runs when component unmounts (page is changed)
+      const highlightTypes: HighlightType[] = [
+        "treeSearch",
+        "monitoringSystems",
+        "markedNotification",
+        "markedOutage",
+        "markedDevice",
+      ];
+
+      highlightTypes.forEach((type) => dispatch(clearHighlightedNodes(type)));
+      dispatch(clearAllOutageTabs());
+    };
+  }, []);
   return (
     <>
       <div className="tree-outages">
@@ -127,7 +180,7 @@ export const TreeOutagesWrapper = () => {
           <div
             className="tree-outages"
             style={{
-              padding: "3rem 1rem",
+              padding: "3rem 1rem 1rem 1rem",
             }}
           >
             <ActionRows

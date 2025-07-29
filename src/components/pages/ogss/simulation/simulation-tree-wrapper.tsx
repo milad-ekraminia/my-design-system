@@ -12,6 +12,8 @@ export const SimulationTreeWrapper = ({
   handleMonitoringChange,
   checkedSystems,
   onClearSearch,
+  rotate,
+  goUp,
 }: {
   data: any;
   isLoading: boolean;
@@ -22,6 +24,8 @@ export const SimulationTreeWrapper = ({
   handleMonitoringChange: (value: string, checked: boolean) => void;
   checkedSystems: any;
   onClearSearch: any;
+  rotate: boolean;
+  goUp: boolean;
 }) => {
   return (
     <div className="simulation__wrapper">
@@ -35,7 +39,12 @@ export const SimulationTreeWrapper = ({
             checkedSystems={checkedSystems}
             onClearSearch={onClearSearch}
           />
-          <SimulationTree treeData={data} showUnWatched={showUnWatched} />
+          <SimulationTree
+            treeData={data}
+            showUnWatched={showUnWatched}
+            rotate={rotate}
+            goUp={goUp}
+          />
         </div>
       ) : isLoading ? (
         <Loader />

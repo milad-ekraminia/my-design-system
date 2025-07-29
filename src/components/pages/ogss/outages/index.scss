@@ -45,7 +45,7 @@
         flex-direction: column;
         gap: 16px;
         align-self: stretch;
-        .custom-button {
+        .custom-button ,.date-input{
           width: 100%;
         }
       }
@@ -217,6 +217,7 @@
     }
     &-show-full {
       gap: 0;
+      height: 100%;
       .list-sidebar {
         max-width: 0%;
         overflow: hidden;

@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.15] - 2025-07-29
+
+- [456](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/456/) Kesinti Süresi durationInHours olarak backende bağlandı.
+- [319](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/320/) OGSS Kesintiler sayfası eklendi.
+- [320](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/320/) OGSS Simülasyon sayfası eklendi.
+- [321](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/321/) OGSS Tarihsel Şebeke sayfası eklendi.
+
 ## [1.0.14] - 2025-07-24
 
 - [446](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/446/) Operasyonlar menüsündeki tooltip kesilme sorunu düzeltildi.

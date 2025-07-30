@@ -5,10 +5,12 @@ export async function fetchOutageGrid({
   page,
   pageSize,
   appliedFilters,
+  sorting,
 }: {
   page: number;
   pageSize: number;
   appliedFilters: TableFilter[];
+  sorting?: { field: string; direction: "Asc" | "Desc" } | null;
 }) {
   const normalizedFilters = appliedFilters.map((filter) => {
     let normalizedValue = filter.value;
@@ -52,6 +54,10 @@ export async function fetchOutageGrid({
         ...normalizedFilters,
       ];
 
+  const sortingString = sorting
+    ? `${sorting.field} ${sorting.direction}`
+    : "outageId Desc"; 
+
   return await getFormDataPost({
     endPoint: `check-outage-grid`,
     type: "post",
@@ -60,7 +66,7 @@ export async function fetchOutageGrid({
         filters,
         pageNumber: page,
         pageSize: pageSize,
-        sorting: "outageId Desc",
+        sorting: sortingString,
       },
     },
   });

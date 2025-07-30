@@ -14,15 +14,17 @@ interface IHeaderProps {
   hasCheckbox: boolean;
   selectedRows?: number[];
   hasRadio: boolean;
-  appliedFilters?: TableFilter[]; // Current applied filters sent from parent
+  appliedFilters?: TableFilter[];
   onFilterChange?: (
     key: string,
     filterType: string,
     value: string | number
-  ) => void; // Called on filter input change (local working filters)
-  onFilterSubmit?: () => void; // Called when user submits filter
-  onFilterClear?: () => void; // Called when user clears filters
+  ) => void;
+  onFilterSubmit?: () => void;
+  onFilterClear?: () => void;
   removeFilterByKey?: (id: any) => void;
+  currentSort?: { field: string; direction: "Asc" | "Desc" } | null;
+  onSortChange?: (field: string, direction: "Asc" | "Desc") => void;
 }
 
 const TableHeaderMemo = ({
@@ -38,6 +40,8 @@ const TableHeaderMemo = ({
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   onFilterClear,
   removeFilterByKey,
+  currentSort,
+  onSortChange,
 }: IHeaderProps) => {
   const thRef = useRef<HTMLTableCellElement>(null);
 
@@ -56,6 +60,19 @@ const TableHeaderMemo = ({
     return "semi";
   };
 
+  const handleSortClick = (columnId: string) => {
+    if (!onSortChange) return;
+
+    if (currentSort?.field === columnId) {
+      const newDirection = currentSort.direction === "Desc" ? "Asc" : "Desc";
+      onSortChange(columnId, newDirection);
+    } else {
+      onSortChange(columnId, "Desc");
+    }
+  };
+
+
+
   return (
     <thead className="table-head" data-testid="header">
       {headerGroups.map((headerGroup) => (
@@ -67,13 +84,18 @@ const TableHeaderMemo = ({
 
             // Find current filter for this column if any
             const currentFilter = getFilterForColumn(columnId);
-     
+
             const columnDef = header.column.columnDef as {
               accessorKey?: string;
             };
             const accessorKey = columnDef.accessorKey;
             const checked = checkCategoryStatus();
             const hasRadioBtn = hasRadio && index === 0;
+
+            // Sıralama durumu
+            const canSort =
+              (header?.column?.columnDef as any)?.enableSorting !== false;
+
             return (
               <th
                 key={header.id}
@@ -146,9 +168,18 @@ const TableHeaderMemo = ({
                     )}
                   </PortalDropdownWrapper>
                 )}
-                <div className={`sort-icon`}>
-                  <SortSvg />
-                </div>
+                {canSort && (
+                  <div
+                    onClick={() => handleSortClick(columnId)}
+                    style={{
+                      cursor: "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                    }}
+                  >
+                    <SortSvg />
+                  </div>
+                )}
               </th>
             );
           })}

@@ -14,6 +14,11 @@ import Pagination from "@/components/ui/Table/pagination/Pagination";
 import { getClassNames } from "@/helpers/get-class-names";
 import noData from "@/assets/images/no-table-data.svg";
 
+interface ITablePropsWithSorting<T> extends ITableProps<T> {
+  currentSort?: { field: string; direction: "Asc" | "Desc" } | null;
+  onSortChange?: (field: string, direction: "Asc" | "Desc") => void;
+}
+
 const Table = <T,>({
   isLoading,
   data,
@@ -41,14 +46,16 @@ const Table = <T,>({
   onFilterSubmit,
   onFilterClear,
   removeFilterByKey,
-  noDataPlaceHolder = '',
-}: ITableProps<T>) => {
+  noDataPlaceHolder = "",
+  currentSort,
+  onSortChange,
+}: ITablePropsWithSorting<T>) => {
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const totalPages = totalPagesProp ?? 10;
   const defaultColumn: Partial<ColumnDef<T>> = {
     cell: (info) => {
       const v = info.getValue();
-      // treat null/undefined/empty-string/empty-object as “no data”
+      // treat null/undefined/empty-string/empty-object as "no data"
       if (
         v == null ||
         (typeof v === "string" && v === "") ||
@@ -90,14 +97,21 @@ const Table = <T,>({
   const renderNotExist = useCallback(
     () => (
       <div className="not-exists-table">
-       {noDataPlaceHolder ? noDataPlaceHolder:<>  <img
-          src={noData}
-          alt={"NoDataAvailable"}
-          className="not-exists-table__image"
-        />
-        <p className="not-exists">
-          Görüntülenecek herhangi bir veri bulunmamaktadır.
-        </p> </>}
+        {noDataPlaceHolder ? (
+          noDataPlaceHolder
+        ) : (
+          <>
+            {" "}
+            <img
+              src={noData}
+              alt={"NoDataAvailable"}
+              className="not-exists-table__image"
+            />
+            <p className="not-exists">
+              Görüntülenecek herhangi bir veri bulunmamaktadır.
+            </p>{" "}
+          </>
+        )}
       </div>
     ),
     []
@@ -167,6 +181,8 @@ const Table = <T,>({
             onFilterSubmit={onFilterSubmit}
             onFilterClear={onFilterClear}
             removeFilterByKey={removeFilterByKey}
+            currentSort={currentSort}
+            onSortChange={onSortChange}
           />
           <tbody
             className="table-body"

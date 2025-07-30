@@ -4,7 +4,10 @@ import {
   fetchEnergizedOutage,
 } from "@/services/outages/cards";
 import { fetchOutageGrid } from "@/services/outages/outageGrid";
-import { PostOutagesCancellation, PostPlannedAwaitingOutagesCancellation } from "@/services/outages/outagesCancellation";
+import {
+  PostOutagesCancellation,
+  PostPlannedAwaitingOutagesCancellation,
+} from "@/services/outages/outagesCancellation";
 import { PostPlannedOutageConfirm } from "@/services/outages/planned-outage";
 import { CardParams } from "@/types/services/cards";
 import { TableFilter } from "@/types/table-filter";
@@ -13,14 +16,18 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 export const useOutages = (
   page: number = 0,
   pageSize = 10,
-  appliedFilters: TableFilter[] = []
+  appliedFilters: TableFilter[] = [],
+  sorting?: { field: string; direction: "Asc" | "Desc" } | null
 ) => {
-
   return useQuery({
-    queryKey: ["outages", page, pageSize, appliedFilters],
-
+    queryKey: ["outages", page, pageSize, appliedFilters, sorting],
     queryFn: () =>
-      fetchOutageGrid({ page: page + 1, pageSize, appliedFilters }),
+      fetchOutageGrid({
+        page: page + 1,
+        pageSize,
+        appliedFilters,
+        sorting,
+      }),
     staleTime: 1000 * 60 * 5,
   });
 };

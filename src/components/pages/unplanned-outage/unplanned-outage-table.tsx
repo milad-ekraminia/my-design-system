@@ -47,6 +47,11 @@ const UnplannedOutageTable = () => {
   const [page, setPage] = useState<number>(0);
   const pageSize = 10;
 
+  const [currentSort, setCurrentSort] = useState<{
+    field: string;
+    direction: "Asc" | "Desc";
+  } | null>(null);
+
   const handleRowClick = (rowData: any) => {
     dispatch(
       openDrawer({
@@ -68,7 +73,8 @@ const UnplannedOutageTable = () => {
   const { data, isLoading, refetch, isPending } = useOutages(
     page,
     pageSize,
-    appliedFilters
+    appliedFilters,
+    currentSort
   );
   useEffect(() => {
     setRefetchCallback(refetch);
@@ -100,6 +106,11 @@ const UnplannedOutageTable = () => {
         return [...others, { key, filterType, value }];
       }
     });
+  };
+
+  const handleSortChange = (field: string, direction: "Asc" | "Desc") => {
+    setCurrentSort({ field, direction });
+    setPage(0);
   };
 
   const outageColumns = outageColumnsConfig(
@@ -266,6 +277,8 @@ const UnplannedOutageTable = () => {
           onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
           removeFilterByKey={removeTempFilterByKey}
+          currentSort={currentSort}
+          onSortChange={handleSortChange}
         />
         {contextMenu && (
           <div

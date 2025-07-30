@@ -1,14 +1,16 @@
-import {  getFormDataPost } from "@/lib/api-method/api-method-functions";
+import { getFormDataPost } from "@/lib/api-method/api-method-functions";
 import { TableFilter } from "@/types/table-filter";
 
 export async function fetchNotificationGrid({
   page,
   pageSize,
   appliedFilters,
+  sorting,
 }: {
   page: number;
   pageSize: number;
   appliedFilters: TableFilter[];
+  sorting?: { field: string; direction: "Asc" | "Desc" } | null;
 }) {
   const normalizedFilters = appliedFilters.map((filter) => {
     let normalizedValue = filter.value;
@@ -35,6 +37,11 @@ export async function fetchNotificationGrid({
       value: normalizedValue,
     };
   });
+
+  const sortingString = sorting
+    ? `${sorting.field} ${sorting.direction}`
+    : "notificationId Desc";
+
   return await getFormDataPost({
     endPoint: `check-notification-grid`,
     type: "post",
@@ -43,7 +50,7 @@ export async function fetchNotificationGrid({
         filters: [...normalizedFilters],
         pageNumber: page,
         pageSize: pageSize,
-        sorting: "notificationId Desc",
+        sorting: sortingString,
       },
     },
   });

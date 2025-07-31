@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.16] - 2025-07-31
+
+- Plansız Kesinti Oluşturma istek gönderme hatası düzeltildi.
+
 ## [1.0.15] - 2025-07-29
 
 - [456](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/456/) Kesinti Süresi durationInHours olarak backende bağlandı.

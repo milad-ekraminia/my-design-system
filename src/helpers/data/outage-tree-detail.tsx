@@ -26,7 +26,8 @@ export const outageTreeDetailsTabs = [
 ];
 export const tabTwoColumn = (
   handleRowClick: (rowData: number, type: string) => void,
-  NodeElementHandler: (rowData: number, type: string) => void
+  NodeElementHandler: (rowData: number, type: string) => void,
+  sliceData: any
 ) => [
   {
     header: "Kesinti Numarası",
@@ -115,7 +116,9 @@ export const tabTwoColumn = (
       return (
         <button
           className="outage-document-cell"
-          onClick={() => NodeElementHandler(rowData.outageId, "markedOutage")}
+          onClick={() => {
+            NodeElementHandler(rowData.outageId, "markedOutage");
+          }}
           style={{
             cursor: "pointer",
             color: "#175CD3",
@@ -123,6 +126,9 @@ export const tabTwoColumn = (
             fontSize: "14px",
             fontWeight: "600",
           }}
+          disabled={sliceData?.find((item: any) => {
+            return item == row.ompName;
+          })}
         >
           Kesintiyi göster
         </button>
@@ -133,7 +139,8 @@ export const tabTwoColumn = (
 export const tabThreeColumn = (
   handleRowClick: (id: any, rowData: any, type: string) => void,
   t: TFunction,
-  NodeElementHandler: (rowData: number, type: string) => void
+  NodeElementHandler: (rowData: number, type: string) => void,
+  sliceData: any
 ) => [
   {
     header: "Bildirim Numarası",
@@ -276,6 +283,9 @@ export const tabThreeColumn = (
             fontSize: "14px",
             fontWeight: "600",
           }}
+          disabled={sliceData?.find((item: any) => {
+            return item == row.ompName;
+          })}
         >
           Bildirimi Göster
         </button>
@@ -284,7 +294,8 @@ export const tabThreeColumn = (
   },
 ];
 export const tabFourColumn = (
-  NodeElementHandler: (rowData: number, type: string) => void
+  NodeElementHandler: (rowData: number, type: string) => void,
+  sliceData: any
 ) => [
   {
     header: "Cihaz Seri Numarası",
@@ -354,6 +365,9 @@ export const tabFourColumn = (
             fontSize: "14px",
             fontWeight: "600",
           }}
+          disabled={sliceData?.find((item: any) => {
+            return item == row.ompName;
+          })}
         >
           Cihazı Göster
         </button>

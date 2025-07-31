@@ -24,7 +24,11 @@ export const DetailTreeDevices = ({
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };
-  const tabFourColumn = tabFourColumnConfig(NodeElementHandler);
+  const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
+  const tabFourColumn = tabFourColumnConfig(
+    NodeElementHandler,
+    highlightedNodes?.markedDevice
+  );
   return (
     <Table
       data={data?.data?.items ?? []}

@@ -74,13 +74,13 @@ export const ListItem = ({ data }: { data: any }) => {
     };
   }, [showContextMenu]);
   const showDetailHandler = () => {
-    handleLeftClick();
     dispatch(
       openDrawer({
         title: "TBC524",
         type: "outageTreeDetail",
         id: data?.id,
         rowData: data,
+        clickedNode:false
       })
     );
   };

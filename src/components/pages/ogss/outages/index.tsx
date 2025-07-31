@@ -29,7 +29,7 @@ export const TreeOutagesWrapper = () => {
   const [showInformation, setShowInformation] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
-  
+
   // type MonitoringSystem = "OSOS" | "SCADA" | "YGVT";
   type MonitoringSystem = "OSOS" | "SCADA";
   const tabs = useSelector((state: any) => state.outageTabs);
@@ -63,6 +63,9 @@ export const TreeOutagesWrapper = () => {
     dispatch(clearHighlightedNodes("treeSearch"));
     dispatch(setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] }));
     dispatch(setHighlightedNodes({ type: "unMarkedDevice", nodeNames: [] }));
+    dispatch(clearHighlightedNodes("markedNotification"));
+    dispatch(clearHighlightedNodes("markedOutage"));
+    dispatch(clearHighlightedNodes("markedDevice"));
     setCheckedSystems([]);
   };
   const toggleCheckbox = (system: string, isChecked: boolean) => {
@@ -127,16 +130,16 @@ export const TreeOutagesWrapper = () => {
         "markedDevice",
       ];
 
-      highlightTypes.forEach((type) => dispatch(clearHighlightedNodes(type)));
+      highlightTypes.forEach((type) => {
+        console.log("Clearing:", type);
+        dispatch(clearHighlightedNodes(type));
+      });
       dispatch(clearAllOutageTabs());
     };
   }, []);
-    const {
-      isOpen,
-      type,
-      id,
-      clickedNode,
-    } = useSelector((state: any) => state.drawer);
+  const { isOpen, type, id, clickedNode, rowData } = useSelector(
+    (state: any) => state.drawer
+  );
   return (
     <>
       <div className="tree-outages">
@@ -241,6 +244,7 @@ export const TreeOutagesWrapper = () => {
           clickedNode={clickedNode}
           treeData={treeData}
           isLoading={isLoading}
+          parentItemData={rowData}
         />
       ) : null}
     </>

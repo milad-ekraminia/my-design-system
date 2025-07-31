@@ -3,6 +3,7 @@ import Table from "@/components/ui/Table/table";
 import { tabTwoColumn as tabTwoColumnConfig } from "@/helpers/data/outage-tree-detail";
 import { useOutageDetailCombinedDeductions } from "@/hooks/outage/use-get-detail-drawer";
 import { useState } from "react";
+import { useSelector } from "react-redux";
 
 export const DetailInterruptions = ({
   handleRowClick,
@@ -14,9 +15,10 @@ export const DetailInterruptions = ({
   NodeElementHandler: any;
 }) => {
   const [page, setPage] = useState<number>(0);
+  const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
 
   const pageSize = 10;
-  const tabTwoColumn = tabTwoColumnConfig(handleRowClick, NodeElementHandler);
+  const tabTwoColumn = tabTwoColumnConfig(handleRowClick, NodeElementHandler ,highlightedNodes?.markedOutage);
   const { data, isLoading, isPending } = useOutageDetailCombinedDeductions({
     page,
     pageSize,

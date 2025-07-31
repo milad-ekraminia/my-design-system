@@ -4,6 +4,7 @@ import { tabThreeColumn as tabThreeColumnConfig } from "@/helpers/data/outage-tr
 import { useOutageDetailNotifications } from "@/hooks/outage/use-get-detail-drawer";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
 
 export const DetailTreeNotifications = ({
   handleRowClick,
@@ -17,10 +18,15 @@ export const DetailTreeNotifications = ({
   const [page, setPage] = useState<number>(0);
   const { t } = useTranslation();
   const pageSize = 10;
+    const highlightedNodes = useSelector(
+      (state: any) => state.highlightedNodes
+    );
+
   const tabThreeColumn = tabThreeColumnConfig(
     handleRowClick,
     t,
-    NodeElementHandler
+    NodeElementHandler,
+    highlightedNodes?.markedNotification
   );
   const { data, isLoading, isPending } = useOutageDetailNotifications({
     page,

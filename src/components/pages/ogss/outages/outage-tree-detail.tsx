@@ -8,6 +8,7 @@ interface OperationsSectionProps {
   closeDrawer: () => void;
   treeData: any;
   isLoading: any;
+  parentItemData: any;
 }
 export const OutageTreeDetails = ({
   selectedRows,
@@ -15,7 +16,7 @@ export const OutageTreeDetails = ({
   closeDrawer,
   clickedNode,
   treeData,
-  isLoading,
+  isLoading,parentItemData
 }: OperationsSectionProps) => {
   console.log("🚀 ~ OutageTreeDetails ~ treeData:", treeData);
   const { data, isLoading:detailLoading, isPending } = useOutageDetailWithOutage({
@@ -36,10 +37,11 @@ export const OutageTreeDetails = ({
       <OutageTreeDetailsDrawer
         onClose={closeDrawer}
         detailData={data}
-        isDetailLoading={isLoading ||detailLoading || isPending}
+        isDetailLoading={isLoading || detailLoading || isPending}
         selectedRows={selectedRows}
         clickedNode={clickedNode}
         treeData={treeData}
+        parentItemData={parentItemData}
       />
     </Drawer>
   );

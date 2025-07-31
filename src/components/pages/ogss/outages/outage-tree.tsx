@@ -108,6 +108,7 @@ const OutageTreeChart = ({
   };
 
  
+  console.log("🚀 ~ highlightedNodes:", highlightedNodes)
   return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (

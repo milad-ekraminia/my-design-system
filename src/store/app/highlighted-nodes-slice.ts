@@ -33,11 +33,17 @@ const highlightedNodesSlice = createSlice({
   reducers: {
     setHighlightedNodes: (
       state,
-      action: PayloadAction<{ type: HighlightType; nodeNames: string[] }>
+      action: PayloadAction<{ type: HighlightType; nodeNames: string[] | string }>
     ) => {
       const { type, nodeNames } = action.payload;
       if (type === "treeSearch") {
-        state.treeSearch.push(...nodeNames); // Add new search to stack
+        state.treeSearch.push(nodeNames as string); // Add new search to stack
+      } else if (
+        type === "markedNotification" ||
+        type == "markedOutage" ||
+        type == "markedDevice"
+      ) {
+        state[type].push(nodeNames as string); 
       } else {
         (state as any)[type] = nodeNames;
       }

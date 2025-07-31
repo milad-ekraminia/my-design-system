@@ -2,7 +2,7 @@ import Tabs from "@/components/ui/tabs/tabs";
 
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 import { outageTreeDetailsTabs } from "@/helpers/data/outage-tree-detail";
 import { DetailInterruptions } from "./details/details-interuptions";
@@ -15,6 +15,11 @@ import {
   HighlightType,
   setHighlightedNodes,
 } from "@/store/app/highlighted-nodes-slice";
+import {
+  setOutageDataForTab,
+  setActiveTab as tabHandler,
+} from "@/store/app/outage-tabs-slice";
+
 interface DetailsDrawerProps {
   onClose: () => void;
   selectedRows: any;
@@ -22,6 +27,7 @@ interface DetailsDrawerProps {
   isDetailLoading?: boolean;
   clickedNode?: boolean;
   treeData: any;
+  parentItemData: any;
 }
 const OutageTreeDetailsDrawer = ({
   onClose,
@@ -30,10 +36,12 @@ const OutageTreeDetailsDrawer = ({
   isDetailLoading,
   clickedNode,
   treeData,
+  parentItemData,
 }: DetailsDrawerProps) => {
   const [activeTab, setActiveTab] = useState("data");
 
   const dispatch = useDispatch();
+  const tabs = useSelector((state: any) => state.outageTabs);
 
   const handleRowClick = (id: any, rowData: any, type: string) => {
     setActiveTab("data");
@@ -50,22 +58,43 @@ const OutageTreeDetailsDrawer = ({
         },
       ]
     : outageTreeDetailsTabs;
-    console.log(
-      "🚀 ~ NodeElementHandler ~ matchedNodeNames:",
-      
-      treeData
-    );
+
   const NodeElementHandler = (rowData: any, type: HighlightType) => {
-    const matchedNodeNames = searchNodeInTree(treeData, rowData?.ompName);
-    if (matchedNodeNames.length > 0) {
+    if (clickedNode) {
+      const matchedNodeNames = searchNodeInTree(treeData, rowData?.ompName);
+      if (matchedNodeNames.length > 0) {
+        dispatch(
+          setHighlightedNodes({
+            type,
+            nodeNames: matchedNodeNames,
+          })
+        );
+      }
+      onClose();
+    } else {
       dispatch(
         setHighlightedNodes({
           type,
-          nodeNames: matchedNodeNames,
+          nodeNames: rowData?.ompName,
         })
       );
+      if (tabs[parentItemData?.id]) {
+        dispatch(tabHandler(parentItemData?.id));
+      } else {
+        dispatch(
+          setOutageDataForTab({
+            tabId: parentItemData?.id,
+            data: {
+              outageId: parentItemData?.id,
+              ompId: parentItemData?.ompId,
+              requestReason: 1,
+              ompName: parentItemData?.ompName,
+            },
+          })
+        );
+      }
+      onClose();
     }
-    onClose();
   };
   return (
     <div className="outage-details-drawer">

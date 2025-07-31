@@ -11,8 +11,16 @@
 
   .pagination-wrapper {
     grid-column: span 7;
-    @include flex-center(flex-end, center);
+    @include flex-center(space-between, center);
     width: 100%;
+
+    &-record {
+      p {
+        font-size: var(--font-size-text-sm);
+        font-weight: 600;
+        color: var(--gray-light-700)
+      }
+    }
 
     &-total-count {
       @include flex-center(flex-end, center);
@@ -20,7 +28,7 @@
       gap: var(--spacing-lg);
 
       &-info {
-        font-size: 13px;
+        font-size: 14px;
         color: var(--gray-light-600);
       }
     }

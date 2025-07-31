@@ -72,7 +72,7 @@ const MemoPagination = ({
 
     if (start > totalCount || start < 1 || end < 1) return null;
 
-    return `Toplam ${totalCount} kayıttan ${start}–${end} arası kayıtlar gösteriliyor.`;
+    return `${start}–${end} arası`;
   };
 
   const selectOptions = [
@@ -104,6 +104,12 @@ const MemoPagination = ({
       ])}
     >
       <div className="pagination-wrapper">
+        {isFullWidth && (
+          <div className="pagination-wrapper-record">
+            <p>{totalCount} kayıt</p>
+          </div>
+        )}
+
         {!isFullWidth && (
           <Button
             variant="secondary"

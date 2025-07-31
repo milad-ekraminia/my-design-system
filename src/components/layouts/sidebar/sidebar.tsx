@@ -57,7 +57,7 @@ const Sidebar = () => {
                   key={id}
                 >
                   {!!route && !children ? (
-                    <Link to={route} className={isExpanded ? "nav-link" : ""}>
+                    <Link to={route} className={isExpanded ? "nav-link" : "icon-nav-link"}>
                       <span>
                         <Icon
                           {...(isActive ? { stroke: "var(--brand-600)" } : {})}
@@ -67,6 +67,15 @@ const Sidebar = () => {
                         <h2
                           className={getClassNames("title", [
                             [isActive, "active"],
+                          ])}
+                        >
+                          {title}
+                        </h2>
+                      )}
+                      {!isExpanded && (
+                        <h2
+                          className={getClassNames("side-bar__tooltip", [
+                            [!isExpanded, "active"],
                           ])}
                         >
                           {title}

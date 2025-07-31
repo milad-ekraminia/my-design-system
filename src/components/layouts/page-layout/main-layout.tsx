@@ -4,7 +4,6 @@ import Sidebar from "@/components/layouts/sidebar/sidebar";
 import "./main-layout.scss";
 import Drawer from "@/components/ui/drawer/drawer";
 import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "@/store/app/store";
 import { closeDrawer } from "@/store/app/drawer-slice";
 import Details from "@/components/pages/notification/table-header/operations/details/details";
 import { ToastProvider } from "@/providers/toast-provider";
@@ -31,7 +30,7 @@ const MainLayout = ({
     title: drawerTitle,
     type,
     id,
-  } = useSelector((state: RootState) => state.drawer);
+  } = useSelector((state: any) => state.drawer);
 
   return (
     <ToastProvider>
@@ -49,7 +48,7 @@ const MainLayout = ({
           <Footer />
         </div>
       </div>
-      {type !== "outage" ? (
+      {type == "notification" ? (
         <Drawer
           isOpen={isOpen}
           onClose={() => dispatch(closeDrawer())}
@@ -71,6 +70,7 @@ const MainLayout = ({
           }}
         />
       ) : null}
+    
     </ToastProvider>
   );
 };

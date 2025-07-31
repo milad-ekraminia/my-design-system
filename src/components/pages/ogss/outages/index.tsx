@@ -18,6 +18,8 @@ import { getNodesByMonitoringSystems } from "@/helpers/get-nodes-by-monitoring-s
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 import type { HighlightType } from "@/store/app/highlighted-nodes-slice";
 import { clearAllOutageTabs } from "@/store/app/outage-tabs-slice";
+import { OutageTreeDetails } from "./outage-tree-detail";
+import { closeDrawer } from "@/store/app/drawer-slice";
 export const TreeOutagesWrapper = () => {
   const dispatch = useDispatch();
   const [showFull, setShowFull] = useState(false);
@@ -27,6 +29,8 @@ export const TreeOutagesWrapper = () => {
   const [showInformation, setShowInformation] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
+  
+  // type MonitoringSystem = "OSOS" | "SCADA" | "YGVT";
   type MonitoringSystem = "OSOS" | "SCADA";
   const tabs = useSelector((state: any) => state.outageTabs);
   const activeTab: any = Object.values(tabs).find((tab: any) => tab.isActive);
@@ -52,8 +56,6 @@ export const TreeOutagesWrapper = () => {
           nodeNames: matchedNodeNames,
         })
       );
-    } else {
-      // Optionally show "not found" UI
     }
   };
   const onClearSearch = () => {
@@ -100,7 +102,6 @@ export const TreeOutagesWrapper = () => {
       }
     }
   };
-  // const handleMonitoringChange = ( checked: boolean) => {
 
   //     if (treeData) {
   //        const validSystems = checkedSystems.filter(
@@ -130,6 +131,12 @@ export const TreeOutagesWrapper = () => {
       dispatch(clearAllOutageTabs());
     };
   }, []);
+    const {
+      isOpen,
+      type,
+      id,
+      clickedNode,
+    } = useSelector((state: any) => state.drawer);
   return (
     <>
       <div className="tree-outages">
@@ -224,6 +231,18 @@ export const TreeOutagesWrapper = () => {
           </div>
         </Modal>
       )}
+      {type == "outageTreeDetail" ? (
+        <OutageTreeDetails
+          selectedRows={[id as number]}
+          isDrawerOpen={isOpen}
+          closeDrawer={() => {
+            dispatch(closeDrawer());
+          }}
+          clickedNode={clickedNode}
+          treeData={treeData}
+          isLoading={isLoading}
+        />
+      ) : null}
     </>
   );
 };

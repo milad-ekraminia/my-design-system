@@ -3,6 +3,8 @@ import { TrashSvg } from "@/assets/icons/trash-svg";
 import { Button } from "@/components/ui/button/button";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
 import { Input } from "@/components/ui/input/Input";
+import { popLastTreeSearch } from "@/store/app/highlighted-nodes-slice";
+import { useDispatch } from "react-redux";
 
 export const TreeFilter = ({
   searchValue,
@@ -19,6 +21,7 @@ export const TreeFilter = ({
   checkedSystems: any;
   onClearSearch: any;
 }) => {
+  const dispatch = useDispatch();
   return (
     <div className="outage-tree-filter">
       <div className="input-wrapper">
@@ -33,7 +36,12 @@ export const TreeFilter = ({
             <Button variant="secondary" onClick={onSearch}>
               Ara
             </Button>
-            <Button variant="secondary" onClick={() => setSearchValue("")}>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                dispatch(popLastTreeSearch());
+              }}
+            >
               <CornerUpLeftSvg />
             </Button>
             <Button variant="secondary" onClick={onClearSearch}>

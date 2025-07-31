@@ -5,7 +5,8 @@ interface DrawerState {
   title?: string;
   type?: "outage" | "notification" | string;
   id: number | undefined;
-  rowData:any;
+  rowData: any;
+  clickedNode?: boolean;
 }
 
 const initialState: DrawerState = {
@@ -14,6 +15,7 @@ const initialState: DrawerState = {
   type: undefined,
   id: undefined,
   rowData: undefined,
+  clickedNode: false,
 };
 
 const drawerSlice = createSlice({
@@ -22,13 +24,22 @@ const drawerSlice = createSlice({
   reducers: {
     openDrawer: (
       state,
-      action: PayloadAction<{ title: string; type?: string; id: number; rowData: any }>
+      action: PayloadAction<{
+        title: string;
+        type?: string;
+        id: number;
+        rowData: any;
+        clickedNode?: boolean;
+      }>
     ) => {
       state.isOpen = true;
       state.title = action.payload.title;
       state.type = action.payload.type;
       state.id = action.payload.id;
       state.rowData = action.payload.rowData;
+      state.clickedNode = action.payload.clickedNode
+        ? action.payload.clickedNode
+        : false;
     },
     closeDrawer: (state) => {
       state.isOpen = false;

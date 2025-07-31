@@ -217,8 +217,9 @@ export const DrawerForms = ({
       priorityType: values.importance,
       description: values.description,
     };
+    console.log("🚀 ~ onSubmit ~ dataParams:", dataParams)
     // !TODO This condition was added because the same drawer is triggered on both the unplanned outages and the notifications page. Please make sure to review and refactor this part as well.
-    if (!selectedRows.length) {
+    if (!selectedRows?.length) {
       createUnplannedOutage.mutate(
         { dataParams },
         {

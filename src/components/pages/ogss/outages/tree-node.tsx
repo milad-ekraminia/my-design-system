@@ -14,13 +14,16 @@ export const renderOutageNode = ({
   foreignObjectProps,
   orientation,
   highlightedNodes,
+  showDetailHandler,
 }: {
   nodeDatum: any;
   toggleNode: () => void;
   foreignObjectProps: any;
   orientation: Orientation;
   highlightedNodes: any;
+  showDetailHandler: any;
 }) => {
+
   const highlightType = (name: string): string | null => {
     if (highlightedNodes.treeSearch.includes(name)) return "tree-search";
     if (highlightedNodes.monitoringSystems.includes(name)) return "monitoring";
@@ -42,6 +45,9 @@ export const renderOutageNode = ({
             [nodeDatum?.feedingTypeString == "AG", "ag"],
             [!!highlightClass, highlightClass ?? ""],
           ])}
+          onClick={()=>{
+            showDetailHandler(nodeDatum)
+          }}
         >
           <div className="node-item">
             <span

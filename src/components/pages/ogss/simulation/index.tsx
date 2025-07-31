@@ -9,10 +9,12 @@ import {
 } from "@/store/app/highlighted-nodes-slice";
 import { getNodesByMonitoringSystems } from "@/helpers/get-nodes-by-monitoring-system";
 import { searchNodeInTree } from "@/helpers/get-matching-node-names";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { InfoModal } from "../outages/info-modal";
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 import type { HighlightType } from "@/store/app/highlighted-nodes-slice";
+import { OutageTreeDetails } from "../outages/outage-tree-detail";
+import { closeDrawer } from "@/store/app/drawer-slice";
 
 export const Simulation = () => {
   const dispatch = useDispatch();
@@ -41,8 +43,6 @@ export const Simulation = () => {
           nodeNames: matchedNodeNames,
         })
       );
-    } else {
-      // Optionally show "not found" UI
     }
   };
   const onClearSearch = () => {
@@ -50,6 +50,9 @@ export const Simulation = () => {
     dispatch(clearHighlightedNodes("treeSearch"));
     dispatch(setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] }));
     dispatch(setHighlightedNodes({ type: "unMarkedDevice", nodeNames: [] }));
+    dispatch(clearHighlightedNodes("markedNotification"));
+    dispatch(clearHighlightedNodes("markedOutage"));
+    dispatch(clearHighlightedNodes("markedDevice"));
     setCheckedSystems([]);
   };
   const toggleCheckbox = (system: string, isChecked: boolean) => {
@@ -99,6 +102,9 @@ export const Simulation = () => {
       highlightTypes.forEach((type) => dispatch(clearHighlightedNodes(type)));
     };
   }, []);
+  const { isOpen, type, id, clickedNode, rowData } = useSelector(
+    (state: any) => state.drawer
+  );
   return (
     <>
       <div className="simulation">
@@ -180,6 +186,19 @@ export const Simulation = () => {
           </div>
         </Modal>
       )}
+      {type == "outageTreeDetail" ? (
+        <OutageTreeDetails
+          selectedRows={[id as number]}
+          isDrawerOpen={isOpen}
+          closeDrawer={() => {
+            dispatch(closeDrawer());
+          }}
+          clickedNode={clickedNode}
+          treeData={data}
+          isLoading={isLoading}
+          parentItemData={rowData}
+        />
+      ) : null}
     </>
   );
 };

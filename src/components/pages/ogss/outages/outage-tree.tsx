@@ -45,7 +45,6 @@ const OutageTreeChart = ({
     );
   };
 
-
   useEffect(() => {
     if (treeData) {
       const transformed = transformTreeData(treeData);
@@ -108,9 +107,9 @@ const OutageTreeChart = ({
       .filter(Boolean); // Removes nulls
   };
 
-   const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
-  const showDetailHandler = (data:any) => {
+  const showDetailHandler = (data: any) => {
     dispatch(
       openDrawer({
         title: "TBC524",
@@ -120,7 +119,8 @@ const OutageTreeChart = ({
         clickedNode: true,
       })
     );
-  };  return (
+  };
+  return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (
         <Loader />

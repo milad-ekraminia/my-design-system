@@ -14,6 +14,7 @@ export const renderSimulationNode = ({
   giveNotificationList,
   cutNotificationList,
   highlightedNodes,
+  showDetailHandler,
 }: {
   nodeDatum: any;
   toggleNode: () => void;
@@ -24,6 +25,7 @@ export const renderSimulationNode = ({
   giveNotificationList: any;
   cutNotificationList: any;
   highlightedNodes: any;
+  showDetailHandler: any;
 }) => {
   const highlightType = (name: string): string | null => {
     if (highlightedNodes.treeSearch.includes(name)) return "tree-search";
@@ -46,6 +48,9 @@ export const renderSimulationNode = ({
             [nodeDatum?.feedingTypeString === "AG", "ag"],
             [!!highlightClass, highlightClass ?? ""],
           ])}
+          onClick={() => {
+            showDetailHandler(nodeDatum);
+          }}
         >
           <g className="node-item-notifications">
             {cutNotificationList?.includes(nodeDatum.id) && (

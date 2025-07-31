@@ -131,7 +131,6 @@ export const TreeOutagesWrapper = () => {
       ];
 
       highlightTypes.forEach((type) => {
-        console.log("Clearing:", type);
         dispatch(clearHighlightedNodes(type));
       });
       dispatch(clearAllOutageTabs());

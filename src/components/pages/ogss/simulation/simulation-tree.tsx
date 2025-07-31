@@ -5,8 +5,9 @@ import { getDynamicPathClass, transformTreeData } from "@/helpers/tree-utils";
 import { createNotificationFromTree } from "@/services/tree/notificationFromTree";
 import { fetchTreeNodes } from "@/services/tree/treeNodes";
 import { renderSimulationNode } from "./simulation-tree-node";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Loader } from "@/components/ui/loader/loader";
+import { openDrawer } from "@/store/app/drawer-slice";
 
 interface TreeChartProps {
   rotate: boolean;
@@ -133,11 +134,24 @@ const SimulationTree = ({
       })
       .filter((item: any) => item !== null);
   };
+    const dispatch = useDispatch();
+
+    const showDetailHandler = (data: any) => {
+      dispatch(
+        openDrawer({
+          title: "TBC524",
+          type: "outageTreeDetail",
+          id: data?.id,
+          rowData: data,
+          clickedNode: true,
+        })
+      );
+    };
   return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (
-              <Loader />
-            ) :data?.length > 0 ? (
+        <Loader />
+      ) : data?.length > 0 ? (
         <Tree
           key={renderKey}
           zoom={1}
@@ -155,6 +169,7 @@ const SimulationTree = ({
               cutNotificationList,
               giveNotificationList,
               highlightedNodes,
+              showDetailHandler,
             })
           }
           orientation={orientation}

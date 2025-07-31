@@ -1,4 +1,4 @@
-type MonitoringSystem = "OSOS" | "SCADA" | "YGVT";
+type MonitoringSystem = "OSOS" | "SCADA";
 
 export const getNodesByMonitoringSystems = (
   tree: any[],
@@ -21,7 +21,7 @@ export const getNodesByMonitoringSystems = (
       );
 
       const isNodeUntracked = !systemNames.some((name: any) =>
-        ["OSOS", "SCADA", "YGVT"].includes(name)
+        ["OSOS", "SCADA"].includes(name)
       );
 
       // Must satisfy all selected conditions

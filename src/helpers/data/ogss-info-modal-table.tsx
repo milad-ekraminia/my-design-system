@@ -103,23 +103,6 @@ export const thirdColumns = {
       ),
     },
     {
-      title: "YGVT",
-      id: 2,
-      bg: "",
-      text: (
-        <span
-          style={{
-            borderRadius: "100%",
-            fontSize: "8px",
-            width:'100%',
-            height:'100%'
-          }}
-        >
-          YG
-        </span>
-      ),
-    },
-    {
       title: "OSOS",
       id: 3,
       bg: "",

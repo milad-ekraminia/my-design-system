@@ -21,11 +21,11 @@ export const Simulation = () => {
   const [showFull, setShowFull] = useState(false);
   const [goUp, setGoUp] = useState(false);
   const [rotate, setRotate] = useState(false);
-  const [showUnWatched, setShowUnWatched] = useState(false);
+  const [showUnWatched, setShowUnWatched] = useState(true);
   const [showInformation, setShowInformation] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
-  type MonitoringSystem = "OSOS" | "SCADA" | "YGVT";
+  type MonitoringSystem = "OSOS" | "SCADA";
 
   const onClickHandler = (params: string) => {
     setParam(params);
@@ -70,7 +70,7 @@ export const Simulation = () => {
       }
     } else {
       const validSystems = newChecked.filter((s): s is MonitoringSystem =>
-        ["OSOS", "SCADA", "YGVT"].includes(s)
+        ["OSOS", "SCADA"].includes(s)
       );
 
       if (data && validSystems.length > 0) {

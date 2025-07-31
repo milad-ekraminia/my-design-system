@@ -29,6 +29,8 @@ export const TreeOutagesWrapper = () => {
   const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
   type MonitoringSystem = "OSOS" | "SCADA" | "YGVT";
   const tabs = useSelector((state: any) => state.outageTabs);
+  const trees = useSelector((state: any) => state.highlightedNodes);
+  console.log("🚀 ~ TreeOutagesWrapper ~ trees:", trees)
   const activeTab: any = Object.values(tabs).find((tab: any) => tab.isActive);
   const {
     data: treeData,
@@ -52,22 +54,14 @@ export const TreeOutagesWrapper = () => {
           nodeNames: matchedNodeNames,
         })
       );
-    } else {
-      // Optionally show "not found" UI
     }
   };
   const onClearSearch = () => {
     setSearchValue("");
     dispatch(clearHighlightedNodes("treeSearch"));
-     dispatch(
-       setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] })
-     );
-      dispatch(
-        setHighlightedNodes({ type: "unMarkedDevice", nodeNames: [] })
-      );
-             setCheckedSystems([]);
-
-    
+    dispatch(setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] }));
+    dispatch(setHighlightedNodes({ type: "unMarkedDevice", nodeNames: [] }));
+    setCheckedSystems([]);
   };
   const toggleCheckbox = (system: string, isChecked: boolean) => {
     const newChecked = isChecked

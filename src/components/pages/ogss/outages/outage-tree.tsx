@@ -22,6 +22,8 @@ const OutageTreeChart = ({
   treeData,
   showUnWatched,
 }: OutageTreeChartProps) => {
+  const dispatch = useDispatch();
+
   const [data, setData] = useState<any>([]);
   const [renderKey, setRenderKey] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -106,8 +108,6 @@ const OutageTreeChart = ({
       })
       .filter(Boolean); // Removes nulls
   };
-
-  const dispatch = useDispatch();
 
   const showDetailHandler = (data: any) => {
     dispatch(

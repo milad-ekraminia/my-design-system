@@ -30,7 +30,6 @@ export const TreeOutagesWrapper = () => {
   const [searchValue, setSearchValue] = useState("");
   const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
 
-  // type MonitoringSystem = "OSOS" | "SCADA" | "YGVT";
   type MonitoringSystem = "OSOS" | "SCADA";
   const tabs = useSelector((state: any) => state.outageTabs);
   const activeTab: any = Object.values(tabs).find((tab: any) => tab.isActive);
@@ -106,19 +105,6 @@ export const TreeOutagesWrapper = () => {
     }
   };
 
-  //     if (treeData) {
-  //        const validSystems = checkedSystems.filter(
-  //          (s): s is MonitoringSystem => ["OSOS", "SCADA"].includes(s)
-  //        );
-  //       const matched = checked
-  //         ? getNodesByMonitoringSystems(treeData, validSystems)
-  //         : [];
-  //       console.log("🚀 ~ handleMonitoringChange ~ matched:", matched);
-  //       dispatch(
-  //         setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
-  //       );
-  //     }
-  // };
   useEffect(() => {
     return () => {
       // This runs when component unmounts (page is changed)

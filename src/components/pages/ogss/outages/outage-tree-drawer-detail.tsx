@@ -48,7 +48,7 @@ const OutageTreeDetailsDrawer = ({
     onClose();
     dispatch(openDrawer({ title: "TBC524", type, id, rowData }));
   };
-  const effectiveTabs = clickedNode
+  const effectiveTabs = !clickedNode
     ? [
         ...outageTreeDetailsTabs,
         {
@@ -127,7 +127,12 @@ const OutageTreeDetailsDrawer = ({
           NodeElementHandler={NodeElementHandler}
         />
       ) : null}
-      {activeTab == "controlls" ? <DetailControlls /> : null}
+      {activeTab == "controlls" ? (
+        <DetailControlls
+          handleRowClick={handleRowClick}
+          NodeElementHandler={NodeElementHandler}
+        />
+      ) : null}
     </div>
   );
 };

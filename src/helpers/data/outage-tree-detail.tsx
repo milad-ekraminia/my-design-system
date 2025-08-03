@@ -375,3 +375,85 @@ export const tabFourColumn = (
     },
   },
 ];
+export const detailControllsColumn = (
+  NodeElementHandler: (rowData: number, type: string) => void,
+  sliceData: any
+) => [
+  {
+    header: "Cihaz Seri Numarası",
+    accessorKey: "sourceSystemDeviceId",
+    flex: "unset",
+    // size: 200,
+  },
+
+  {
+    header: "Isteğin Atıldığı zaman",
+    accessorKey: "ompId",
+    flex: "unset",
+    // size: 200,
+  },
+
+  {
+    header: "Cevabın Alındığı zaman",
+    accessorKey: "ompName",
+    flex: "unset",
+    size: 170,
+  },
+  {
+    header: "Durum",
+    accessorKey: "cbsId",
+    flex: "unset",
+    size: 50,
+  },
+  {
+    header: "Açıklama",
+    accessorKey: "sourceSystemId",
+    flex: "unset",
+    size: 50,
+  },
+  {
+    header: "Bildirim Numarası",
+    accessorKey: "isIncomingFalse",
+    flex: "unset",
+    // size: 150,
+  },
+  {
+    header: "Geliş Kanalı",
+    accessorKey: "isIncomingTrue",
+    flex: "unset",
+    size: 80,
+  },
+  {
+    header: "Bildirim Tipi",
+    accessorKey: "isCesData",
+    flex: "unset",
+    size: 80,
+  },
+  {
+    header: "",
+    accessorKey: "action",
+    flex: "unset",
+    size: 80,
+    cell: ({ row }: any) => {
+      const rowData = row.original;
+      return (
+        <button
+          className="outage-document-cell"
+          onClick={() => NodeElementHandler(rowData, "markedDevice")}
+          style={{
+            cursor: "pointer",
+            color: "#175CD3",
+            background: "none",
+            fontSize: "14px",
+            fontWeight: "600",
+          }}
+          disabled={sliceData?.find((item: any) => {
+            return item == row.ompName;
+          })}
+        >
+          Noktayı göster
+        </button>
+      );
+    },
+  },
+];

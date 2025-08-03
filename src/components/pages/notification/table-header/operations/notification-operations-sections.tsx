@@ -1,5 +1,4 @@
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
-import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage-table-column";
 import { useOutages } from "@/hooks/outage";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useState } from "react";
@@ -11,6 +10,7 @@ import ForwardNotification from "./forward-notification-drawer";
 import NotificationCancelation from "./notification-cancelation";
 import { SeperateInterruption } from "./seperate-interruption";
 import { useTranslation } from "react-i18next";
+import { assignInterupttionColumns } from "@/helpers/data/assign-interruption-columns";
 interface OperationsSectionProps {
   selectedRows: number[];
   isModalOpen: boolean;
@@ -90,7 +90,10 @@ const NotificationOperationsSections = ({
       })
     );
   };
-  const outageColumns = outageColumnsConfig(handleRowClick, t);
+  const assignInterruptionColumns = assignInterupttionColumns(
+    handleRowClick,
+    t
+  );
   const appliedFilter = [
     {
       key: "status",
@@ -142,7 +145,7 @@ const NotificationOperationsSections = ({
         }}
         isOpen={tableDrawer}
         data={data?.data?.items ?? []}
-        columns={outageColumns}
+        columns={assignInterruptionColumns}
         drawerValues={drawerValues}
         hasPagination={data?.totalPages > 10}
         pageChangeHanlder={(page: number) => setCurrentPage(page)}

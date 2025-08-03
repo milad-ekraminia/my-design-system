@@ -5,7 +5,12 @@ import SelectInput from "@/components/ui/input/select-input/select-input";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
 import { PlannedReasonTypes } from "@/definitions/enum";
 import { enumToOptions } from "@/helpers/enum-converter";
-import { useDistrictsAddressData, useFullAddresses, useNeighborhoodsAddresses, useOmpAddresses } from "@/hooks/notifications/use-get-address";
+import {
+  useDistrictsAddressData,
+  useFullAddresses,
+  useNeighborhoodsAddresses,
+  useOmpAddresses,
+} from "@/hooks/notifications/use-get-address";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -56,7 +61,7 @@ export const PlannedOutageAddress = ({
   return (
     <div className="outage-drawer-forms-cotainer__content-adress">
       <Controller
-        name="city"
+        name={`stages.${index}.city`} // ✅ use nested field name
         control={control}
         render={({ field }) => (
           <SelectInput
@@ -72,7 +77,7 @@ export const PlannedOutageAddress = ({
             }
             selected={field.value}
             setValue={field.onChange}
-            error={errors.city?.message}
+            error={errors?.city?.message}
             disabled={autoFill}
             isLoading={isCitiesLoading}
           />
@@ -80,7 +85,7 @@ export const PlannedOutageAddress = ({
       />
       {/* District */}
       <Controller
-        name="district"
+        name={`stages.${index}.district`}
         control={control}
         render={({ field }) => (
           <SelectInput
@@ -96,7 +101,7 @@ export const PlannedOutageAddress = ({
             }
             selected={field.value}
             setValue={field.onChange}
-            error={errors.district?.message}
+            error={errors?.district?.message}
             disabled={!city || autoFill}
             isLoading={isDistrictsLoading}
           />
@@ -104,7 +109,7 @@ export const PlannedOutageAddress = ({
       />
       {/* Neighborhood */}
       <Controller
-        name="neighborhood"
+        name={`stages.${index}.neighborhood`}
         control={control}
         render={({ field }) => (
           <SelectInput
@@ -120,14 +125,14 @@ export const PlannedOutageAddress = ({
             }
             selected={field.value}
             setValue={field.onChange}
-            error={errors.neighborhood?.message}
+            error={errors?.neighborhood?.message}
             disabled={!city || !district || autoFill}
             isLoading={isNeighbourhoodsLoading}
           />
         )}
       />
       <Controller
-        name="stationId"
+        name={`stages.${index}.stationId`}
         control={control}
         render={({ field }) => (
           <SelectInput
@@ -143,14 +148,14 @@ export const PlannedOutageAddress = ({
             }
             selected={field.value}
             setValue={field.onChange}
-            error={errors.stationId?.message}
+            error={errors?.stationId?.message}
             disabled={!city || !district || !neighborhood}
             isLoading={isFullAddressLoading}
           />
         )}
       />
       <Controller
-        name="cbsId"
+        name={`stages.${index}.cbsId`}
         control={control}
         render={({ field }) => (
           <SelectInput
@@ -167,13 +172,13 @@ export const PlannedOutageAddress = ({
             selected={field.value}
             setValue={(val: any) => field.onChange(val)}
             disabled={ompData?.length < 1 || !chosenStationId}
-            error={errors.cbsId?.message}
+            error={errors?.cbsId?.message}
             isLoading={isOmpDataLoading}
           />
         )}
       />
       <Controller
-        name="cbsId"
+        name={`stages.${index}.cbsId`}
         control={control}
         render={({ field }) => (
           <Input
@@ -182,13 +187,13 @@ export const PlannedOutageAddress = ({
             label="CBS ID"
             placeholder="CBS ID giriniz"
             value={field.value}
-            error={errors.cbsId?.message}
+            error={errors?.cbsId?.message}
           />
         )}
       />
       <div className="outage-drawer-forms-cotainer__content-adress-dates">
         <Controller
-          name="startDateTime"
+          name={`stages.${index}.startDateTime`}
           control={control}
           render={({ field }) => (
             <DateInput
@@ -202,7 +207,7 @@ export const PlannedOutageAddress = ({
           )}
         />
         <Controller
-          name="endDateTime"
+          name={`stages.${index}.endDateTime`}
           control={control}
           render={({ field }) => (
             <DateInput
@@ -215,27 +220,9 @@ export const PlannedOutageAddress = ({
             />
           )}
         />
-        {/* <DateInput
-                  dateFormat="YYYY/MM/DD HH:mm"
-                  hasTime={true}
-                  label="Planlanan Başlangıç Zamanı"
-                  value={stageFormData[activeStage]?.startDate ?? ""}
-                  onChange={(dateStr: string) =>
-                    handleStageInputChange(activeStage, "startDate", dateStr)
-                  }
-                />
-                <DateInput
-                  dateFormat="YYYY/MM/DD HH:mm"
-                  hasTime={true}
-                  label="Planlanan Bitiş Zamanı"
-                  value={stageFormData[activeStage]?.endDate ?? ""}
-                  onChange={(dateStr: string) =>
-                    handleStageInputChange(activeStage, "endDate", dateStr)
-                  }
-                /> */}
       </div>
       <Controller
-        name="reason"
+        name={`stages.${index}.reason`}
         control={control}
         render={({ field }) => (
           <SelectInput
@@ -244,7 +231,7 @@ export const PlannedOutageAddress = ({
             label="Planlı Kesinti Nedeni"
             selected={field.value}
             setValue={(val: any) => field.onChange(val)}
-            error={errors.reason?.message}
+            error={errors?.reason?.message}
             options={enumToOptions(PlannedReasonTypes).map((o) => ({
               ...o,
               displayName: t(`Enum.${o.displayName}`),
@@ -254,7 +241,7 @@ export const PlannedOutageAddress = ({
       />
 
       <Controller
-        name="description"
+        name={`stages.${index}.description`}
         control={control}
         render={({ field }) => (
           <TextArea
@@ -263,7 +250,7 @@ export const PlannedOutageAddress = ({
             placeholder="Metin giriniz"
             value={field.value}
             textAreaHandler={field.onChange}
-            error={errors.description?.message}
+            error={errors?.description?.message}
           />
         )}
       />

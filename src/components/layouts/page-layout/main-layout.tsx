@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { closeDrawer } from "@/store/app/drawer-slice";
 import Details from "@/components/pages/notification/table-header/operations/details/details";
 import { ToastProvider } from "@/providers/toast-provider";
-import { DetailDrawerWrapper } from "@/components/pages/outage/table-header/operations/details/details-drawer-wrapper";
+import { DetailDrawerWrapper } from "@/components/pages/planned-outage/table-header/operations/details/details-drawer-wrapper";
 
 interface MainLayoutProps {
   children: React.ReactNode;

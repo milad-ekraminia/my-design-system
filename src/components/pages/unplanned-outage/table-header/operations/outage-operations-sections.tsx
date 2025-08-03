@@ -148,6 +148,7 @@ const OutageOperationSections = ({
             setIsDrawerOpen(false);
           }}
           isOpen={isDrawerOpen}
+          selectedRows={[]}
         />
       ) : null}
       <DrawerTable
@@ -169,6 +170,7 @@ const OutageOperationSections = ({
         />
       ) : null}
       {drawerValues?.formType !== "plansız" &&
+      drawerValues?.type != "data" &&
       drawerValues?.type !== "energy" ? (
         <Drawer
           isOpen={isDrawerOpen}
@@ -182,12 +184,11 @@ const OutageOperationSections = ({
             drawerValues?.type == "redirect-outage" ? "Vazgeç " : undefined
           }
         >
-          {drawerValues?.type == "redirect-outage" ? <RedirectOutage /> : null}
-          {drawerValues?.type != "data" &&
-          drawerValues?.type != "energy" &&
-          drawerValues?.type != "redirect-outage" ? (
+          {drawerValues?.type == "redirect-outage" ? (
+            <RedirectOutage />
+          ) : (
             <DrawerForms drawerValues={drawerValues} />
-          ) : null}
+          )}
         </Drawer>
       ) : null}
       {drawerValues?.type == "data" ? (

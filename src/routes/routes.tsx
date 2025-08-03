@@ -3,7 +3,6 @@ import Bildirim from "@/pages/bildirim/Bildirim";
 import Dashboard from "@/pages/dashboard/Dashboard";
 import Harita from "@/pages/harita/Harita";
 import KesintiSebeke from "@/pages/kesinti-sebeke/KesintiSebeke";
-import Kesinti from "@/pages/kesinti/Kesinti";
 import { OGSSHistoricalNetwork } from "@/pages/ogss/historical-network";
 import { OGSSOutages } from "@/pages/ogss/outages";
 import { OGSSSimulation } from "@/pages/ogss/simulation";
@@ -23,10 +22,7 @@ const routes: RouteObject[] = [
     path: "/bildirimler",
     element: <Bildirim />,
   },
-  {
-    path: "/kesintiler",
-    element: <Kesinti />,
-  },
+
   {
     path: "/plansiz-kesintiler",
     element: <UnplannedOutage />,

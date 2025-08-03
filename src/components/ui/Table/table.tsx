@@ -41,8 +41,7 @@ const Table = <T,>({
   onFilterSubmit,
   onFilterClear,
   removeFilterByKey,
-  noDataPlaceHolder = "",
-  totalCount = 0,
+  noDataPlaceHolder = '',
 }: ITableProps<T>) => {
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const totalPages = totalPagesProp ?? 10;
@@ -91,21 +90,14 @@ const Table = <T,>({
   const renderNotExist = useCallback(
     () => (
       <div className="not-exists-table">
-        {noDataPlaceHolder ? (
-          noDataPlaceHolder
-        ) : (
-          <>
-            {" "}
-            <img
-              src={noData}
-              alt={"NoDataAvailable"}
-              className="not-exists-table__image"
-            />
-            <p className="not-exists">
-              Görüntülenecek herhangi bir veri bulunmamaktadır.
-            </p>{" "}
-          </>
-        )}
+       {noDataPlaceHolder ? noDataPlaceHolder:<>  <img
+          src={noData}
+          alt={"NoDataAvailable"}
+          className="not-exists-table__image"
+        />
+        <p className="not-exists">
+          Görüntülenecek herhangi bir veri bulunmamaktadır.
+        </p> </>}
       </div>
     ),
     []
@@ -218,7 +210,7 @@ const Table = <T,>({
           </tbody>
         </table>
       </div>
-      {totalCount > 10 && hasPagination ? (
+      {hasPagination ? (
         <Pagination
           currentPage={actualCurrentPage}
           totalPages={totalPages}

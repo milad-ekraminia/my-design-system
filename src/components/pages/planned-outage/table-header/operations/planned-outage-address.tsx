@@ -5,6 +5,7 @@ import SelectInput from "@/components/ui/input/select-input/select-input";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
 import { PlannedReasonTypes } from "@/definitions/enum";
 import { enumToOptions } from "@/helpers/enum-converter";
+import { useDistrictsAddressData, useFullAddresses, useNeighborhoodsAddresses, useOmpAddresses } from "@/hooks/notifications/use-get-address";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -12,41 +13,46 @@ export const PlannedOutageAddress = ({
   control,
   errors,
   cities,
-  districts,
-  neighbourhoods,
-  fullAddressData,
-  city,
-  district,
-  neighborhood,
   autoFill,
-  ompData,
   chosenStationId,
   isCitiesLoading,
-  isDistrictsLoading,
-  isneighbourhoodsLoading,
-  isFullAddressLoading,
-  isOmpDataLoading,
+  watch,
+  index,
 }: {
   errors: any;
   control: any;
   cities: any;
-  districts: any;
-  neighbourhoods: any;
-  fullAddressData: any;
-  city: any;
-  district: any;
-  neighborhood: any;
   autoFill: any;
-  ompData: any;
   chosenStationId: any;
   isCitiesLoading: any;
-  isDistrictsLoading: any;
-  isneighbourhoodsLoading: any;
-  isFullAddressLoading: any;
-  isOmpDataLoading: any;
+  watch: any;
+  index: any;
 }) => {
   const { t } = useTranslation();
+  const city = watch(`stages.${index}.city`);
+  const district = watch(`stages.${index}.district`);
+  const neighborhood = watch(`stages.${index}.neighborhood`);
+  const stationId = watch(`stages.${index}.stationId`);
 
+  const { data: districts, isLoading: isDistrictsLoading } =
+    useDistrictsAddressData({ cityId: city || "" });
+  const { data: neighbourhoods, isLoading: isNeighbourhoodsLoading } =
+    useNeighborhoodsAddresses({
+      cityId: city || "",
+      districtID: district || "",
+    });
+  const { data: fullAddressData, isLoading: isFullAddressLoading } =
+    useFullAddresses({
+      cityId: city || "",
+      districtID: district || "",
+      neighbourhood: neighborhood || "",
+    });
+  const { data: ompData, isLoading: isOmpDataLoading } = useOmpAddresses({
+    cityId: city || "",
+    districtID: district || "",
+    neighbourhood: neighborhood || "",
+    stationId: stationId || "",
+  });
   return (
     <div className="outage-drawer-forms-cotainer__content-adress">
       <Controller
@@ -116,7 +122,7 @@ export const PlannedOutageAddress = ({
             setValue={field.onChange}
             error={errors.neighborhood?.message}
             disabled={!city || !district || autoFill}
-            isLoading={isneighbourhoodsLoading}
+            isLoading={isNeighbourhoodsLoading}
           />
         )}
       />

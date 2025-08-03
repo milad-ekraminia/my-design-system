@@ -7,22 +7,14 @@ import {
   useCreatePlannedOutage,
   useStationIdFromCbsId,
 } from "@/hooks/notifications";
-import {
-  useCityAddressData,
-  useDistrictsAddressData,
-  useFullAddresses,
-  useNeighborhoodsAddresses,
-  useOmpAddresses,
-} from "@/hooks/notifications/use-get-address";
+import { useCityAddressData } from "@/hooks/notifications/use-get-address";
 import { useDetailLocation } from "@/hooks/outage/use-detail-location";
 import { useToast } from "@/providers/toast-provider";
-import { plannedOutageSchema } from "@/validations/notifications/drawer-forms";
+import { plannedOutageFormSchema } from "@/validations/notifications/drawer-forms";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import {  useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
-import * as yup from "yup";
+import { useFieldArray, useForm } from "react-hook-form";
 import { PlannedOutageOmp } from "./planned-outage-omp";
 import { PlannedOutageAddress } from "./planned-outage-address";
 
@@ -36,17 +28,6 @@ interface DrawerProps {
   data: any;
   selectedRows: any;
 }
-type DrawerFormValues = {
-  city: string;
-  district: string;
-  neighborhood: string;
-  stationId: string | number;
-  cbsId: string;
-  startDateTime: string;
-  endDateTime: string;
-  reason: string;
-  description: string;
-};
 export const DrawerForms = ({
   isOpen,
   onClose,
@@ -54,97 +35,87 @@ export const DrawerForms = ({
   data,
   selectedRows,
 }: DrawerProps) => {
-  const [activeStage, setActiveStage] = useState(0);
-  const [stageFormData, setStageFormData] = useState<
-    Record<
-      number,
-      {
-        city: string;
-        district: string;
-        neighborhood: string;
-        stationId: string;
-        ompId: string;
-        cbsId: string;
-        reason: string;
-        startDate: string;
-        endDate: string;
-        description: string;
-      }
-    >
-  >({});
   const [activeTab, setActiveTab] = useState("Address");
   const [autoFill, setAutoFill] = useState(false);
-  const [stages, setStages] = useState([{ id: 0, title: "1. Kademe" }]);
-
+  const [activeStageIndex, setActiveStageIndex] = useState(0);
   const stageHandler = () => {
-    setStages((prev) => {
-      const nextId = prev.length;
-      return [...prev, { id: nextId, title: `${nextId + 1}. Kademe` }];
+    append({
+      city: "",
+      district: "",
+      neighborhood: "",
+      stationId: "",
+      cbsId: "",
+      startDateTime: "",
+      endDateTime: "",
+      reason: "",
+      description: "",
     });
   };
-  const handleStageInputChange = (
-    stageId: number,
-    field: string,
-    value: string
-  ) => {
-    setStageFormData((prev) => ({
-      ...prev,
-      [stageId]: {
-        ...prev[stageId],
-        [field]: value,
-      },
-    }));
-  };
-  type DrawerFormValues = yup.InferType<typeof plannedOutageSchema>;
 
-  const defaultValues: DrawerFormValues = {
-    city: "",
-    district: "",
-    neighborhood: "",
-    stationId: "",
-    cbsId: "",
-    startDateTime: "",
-    endDateTime: "",
-    reason: "",
-    description: "",
+  type DrawerFormValues = {
+    stages: {
+      city?: string;
+      district?: string;
+      neighborhood?: string;
+      stationId?: string | number;
+      cbsId: string;
+      reason: string;
+      description: string;
+      startDateTime: string;
+      endDateTime: string;
+    }[];
   };
   const {
     control,
     handleSubmit,
     watch,
-    reset,
     setValue,
+    reset,
     formState: { errors },
   } = useForm<DrawerFormValues>({
-    resolver: yupResolver(plannedOutageSchema),
-    defaultValues,
+    resolver: yupResolver(plannedOutageFormSchema),
+    defaultValues: {
+      stages: [
+        {
+          city: "",
+          district: "",
+          neighborhood: "",
+          stationId: "",
+          cbsId: "",
+          reason: "",
+          description: "",
+          startDateTime: "",
+          endDateTime: "",
+        },
+      ],
+    },
   });
-  const city = watch("city");
-  const district = watch("district");
-  const neighborhood = watch("neighborhood");
-  const chosenStationId = watch("stationId");
-  const cbsId = watch("cbsId");
+
+  const { fields, append } = useFieldArray({
+    control,
+    name: "stages",
+  });
 
   const { data: cities, isLoading: isCitiesLoading } = useCityAddressData();
-  const { data: districts, isLoading: isDistrictsLoading } =
-    useDistrictsAddressData({ cityId: city });
-  const { data: neighbourhoods, isLoading: isneighbourhoodsLoading } =
-    useNeighborhoodsAddresses({
-      cityId: city,
-      districtID: district,
-    });
-  const { data: fullAddressData, isLoading: isFullAddressLoading } =
-    useFullAddresses({
-      cityId: city,
-      districtID: district,
-      neighbourhood: neighborhood,
-    });
-  const { data: ompData, isLoading: isOmpDataLoading } = useOmpAddresses({
-    cityId: city,
-    districtID: district,
-    neighbourhood: neighborhood,
-    stationId: chosenStationId,
-  });
+  // const { data: districts, isLoading: isDistrictsLoading } =
+  //   useDistrictsAddressData({ cityId: city || "" });
+  // const { data: neighbourhoods, isLoading: isneighbourhoodsLoading } =
+  //   useNeighborhoodsAddresses({
+  //     cityId: city || "",
+  //     districtID: district || "",
+  //   });
+  // const { data: fullAddressData, isLoading: isFullAddressLoading } =
+  //   useFullAddresses({
+  //     cityId: city || "",
+  //     districtID: district || "",
+  //     neighbourhood: neighborhood || "",
+  //   });
+  // const { data: ompData, isLoading: isOmpDataLoading } = useOmpAddresses({
+  //   cityId: city || "",
+  //   districtID: district || "",
+  //   neighbourhood: neighborhood || "",
+  //   stationId: chosenStationId || "",
+  // });
 
   const cbsIds = selectedRows?.map((selectedRow: any) => {
     const notifItem = data?.find((item: any) => {
@@ -161,9 +132,9 @@ export const DrawerForms = ({
     if (cbsIds?.length == selectedRows?.length) {
       if (getAddressFromIds?.data && autoFilledData?.data) {
         const data = autoFilledData?.data?.responseList?.[0];
-        setValue("city", data?.cityCode);
-        setValue("district", data?.districtCode);
-        setValue("neighborhood", data?.neighbourhoodCode);
+        setValue("stages.0.city", data?.cityCode);
+        setValue("stages.0.district", data?.districtCode);
+        setValue("stages.0.neighborhood", data?.neighbourhoodCode);
         setAutoFill(true);
       }
     }
@@ -176,45 +147,19 @@ export const DrawerForms = ({
   const createPlannedOutage = useCreatePlannedOutage();
   const queryClient = useQueryClient();
 
-  useEffect(() => {
-    const emptyForm = {
-      city: "",
-      district: "",
-      neighborhood: "",
-      complaint: "",
-      importance: "",
-      description: "",
-      cbsId: "",
-      stationId: "",
-    };
-    reset(emptyForm);
-  }, [activeTab]);
-  useEffect(() => {
-    const emptyForm = {
-      district: "",
-      neighborhood: "",
-      complaint: "",
-      importance: "",
-      description: "",
-      cbsId: "",
-      stationId: "",
-    };
-    reset((prev) => ({ ...prev, ...emptyForm }));
-  }, [city]);
-
   const keysToInvalidate = [
     ["awaitingPlannedoutages"],
     ["GetPlannedStatusCountOne"],
     ["GetPlannedStatusCountTwo"],
     ["GetPlannedStatusCountThree"],
   ];
-  const onSubmit = (values: DrawerFormValues) => {
-    const dataParams = {
-      cbsId: values.cbsId,
-      reasonType: values.reason,
-      description: values.description,
-      startDateTime: values?.startDateTime,
-      endDateTime: values?.endDateTime,
+  const onSubmit = (values: any) => {
+    const dataParams: any = {
+      cbsId: values[0].cbsId,
+      reasonType: values[0].reason,
+      description: values[0].description,
+      startDateTime: values[0]?.startDateTime,
+      endDateTime: values[0]?.endDateTime,
     };
     createPlannedOutage.mutate(
       { dataParams },
@@ -265,20 +210,31 @@ export const DrawerForms = ({
       }
     );
 
-    reset({
-      city: "",
-      district: "",
-      neighborhood: "",
-      stationId: "",
-      reason: "",
-      cbsId: "",
-      startDateTime: "",
-      endDateTime: "",
-      description: "",
-    });
+    reset();
+    setActiveStageIndex(0);
     onClose();
   };
-  const { t } = useTranslation();
+  // const onSubmit = (values: { stages: DrawerFormValues[] }) => {
+  //   values.stages.forEach((stage) => {
+  //     const dataParams = {
+  //       cbsId: stage.cbsId,
+  //       reasonType: stage.reason,
+  //       description: stage.description,
+  //       startDateTime: stage.startDateTime,
+  //       endDateTime: stage.endDateTime,
+  //     };
+
+  //     createPlannedOutage.mutate(
+  //       { dataParams },
+  //       {
+  //         /* success/error handlers */
+  //       }
+  //     );
+  //   });
+
+  //   reset();
+  //   onClose();
+  // };
 
   return (
     <Drawer
@@ -293,7 +249,7 @@ export const DrawerForms = ({
           <div className="stage-box">
             <div className="stage-box__header">
               <span className="">
-                {stages?.length > 1 ? "Planlı Kademeli Kesinti Oluştur" : null}
+                {fields?.length > 1 ? "Planlı Kademeli Kesinti Oluştur" : null}
               </span>
               <Button
                 variant="secondary"
@@ -303,15 +259,29 @@ export const DrawerForms = ({
                 Kademe Ekle
               </Button>
             </div>
-            {stages?.length > 1 ? (
+            {fields?.length > 1 ? (
               <div className="stage-box__body">
-                {stages?.map((item) => (
+                {fields?.map((item, index) => (
                   <Button
                     key={item?.id}
-                    onClick={() => setActiveStage(item.id)}
-                    variant={item.id === activeStage ? "primary" : "secondary"}
+                    onClick={() => setActiveStageIndex(index)}
+                    variant={
+                      index === activeStageIndex ? "primary" : "secondary"
+                    }
+                    leftIcon={
+                      index === activeStageIndex ? (
+                        <span
+                          style={{
+                            width: "8px",
+                            height: "8px",
+                            backgroundColor: "2E90FA",
+                            borderRadius: "100%",
+                          }}
+                        />
+                      ) : null
+                    }
                   >
-                    {item?.title}
+                    {index + 1}. Kademe
                   </Button>
                 ))}
               </div>
@@ -327,7 +297,36 @@ export const DrawerForms = ({
             </p>
           </div>
 
-          {activeTab == "Address" ? (
+          {fields.map((stage, index) => {
+            return (
+              <div key={stage.id}>
+                {activeTab === "Address" ? (
+                  <PlannedOutageAddress
+                    errors={errors?.stages?.[index]}
+                    control={control}
+                    cities={cities}
+                    chosenStationId={watch(`stages.${index}.stationId`)}
+                    autoFill={autoFill}
+                    isCitiesLoading={isCitiesLoading}
+                    index={index}
+                    watch={watch}
+                  />
+                ) : (
+                  <PlannedOutageOmp
+                    control={control}
+                    errors={errors?.stages?.[index]}
+                  />
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </Drawer>
+  );
+};
+{
+  /* {activeTab == "Address" ? (
             <PlannedOutageAddress
               errors={errors}
               control={control}
@@ -349,9 +348,5 @@ export const DrawerForms = ({
             />
           ) : (
             <PlannedOutageOmp errors={errors} control={control} />
-          )}
-        </div>
-      </div>
-    </Drawer>
-  );
-};
+          )} */
+}

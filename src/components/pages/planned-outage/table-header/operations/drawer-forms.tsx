@@ -126,25 +126,6 @@ export const DrawerForms = ({
   });
 
   const { data: cities, isLoading: isCitiesLoading } = useCityAddressData();
-  // const { data: districts, isLoading: isDistrictsLoading } =
-  //   useDistrictsAddressData({ cityId: city || "" });
-  // const { data: neighbourhoods, isLoading: isneighbourhoodsLoading } =
-  //   useNeighborhoodsAddresses({
-  //     cityId: city || "",
-  //     districtID: district || "",
-  //   });
-  // const { data: fullAddressData, isLoading: isFullAddressLoading } =
-  //   useFullAddresses({
-  //     cityId: city || "",
-  //     districtID: district || "",
-  //     neighbourhood: neighborhood || "",
-  //   });
-  // const { data: ompData, isLoading: isOmpDataLoading } = useOmpAddresses({
-  //   cityId: city || "",
-  //   districtID: district || "",
-  //   neighbourhood: neighborhood || "",
-  //   stationId: chosenStationId || "",
-  // });
 
   const cbsIds = selectedRows?.map((selectedRow: any) => {
     const notifItem = data?.find((item: any) => {
@@ -249,29 +230,21 @@ export const DrawerForms = ({
       setShowTableModal(true);
     }
   };
-  // const onSubmit = (values: { stages: DrawerFormValues[] }) => {
-  //   values.stages.forEach((stage) => {
-  //     const dataParams = {
-  //       cbsId: stage.cbsId,
-  //       reasonType: stage.reason,
-  //       description: stage.description,
-  //       startDateTime: stage.startDateTime,
-  //       endDateTime: stage.endDateTime,
-  //     };
-
-  //     createPlannedOutage.mutate(
-  //       { dataParams },
-  //       {
-  //         /* success/error handlers */
-  //       }
-  //     );
-  //   });
-
-  //   reset();
-  //   onClose();
-  // };
 
   console.log("🚀 ~ DrawerForms ~ Drawer:", showTableModal);
+  const handleRemoveStage = (index: number) => {
+    remove(index);
+
+    setTimeout(() => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      setActiveStageIndex((prev) => {
+        const newLength = fields.length - 1; // because fields is not updated immediately
+        if (newLength <= 0) return 0;
+        if (index >= newLength) return newLength - 1; // if last removed, go to previous
+        return index;
+      });
+    });
+  };
   return (
     <>
       <Drawer
@@ -333,7 +306,11 @@ export const DrawerForms = ({
                 {fields[activeStageIndex] && (
                   <div key={fields[activeStageIndex].id}>
                     <PlannedOutageAddress
-                      errors={errors?.stages?.[activeStageIndex]}
+                      errors={
+                        "stages" in errors
+                          ? errors.stages?.[activeStageIndex]
+                          : undefined
+                      }
                       control={control}
                       cities={cities}
                       chosenStationId={watch(
@@ -361,33 +338,8 @@ export const DrawerForms = ({
           setShowTableModal(false);
         }}
         stages={watch("stages")}
-        remove={remove}
+        remove={handleRemoveStage}
       />
     </>
   );
 };
-{
-  /* {activeTab == "Address" ? (
-            <PlannedOutageAddress
-              errors={errors}
-              control={control}
-              cities={cities}
-              districts={districts}
-              neighbourhoods={neighbourhoods}
-              fullAddressData={fullAddressData}
-              ompData={ompData}
-              city={city}
-              district={district}
-              neighborhood={neighborhood}
-              chosenStationId={chosenStationId}
-              isCitiesLoading={isCitiesLoading}
-              isDistrictsLoading={isDistrictsLoading}
-              isneighbourhoodsLoading={isneighbourhoodsLoading}
-              isFullAddressLoading={isFullAddressLoading}
-              isOmpDataLoading={isOmpDataLoading}
-              autoFill={autoFill}
-            />
-          ) : (
-            <PlannedOutageOmp errors={errors} control={control} />
-          )} */
-}

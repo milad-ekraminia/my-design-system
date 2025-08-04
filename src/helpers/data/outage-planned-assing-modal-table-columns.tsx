@@ -60,7 +60,7 @@ export const outageAssignModalTableColumn = (onDelete:any) => [
       return (
         <button
           onClick={() => {
-            onDelete(row?.original);
+            onDelete(row?.index);
           }}
           style={{ backgroundColor: "unset" }}
         >

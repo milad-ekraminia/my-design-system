@@ -27,12 +27,17 @@ export const PlannedOutageFormTableModal = ({
     endDateTime: string;
   }[];
 }) => {
-  const [sureDelete, setSureDelete] = useState(false);
+  const [sureDelete, setSureDelete] = useState(null);
   console.log("🚀 ~ stages:", stages);
-  const onDelte = (item: any) => {
-    setSureDelete(item);
+  const onDelte = (index: any) => {
+    setSureDelete(index);
   };
-  const sureSubmitHandler = () => {};
+  const sureSubmitHandler = () => {
+    if (sureDelete !== null) {
+      remove(sureDelete); // ✅ this removes the stage from `useFieldArray`
+      setSureDelete(null);
+    }
+  };
   const columns = outageAssignModalTableColumn(onDelte);
   return (
     <Modal
@@ -55,54 +60,22 @@ export const PlannedOutageFormTableModal = ({
             headerChildren={<></>}
           />
         </div>
-        {/* <table className="stages-table">
-          <thead>
-            <tr>
-              <th>Kademe</th>
-              <th>Şehir</th>
-              <th>İlçe</th>
-              <th>Mahalle</th>
-              <th>İstasyon</th>
-              <th>CBS ID</th>
-              <th>Başlangıç</th>
-              <th>Bitiş</th>
-              <th>Açıklama</th>
-              <th>Gerekçe</th>
-            </tr>
-          </thead>
-          <tbody>
-            {stages?.map((stage, index) => (
-              <tr key={index}>
-                <td>{index + 1}. Kademe</td>
-                <td>{stage.city}</td>
-                <td>{stage.district}</td>
-                <td>{stage.neighborhood}</td>
-                <td>{stage.stationId}</td>
-                <td>{stage.cbsId}</td>
-                <td>{stage?.startDateTime}</td>
-                <td>{stage?.endDateTime}</td>
-                <td>{stage.description}</td>
-                <td>{stage.reason}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table> */}
         <div className="stages-modal__footer">
           <Button variant="secondary">İptal Et</Button>
           <Button variant="primary">Kaydet</Button>
         </div>
       </div>
       <NotificationModal
-        isOpen={sureDelete}
+        isOpen={!!sureDelete}
         onClose={() => {
-          setSureDelete(false);
+          setSureDelete(null);
         }}
         title={"UYARI"}
         onConfirm={() => {
           sureSubmitHandler();
         }}
         onCancel={() => {
-          setSureDelete(false);
+          setSureDelete(null);
         }}
         submitButtonText="Sil"
         cancelButtonText="Vazgeç"

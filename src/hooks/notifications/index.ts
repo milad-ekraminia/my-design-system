@@ -108,7 +108,6 @@ export const useCreateUnplannedOutage = () => {
   });
 };
 export const useCreatePlannedOutage = () => {
-  console.log("esfsef");
   return useMutation({
     mutationFn: PostCreatePlannedOutage,
   });

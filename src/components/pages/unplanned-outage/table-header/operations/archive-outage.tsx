@@ -22,10 +22,9 @@ interface ArchiveProps {
   onClose: () => void;
   title: string;
 
-  handleConfirm: any;
   onCancel: () => void;
 
-  formValues: any;
+
 }
 const ArchiveOutage = ({
   selectedRows,
@@ -34,8 +33,7 @@ const ArchiveOutage = ({
   isOpen,
   onClose,
   title,
-  formValues,
-  handleConfirm,
+
   onCancel,
 }: ArchiveProps) => {
   const queryClient = useQueryClient();

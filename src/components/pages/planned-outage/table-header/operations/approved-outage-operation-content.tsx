@@ -10,28 +10,11 @@ import { getClassNames } from "@/helpers/get-class-names";
 interface OperationsProps {
   selectedRows: number[];
   optionsHandler: (type: string, selectedRows?: number[]) => void;
-  setIsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setTableDrawer: React.Dispatch<React.SetStateAction<boolean>>;
-  setDrawerValues: React.Dispatch<
-    React.SetStateAction<{
-      title: string;
-      type: string;
-      formType: string;
-      description?: string;
-    }>
-  >;
-  isDrawerOpen: boolean;
-  tableDrawer: boolean;
   outageData: any;
 }
 const ApprovedOutageOperationContent = ({
   selectedRows,
   optionsHandler,
-  setDrawerValues,
-  setIsDrawerOpen,
-  isDrawerOpen,
-  setTableDrawer,
-  tableDrawer,
   outageData,
 }: OperationsProps) => {
   const chosenData = outageData?.find(

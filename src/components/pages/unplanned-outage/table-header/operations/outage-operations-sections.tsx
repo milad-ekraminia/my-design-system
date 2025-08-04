@@ -136,9 +136,7 @@ const OutageOperationSections = ({
           isOpen={isModalOpen}
           onClose={handleCloseModal}
           title={modalValues.title}
-          handleConfirm={handleConfirm}
           onCancel={handleCancel}
-          formValues={formValues}
         />
       ) : null}
       {drawerValues?.formType == "plansız" ? (

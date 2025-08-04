@@ -66,12 +66,6 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
             {detailsLocationData?.map((item) => {
               const returnedValue =
                 addressData?.responseList?.[0]?.[item?.value];
-              console.log(
-                "🚀 ~ {detailsLocationData?.map ~ returnedValue:",
-                returnedValue,
-                addressData[0],
-                item?.value
-              );
               return (
                 <div className="item" key={item?.id}>
                   <span className="title">{item?.title}</span>

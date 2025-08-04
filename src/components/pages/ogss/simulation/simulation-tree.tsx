@@ -58,7 +58,6 @@ const SimulationTree = ({
   };
 
   const sendGiveNotification = async (id: number) => {
-    console.log(id);
     try {
       const res = await createNotificationFromTree({
         id,

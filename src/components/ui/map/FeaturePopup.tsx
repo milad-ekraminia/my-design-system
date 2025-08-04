@@ -165,7 +165,6 @@ const FeaturePopup: React.FC<FeaturePopupProps> = ({
   const handleDownstream = async () => {
     const gisId = properties.gis_id;
     if (!gisId) {
-      console.error("No gis_id found in properties");
       return;
     }
 

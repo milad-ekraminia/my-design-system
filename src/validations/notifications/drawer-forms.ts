@@ -23,7 +23,7 @@ export const plannedOutageSchema = yup.object().shape({
   endDateTime: yup.string().required("Planlanan Bitiş Zamanı zorunludur"),
 });
 
-const stageSchema = yup.object().shape({
+export const stageSchema = yup.object().shape({
   city: yup.string().optional(),
   district: yup.string().optional(),
   neighborhood: yup.string().optional(),
@@ -35,11 +35,22 @@ const stageSchema = yup.object().shape({
   endDateTime: yup.string().required("Planlanan Bitiş Zamanı zorunludur"),
 });
 
-// This is the actual schema used in useForm resolver
+export const ompSchema = yup.object({
+  cbsId: yup.string().required("CBS ID zorunludur"),
+  reason: yup.string().required("Kesinti nedeni zorunludur"),
+  description: yup.string().required("Açıklama zorunludur"),
+  startDateTime: yup.string().required("Planlanan Başlangıç Zamanı zorunludur"),
+  endDateTime: yup.string().required("Planlanan Bitiş Zamanı zorunludur"),
+});
 export const plannedOutageFormSchema = yup.object({
   stages: yup
     .array()
     .of(stageSchema)
     .min(1, "En az bir aşama eklenmelidir")
     .required("Aşamalar zorunludur"),
+  cbsId: yup.string().required("CBS ID zorunludur"),
+  reason: yup.string().required("Kesinti nedeni zorunludur"),
+  description: yup.string().required("Açıklama zorunludur"),
+  startDateTime: yup.string().required("Planlanan Başlangıç Zamanı zorunludur"),
+  endDateTime: yup.string().required("Planlanan Bitiş Zamanı zorunludur"),
 });

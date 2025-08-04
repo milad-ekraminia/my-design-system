@@ -27,6 +27,7 @@ interface ModalProps {
     | "noFooter";
   icon?: React.ReactNode;
   disabled?: boolean;
+  styles?: any;
 }
 
 export const NotificationModal: React.FC<ModalProps> = ({
@@ -43,6 +44,7 @@ export const NotificationModal: React.FC<ModalProps> = ({
   modalSize = "sm",
   icon = <AlertSvg fill="#FEF0C7" />,
   disabled = false,
+  styles,
 }) => {
   if (!isOpen) return null;
   const footerSection = () => {
@@ -83,7 +85,12 @@ export const NotificationModal: React.FC<ModalProps> = ({
     );
   };
   return (
-    <Modal isOpen={isOpen} onClose={onClose} modalSize={modalSize}>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      modalSize={modalSize}
+      styles={styles}
+    >
       <div className="notification-modal">
         <div className="notification-modal__header">
           <div className="notification-modal__header-pattern">

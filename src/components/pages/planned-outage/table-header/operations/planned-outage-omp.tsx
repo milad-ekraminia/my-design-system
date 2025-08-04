@@ -28,7 +28,7 @@ export const PlannedOutageOmp = ({
             label="CBS ID"
             placeholder="CBS ID giriniz"
             value={field.value}
-            error={errors.cbsId?.message}
+            error={errors?.cbsId?.message}
           />
         )}
       />

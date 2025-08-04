@@ -7,7 +7,14 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   rightIcon?: React.ReactNode;
   onClick?: () => void;
   disabled?: boolean;
-  variant?: "primary" | "secondary" | "tertiary" | "full" | "danger" | "rounded";
+  variant?:
+    | "primary"
+    | "secondary"
+    | "tertiary"
+    | "full"
+    | "danger"
+    | "rounded";
+  className?:string;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -17,6 +24,7 @@ export const Button: React.FC<ButtonProps> = ({
   onClick,
   disabled,
   variant = "primary",
+  className='',
   ...props
 }) => {
   const hasText =
@@ -26,7 +34,7 @@ export const Button: React.FC<ButtonProps> = ({
     <button
       className={`custom-button custom-button-${variant} ${
         disabled ? "disabled" : ""
-      }`}
+      } ${className}`}
       onClick={onClick}
       disabled={disabled}
       {...props}

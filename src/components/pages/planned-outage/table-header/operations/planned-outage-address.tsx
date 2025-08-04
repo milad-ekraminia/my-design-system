@@ -23,6 +23,7 @@ export const PlannedOutageAddress = ({
   isCitiesLoading,
   watch,
   index,
+  setValue,
 }: {
   errors: any;
   control: any;
@@ -32,6 +33,7 @@ export const PlannedOutageAddress = ({
   isCitiesLoading: any;
   watch: any;
   index: any;
+  setValue: any;
 }) => {
   const { t } = useTranslation();
   const city = watch(`stages.${index}.city`);
@@ -76,7 +78,12 @@ export const PlannedOutageAddress = ({
               })) ?? []
             }
             selected={field.value}
-            setValue={field.onChange}
+            setValue={(val: any) => {
+              field.onChange(val);
+              cities?.find((item: any) => {
+                setValue(`stages.${index}.cityName`, item?.cityName);
+              });
+            }}
             error={errors?.city?.message}
             disabled={autoFill}
             isLoading={isCitiesLoading}
@@ -100,7 +107,12 @@ export const PlannedOutageAddress = ({
               })) ?? []
             }
             selected={field.value}
-            setValue={field.onChange}
+            setValue={(val: any) => {
+              field.onChange(val);
+              districts?.find((item: any) => {
+                setValue(`stages.${index}.districtName`, item?.districtName);
+              });
+            }}
             error={errors?.district?.message}
             disabled={!city || autoFill}
             isLoading={isDistrictsLoading}
@@ -124,7 +136,15 @@ export const PlannedOutageAddress = ({
               })) ?? []
             }
             selected={field.value}
-            setValue={field.onChange}
+            setValue={(val: any) => {
+              field.onChange(val);
+              neighbourhoods?.find((item: any) => {
+                setValue(
+                  `stages.${index}.neighborhoodName`,
+                  item?.neighbourhoodName
+                );
+              });
+            }}
             error={errors?.neighborhood?.message}
             disabled={!city || !district || autoFill}
             isLoading={isNeighbourhoodsLoading}
@@ -202,7 +222,9 @@ export const PlannedOutageAddress = ({
               hasTime={true}
               label="Planlanan Başlangıç Zamanı"
               value={field.value}
-              onChange={(dateStr: string) => field.onChange(dateStr)}
+              onChange={(dateStr: any) => {
+                field.onChange(dateStr?.format("YYYY-MM-DD HH:mm"));
+              }}
             />
           )}
         />
@@ -216,7 +238,9 @@ export const PlannedOutageAddress = ({
               hasTime={true}
               label="Planlanan Bitiş Zamanı"
               value={field.value}
-              onChange={(dateStr: string) => field.onChange(dateStr)}
+              onChange={(dateStr: any) => {
+                field.onChange(dateStr?.format("YYYY-MM-DD HH:mm"));
+              }}
             />
           )}
         />

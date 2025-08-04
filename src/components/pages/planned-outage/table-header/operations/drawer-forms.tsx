@@ -10,14 +10,18 @@ import {
 import { useCityAddressData } from "@/hooks/notifications/use-get-address";
 import { useDetailLocation } from "@/hooks/outage/use-detail-location";
 import { useToast } from "@/providers/toast-provider";
-import { plannedOutageFormSchema } from "@/validations/notifications/drawer-forms";
+import {
+  ompSchema,
+  stageSchema,
+} from "@/validations/notifications/drawer-forms";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { PlannedOutageOmp } from "./planned-outage-omp";
 import { PlannedOutageAddress } from "./planned-outage-address";
-
+import { PlannedOutageFormTableModal } from "./planned-outage-table-modal";
+import * as yup from "yup";
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -38,6 +42,7 @@ export const DrawerForms = ({
   const [activeTab, setActiveTab] = useState("Address");
   const [autoFill, setAutoFill] = useState(false);
   const [activeStageIndex, setActiveStageIndex] = useState(0);
+  const [showTableModal, setShowTableModal] = useState(false);
   const stageHandler = () => {
     append({
       city: "",
@@ -52,19 +57,43 @@ export const DrawerForms = ({
     });
   };
 
-  type DrawerFormValues = {
-    stages: {
-      city?: string;
-      district?: string;
-      neighborhood?: string;
-      stationId?: string | number;
-      cbsId: string;
-      reason: string;
-      description: string;
-      startDateTime: string;
-      endDateTime: string;
-    }[];
+  type AddressStage = {
+    city?: string;
+    district?: string;
+    neighborhood?: string;
+    stationId?: string | number;
+    cbsId: string;
+    reason: string;
+    description: string;
+    startDateTime: string;
+    endDateTime: string;
+    cityName?: string;
+    districtName?: string;
+    neighborhoodName?: string;
   };
+
+  type OmpFields = {
+    cbsId: string;
+    reason: string;
+    description: string;
+    startDateTime: string;
+    endDateTime: string;
+  };
+
+  type DrawerFormValues = { stages: AddressStage[] } | OmpFields;
+  const schema = useMemo(() => {
+    if (activeTab === "OMP") {
+      return ompSchema as yup.AnyObjectSchema;
+    } else {
+      return yup.object({
+        stages: yup
+          .array()
+          .of(stageSchema)
+          .min(1, "En az bir aşama eklenmelidir")
+          .required("Aşamalar zorunludur"),
+      }) as yup.AnyObjectSchema;
+    }
+  }, [activeTab]);
   const {
     control,
     handleSubmit,
@@ -73,7 +102,7 @@ export const DrawerForms = ({
     reset,
     formState: { errors },
   } = useForm<DrawerFormValues>({
-    resolver: yupResolver(plannedOutageFormSchema),
+    resolver: yupResolver(schema),
     defaultValues: {
       stages: [
         {
@@ -91,7 +120,7 @@ export const DrawerForms = ({
     },
   });
 
-  const { fields, append } = useFieldArray({
+  const { fields, append, remove } = useFieldArray({
     control,
     name: "stages",
   });
@@ -154,65 +183,71 @@ export const DrawerForms = ({
     ["GetPlannedStatusCountThree"],
   ];
   const onSubmit = (values: any) => {
-    const dataParams: any = {
-      cbsId: values[0].cbsId,
-      reasonType: values[0].reason,
-      description: values[0].description,
-      startDateTime: values[0]?.startDateTime,
-      endDateTime: values[0]?.endDateTime,
-    };
-    createPlannedOutage.mutate(
-      { dataParams },
-      {
-        onSuccess: (response) => {
-          const { responseStatusCode, responseMessage } = response || {};
+    console.log("🚀 ~ onSubmit ~ fields:", values);
+    if (fields?.length == 1) {
+      const dataParams: any = {
+        cbsId: values[0].cbsId,
+        reasonType: values[0].reason,
+        description: values[0].description,
+        startDateTime: values[0]?.startDateTime,
+        endDateTime: values[0]?.endDateTime,
+      };
+      createPlannedOutage.mutate(
+        { dataParams },
+        {
+          onSuccess: (response) => {
+            const { responseStatusCode, responseMessage } = response || {};
 
-          // DURUM 1
-          if (responseStatusCode === 600) {
-            showToast(
-              responseMessage ||
-                `Seçtiğiniz şebeke unsurunda  numaralı kesinti devam etmektedir. Aynı şebeke unsuruna birden fazla plansız kesinti oluşturulamaz!`,
-              "error"
+            // DURUM 1
+            if (responseStatusCode === 600) {
+              showToast(
+                responseMessage ||
+                  `Seçtiğiniz şebeke unsurunda  numaralı kesinti devam etmektedir. Aynı şebeke unsuruna birden fazla plansız kesinti oluşturulamaz!`,
+                "error"
+              );
+              return;
+            }
+
+            // DURUM 2
+            if (responseStatusCode === 601) {
+              showToast(
+                responseMessage ||
+                  `Seçtiğiniz şebeke unsurunun üst hiyerarşisinde  numaralı kesinti devam etmektedir. Mevcutta kesinti bulunan bir şebeke unsurunda tekrar plansız bir kesinti oluşturulamaz!`,
+                "error"
+              );
+              return;
+            }
+
+            // DURUM 3
+            if (responseStatusCode === 602) {
+              showToast(
+                responseMessage ||
+                  `Seçtiğiniz şebeke unsurunun alt hiyerarşisinde  numaralı kesinti devam etmektedir. Devam edilmesi durumunda belirtilen kesintiler yeni oluşturulacak kesinti ile birleştirilecektir!`,
+                "error" // or "error", depending on your UI style
+              );
+              return;
+            }
+
+            // Default success
+            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+
+            keysToInvalidate.forEach((key) =>
+              queryClient.invalidateQueries({ queryKey: key })
             );
-            return;
-          }
+          },
+          onError: () => {
+            showToast("İşlem Başarısız", "error");
+          },
+        }
+      );
 
-          // DURUM 2
-          if (responseStatusCode === 601) {
-            showToast(
-              responseMessage ||
-                `Seçtiğiniz şebeke unsurunun üst hiyerarşisinde  numaralı kesinti devam etmektedir. Mevcutta kesinti bulunan bir şebeke unsurunda tekrar plansız bir kesinti oluşturulamaz!`,
-              "error"
-            );
-            return;
-          }
-
-          // DURUM 3
-          if (responseStatusCode === 602) {
-            showToast(
-              responseMessage ||
-                `Seçtiğiniz şebeke unsurunun alt hiyerarşisinde  numaralı kesinti devam etmektedir. Devam edilmesi durumunda belirtilen kesintiler yeni oluşturulacak kesinti ile birleştirilecektir!`,
-              "error" // or "error", depending on your UI style
-            );
-            return;
-          }
-
-          // Default success
-          showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-
-          keysToInvalidate.forEach((key) =>
-            queryClient.invalidateQueries({ queryKey: key })
-          );
-        },
-        onError: () => {
-          showToast("İşlem Başarısız", "error");
-        },
-      }
-    );
-
-    reset();
-    setActiveStageIndex(0);
-    onClose();
+      reset();
+      setActiveStageIndex(0);
+      onClose();
+    } else {
+      console.log("🚀 ~ onSubmit ~ setShowTableModal:", setShowTableModal);
+      setShowTableModal(true);
+    }
   };
   // const onSubmit = (values: { stages: DrawerFormValues[] }) => {
   //   values.stages.forEach((stage) => {
@@ -236,93 +271,99 @@ export const DrawerForms = ({
   //   onClose();
   // };
 
+  console.log("🚀 ~ DrawerForms ~ Drawer:", showTableModal);
   return (
-    <Drawer
-      isOpen={isOpen}
-      onClose={onClose}
-      onSubmit={handleSubmit(onSubmit)}
-      title={drawerValues?.title}
-    >
-      <div className="outage-drawer-forms-cotainer">
-        <Tabs tabs={tabs} activeTab={activeTab} onTabClick={setActiveTab} />
-        <div className="outage-drawer-forms-cotainer__content">
-          <div className="stage-box">
-            <div className="stage-box__header">
-              <span className="">
-                {fields?.length > 1 ? "Planlı Kademeli Kesinti Oluştur" : null}
-              </span>
-              <Button
-                variant="secondary"
-                leftIcon={<AddPlusSvg stroke="#344054" />}
-                onClick={stageHandler}
-              >
-                Kademe Ekle
-              </Button>
-            </div>
-            {fields?.length > 1 ? (
-              <div className="stage-box__body">
-                {fields?.map((item, index) => (
-                  <Button
-                    key={item?.id}
-                    onClick={() => setActiveStageIndex(index)}
-                    variant={
-                      index === activeStageIndex ? "primary" : "secondary"
-                    }
-                    leftIcon={
-                      index === activeStageIndex ? (
-                        <span
-                          style={{
-                            width: "8px",
-                            height: "8px",
-                            backgroundColor: "2E90FA",
-                            borderRadius: "100%",
-                          }}
-                        />
-                      ) : null
-                    }
-                  >
-                    {index + 1}. Kademe
-                  </Button>
-                ))}
-              </div>
-            ) : null}
-          </div>
-          <div className="warning-box">
-            <div className="warning-box__icon">
-              <CircledWarningSvg />
-            </div>
-            <p className="warning-box__text">
-              Planlı Kesinti planlanan başlangıç zamanından en az 48 saat önce
-              oluşturulmalıdır.
-            </p>
-          </div>
-
-          {fields.map((stage, index) => {
-            return (
-              <div key={stage.id}>
-                {activeTab === "Address" ? (
-                  <PlannedOutageAddress
-                    errors={errors?.stages?.[index]}
-                    control={control}
-                    cities={cities}
-                    chosenStationId={watch(`stages.${index}.stationId`)}
-                    autoFill={autoFill}
-                    isCitiesLoading={isCitiesLoading}
-                    index={index}
-                    watch={watch}
-                  />
-                ) : (
-                  <PlannedOutageOmp
-                    control={control}
-                    errors={errors?.stages?.[index]}
-                  />
+    <>
+      <Drawer
+        isOpen={isOpen}
+        onClose={onClose}
+        onSubmit={handleSubmit(onSubmit)}
+        title={drawerValues?.title}
+        submitBtnText={
+          fields?.length > 1 && activeTab == "Address"
+            ? "Tüm Kademeleri Görüntüle"
+            : "Kaydet"
+        }
+      >
+        <div className="outage-drawer-forms-cotainer">
+          <Tabs tabs={tabs} activeTab={activeTab} onTabClick={setActiveTab} />
+          <div className="outage-drawer-forms-cotainer__content">
+            {activeTab === "Address" ? (
+              <>
+                <div className="stage-box">
+                  <div className="stage-box__header">
+                    <span className="">
+                      {fields?.length > 1
+                        ? "Planlı Kademeli Kesinti Oluştur"
+                        : null}
+                    </span>
+                    <Button
+                      variant="secondary"
+                      leftIcon={<AddPlusSvg stroke="#344054" />}
+                      onClick={stageHandler}
+                    >
+                      Kademe Ekle
+                    </Button>
+                  </div>
+                  {fields?.length > 1 ? (
+                    <div className="stage-box__body">
+                      {fields?.map((item, index) => (
+                        <Button
+                          key={item?.id}
+                          onClick={() => setActiveStageIndex(index)}
+                          variant={"secondary"}
+                          className={index === activeStageIndex ? "active" : ""}
+                          leftIcon={index === activeStageIndex && <span />}
+                        >
+                          {`${index + 1}. Kademe`}
+                        </Button>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+                <div className="warning-box">
+                  <div className="warning-box__icon">
+                    <CircledWarningSvg />
+                  </div>
+                  <p className="warning-box__text">
+                    Planlı Kesinti planlanan başlangıç zamanından en az 48 saat
+                    önce oluşturulmalıdır.
+                  </p>
+                </div>
+                {fields[activeStageIndex] && (
+                  <div key={fields[activeStageIndex].id}>
+                    <PlannedOutageAddress
+                      errors={errors?.stages?.[activeStageIndex]}
+                      control={control}
+                      cities={cities}
+                      chosenStationId={watch(
+                        `stages.${activeStageIndex}.stationId`
+                      )}
+                      autoFill={autoFill}
+                      isCitiesLoading={isCitiesLoading}
+                      index={activeStageIndex}
+                      watch={watch}
+                      setValue={setValue}
+                    />
+                  </div>
                 )}
-              </div>
-            );
-          })}
+              </>
+            ) : (
+              <PlannedOutageOmp control={control} errors={errors} />
+            )}
+          </div>
         </div>
-      </div>
-    </Drawer>
+      </Drawer>
+
+      <PlannedOutageFormTableModal
+        show={showTableModal}
+        setShow={() => {
+          setShowTableModal(false);
+        }}
+        stages={watch("stages")}
+        remove={remove}
+      />
+    </>
   );
 };
 {

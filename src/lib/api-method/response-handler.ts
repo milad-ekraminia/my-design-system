@@ -1,4 +1,3 @@
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const handleResponse = (response: any): any => {
   if (
     response?.status === 200 ||
@@ -9,7 +8,7 @@ export const handleResponse = (response: any): any => {
   } else {
     if (response?.status === 401) {
       // Redirect to login
-      window.location.href = "/login";
+      window.location.href = "/signin-oidc";
     } else {
       throw response;
       // return response;

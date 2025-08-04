@@ -1,3 +1,5 @@
+import SigninOIDC from "@/pages/auth/SigninOIDC";
+import SignoutOIDC from "@/pages/auth/SignoutOIDC";
 import { Ayarlar } from "@/pages/ayarlar/Ayarlar";
 import Bildirim from "@/pages/bildirim/Bildirim";
 import Dashboard from "@/pages/dashboard/Dashboard";
@@ -71,6 +73,14 @@ const routes: RouteObject[] = [
   {
     path: "/ogss/tarihsel-sebeke",
     element: <OGSSHistoricalNetwork />,
+  },
+  {
+    path: "/signin-oidc",
+    element: <SigninOIDC />,
+  },
+  {
+    path: "/signout-callback-oidc",
+    element: <SignoutOIDC />,
   },
 ];
 

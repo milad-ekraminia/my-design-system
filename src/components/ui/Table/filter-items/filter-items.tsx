@@ -96,7 +96,6 @@ export function TextFilter({
     onFilterChange(columnKey, selectedType, newValue);
   };
   useEffect(() => {
-    console.log("🚀 ~ selectedType:", selectedType , inputValue , value)
     setSelectedType(filterType || "equals");
     setInputValue(value || "");
   }, [filterType, value]);

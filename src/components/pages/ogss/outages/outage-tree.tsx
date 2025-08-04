@@ -57,7 +57,7 @@ const OutageTreeChart = ({
     }
   }, [treeData]);
   const getParentNode = async () => {
-    const parentId = data[0].parentId;
+    const parentId = data[0]?.parentId;
     if (!parentId) return;
 
     setIsParentLoading(true);
@@ -76,7 +76,9 @@ const OutageTreeChart = ({
     }
   };
   useEffect(() => {
-    getParentNode();
+
+      getParentNode();
+  
   }, [goUp]);
 
   useEffect(() => {

@@ -28,7 +28,6 @@ export const PlannedOutageFormTableModal = ({
   }[];
 }) => {
   const [sureDelete, setSureDelete] = useState(null);
-  console.log("🚀 ~ stages:", stages);
   const onDelte = (index: any) => {
     setSureDelete(index);
   };

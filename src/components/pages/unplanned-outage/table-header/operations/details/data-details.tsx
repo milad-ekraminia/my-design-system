@@ -22,7 +22,6 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
   const { data: addressData, isLoading } = useDetailLocation({
     stationId: data?.stationId,
   });
-  console.log("🚀 ~ DataDetails ~ addressData:", addressData);
   return isDetailLoading || isLoading ? (
     <Loader />
   ) : (

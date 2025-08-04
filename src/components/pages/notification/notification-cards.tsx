@@ -43,7 +43,7 @@ const NotificationCards = () => {
   return (
     <CardsWrapper variant="notification-outage">
       {cardConfigs.map(({ key, title, current, previous, loader }) => {
-        if (loader) return <CardWithLoader />;
+        if (loader) return <CardWithLoader key={key}/>;
         if (current == null || previous == null) return null;
 
         const { percentageChange, isIncrease } = calculateChange(

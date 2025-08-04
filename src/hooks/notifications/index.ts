@@ -115,7 +115,6 @@ export const useCreatePlannedOutage = () => {
 };
 
 export const useStationIdFromCbsId = ({ cbsIds }: { cbsIds: any }) => {
-  console.log("🚀 ~ useStationIdFromCbsId ~ cbsIds:", cbsIds);
   return useQuery({
     queryKey: ["GetStationIdFromGisId", cbsIds],
     queryFn: () =>

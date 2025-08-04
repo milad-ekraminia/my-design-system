@@ -1,4 +1,4 @@
-import { JSX, useEffect, useState } from "react";
+import { JSX, useState } from "react";
 import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
@@ -53,17 +53,17 @@ const ArchiveOutage = ({
     return outageId;
   };
 
-  const handleRowClick = (rowData: number) => {
-    dispatch(
-      openDrawer({
-        title: "TBC524",
-        type: "outage",
-        id: rowData,
-        rowData: outageRow(rowData),
-      })
-    );
-    onCancel();
-  };
+  // const handleRowClick = (rowData: number) => {
+  //   dispatch(
+  //     openDrawer({
+  //       title: "TBC524",
+  //       type: "outage",
+  //       id: rowData,
+  //       rowData: outageRow(rowData),
+  //     })
+  //   );
+  //   onCancel();
+  // };
   const handleTableRowClick = (rowData: any) => {
     dispatch(
       openDrawer({
@@ -104,30 +104,30 @@ const ArchiveOutage = ({
     );
     // handleConfirm({ chosenRows: selectedRows, formValues });
   };
-  const notifText = (
-    <span className="archive-outage__title">
-      <span>Seçtiğiniz</span>
-      {selectedRows?.length > 0
-        ? selectedRows?.map((item: number, index: number) => (
-            <span key={item} className="archive-outage__title-items">
-              <button
-                className="item-id"
-                onClick={() => {
-                  handleRowClick(item);
-                }}
-              >
-                {item}
-              </button>
-              {index < selectedRows.length - 1 && <span>, </span>}
-            </span>
-          ))
-        : null}
+  // const notifText = (
+  //   <span className="archive-outage__title">
+  //     <span>Seçtiğiniz</span>
+  //     {selectedRows?.length > 0
+  //       ? selectedRows?.map((item: number, index: number) => (
+  //           <span key={item} className="archive-outage__title-items">
+  //             <button
+  //               className="item-id"
+  //               onClick={() => {
+  //                 handleRowClick(item);
+  //               }}
+  //             >
+  //               {item}
+  //             </button>
+  //             {index < selectedRows.length - 1 && <span>, </span>}
+  //           </span>
+  //         ))
+  //       : null}
 
-      <span>numaralı kesintiye </span>
-      <span>arşivlenecektir.</span>
-      <span> Onaylıyor musunuz?</span>
-    </span>
-  );
+  //     <span>numaralı kesintiye </span>
+  //     <span>arşivlenecektir.</span>
+  //     <span> Onaylıyor musunuz?</span>
+  //   </span>
+  // );
   const [selectedArchiveRows, setSelectedArchiveRows] = useState<number[]>(
     tableRows?.map((item) => {
       if (!!item?.reason && !!item?.cause && !!item?.outageSource) {
@@ -135,7 +135,6 @@ const ArchiveOutage = ({
       }
     }) ?? []
   );
-  console.log("🚀 ~ selectedArchiveRows:", selectedArchiveRows);
 
   const selectRowsHandler = (id: number, isAll = false) => {
     const rowData = outageRow(id);
@@ -180,9 +179,9 @@ const ArchiveOutage = ({
   const deselectAllRows = () => {
     setSelectedArchiveRows([]);
   };
-  const renderContent = () => {
-    return <p className="archive-outage">{notifText}</p>;
-  };
+  // const renderContent = () => {
+  //   return <p className="archive-outage">{notifText}</p>;
+  // };
   const outageColumns = outageColumnsConfig(handleTableRowClick, t);
 
   return (

@@ -11,7 +11,6 @@ import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 export const ListItem = ({ data }: { data: any }) => {
-  console.log("🚀 ~ ListItem ~ data:", data);
   const [showContextMenu, setShowContextMenu] = useState(false);
   const [contextMenuPosition, setContextMenuPosition] = useState({
     x: 0,

@@ -164,7 +164,6 @@ export const DrawerForms = ({
     ["GetPlannedStatusCountThree"],
   ];
   const onSubmit = (values: any) => {
-    console.log("🚀 ~ onSubmit ~ fields:", values);
     if (fields?.length == 1) {
       const dataParams: any = {
         cbsId: values[0].cbsId,
@@ -226,12 +225,10 @@ export const DrawerForms = ({
       setActiveStageIndex(0);
       onClose();
     } else {
-      console.log("🚀 ~ onSubmit ~ setShowTableModal:", setShowTableModal);
       setShowTableModal(true);
     }
   };
 
-  console.log("🚀 ~ DrawerForms ~ Drawer:", showTableModal);
   const handleRemoveStage = (index: number) => {
     remove(index);
 

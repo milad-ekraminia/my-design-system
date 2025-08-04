@@ -119,6 +119,7 @@ const DateInput = ({
               <input
                 placeholder={placeHolder}
                 onClick={openCalendar}
+                onChange={() => {}}
                 value={value}
                 disabled={disabled}
               />

@@ -18,7 +18,6 @@ export const OutageTreeDetails = ({
   treeData,
   isLoading,parentItemData
 }: OperationsSectionProps) => {
-  console.log("🚀 ~ OutageTreeDetails ~ treeData:", treeData);
   const { data, isLoading:detailLoading, isPending } = useOutageDetailWithOutage({
     outageId: selectedRows[0],
   });

@@ -129,11 +129,6 @@ const UnplannedOutageTable = () => {
   useEffect(() => {
     dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
   }, [selectedColumnKeys]);
-  console.log(
-    "🚀 ~ UnplannedOutageTable ~ defaultSelected:",
-    columnOrder,
-    selectedColumnKeys
-  );
 
   const effectiveColumns = columnOrder
     .filter((accessorKey: any) => selectedColumnKeys.includes(accessorKey))

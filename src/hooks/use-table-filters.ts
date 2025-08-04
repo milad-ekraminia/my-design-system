@@ -7,7 +7,6 @@ import {
   removeTableFilter,
   setTableFilter,
 } from "@/store/app/filter-slice";
-import { RootState } from "@/store/app/store";
 
 export const useTableFilters = (tableName: string) => {
   const dispatch = useDispatch();
@@ -17,7 +16,7 @@ export const useTableFilters = (tableName: string) => {
   };
 
   const filters: FilterItem[] =
-    useSelector((state: RootState) => state.tableFilters.filters[tableName]) ||
+    useSelector((state: any) => state.tableFilters.filters[tableName]) ||
     [];
 
     const setFilter = (key: string, filterType: string, value: any) => {
@@ -53,7 +52,6 @@ export const useTableFilters = (tableName: string) => {
   };
 
   const removeFilterByKey = (key: string) => {
-    console.log("🚀 ~ removeFilterByKey ~ key:", key)
     dispatch(removeTableFilter({ table: tableName, key }));
     refetchRef.current?.(); 
   };

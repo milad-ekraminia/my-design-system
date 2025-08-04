@@ -37,7 +37,6 @@ const ApprovedOutageOperationContent = ({
   const chosenData = outageData?.find(
     (item: any) => selectedRows[0] == item.outageId
   );
-  console.log("🚀 ~ chosenData:", chosenData);
 
   return (
     <div className="menu-container menu-container-approved ">

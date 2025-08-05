@@ -1,43 +1,26 @@
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
 import { cancelationReasonsOptions } from "@/helpers/data/notification";
-import { useNotifcation } from "@/hooks/notifications";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { Fragment, useEffect } from "react";
+import { Fragment } from "react";
 import { useDispatch } from "react-redux";
+
 interface NotificationCancelationProps {
   selectedRows: number[];
   cancelationStep: number;
   handleCancel: () => void;
-  formValues: { reason: number; description: string };
   setFormValues: React.Dispatch<
     React.SetStateAction<{ reason: number; description: string }>
   >;
-  chosenRows: number[];
-  setChosenRows: React.Dispatch<React.SetStateAction<number[]>>;
 }
+
 const NotificationCancelation = ({
   selectedRows,
   cancelationStep,
   handleCancel,
   setFormValues,
-  chosenRows,
-  setChosenRows,
 }: NotificationCancelationProps) => {
   const dispatch = useDispatch();
-  const { data } = useNotifcation();
-
-  const cancellationData = data?.data?.items?.filter((item: any) =>
-    selectedRows?.includes(item?.notificationId)
-  );
-
-  useEffect(() => {
-    if (cancellationData?.length > 0) {
-      setChosenRows([
-        ...cancellationData.map((row: any) => row?.notificationId),
-      ]);
-    }
-  }, [cancellationData, setChosenRows]);
 
   const handleIdClick = (id: number) => {
     dispatch(
@@ -45,44 +28,52 @@ const NotificationCancelation = ({
     );
     handleCancel();
   };
+
   const handleChange = (key: "reason" | "description", value: string) => {
-    setFormValues((prev) => ({
-      ...prev,
-      [key]: value,
-    }));
+    setFormValues((prev) => ({ ...prev, [key]: value }));
   };
+
+  const renderNotificationList = () => {
+    return (
+      <div className="notification-cancelation__description-button-list">
+        {selectedRows.map((row, index) => (
+          <Fragment key={row}>
+            <span
+              className="notification-cancelation__description-item-id"
+              onClick={() => handleIdClick(row)}
+            >
+              {row}
+            </span>
+            {index < selectedRows.length - 1 && <>, </>}
+          </Fragment>
+        ))}
+        <span> numaralı bildirimler iptal edilecektir. Onaylıyor musunuz?</span>
+      </div>
+    );
+  };
+
+  const renderSingleNotification = () => {
+    const id = selectedRows[0];
+    return (
+      <>
+        <span
+          className="notification-cancelation__description-item-id"
+          onClick={() => handleIdClick(id)}
+        >
+          {id}
+        </span>
+        <span> numaralı bildirim iptal edilecektir. Onaylıyor musunuz?</span>
+      </>
+    );
+  };
+
   return (
     <div className="notification-cancelation">
       {cancelationStep === 0 ? (
         <p className="notification-cancelation__description">
-          {/* Seçtiğiniz{" "} */}
-
-          {selectedRows && selectedRows?.length > 1 ? (
-            <div className="notification-cancelation__description-button-list">
-              {selectedRows?.map((row, index) => (
-                <Fragment key={row}>
-                  <span
-                    className="notification-cancelation__description-item-id"
-                    onClick={() => handleIdClick(row)}
-                  >
-                    {row}
-                  </span>
-                  {index !== selectedRows?.length - 1 && <>, </>}
-                </Fragment>
-              ))}
-              {` numaralı bildirimler iptal edilecektir. Onaylıyor musunuz?`}
-            </div>
-          ) : (
-            <>
-              <span
-                className="notification-cancelation__description-item-id"
-                onClick={() => handleIdClick(selectedRows?.[0])}
-              >
-                {selectedRows?.[0]}
-              </span>
-              {` numaralı bildirim iptal edilecektir. Onaylıyor musunuz?`}
-            </>
-          )}
+          {selectedRows.length > 1
+            ? renderNotificationList()
+            : renderSingleNotification()}
         </p>
       ) : (
         <div className="notification-cancelation__reason">

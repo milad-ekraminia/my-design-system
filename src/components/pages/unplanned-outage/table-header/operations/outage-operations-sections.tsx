@@ -91,7 +91,6 @@ const OutageOperationSections = ({
           modalSize="md"
         >
           <CancelNotification
-            selectedRows={selectedRows}
             modalValues={modalValues}
             cancelationStep={cancelationStep}
             handleCloseModal={handleCloseModal}
@@ -117,7 +116,6 @@ const OutageOperationSections = ({
           modalSize="md"
         >
           <CancelNotification
-            selectedRows={selectedRows}
             modalValues={modalValues}
             cancelationStep={cancelationStep}
             handleCloseModal={handleCloseModal}
@@ -150,7 +148,6 @@ const OutageOperationSections = ({
         />
       ) : null}
       <DrawerTable
-        title="Kesintiye Ata"
         onClose={() => {
           setTableDrawer(false);
         }}

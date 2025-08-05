@@ -21,10 +21,7 @@ interface ArchiveProps {
   isOpen: boolean;
   onClose: () => void;
   title: string;
-
   onCancel: () => void;
-
-
 }
 const ArchiveOutage = ({
   selectedRows,
@@ -33,7 +30,6 @@ const ArchiveOutage = ({
   isOpen,
   onClose,
   title,
-
   onCancel,
 }: ArchiveProps) => {
   const queryClient = useQueryClient();
@@ -50,18 +46,6 @@ const ArchiveOutage = ({
     });
     return outageId;
   };
-
-  // const handleRowClick = (rowData: number) => {
-  //   dispatch(
-  //     openDrawer({
-  //       title: "TBC524",
-  //       type: "outage",
-  //       id: rowData,
-  //       rowData: outageRow(rowData),
-  //     })
-  //   );
-  //   onCancel();
-  // };
   const handleTableRowClick = (rowData: any) => {
     dispatch(
       openDrawer({
@@ -100,32 +84,8 @@ const ArchiveOutage = ({
         },
       }
     );
-    // handleConfirm({ chosenRows: selectedRows, formValues });
   };
-  // const notifText = (
-  //   <span className="archive-outage__title">
-  //     <span>Seçtiğiniz</span>
-  //     {selectedRows?.length > 0
-  //       ? selectedRows?.map((item: number, index: number) => (
-  //           <span key={item} className="archive-outage__title-items">
-  //             <button
-  //               className="item-id"
-  //               onClick={() => {
-  //                 handleRowClick(item);
-  //               }}
-  //             >
-  //               {item}
-  //             </button>
-  //             {index < selectedRows.length - 1 && <span>, </span>}
-  //           </span>
-  //         ))
-  //       : null}
 
-  //     <span>numaralı kesintiye </span>
-  //     <span>arşivlenecektir.</span>
-  //     <span> Onaylıyor musunuz?</span>
-  //   </span>
-  // );
   const [selectedArchiveRows, setSelectedArchiveRows] = useState<number[]>(
     tableRows?.map((item) => {
       if (!!item?.reason && !!item?.cause && !!item?.outageSource) {
@@ -177,9 +137,6 @@ const ArchiveOutage = ({
   const deselectAllRows = () => {
     setSelectedArchiveRows([]);
   };
-  // const renderContent = () => {
-  //   return <p className="archive-outage">{notifText}</p>;
-  // };
   const outageColumns = outageColumnsConfig(handleTableRowClick, t);
 
   return (

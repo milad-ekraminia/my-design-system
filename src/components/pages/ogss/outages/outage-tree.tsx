@@ -76,9 +76,7 @@ const OutageTreeChart = ({
     }
   };
   useEffect(() => {
-
-      getParentNode();
-  
+    getParentNode();
   }, [goUp]);
 
   useEffect(() => {

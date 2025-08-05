@@ -45,7 +45,7 @@ export const HistoricalNetworkTreeWrapper = ({
         ) : isLoading ? (
           <Loader />
         ) : (
-          "    Lütfen OMP Id ve geçerli bir tarih giriniz."
+          "Lütfen OMP Id ve geçerli bir tarih giriniz."
         )}
       </div>
     </div>

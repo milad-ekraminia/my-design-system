@@ -16,7 +16,6 @@ interface DrawerProps {
   };
 }
 export const DrawerForms = ({ drawerValues }: DrawerProps) => {
-  console.log("🚀 ~ DrawerForms ~ drawerValues:", drawerValues)
   const [activeTab, setActiveTab] = useState("Address");
   const [cbsValue, setCbsValue] = useState("");
 
@@ -49,34 +48,34 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
             <SelectInput
               placeholder="İl seçiniz"
               label="İl"
-              setValue={() => { }}
+              setValue={() => {}}
               options={addressSelectOptions.il ?? []}
             />
             <SelectInput
               placeholder="İlçe seçiniz"
               label="İlçe"
-              setValue={() => { }}
+              setValue={() => {}}
               options={addressSelectOptions.ilce ?? []}
             />
-            
+
             <SelectInput
               placeholder="Mahalle seçiniz"
               label="Mahalle"
-              setValue={() => { }}
+              setValue={() => {}}
               options={addressSelectOptions.mahale ?? []}
             />
 
             <SelectInput
               placeholder="İstasyon seçiniz"
               label="İstasyon"
-              setValue={() => { }}
+              setValue={() => {}}
               options={addressSelectOptions.istasyon ?? []}
             />
 
             <SelectInput
               placeholder="Hücre seçiniz"
               label="Kesinti Noktaları"
-              setValue={() => { }}
+              setValue={() => {}}
               options={addressSelectOptions.hucre ?? []}
             />
             <Input readOnly label="CBS ID" placeholder="CBS ID giriniz" />
@@ -85,13 +84,13 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                 <SelectInput
                   placeholder="Şikayet türü seçiniz"
                   label="Şikayet Türü"
-                  setValue={() => { }}
+                  setValue={() => {}}
                   options={ompSelectOptions?.sikayat ?? []}
                 />
                 <SelectInput
                   placeholder="Önem derecesi seçiniz"
                   label="Önem Derecesi"
-                  setValue={() => { }}
+                  setValue={() => {}}
                   options={ompSelectOptions?.onem ?? []}
                 />
               </>
@@ -101,20 +100,20 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                   <DateInput
                     dateFormat="YYYY/MM/DD HH:mm"
                     hasTime={true}
-                    onChange={() => { }}
+                    onChange={() => {}}
                     label="Planlanan Başlangıç Zamanı"
                   />
                   <DateInput
                     dateFormat="YYYY/MM/DD HH:mm"
                     hasTime={true}
-                    onChange={() => { }}
+                    onChange={() => {}}
                     label="Planlanan Bitiş Zamanı"
                   />
                 </div>
                 <SelectInput
                   placeholder="Kesinti nedenini seçiniz"
                   label="Planlı Kesinti Nedeni"
-                  setValue={() => { }}
+                  setValue={() => {}}
                   options={ompSelectOptions?.kesinti ?? []}
                 />
               </>
@@ -151,13 +150,13 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                 <SelectInput
                   placeholder="Şikayet seçiniz"
                   label="Şikayet Türü"
-                  setValue={() => { }}
+                  setValue={() => {}}
                   options={ompSelectOptions?.sikayat ?? []}
                 />
                 <SelectInput
                   placeholder="Önem derecesi seçiniz"
                   label="Önem Derecesi"
-                  setValue={() => { }}
+                  setValue={() => {}}
                   options={ompSelectOptions?.onem ?? []}
                 />
               </>
@@ -167,20 +166,20 @@ export const DrawerForms = ({ drawerValues }: DrawerProps) => {
                   <DateInput
                     dateFormat="YYYY/MM/DD HH:mm"
                     hasTime={true}
-                    onChange={() => { }}
+                    onChange={() => {}}
                     label="Planlanan Başlangıç Zamanı"
                   />
                   <DateInput
                     dateFormat="YYYY/MM/DD HH:mm"
                     hasTime={true}
-                    onChange={() => { }}
+                    onChange={() => {}}
                     label="Planlanan Bitiş Zamanı"
                   />
                 </div>
                 <SelectInput
                   placeholder="Kesinti nedenini seçiniz"
                   label="Planlı Kesinti Nedeni"
-                  setValue={() => { }}
+                  setValue={() => {}}
                   options={ompSelectOptions?.kesinti ?? []}
                 />
               </>

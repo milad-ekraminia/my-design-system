@@ -298,12 +298,9 @@ const PlannedOutageWaitingTable = () => {
             <AwaitingOutageOperationContent
               optionsHandler={optionsHandler}
               selectedRows={selectedRows}
-              setTableDrawer={setTableDrawer}
-              tableDrawer={tableDrawer}
               setDrawerValues={setDrawerValues}
               setIsDrawerOpen={setIsDrawerOpen}
               isDrawerOpen={isDrawerOpen}
-              outageData={data?.responseList?.[0]?.data?.items ?? []}
             />
           </div>
         )}

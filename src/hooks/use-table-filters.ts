@@ -29,7 +29,7 @@ export const useTableFilters = (tableName: string) => {
           !value.start?.trim() &&
           !value.end?.trim());
 
-      if (isEmpty) {
+      if (isEmpty ) {
         dispatch(removeTableFilter({ table: tableName, key }));
       } else {
         dispatch(

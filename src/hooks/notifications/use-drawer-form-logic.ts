@@ -1,0 +1,236 @@
+// hooks/useDrawerFormLogic.ts
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useQueryClient } from "@tanstack/react-query";
+import { useToast } from "@/providers/toast-provider";
+import {
+  useCreateUnplannedOutage,
+  useUnplannedOutageFromExistingNotifications,
+  useStationIdFromCbsId,
+} from "@/hooks/notifications";
+import { unplannedOutageSchema } from "@/validations/notifications/drawer-forms";
+import { useUnplannedOutageAutofill } from "./use-unplanned-outage-autofill";
+import { useAddressData } from "./use-address-data";
+
+export const useDrawerFormLogic = ({
+  selectedRows,
+  data,
+  onClose,
+}: {
+  selectedRows?: any;
+  data?: any;
+  onClose: () => void;
+}) => {
+  const [activeTab, setActiveTab] = useState("Address");
+  const [autoFill, setAutoFill] = useState(false);
+  const [hasAutoFilled, setHasAutoFilled] = useState(false);
+  type DrawerFormValues = {
+    city: string;
+    district: string;
+    neighborhood: string;
+    stationId: string | number;
+    cbsId: string;
+    complaint: string;
+    importance: string;
+    description: string;
+  };
+  const defaultValues: DrawerFormValues = {
+    city: "",
+    district: "",
+    neighborhood: "",
+    stationId: "",
+    cbsId: "",
+    complaint: "",
+    importance: "",
+    description: "",
+  };
+
+
+  const {
+    control,
+    handleSubmit,
+    watch,
+    reset,
+    setValue,
+    formState: { errors },
+  } = useForm({
+    resolver: yupResolver(unplannedOutageSchema),
+    defaultValues,
+  });
+
+  const city = watch("city");
+  const district = watch("district");
+  const neighborhood = watch("neighborhood");
+  const chosenStationId = watch("stationId");
+
+  const {
+    cities,
+    districts,
+    neighbourhoods,
+    fullAddressData,
+    ompData,
+    loadingStates,
+  } = useAddressData({
+    city,
+    district,
+    neighborhood,
+    stationId: chosenStationId,
+  });
+
+  const cbsIds = selectedRows?.map((selectedRow: any) => {
+    const notifItem = data?.find(
+      (item: any) => selectedRow === item?.notificationId
+    );
+    return notifItem?.componentGisId;
+  });
+
+  const stationIds = useStationIdFromCbsId({ cbsIds });
+  const autoFilledData = useUnplannedOutageAutofill({ stationId: stationIds });
+
+  // Auto-fill logic
+  useEffect(() => {
+    const data = autoFilledData?.[0];
+    const shouldAutofill =
+      cbsIds?.length === selectedRows?.length && stationIds && data;
+
+    if (shouldAutofill && !hasAutoFilled) {
+      setValue("city", data.cityCode);
+      setAutoFill(true);
+      setHasAutoFilled(true);
+    }
+  }, [
+    cbsIds,
+    stationIds,
+    selectedRows,
+    autoFilledData,
+    hasAutoFilled,
+    setValue,
+  ]);
+
+  useEffect(() => {
+    const data = autoFilledData?.[0];
+    if (!data || !districts?.length) return;
+
+    const exists = districts.some(
+      (d: any) => d.districtCode === data.districtCode
+    );
+    if (exists) setValue("district", data.districtCode);
+  }, [districts, autoFilledData, setValue]);
+
+  useEffect(() => {
+    const data = autoFilledData?.[0];
+    if (!data || !neighbourhoods?.length) return;
+
+    const exists = neighbourhoods.some(
+      (n: any) => n.neighbourhoodCode === data.neighbourhoodCode
+    );
+    if (exists) setValue("neighborhood", data.neighbourhoodCode);
+  }, [neighbourhoods, autoFilledData, setValue]);
+
+  useEffect(() => {
+    const emptyForm = {
+      city: "",
+      district: "",
+      neighborhood: "",
+      complaint: "",
+      importance: "",
+      description: "",
+      cbsId: "",
+      stationId: "",
+    };
+    reset(emptyForm);
+  }, [activeTab]);
+
+  useEffect(() => {
+    if (autoFill) {
+      setAutoFill(false);
+      return;
+    }
+    const clearForm = {
+      district: "",
+      neighborhood: "",
+      complaint: "",
+      importance: "",
+      description: "",
+      cbsId: "",
+      stationId: "",
+    };
+    reset((prev) => ({ ...prev, ...clearForm }));
+  }, [city]);
+
+  const createUnplannedOutage = useCreateUnplannedOutage();
+  const createUnplannedOutageFromExisting =
+    useUnplannedOutageFromExistingNotifications();
+  const queryClient = useQueryClient();
+  const { showToast } = useToast();
+
+  const keysToInvalidate = [
+    ["NotificationGrid"],
+    ["ActiveNotificationCount"],
+    ["CancelNotificationCount"],
+    ["OutagesAssignedNotificationCount"],
+  ];
+
+  const onSubmit = (values: typeof defaultValues) => {
+    const dataParams: any = {
+      cbsId: values.cbsId,
+      subjectType: values.complaint,
+      priorityType: values.importance,
+      description: values.description,
+    };
+
+    const mutation = selectedRows?.length
+      ? createUnplannedOutageFromExisting
+      : createUnplannedOutage;
+
+    if (selectedRows?.length) {
+      dataParams.notificationIds = selectedRows;
+    }
+
+    mutation.mutate(
+      { dataParams },
+      {
+        onSuccess: (response) => {
+          const { responseStatusCode, responseMessage } = response || {};
+          const message = responseMessage || "Bilinmeyen hata";
+
+          if ([600, 601, 602].includes(responseStatusCode)) {
+            showToast(message, "error");
+            return;
+          }
+
+          showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+          keysToInvalidate.forEach((key) =>
+            queryClient.invalidateQueries({ queryKey: key })
+          );
+          reset(defaultValues);
+          setAutoFill(false);
+          onClose();
+        },
+        onError: () => {
+          showToast("İşlem Başarısız", "error");
+        },
+      }
+    );
+  };
+
+  return {
+    control,
+    handleSubmit,
+    onSubmit,
+    errors,
+    activeTab,
+    setActiveTab,
+    city,
+    district,
+    neighborhood,
+    chosenStationId,
+    cities,
+    districts,
+    neighbourhoods,
+    fullAddressData,
+    ompData,
+    loadingStates,
+  };
+};

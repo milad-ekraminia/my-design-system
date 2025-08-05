@@ -83,7 +83,7 @@ export function TextFilter({
   const handleSelectChange = (newType: string) => {
     setSelectedType(newType)
     if (newType === "isNull" || newType === "isNotNull") {
-      onFilterChange(columnKey, newType, "");
+      onFilterChange(columnKey, newType, " ");
     } else {
       onFilterChange(columnKey, newType, value);
     }

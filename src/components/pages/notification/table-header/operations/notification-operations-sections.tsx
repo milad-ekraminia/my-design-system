@@ -61,7 +61,6 @@ const NotificationOperationsSections = ({
   notifData,
 }: OperationsSectionProps) => {
   const dispatch = useDispatch();
-  const [chosenRows, setChosenRows] = useState<number[]>([]);
   const [formValues, setFormValues] = useState({
     reason: -1,
     description: "",
@@ -122,10 +121,7 @@ const NotificationOperationsSections = ({
           selectedRows={selectedRows}
           cancelationStep={cancelationStep}
           handleCancel={handleCancel}
-          formValues={formValues}
           setFormValues={setFormValues}
-          chosenRows={chosenRows}
-          setChosenRows={setChosenRows}
         />
       </NotificationModal>
       {drawerValues?.type == "plansız" ? (

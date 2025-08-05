@@ -114,14 +114,12 @@ export const useCreateUnplannedOutage = () => {
   });
 };
 export const useCreatePlannedOutage = () => {
-  console.log("esfsef");
   return useMutation({
     mutationFn: PostCreatePlannedOutage,
   });
 };
 
 export const useStationIdFromCbsId = ({ cbsIds }: { cbsIds: any }) => {
-  console.log("🚀 ~ useStationIdFromCbsId ~ cbsIds:", cbsIds);
   return useQuery({
     queryKey: ["GetStationIdFromGisId", cbsIds],
     queryFn: () =>

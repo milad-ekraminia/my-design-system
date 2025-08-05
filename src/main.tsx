@@ -12,9 +12,7 @@ import i18n from "./i18n"; // ✅ Import i18n configuration
 import { PersistGate } from "redux-persist/integration/react";
 import { persistor } from "./store/app/store.ts";
 
-const router = createBrowserRouter(routes, {
-  basename: "/ui",
-});
+const router = createBrowserRouter(routes);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

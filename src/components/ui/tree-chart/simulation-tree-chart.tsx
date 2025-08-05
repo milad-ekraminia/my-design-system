@@ -76,7 +76,6 @@ const SimulationTreeChart = ({
         ompId: Number(parentId),
         requestReason: 0,
       });
-      console.log(res);
       const transformed = transformTreeData(res);
       setData(transformed);
       setRenderKey((prev) => prev + 1);

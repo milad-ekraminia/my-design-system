@@ -83,7 +83,7 @@ export function TextFilter({
   const handleSelectChange = (newType: string) => {
     setSelectedType(newType)
     if (newType === "isNull" || newType === "isNotNull") {
-      onFilterChange(columnKey, newType, "");
+      onFilterChange(columnKey, newType, " ");
     } else {
       onFilterChange(columnKey, newType, value);
     }
@@ -96,7 +96,6 @@ export function TextFilter({
     onFilterChange(columnKey, selectedType, newValue);
   };
   useEffect(() => {
-    console.log("🚀 ~ selectedType:", selectedType , inputValue , value)
     setSelectedType(filterType || "equals");
     setInputValue(value || "");
   }, [filterType, value]);

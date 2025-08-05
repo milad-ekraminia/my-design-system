@@ -86,16 +86,13 @@ export function PowerIconCreator(energyState: string) {
 }
 export function lightenColor(varName: string, percent: number) {
   if (!varName.startsWith("--")) {
-    console.log(`Sadece CSS değişkenleri destekleniyor. Aldım: "${varName}"`);
     return varName;
   }
 
   const value = getComputedStyle(document.documentElement)
     .getPropertyValue(varName)
     .trim();
-  console.log(value);
   if (!value.startsWith("#")) {
-    console.log(`CSS değişkeni "${varName}" hex formatında değil: "${value}"`);
     return value;
   }
 

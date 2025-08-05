@@ -73,6 +73,37 @@
         width: 100%;
         padding: var(--spacing-md) var(--spacing-lg);
       }
+      .icon-nav-link {
+        .side-bar__tooltip {
+          display: none;
+        }
+        position: relative;
+        &:hover {
+          .side-bar__tooltip-active {
+            display: initial;
+            background-color: var(--base-black);
+            padding: var(--spacing-md) var(--spacing-md);
+            border-radius: var(--radius-md);
+            position: absolute;
+            bottom: 160%;
+            left: -53%;
+            width: fit-content;
+            @include text-style(base-white, text-xs, 400, text-xs);
+            text-align: center;
+          }
+
+          .side-bar__tooltip-active::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: var(--base-black) transparent transparent transparent;
+          }
+        }
+      }
       .nav-parent {
         @include flex-center(flex-start, center);
         gap: var(--spacing-lg);
@@ -87,8 +118,7 @@
               @include flex-center(space-between, center);
               padding: var(--spacing-md) var(--spacing-lg);
               border-radius: var(--radius-sm);
-              .label{
-
+              .label {
                 .title {
                   width: 100%;
                   @include flex-center(flex-start, center);
@@ -119,7 +149,7 @@
                 &-item {
                   width: 100%;
                   padding: var(--spacing-md) var(--spacing-lg) var(--spacing-md)
-                  var(--spacing-7xl);
+                    var(--spacing-7xl);
                   text-align: start;
                   @include text-style(
                     text-secondary-700,

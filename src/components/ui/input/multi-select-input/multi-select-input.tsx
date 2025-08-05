@@ -38,7 +38,6 @@ const MultiSelectInput = ({
   };
 
   const handleSelect = (option: DropDownOptionsType) => {
-    console.log("🚀 ~ handleSelect ~ option:", option)
     let newSelected: (string | number)[];
     if (selected.includes(option.value)) {
       newSelected = selected.filter((val) => val !== option.value);

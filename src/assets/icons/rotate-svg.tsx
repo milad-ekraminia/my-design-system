@@ -84,8 +84,8 @@ const RotateSvg = ({
         strokeLinejoin="round"
       />
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M3.33333 3.33333H9.16667C9.62667 3.33333 10 3.70666 10 4.16666V13.3333C10 13.7933 9.62667 14.1667 9.16667 14.1667H3.33333C2.87333 14.1667 2.5 13.7933 2.5 13.3333V4.16666C2.5 3.70666 2.87333 3.33333 3.33333 3.33333Z"
         stroke="#344054"
         strokeWidth="1.5"

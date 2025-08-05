@@ -55,7 +55,6 @@ export const topologyService = {
 
       const data: RawTopologyResponse = await response.json();
 
-      console.log("Upstream API Response:", data);
 
       // Transform the response based on new API structure with nodes and edges
       let transformedNodes: TopologyItem[] = [];
@@ -97,7 +96,6 @@ export const topologyService = {
         edges: transformedEdges,
       };
     } catch (error) {
-      console.error("Error fetching upstream data:", error);
       return {
         success: false,
         data: [],
@@ -120,7 +118,6 @@ export const topologyService = {
 
       const data: RawTopologyResponse = await response.json();
 
-      console.log("Downstream API Response:", data);
 
       // Transform the response based on new API structure with nodes and edges
       let transformedNodes: TopologyItem[] = [];
@@ -162,7 +159,6 @@ export const topologyService = {
         edges: transformedEdges,
       };
     } catch (error) {
-      console.error("Error fetching downstream data:", error);
       return {
         success: false,
         data: [],

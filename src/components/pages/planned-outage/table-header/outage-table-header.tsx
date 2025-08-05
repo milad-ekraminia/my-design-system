@@ -31,7 +31,6 @@ const OutageTableHeader = ({
   outageColumns,
   type,
 }: OutageTableHeaderProps) => {
-  console.log("🚀 ~ columnOrder:", columnOrder);
   return (
     <div className="table-wrapper__header">
       <span className="table-wrapper__header-title">{title}</span>

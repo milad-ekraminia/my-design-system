@@ -7,7 +7,6 @@ import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 
 const DashboardCards = () => {
   const context = useTabContext();
-  console.log("context : ", context);
   const response = useDashboardCards({
     referenceDate: context?.activeDate,
     dateType: context?.activePeriod ?? 1,

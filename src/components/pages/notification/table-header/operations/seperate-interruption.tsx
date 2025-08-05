@@ -66,34 +66,35 @@ export const SeperateInterruption = ({
     notificationsId: selectedRows,
     outageId: outageId?.outageId,
   });
+  const renderSelectedIds = () =>
+    selectedRows.map((item: number, index: number) => (
+      <span key={item} className="interuptions-notification__title-items">
+        <button
+          className="item-id"
+          onClick={() => idClickHandler("notification", item)}
+        >
+          {item}
+        </button>
+        {index < selectedRows.length - 1 && <span>, </span>}
+      </span>
+    ));
+
+  const renderOutageId = () =>
+    outageId?.outageId && (
+      <button
+        className="item-id"
+        onClick={() => idClickHandler("outage", outageId.outageId)}
+      >
+        {outageId.outageId}
+      </button>
+    );
 
   const notifText = (
     <span className="interuptions-notification__title">
       <span>Seçtiğiniz</span>
-      {selectedRows?.length > 0
-        ? selectedRows?.map((item: number, index: number) => (
-            <span key={item} className="interuptions-notification__title-items">
-              <button
-                className="item-id"
-                onClick={() => {
-                  idClickHandler("notification", item);
-                }}
-              >
-                {item}
-              </button>
-              {index < selectedRows.length - 1 && <span>, </span>}
-            </span>
-          ))
-        : null}
+      {selectedRows.length > 0 && renderSelectedIds()}
       <span>numaralı bildirim</span>
-      <button
-        className="item-id"
-        onClick={() => {
-          idClickHandler("outage", outageId?.outageId);
-        }}
-      >
-        {outageId?.outageId}
-      </button>{" "}
+      {renderOutageId()}
       <span>numaralı kesintiden </span>
       <span>ayrılacaktır.</span>
       <span> Onaylıyor musunuz?</span>

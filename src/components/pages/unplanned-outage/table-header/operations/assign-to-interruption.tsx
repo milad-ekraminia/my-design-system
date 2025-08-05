@@ -28,19 +28,15 @@ const AssignToInterruption = ({
     setIsDropdownOpen(!isDropdownOpen);
   };
   const optionsHandler = () => {
-
-        setIsDrawerOpen(!isDrawerOpen);
-        setDrawerValues({
-          title: "Plansız Kesinti Oluştur",
-          formType: "plansız",
-          type: "form",
-        });
-       
-    
-  
+    setIsDrawerOpen(!isDrawerOpen);
+    setDrawerValues({
+      title: "Plansız Kesinti Oluştur",
+      formType: "plansız",
+      type: "form",
+    });
   };
   return (
-    <button
+    <div
       className={getClassNames("menu-item", [
         [selectedRows?.length != 0, "disabled"],
       ])}
@@ -71,7 +67,7 @@ const AssignToInterruption = ({
           </button>
         </div>
       )}
-    </button>
+    </div>
   );
 };
 

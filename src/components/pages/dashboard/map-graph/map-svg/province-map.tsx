@@ -20,7 +20,6 @@ export const ProvinceMap = () => {
     dateType: context?.activePeriod ?? 1,
   });
 
-  console.log("response?.data : ", response?.data);
 
   return (
     <div className="map-graph">

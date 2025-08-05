@@ -9,10 +9,12 @@ import {
   clearHighlightedNodes,
   setHighlightedNodes,
 } from "@/store/app/highlighted-nodes-slice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { getNodesByMonitoringSystems } from "@/helpers/get-nodes-by-monitoring-system";
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 import type { HighlightType } from "@/store/app/highlighted-nodes-slice";
+import { OutageTreeDetails } from "../outages/outage-tree-detail";
+import { closeDrawer } from "@/store/app/drawer-slice";
 
 export const HistoricalNetwork = () => {
   const dispatch = useDispatch();
@@ -99,6 +101,9 @@ export const HistoricalNetwork = () => {
       highlightTypes.forEach((type) => dispatch(clearHighlightedNodes(type)));
     };
   }, []);
+  const { isOpen, type, id, clickedNode, rowData } = useSelector(
+    (state: any) => state.drawer
+  );
   return (
     <>
       <div className="simulation history">
@@ -176,6 +181,19 @@ export const HistoricalNetwork = () => {
           </div>
         </Modal>
       )}
+      {type == "outageTreeDetail" ? (
+        <OutageTreeDetails
+          selectedRows={[id as number]}
+          isDrawerOpen={isOpen}
+          closeDrawer={() => {
+            dispatch(closeDrawer());
+          }}
+          clickedNode={clickedNode}
+          treeData={data}
+          isLoading={isLoading}
+          parentItemData={rowData}
+        />
+      ) : null}
     </>
   );
 };

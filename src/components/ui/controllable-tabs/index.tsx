@@ -11,7 +11,6 @@ export const ControllableTabs = ({
     tabId,
     ...(typeof data === "object" && data !== null ? data : {}),
   }));
-  console.log("🚀 ~ tabList ~ tabList:", tabList)
   return (
     <div className="controllable-tabs">
       {tabList?.map((item: any) => {

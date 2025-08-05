@@ -177,7 +177,13 @@ const TableHeaderMemo = ({
                       alignItems: "center",
                     }}
                   >
-                    <SortSvg />
+                    <SortSvg
+                      stroke={
+                        currentSort?.field === columnId
+                          ? "var(--brand-600)"
+                          : undefined
+                      }
+                    />
                   </div>
                 )}
               </th>

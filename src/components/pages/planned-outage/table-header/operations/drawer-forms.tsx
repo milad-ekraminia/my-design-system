@@ -22,6 +22,7 @@ import { PlannedOutageOmp } from "./planned-outage-omp";
 import { PlannedOutageAddress } from "./planned-outage-address";
 import { PlannedOutageFormTableModal } from "./planned-outage-table-modal";
 import * as yup from "yup";
+import { CloseSvg } from "@/assets/icons/close-svg";
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -283,7 +284,21 @@ export const DrawerForms = ({
                           onClick={() => setActiveStageIndex(index)}
                           variant={"secondary"}
                           className={index === activeStageIndex ? "active" : ""}
-                          leftIcon={index === activeStageIndex && <span />}
+                          rightIcon={
+                            <span
+                              onClick={() => {
+                                handleRemoveStage(index);
+                              }}
+                            >
+                              <CloseSvg
+                              width="16"
+                              height="16"
+                                stroke={
+                                  activeStageIndex ? "#53B1FD" : "#98A2B3"
+                                }
+                              />
+                            </span>
+                          }
                         >
                           {`${index + 1}. Kademe`}
                         </Button>

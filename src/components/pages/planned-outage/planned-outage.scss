@@ -101,12 +101,6 @@
             @include text-style(text-tertiary-600, text-sm, 500, text-sm);
 
             color: #175cd3;
-            .icon {
-              width: 8px;
-              height: 8px;
-              background-color: #2e90fa;
-              border-radius: 100%;
-            }
           }
           .label {
             width: 90px;
@@ -747,9 +741,6 @@
     padding: var(--spacing-2xl) var(--spacing-3xl) 0 var(--spacing-3xl);
     align-self: stretch;
     margin-bottom: var(--spacing-2xl);
-    span {
-      @include text-style(text-primary-900, text-lg, 600, text-lg);
-    }
   }
   &__body {
     width: 100%;

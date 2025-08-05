@@ -44,7 +44,7 @@ const PlannedOutageApprovedTable = () => {
     y: number;
   } | null>(null);
   const [page, setPage] = useState<number>(0);
-  const pageSize = 10;
+  const [pageSize, setPageSize] = useState<number>(10);
 
   const handleRowClick = (rowData: any) => {
     dispatch(
@@ -220,6 +220,9 @@ const PlannedOutageApprovedTable = () => {
     setTempFilters([]);
     onFilterClear();
   };
+   const handlePerPageChange = (newPage: any) => {
+     setPageSize(newPage);
+   };
   return (
     <>
       <div
@@ -267,6 +270,9 @@ const PlannedOutageApprovedTable = () => {
           onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
           removeFilterByKey={removeTempFilterByKey}
+          totalCount={data?.responseList?.[0]?.data?.totalCount}
+          setPageSize={handlePerPageChange}
+          pageSize={pageSize}
         />
         {contextMenu && (
           <div

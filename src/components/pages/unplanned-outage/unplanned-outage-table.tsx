@@ -45,7 +45,11 @@ const UnplannedOutageTable = () => {
     y: number;
   } | null>(null);
   const [page, setPage] = useState<number>(0);
-  const pageSize = 10;
+  const [pageSize, setPageSize] = useState<number>(10);
+
+  const handlePerPageChange = (newPage: any) => {
+    setPageSize(newPage);
+  };
 
   const [currentSort, setCurrentSort] = useState<{
     field: string;
@@ -274,6 +278,9 @@ const UnplannedOutageTable = () => {
           removeFilterByKey={removeTempFilterByKey}
           currentSort={currentSort}
           onSortChange={handleSortChange}
+          totalCount={data?.data.totalCount}
+          setPageSize={handlePerPageChange}
+          pageSize={pageSize}
         />
         {contextMenu && (
           <div

@@ -1,12 +1,12 @@
-import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
-import { ArrowRightSvg } from "@/assets/icons/arrow-right-svg";
 import { ChevronRighDoubletSvg } from "@/assets/icons/chevron-right-double-svg";
 import { ChevronRightSvg } from "@/assets/icons/chevron-right-svg";
-import { Button } from "@/components/ui/button/button";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { getClassNames } from "@/helpers/get-class-names";
 import { memo } from "react";
 import "./pagination.scss";
+import { Button } from "../../button/button";
+import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
+import { ArrowRightSvg } from "@/assets/icons/arrow-right-svg";
 
 type PaginationProps = {
   currentPage: number;
@@ -16,6 +16,7 @@ type PaginationProps = {
   isFullWidth?: boolean;
   setPageSize?: (pageSize: number) => void;
   pageSize?: number;
+  totalCount?: number;
 };
 
 const MemoPagination = ({
@@ -25,7 +26,8 @@ const MemoPagination = ({
   hasCount = false,
   isFullWidth = true,
   setPageSize,
-  pageSize = 10
+  pageSize = 10,
+  totalCount = 0,
 }: PaginationProps) => {
   const getPageNumbers = () => {
     const pageNumbers: (number | string)[] = [];
@@ -60,6 +62,20 @@ const MemoPagination = ({
   const handlePageChange = (page: number | string) => {
     onPageChange(Number(page));
   };
+
+  const getRecordInfo = () => {
+    const pageNumber = currentPage + 1;
+    const start = (pageNumber - 1) * pageSize + 1;
+    const end = Math.min(pageNumber * pageSize, totalCount);
+    console.log("🚀 ~ getRecordInfo ~ getRecordInfo:", start, end, totalPages,totalCount);
+    if (!totalCount || totalCount === 0 || totalPages === 0) return null;
+
+
+    if (start > totalCount || start < 1 || end < 1) return null;
+
+    return `${start} – ${end} arası`;
+  };
+
   const selectOptions = [
     {
       displayName: "10",
@@ -89,13 +105,21 @@ const MemoPagination = ({
       ])}
     >
       <div className="pagination-wrapper">
-        <Button
-          variant="secondary"
-          disabled={currentPage === 0}
-          onClick={() => handlePageChange(currentPage - 1)}
-        >
-          {isFullWidth ? <span>Geri</span> : <ArrowLeftSvg />}
-        </Button>
+        {isFullWidth && totalCount > 0 && (
+          <div className="pagination-wrapper-record">
+            <p>{totalCount} kayıt</p>
+          </div>
+        )}
+
+        {!isFullWidth && (
+          <Button
+            variant="secondary"
+            disabled={currentPage === 0}
+            onClick={() => handlePageChange(currentPage - 1)}
+          >
+            <ArrowLeftSvg />
+          </Button>
+        )}
         {isFullWidth && (
           <div className="page-numbers">
             <button
@@ -118,10 +142,11 @@ const MemoPagination = ({
               <button
                 key={index}
                 disabled={typeof page === "string"}
-                className={`page-number ${typeof page === "number" && page - 1 === currentPage
-                  ? "active"
-                  : "hover"
-                  }`}
+                className={`page-number ${
+                  typeof page === "number" && page - 1 === currentPage
+                    ? "active"
+                    : "hover"
+                }`}
                 onClick={() =>
                   handlePageChange(typeof page === "number" ? page - 1 : page)
                 }
@@ -154,30 +179,38 @@ const MemoPagination = ({
             </span>
           </div>
         )}
-
-        <Button
-          variant="secondary"
-          disabled={currentPage === totalPages - 1}
-          onClick={() => handlePageChange(currentPage + 1)}
-        >
-          {isFullWidth ? <span>ileri</span> : <ArrowRightSvg />}
-        </Button>
+        {!isFullWidth && (
+          <Button
+            variant="secondary"
+            disabled={currentPage === totalPages - 1}
+            onClick={() => handlePageChange(currentPage + 1)}
+          >
+            <ArrowRightSvg />
+          </Button>
+        )}
       </div>
-      {hasCount && (
-        <div className="row-select-box">
-          <SelectInput
-            options={selectOptions}
-            setValue={
-              (value: number) => {
-                setPageSize?.(value);
-              }
-            }
-            selected={pageSize}
-            openDirection="up"
-            placeholder="10"
-          />
+      <div className="pagination-wrapper-total-count">
+        <div>
+          {getRecordInfo() && (
+            <div className="pagination-wrapper-total-count-info">
+              <span>{getRecordInfo()}</span>
+            </div>
+          )}
         </div>
-      )}
+        {hasCount && (
+          <div className="row-select-box">
+            <SelectInput
+              options={selectOptions}
+              setValue={(value: number) => {
+                setPageSize?.(value);
+              }}
+              selected={pageSize}
+              openDirection="up"
+              placeholder="10"
+            />
+          </div>
+        )}
+      </div>
     </div>
   );
 };

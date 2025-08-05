@@ -76,13 +76,15 @@ const NotificationTable = () => {
   };
 
   const [page, setPage] = useState<number>(0);
-  const pageSize = 10;
+  const [pageSize, setPageSize] = useState<number>(10);
+
+  // const pageSize = 10;
 
   const { data, isLoading, refetch, isPending } = useNotifcation(
     page,
     pageSize,
     appliedFilters,
-    currentSort 
+    currentSort
   );
 
   useEffect(() => {
@@ -121,7 +123,7 @@ const NotificationTable = () => {
 
   const handleSortChange = (field: string, direction: "Asc" | "Desc") => {
     setCurrentSort({ field, direction });
-    setPage(0); 
+    setPage(0);
   };
 
   const notificationColumns = notificationColumnsConfig(
@@ -225,6 +227,10 @@ const NotificationTable = () => {
     refetch(); // ✅ manual refetch on page change
   };
 
+  const handlePerPageChange = (newPage: any) => {
+    setPageSize(newPage);
+  };
+
   const onFilterSubmit = () => {
     dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
     setPage(0); // reset page
@@ -286,6 +292,9 @@ const NotificationTable = () => {
           removeFilterByKey={removeTempFilterByKey}
           currentSort={currentSort}
           onSortChange={handleSortChange}
+          totalCount={data?.data.totalCount}
+          setPageSize={handlePerPageChange}
+          pageSize={pageSize}
         />
         {contextMenu && (
           <div

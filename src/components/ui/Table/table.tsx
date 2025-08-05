@@ -49,6 +49,7 @@ const Table = <T,>({
   noDataPlaceHolder = "",
   currentSort,
   onSortChange,
+  totalCount,
 }: ITablePropsWithSorting<T>) => {
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const totalPages = totalPagesProp ?? 10;
@@ -107,9 +108,7 @@ const Table = <T,>({
               alt={"NoDataAvailable"}
               className="not-exists-table__image"
             />
-            <p className="not-exists">
-              Görüntülenecek herhangi bir veri bulunmamaktadır.
-            </p>{" "}
+            <p className="not-exists">Henüz gösterilecek bir veri yok. </p>{" "}
           </>
         )}
       </div>
@@ -129,6 +128,11 @@ const Table = <T,>({
       tableContainerRef.current?.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
+
+  const handlePerPageChange = (newPageSize: number) => {
+    setPageSize?.(newPageSize);
+  };
+
   const ROW_HEIGHT = 40;
   const LOADING_ROWS = 8;
   return (
@@ -226,14 +230,15 @@ const Table = <T,>({
           </tbody>
         </table>
       </div>
-      {hasPagination ? (
+      {hasPagination && !isLoading && data?.length !== 0 ? (
         <Pagination
           currentPage={actualCurrentPage}
           totalPages={totalPages}
           onPageChange={handlePageChange}
           hasCount={true}
-          setPageSize={setPageSize}
+          setPageSize={handlePerPageChange}
           pageSize={pageSize}
+          totalCount={totalCount}
         />
       ) : null}
     </div>

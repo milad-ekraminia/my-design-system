@@ -16,6 +16,7 @@ interface DrawerProps {
   };
 }
 export const DrawerForms = ({ drawerValues }: DrawerProps) => {
+  console.log("🚀 ~ DrawerForms ~ drawerValues:", drawerValues)
   const [activeTab, setActiveTab] = useState("Address");
   const [cbsValue, setCbsValue] = useState("");
 

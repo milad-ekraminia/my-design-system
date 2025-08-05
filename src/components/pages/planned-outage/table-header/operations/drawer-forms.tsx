@@ -1,36 +1,28 @@
 import { AddPlusSvg } from "@/assets/icons/add-plus-svg";
 import { CircledWarningSvg } from "@/assets/icons/circled-warning-svg";
-import { TableAlertSvg } from "@/assets/icons/table-alert-svg";
 import { Button } from "@/components/ui/button/button";
 import Drawer from "@/components/ui/drawer/drawer";
-import DateInput from "@/components/ui/input/date-input/date-input";
-import { Input } from "@/components/ui/input/Input";
-import SelectInput from "@/components/ui/input/select-input/select-input";
-import { TextArea } from "@/components/ui/input/textarea/textarea";
 import Tabs from "@/components/ui/tabs/tabs";
-import { PlannedReasonTypes } from "@/definitions/enum";
-import { enumToOptions } from "@/helpers/enum-converter";
 import {
   useCreatePlannedOutage,
   useStationIdFromCbsId,
 } from "@/hooks/notifications";
-import {
-  useCityAddressData,
-  useDistrictsAddressData,
-  useFullAddresses,
-  useNeighborhoodsAddresses,
-  useOmpAddresses,
-} from "@/hooks/notifications/use-get-address";
+import { useCityAddressData } from "@/hooks/notifications/use-get-address";
 import { useDetailLocation } from "@/hooks/outage/use-detail-location";
 import { useToast } from "@/providers/toast-provider";
-import { plannedOutageSchema } from "@/validations/notifications/drawer-forms";
+import {
+  ompSchema,
+  stageSchema,
+} from "@/validations/notifications/drawer-forms";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
-import { Controller, useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
+import { useEffect, useMemo, useState } from "react";
+import { useFieldArray, useForm } from "react-hook-form";
+import { PlannedOutageOmp } from "./planned-outage-omp";
+import { PlannedOutageAddress } from "./planned-outage-address";
+import { PlannedOutageFormTableModal } from "./planned-outage-table-modal";
 import * as yup from "yup";
-
+import { CloseSvg } from "@/assets/icons/close-svg";
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -41,17 +33,6 @@ interface DrawerProps {
   data: any;
   selectedRows: any;
 }
-type DrawerFormValues = {
-  city: string;
-  district: string;
-  neighborhood: string;
-  stationId: string | number;
-  cbsId: string;
-  startDateTime: string;
-  endDateTime: string;
-  reason: string;
-  description: string;
-};
 export const DrawerForms = ({
   isOpen,
   onClose,
@@ -59,98 +40,93 @@ export const DrawerForms = ({
   data,
   selectedRows,
 }: DrawerProps) => {
-  const [activeStage, setActiveStage] = useState(0);
-  const [stageFormData, setStageFormData] = useState<
-    Record<
-      number,
-      {
-        city: string;
-        district: string;
-        neighborhood: string;
-        stationId: string;
-        ompId: string;
-        cbsId: string;
-        reason: string;
-        startDate: string;
-        endDate: string;
-        description: string;
-      }
-    >
-  >({});
   const [activeTab, setActiveTab] = useState("Address");
   const [autoFill, setAutoFill] = useState(false);
-  const [stages, setStages] = useState([{ id: 0, title: "1. Kademe" }]);
-
+  const [activeStageIndex, setActiveStageIndex] = useState(0);
+  const [showTableModal, setShowTableModal] = useState(false);
   const stageHandler = () => {
-    setStages((prev) => {
-      const nextId = prev.length;
-      return [...prev, { id: nextId, title: `${nextId + 1}. Kademe` }];
+    append({
+      city: "",
+      district: "",
+      neighborhood: "",
+      stationId: "",
+      cbsId: "",
+      startDateTime: "",
+      endDateTime: "",
+      reason: "",
+      description: "",
     });
   };
-  const handleStageInputChange = (
-    stageId: number,
-    field: string,
-    value: string
-  ) => {
-    setStageFormData((prev) => ({
-      ...prev,
-      [stageId]: {
-        ...prev[stageId],
-        [field]: value,
-      },
-    }));
-  };
-  type DrawerFormValues = yup.InferType<typeof plannedOutageSchema>;
 
-  const defaultValues: DrawerFormValues = {
-    city: "",
-    district: "",
-    neighborhood: "",
-    stationId: "",
-    cbsId: "",
-    startDateTime: "",
-    endDateTime: "",
-    reason: "",
-    description: "",
+  type AddressStage = {
+    city?: string;
+    district?: string;
+    neighborhood?: string;
+    stationId?: string | number;
+    cbsId: string;
+    reason: string;
+    description: string;
+    startDateTime: string;
+    endDateTime: string;
+    cityName?: string;
+    districtName?: string;
+    neighborhoodName?: string;
   };
+
+  type OmpFields = {
+    cbsId: string;
+    reason: string;
+    description: string;
+    startDateTime: string;
+    endDateTime: string;
+  };
+
+  type DrawerFormValues = { stages: AddressStage[] } | OmpFields;
+  const schema = useMemo(() => {
+    if (activeTab === "OMP") {
+      return ompSchema as yup.AnyObjectSchema;
+    } else {
+      return yup.object({
+        stages: yup
+          .array()
+          .of(stageSchema)
+          .min(1, "En az bir aşama eklenmelidir")
+          .required("Aşamalar zorunludur"),
+      }) as yup.AnyObjectSchema;
+    }
+  }, [activeTab]);
   const {
     control,
     handleSubmit,
     watch,
-    reset,
     setValue,
+    reset,
     formState: { errors },
   } = useForm<DrawerFormValues>({
-    resolver: yupResolver(plannedOutageSchema),
-    defaultValues,
+    resolver: yupResolver(schema),
+    defaultValues: {
+      stages: [
+        {
+          city: "",
+          district: "",
+          neighborhood: "",
+          stationId: "",
+          cbsId: "",
+          reason: "",
+          description: "",
+          startDateTime: "",
+          endDateTime: "",
+        },
+      ],
+    },
   });
-  console.log("🚀 ~ errors:", errors)
-  const city = watch("city");
-  const district = watch("district");
-  const neighborhood = watch("neighborhood");
-  const chosenStationId = watch("stationId");
-  const cbsId = watch("cbsId");
+
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "stages",
+  });
 
   const { data: cities, isLoading: isCitiesLoading } = useCityAddressData();
-  const { data: districts, isLoading: isDistrictsLoading } =
-    useDistrictsAddressData({ cityId: city });
-  const { data: neighbourhoods, isLoading: isneighbourhoodsLoading } =
-    useNeighborhoodsAddresses({
-      cityId: city,
-      districtID: district,
-    });
-  const { data: fullAddressData, isLoading: isFullAddressLoading } =
-    useFullAddresses({
-      cityId: city,
-      districtID: district,
-      neighbourhood: neighborhood,
-    });
-  const { data: ompData, isLoading: isOmpDataLoading } = useOmpAddresses({
-    cityId: city,
-    districtID: district,
-    neighbourhood: neighborhood,
-    stationId: chosenStationId,
-  });
 
   const cbsIds = selectedRows?.map((selectedRow: any) => {
     const notifItem = data?.find((item: any) => {
@@ -167,9 +143,9 @@ export const DrawerForms = ({
     if (cbsIds?.length == selectedRows?.length) {
       if (getAddressFromIds?.data && autoFilledData?.data) {
         const data = autoFilledData?.data?.responseList?.[0];
-        setValue("city", data?.cityCode);
-        setValue("district", data?.districtCode);
-        setValue("neighborhood", data?.neighbourhoodCode);
+        setValue("stages.0.city", data?.cityCode);
+        setValue("stages.0.district", data?.districtCode);
+        setValue("stages.0.neighborhood", data?.neighbourhoodCode);
         setAutoFill(true);
       }
     }
@@ -182,474 +158,200 @@ export const DrawerForms = ({
   const createPlannedOutage = useCreatePlannedOutage();
   const queryClient = useQueryClient();
 
-  useEffect(() => {
-    const emptyForm = {
-      city: "",
-      district: "",
-      neighborhood: "",
-      complaint: "",
-      importance: "",
-      description: "",
-      cbsId: "",
-      stationId: "",
-    };
-    reset(emptyForm);
-  }, [activeTab]);
-  useEffect(() => {
-    const emptyForm = {
-      district: "",
-      neighborhood: "",
-      complaint: "",
-      importance: "",
-      description: "",
-      cbsId: "",
-      stationId: "",
-    };
-    reset((prev) => ({ ...prev, ...emptyForm }));
-  }, [city]);
-
   const keysToInvalidate = [
     ["awaitingPlannedoutages"],
     ["GetPlannedStatusCountOne"],
     ["GetPlannedStatusCountTwo"],
     ["GetPlannedStatusCountThree"],
   ];
-  const onSubmit = (values: DrawerFormValues) => {
-    const dataParams = {
-      cbsId: values.cbsId,
-      reasonType: values.reason,
-      description: values.description,
-      startDateTime: values?.startDateTime,
-      endDateTime: values?.endDateTime,
-    };
-    createPlannedOutage.mutate(
-      { dataParams },
-      {
-        onSuccess: (response) => {
-          const { responseStatusCode, responseMessage } = response || {};
+  const onSubmit = (values: any) => {
+    if (fields?.length == 1) {
+      const dataParams: any = {
+        cbsId: values[0].cbsId,
+        reasonType: values[0].reason,
+        description: values[0].description,
+        startDateTime: values[0]?.startDateTime,
+        endDateTime: values[0]?.endDateTime,
+      };
+      createPlannedOutage.mutate(
+        { dataParams },
+        {
+          onSuccess: (response) => {
+            const { responseStatusCode, responseMessage } = response || {};
 
-          // DURUM 1
-          if (responseStatusCode === 600) {
-            showToast(
-              responseMessage ||
-                `Seçtiğiniz şebeke unsurunda  numaralı kesinti devam etmektedir. Aynı şebeke unsuruna birden fazla plansız kesinti oluşturulamaz!`,
-              "error"
+            // DURUM 1
+            if (responseStatusCode === 600) {
+              showToast(
+                responseMessage ||
+                  `Seçtiğiniz şebeke unsurunda  numaralı kesinti devam etmektedir. Aynı şebeke unsuruna birden fazla plansız kesinti oluşturulamaz!`,
+                "error"
+              );
+              return;
+            }
+
+            // DURUM 2
+            if (responseStatusCode === 601) {
+              showToast(
+                responseMessage ||
+                  `Seçtiğiniz şebeke unsurunun üst hiyerarşisinde  numaralı kesinti devam etmektedir. Mevcutta kesinti bulunan bir şebeke unsurunda tekrar plansız bir kesinti oluşturulamaz!`,
+                "error"
+              );
+              return;
+            }
+
+            // DURUM 3
+            if (responseStatusCode === 602) {
+              showToast(
+                responseMessage ||
+                  `Seçtiğiniz şebeke unsurunun alt hiyerarşisinde  numaralı kesinti devam etmektedir. Devam edilmesi durumunda belirtilen kesintiler yeni oluşturulacak kesinti ile birleştirilecektir!`,
+                "error" // or "error", depending on your UI style
+              );
+              return;
+            }
+
+            // Default success
+            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+
+            keysToInvalidate.forEach((key) =>
+              queryClient.invalidateQueries({ queryKey: key })
             );
-            return;
-          }
+          },
+          onError: () => {
+            showToast("İşlem Başarısız", "error");
+          },
+        }
+      );
 
-          // DURUM 2
-          if (responseStatusCode === 601) {
-            showToast(
-              responseMessage ||
-                `Seçtiğiniz şebeke unsurunun üst hiyerarşisinde  numaralı kesinti devam etmektedir. Mevcutta kesinti bulunan bir şebeke unsurunda tekrar plansız bir kesinti oluşturulamaz!`,
-              "error"
-            );
-            return;
-          }
-
-          // DURUM 3
-          if (responseStatusCode === 602) {
-            showToast(
-              responseMessage ||
-                `Seçtiğiniz şebeke unsurunun alt hiyerarşisinde  numaralı kesinti devam etmektedir. Devam edilmesi durumunda belirtilen kesintiler yeni oluşturulacak kesinti ile birleştirilecektir!`,
-              "error" // or "error", depending on your UI style
-            );
-            return;
-          }
-
-          // Default success
-          showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-
-          keysToInvalidate.forEach((key) =>
-            queryClient.invalidateQueries({ queryKey: key })
-          );
-        },
-        onError: () => {
-          showToast("İşlem Başarısız", "error");
-        },
-      }
-    );
-
-    reset({
-      city: "",
-      district: "",
-      neighborhood: "",
-      stationId: "",
-      reason: "",
-      cbsId: "",
-      startDateTime: "",
-      endDateTime: "",
-      description: "",
-    });
-    onClose();
+      reset();
+      setActiveStageIndex(0);
+      onClose();
+    } else {
+      setShowTableModal(true);
+    }
   };
-  const { t } = useTranslation();
 
+  const handleRemoveStage = (index: number) => {
+    remove(index);
+
+    setTimeout(() => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      setActiveStageIndex((prev) => {
+        const newLength = fields.length - 1; // because fields is not updated immediately
+        if (newLength <= 0) return 0;
+        if (index >= newLength) return newLength - 1; // if last removed, go to previous
+        return index;
+      });
+    });
+  };
   return (
-    <Drawer
-      isOpen={isOpen}
-      onClose={onClose}
-      onSubmit={handleSubmit(onSubmit)}
-      title={drawerValues?.title}
-    >
-      <div className="outage-drawer-forms-cotainer">
-        <Tabs tabs={tabs} activeTab={activeTab} onTabClick={setActiveTab} />
-        <div className="outage-drawer-forms-cotainer__content">
-          <div className="stage-box">
-            <div className="stage-box__header">
-              <span className="">
-                {stages?.length > 1 ? "Planlı Kademeli Kesinti Oluştur" : null}
-              </span>
-              <Button
-                variant="secondary"
-                leftIcon={<AddPlusSvg stroke="#344054" />}
-                onClick={stageHandler}
-              >
-                Kademe Ekle
-              </Button>
-            </div>
-            {stages?.length > 1 ? (
-              <div className="stage-box__body">
-                {stages?.map((item) => (
-                  <Button
-                    key={item?.id}
-                    onClick={() => setActiveStage(item.id)}
-                    variant={item.id === activeStage ? "primary" : "secondary"}
-                  >
-                    {item?.title}
-                  </Button>
-                ))}
-              </div>
-            ) : null}
+    <>
+      <Drawer
+        isOpen={isOpen}
+        onClose={onClose}
+        onSubmit={handleSubmit(onSubmit)}
+        title={drawerValues?.title}
+        submitBtnText={
+          fields?.length > 1 && activeTab == "Address"
+            ? "Tüm Kademeleri Görüntüle"
+            : "Kaydet"
+        }
+      >
+        <div className="outage-drawer-forms-cotainer">
+          <Tabs tabs={tabs} activeTab={activeTab} onTabClick={setActiveTab} />
+          <div className="outage-drawer-forms-cotainer__content">
+            {activeTab === "Address" ? (
+              <>
+                <div className="stage-box">
+                  <div className="stage-box__header">
+                    <span className="">
+                      {fields?.length > 1
+                        ? "Planlı Kademeli Kesinti Oluştur"
+                        : null}
+                    </span>
+                    <Button
+                      variant="secondary"
+                      leftIcon={<AddPlusSvg stroke="#344054" />}
+                      onClick={stageHandler}
+                    >
+                      Kademe Ekle
+                    </Button>
+                  </div>
+                  {fields?.length > 1 ? (
+                    <div className="stage-box__body">
+                      {fields?.map((item, index) => (
+                        <Button
+                          key={item?.id}
+                          onClick={() => setActiveStageIndex(index)}
+                          variant={"secondary"}
+                          className={index === activeStageIndex ? "active" : ""}
+                          rightIcon={
+                            <span
+                              onClick={() => {
+                                handleRemoveStage(index);
+                              }}
+                            >
+                              <CloseSvg
+                              width="16"
+                              height="16"
+                                stroke={
+                                  activeStageIndex ? "#53B1FD" : "#98A2B3"
+                                }
+                              />
+                            </span>
+                          }
+                        >
+                          {`${index + 1}. Kademe`}
+                        </Button>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+                <div className="warning-box">
+                  <div className="warning-box__icon">
+                    <CircledWarningSvg />
+                  </div>
+                  <p className="warning-box__text">
+                    Planlı Kesinti planlanan başlangıç zamanından en az 48 saat
+                    önce oluşturulmalıdır.
+                  </p>
+                </div>
+                {fields[activeStageIndex] && (
+                  <div key={fields[activeStageIndex].id}>
+                    <PlannedOutageAddress
+                      errors={
+                        "stages" in errors
+                          ? errors.stages?.[activeStageIndex]
+                          : undefined
+                      }
+                      control={control}
+                      cities={cities}
+                      chosenStationId={watch(
+                        `stages.${activeStageIndex}.stationId`
+                      )}
+                      autoFill={autoFill}
+                      isCitiesLoading={isCitiesLoading}
+                      index={activeStageIndex}
+                      watch={watch}
+                      setValue={setValue}
+                    />
+                  </div>
+                )}
+              </>
+            ) : (
+              <PlannedOutageOmp control={control} errors={errors} />
+            )}
           </div>
-          <div className="warning-box">
-            <div className="warning-box__icon">
-              <CircledWarningSvg />
-            </div>
-            <p className="warning-box__text">
-              Planlı Kesinti planlanan başlangıç zamanından en az 48 saat önce
-              oluşturulmalıdır.
-            </p>
-          </div>
-
-          {activeTab == "Address" ? (
-            <div className="outage-drawer-forms-cotainer__content-adress">
-              <Controller
-                name="city"
-                control={control}
-                render={({ field }) => (
-                  <SelectInput
-                    {...field}
-                    label="İl"
-                    placeholder="İl seçiniz"
-                    options={
-                      cities?.map((item: any) => ({
-                        displayName: item?.cityName,
-                        value: item?.cityCode,
-                        id: item?.cityCode,
-                      })) ?? []
-                    }
-                    selected={field.value}
-                    setValue={field.onChange}
-                    error={errors.city?.message}
-                    disabled={autoFill}
-                    isLoading={isCitiesLoading}
-                  />
-                )}
-              />
-              {/* District */}
-              <Controller
-                name="district"
-                control={control}
-                render={({ field }) => (
-                  <SelectInput
-                    {...field}
-                    label="İlçe"
-                    placeholder="İlçe seçiniz"
-                    options={
-                      districts?.map((item: any) => ({
-                        displayName: item?.districtName,
-                        value: item?.districtCode,
-                        id: item?.districtCode,
-                      })) ?? []
-                    }
-                    selected={field.value}
-                    setValue={field.onChange}
-                    error={errors.district?.message}
-                    disabled={!city || autoFill}
-                    isLoading={isDistrictsLoading}
-                  />
-                )}
-              />
-              {/* Neighborhood */}
-              <Controller
-                name="neighborhood"
-                control={control}
-                render={({ field }) => (
-                  <SelectInput
-                    {...field}
-                    label="Mahalle"
-                    placeholder="Mahalle seçiniz"
-                    options={
-                      neighbourhoods?.map((item: any) => ({
-                        displayName: item?.neighbourhoodName,
-                        value: item?.neighbourhoodCode,
-                        id: item?.neighbourhoodCode,
-                      })) ?? []
-                    }
-                    selected={field.value}
-                    setValue={field.onChange}
-                    error={errors.neighborhood?.message}
-                    disabled={!city || !district || autoFill}
-                    isLoading={isneighbourhoodsLoading}
-                  />
-                )}
-              />
-              <Controller
-                name="stationId"
-                control={control}
-                render={({ field }) => (
-                  <SelectInput
-                    {...field}
-                    label="İstasyon"
-                    placeholder="İstasyon giriniz"
-                    options={
-                      fullAddressData?.map((item: any) => ({
-                        displayName: item?.stationName,
-                        value: item?.stationId,
-                        id: item?.stationId,
-                      })) ?? []
-                    }
-                    selected={field.value}
-                    setValue={field.onChange}
-                    error={errors.stationId?.message}
-                    disabled={!city || !district || !neighborhood}
-                    isLoading={isFullAddressLoading}
-                  />
-                )}
-              />
-              <Controller
-                name="cbsId"
-                control={control}
-                render={({ field }) => (
-                  <SelectInput
-                    {...field}
-                    placeholder="Hücre seçiniz"
-                    label="Kesinti Noktaları"
-                    options={
-                      ompData?.map((item: any) => ({
-                        displayName: item?.ompName,
-                        value: item?.cbsid,
-                        id: item?.cbsid,
-                      })) ?? []
-                    }
-                    selected={field.value}
-                    setValue={(val: any) => field.onChange(val)}
-                    disabled={ompData?.length < 1 || !chosenStationId}
-                    error={errors.cbsId?.message}
-                    isLoading={isOmpDataLoading}
-                  />
-                )}
-              />
-              <Controller
-                name="cbsId"
-                control={control}
-                render={({ field }) => (
-                  <Input
-                    {...field}
-                    readOnly
-                    label="CBS ID"
-                    placeholder="CBS ID giriniz"
-                    value={field.value}
-                    error={errors.cbsId?.message}
-                  />
-                )}
-              />
-              <div className="outage-drawer-forms-cotainer__content-adress-dates">
-                <Controller
-                  name="startDateTime"
-                  control={control}
-                  render={({ field }) => (
-                    <DateInput
-                      {...field}
-                      dateFormat="YYYY/MM/DD HH:mm"
-                      hasTime={true}
-                      label="Planlanan Başlangıç Zamanı"
-                      value={field.value}
-                      onChange={(dateStr: string) => field.onChange(dateStr)}
-                    />
-                  )}
-                />
-                <Controller
-                  name="endDateTime"
-                  control={control}
-                  render={({ field }) => (
-                    <DateInput
-                      {...field}
-                      dateFormat="YYYY/MM/DD HH:mm"
-                      hasTime={true}
-                      label="Planlanan Bitiş Zamanı"
-                      value={field.value}
-                      onChange={(dateStr: string) => field.onChange(dateStr)}
-                    />
-                  )}
-                />
-                {/* <DateInput
-                  dateFormat="YYYY/MM/DD HH:mm"
-                  hasTime={true}
-                  label="Planlanan Başlangıç Zamanı"
-                  value={stageFormData[activeStage]?.startDate ?? ""}
-                  onChange={(dateStr: string) =>
-                    handleStageInputChange(activeStage, "startDate", dateStr)
-                  }
-                />
-                <DateInput
-                  dateFormat="YYYY/MM/DD HH:mm"
-                  hasTime={true}
-                  label="Planlanan Bitiş Zamanı"
-                  value={stageFormData[activeStage]?.endDate ?? ""}
-                  onChange={(dateStr: string) =>
-                    handleStageInputChange(activeStage, "endDate", dateStr)
-                  }
-                /> */}
-              </div>
-              <Controller
-                name="reason"
-                control={control}
-                render={({ field }) => (
-                  <SelectInput
-                    {...field}
-                    placeholder="Kesinti nedenini seçiniz"
-                    label="Planlı Kesinti Nedeni"
-                    selected={field.value}
-                    setValue={(val: any) => field.onChange(val)}
-                    error={errors.reason?.message}
-                    options={enumToOptions(PlannedReasonTypes).map((o) => ({
-                      ...o,
-                      displayName: t(`Enum.${o.displayName}`),
-                    }))}
-                  />
-                )}
-              />
-
-              <Controller
-                name="description"
-                control={control}
-                render={({ field }) => (
-                  <TextArea
-                    {...field}
-                    label="Açıklama"
-                    placeholder="Metin giriniz"
-                    value={field.value}
-                    textAreaHandler={field.onChange}
-                    error={errors.description?.message}
-                  />
-                )}
-              />
-              <div className="info">
-                <div className="info__icon">
-                  <TableAlertSvg />
-                </div>
-                <div className="info__text">
-                  <span>Şebekenin Son Versiyonuna Göre;</span>
-                  <span>-‍Etkilenen Abone Sayısı: 490</span>
-                  <span>-Etkilenen Kofre Sayısı:120</span>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="outage-drawer-forms-cotainer__content-omp">
-              <Controller
-                name="cbsId"
-                control={control}
-                render={({ field }) => (
-                  <Input
-                    {...field}
-                    label="CBS ID"
-                    placeholder="CBS ID giriniz"
-                    value={field.value}
-                    error={errors.cbsId?.message}
-                  />
-                )}
-              />
-         
-              <div className="outage-drawer-forms-cotainer__content-adress-dates">
-                <Controller
-                  name="startDateTime"
-                  control={control}
-                  render={({ field }) => (
-                    <DateInput
-                      {...field}
-                      dateFormat="YYYY/MM/DD HH:mm"
-                      hasTime={true}
-                      label="Planlanan Başlangıç Zamanı"
-                      value={field.value}
-                      onChange={(dateStr: string) => field.onChange(dateStr)}
-                    />
-                  )}
-                />
-                <Controller
-                  name="endDateTime"
-                  control={control}
-                  render={({ field }) => (
-                    <DateInput
-                      {...field}
-                      dateFormat="YYYY/MM/DD HH:mm"
-                      hasTime={true}
-                      label="Planlanan Bitiş Zamanı"
-                      value={field.value}
-                      onChange={(dateStr: string) => field.onChange(dateStr)}
-                    />
-                  )}
-                />
-              </div>
-              <Controller
-                name="reason"
-                control={control}
-                render={({ field }) => (
-                  <SelectInput
-                    {...field}
-                    placeholder="Kesinti nedenini seçiniz"
-                    label="Planlı Kesinti Nedeni"
-                    selected={field.value}
-                    setValue={(val: any) => field.onChange(val)}
-                    error={errors.reason?.message}
-                    options={enumToOptions(PlannedReasonTypes).map((o) => ({
-                      ...o,
-                      displayName: t(`Enum.${o.displayName}`),
-                    }))}
-                  />
-                )}
-              />
-              <Controller
-                name="description"
-                control={control}
-                render={({ field }) => (
-                  <TextArea
-                    {...field}
-                    label="Açıklama"
-                    placeholder="Metin giriniz"
-                    value={field.value}
-                    textAreaHandler={field.onChange}
-                    error={errors.description?.message}
-                  />
-                )}
-              />{" "}
-              <div className="info">
-                <div className="info__icon">
-                  <TableAlertSvg />
-                </div>
-                <div className="info__text">
-                  <span>Şebekenin Son Versiyonuna Göre;</span>
-                  <span>-‍Etkilenen Abone Sayısı: 490</span>
-                  <span>-Etkilenen Kofre Sayısı:120</span>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
-      </div>
-    </Drawer>
+      </Drawer>
+
+      <PlannedOutageFormTableModal
+        show={showTableModal}
+        setShow={() => {
+          setShowTableModal(false);
+        }}
+        stages={watch("stages")}
+        remove={handleRemoveStage}
+      />
+    </>
   );
 };

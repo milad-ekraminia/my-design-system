@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { getDynamicPathClass, transformTreeData } from "@/helpers/tree-utils";
 import { fetchTreeNodes } from "@/services/tree/treeNodes";
 import { Loader } from "@/components/ui/loader/loader";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { renderOutageNode } from "./tree-node";
+import { openDrawer } from "@/store/app/drawer-slice";
 
 interface OutageTreeChartProps {
   rotate?: boolean;
@@ -21,6 +22,8 @@ const OutageTreeChart = ({
   treeData,
   showUnWatched,
 }: OutageTreeChartProps) => {
+  const dispatch = useDispatch();
+
   const [data, setData] = useState<any>([]);
   const [renderKey, setRenderKey] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -44,7 +47,6 @@ const OutageTreeChart = ({
     );
   };
 
-
   useEffect(() => {
     if (treeData) {
       const transformed = transformTreeData(treeData);
@@ -55,7 +57,7 @@ const OutageTreeChart = ({
     }
   }, [treeData]);
   const getParentNode = async () => {
-    const parentId = data[0].parentId;
+    const parentId = data[0]?.parentId;
     if (!parentId) return;
 
     setIsParentLoading(true);
@@ -74,7 +76,9 @@ const OutageTreeChart = ({
     }
   };
   useEffect(() => {
-    getParentNode();
+
+      getParentNode();
+  
   }, [goUp]);
 
   useEffect(() => {
@@ -107,7 +111,17 @@ const OutageTreeChart = ({
       .filter(Boolean); // Removes nulls
   };
 
- 
+  const showDetailHandler = (data: any) => {
+    dispatch(
+      openDrawer({
+        title: "TBC524",
+        type: "outageTreeDetail",
+        id: data?.id,
+        rowData: data,
+        clickedNode: true,
+      })
+    );
+  };
   return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (
@@ -127,6 +141,7 @@ const OutageTreeChart = ({
                 foreignObjectProps,
                 orientation,
                 highlightedNodes,
+                showDetailHandler,
               })
             }
             orientation={orientation}

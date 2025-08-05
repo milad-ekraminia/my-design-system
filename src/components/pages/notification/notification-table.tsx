@@ -243,7 +243,7 @@ const NotificationTable = () => {
           columns={effectiveColumns}
           isLoading={isLoading || isPending}
           renderLoading={() => <Loader />}
-          maxHeight="400px"
+          maxHeight="600px"
           headerChildren={
             <NotificationTableHeader
               selectedRows={selectedRows}

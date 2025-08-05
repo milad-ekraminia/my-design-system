@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button/button";
 import { dateFormater } from "@/helpers/format-data";
 import { getClassNames } from "@/helpers/get-class-names";
+import { openDrawer } from "@/store/app/drawer-slice";
 import {
   replaceAllTabsWith,
   setActiveTab,
@@ -10,7 +11,6 @@ import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 export const ListItem = ({ data }: { data: any }) => {
-  console.log("🚀 ~ ListItem ~ data:", data);
   const [showContextMenu, setShowContextMenu] = useState(false);
   const [contextMenuPosition, setContextMenuPosition] = useState({
     x: 0,
@@ -21,7 +21,7 @@ export const ListItem = ({ data }: { data: any }) => {
 
   const dispatch = useDispatch();
   const tabs = useSelector((state: any) => state.outageTabs);
- 
+
   const handleLeftClick = () => {
     dispatch(
       replaceAllTabsWith({
@@ -72,6 +72,17 @@ export const ListItem = ({ data }: { data: any }) => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [showContextMenu]);
+  const showDetailHandler = () => {
+    dispatch(
+      openDrawer({
+        title: "TBC524",
+        type: "outageTreeDetail",
+        id: data?.id,
+        rowData: data,
+        clickedNode:false
+      })
+    );
+  };
   return (
     <>
       <div
@@ -107,7 +118,7 @@ export const ListItem = ({ data }: { data: any }) => {
           </div>
         </div>
         <div className="actions">
-          <Button variant="primary" onClick={() => {}}>
+          <Button variant="primary" onClick={showDetailHandler}>
             Detayı Göster
           </Button>
           <Button

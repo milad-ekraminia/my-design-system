@@ -1,9 +1,6 @@
 import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { getClassNames } from "@/helpers/get-class-names";
-import {
-
-  stationTypeColors,
-} from "@/helpers/tree-utils";
+import { stationTypeColors } from "@/helpers/tree-utils";
 import { Orientation } from "react-d3-tree";
 
 export const renderOutageNode = ({
@@ -12,12 +9,14 @@ export const renderOutageNode = ({
   foreignObjectProps,
   orientation,
   highlightedNodes,
+  showDetailHandler,
 }: {
   nodeDatum: any;
   toggleNode: () => void;
   foreignObjectProps: any;
   orientation: Orientation;
   highlightedNodes: any;
+  showDetailHandler: any;
 }) => {
   const highlightType = (name: string): string | null => {
     if (highlightedNodes.treeSearch.includes(name)) return "tree-search";
@@ -41,6 +40,9 @@ export const renderOutageNode = ({
             [nodeDatum?.feedingTypeString == "AG", "ag"],
             [!!highlightClass, highlightClass ?? ""],
           ])}
+          onClick={() => {
+            showDetailHandler(nodeDatum);
+          }}
         >
           <div className="node-item">
             <span

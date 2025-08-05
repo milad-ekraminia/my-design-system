@@ -133,7 +133,7 @@ const Table = <T,>({
   return (
     <div
       className={getClassNames("table-wrapper", [
-        [!headerChildren, "borderless"],
+        [!!headerChildren, "borderless"],
       ])}
     >
       {headerChildren}

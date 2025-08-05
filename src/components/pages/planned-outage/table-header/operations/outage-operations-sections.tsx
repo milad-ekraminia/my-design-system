@@ -73,7 +73,6 @@ const OutageOperationSections = ({
     description: "",
   });
   const [chosenRows, setChosenRows] = useState<number[]>([]);
-  console.log("🚀 ~ selectedRows:", drawerValues?.formType);
 
   return (
     <>
@@ -137,9 +136,7 @@ const OutageOperationSections = ({
           isOpen={isModalOpen}
           onClose={handleCloseModal}
           title={modalValues.title}
-          handleConfirm={handleConfirm}
           onCancel={handleCancel}
-          formValues={formValues}
         />
       ) : null}
       {drawerValues?.formType == "plansiz" ? (
@@ -171,6 +168,7 @@ const OutageOperationSections = ({
       ) : null}
       {drawerValues?.formType !== "plansız" &&
       drawerValues?.formType != "planlı" &&
+      drawerValues?.type != "data" &&
       drawerValues?.type !== "energy" ? (
         <Drawer
           isOpen={isDrawerOpen}
@@ -184,11 +182,9 @@ const OutageOperationSections = ({
             drawerValues?.type == "redirect-outage" ? "Vazgeç " : undefined
           }
         >
-          {drawerValues?.type == "redirect-outage" ? <RedirectOutage /> : null}
-          {drawerValues?.type != "data" &&
-          drawerValues?.type != "energy" &&
-          drawerValues?.type != "planlı" &&
-          drawerValues?.type != "redirect-outage" ? (
+          {drawerValues?.type == "redirect-outage" ? (
+            <RedirectOutage />
+          ) : (
             <DrawerForms
               drawerValues={drawerValues}
               onClose={() => {
@@ -198,7 +194,7 @@ const OutageOperationSections = ({
               data={outageData}
               selectedRows={selectedRows}
             />
-          ) : null}
+          )}
         </Drawer>
       ) : null}
       {drawerValues?.formType == "planlı" ? (

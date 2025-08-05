@@ -1,4 +1,4 @@
-import {  getFormDataPost } from "@/lib/api-method/api-method-functions";
+import { getFormDataPost } from "@/lib/api-method/api-method-functions";
 import { TableFilter } from "@/types/table-filter";
 
 export async function fetchNotificationGrid({
@@ -11,11 +11,11 @@ export async function fetchNotificationGrid({
   appliedFilters: TableFilter[];
 }) {
   const normalizedFilters = appliedFilters.map((filter) => {
-    let normalizedValue = filter.value;
+    let normalizedValue = filter?.value;
 
     // If value is an array (e.g. multi-select), join with comma
-    if (Array.isArray(filter.value)) {
-      normalizedValue = filter.value.join(",");
+    if (Array.isArray(filter?.value)) {
+      normalizedValue = filter?.value.join(",");
     }
 
     // If it's a date range object, convert to "start,end"
@@ -28,8 +28,13 @@ export async function fetchNotificationGrid({
       const start = filter.value.start || "";
       const end = filter.value.end || "";
       normalizedValue = `${start},${end}`;
+    } else if (
+      filter.filterType == "isNull" ||
+      filter.filterType == "isNotNull"
+    ) {
+      console.log("🚀 ~ fetchNotificationGrid ~ filter.filterType:", filter.filterType)
+      normalizedValue = ``;
     }
-
     return {
       ...filter,
       value: normalizedValue,

@@ -91,7 +91,7 @@ const TableHeaderMemo = ({
                     }}
                   >
                     {hasCheckbox && index === 0 ? (
-                      <td>
+                      <div>
                         <Checkbox
                           onChange={() => {
                             if (hasCheckbox && selectRowsHandler) {
@@ -101,9 +101,9 @@ const TableHeaderMemo = ({
                           checked={checked === "active" || checked === "semi"}
                           status={checked}
                         />
-                      </td>
+                      </div>
                     ) : null}
-                    {hasRadioBtn ? <td></td> : null}
+                    {hasRadioBtn ? <div></div> : null}
                     {flexRender(
                       header.column.columnDef.header,
                       header.getContext()

@@ -9,7 +9,8 @@ export const handleResponse = (response: any): any => {
   } else {
     if (response?.status === 401) {
       // Redirect to login
-      window.location.href = "/login";
+      // window.location.href = "/login";
+      console.log("error");
     } else {
       throw response;
       // return response;

@@ -1,22 +1,25 @@
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import { tabThreeColumn as tabThreeColumnConfig } from "@/helpers/data/outage";
-import { useOutageDetailNotifications } from "@/hooks/outage/use-get-detail-drawer";
+import { tabTwoColumn as tabTwoColumnConfig } from "@/helpers/data/outage-tree-detail";
+import { useOutageDetailCombinedDeductions } from "@/hooks/outage/use-get-detail-drawer";
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
 
-export const DetailNotifications = ({
+export const DetailInterruptions = ({
   handleRowClick,
   chosenRows,
+  NodeElementHandler,
 }: {
   handleRowClick: any;
   chosenRows: any;
+  NodeElementHandler: any;
 }) => {
   const [page, setPage] = useState<number>(0);
-  const { t } = useTranslation();
+  const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
+
   const pageSize = 10;
-  const tabThreeColumn = tabThreeColumnConfig(handleRowClick, t);
-  const { data, isLoading, isPending } = useOutageDetailNotifications({
+  const tabTwoColumn = tabTwoColumnConfig(handleRowClick, NodeElementHandler ,highlightedNodes?.markedOutage);
+  const { data, isLoading, isPending } = useOutageDetailCombinedDeductions({
     page,
     pageSize,
     outageId: chosenRows,
@@ -27,10 +30,10 @@ export const DetailNotifications = ({
   return (
     <Table
       data={data?.data?.items ?? []}
-      columns={tabThreeColumn}
+      columns={tabTwoColumn}
       isLoading={isLoading || isPending}
       renderLoading={() => <Loader />}
-      maxHeight="400px"
+      maxHeight="600px"
       totalPagesProp={data?.totalPages}
       setCurrentPage={setPage}
       currentPage={page}

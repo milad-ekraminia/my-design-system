@@ -1,13 +1,18 @@
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import { tabFourColumn } from "@/helpers/data/outage";
+import { tabFourColumn as tabFourColumnConfig } from "@/helpers/data/outage-tree-detail";
 import { useOutageDetailDevices } from "@/hooks/outage/use-get-detail-drawer";
-import { RootState } from "@/store/app/store";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 
-export const DetailDevices = ({ chosenRows }: { chosenRows: any }) => {
-  const { rowData } = useSelector((state: RootState) => state.drawer);
+export const DetailTreeDevices = ({
+  chosenRows,
+  NodeElementHandler,
+}: {
+  chosenRows: any;
+  NodeElementHandler: any;
+}) => {
+  const { rowData } = useSelector((state: any) => state.drawer);
   const [page, setPage] = useState<number>(0);
   const pageSize = 10;
   const { data, isLoading, isPending } = useOutageDetailDevices({
@@ -16,17 +21,21 @@ export const DetailDevices = ({ chosenRows }: { chosenRows: any }) => {
     outageId: chosenRows,
     OmpId: rowData?.ompId,
   });
-  console.log("🚀 ~ OmpId:", rowData);
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };
+  const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
+  const tabFourColumn = tabFourColumnConfig(
+    NodeElementHandler,
+    highlightedNodes?.markedDevice
+  );
   return (
     <Table
       data={data?.data?.items ?? []}
       columns={tabFourColumn}
       isLoading={isLoading || isPending}
       renderLoading={() => <Loader />}
-      maxHeight="400px"
+      maxHeight="600px"
       totalPagesProp={data?.totalPages}
       setCurrentPage={setPage}
       currentPage={page}

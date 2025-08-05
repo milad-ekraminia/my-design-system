@@ -17,12 +17,12 @@ import { useTranslation } from "react-i18next";
 
 export const DetailListDocuments = ({
   chosenRows,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   selectedRows,
 }: {
   chosenRows: any;
   selectedRows: any;
 }) => {
-  console.log("🚀 ~ selectedRows:", selectedRows);
   const queryClient = useQueryClient();
   const { showToast } = useToast();
   const { t } = useTranslation();
@@ -64,7 +64,6 @@ export const DetailListDocuments = ({
   const handleDownload = (id: number) => {
     fileDownload.mutate(id, {
       onSuccess: (data) => {
-        console.log("🚀 ~ fileDownload.mutate ~ data:", data);
         const base64 = data?.responseList?.[0].content;
         const contentType = data?.responseList?.[0]?.mimeType ?? "image/png";
         const fileName = data?.responseList?.[0]?.fileName ?? "";

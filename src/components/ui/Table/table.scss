@@ -37,12 +37,19 @@
 
     .table-x {
       position: relative;
-      background-color: var(--base-white);
       white-space: nowrap;
       width: 100%;
       display: grid;
       overflow: auto;
-
+      &::-webkit-scrollbar-track {
+        background-color: transparent !important;
+      }
+      &::-webkit-scrollbar-thumb {
+        background-color: #e9eef5;
+        border-radius: 15px;
+        border: 4px solid transparent;
+        background-clip: padding-box;
+      }
       &:focus {
         border: none;
         outline: none;
@@ -53,8 +60,9 @@
       }
 
       .table-head {
-        background-color: var(--base-white);
         gap: var(--space-1);
+        background-color: var(--base-white);
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
         font-size: var(--font-size-text-md);
         padding: var(--space-1) var(--space-3);
         border-bottom: 1px solid var(--border-secondary);
@@ -79,7 +87,6 @@
         }
       }
       .table-body {
-        background-color: var(--base-white);
         display: grid;
         position: relative;
         flex-direction: column;

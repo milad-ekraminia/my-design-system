@@ -101,7 +101,7 @@ const SearchContent = ({
     console.log("rowData", rowData);
   };
 
-  const notificationColumns = notificationColumnsConfig(handleRowClick, t);
+  const notificationColumns = notificationColumnsConfig(handleRowClick, t , [] , ()=>{});
 
   const orderedColumns = columnOrder
     .map((accessorKey) =>

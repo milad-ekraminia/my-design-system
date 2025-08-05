@@ -30,7 +30,6 @@ export const ApprovedOutageOperations = ({
     handleConfirm,
     optionsHandler,
     setTableDrawer,
-    setDrawerValues,
     setIsDrawerOpen,
   } = useOutageActions();
   return (
@@ -56,11 +55,6 @@ export const ApprovedOutageOperations = ({
         <ApprovedOutageOperationContent
           optionsHandler={optionsHandler}
           selectedRows={selectedRows}
-          setTableDrawer={setTableDrawer}
-          tableDrawer={tableDrawer}
-          setDrawerValues={setDrawerValues}
-          setIsDrawerOpen={setIsDrawerOpen}
-          isDrawerOpen={isDrawerOpen}
           outageData={outageData}
         />
       </DropdownWrapper>

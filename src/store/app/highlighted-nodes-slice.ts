@@ -33,18 +33,33 @@ const highlightedNodesSlice = createSlice({
   reducers: {
     setHighlightedNodes: (
       state,
-      action: PayloadAction<{ type: HighlightType; nodeNames: string[] }>
+      action: PayloadAction<{ type: HighlightType; nodeNames: string[] | string }>
     ) => {
       const { type, nodeNames } = action.payload;
-      (state as any)[type] = nodeNames; // ✅ Fix here with assertion
+      if (type === "treeSearch") {
+        state.treeSearch.push(nodeNames as string); // Add new search to stack
+      } else if (
+        type === "markedNotification" ||
+        type == "markedOutage" ||
+        type == "markedDevice"
+      ) {
+        state[type].push(nodeNames as string); 
+      } else {
+        (state as any)[type] = nodeNames;
+      }
     },
     clearHighlightedNodes: (state, action: PayloadAction<HighlightType>) => {
       (state as any)[action.payload] = []; // ✅ Fix here as well
     },
+    popLastTreeSearch: (state) => {
+      if (state.treeSearch.length > 0) {
+        state.treeSearch.pop();
+      }
+    },
   },
 });
 
-export const { setHighlightedNodes, clearHighlightedNodes } =
+export const { setHighlightedNodes, clearHighlightedNodes, popLastTreeSearch } =
   highlightedNodesSlice.actions;
 
 export default highlightedNodesSlice.reducer;

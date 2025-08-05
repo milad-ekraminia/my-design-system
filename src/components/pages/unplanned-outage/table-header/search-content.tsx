@@ -53,7 +53,6 @@ const SearchContent = ({
   selectedColumnKeys,
   setSelectedColumnKeys,
 }: SearchContentProps) => {
-  console.log("🚀 ~ selectedColumnKeys:", columnOrder, selectedColumnKeys);
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
 

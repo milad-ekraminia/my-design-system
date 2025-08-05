@@ -101,6 +101,7 @@ const DateInput = ({
         format={effectiveFormat}
         range={range}
         calendarPosition={calendarPosition}
+        style={{ width: "100%" }}
         plugins={
           !onlyMonthPicker && !onlyYearPicker && (disableDayPicker || hasTime)
             ? [
@@ -109,6 +110,12 @@ const DateInput = ({
                   position="bottom"
                   hideSeconds={hideSeconds}
                   mStep={minuteStep}
+                  style={{
+                    width: "100px",
+                    display: "flex",
+                    justifyContent: "center",
+                    minWidth: "100%",
+                  }}
                 />,
               ]
             : []
@@ -119,8 +126,10 @@ const DateInput = ({
               <input
                 placeholder={placeHolder}
                 onClick={openCalendar}
+                onChange={() => {}}
                 value={value}
                 disabled={disabled}
+                style={{ width: "100%" }}
               />
               {disableDayPicker ? <ClockSvg /> : <CalendarSvg />}
             </div>

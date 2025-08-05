@@ -8,6 +8,7 @@ interface ModalProps {
   onClose: () => void;
   children: React.ReactNode;
   modalSize?: "sm" | "md" | "lg" | "full";
+  styles?: any;
 }
 
 const Modal: React.FC<ModalProps> = ({
@@ -15,12 +16,16 @@ const Modal: React.FC<ModalProps> = ({
   onClose,
   children,
   modalSize = "sm",
+  styles,
 }) => {
   if (!isOpen) return null;
 
   return ReactDOM.createPortal(
     <>
-      <div className={`modal-content modal-content-${modalSize}`}>
+      <div
+        className={`modal-content modal-content-${modalSize}`}
+        style={styles}
+      >
         <button className="modal-close" onClick={onClose}>
           <CloseSvg />
         </button>

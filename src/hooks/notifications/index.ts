@@ -70,12 +70,18 @@ export const useNotificationCards = (params: CardParams) => {
 export const useNotifcation = (
   page: number = 1,
   pageSize = 10,
-  appliedFilters: TableFilter[] = []
+  appliedFilters: TableFilter[] = [],
+  sorting?: { field: string; direction: "Asc" | "Desc" } | null
 ) => {
   return useQuery({
-    queryKey: ["NotificationGrid", page, pageSize, appliedFilters],
+    queryKey: ["NotificationGrid", page, pageSize, appliedFilters, sorting],
     queryFn: () =>
-      fetchNotificationGrid({ page: page + 1, pageSize, appliedFilters }),
+      fetchNotificationGrid({
+        page: page + 1,
+        pageSize,
+        appliedFilters,
+        sorting,
+      }),
     staleTime: 1000 * 60 * 5,
   });
 };

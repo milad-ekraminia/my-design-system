@@ -14,6 +14,11 @@ import Pagination from "@/components/ui/Table/pagination/Pagination";
 import { getClassNames } from "@/helpers/get-class-names";
 import noData from "@/assets/images/no-table-data.svg";
 
+interface ITablePropsWithSorting<T> extends ITableProps<T> {
+  currentSort?: { field: string; direction: "Asc" | "Desc" } | null;
+  onSortChange?: (field: string, direction: "Asc" | "Desc") => void;
+}
+
 const Table = <T,>({
   isLoading,
   data,
@@ -42,9 +47,10 @@ const Table = <T,>({
   onFilterClear,
   removeFilterByKey,
   noDataPlaceHolder = "",
+  currentSort,
+  onSortChange,
   totalCount,
-}: ITableProps<T>) => {
-  console.log("🚀 ~ Table ~ totalCount:", totalCount)
+}: ITablePropsWithSorting<T>) => {
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const totalPages = totalPagesProp ?? 10;
   const defaultColumn: Partial<ColumnDef<T>> = {
@@ -179,6 +185,8 @@ const Table = <T,>({
             onFilterSubmit={onFilterSubmit}
             onFilterClear={onFilterClear}
             removeFilterByKey={removeFilterByKey}
+            currentSort={currentSort}
+            onSortChange={onSortChange}
           />
           <tbody
             className="table-body"

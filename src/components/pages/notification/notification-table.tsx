@@ -23,6 +23,11 @@ const NotificationTable = () => {
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [tempFilters, setTempFilters] = useState<FilterItem[]>([]);
 
+  const [currentSort, setCurrentSort] = useState<{
+    field: string;
+    direction: "Asc" | "Desc";
+  } | null>(null);
+
   const [contextMenu, setContextMenu] = useState<{
     x: number;
     y: number;
@@ -50,6 +55,7 @@ const NotificationTable = () => {
     setForwardDrawer,
     setSeperateInterruptionShow,
   } = useNotificationOperations();
+
   const {
     filters: appliedFilters,
     setFilter: onFilterChange,
@@ -57,6 +63,7 @@ const NotificationTable = () => {
     removeFilterByKey,
     setRefetchCallback,
   } = useTableFilters(tableName);
+
   const handleRowClick = (rowData: any) => {
     dispatch(
       openDrawer({
@@ -76,12 +83,14 @@ const NotificationTable = () => {
   const { data, isLoading, refetch, isPending } = useNotifcation(
     page,
     pageSize,
-    appliedFilters
+    appliedFilters,
+    currentSort
   );
 
   useEffect(() => {
     setRefetchCallback(refetch);
   }, [refetch]);
+
   useEffect(() => {
     const isEqual =
       JSON.stringify(tempFilters) === JSON.stringify(appliedFilters);
@@ -89,6 +98,7 @@ const NotificationTable = () => {
       setTempFilters(appliedFilters);
     }
   }, []);
+
   const setFilter = (key: string, filterType: string, value: any) => {
     const isEmpty =
       value === "" ||
@@ -110,6 +120,12 @@ const NotificationTable = () => {
       }
     });
   };
+
+  const handleSortChange = (field: string, direction: "Asc" | "Desc") => {
+    setCurrentSort({ field, direction });
+    setPage(0);
+  };
+
   const notificationColumns = notificationColumnsConfig(
     handleRowClick,
     t,
@@ -117,7 +133,6 @@ const NotificationTable = () => {
     setFilter
   );
   const defaultSelected = notificationColumns.map((col) => col.accessorKey);
-
   const defultOrder = notificationColumns.map((col) => col.accessorKey);
 
   const {
@@ -135,6 +150,7 @@ const NotificationTable = () => {
       notificationColumns.find((col) => col.accessorKey === accessorKey)
     )
     .filter(Boolean) as typeof notificationColumns;
+
   useEffect(() => {
     dispatch(setOrder({ table: tableName, order: columnOrder }));
   }, [columnOrder]);
@@ -142,6 +158,7 @@ const NotificationTable = () => {
   useEffect(() => {
     dispatch(setSelected({ table: tableName, selected: selectedColumnKeys }));
   }, [selectedColumnKeys]);
+
   const handleContextMenu = (
     event: React.MouseEvent<HTMLElement>,
     rowId?: number
@@ -203,6 +220,7 @@ const NotificationTable = () => {
   const deselectAllRows = () => {
     setSelectedRows([]);
   };
+
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
     setSelectedRows([]);
@@ -217,15 +235,18 @@ const NotificationTable = () => {
     dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
     setPage(0); // reset page
   };
+
   const removeTempFilterByKey = (key: any) => {
     const temperoryFilters = tempFilters?.filter((f) => f.key !== key);
     setTempFilters(temperoryFilters);
     removeFilterByKey(key);
   };
+
   const tableWholeFilterClear = () => {
     setTempFilters([]);
     onFilterClear();
   };
+
   return (
     <>
       <div
@@ -269,6 +290,8 @@ const NotificationTable = () => {
           onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
           removeFilterByKey={removeTempFilterByKey}
+          currentSort={currentSort}
+          onSortChange={handleSortChange}
           totalCount={data?.data.totalCount}
           setPageSize={handlePerPageChange}
           pageSize={pageSize}

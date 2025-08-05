@@ -45,7 +45,11 @@ const UnplannedOutageTable = () => {
     y: number;
   } | null>(null);
   const [page, setPage] = useState<number>(0);
-  const pageSize = 10;
+  const [pageSize, setPageSize] = useState<number>(10);
+
+  const handlePerPageChange = (newPage: any) => {
+    setPageSize(newPage);
+  };
 
   const handleRowClick = (rowData: any) => {
     dispatch(
@@ -261,6 +265,9 @@ const UnplannedOutageTable = () => {
           onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
           removeFilterByKey={removeTempFilterByKey}
+          totalCount={data?.data.totalCount}
+          setPageSize={handlePerPageChange}
+          pageSize={pageSize}
         />
         {contextMenu && (
           <div

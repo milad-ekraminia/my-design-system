@@ -2,8 +2,11 @@ import { DownloadSvg } from "@/assets/icons/download-svg";
 import { SettingSvg } from "@/assets/icons/setting-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
-import SearchContent from "./search-content";
 import { OutageOperations } from "./operations/outage-operations";
+import { ColumnSelector } from "@/components/ui/Table/columns-selector/columns-selector";
+import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage-table-column";
+import { useTranslation } from "react-i18next";
+
 interface OutageTableHeaderProps {
   selectedRows: number[];
   selectedColumnKeys: string[];
@@ -22,6 +25,10 @@ const OutageTableHeader = ({
   outageData,
   onFilterClear,
 }: OutageTableHeaderProps) => {
+  const { t } = useTranslation();
+
+  const columns: any = outageColumnsConfig(() => {}, t);
+
   return (
     <div className="table-wrapper__header">
       <span className="table-wrapper__header-title">Kesintiler Listesi</span>
@@ -40,9 +47,10 @@ const OutageTableHeader = ({
           closeButton={true}
           leftOffset="-280px"
         >
-          <SearchContent
-            setSelectedColumnKeys={setSelectedColumnKeys}
-            selectedColumnKeys={selectedColumnKeys}
+          <ColumnSelector
+            columns={columns}
+            selectedKeys={selectedColumnKeys}
+            setSelectedKeys={setSelectedColumnKeys}
             columnOrder={columnOrder}
             setColumnOrder={setColumnOrder}
           />

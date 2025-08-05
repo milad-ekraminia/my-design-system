@@ -2,8 +2,11 @@ import { DownloadSvg } from "@/assets/icons/download-svg";
 import { SettingSvg } from "@/assets/icons/setting-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
-import SearchContent from "./search-content";
 import { NotificationOperations } from "./operations/notification-operations";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import { notificationColumns as notificationColumnsConfig } from "@/helpers/data/notification";
+import { ColumnSelector } from "@/components/ui/Table/columns-selector/columns-selector";
 
 interface NotificationTableHeaderProps {
   selectedRows: number[];
@@ -22,8 +25,19 @@ const NotificationTableHeader = ({
   setColumnOrder,
   data,
   onFilterClear,
-  
 }: NotificationTableHeaderProps) => {
+  const { t } = useTranslation();
+
+  const columns = useMemo(
+    () =>
+      notificationColumnsConfig(
+        () => {},
+        t,
+        [],
+        () => {}
+      ),
+    []
+  );
   return (
     <div className="table-wrapper__header">
       <span className="table-wrapper__header-title">Bildirimler Listesi</span>
@@ -42,9 +56,10 @@ const NotificationTableHeader = ({
           closeButton={true}
           leftOffset="-280px"
         >
-          <SearchContent
-            setSelectedColumnKeys={setSelectedColumnKeys}
-            selectedColumnKeys={selectedColumnKeys}
+          <ColumnSelector
+            columns={columns}
+            selectedKeys={selectedColumnKeys}
+            setSelectedKeys={setSelectedColumnKeys}
             columnOrder={columnOrder}
             setColumnOrder={setColumnOrder}
           />

@@ -2,9 +2,9 @@ import { DownloadSvg } from "@/assets/icons/download-svg";
 import { SettingSvg } from "@/assets/icons/setting-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
-import SearchContent from "./search-content";
 import { AwaitingOutageOperations } from "./operations/awaiting-outage-operations";
 import { ApprovedOutageOperations } from "./operations/approved-outage-operations";
+import { ColumnSelector } from "@/components/ui/Table/columns-selector/columns-selector";
 interface OutageTableHeaderProps {
   selectedRows: number[];
   selectedColumnKeys: string[];
@@ -60,12 +60,12 @@ const OutageTableHeader = ({
           leftOffset="-280px"
           direction={direction}
         >
-          <SearchContent
-            setSelectedColumnKeys={setSelectedColumnKeys}
-            selectedColumnKeys={selectedColumnKeys}
+          <ColumnSelector
+            columns={outageColumns}
+            selectedKeys={selectedColumnKeys}
+            setSelectedKeys={setSelectedColumnKeys}
             columnOrder={columnOrder}
             setColumnOrder={setColumnOrder}
-            outageColumns={outageColumns}
           />
         </DropdownWrapper>
       </div>

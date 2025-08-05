@@ -64,11 +64,12 @@ const MemoPagination = ({
   };
 
   const getRecordInfo = () => {
-    if (!totalCount || totalCount === 0 || totalPages === 0) return null;
-
     const pageNumber = currentPage + 1;
     const start = (pageNumber - 1) * pageSize + 1;
     const end = Math.min(pageNumber * pageSize, totalCount);
+    console.log("🚀 ~ getRecordInfo ~ getRecordInfo:", start, end, totalPages,totalCount);
+    if (!totalCount || totalCount === 0 || totalPages === 0) return null;
+
 
     if (start > totalCount || start < 1 || end < 1) return null;
 

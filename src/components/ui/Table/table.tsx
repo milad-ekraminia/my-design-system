@@ -44,6 +44,7 @@ const Table = <T,>({
   noDataPlaceHolder = "",
   totalCount,
 }: ITableProps<T>) => {
+  console.log("🚀 ~ Table ~ totalCount:", totalCount)
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const totalPages = totalPagesProp ?? 10;
   const defaultColumn: Partial<ColumnDef<T>> = {
@@ -101,9 +102,7 @@ const Table = <T,>({
               alt={"NoDataAvailable"}
               className="not-exists-table__image"
             />
-            <p className="not-exists">
-              Görüntülenecek herhangi bir veri bulunmamaktadır.
-            </p>{" "}
+            <p className="not-exists">Henüz gösterilecek bir veri yok. </p>{" "}
           </>
         )}
       </div>
@@ -223,7 +222,7 @@ const Table = <T,>({
           </tbody>
         </table>
       </div>
-      {hasPagination ? (
+      {hasPagination && !isLoading && data?.length !== 0 ? (
         <Pagination
           currentPage={actualCurrentPage}
           totalPages={totalPages}

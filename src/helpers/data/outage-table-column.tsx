@@ -13,11 +13,12 @@ import {
   TextFilter,
 } from "@/components/ui/Table/filter-items/filter-items";
 import MultiSelectInput from "@/components/ui/input/multi-select-input/multi-select-input";
+import { OutageItemType } from "@/types/components/pages/outage";
 
 const noop = () => {};
 
 export const outageColumns = (
-  handleRowClick: (rowData: number) => void,
+  handleRowClick: (rowData: OutageItemType) => void,
   t: TFunction,
   appliedFilters: TableFilter[] = [],
   onFilterChange?: (

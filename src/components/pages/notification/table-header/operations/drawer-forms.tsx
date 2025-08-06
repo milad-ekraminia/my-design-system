@@ -340,7 +340,6 @@ export const DrawerForms = ({
     { id: 1, title: "CBS ID", active: false, value: "OMP" },
   ];
 
-      console.log("🚀 ~ DrawerForms ~ isOpen:", isOpen)
   return (
     <Drawer
       isOpen={isOpen}

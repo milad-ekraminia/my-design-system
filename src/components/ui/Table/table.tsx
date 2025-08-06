@@ -134,7 +134,7 @@ const Table = <T,>({
 
   const ROW_HEIGHT = 40;
   const LOADING_ROWS = 8;
-    const memoizedColumns = useMemo(() => columns, [columns]);
+  const memoizedColumns = useMemo(() => columns, [columns]);
 
   return (
     <div
@@ -212,11 +212,6 @@ const Table = <T,>({
               data?.length !== 0 &&
               rowVirtualizer.getVirtualItems().map((virtualRow) => {
                 const row = rows[virtualRow.index];
-                console.log(
-                  "🚀 ~ rowVirtualizer.getVirtualItems():",
-                  rowVirtualizer.getVirtualItems()
-                );
-
                 return (
                   <React.Fragment key={row.id ?? virtualRow.key}>
                     <TableRow

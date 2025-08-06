@@ -18,6 +18,7 @@ export const useOutageDetailWithOutage = ({
 
     queryFn: () => fetchOutageDetailWithOutage({ outageId }),
     staleTime: 1000 * 60 * 5,
+    enabled: !!outageId,
   });
 };
 export const useOutageDetailCombinedDeductions = ({
@@ -81,6 +82,7 @@ export const useOutageDetailLogs = ({
         pageSize,
       }),
     staleTime: 1000 * 60 * 5,
+    enabled: !!outageId,
   });
 };
 export const useOutageDetailDevices = ({
@@ -105,6 +107,7 @@ export const useOutageDetailDevices = ({
         OmpId,
       }),
     staleTime: 1000 * 60 * 5,
+    enabled: !!outageId || !!OmpId,
   });
 };
 export const useOutageDetailListDocuments = ({

@@ -4,7 +4,7 @@ import { Loader } from "@/components/ui/loader/loader";
 import { districts } from "@/helpers/data/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import { DashboardMapProps } from "@/types/components/pages/dashboard";
-import { useState } from "react";
+import { JSX, useState } from "react";
 import { BatmanSvg } from "./map-svg/batman-map";
 import { DiyarbakirSvg } from "./map-svg/diyarbakir-map";
 import { MardinSvg } from "./map-svg/mardin-map";
@@ -16,7 +16,7 @@ import { SirnakSvg } from "./map-svg/sirnak-map";
 const DashboardMap = ({ title, legendItems, isLoading, data }: DashboardMapProps) => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
 
-  const [selectedMap, setSelectedMap] = useState<number | undefined>(1);
+  const [selectedMap, setSelectedMap] = useState<any>(1);
 
   const mapComponents: Record<number, JSX.Element> = {
     1: <SanliurfaSvg data={data?.find(elem => elem.city === "ŞANLIURFA")} />,

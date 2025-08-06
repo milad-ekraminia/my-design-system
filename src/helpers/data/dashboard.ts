@@ -93,11 +93,6 @@ export const dashboardCards: MockCardProps[] = [
   },
 ];
 
-export const dashboardNotificationsRateData = {
-  tesisatlı: 1500,
-  tesisatsız: 420,
-  time: 78,
-};
 
 export const outagesCountColumns = [
   { header: "İl", accessorKey: "name" },

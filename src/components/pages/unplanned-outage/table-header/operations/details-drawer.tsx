@@ -105,7 +105,6 @@ const DetailsDrawer = ({
       {activeTab == "documents" ? (
         <DetailListDocuments
           chosenRows={chosenRows[0]}
-          selectedRows={selectedRows}
         />
       ) : null}
       {activeTab == "logs" ? <DetailLogs chosenRows={chosenRows[0]} /> : null}

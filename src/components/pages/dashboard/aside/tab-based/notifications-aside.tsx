@@ -29,7 +29,7 @@ const NotificationsAside = () => {
   };
 
   const [datePeriod, setDatePeriod] = useState<[Date, Date]>([prevMonth, today]);
-  const [seriesData, setSeriesData] = useState([]);
+  const [seriesData, setSeriesData] = useState<any>([]);
   const [clickedOnce, setClickedOnce] = useState(false);
   const [breadcrumbs, setBreadcrumbs] = useState<string[]>([]);
 

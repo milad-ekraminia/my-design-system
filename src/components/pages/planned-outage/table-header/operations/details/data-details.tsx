@@ -75,33 +75,6 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
             })}
           </div>
         </div>
-        {/* <div className="data-details__item">
-          <div className="data-details__item-header data-details__item-header-with-action">
-            <div className="header-title">
-              <div className="icon">
-                <AlertSvg stroke="#1570EF" />
-              </div>
-              <span className="title">Kesinti Tamamlama Bilgileri</span>
-            </div>
-            <button
-              className="header-action"
-              onClick={() => {
-                setShowModal(true);
-              }}
-            >
-              <EditPenSvg stroke="#175CD3" />
-              <span>Güncelle</span>
-            </button>
-          </div>
-          <div className="data-details__item-body">
-            {detailsCompletionData?.map((item) => (
-              <div className="item" key={item?.id}>
-                <span className="title">{item?.title}</span>
-                <span className="value">{item?.value}</span>
-              </div>
-            ))}
-          </div>
-        </div> */}
       </div>
       <Drawer
         isOpen={showModal}

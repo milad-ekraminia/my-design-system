@@ -39,7 +39,7 @@
       position: relative;
       white-space: nowrap;
       width: 100%;
-      display: grid;
+      display: table;
       overflow: auto;
       &::-webkit-scrollbar-track {
         background-color: transparent !important;
@@ -66,8 +66,8 @@
         font-size: var(--font-size-text-md);
         padding: var(--space-1) var(--space-3);
         border-bottom: 1px solid var(--border-secondary);
-        display: grid;
-        position: sticky;
+        display: table-header-group;
+        position: sticky !important;
         top: 0;
         z-index: 1;
 
@@ -78,6 +78,10 @@
           flex-direction: row;
           min-height: 49px;
           gap: 48px;
+          border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+          border-bottom: 1px solid var(--border-secondary);
+                    padding: var(--space-1) var(--space-3);
+
           th {
             @include flex-center(flex-start, center);
             gap: var(--spacing-xs);

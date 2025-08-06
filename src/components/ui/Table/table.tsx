@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 import {
   ColumnDef,
   getCoreRowModel,
@@ -52,7 +52,7 @@ const Table = <T,>({
   totalCount,
 }: ITablePropsWithSorting<T>) => {
   const [expanded, setExpanded] = useState<ExpandedState>({});
-  const totalPages = totalPagesProp ?? 10;
+  const totalPages = totalPagesProp ?? 1;
   const defaultColumn: Partial<ColumnDef<T>> = {
     cell: (info) => {
       const v = info.getValue();
@@ -71,7 +71,6 @@ const Table = <T,>({
     data: data,
     columns: columns as ColumnDef<T>[],
     defaultColumn,
-
     getCoreRowModel: getCoreRowModel(),
     getExpandedRowModel: getExpandedRowModel(),
     getSubRows: (row: any) => row?.children,
@@ -92,7 +91,7 @@ const Table = <T,>({
       navigator.userAgent.indexOf("Firefox") === -1
         ? (element) => element?.getBoundingClientRect().height
         : undefined,
-    overscan: 5,
+    overscan: 4,
   });
 
   const renderNotExist = useCallback(
@@ -135,6 +134,8 @@ const Table = <T,>({
 
   const ROW_HEIGHT = 40;
   const LOADING_ROWS = 8;
+    const memoizedColumns = useMemo(() => columns, [columns]);
+
   return (
     <div
       className={getClassNames("table-wrapper", [
@@ -142,7 +143,15 @@ const Table = <T,>({
       ])}
     >
       {headerChildren}
-      <div ref={tableContainerRef} className={`table-container`}>
+      <div
+        ref={tableContainerRef}
+        className={`table-container`}
+        style={{
+          maxHeight: maxHeight,
+          // overflowY: "auto",
+          // overflowX: isLoading ? "hidden" : "auto",
+        }}
+      >
         {isLoading ? (
           <div
             className="loading-overlay"
@@ -191,27 +200,31 @@ const Table = <T,>({
           <tbody
             className="table-body"
             style={{
-              maxHeight: maxHeight,
+              // maxHeight: maxHeight,
               height:
                 isLoading || data?.length === 0
                   ? `${ROW_HEIGHT * LOADING_ROWS}px`
                   : `${rowVirtualizer.getTotalSize()}px`,
-              minHeight: isLoading ? "400px" : "",
+              // minHeight: isLoading ? "400px" : "",
             }}
           >
             {!isLoading &&
               data?.length !== 0 &&
               rowVirtualizer.getVirtualItems().map((virtualRow) => {
                 const row = rows[virtualRow.index];
+                console.log(
+                  "🚀 ~ rowVirtualizer.getVirtualItems():",
+                  rowVirtualizer.getVirtualItems()
+                );
 
                 return (
-                  <React.Fragment key={row.index}>
+                  <React.Fragment key={row.id ?? virtualRow.key}>
                     <TableRow
                       key={virtualRow.index}
                       rowIndex={virtualRow.index}
                       data-testid={`row-${virtualRow.index}`}
                       onClick={() => {}}
-                      columns={columns}
+                      columns={memoizedColumns}
                       rowVirtualizer={rowVirtualizer}
                       virtualRow={virtualRow}
                       row={row}

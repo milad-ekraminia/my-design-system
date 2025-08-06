@@ -249,7 +249,7 @@ const UnplannedOutageTable = () => {
           data={data?.data?.items ?? []}
           columns={effectiveColumns}
           renderLoading={() => <Loader />}
-          maxHeight="420px"
+          maxHeight="500px"
           isLoading={isLoading || isPending}
           headerChildren={
             <OutageTableHeader

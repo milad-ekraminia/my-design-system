@@ -102,7 +102,7 @@ const PlannedOutageApprovedTable = () => {
     setColumnOrder,
     effectiveColumns,
   } = useTableColumns({
-    tableName: "plannedOutageApproved",
+    tableName: tableName,
     allColumns,
   });
 

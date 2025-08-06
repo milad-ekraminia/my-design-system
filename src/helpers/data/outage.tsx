@@ -1,4 +1,3 @@
-import { BrokenCheckSvg } from "@/assets/icons/broken-check-svg";
 import { PdfFileSvg } from "@/assets/icons/pdf-file-svg";
 import { TrashSvg } from "@/assets/icons/trash-svg";
 import DateInput from "@/components/ui/input/date-input/date-input";
@@ -186,131 +185,131 @@ export const drawerFormsSelectOptions = [
   },
 ];
 
-export const plannedOutageColumn = (
-  handleRowClick: (rowData: number, type: string) => void
-) => [
-  {
-    header: "Kesinti Numarası",
-    accessorKey: "kesintiNumarası",
-    flex: "unset",
-    size: 150,
+// export const plannedOutageColumn = (
+//   handleRowClick: (rowData: number, type: string) => void
+// ) => [
+//   {
+//     header: "Kesinti Numarası",
+//     accessorKey: "kesintiNumarası",
+//     flex: "unset",
+//     size: 150,
 
-    cell: ({ getValue }: any) => (
-      <button
-        className="outage-document-cell"
-        onClick={() => handleRowClick(getValue(), "outage")}
-        style={{
-          cursor: "pointer",
-          color: "blue",
-          background: "none",
-          fontSize: "16px",
-          textDecorationLine: "underline",
-        }}
-      >
-        <span>{getValue()}</span>
-      </button>
-    ),
-  },
+//     cell: ({ getValue }: any) => (
+//       <button
+//         className="outage-document-cell"
+//         onClick={() => handleRowClick(getValue(), "outage")}
+//         style={{
+//           cursor: "pointer",
+//           color: "blue",
+//           background: "none",
+//           fontSize: "16px",
+//           textDecorationLine: "underline",
+//         }}
+//       >
+//         <span>{getValue()}</span>
+//       </button>
+//     ),
+//   },
 
-  {
-    header: "İl",
-    accessorKey: "province",
-    flex: "unset",
-    size: 100,
-  },
+//   {
+//     header: "İl",
+//     accessorKey: "province",
+//     flex: "unset",
+//     size: 100,
+//   },
 
-  {
-    header: "İlçe",
-    accessorKey: "district",
-    flex: "unset",
-    size: 100,
-  },
-  {
-    header: "Mahalle",
-    accessorKey: "neighbourhood",
-    flex: "unset",
-    size: 100,
-  },
+//   {
+//     header: "İlçe",
+//     accessorKey: "district",
+//     flex: "unset",
+//     size: 100,
+//   },
+//   {
+//     header: "Mahalle",
+//     accessorKey: "neighbourhood",
+//     flex: "unset",
+//     size: 100,
+//   },
 
-  {
-    header: "CBS ID",
-    accessorKey: "cbsId",
-    flex: "unset",
-    size: 100,
-  },
-];
+//   {
+//     header: "CBS ID",
+//     accessorKey: "cbsId",
+//     flex: "unset",
+//     size: 100,
+//   },
+// ];
 
-export const archiveOutageColumn = (
-  handleRowClick: (rowData: number, type: string) => void
-) => [
-  {
-    header: "Kesinti Numarası",
-    accessorKey: "kesintiNumarası",
-    flex: "unset",
-    size: 150,
+// export const archiveOutageColumn = (
+//   handleRowClick: (rowData: number, type: string) => void
+// ) => [
+//   {
+//     header: "Kesinti Numarası",
+//     accessorKey: "kesintiNumarası",
+//     flex: "unset",
+//     size: 150,
 
-    cell: ({ getValue }: any) => (
-      <button
-        className="outage-document-cell"
-        onClick={() => handleRowClick(getValue(), "outage")}
-        style={{
-          cursor: "pointer",
-          color: "blue",
-          background: "none",
-          fontSize: "16px",
-          textDecorationLine: "underline",
-        }}
-      >
-        <span>{getValue()}</span>
-      </button>
-    ),
-  },
+//     cell: ({ getValue }: any) => (
+//       <button
+//         className="outage-document-cell"
+//         onClick={() => handleRowClick(getValue(), "outage")}
+//         style={{
+//           cursor: "pointer",
+//           color: "blue",
+//           background: "none",
+//           fontSize: "16px",
+//           textDecorationLine: "underline",
+//         }}
+//       >
+//         <span>{getValue()}</span>
+//       </button>
+//     ),
+//   },
 
-  {
-    header: "İl",
-    accessorKey: "province",
-    flex: "unset",
-    size: 100,
-  },
+//   {
+//     header: "İl",
+//     accessorKey: "province",
+//     flex: "unset",
+//     size: 100,
+//   },
 
-  {
-    header: "İlçe",
-    accessorKey: "district",
-    flex: "unset",
-    size: 100,
-  },
-  {
-    header: "Mahalle",
-    accessorKey: "neighbourhood",
-    flex: "unset",
-    size: 100,
-  },
+//   {
+//     header: "İlçe",
+//     accessorKey: "district",
+//     flex: "unset",
+//     size: 100,
+//   },
+//   {
+//     header: "Mahalle",
+//     accessorKey: "neighbourhood",
+//     flex: "unset",
+//     size: 100,
+//   },
 
-  {
-    header: "CBS ID",
-    accessorKey: "cbsId",
-    flex: "unset",
-    size: 100,
-  },
-  {
-    header: "Etkilenen Müşteri Sayısı",
-    accessorKey: "source",
-    flex: "unset",
-    size: 200,
-  },
-  {
-    header: "Başlangıç Tarihi",
-    accessorKey: "startDate",
-    flex: "unset",
-    size: 200,
-  },
-  {
-    header: "Bitiş Tarihi",
-    accessorKey: "endDate",
-    flex: "unset",
-    size: 200,
-  },
-];
+//   {
+//     header: "CBS ID",
+//     accessorKey: "cbsId",
+//     flex: "unset",
+//     size: 100,
+//   },
+//   {
+//     header: "Etkilenen Müşteri Sayısı",
+//     accessorKey: "source",
+//     flex: "unset",
+//     size: 200,
+//   },
+//   {
+//     header: "Başlangıç Tarihi",
+//     accessorKey: "startDate",
+//     flex: "unset",
+//     size: 200,
+//   },
+//   {
+//     header: "Bitiş Tarihi",
+//     accessorKey: "endDate",
+//     flex: "unset",
+//     size: 200,
+//   },
+// ];
 export const outageDetailsTabs = [
   {
     title: "DETAY",
@@ -428,32 +427,7 @@ export const getOutageDetailsColumns = ({
     ),
   },
 ];
-export const outageDetailDocumentDownloadList = [
-  {
-    id: 1,
-    img: <PdfFileSvg />,
-    title: "requirements.pdf",
-    size: "200 KB",
-    icon: <BrokenCheckSvg />,
-    complition: 30,
-  },
-  {
-    id: 2,
-    img: <PdfFileSvg />,
-    title: "requirements.pdf",
-    size: "200 KB",
-    icon: <BrokenCheckSvg />,
-    complition: 80,
-  },
-  {
-    id: 3,
-    img: <PdfFileSvg />,
-    title: "requirements.pdf",
-    size: "200 KB",
-    icon: <TrashSvg stroke="#475467" />,
-    complition: 50,
-  },
-];
+
 export const detailsOutageData = [
   {
     id: 1,

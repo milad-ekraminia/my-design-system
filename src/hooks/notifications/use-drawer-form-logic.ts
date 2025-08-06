@@ -84,9 +84,10 @@ export const useDrawerFormLogic = ({
     );
     return notifItem?.componentGisId;
   });
+  console.log("🚀 ~ useDrawerFormLogic ~ cbsIds:", cbsIds)
 
   const stationIds = useStationIdFromCbsId({ cbsIds });
-  const autoFilledData = useUnplannedOutageAutofill({ stationId: stationIds });
+  const autoFilledData = useUnplannedOutageAutofill({ stationId: stationIds?.data });
 
   // Auto-fill logic
   useEffect(() => {

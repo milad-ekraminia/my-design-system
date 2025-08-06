@@ -7,6 +7,7 @@ export const useUnplannedOutageAutofill = ({
   stationId?: any;
 }) => {
   const { data } = useDetailLocation({ stationId });
+  console.log("🚀 ~ useUnplannedOutageAutofill ~ stationId:", stationId)
 
   // Normalize the response to always return an array of responseList
   return data?.responseList ?? [];

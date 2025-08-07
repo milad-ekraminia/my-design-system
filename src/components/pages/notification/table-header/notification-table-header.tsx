@@ -49,7 +49,9 @@ const NotificationTableHeader = ({
         <Button
           variant="secondary-color"
           onClick={onFilterClear}
-          leftIcon={<ClearSvg />}
+          leftIcon={
+            <ClearSvg stroke={appliedFilters?.length < 1 ? "#98A2B3" : undefined} />
+          }
           disabled={appliedFilters?.length < 1}
         >
           Tüm Filtreleri Temizle

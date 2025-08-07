@@ -1,4 +1,3 @@
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const handleResponse = (response: any): any => {
   if (
     response?.status === 200 ||
@@ -11,6 +10,13 @@ export const handleResponse = (response: any): any => {
       // Redirect to login
       // window.location.href = "/login";
       console.log("error");
+    }
+    if (response?.status === 403) {
+      window.location.href = "/unauthorized"; // or navigate() if inside React
+    } else if (response?.status === 404) {
+      window.location.href = "/not-found";
+    } else if (response?.status === 500) {
+      window.location.href = "/server-error";
     } else {
       throw response;
       // return response;

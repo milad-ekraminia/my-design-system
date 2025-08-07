@@ -116,9 +116,12 @@
       border-radius: var(--radius-md, 8px);
       border: 1px solid var(--button-secondary-color-border-hover);
       background: var(--button-secondary-color-bg-hover);
+      color: var(--button-secondary-color-fg);
     }
     &:disabled {
       color: #98a2b3;
+      border: 1px solid var(--border-disabled-subtle);
+
     }
   }
   .icon {

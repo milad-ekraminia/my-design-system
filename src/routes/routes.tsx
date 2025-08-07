@@ -3,6 +3,7 @@ import Bildirim from "@/pages/bildirim/Bildirim";
 import Dashboard from "@/pages/dashboard/Dashboard";
 import Harita from "@/pages/harita/Harita";
 import KesintiSebeke from "@/pages/kesinti-sebeke/KesintiSebeke";
+import Login from "@/pages/login";
 import { NotFound } from "@/pages/not-found/NotFound";
 import { OGSSHistoricalNetwork } from "@/pages/ogss/historical-network";
 import { OGSSOutages } from "@/pages/ogss/outages";
@@ -17,6 +18,10 @@ import YasamDongusu from "@/pages/yasam-dongusu/YasamDongusu";
 import { RouteObject } from "react-router-dom";
 
 const routes: RouteObject[] = [
+  {
+    path: "/login",
+    element: <Login />,
+  },
   {
     path: "/",
     element: <Dashboard />,

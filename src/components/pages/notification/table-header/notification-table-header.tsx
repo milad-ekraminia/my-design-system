@@ -7,6 +7,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { notificationColumns as notificationColumnsConfig } from "@/helpers/data/notification";
 import { ColumnSelector } from "@/components/ui/Table/columns-selector/columns-selector";
+import { ClearSvg } from "@/assets/icons/clear-svg";
 
 interface NotificationTableHeaderProps {
   selectedRows: number[];
@@ -16,6 +17,7 @@ interface NotificationTableHeaderProps {
   setColumnOrder: React.Dispatch<React.SetStateAction<string[]>>;
   data: any;
   onFilterClear: any;
+  appliedFilters: any;
 }
 const NotificationTableHeader = ({
   selectedRows,
@@ -25,6 +27,7 @@ const NotificationTableHeader = ({
   setColumnOrder,
   data,
   onFilterClear,
+  appliedFilters,
 }: NotificationTableHeaderProps) => {
   const { t } = useTranslation();
 
@@ -43,7 +46,12 @@ const NotificationTableHeader = ({
       <span className="table-wrapper__header-title">Bildirimler Listesi</span>
 
       <div className="table-wrapper__header-actions">
-        <Button variant="tertiary" onClick={onFilterClear}>
+        <Button
+          variant="secondary-color"
+          onClick={onFilterClear}
+          leftIcon={<ClearSvg />}
+          disabled={appliedFilters?.length < 1}
+        >
           Tüm Filtreleri Temizle
         </Button>
         <NotificationOperations selectedRows={selectedRows} data={data} />

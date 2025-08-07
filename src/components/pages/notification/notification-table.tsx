@@ -162,6 +162,7 @@ const NotificationTable = () => {
               setColumnOrder={setColumnOrder}
               data={data?.data?.items ?? []}
               onFilterClear={tableWholeFilterClear}
+              appliedFilters={appliedFilters}
             />
           }
           selectRowsHandler={toggleSelectRow}

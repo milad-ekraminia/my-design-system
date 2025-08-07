@@ -165,6 +165,7 @@ const PlannedOutageApprovedTable = () => {
               direction={"up"}
               outageColumns={allColumns}
               type={"approved"}
+              appliedFilters={appliedFilters}
             />
           }
           selectRowsHandler={toggleSelectRow}

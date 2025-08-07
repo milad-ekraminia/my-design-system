@@ -6,6 +6,7 @@ import { OutageOperations } from "./operations/outage-operations";
 import { ColumnSelector } from "@/components/ui/Table/columns-selector/columns-selector";
 import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage-table-column";
 import { useTranslation } from "react-i18next";
+import { ClearSvg } from "@/assets/icons/clear-svg";
 
 interface OutageTableHeaderProps {
   selectedRows: number[];
@@ -15,6 +16,7 @@ interface OutageTableHeaderProps {
   setColumnOrder: React.Dispatch<React.SetStateAction<string[]>>;
   outageData: any;
   onFilterClear: any;
+  appliedFilters: any;
 }
 const OutageTableHeader = ({
   selectedRows,
@@ -24,6 +26,7 @@ const OutageTableHeader = ({
   setColumnOrder,
   outageData,
   onFilterClear,
+  appliedFilters,
 }: OutageTableHeaderProps) => {
   const { t } = useTranslation();
 
@@ -34,7 +37,12 @@ const OutageTableHeader = ({
       <span className="table-wrapper__header-title">Kesintiler Listesi</span>
 
       <div className="table-wrapper__header-actions">
-        <Button variant="tertiary" onClick={onFilterClear}>
+        <Button
+          variant="secondary-color"
+          onClick={onFilterClear}
+          leftIcon={<ClearSvg />}
+          disabled={appliedFilters?.length < 1}
+        >
           Tüm Filtreleri Temizle
         </Button>
         <OutageOperations selectedRows={selectedRows} outageData={outageData} />

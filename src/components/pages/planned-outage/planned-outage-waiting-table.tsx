@@ -164,6 +164,7 @@ const PlannedOutageWaitingTable = () => {
               direction={"down"}
               outageColumns={allColumns}
               type={"awaiting"}
+              appliedFilters={appliedFilters}
             />
           }
           selectRowsHandler={toggleSelectRow}

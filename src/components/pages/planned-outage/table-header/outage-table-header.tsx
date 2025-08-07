@@ -5,6 +5,7 @@ import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-
 import { AwaitingOutageOperations } from "./operations/awaiting-outage-operations";
 import { ApprovedOutageOperations } from "./operations/approved-outage-operations";
 import { ColumnSelector } from "@/components/ui/Table/columns-selector/columns-selector";
+import { ClearSvg } from "@/assets/icons/clear-svg";
 interface OutageTableHeaderProps {
   selectedRows: number[];
   selectedColumnKeys: string[];
@@ -17,6 +18,7 @@ interface OutageTableHeaderProps {
   direction: any;
   outageColumns: any;
   type: any;
+  appliedFilters: any;
 }
 const OutageTableHeader = ({
   selectedRows,
@@ -30,13 +32,19 @@ const OutageTableHeader = ({
   direction,
   outageColumns,
   type,
+  appliedFilters,
 }: OutageTableHeaderProps) => {
   return (
     <div className="table-wrapper__header">
       <span className="table-wrapper__header-title">{title}</span>
 
       <div className="table-wrapper__header-actions">
-        <Button variant="tertiary" onClick={onFilterClear}>
+        <Button
+          variant="secondary-color"
+          onClick={onFilterClear}
+          leftIcon={<ClearSvg />}
+          disabled={appliedFilters?.length < 1}
+        >
           Tüm Filtreleri Temizle
         </Button>
         {type == "awaiting" ? (

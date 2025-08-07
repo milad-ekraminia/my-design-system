@@ -162,6 +162,7 @@ const UnplannedOutageTable = () => {
               setColumnOrder={setColumnOrder}
               outageData={data?.data?.items ?? []}
               onFilterClear={tableWholeFilterClear}
+              appliedFilters={appliedFilters}
             />
           }
           selectRowsHandler={toggleSelectRow}

@@ -18,6 +18,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { DotsGridSvg } from "@/assets/icons/dots-grid-svg";
+import { Button } from "../../button/button";
 
 interface Column {
   accessorKey: string;
@@ -68,7 +69,11 @@ export const ColumnSelector: React.FC<Props> = ({
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } })
   );
 
-  const toggleKey = (key: string, all = false) => {
+  const toggleKey = (key: string, all = false, isReset?: boolean) => {
+    if (isReset) {
+      setSelectedKeys(columns.map((col) => col.accessorKey));
+      return;
+    }
     if (all) {
       if (selectedKeys.length === columns.length) {
         setSelectedKeys([]);
@@ -153,6 +158,14 @@ export const ColumnSelector: React.FC<Props> = ({
                 </div>
               </SortableItem>
             ))}
+          </div>
+          <div className="export__footer">
+            <Button
+              variant="secondary"
+              onClick={() => toggleKey("all", true, true)}
+            >
+              Temizle
+            </Button>
           </div>
         </SortableContext>
       </DndContext>

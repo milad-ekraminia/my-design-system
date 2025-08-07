@@ -213,6 +213,11 @@
         align-items: center;
       }
     }
+    &__footer{
+      width: 100%;
+          @include flex-center(flex-end, center);
+
+    }
   }
   .operation-title {
     @include text-style(text-primary-900, text-lg, 600, text-lg);

@@ -2,9 +2,8 @@ import Table from "@/components/ui/Table/table";
 import { stepData as stepDataConfig } from "@/helpers/data/life-cycle";
 import { StepperDataWrapper } from "../details-wrapper";
 const AffectedInstallationSummary = () => {
-  const handleRowClick = (rowData: number, type: string) => {
-  };
-  const stepData = stepDataConfig(handleRowClick);
+
+  const stepData = stepDataConfig(()=>{});
   const data = stepData[2];
 
   return (
@@ -15,6 +14,7 @@ const AffectedInstallationSummary = () => {
         isLoading={false}
         renderLoading={() => <div>Loading...</div>}
         maxHeight="400px"
+        headerChildren={<></>}
       />
     </StepperDataWrapper>
   );

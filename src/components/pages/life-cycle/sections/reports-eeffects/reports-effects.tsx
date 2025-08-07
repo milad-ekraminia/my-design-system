@@ -23,6 +23,7 @@ const ReportsEffects = () => {
         isLoading={false}
         renderLoading={() => <div>Loading...</div>}
         maxHeight="400px"
+        headerChildren={<></>}
       />
     </StepperDataWrapper>
   );

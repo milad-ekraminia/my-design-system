@@ -12,7 +12,10 @@
   background-color: var(--bg-secondary);
 
   @include border-style(var(--border-disabled-subtle), var(--radius-xl));
-  .date-input{
+  .date-input {
+    width: 100%;
+  }
+  & .custom-button-primary {
     width: 100%;
   }
 }
@@ -47,10 +50,11 @@
   background-color: var(--bg-primary);
   overflow: auto;
   &__header {
-    @include text-style(text-primary-900, text-lg, 600, text-lg);
-
+    @include text-style(text-secondary-700, text-lg, 600, text-lg);
+    border-bottom: 1px solid var(--border-primary);
     padding: var(--spacing-2xl) var(--spacing-3xl) var(--spacing-2xl)
       var(--spacing-3xl);
+    width: 100%;
   }
   &__body {
     width: 100%;
@@ -78,7 +82,7 @@
 }
 
 .life-cycle-card {
-  @include flex-center(space-between, center);
+  @include flex-center(flex-start, center);
   align-self: stretch;
   padding: var(--spacing-xl);
   gap: var(--spacing-xl);

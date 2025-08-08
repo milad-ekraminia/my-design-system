@@ -4,6 +4,7 @@ import { getClassNames } from "@/helpers/get-class-names";
 import { useEffect, useRef, useState } from "react";
 import "./select-input.scss";
 import SkeletonLoader from "../../skeleton/skeleton-loader";
+import { ChevronUpSvg } from "@/assets/icons/chevron-up-svg";
 interface DropDownOptionsType {
   displayName: string;
   value: number | string;
@@ -33,7 +34,7 @@ const SelectInput = ({
   selected = undefined,
   dummySet,
   error,
-  isLoading=false,
+  isLoading = false,
 }: DropDownProps) => {
   const selectRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -98,7 +99,7 @@ const SelectInput = ({
                 ?.displayName ||
               options?.find((option) => option?.id === selectedOption)?.label
             : placeholder}
-          <ChevronDownSvg />
+          {isOpen ? <ChevronUpSvg /> : <ChevronDownSvg />}
         </button>
       )}
       {isOpen && (

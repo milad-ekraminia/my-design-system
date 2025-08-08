@@ -96,7 +96,7 @@ export const notificationColumns = (
 
   // 5. Crm Dış Id - Dropdown
   {
-    header: "Çağrı Merkezi Numarası",
+    header: "Kaynak Sistem Numarası",
     size: 200,
     accessorKey: "crmExternalId",
     filterComponent: () => {

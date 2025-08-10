@@ -37,7 +37,7 @@ const PagesHeader = ({
               >
                 <RefreshSvg stroke="#344054" />
                 <span className="refresh-time">
-                  <span className="title">Otomatik Yenileme:</span>{" "}
+                  <span className="title">Otomatik Yenileme:</span>
                   <span className="value">15sn</span>
                 </span>
               </button>

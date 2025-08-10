@@ -17,6 +17,7 @@ import { DownloadSvgIcon } from "@/assets/icons/download-svg-icon";
 import { XlsFileSvg } from "@/assets/icons/xls-file-svg";
 import { JpegFileSvg } from "@/assets/icons/jpeg-file-svg";
 import { DocxFileSvg } from "@/assets/icons/docx-file-svg";
+import { AlertSvg } from "@/assets/icons/alert-svg";
 
 const todayDate = getTodayDate();
 
@@ -473,6 +474,7 @@ export const detailsOutageData = [
     id: 9,
     title: "Etkilenen Abone Sayısı",
     value: "affectedCustomerCount",
+    Icon: <AlertSvg width="16" height="16" stroke="#344054" />,
   },
 ];
 export const detailsLocationData = [

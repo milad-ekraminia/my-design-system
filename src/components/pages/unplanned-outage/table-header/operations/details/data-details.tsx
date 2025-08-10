@@ -8,6 +8,7 @@ import { Loader } from "@/components/ui/loader/loader";
 import { OutageStatusTypes } from "@/definitions/enum";
 import { useTranslation } from "react-i18next";
 import { useDetailLocation } from "@/hooks/outage/use-detail-location";
+import { DetailHoverTable } from "@/components/pages/planned-outage/table-header/operations/details/detail-hover-table";
 
 const DataDetails = ({ data, isDetailLoading }: any) => {
   const [showModal, setShowModal] = useState(false);
@@ -44,7 +45,11 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
               }
               return (
                 <div className="item" key={item?.id}>
-                  <span className="title">{item?.title}</span>
+                  <div className="title">
+                    <span>{item?.title}</span>
+                    <DetailHoverTable item={item} />
+                  </div>
+
                   <span>
                     {t(`Enum.${returnedValue}`, {
                       defaultValue: returnedValue ?? "-",

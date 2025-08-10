@@ -21,7 +21,11 @@ const MemoCustomErrorButtons = ({
       {children}
       <Button
         onClick={() => {
-          navigate(-1);
+          if (window.history.length > 2) {
+            navigate(-1);
+          } else {
+            navigate("/");
+          }
         }}
         type="button"
         variant="secondary"

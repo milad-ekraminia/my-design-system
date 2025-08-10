@@ -137,7 +137,11 @@
             .accordion__details {
               padding: 0;
               border: none;
-              gap: 0;
+              width: 212px;
+              @include flex-center(flex-start, flex-end);
+              justify-self: end;
+              flex-direction: column;
+              gap: var(--spacing-xs);
               &-item {
                 display: flex;
                 width: 100%;
@@ -147,9 +151,15 @@
                 border-radius: var(--radius-sm);
                 background: var(--bg-primary);
                 &-item {
+                  @include flex-center(flex-start, center);
+                  gap: var(--spacing-lg);
+
                   width: 100%;
-                  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-md)
-                    var(--spacing-7xl);
+                  // padding: var(--spacing-md) var(--spacing-lg) var(--spacing-md)
+                  //   var(--spacing-7xl);
+                  padding: var(--spacing-md) var(--spacing-5xl)
+                    var(--spacing-md) var(--spacing-lg);
+
                   text-align: start;
                   @include text-style(
                     text-secondary-700,
@@ -157,6 +167,8 @@
                     500,
                     text-sm
                   );
+                  border-radius: var(--radius-sm);
+                  background: var(--bg-primary-hover);
 
                   &-isActive {
                     @include text-style(
@@ -165,6 +177,10 @@
                       500,
                       text-sm
                     );
+                    background: var(--bg-brand-primary);
+                  }
+                  span {
+                    width: 100%;
                   }
                 }
               }
@@ -417,23 +433,29 @@
     gap: var(--spacing-xxs);
     &-item {
       display: flex;
-      padding: var(--spacing-xxs) var(--spacing-md);
+      padding: var(--spacing-xxs) var(--spacing-md) ;
       align-items: center;
       gap: var(--spacing-md);
       align-self: stretch;
       cursor: pointer;
       border-radius: var(--radius-md);
 
-      &-isActive {
-        background: var(--bg-primary-hover);
-      }
+      background: var(--bg-primary-hover);
+      
       .title-active {
         display: flex;
-        padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) 10px;
+        padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) 0;
         align-items: center;
         gap: var(--spacing-md);
         flex: 1 0 0;
         @include text-style(text-primary-900, text-sm, 500, text-sm);
+      }
+      &-isActive {
+        background: var(--bg-brand-primary);
+        .title-active{
+        @include text-style(text-brand-tertiary-600, text-sm, 500, text-sm);
+
+        }
       }
     }
   }

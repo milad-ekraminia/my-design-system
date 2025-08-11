@@ -1,6 +1,8 @@
 import "./charts.scss";
 import { ApexOptions } from "apexcharts";
-import Chart from "react-apexcharts";
+import React, { Suspense } from "react";
+import { Loader } from "../loader/loader";
+const Chart = React.lazy(() => import("react-apexcharts"));
 import DonutCustomLegend from "@/components/ui/charts/custom-legends/donut-custom-legend";
 
 interface DonutChartProps {
@@ -72,7 +74,9 @@ const DonutChart = ({ series, title, stats }: DonutChartProps) => {
   return (
     <>
       <div className="chart-wrapper">
-        <Chart options={options} series={series} type="donut" height={200} />
+        <Suspense fallback={<Loader />}>
+          <Chart options={options} series={series} type="donut" height={200} />
+        </Suspense>
       </div>
       <DonutCustomLegend series={series} title={title} />
     </>

@@ -18,7 +18,7 @@ function patchVectorGridLayer(obj: any) {
     // eg. mouseover does not work without this.
     obj._createLayer_orig = obj._createLayer;
     obj._createLayer = function (feat: any, pxPerExtent: any, layerStyle: any) {
-        let layer = this._createLayer_orig(feat, pxPerExtent, layerStyle);
+        const layer = this._createLayer_orig(feat, pxPerExtent, layerStyle);
         if (feat.type === 1) {
             layer.getLatLng = null;
         }

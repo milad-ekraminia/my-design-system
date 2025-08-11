@@ -1,7 +1,9 @@
+import  { lazy, Suspense } from "react";
+
 import { Ayarlar } from "@/pages/ayarlar/Ayarlar";
 import Bildirim from "@/pages/bildirim/Bildirim";
 import Dashboard from "@/pages/dashboard/Dashboard";
-import Harita from "@/pages/harita/Harita";
+const Harita = lazy(() => import("@/pages/harita/Harita"));
 import KesintiSebeke from "@/pages/kesinti-sebeke/KesintiSebeke";
 import Login from "@/pages/login";
 import { NotFound } from "@/pages/not-found/NotFound";
@@ -16,6 +18,7 @@ import { Unauthorized } from "@/pages/unauthorized/Unauthorized";
 import UnplannedOutage from "@/pages/unplanned-outages/UnPlannedOutages";
 import YasamDongusu from "@/pages/yasam-dongusu/YasamDongusu";
 import { RouteObject } from "react-router-dom";
+import { Loader } from "@/components/ui/loader/loader";
 
 const routes: RouteObject[] = [
   {
@@ -42,7 +45,11 @@ const routes: RouteObject[] = [
 
   {
     path: "/harita",
-    element: <Harita />,
+    element: (
+      <Suspense fallback={<Loader />}>
+        <Harita />
+      </Suspense>
+    ),
   },
   {
     path: "/raporlar",

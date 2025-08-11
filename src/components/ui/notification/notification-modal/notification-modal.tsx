@@ -4,7 +4,11 @@ import { Button } from "@/components/ui/button/button";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
-import { DottedPatternSvg } from "@/assets/icons/dotted-pattern-svg";
+// import { DottedPatternSvg } from "@/assets/icons/dotted-pattern-svg";
+const LazyDottedPatternSvg = React.lazy(
+  () => import("@/assets/icons/dotted-pattern-svg")
+);
+
 import { getClassNames } from "@/helpers/get-class-names";
 import { CircularPatternSvg } from "@/assets/icons/circular-pattern-svg";
 
@@ -95,7 +99,7 @@ export const NotificationModal: React.FC<ModalProps> = ({
         <div className="notification-modal__header">
           <div className="notification-modal__header-pattern">
             {footerType == "confirmationNotif" ? (
-              <DottedPatternSvg width="160" height="160" />
+              <LazyDottedPatternSvg width="160" height="160" />
             ) : (
               <CircularPatternSvg width="160" height="160" />
             )}

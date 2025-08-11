@@ -1,5 +1,7 @@
 import { ApexOptions } from "apexcharts";
-import Chart from "react-apexcharts";
+import React, { Suspense } from "react";
+import { Loader } from "../loader/loader";
+const Chart = React.lazy(() => import("react-apexcharts"));
 interface AreaChartProps {
   data: number[];
   categories: string[] | number[];
@@ -10,7 +12,7 @@ interface AreaChartProps {
     | "linestep"
     | "monotoneCubic"
     | ("straight" | "smooth" | "stepline" | "linestep" | "monotoneCubic")[]
-  | undefined;
+    | undefined;
   type?: "numeric" | "category" | "datetime";
 }
 const AreaChart = ({
@@ -67,7 +69,9 @@ const AreaChart = ({
 
   return (
     <div className="fill-map-wrapper ">
-      <Chart options={options} series={series} type="area" height="320" />
+      <Suspense fallback={<Loader />}>
+        <Chart options={options} series={series} type="area" height="320" />
+      </Suspense>
     </div>
   );
 };

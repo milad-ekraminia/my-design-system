@@ -1,6 +1,7 @@
 import { ApexOptions } from "apexcharts";
-import Chart from "react-apexcharts";
-
+import React, { Suspense } from "react";
+import { Loader } from "../loader/loader";
+const Chart = React.lazy(() => import("react-apexcharts"));
 interface PieChartProps {
   series: number[];
   labels: string[];
@@ -22,7 +23,7 @@ const PieChart = ({ series, labels, height }: PieChartProps) => {
     },
     tooltip: {
       custom: function ({ series, seriesIndex, w }) {
-        const value = series?.[seriesIndex] + '%';
+        const value = series?.[seriesIndex] + "%";
         const label = w.config.labels?.[seriesIndex];
 
         return `
@@ -48,12 +49,14 @@ const PieChart = ({ series, labels, height }: PieChartProps) => {
 
   return (
     <div className="chart-wrapper">
-      <Chart
-        options={chartOptions}
-        series={series}
-        type="pie"
-        height={height}
-      />
+      <Suspense fallback={<Loader />}>
+        <Chart
+          options={chartOptions}
+          series={series}
+          type="pie"
+          height={height}
+        />{" "}
+      </Suspense>
     </div>
   );
 };

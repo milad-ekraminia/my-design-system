@@ -1,6 +1,7 @@
 import { ApexOptions } from "apexcharts";
-import Chart from "react-apexcharts";
-
+import React, { Suspense } from "react";
+import { Loader } from "../loader/loader";
+const Chart = React.lazy(() => import("react-apexcharts"));
 const ColumnChart = () => {
   const series = [
     {
@@ -44,7 +45,7 @@ const ColumnChart = () => {
     },
     tooltip: {
       marker: {
-        show: false
+        show: false,
       },
     },
     fill: {
@@ -66,7 +67,9 @@ const ColumnChart = () => {
 
   return (
     <div className="fill-map-wrapper ">
-      <Chart options={options} series={series} type="bar" height="100%" />
+      <Suspense fallback={<Loader />}>
+        <Chart options={options} series={series} type="bar" height="100%" />
+      </Suspense>
     </div>
   );
 };

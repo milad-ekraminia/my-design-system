@@ -1,6 +1,6 @@
 import { SvgProps } from "@/types/icons/types";
 
-export const DottedPatternSvg = ({
+const DottedPatternSvg = ({
   width = "216",
   height = "216",
   fill = "none",
@@ -1345,3 +1345,4 @@ export const DottedPatternSvg = ({
     </svg>
   );
 };
+export default DottedPatternSvg;

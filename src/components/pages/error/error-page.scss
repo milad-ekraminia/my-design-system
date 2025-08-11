@@ -1,6 +1,5 @@
 @use "/src/assets/styles/mixins" as *;
 
-
 .dv-error {
   height: 100%;
   width: 100%;
@@ -60,6 +59,13 @@
       }
 
       &__inner {
+          object-fit: contain;
+          width: 450px;
+          display: flex;
+          position: relative;
+          flex-direction: column;
+          gap: var(--spacing-3xl);
+        
         &-background {
           background: url(/images/error-frame.svg);
           background-repeat: no-repeat;
@@ -76,12 +82,7 @@
           flex-direction: column;
           gap: var(--spacing-3xl);
         }
-        object-fit: contain;
-        width: 450px;
-        display: flex;
-        position: relative;
-        flex-direction: column;
-        gap: var(--spacing-3xl);
+
         h1 {
           font-size: var(--font-size-display-xl);
         }

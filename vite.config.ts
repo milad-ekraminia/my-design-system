@@ -1,30 +1,30 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
-// import { visualizer } from "rollup-plugin-visualizer";
+import { visualizer } from "rollup-plugin-visualizer";
 
 export default defineConfig({
   base: "/",
   plugins: [react()],
   build: {
     rollupOptions: {
-      // plugins: [
-      //   visualizer({
-      //     filename: "stats.html",
-      //     template: "treemap",
-      //     gzipSize: true,
-      //     brotliSize: true,
-      //     open: true,
-      //   }),
-      // ],
+      plugins: [
+        visualizer({
+          filename: "stats.html",
+          template: "treemap",
+          gzipSize: true,
+          brotliSize: true,
+          open: true,
+        }),
+      ],
       output: {
         manualChunks(id) {
           if (!id) return;
 
           // ---- React core ----
-          // if (id.includes("node_modules/react-dom")) return "react-dom";
-          // if (id.includes("node_modules/react") && !id.includes("react-dom"))
-          //   return "react";
+          if (id.includes("node_modules/react-dom")) return "react-dom";
+          if (id.includes("node_modules/react") && !id.includes("react-dom"))
+            return "react";
 
           // ---- Charts ----
           if (id.includes("node_modules/apexcharts")) return "apexcharts";
@@ -71,6 +71,7 @@ export default defineConfig({
             return "helpers";
           if (id.includes(path.resolve(__dirname, "src/assets")))
             return "assets";
+          if (id.includes("node_modules/scheduler")) return "scheduler";
 
           // ---- Default vendor ----
           // if (id.includes("node_modules")) return "vendor";

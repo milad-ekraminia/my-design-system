@@ -2,23 +2,17 @@ import { AlertSvg } from "@/assets/icons/alert-svg";
 import { PinSvg } from "@/assets/icons/pin-svg";
 import { detailsLocationData, detailsOutageData } from "@/helpers/data/outage";
 import { useState } from "react";
-import UpdateDataModal from "./update-data-modal";
-import Drawer from "@/components/ui/drawer/drawer";
 import { Loader } from "@/components/ui/loader/loader";
 import { OutageStatusTypes } from "@/definitions/enum";
 import { useTranslation } from "react-i18next";
 import { useDetailLocation } from "@/hooks/outage/use-detail-location";
 import { DetailHoverTable } from "@/components/pages/planned-outage/table-header/operations/details/detail-hover-table";
+import { EditPenSvg } from "@/assets/icons/edit-pen-svg";
+import { EditDataDetail } from "@/components/pages/planned-outage/table-header/operations/details/edit-data-detail";
 
 const DataDetails = ({ data, isDetailLoading }: any) => {
   const [showModal, setShowModal] = useState(false);
-  const handleCloseModal = () => {
-    setShowModal(false);
-  };
 
-  const handleConfirm = () => {
-    setShowModal(false);
-  };
   const { t } = useTranslation();
   const { data: addressData, isLoading } = useDetailLocation({
     stationId: data?.stationId,
@@ -62,10 +56,23 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
         </div>
         <div className="data-details__item">
           <div className="data-details__item-header">
-            <div className="icon">
-              <PinSvg stroke="#1570EF" />
+            <div className="data-details__item-header-with-action">
+              <div className="header-title">
+                <div className="icon">
+                  <PinSvg stroke="#1570EF" />
+                </div>
+                <span className="title">Lokasyon Detayları</span>
+              </div>
+              <button
+                className="header-action"
+                onClick={() => {
+                  setShowModal(true);
+                }}
+              >
+                <EditPenSvg />
+                <span>Düzenle</span>
+              </button>
             </div>
-            <span className="title">Lokasyon Detayları</span>
           </div>
           <div className="data-details__item-body">
             {detailsLocationData?.map((item) => {
@@ -81,17 +88,7 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
           </div>
         </div>
       </div>
-      <Drawer
-        isOpen={showModal}
-        onClose={handleCloseModal}
-        title={"Kesinti Tamamlama Bilgileri"}
-        onSubmit={handleConfirm}
-        submitBtnText="Kaydet"
-        closeBtnText="Vazgeç"
-        size="lg"
-      >
-        <UpdateDataModal />
-      </Drawer>
+      <EditDataDetail setShowEdit={setShowModal} showEdit={showModal} />
     </>
   );
 };

@@ -53,7 +53,6 @@ const NotificationTable = () => {
     fetchHook: useNotifcation,
     getRowId: (item) => item.notificationId,
   });
-  console.log("🚀 ~ NotificationTable ~ page:", page);
   const { contextMenu, contextMenuRef, openContextMenu, closeContextMenu } =
     useContextMenu({ selectedRows, setSelectedRows });
   const { t } = useTranslation();

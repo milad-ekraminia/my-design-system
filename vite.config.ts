@@ -1,22 +1,22 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
-import { visualizer } from "rollup-plugin-visualizer";
+// import { visualizer } from "rollup-plugin-visualizer";
 
 export default defineConfig({
   base: "/",
   plugins: [react()],
   build: {
     rollupOptions: {
-      plugins: [
-        visualizer({
-          filename: "stats.html",
-          template: "treemap",
-          gzipSize: true,
-          brotliSize: true,
-          open: true,
-        }),
-      ],
+      // plugins: [
+      //   visualizer({
+      //     filename: "stats.html",
+      //     template: "treemap",
+      //     gzipSize: true,
+      //     brotliSize: true,
+      //     open: true,
+      //   }),
+      // ],
       output: {
         manualChunks(id) {
           if (!id) return;

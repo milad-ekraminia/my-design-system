@@ -14,7 +14,7 @@ const MwmoErrorPageContent = ({
         <div className="dv-error__content-section__content__inner">
           <div className="dv-error__content-section__content__inner-background"></div>
           <div className="text-box">
-            <h1>{status ?? 404} hatasi</h1>
+            <h1>{status ?? 404} Hatası</h1>
             <h3 className="desc">{text}</h3>
           </div>
           <CustomErrorButtons

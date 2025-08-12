@@ -14,10 +14,11 @@ export const ControllableTabs = ({
   return (
     <div className="controllable-tabs">
       {tabList?.map((item: any) => {
+      console.log("🚀 ~ map ~ item:", item)
         return (
           <ControllableTabItem
             data={item}
-            key={item?.id}
+            key={item?.outageId ?? item?.ompName}
             refreshHandler={refreshHandler}
           />
         );

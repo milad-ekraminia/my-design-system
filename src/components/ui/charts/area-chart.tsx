@@ -1,5 +1,5 @@
 import { ApexOptions } from "apexcharts";
-import React, { Suspense } from "react";
+import React, { Suspense, useMemo } from "react";
 import { Loader } from "../loader/loader";
 const Chart = React.lazy(() => import("react-apexcharts"));
 interface AreaChartProps {
@@ -27,45 +27,48 @@ const AreaChart = ({
       data: data,
     },
   ];
-  const options: ApexOptions = {
-    chart: {
-      type: "area",
-      height: 320,
-      zoom: {
+  const options: ApexOptions = useMemo(
+    () => ({
+      chart: {
+        type: "area",
+        height: 320,
+        zoom: {
+          enabled: false,
+        },
+        toolbar: {
+          show: false,
+        },
+      },
+      dataLabels: {
         enabled: false,
       },
-      toolbar: {
-        show: false,
-      },
-    },
-    dataLabels: {
-      enabled: false,
-    },
 
-    stroke: {
-      curve: curveType,
-      width: 2,
-    },
-    xaxis: {
-      type: type,
-      categories: categories,
-      tickAmount: Math.min(12, categories.length),
-      labels: {
-        rotate: 0, // 👈 prevent rotation
+      stroke: {
+        curve: curveType,
+        width: 2,
       },
-    },
-    markers: {
-      size: 0,
-    },
-    tooltip: {
-      marker: {
-        show: false,
+      xaxis: {
+        type: type,
+        categories: categories,
+        tickAmount: Math.min(12, categories.length),
+        labels: {
+          rotate: 0, // 👈 prevent rotation
+        },
       },
-    },
-    legend: {
-      horizontalAlign: "left",
-    },
-  };
+      markers: {
+        size: 0,
+      },
+      tooltip: {
+        marker: {
+          show: false,
+        },
+      },
+      legend: {
+        horizontalAlign: "left",
+      },
+    }),
+    [curveType, type, categories]
+  );
 
   return (
     <div className="fill-map-wrapper ">

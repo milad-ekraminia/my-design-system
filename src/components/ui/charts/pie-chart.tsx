@@ -1,5 +1,5 @@
 import { ApexOptions } from "apexcharts";
-import React, { Suspense } from "react";
+import React, { Suspense, useMemo } from "react";
 import { Loader } from "../loader/loader";
 const Chart = React.lazy(() => import("react-apexcharts"));
 interface PieChartProps {
@@ -9,43 +9,46 @@ interface PieChartProps {
 }
 
 const PieChart = ({ series, labels, height }: PieChartProps) => {
-  const chartOptions: ApexOptions = {
-    chart: {
-      type: "pie",
-    },
-    labels,
-    legend: {
-      show: false,
-    },
-    colors: ["#2E90FA", "#B2DDFF"],
-    dataLabels: {
-      enabled: false,
-    },
-    tooltip: {
-      custom: function ({ series, seriesIndex, w }) {
-        const value = series?.[seriesIndex] + "%";
-        const label = w.config.labels?.[seriesIndex];
+  const chartOptions: ApexOptions = useMemo(
+    () => ({
+      chart: {
+        type: "pie",
+      },
+      labels,
+      legend: {
+        show: false,
+      },
+      colors: ["#2E90FA", "#B2DDFF"],
+      dataLabels: {
+        enabled: false,
+      },
+      tooltip: {
+        custom: function ({ series, seriesIndex, w }) {
+          const value = series?.[seriesIndex] + "%";
+          const label = w.config.labels?.[seriesIndex];
 
-        return `
+          return `
           <div class="donut-tooltip">
             <span>${label}: ${value ?? "No Data"}</span>
           </div>
         `;
-      },
-    },
-    states: {
-      hover: {
-        filter: {
-          type: "none",
         },
       },
-      active: {
-        filter: {
-          type: "none",
+      states: {
+        hover: {
+          filter: {
+            type: "none",
+          },
+        },
+        active: {
+          filter: {
+            type: "none",
+          },
         },
       },
-    },
-  };
+    }),
+    []
+  );
 
   return (
     <div className="chart-wrapper">

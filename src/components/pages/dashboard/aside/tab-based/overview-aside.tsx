@@ -1,12 +1,14 @@
-import AreaChart from "@/components/ui/charts/area-chart";
-import DonutChart from "@/components/ui/charts/donut-chart";
+const AreaChart = React.lazy(() => import("@/components/ui/charts/area-chart"));
+const DonutChart = React.lazy(
+  () => import("@/components/ui/charts/donut-chart")
+);
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import Toggle from "@/components/ui/input/toggle-button/Toggle";
 import { Loader } from "@/components/ui/loader/loader";
 import { districts, type District } from "@/helpers/data/dashboard";
 import { useAsideChartApi } from "@/hooks/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import SideChartContainer from "../side-chart-container";
 
 interface OutageData {

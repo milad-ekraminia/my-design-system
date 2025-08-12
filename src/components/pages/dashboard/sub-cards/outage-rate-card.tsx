@@ -1,9 +1,10 @@
-import PieChart from "@/components/ui/charts/pie-chart";
+const PieChart = React.lazy(() => import("@/components/ui/charts/pie-chart"));
 import { Loader } from "@/components/ui/loader/loader";
 import { calculateChange, calculatePortion } from "@/helpers/calculateChange";
 import { getClassNames } from "@/helpers/get-class-names";
 import { usePlannedAndUnplannedOutageRate } from "@/hooks/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
+import React from "react";
 
 const OutageRateCard = () => {
   const labels = ["Planlı", "Plansız"];

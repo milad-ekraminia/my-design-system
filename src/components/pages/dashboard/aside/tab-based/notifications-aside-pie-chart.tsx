@@ -1,8 +1,9 @@
-import PieChart from "@/components/ui/charts/pie-chart";
+const PieChart = React.lazy(() => import("@/components/ui/charts/pie-chart"));
 import { Loader } from "@/components/ui/loader/loader";
 import {  calculatePortion } from "@/helpers/calculateChange";
 import { usePlumbedNotificationRate } from "@/hooks/dashboard";
 import SideChartContainer from "../side-chart-container";
+import React from "react";
 
 const NotificationsAsidePieChart = () => {
   const labels = ["Tesisatlı", "Tesisatsız"];

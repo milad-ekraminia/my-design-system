@@ -1,8 +1,8 @@
-import AreaChart from "@/components/ui/charts/area-chart";
+const AreaChart = React.lazy(() => import("@/components/ui/charts/area-chart"));
 import DateInput from "@/components/ui/input/date-input/date-input";
 import { Loader } from "@/components/ui/loader/loader";
 import { useNumberOfInterruptionsByDay } from "@/hooks/dashboard";
-import { useState } from "react";
+import React, { useState } from "react";
 import SideChartContainer from "../side-chart-container";
 
 const OutagesAside = () => {

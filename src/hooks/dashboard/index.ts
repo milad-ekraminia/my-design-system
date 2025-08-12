@@ -1,8 +1,24 @@
-import { fetchActiveNotificationCount, fetchActivePlannedOutage, fetchActiveUnplannedOutage, fetchEnergizedOutage } from "@/services/dashboard/cards";
-import { fetchNotificationByCity, fetchNotificationSourceSystemCount, fetchPlumbedNotificationRate } from "@/services/dashboard/notifications-tab";
-import { fetchCountByHourWithCity, fetchNotificationSourceRate } from "@/services/dashboard/notificationSourceRate";
+import { STALE_TIMES } from "@/helpers/data/query";
+import {
+  fetchActiveNotificationCount,
+  fetchActivePlannedOutage,
+  fetchActiveUnplannedOutage,
+  fetchEnergizedOutage,
+} from "@/services/dashboard/cards";
+import {
+  fetchNotificationByCity,
+  fetchNotificationSourceSystemCount,
+  fetchPlumbedNotificationRate,
+} from "@/services/dashboard/notifications-tab";
+import {
+  fetchCountByHourWithCity,
+  fetchNotificationSourceRate,
+} from "@/services/dashboard/notificationSourceRate";
 import { fetchNumberOfOutagesCityAndDistrict } from "@/services/dashboard/numberOfOutagesCityAndDistrict";
-import { fetchNumberOfInterruptionsByDay, fetchOutageByCityWithHour } from "@/services/dashboard/outages-tab";
+import {
+  fetchNumberOfInterruptionsByDay,
+  fetchOutageByCityWithHour,
+} from "@/services/dashboard/outages-tab";
 import { fetchPlannedAndUnplannedOutageRate } from "@/services/dashboard/plannedAndUnplannedOutageRate";
 import { fetchSubscriberWithoutEnergyCount } from "@/services/dashboard/subsciberWithoutEnergyCount";
 import { CardParams } from "@/types/services/cards";
@@ -13,7 +29,7 @@ export const useActiveUnplannedOutage = (params: CardParams) => {
   return useQuery({
     queryKey: ["ActiveUnplannedOutage", params], // cache will vary by param
     queryFn: () => fetchActiveUnplannedOutage(params),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
@@ -21,7 +37,7 @@ export const useActivePlannedOutage = (params: CardParams) => {
   return useQuery({
     queryKey: ["ActivePlannedOutage", params], // cache will vary by param
     queryFn: () => fetchActivePlannedOutage(params),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
@@ -29,7 +45,7 @@ export const useActiveNotificationCount = (params: CardParams) => {
   return useQuery({
     queryKey: ["ActiveNotificationCount", params], // cache will vary by param
     queryFn: () => fetchActiveNotificationCount(params),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
@@ -37,7 +53,7 @@ export const useEnergizedOutage = (params: CardParams) => {
   return useQuery({
     queryKey: ["EnergizedOutage", params], // cache will vary by param
     queryFn: () => fetchEnergizedOutage(params),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
@@ -62,7 +78,7 @@ export const useDashboardCards = (params: CardParams) => {
       data: useEnergizedOutage(params).data,
       isLoading: useEnergizedOutage(params).isLoading,
       error: useEnergizedOutage(params).error,
-    }
+    },
   };
 };
 
@@ -86,16 +102,15 @@ export const useAsideChartApi = (params: CardParams) => {
 
   return {
     getNotificationSourceRate,
-    getCountByHourWithCity
-  }
-
+    getCountByHourWithCity,
+  };
 };
 
 export const usePlannedAndUnplannedOutageRate = (params: CardParams) => {
   return useQuery({
     queryKey: ["PlannedAndUnplannedOutageRate", params], // cache will vary by param
     queryFn: () => fetchPlannedAndUnplannedOutageRate(params),
-    staleTime: 1000 * 15, // 15 seconds
+        staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
@@ -103,7 +118,7 @@ export const usePlumbedNotificationRate = () => {
   return useQuery({
     queryKey: ["PlumbedNotificationRate"],
     queryFn: () => fetchPlumbedNotificationRate(),
-    staleTime: 1000 * 15, // 15 seconds
+        staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
@@ -111,7 +126,7 @@ export const useNumberOfOutagesCityAndDistrict = (params: CardParams) => {
   return useQuery({
     queryKey: ["NumberOfOutagesCityAndDistrict", params], // cache will vary by param
     queryFn: () => fetchNumberOfOutagesCityAndDistrict(params),
-    staleTime: 1000 * 15, // 15 seconds
+        staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
@@ -119,15 +134,17 @@ export const useSubscriberWithoutEnergyCount = () => {
   return useQuery({
     queryKey: ["SubscriberWithoutEnergyCount"], // cache will vary by param
     queryFn: fetchSubscriberWithoutEnergyCount,
-    staleTime: 1000 * 15, // 15 seconds
+        staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
-export const useNumberOfInterruptionsByDay = (params: numberOfInterruptionsByDayParams) => {
+export const useNumberOfInterruptionsByDay = (
+  params: numberOfInterruptionsByDayParams
+) => {
   return useQuery({
     queryKey: ["NumberOfInterruptionsByDay", params], // cache will vary by param
     queryFn: () => fetchNumberOfInterruptionsByDay(params),
-    staleTime: 1000 * 15, // 15 seconds
+        staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
@@ -135,20 +152,23 @@ export const useNotificationSourceSystemCount = () => {
   return useQuery({
     queryKey: ["NotificationSourceSystemCount"], // cache will vary by param
     queryFn: fetchNotificationSourceSystemCount,
-    staleTime: 1000 * 15, // 15 seconds
+        staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
-export const useNotificationByCity = (params: numberOfInterruptionsByDayParams) => {
+export const useNotificationByCity = (
+  params: numberOfInterruptionsByDayParams
+) => {
   return useQuery({
     queryKey: ["NotificationByCity", params], // cache will vary by param
-    queryFn: () => fetchNotificationByCity({
-      dataParams: {
-        start: params.start,
-        end: params.end
-      }
-    }),
-    staleTime: 1000 * 15, // 15 seconds
+    queryFn: () =>
+      fetchNotificationByCity({
+        dataParams: {
+          start: params.start,
+          end: params.end,
+        },
+      }),
+        staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
@@ -156,6 +176,6 @@ export const useGetOutageByCityWithHourGroup = () => {
   return useQuery({
     queryKey: ["GetOutageByCityWithHourGroup"], // cache will vary by param
     queryFn: fetchOutageByCityWithHour,
-    staleTime: 1000 * 15, // 15 seconds
+        staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };

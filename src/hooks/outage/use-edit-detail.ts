@@ -30,8 +30,6 @@ export const useEditDetailFormLogic = ({
     stationId: data?.stationId || "",
     cbsId: data?.cbsId || "",
   };
-  console.log("🚀 ~ useEditDetailFormLogic ~ defaultValues:", defaultValues);
-
   const {
     control,
     handleSubmit,

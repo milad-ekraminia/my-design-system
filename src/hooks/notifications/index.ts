@@ -1,3 +1,4 @@
+import { STALE_TIMES } from "@/helpers/data/query";
 import { fetchActiveNotificationCount } from "@/services/dashboard/cards";
 import {
   fetchAssignToInterruption,
@@ -28,7 +29,7 @@ export const useActiveNotificationCount = (params: CardParams) => {
   return useQuery({
     queryKey: ["ActiveNotificationCount", params], // cache will vary by param
     queryFn: () => fetchActiveNotificationCount(params),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
@@ -36,7 +37,7 @@ export const useFetchCancelNotificationCount = () => {
   return useQuery({
     queryKey: ["CancelNotificationCount"], // cache will vary by param
     queryFn: fetchCancelNotificationCount,
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
@@ -44,7 +45,7 @@ export const useFetchOutagesAssignedNotificationCount = () => {
   return useQuery({
     queryKey: ["OutagesAssignedNotificationCount"], // cache will vary by param
     queryFn: fetchOutagesAssignedNotificationCount,
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
@@ -82,7 +83,8 @@ export const useNotifcation = (
         appliedFilters,
         sorting,
       }),
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
+
     refetchInterval: 1000 * 60 * 5,
   });
 };
@@ -128,8 +130,7 @@ export const useStationIdFromCbsId = ({ cbsIds }: { cbsIds: any }) => {
         cbsIds,
       }),
     enabled: cbsIds?.length > 0,
-
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
 };
 export const useStationWithAddress = ({
@@ -150,7 +151,7 @@ export const useStationWithAddress = ({
         stationId,
       }),
     enabled: !!city && !!district && !!neighborhood && !!stationId, // only run if all are filled
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
 };
 export const useAssignToInterruption = ({
@@ -168,7 +169,7 @@ export const useAssignToInterruption = ({
         outageId,
       }),
     enabled: notificationsId?.length > 0 && !!outageId,
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
 };
 export const useAssignToInterruptionPost = () => {
@@ -191,7 +192,7 @@ export const useSeperateInterruption = ({
         outageId,
       }),
     enabled: notificationsId?.length > 0 && !!outageId,
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
 };
 export const useSeperateToInterruptionPost = () => {

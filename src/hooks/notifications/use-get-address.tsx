@@ -1,15 +1,15 @@
+import { STALE_TIMES } from "@/helpers/data/query";
 import {
   fetchAddress,
   fetchAddressWithStationId,
 } from "@/services/notifications/get-address";
 import { useQuery } from "@tanstack/react-query";
 
-
 export const useCityAddressData = () => {
   return useQuery({
     queryKey: ["getCitiesAddresses"],
     queryFn: () => fetchAddress({}),
-    staleTime: 1000 * 15,
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 export const useDistrictsAddressData = ({
@@ -20,7 +20,7 @@ export const useDistrictsAddressData = ({
   return useQuery({
     queryKey: ["getDistrictsAddresses", cityId],
     queryFn: () => fetchAddress({ city: cityId }),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
     enabled: !!cityId,
   });
 };
@@ -34,7 +34,7 @@ export const useNeighborhoodsAddresses = ({
   return useQuery({
     queryKey: ["getneighborhoodsAddresses", cityId, districtID],
     queryFn: () => fetchAddress({ city: cityId, district: districtID }),
-    staleTime: 1000 * 15,
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
     enabled: !!cityId && !!districtID,
   });
 };
@@ -51,7 +51,8 @@ export const useFullAddresses = ({
     queryKey: ["getFullAddresses", cityId, districtID, neighbourhood],
     queryFn: () =>
       fetchAddress({ city: cityId, district: districtID, neighbourhood }),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
+    // 15 seconds
     enabled: !!cityId && !!districtID && !!neighbourhood,
   });
 };
@@ -70,10 +71,13 @@ export const useOmpAddresses = ({
     queryKey: ["getOmpAddresses", cityId, districtID, neighbourhood, stationId],
     queryFn: () =>
       fetchAddressWithStationId({
-        city: cityId, district: districtID, neighbourhood,
+        city: cityId,
+        district: districtID,
+        neighbourhood,
         stationId,
       }),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
+    // 15 seconds
     enabled: !!cityId && !!districtID && !!neighbourhood && !!stationId,
   });
 };

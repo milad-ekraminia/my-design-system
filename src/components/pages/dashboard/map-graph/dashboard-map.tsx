@@ -1,10 +1,10 @@
+import React, { Suspense, useState } from "react";
 import MapGraphCustomLegend from "@/components/ui/charts/custom-legends/map-graph-custom-legend";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { Loader } from "@/components/ui/loader/loader";
 import { districts } from "@/helpers/data/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import { DashboardMapProps } from "@/types/components/pages/dashboard";
-import React, { Suspense, useState } from "react";
 
 const BatmanSvg = React.lazy(() =>
   import("./map-svg/batman-map").then((m) => ({ default: m.BatmanSvg }))

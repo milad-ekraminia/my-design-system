@@ -1,5 +1,5 @@
-import { ApexOptions } from "apexcharts";
 import React, { Suspense, useMemo } from "react";
+import { ApexOptions } from "apexcharts";
 import { Loader } from "../loader/loader";
 const Chart = React.lazy(() => import("react-apexcharts"));
 const ColumnChart = () => {

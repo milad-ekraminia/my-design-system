@@ -1,3 +1,4 @@
+import React, { useEffect, useState } from "react";
 const AreaChart = React.lazy(() => import("@/components/ui/charts/area-chart"));
 const DonutChart = React.lazy(
   () => import("@/components/ui/charts/donut-chart")
@@ -8,7 +9,6 @@ import { Loader } from "@/components/ui/loader/loader";
 import { districts, type District } from "@/helpers/data/dashboard";
 import { useAsideChartApi } from "@/hooks/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
-import React, { useEffect, useState } from "react";
 import SideChartContainer from "../side-chart-container";
 
 interface OutageData {

@@ -1,9 +1,9 @@
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 import Tabs from "@/components/ui/tabs/tabs";
-import { useState } from "react";
 import { EditDataDetailAdress } from "./edit-data-detail-address";
 import { EditDataDetailCbs } from "./edit-data-detail-cbs";
 import { Button } from "@/components/ui/button/button";
+import { useEditDetailFormLogic } from "@/hooks/outage/use-edit-detail";
 
 const tabs = [
   { id: 0, title: "Adres", active: true, value: "address" },
@@ -12,12 +12,43 @@ const tabs = [
 export const EditDataDetail = ({
   setShowEdit,
   showEdit,
+  addressData,
+  data,
 }: {
-  setShowEdit: any;
   showEdit: boolean;
+  setShowEdit: any;
+  data: any;
+  addressData: any;
 }) => {
-  const [activeTab, setActiveTab] = useState("address");
+  const {
+    control,
+    errors,
+    activeTab,
+    setActiveTab,
+    city,
+    district,
+    neighborhood,
+    chosenStationId,
+    cities,
+    districts,
+    neighbourhoods,
+    fullAddressData,
+    ompData,
+    loadingStates,
+  } = useEditDetailFormLogic({
+    data,
+    addressData,
+    onClose: () => {
+      setShowEdit(false);
+    },
+  });
+  console.log(
+    "🚀 ~ EditDataDetail ~ city:",
+    city,
+    district,
+    neighborhood,
 
+  );
   return (
     <Modal onClose={() => setShowEdit(false)} isOpen={showEdit}>
       <div className="edit-data-detail-modal">
@@ -27,7 +58,20 @@ export const EditDataDetail = ({
         <div className="edit-body">
           <Tabs tabs={tabs} activeTab={activeTab} onTabClick={setActiveTab} />
           {activeTab == "address" ? (
-            <EditDataDetailAdress />
+            <EditDataDetailAdress
+              errors={errors}
+              control={control}
+              cities={cities}
+              districts={districts}
+              neighbourhoods={neighbourhoods}
+              fullAddressData={fullAddressData}
+              ompData={ompData}
+              city={city}
+              district={district}
+              neighborhood={neighborhood}
+              chosenStationId={chosenStationId}
+              {...loadingStates}
+            />
           ) : (
             <EditDataDetailCbs />
           )}

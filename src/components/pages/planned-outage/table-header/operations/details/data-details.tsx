@@ -87,7 +87,12 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
           </div>
         </div>
       </div>
-      <EditDataDetail setShowEdit={setShowModal} showEdit={showModal} />
+      <EditDataDetail
+        setShowEdit={setShowModal}
+        showEdit={showModal}
+        data={data}
+        addressData={addressData}
+      />
     </>
   );
 };

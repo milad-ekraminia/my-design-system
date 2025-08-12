@@ -2,8 +2,7 @@ import Table from "@/components/ui/Table/table";
 import Tabs from "@/components/ui/tabs/tabs";
 import {
   outageDetailsTabs,
-  tabFiveColumn as tabFiveColumnConfig,
-  tabSixColumn,
+  stepsTabColumn as stepsTabColumnConfig,
 } from "@/helpers/data/outage";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useEffect, useState } from "react";
@@ -36,7 +35,7 @@ const DetailsDrawer = ({
     onClose();
     dispatch(openDrawer({ title: "TBC524", type, id, rowData }));
   };
-  const tabFiveColumn = tabFiveColumnConfig(handleRowClick);
+  const stepsTabColumn = stepsTabColumnConfig(handleRowClick);
   useEffect(() => {
     setActiveTableData(tabContent[activeTab]?.data);
     deselectAllRows();
@@ -67,12 +66,7 @@ const DetailsDrawer = ({
   const tabContent: Record<string, { data: any[]; column: any[] }> = {
     levels: {
       data: [],
-      column: [...tabFiveColumn],
-    },
-
-    logs: {
-      data: [],
-      column: [...tabSixColumn],
+      column: [...stepsTabColumn],
     },
   };
 
@@ -103,9 +97,7 @@ const DetailsDrawer = ({
         <DetailDevices chosenRows={chosenRows[0]} />
       ) : null}
       {activeTab == "documents" ? (
-        <DetailListDocuments
-          chosenRows={chosenRows[0]}
-        />
+        <DetailListDocuments chosenRows={chosenRows[0]} />
       ) : null}
       {activeTab == "logs" ? <DetailLogs chosenRows={chosenRows[0]} /> : null}
       {activeTab == "levels" ? (

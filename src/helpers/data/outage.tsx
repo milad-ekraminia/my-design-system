@@ -529,7 +529,7 @@ export const redirectOutage = [
   { title: "İlçe", value: "Sur" },
 ];
 
-export const tabTwoColumn = (
+export const detailInteruptionTabColumn = (
   handleRowClick: (rowData: number, type: string) => void
 ) => [
   {
@@ -611,7 +611,7 @@ export const tabTwoColumn = (
   },
 ];
 
-export const tabThreeColumn = (
+export const notificationTabColumn = (
   handleRowClick: (id: any, rowData: any, type: string) => void,
   t: TFunction
 ) => [
@@ -740,7 +740,7 @@ export const tabThreeColumn = (
   },
 ];
 
-export const tabFourColumn = [
+export const devicesTabColumn = [
   {
     header: "Cihaz Seri Numarası",
     accessorKey: "sourceSystemDeviceId",
@@ -793,7 +793,7 @@ export const tabFourColumn = [
   },
 ];
 
-export const tabFiveColumn = (
+export const stepsTabColumn = (
   handleRowClick: (id: any, rowData: number, type: string) => void
 ) => [
   {
@@ -808,22 +808,7 @@ export const tabFiveColumn = (
     accessorKey: "outageNumber",
     flex: "unset",
     size: 200,
-    sortType: "numeric", // Sort behavior
-    // cell: ({ getValue }) => (
-    //   <button
-    //     className="outage-document-cell"
-    //     onClick={() => handleRowClick(getValue(), "outage")}
-    //     style={{
-    //       cursor: "pointer",
-    //       color: "blue",
-    //       background: "none",
-    //       fontSize: "16px",
-    //       textDecorationLine: "underline",
-    //     }}
-    //   >
-    //     <span>{getValue()}</span>
-    //   </button>
-    // ),
+    sortType: "numeric", 
     cell: ({ row }: any) => {
       const info = row.original;
 
@@ -890,7 +875,7 @@ export const tabFiveColumn = (
   },
 ];
 
-export const tabSixColumn = [
+export const logTabColumn = [
   {
     header: "Kullanıcı",
     accessorKey: "kullanici",

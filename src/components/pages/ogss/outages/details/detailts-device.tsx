@@ -1,6 +1,6 @@
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import { tabFourColumn as tabFourColumnConfig } from "@/helpers/data/outage-tree-detail";
+import { devicesTabColumn as devicesTabColumnConfig } from "@/helpers/data/outage-tree-detail";
 import { useOutageDetailDevices } from "@/hooks/outage/use-get-detail-drawer";
 import { useState } from "react";
 import { useSelector } from "react-redux";
@@ -25,14 +25,14 @@ export const DetailTreeDevices = ({
     setPage(newPage);
   };
   const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
-  const tabFourColumn = tabFourColumnConfig(
+  const devicesTabColumn = devicesTabColumnConfig(
     NodeElementHandler,
     highlightedNodes?.markedDevice
   );
   return (
     <Table
       data={data?.data?.items ?? []}
-      columns={tabFourColumn}
+      columns={devicesTabColumn}
       isLoading={isLoading || isPending}
       renderLoading={() => <Loader />}
       maxHeight="600px"

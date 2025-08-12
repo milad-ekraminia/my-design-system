@@ -1,6 +1,6 @@
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import { tabTwoColumn as tabTwoColumnConfig } from "@/helpers/data/outage-tree-detail";
+import { detailInteruptionColumn as detailInteruptionColumnConfig } from "@/helpers/data/outage-tree-detail";
 import { useOutageDetailCombinedDeductions } from "@/hooks/outage/use-get-detail-drawer";
 import { useState } from "react";
 import { useSelector } from "react-redux";
@@ -18,7 +18,11 @@ export const DetailInterruptions = ({
   const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
 
   const pageSize = 10;
-  const tabTwoColumn = tabTwoColumnConfig(handleRowClick, NodeElementHandler ,highlightedNodes?.markedOutage);
+  const detailInteruptionColumn = detailInteruptionColumnConfig(
+    handleRowClick,
+    NodeElementHandler,
+    highlightedNodes?.markedOutage
+  );
   const { data, isLoading, isPending } = useOutageDetailCombinedDeductions({
     page,
     pageSize,
@@ -30,7 +34,7 @@ export const DetailInterruptions = ({
   return (
     <Table
       data={data?.data?.items ?? []}
-      columns={tabTwoColumn}
+      columns={detailInteruptionColumn}
       isLoading={isLoading || isPending}
       renderLoading={() => <Loader />}
       maxHeight="600px"

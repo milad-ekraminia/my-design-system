@@ -1,6 +1,6 @@
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import { tabTwoColumn as tabTwoColumnConfig } from "@/helpers/data/outage";
+import { detailInteruptionTabColumn as detailInteruptionTabColumnConfig } from "@/helpers/data/outage";
 import { useOutageDetailCombinedDeductions } from "@/hooks/outage/use-get-detail-drawer";
 import { useState } from "react";
 
@@ -14,7 +14,8 @@ export const DetailInterruptions = ({
   const [page, setPage] = useState<number>(0);
 
   const pageSize = 10;
-  const tabTwoColumn = tabTwoColumnConfig(handleRowClick);
+  const detailInteruptionColumn =
+    detailInteruptionTabColumnConfig(handleRowClick);
   const { data, isLoading, isPending } = useOutageDetailCombinedDeductions({
     page,
     pageSize,
@@ -26,7 +27,7 @@ export const DetailInterruptions = ({
   return (
     <Table
       data={data?.data?.items ?? []}
-      columns={tabTwoColumn}
+      columns={detailInteruptionColumn}
       isLoading={isLoading || isPending}
       renderLoading={() => <Loader />}
       maxHeight="400px"

@@ -1,6 +1,6 @@
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import { tabFourColumn } from "@/helpers/data/outage";
+import { devicesTabColumn } from "@/helpers/data/outage";
 import { useOutageDetailDevices } from "@/hooks/outage/use-get-detail-drawer";
 import { useState } from "react";
 import { useSelector } from "react-redux";
@@ -21,7 +21,7 @@ export const DetailDevices = ({ chosenRows }: { chosenRows: any }) => {
   return (
     <Table
       data={data?.data?.items ?? []}
-      columns={tabFourColumn}
+      columns={devicesTabColumn}
       isLoading={isLoading || isPending}
       renderLoading={() => <Loader />}
       maxHeight="400px"

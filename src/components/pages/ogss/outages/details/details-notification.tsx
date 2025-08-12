@@ -1,6 +1,6 @@
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import { tabThreeColumn as tabThreeColumnConfig } from "@/helpers/data/outage-tree-detail";
+import { notificationTabColumn as notificationTabColumnConfig } from "@/helpers/data/outage-tree-detail";
 import { useOutageDetailNotifications } from "@/hooks/outage/use-get-detail-drawer";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -22,7 +22,7 @@ export const DetailTreeNotifications = ({
       (state: any) => state.highlightedNodes
     );
 
-  const tabThreeColumn = tabThreeColumnConfig(
+  const notificationTabColumn = notificationTabColumnConfig(
     handleRowClick,
     t,
     NodeElementHandler,
@@ -39,7 +39,7 @@ export const DetailTreeNotifications = ({
   return (
     <Table
       data={data?.data?.items ?? []}
-      columns={tabThreeColumn}
+      columns={notificationTabColumn}
       isLoading={isLoading || isPending}
       renderLoading={() => <Loader />}
       maxHeight="600px"

@@ -1,50 +1,143 @@
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
-import { drawerFormsSelectOptions } from "@/helpers/data/outage";
-const addressSelectOptions = drawerFormsSelectOptions[0];
+import { Controller } from "react-hook-form";
 
-export const EditDataDetailCbs = () => {
+export const EditDataDetailCbs = ({
+  control,
+  cities,
+  districts,
+  neighbourhoods,
+  fullAddressData,
+  ompData,
+}: {
+  control: any;
+  cities: any;
+  districts: any;
+  neighbourhoods: any;
+  fullAddressData: any;
+  ompData: any;
+}) => {
   return (
     <div className="edit-detail-form">
-      <Input readOnly label="CBS ID" placeholder="CBS ID girin" />
-      <SelectInput
-        placeholder="İlinizi seçin"
-        label="İl"
-        setValue={() => {}}
-        options={addressSelectOptions.il ?? []}
-        disabled
+      <Controller
+        name="cbsId"
+        control={control}
+        render={({ field }) => (
+          <Input
+            {...field}
+            label="CBS ID"
+            placeholder="CBS ID giriniz"
+            value={field.value}
+          />
+        )}
+      />{" "}
+      <Controller
+        name="city"
+        control={control}
+        render={({ field }) => (
+          <SelectInput
+            {...field}
+            label="İl"
+            placeholder="İl seçiniz"
+            options={
+              cities?.map((item: any) => ({
+                displayName: item?.cityName,
+                value: item?.cityCode,
+                id: item?.cityCode,
+              })) ?? []
+            }
+            selected={field.value}
+            setValue={field.onChange}
+            disabled
+          />
+        )}
       />
-      <SelectInput
-        placeholder="İlçenizi seçin"
-        label="İlçe"
-        setValue={() => {}}
-        options={addressSelectOptions.ilce ?? []}
-        disabled
+      {/* District */}
+      <Controller
+        name="district"
+        control={control}
+        render={({ field }) => (
+          <SelectInput
+            {...field}
+            label="İlçe"
+            placeholder="İlçe seçiniz"
+            options={
+              districts?.map((item: any) => ({
+                displayName: item?.districtName,
+                value: item?.districtCode,
+                id: item?.districtCode,
+              })) ?? []
+            }
+            selected={field.value}
+            setValue={field.onChange}
+            disabled
+          />
+        )}
       />
-
-      <SelectInput
-        placeholder="Mahallenizi seçin"
-        label="Mahalle"
-        setValue={() => {}}
-        options={addressSelectOptions.mahale ?? []}
-        disabled
+      {/* Neighborhood */}
+      <Controller
+        name="neighborhood"
+        control={control}
+        render={({ field }) => (
+          <SelectInput
+            {...field}
+            label="Mahalle"
+            placeholder="Mahalle seçiniz"
+            options={
+              neighbourhoods?.map((item: any) => ({
+                displayName: item?.neighbourhoodName,
+                value: item?.neighbourhoodCode,
+                id: item?.neighbourhoodCode,
+              })) ?? []
+            }
+            selected={field.value}
+            setValue={field.onChange}
+            disabled
+          />
+        )}
       />
-
-      <SelectInput
-        placeholder="İstasyonunuzu girin"
-        label="İstasyon"
-        setValue={() => {}}
-        options={addressSelectOptions.istasyon ?? []}
-        disabled
+      <Controller
+        name="stationId"
+        control={control}
+        render={({ field }) => (
+          <SelectInput
+            {...field}
+            label="İstasyon"
+            placeholder="İstasyon giriniz"
+            options={
+              fullAddressData?.map((item: any) => ({
+                displayName: item?.stationName,
+                value: item?.stationId,
+                id: item?.stationId,
+              })) ?? []
+            }
+            selected={field.value}
+            setValue={field.onChange}
+            disabled
+          />
+        )}
       />
-
-      <SelectInput
-        placeholder="Kesintı Noktaları seçin"
-        label="Kesintı Noktaları"
-        setValue={() => {}}
-        options={addressSelectOptions.hucre ?? []}
-        disabled
+      <Controller
+        name="cbsId"
+        control={control}
+        render={({ field }) => (
+          <SelectInput
+            {...field}
+            placeholder="Hücre seçiniz"
+            label="Kesinti Noktaları"
+            options={
+              ompData?.map((item: any) => ({
+                displayName: item?.ompName,
+                value: item?.cbsid,
+                id: item?.cbsid,
+              })) ?? []
+            }
+            selected={field.value}
+            setValue={(val: any) => field.onChange(val)}
+            disabled
+          />
+        )}
       />
     </div>
   );
-}
+};

@@ -42,13 +42,7 @@ export const EditDataDetail = ({
       setShowEdit(false);
     },
   });
-  console.log(
-    "🚀 ~ EditDataDetail ~ city:",
-    city,
-    district,
-    neighborhood,
 
-  );
   return (
     <Modal onClose={() => setShowEdit(false)} isOpen={showEdit}>
       <div className="edit-data-detail-modal">
@@ -73,7 +67,14 @@ export const EditDataDetail = ({
               {...loadingStates}
             />
           ) : (
-            <EditDataDetailCbs />
+            <EditDataDetailCbs
+              control={control}
+              cities={cities}
+              districts={districts}
+              neighbourhoods={neighbourhoods}
+              fullAddressData={fullAddressData}
+              ompData={ompData}
+            />
           )}
         </div>
         <div className="edit-footer">

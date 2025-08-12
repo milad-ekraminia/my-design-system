@@ -14,7 +14,6 @@ export const ControllableTabs = ({
   return (
     <div className="controllable-tabs">
       {tabList?.map((item: any) => {
-      console.log("🚀 ~ map ~ item:", item)
         return (
           <ControllableTabItem
             data={item}

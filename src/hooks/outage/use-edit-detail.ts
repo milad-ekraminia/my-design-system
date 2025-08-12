@@ -86,7 +86,6 @@ export const useEditDetailFormLogic = ({
     if (dataParams == "") {
       onClose();
     }
-    console.log("🚀 ~ onSubmit ~ dataParams:", dataParams);
   };
 
   return {

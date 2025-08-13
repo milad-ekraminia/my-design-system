@@ -189,14 +189,7 @@ const Table = <T,>({
             </div>
           </div>
         ) : null}
-        <table
-          className="table-x"
-          {...{
-            style: {
-              width: table.getCenterTotalSize(),
-            },
-          }}
-        >
+        <table className="table-x" style={{ width: "100%" }}>
           <TableHeader
             headerGroups={table.getHeaderGroups()}
             selectRowsHandler={selectRowsHandler}

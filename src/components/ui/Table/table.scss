@@ -63,11 +63,9 @@
       }
 
       .table-head {
-        // gap: var(--space-1);
         background-color: var(--base-white);
         border-radius: var(--radius-xl) var(--radius-xl) 0 0;
         padding: 0;
-        // border-bottom: 1px solid var(--border-secondary);
         display: table-header-group;
         position: sticky !important;
         top: 0;

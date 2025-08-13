@@ -649,19 +649,19 @@ export const notificationDetailsTableColumn = [
     header: "Tarih",
     accessorKey: "date",
     flex: "unset",
-    size: 150,
+    size: 500,
   },
   {
     header: "Açıklama",
     accessorKey: "explanation",
     flex: "unset",
-    size: 100,
+    size: 400,
   },
   {
     header: "Kullanıcı",
     accessorKey: "user",
     flex: "unset",
-    size: 100,
+    size: 400,
   },
 ];
 export const notificationDetailsTableData = [

@@ -1,4 +1,5 @@
 import "./assets/styles/app.scss";
+import "./assets/styles/pages.scss";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ReduxStoreProvider } from "./providers/redux-store-provider.tsx";

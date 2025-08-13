@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ActionRows } from "./action-rows";
-import "./index.scss";
+import "./ogss-outages.scss";
 import { ListSideBar } from "./list-sidebar";
 import { getClassNames } from "@/helpers/get-class-names";
 import { ControllableTabs } from "@/components/ui/controllable-tabs";

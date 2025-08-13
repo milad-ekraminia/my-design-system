@@ -177,7 +177,7 @@ const TableHeaderMemo = ({
                         }}
                       >
                         <SortSvg
-                          stroke={
+                          fill={
                             currentSort?.field === columnId
                               ? "var(--brand-600)"
                               : undefined

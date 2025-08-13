@@ -25,7 +25,7 @@ const SortableHeaderCell = ({
   const draggableStyle: React.CSSProperties = {
     transform: CSS.Transform.toString(transform),
     transition,
-    zIndex: isDragging ? 100 : 10, // Higher when dragging
+    zIndex: isDragging ? 100 : 0, // Higher when dragging
     ...style,
   };
 

@@ -1,32 +1,60 @@
+import React, { Suspense, useState } from "react";
 import MapGraphCustomLegend from "@/components/ui/charts/custom-legends/map-graph-custom-legend";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { Loader } from "@/components/ui/loader/loader";
 import { districts } from "@/helpers/data/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import { DashboardMapProps } from "@/types/components/pages/dashboard";
-import { useState } from "react";
-import { BatmanSvg } from "./map-svg/batman-map";
-import { DiyarbakirSvg } from "./map-svg/diyarbakir-map";
-import { MardinSvg } from "./map-svg/mardin-map";
-import { ProvinceMap } from "./map-svg/province-map";
-import { SanliurfaSvg } from "./map-svg/sanliurfa-map";
-import { SiirtSvg } from "./map-svg/siirt-map";
-import { SirnakSvg } from "./map-svg/sirnak-map";
 
-const DashboardMap = ({ title, legendItems, isLoading, data }: DashboardMapProps) => {
+const BatmanSvg = React.lazy(() =>
+  import("./map-svg/batman-map").then((m) => ({ default: m.BatmanSvg }))
+);
+const DiyarbakirSvg = React.lazy(() =>
+  import("./map-svg/diyarbakir-map").then((m) => ({ default: m.DiyarbakirSvg }))
+);
+// ... repeat for other SVG components
+const MardinSvg = React.lazy(() =>
+  import("./map-svg/mardin-map").then((m) => ({ default: m.MardinSvg }))
+);
+const ProvinceMap = React.lazy(() =>
+  import("./map-svg/province-map").then((m) => ({ default: m.ProvinceMap }))
+);
+const SanliurfaSvg = React.lazy(() =>
+  import("./map-svg/sanliurfa-map").then((m) => ({ default: m.SanliurfaSvg }))
+);
+const SiirtSvg = React.lazy(() =>
+  import("./map-svg/siirt-map").then((m) => ({ default: m.SiirtSvg }))
+);
+const SirnakSvg = React.lazy(() =>
+  import("./map-svg/sirnak-map").then((m) => ({ default: m.SirnakSvg }))
+);
+
+const DashboardMap = ({
+  title,
+  legendItems,
+  isLoading,
+  data,
+}: DashboardMapProps) => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
 
-  const [selectedMap, setSelectedMap] = useState<number | undefined>(1);
-
-  const mapComponents: Record<number, JSX.Element> = {
-    1: <SanliurfaSvg data={data?.find(elem => elem.city === "ŞANLIURFA")} />,
-    2: <DiyarbakirSvg data={data?.find(elem => elem.city === "DİYARBAKIR")} />,
-    3: <MardinSvg data={data?.find(elem => elem.city === "MARDİN")} />,
-    4: <BatmanSvg data={data?.find(elem => elem.city === "BATMAN")} />,
-    5: <SiirtSvg data={data?.find(elem => elem.city === "SİİRT")} />,
-    6: <SirnakSvg data={data?.find(elem => elem.city === "ŞIRNAK")} />,
+  const [selectedMap, setSelectedMap] = useState<any>(1);
+  const cityNames: Record<number, string> = {
+    1: "ŞANLIURFA",
+    2: "DİYARBAKIR",
+    3: "MARDİN",
+    4: "BATMAN",
+    5: "SİİRT",
+    6: "ŞIRNAK",
   };
-
+  const mapComponents: Record<number, React.FC<{ data?: any }>> = {
+    1: SanliurfaSvg,
+    2: DiyarbakirSvg,
+    3: MardinSvg,
+    4: BatmanSvg,
+    5: SiirtSvg,
+    6: SirnakSvg,
+  };
+  const SelectedMapComponent = mapComponents[selectedMap ?? 1];
   return (
     <div className="dashboard-map-container">
       <div className="dashboard-map-container__main">
@@ -34,40 +62,37 @@ const DashboardMap = ({ title, legendItems, isLoading, data }: DashboardMapProps
           <div className="dashboard-map-container__subject">
             <h1>{title}</h1>
           </div>
-          {
-            isLoading ? (
-              <Loader />
-            ) :
-              activeTab !== "overview" && (
-                <div className="dashboard-map-container__select">
-                  <SelectInput
-                    selected={1}
-                    dummySet={setSelectedMap}
-                    options={districts}
-                  />
-                </div>
-              )}
-        </div>
-        {
-          isLoading ? (
+          {isLoading ? (
             <Loader />
-          ) :
-            <>
-              {
-                activeTab === "overview" ? (
-                  <ProvinceMap />
-                ) : (
-                  mapComponents[selectedMap ?? 1]
-                )
-              }
-            </>}
-      </div>
-      {
-        isLoading ? (
+          ) : (
+            activeTab !== "overview" && (
+              <div className="dashboard-map-container__select">
+                <SelectInput
+                  selected={1}
+                  dummySet={setSelectedMap}
+                  options={districts}
+                />
+              </div>
+            )
+          )}
+        </div>
+        {isLoading ? (
           <Loader />
-        ) :
-          <MapGraphCustomLegend items={legendItems} />
-      }
+        ) : (
+          <Suspense fallback={<Loader />}>
+            {activeTab === "overview" ? (
+              <ProvinceMap />
+            ) : (
+              <SelectedMapComponent
+                data={data?.find(
+                  (elem) => elem.city === cityNames[selectedMap ?? 1]
+                )}
+              />
+            )}
+          </Suspense>
+        )}
+      </div>
+      {isLoading ? <Loader /> : <MapGraphCustomLegend items={legendItems} />}
     </div>
   );
 };

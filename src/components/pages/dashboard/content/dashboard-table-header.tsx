@@ -40,7 +40,7 @@ const DashboardTableHeader = ({ title, data, provinceValue, setProvinceValue, ci
             setValue={setCityValue}
             placeholder="İlçe seçiniz" />
         }
-        <Button variant="full" leftIcon={<DownloadSvg />}>
+        <Button variant="primary" leftIcon={<DownloadSvg />}>
           Dışa Aktar
         </Button>
       </div>

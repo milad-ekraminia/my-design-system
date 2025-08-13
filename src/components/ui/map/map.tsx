@@ -47,7 +47,7 @@ const BASE_LAYERS: TileBaseLayer[] = [
 
 const LAYER_LABELS = LAYER_NAMES.map((l) => l.split(":")[1]);
 
-export const OutageMap: React.FC = () => {
+const OutageMap: React.FC = () => {
   const [layerTree, toggleLayer] = useLayerTree(LAYER_NAMES, LAYER_LABELS);
   const position: [number, number] = [37.7, 40.5];
 
@@ -219,3 +219,4 @@ function MapClickClearHighlight({ onClear }: { onClear: () => void }) {
   });
   return null;
 }
+export default OutageMap;

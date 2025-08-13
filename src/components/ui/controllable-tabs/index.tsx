@@ -17,7 +17,7 @@ export const ControllableTabs = ({
         return (
           <ControllableTabItem
             data={item}
-            key={item?.id}
+            key={item?.outageId ?? item?.ompName}
             refreshHandler={refreshHandler}
           />
         );

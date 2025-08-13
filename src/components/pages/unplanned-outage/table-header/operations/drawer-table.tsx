@@ -5,10 +5,7 @@ import { useState } from "react";
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
-  title: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   data: any;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   columns: any;
 }
 

@@ -2,9 +2,10 @@ import { DownloadSvg } from "@/assets/icons/download-svg";
 import { SettingSvg } from "@/assets/icons/setting-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
-import SearchContent from "./search-content";
 import { AwaitingOutageOperations } from "./operations/awaiting-outage-operations";
 import { ApprovedOutageOperations } from "./operations/approved-outage-operations";
+import { ColumnSelector } from "@/components/ui/Table/columns-selector/columns-selector";
+import { ClearSvg } from "@/assets/icons/clear-svg";
 interface OutageTableHeaderProps {
   selectedRows: number[];
   selectedColumnKeys: string[];
@@ -17,6 +18,7 @@ interface OutageTableHeaderProps {
   direction: any;
   outageColumns: any;
   type: any;
+  appliedFilters: any;
 }
 const OutageTableHeader = ({
   selectedRows,
@@ -30,14 +32,24 @@ const OutageTableHeader = ({
   direction,
   outageColumns,
   type,
+  appliedFilters,
 }: OutageTableHeaderProps) => {
   return (
     <div className="table-wrapper__header">
       <span className="table-wrapper__header-title">{title}</span>
 
       <div className="table-wrapper__header-actions">
-        <Button variant="tertiary" onClick={onFilterClear}>
-          Tüm Filtreleri Temizle
+        <Button
+          variant="secondary-color"
+          onClick={onFilterClear}
+          leftIcon={
+            <ClearSvg
+              stroke={appliedFilters?.length < 1 ? "#98A2B3" : undefined}
+            />
+          }
+          disabled={appliedFilters?.length < 1}
+        >
+          {appliedFilters?.length < 1 ? "" : "Tüm Filtreleri Temizle"}
         </Button>
         {type == "awaiting" ? (
           <AwaitingOutageOperations
@@ -60,12 +72,12 @@ const OutageTableHeader = ({
           leftOffset="-280px"
           direction={direction}
         >
-          <SearchContent
-            setSelectedColumnKeys={setSelectedColumnKeys}
-            selectedColumnKeys={selectedColumnKeys}
+          <ColumnSelector
+            columns={outageColumns}
+            selectedKeys={selectedColumnKeys}
+            setSelectedKeys={setSelectedColumnKeys}
             columnOrder={columnOrder}
             setColumnOrder={setColumnOrder}
-            outageColumns={outageColumns}
           />
         </DropdownWrapper>
       </div>

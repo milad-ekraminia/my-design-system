@@ -45,7 +45,6 @@ const SimulationTree = ({
   const [isParentLoading, setIsParentLoading] = useState(false);
 
   const sendCutNotification = async (id: number) => {
-    console.log(id);
     try {
       await createNotificationFromTree({
         id,

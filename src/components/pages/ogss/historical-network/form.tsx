@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button/button";
 import { Input } from "@/components/ui/input/Input";
-import "./index.scss";
+import "./historical-network.scss";
 import DateInput from "@/components/ui/input/date-input/date-input";
 
 export const HistoricalNetworkForm = ({

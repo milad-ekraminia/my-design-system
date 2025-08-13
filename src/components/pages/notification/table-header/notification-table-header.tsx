@@ -2,8 +2,12 @@ import { DownloadSvg } from "@/assets/icons/download-svg";
 import { SettingSvg } from "@/assets/icons/setting-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
-import SearchContent from "./search-content";
 import { NotificationOperations } from "./operations/notification-operations";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import { notificationColumns as notificationColumnsConfig } from "@/helpers/data/notification";
+import { ColumnSelector } from "@/components/ui/Table/columns-selector/columns-selector";
+import { ClearSvg } from "@/assets/icons/clear-svg";
 
 interface NotificationTableHeaderProps {
   selectedRows: number[];
@@ -13,6 +17,7 @@ interface NotificationTableHeaderProps {
   setColumnOrder: React.Dispatch<React.SetStateAction<string[]>>;
   data: any;
   onFilterClear: any;
+  appliedFilters: any;
 }
 const NotificationTableHeader = ({
   selectedRows,
@@ -22,15 +27,36 @@ const NotificationTableHeader = ({
   setColumnOrder,
   data,
   onFilterClear,
-  
+  appliedFilters,
 }: NotificationTableHeaderProps) => {
+  const { t } = useTranslation();
+
+  const columns = useMemo(
+    () =>
+      notificationColumnsConfig(
+        () => {},
+        t,
+        [],
+        () => {}
+      ),
+    []
+  );
   return (
     <div className="table-wrapper__header">
       <span className="table-wrapper__header-title">Bildirimler Listesi</span>
 
       <div className="table-wrapper__header-actions">
-        <Button variant="tertiary" onClick={onFilterClear}>
-          Tüm Filtreleri Temizle
+        <Button
+          variant="secondary-color"
+          onClick={onFilterClear}
+          leftIcon={
+            <ClearSvg
+              stroke={appliedFilters?.length < 1 ? "#98A2B3" : undefined}
+            />
+          }
+          disabled={appliedFilters?.length < 1}
+        >
+          {appliedFilters?.length < 1 ? "" : "Tüm Filtreleri Temizle"}
         </Button>
         <NotificationOperations selectedRows={selectedRows} data={data} />
         <Button onClick={() => {}} leftIcon={<DownloadSvg />}>
@@ -42,9 +68,10 @@ const NotificationTableHeader = ({
           closeButton={true}
           leftOffset="-280px"
         >
-          <SearchContent
-            setSelectedColumnKeys={setSelectedColumnKeys}
-            selectedColumnKeys={selectedColumnKeys}
+          <ColumnSelector
+            columns={columns}
+            selectedKeys={selectedColumnKeys}
+            setSelectedKeys={setSelectedColumnKeys}
             columnOrder={columnOrder}
             setColumnOrder={setColumnOrder}
           />

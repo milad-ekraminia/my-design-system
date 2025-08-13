@@ -47,9 +47,14 @@ export const Notification = () => {
           {showNotifs &&
             notifications.map((item, index) => (
               <div className="notification-container__card" key={index}>
-                <div className="notification-card-content">
+                <div className="notification-container__card-content primary">
                   {getIcon(item.type)}
                   <p>{item.message}</p>
+                </div>
+
+                <div className="notification-container__card-content secondary">
+                  secondary message detail Lorem ipsum dolor sit, amet
+                  consectetur adipisicing elit...
                 </div>
                 <button className="notification-card-delete">
                   <CloseSvg />

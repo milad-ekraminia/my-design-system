@@ -1,3 +1,4 @@
+import { STALE_TIMES } from "@/helpers/data/query";
 import { fetchOutageDetailAddress } from "@/services/outages/outageDetail";
 import { useQuery } from "@tanstack/react-query";
 
@@ -6,7 +7,7 @@ export const useDetailLocation = ({ stationId }: { stationId: number }) => {
     queryKey: ["GetAddressWithStationId", stationId],
 
     queryFn: () => fetchOutageDetailAddress({ stationId }),
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
     enabled: !!stationId,
   });
 };

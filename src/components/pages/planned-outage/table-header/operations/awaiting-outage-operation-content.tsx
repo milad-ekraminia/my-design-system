@@ -11,7 +11,6 @@ interface OperationsProps {
   selectedRows: number[];
   optionsHandler: (type: string, selectedRows?: number[]) => void;
   setIsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setTableDrawer: React.Dispatch<React.SetStateAction<boolean>>;
   setDrawerValues: React.Dispatch<
     React.SetStateAction<{
       title: string;
@@ -21,8 +20,6 @@ interface OperationsProps {
     }>
   >;
   isDrawerOpen: boolean;
-  tableDrawer: boolean;
-  outageData: any;
 }
 const AwaitingOutageOperationContent = ({
   selectedRows,
@@ -30,9 +27,6 @@ const AwaitingOutageOperationContent = ({
   setDrawerValues,
   setIsDrawerOpen,
   isDrawerOpen,
-  setTableDrawer,
-  tableDrawer,
-  outageData,
 }: OperationsProps) => {
   return (
     <div className="menu-container menu-container-approved">

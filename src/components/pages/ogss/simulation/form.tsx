@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button/button";
 import { Input } from "@/components/ui/input/Input";
-import "./index.scss";
+import "./simulation.scss";
 
 export const SimulationForm = ({ onClickHandler }: { onClickHandler: any }) => {
   const [ompNumber, setOmpNumber] = useState("");

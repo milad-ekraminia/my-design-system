@@ -30,9 +30,20 @@ const PagesHeader = ({
       <div className="pages-header__actions">
         {hasRefresh && (
           <DropdownWrapper
-            toggleBtn={<RefreshSvg stroke="#344054" />}
+            toggleBtn={
+              <button
+                style={{ backgroundColor: "unset" }}
+                className="pages-header__actions-refresher"
+              >
+                <RefreshSvg stroke="#344054" />
+                <span className="refresh-time">
+                  <span className="title">Otomatik Yenileme:</span>
+                  <span className="value">15sn</span>
+                </span>
+              </button>
+            }
             closeButton={false}
-            leftOffset={"-80px"}
+            leftOffset={"-220px"}
             size="small"
           >
             <ul className="pages-header__actions-refresh-list">
@@ -44,6 +55,9 @@ const PagesHeader = ({
               </li>
               <li className="refresh-list-item">
                 <span>1 dakika</span>
+              </li>
+              <li className="refresh-list-item refresh-list-item-disable">
+                <span>Otomatik yenilemeyi durdur</span>
               </li>
             </ul>
           </DropdownWrapper>
@@ -76,7 +90,9 @@ const PagesHeader = ({
                 />
               </>
             ) : (
-              <span className="dashboard-header__select-container-moment">Anlık</span>
+              <span className="dashboard-header__select-container-moment">
+                Anlık
+              </span>
             )}
           </div>
         </div>

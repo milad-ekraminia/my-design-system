@@ -55,12 +55,9 @@ export const AwaitingOutageOperations = ({
         <AwaitingOutageOperationContent
           optionsHandler={optionsHandler}
           selectedRows={selectedRows}
-          setTableDrawer={setTableDrawer}
-          tableDrawer={tableDrawer}
           setDrawerValues={setDrawerValues}
           setIsDrawerOpen={setIsDrawerOpen}
           isDrawerOpen={isDrawerOpen}
-          outageData={outageData}
         />
       </DropdownWrapper>
       <OutageOperationSections

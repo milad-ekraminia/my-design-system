@@ -46,7 +46,7 @@ const NotificationOperationsContent = ({
   };
   return (
     <div className="menu-container">
-      <button className="menu-item">
+      <div className="menu-item">
         <div
           className={`menu-item-text ${isDropdownOpen ? "active" : ""}`}
           onClick={toggleDropdown}
@@ -87,7 +87,7 @@ const NotificationOperationsContent = ({
             </button>
           </div>
         )}
-      </button>
+      </div>
       <button
         className={getClassNames("menu-item", [
           [selectedRows?.length != 1 || !!outageId(), "disabled"],

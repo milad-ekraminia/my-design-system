@@ -57,7 +57,10 @@ const Sidebar = () => {
                   key={id}
                 >
                   {!!route && !children ? (
-                    <Link to={route} className={isExpanded ? "nav-link" : "icon-nav-link"}>
+                    <Link
+                      to={route}
+                      className={isExpanded ? "nav-link" : "icon-nav-link"}
+                    >
                       <span>
                         <Icon
                           {...(isActive ? { stroke: "var(--brand-600)" } : {})}
@@ -123,20 +126,27 @@ const Sidebar = () => {
                           >
                             <ul className="pages-sidebar__list">
                               {children?.length > 0
-                                ? children.map((item: any) => (
-                                    <Link
-                                      key={item?.id}
-                                      to={item?.route}
-                                      className={getClassNames(
-                                        "pages-sidebar__list-item",
-                                        [[item?.route == pathname, "isActive"]]
-                                      )}
-                                    >
-                                      <h2 className="title-active">
-                                        {item?.title}
-                                      </h2>
-                                    </Link>
-                                  ))
+                                ? children.map(
+                                    ({ Icon, id, route, title }: any) => (
+                                      <Link
+                                        key={id}
+                                        to={route}
+                                        className={getClassNames(
+                                          "pages-sidebar__list-item",
+                                          [[route == pathname, "isActive"]]
+                                        )}
+                                      >
+                                        <Icon
+                                          {...(route == pathname
+                                            ? { stroke: "var(--brand-600)" }
+                                            : {})}
+                                        />
+                                        <h2 className="title-active">
+                                          {title}
+                                        </h2>
+                                      </Link>
+                                    )
+                                  )
                                 : null}
                             </ul>
                           </PortalDropdownWrapper>

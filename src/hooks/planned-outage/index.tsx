@@ -1,3 +1,4 @@
+import { STALE_TIMES } from "@/helpers/data/query";
 import { fetchPlannedStatusCount } from "@/services/planned-outage/cards";
 import { fetchOutageApprovedGrid } from "@/services/planned-outage/planned-approved-grid";
 import { fetchOutageAwaitingGrid } from "@/services/planned-outage/planned-awaiting-grid";
@@ -8,7 +9,7 @@ export const usePlannedStatusCountOne = ({ status }: { status: number }) => {
   return useQuery({
     queryKey: ["ActiveUnplannedOutage", status], // cache will vary by param
     queryFn: () => fetchPlannedStatusCount({ status }),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
@@ -16,7 +17,7 @@ export const usePlannedStatusCountTwo = ({ status }: { status: number }) => {
   return useQuery({
     queryKey: ["ActivePlannedOutage", status], // cache will vary by param
     queryFn: () => fetchPlannedStatusCount({ status }),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
@@ -28,7 +29,7 @@ export const usePlannedStatusCountOneThree = ({
   return useQuery({
     queryKey: ["EnergizedOutage", status], // cache will vary by param
     queryFn: () => fetchPlannedStatusCount({ status }),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
@@ -62,7 +63,7 @@ export const usePlannedAwaitingOutages = (
 
     queryFn: () =>
       fetchOutageAwaitingGrid({ page: page + 1, pageSize, appliedFilters }),
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
 };
 export const usePlannedApprovedOutages = (
@@ -75,6 +76,6 @@ export const usePlannedApprovedOutages = (
 
     queryFn: () =>
       fetchOutageApprovedGrid({ page: page + 1, pageSize, appliedFilters }),
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
 };

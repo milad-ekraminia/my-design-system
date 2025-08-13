@@ -17,11 +17,8 @@ import { useTranslation } from "react-i18next";
 
 export const DetailListDocuments = ({
   chosenRows,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  selectedRows,
 }: {
   chosenRows: any;
-  selectedRows: any;
 }) => {
   const queryClient = useQueryClient();
   const { showToast } = useToast();

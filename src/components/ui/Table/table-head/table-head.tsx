@@ -25,7 +25,7 @@ interface IHeaderProps {
   removeFilterByKey?: (id: any) => void;
   currentSort?: { field: string; direction: "Asc" | "Desc" } | null;
   onSortChange?: (field: string, direction: "Asc" | "Desc") => void;
-  columnSizing:any;
+  columnSizing: any;
 }
 
 const TableHeaderMemo = ({
@@ -46,7 +46,6 @@ const TableHeaderMemo = ({
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   columnSizing,
 }: IHeaderProps) => {
-  
   const thRef = useRef<HTMLTableCellElement>(null);
 
   // Utility to get filter value for a column from appliedFilters
@@ -97,16 +96,14 @@ const TableHeaderMemo = ({
             // Sıralama durumu
             const canSort =
               (header?.column?.columnDef as any)?.enableSorting !== false;
-            console.log("🚀 ~ TableHeaderMemo ~ header:", header.getSize());
-
             return (
               <th
                 ref={thRef}
+                key={header.id}
                 {...{
-                  key: header.id,
                   colSpan: header.colSpan,
                   style: {
-                    width: header.getSize() +40,
+                    width: header.getSize() + 40,
                     position: "relative",
                   },
                 }}

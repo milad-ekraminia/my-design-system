@@ -52,6 +52,8 @@ const Table = <T,>({
   totalCount,
 }: ITablePropsWithSorting<T>) => {
   const [expanded, setExpanded] = useState<ExpandedState>({});
+  const [columnSizing, setColumnSizing] = useState({});
+
   const totalPages = totalPagesProp ?? 1;
   const defaultColumn: Partial<ColumnDef<T>> = {
     cell: (info) => {
@@ -67,8 +69,9 @@ const Table = <T,>({
       return v as React.ReactNode;
     },
   };
+  
   const table = useReactTable<T>({
-    data: data,
+    data,
     columns: columns as ColumnDef<T>[],
     defaultColumn,
     getCoreRowModel: getCoreRowModel(),
@@ -77,8 +80,13 @@ const Table = <T,>({
     getRowCanExpand: (row: any) => !!row.original?.children,
     state: {
       expanded: expanded,
+      columnSizing,
     },
     onExpandedChange: setExpanded,
+    columnResizeMode: "onChange", // or 'onEnd'
+    enableColumnResizing: true,
+    onColumnSizingChange: setColumnSizing,
+  
   });
   const { rows } = table.getRowModel();
   const tableContainerRef = useRef<HTMLDivElement>(null);
@@ -181,7 +189,14 @@ const Table = <T,>({
             </div>
           </div>
         ) : null}
-        <table className="table-x">
+        <table
+          className="table-x"
+          {...{
+            style: {
+              width: table.getCenterTotalSize(),
+            },
+          }}
+        >
           <TableHeader
             headerGroups={table.getHeaderGroups()}
             selectRowsHandler={selectRowsHandler}
@@ -196,6 +211,7 @@ const Table = <T,>({
             removeFilterByKey={removeFilterByKey}
             currentSort={currentSort}
             onSortChange={onSortChange}
+            columnSizing={columnSizing}
           />
           <tbody
             className="table-body"

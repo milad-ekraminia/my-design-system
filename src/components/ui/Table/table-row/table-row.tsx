@@ -101,6 +101,8 @@ const TableRowMemo = <T,>({
             key={cell.id}
             style={{
               width,
+              maxWidth: width,
+              minWidth: width,
               paddingLeft:
                 (isParentRow && cellIndex === 0) || isStandalone
                   ? "0px"

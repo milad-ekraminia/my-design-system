@@ -43,8 +43,10 @@ const TableHeaderMemo = ({
   removeFilterByKey,
   currentSort,
   onSortChange,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   columnSizing,
 }: IHeaderProps) => {
+  
   const thRef = useRef<HTMLTableCellElement>(null);
 
   // Utility to get filter value for a column from appliedFilters

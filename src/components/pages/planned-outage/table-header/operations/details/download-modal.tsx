@@ -5,19 +5,11 @@ import { useFileUpload } from "@/hooks/use-file-upload";
 import { useToast } from "@/providers/toast-provider";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-const ALLOWED_TYPES = [
-  "application/pdf",
-  "image/jpeg",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document", // .docx
-  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", // .xlsx
-];
-
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
-const formatFileSize = (size: number) => {
-  return size > 1024 * 1024
-    ? `${(size / (1024 * 1024)).toFixed(2)} MB`
-    : `${(size / 1024).toFixed(2)} KB`;
-};
+import {
+  ALLOWED_FILE_TYPES,
+  FILE_SIZE_LIMITS,
+  formatFileSize,
+} from "@/helpers/data/file-size";
 const DownloadModal = ({
   outageId,
   onClose,
@@ -29,6 +21,7 @@ const DownloadModal = ({
   const [previews, setPreviews] = useState<string[]>([]);
   const queryClient = useQueryClient();
   const { showToast } = useToast();
+  const uploadFile = useFileUpload();
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFiles = e.target.files;
@@ -37,16 +30,16 @@ const DownloadModal = ({
     const validFiles: File[] = [];
 
     Array.from(selectedFiles).forEach((file) => {
-      if (!ALLOWED_TYPES.includes(file.type)) {
+      if (!ALLOWED_FILE_TYPES.includes(file.type)) {
         alert(`Geçersiz dosya türü: ${file.name} (${file.type})`);
         return;
       }
 
-      if (file.size > MAX_FILE_SIZE) {
+      if (file.size > FILE_SIZE_LIMITS.MAX_10_MB) {
         alert(
           `Dosya çok büyük: ${file.name} (${formatFileSize(
             file.size
-          )}). Maksimum 10 MB olabilir.`
+          )}). Maksimum ${formatFileSize(FILE_SIZE_LIMITS.MAX_10_MB)} olabilir.`
         );
         return;
       }
@@ -57,14 +50,13 @@ const DownloadModal = ({
     setFiles(validFiles);
     setPreviews(validFiles.map((file) => URL.createObjectURL(file)));
   };
-  const uploadFile = useFileUpload();
+
   const handleUpload = () => {
     if (files.length === 0) return;
 
     const formData = new FormData();
-    files.forEach((file) => {
-      formData.append("file", file); // Change 'files' to match your backend field name
-    });
+    files.forEach((file) => formData.append("file", file));
+
     uploadFile.mutate(
       { fileId: outageId, formData },
       {
@@ -72,23 +64,24 @@ const DownloadModal = ({
           queryClient.invalidateQueries({
             queryKey: ["CheckOutageDocumentList"],
           });
+
           const { responseMessage, responseStatusCode } = data ?? {};
-          if (responseStatusCode === 600) {
-            showToast(responseMessage, "success");
-          } else {
-            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-          }
+          showToast(
+            responseStatusCode === 600
+              ? responseMessage
+              : "İşleminiz başarıyla gerçekleştirilmiştir.",
+            "success"
+          );
           onClose();
         },
       }
     );
   };
+
   const handleDeleteFile = (indexToRemove: number) => {
     setFiles((prev) => prev.filter((_, i) => i !== indexToRemove));
     setPreviews((prev) => prev.filter((_, i) => i !== indexToRemove));
   };
-
-  
 
   return (
     <div className="outage-download-modal">
@@ -102,7 +95,7 @@ const DownloadModal = ({
             onChange={handleFileChange}
             className="hidden-file-input"
             id="file-upload"
-            accept={ALLOWED_TYPES.join(",")}
+            accept={ALLOWED_FILE_TYPES.join(",")}
           />
           <Button
             variant="secondary"
@@ -112,41 +105,45 @@ const DownloadModal = ({
             <span>Yüklemek için tıklayın</span>
             <p>veya sürükleyip bırakın</p>
           </p>
-          <span>PDF, JPG, DOCX veya XLSX dosyaları (maks. 10 MB)</span>
+          <span>
+            PDF, JPG, DOCX veya XLSX dosyaları (maks.{" "}
+            {formatFileSize(FILE_SIZE_LIMITS.MAX_10_MB)})
+          </span>
         </div>
+
         <div className="outage-download-modal__body-download-list">
-          {files.length > 0 &&
-            files?.map((item, index) => (
-              <div
-                className="outage-download-modal__body-download-list-item"
-                key={item?.name}
-              >
-                <div className="file-img">
-                  <img
-                    src={previews[index]}
-                    alt={`preview-${item?.name}`}
-                    style={{
-                      maxWidth: "100%",
-                      maxHeight: "75px",
-                    }}
-                  />
-                </div>
-                <div className="detail">
-                  <div className="header">
-                    <span className="title">{item?.name}</span>
-                  </div>
-                  <div className="size">{formatFileSize(item.size)}</div>
-                </div>
-                <button
-                  className="deleteIcon"
-                  onClick={() => handleDeleteFile(index)}
-                >
-                  <TrashSvg stroke="#344054" />
-                </button>
+          {files.map((item, index) => (
+            <div
+              className="outage-download-modal__body-download-list-item"
+              key={item?.name}
+            >
+              <div className="file-img">
+                <img
+                  src={previews[index]}
+                  alt={`preview-${item?.name}`}
+                  style={{
+                    maxWidth: "100%",
+                    maxHeight: "75px",
+                  }}
+                />
               </div>
-            ))}
+              <div className="detail">
+                <div className="header">
+                  <span className="title">{item?.name}</span>
+                </div>
+                <div className="size">{formatFileSize(item.size)}</div>
+              </div>
+              <button
+                className="deleteIcon"
+                onClick={() => handleDeleteFile(index)}
+              >
+                <TrashSvg stroke="#344054" />
+              </button>
+            </div>
+          ))}
         </div>
       </div>
+
       <div className="outage-download-modal__footer">
         <Button variant="secondary">İptal</Button>
         <Button variant="primary" onClick={handleUpload}>

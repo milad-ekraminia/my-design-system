@@ -9,7 +9,7 @@ import Drawer from "@/components/ui/drawer/drawer";
 import { plannedSmsTabs, unPlannedSmsTabs } from "@/helpers/data/settings";
 import { useState } from "react";
 
-export const Ayarlar = () => {
+ const Ayarlar = () => {
   const [activeSection, setActiveSection] = useState<string>("");
   const [showModal, setShowModal] = useState(false);
   const [showDrawer, setShowDrawer] = useState(false);
@@ -91,3 +91,4 @@ export const Ayarlar = () => {
     </MainLayout>
   );
 };
+export default Ayarlar

@@ -24,7 +24,7 @@ export const outageTreeDetailsTabs = [
     id: 4,
   },
 ];
-export const tabTwoColumn = (
+export const detailInteruptionColumn = (
   handleRowClick: (rowData: number, type: string) => void,
   NodeElementHandler: (rowData: number, type: string) => void,
   sliceData: any
@@ -136,7 +136,7 @@ export const tabTwoColumn = (
     },
   },
 ];
-export const tabThreeColumn = (
+export const notificationTabColumn = (
   handleRowClick: (id: any, rowData: any, type: string) => void,
   t: TFunction,
   NodeElementHandler: (rowData: number, type: string) => void,
@@ -293,7 +293,7 @@ export const tabThreeColumn = (
     },
   },
 ];
-export const tabFourColumn = (
+export const devicesTabColumn = (
   NodeElementHandler: (rowData: number, type: string) => void,
   sliceData: any
 ) => [

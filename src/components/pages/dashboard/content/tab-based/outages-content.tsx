@@ -75,7 +75,7 @@ const OutagesContent = () => {
         isLoading={isLoading}
         hasPagination={false}
         renderLoading={() => <div>Loading...</div>}
-        maxHeight="150px"
+        maxHeight="290px"
         headerChildren={<DashboardTableHeader
           provinceValue={provinceValue}
           setProvinceValue={setProvinceValue}

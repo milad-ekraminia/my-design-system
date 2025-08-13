@@ -71,8 +71,6 @@ const TableHeaderMemo = ({
     }
   };
 
-
-
   return (
     <thead className="table-head" data-testid="header">
       {headerGroups.map((headerGroup) => (
@@ -178,7 +176,7 @@ const TableHeaderMemo = ({
                     }}
                   >
                     <SortSvg
-                      stroke={
+                      fill={
                         currentSort?.field === columnId
                           ? "var(--brand-600)"
                           : undefined

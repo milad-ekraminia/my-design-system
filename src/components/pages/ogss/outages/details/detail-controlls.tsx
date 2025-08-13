@@ -10,16 +10,16 @@ export const DetailControlls = ({
   NodeElementHandler: any;
 }) => {
 
-  const tabTwoColumn = detailControllsColumn(
+  const detailColumn = detailControllsColumn(
     handleRowClick,
-    NodeElementHandler,
+    NodeElementHandler
   );
  
   
   return (
     <Table
       data={[]}
-      columns={tabTwoColumn}
+      columns={detailColumn}
       isLoading={false}
       renderLoading={() => <Loader />}
       maxHeight="600px"

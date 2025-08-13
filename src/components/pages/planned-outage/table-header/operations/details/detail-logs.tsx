@@ -1,6 +1,6 @@
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import { tabSixColumn } from "@/helpers/data/outage";
+import { logTabColumn } from "@/helpers/data/outage";
 import { useOutageDetailLogs } from "@/hooks/outage/use-get-detail-drawer";
 import { useState } from "react";
 
@@ -19,7 +19,7 @@ export const DetailLogs = ({ chosenRows }: { chosenRows: any }) => {
   return (
     <Table
       data={data?.data?.items ?? []}
-      columns={tabSixColumn}
+      columns={logTabColumn}
       isLoading={isLoading || isPending}
       renderLoading={() => <Loader />}
       maxHeight="400px"

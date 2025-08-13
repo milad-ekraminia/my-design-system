@@ -1,3 +1,4 @@
+import { STALE_TIMES } from "@/helpers/data/query";
 import {
   fetchOutageDetailCombinedDeductions,
   fetchOutageDetailDevices,
@@ -17,7 +18,9 @@ export const useOutageDetailWithOutage = ({
     queryKey: ["GetOutageDetailWithOutage", outageId],
 
     queryFn: () => fetchOutageDetailWithOutage({ outageId }),
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
+
+    enabled: !!outageId,
   });
 };
 export const useOutageDetailCombinedDeductions = ({
@@ -38,7 +41,7 @@ export const useOutageDetailCombinedDeductions = ({
         page: page + 1,
         pageSize,
       }),
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
 };
 export const useOutageDetailNotifications = ({
@@ -59,7 +62,7 @@ export const useOutageDetailNotifications = ({
         page: page + 1,
         pageSize,
       }),
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
 };
 export const useOutageDetailLogs = ({
@@ -80,7 +83,8 @@ export const useOutageDetailLogs = ({
         page: page + 1,
         pageSize,
       }),
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
+    enabled: !!outageId,
   });
 };
 export const useOutageDetailDevices = ({
@@ -104,7 +108,8 @@ export const useOutageDetailDevices = ({
         pageSize,
         OmpId,
       }),
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
+    enabled: !!outageId || !!OmpId,
   });
 };
 export const useOutageDetailListDocuments = ({
@@ -121,6 +126,6 @@ export const useOutageDetailListDocuments = ({
       fetchOutageDetailListDocuments({
         outageId,
       }),
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
 };

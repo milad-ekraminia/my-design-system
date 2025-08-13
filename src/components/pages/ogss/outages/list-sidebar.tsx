@@ -95,7 +95,7 @@ export const ListSideBar = () => {
       });
       sorting = "Id";
     }
-  setHasSearched(true);
+    setHasSearched(true);
 
     applyFilter.mutate({
       appliedFilters: filters,
@@ -108,11 +108,11 @@ export const ListSideBar = () => {
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };
-useEffect(() => {
-  if (hasSearched) {
-    handleSearch();
-  }
-}, [page, pageSize]);
+  useEffect(() => {
+    if (hasSearched) {
+      handleSearch();
+    }
+  }, [page, pageSize]);
   return (
     <div className="list-sidebar">
       <div className="tab-container">
@@ -151,9 +151,6 @@ useEffect(() => {
               label="Bitiş Tarihi Seçiniz"
               value={endDate}
             />
-            {/* dateFormat="YYYY/MM/DD HH:mm" hasTime={true}
-            label="Planlanan Bitiş Zamanı" value={field.value}
-            onChange={(dateStr: string) => field.onChange(dateStr)} */}
           </>
         ) : (
           <Input

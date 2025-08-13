@@ -1,16 +1,9 @@
-
-
 interface CardProps {
   title: string;
   count: number;
 }
 
-const PlannedOutageCard = ({
-  title,
-  count,
-
-}: CardProps) => {
-
+const PlannedOutageCard = ({ title, count }: CardProps) => {
   return (
     <div className="information-cards information-cards-planned-outage">
       <h4 className="information-cards__title">{title}</h4>

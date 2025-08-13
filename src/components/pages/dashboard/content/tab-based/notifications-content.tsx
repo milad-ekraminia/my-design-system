@@ -60,7 +60,7 @@ const NotificationsContent = () => {
         columns={notificationCountColumns}
         isLoading={isLoading}
         renderLoading={() => <div>Loading...</div>}
-        maxHeight="220px"
+        maxHeight="290px"
         hasPagination={false}
         headerChildren={
           <DashboardTableHeader

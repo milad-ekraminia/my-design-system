@@ -4,9 +4,7 @@ import { stepData as stepDataConfig } from "@/helpers/data/life-cycle";
 import { useState } from "react";
 import { StepperDataWrapper } from "../details-wrapper";
 const ReportsEffects = () => {
-      const handleRowClick = (rowData: number, type: string) => {
-      };
-      const stepData = stepDataConfig(handleRowClick);
+  const stepData = stepDataConfig(() => {});
   const data = stepData[3];
   const [activeTab, setActiveTab] = useState<string>(data.tabs[0].value);
 
@@ -25,6 +23,7 @@ const ReportsEffects = () => {
         isLoading={false}
         renderLoading={() => <div>Loading...</div>}
         maxHeight="400px"
+        headerChildren={<></>}
       />
     </StepperDataWrapper>
   );

@@ -1,5 +1,5 @@
 import { Loader } from "@/components/ui/loader/loader";
-import "./index.scss";
+import "./historical-network.scss";
 import { TreeFilter } from "../simulation/tree-filter";
 import HistoricalTreeChart from "./historical-network-tree";
 export const HistoricalNetworkTreeWrapper = ({
@@ -45,7 +45,7 @@ export const HistoricalNetworkTreeWrapper = ({
         ) : isLoading ? (
           <Loader />
         ) : (
-          "    Lütfen OMP Id ve geçerli bir tarih giriniz."
+          "Lütfen OMP Id ve geçerli bir tarih giriniz."
         )}
       </div>
     </div>

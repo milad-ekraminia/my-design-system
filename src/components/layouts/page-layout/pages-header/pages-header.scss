@@ -14,6 +14,40 @@
   &__actions {
     @include flex-center(flex-start, center);
     gap: var(--spacing-md);
+    &-refresher {
+      position: relative;
+      .refresh-time {
+        position: absolute;
+        @include flex-center(flex-start, center);
+        gap: var(--spacing-xxs);
+        padding: var(--spacing-xxs) var(--spacing-sm);
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-primary);
+        background: var(--bg-primary);
+        box-shadow: 0 1px 2px 0 var(--shadow-xs);
+        display: none;
+        transition: all ease-in 0.2s;
+        width: max-content;
+        right: 2rem;
+        .title {
+          @include text-style(text-secondary-700, text-xs, 500, text-xs);
+        }
+        .value {
+          @include text-style(text-brand-secondary-700, text-xs, 500, text-xs);
+        }
+      }
+      &:hover {
+        .refresh-time {
+          display: flex;
+        }
+      }
+    }
+    .dropdown-content {
+      padding: 0 !important;
+      border: 1px solid var(--border-secondary);
+      border-radius: var(--radius-xl) var(--radius-xl) var(--radius-2xl)
+        var(--radius-2xl);
+    }
     &-refresh-list {
       border-radius: var(--radius-xl) var(--radius-xl) var(--radius-2xl)
         var(--radius-2xl);
@@ -24,15 +58,22 @@
       flex-direction: column;
       gap: var(--spacing-xxs);
       align-self: stretch;
+      width: 230px;
       .refresh-list-item {
-        display: flex;
-        padding: var(--spacing-md);
-        align-items: center;
+        @include flex-center(flex-start, flex-start);
+        padding: var(--spacing-md) 14px;
         width: 100%;
         white-space: nowrap;
+        border-bottom: 1px solid var(--border-secondary);
         & span {
           @include text-style(text-secondary-700, text-sm, 600, text-sm);
           cursor: pointer;
+        }
+        &:last-of-type {
+          border-bottom: none !important;
+          span {
+            @include text-style(text-error-primary-600, text-sm, 600, text-sm);
+          }
         }
       }
     }

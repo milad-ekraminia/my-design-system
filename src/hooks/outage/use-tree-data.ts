@@ -24,6 +24,5 @@ export const useTreeData = ({
       return transformTreeData(res);
     },
     enabled: !!selectedRowData?.outageId && !!selectedRowData?.ompId,
-    staleTime: 5 * 60 * 1000,
   });
 };

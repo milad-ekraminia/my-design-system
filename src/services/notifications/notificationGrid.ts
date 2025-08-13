@@ -34,7 +34,6 @@ export async function fetchNotificationGrid({
       filter.filterType == "isNull" ||
       filter.filterType == "isNotNull"
     ) {
-      console.log("🚀 ~ fetchNotificationGrid ~ filter.filterType:", filter.filterType)
       normalizedValue = ``;
     }
     return {

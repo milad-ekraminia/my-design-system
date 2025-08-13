@@ -1,12 +1,8 @@
-// import { CheckIconSvg } from "@/assets/icons/check-svg";
 import { DocumentSvg } from "@/assets/icons/document-svg";
 import { EarthLocationSvg } from "@/assets/icons/earth-location-svg";
-// import { EmailSvg } from "@/assets/icons/email-svg";
 import { FolderArchiveSvg } from "@/assets/icons/folder-archive-svg";
 import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
-// import { NavigationSvg } from "@/assets/icons/navigation-svg";
 import { NetworkSvg } from "@/assets/icons/network-svg";
-// import { OutageEnergySvg } from "@/assets/icons/outage-energy-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import AssignToInterruption from "./assign-to-interruption";
 import CreateLevel from "./create-level";
@@ -155,63 +151,6 @@ const OutageOperationContent = ({
           </div>
         </div>
       </button>
-      {/* <button
-        className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
-        ])}
-        disabled={selectedRows?.length != 1}
-        onClick={() => {
-          optionsHandler("redirect-outage");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <NavigationSvg />
-            <span> Kesintiyi Farklı Birime Yönlendir</span>
-          </div>
-        </div>
-      </button> */}
-      {/* <button
-        className={getClassNames("menu-item", [
-          [selectedRows?.length < 1, "disabled"],
-        ])}
-        disabled={selectedRows?.length < 1}
-        onClick={() => {
-          optionsHandler("planned-outage", selectedRows);
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <CheckIconSvg stroke="#475467" />
-            <span> Planlı Kesintiyi Onayla</span>
-          </div>
-        </div>
-      </button> */}
-      {/* <button
-        className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
-        ])}
-        disabled={selectedRows?.length != 1}
-        onClick={() => {
-          optionsHandler("sms");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <EmailSvg />
-            <span> Manuel SMS Gönder</span>
-          </div>
-        </div>
-      </button> */}
       <button
         className={getClassNames("menu-item", [
           [selectedRows?.length < 1, "disabled"],

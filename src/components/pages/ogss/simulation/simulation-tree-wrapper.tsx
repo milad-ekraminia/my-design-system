@@ -1,5 +1,5 @@
 import { Loader } from "@/components/ui/loader/loader";
-import "./index.scss";
+import "./simulation.scss";
 import SimulationTree from "./simulation-tree";
 import { TreeFilter } from "../outages/tree-filter";
 export const SimulationTreeWrapper = ({

@@ -1,3 +1,4 @@
+import { STALE_TIMES } from "@/helpers/data/query";
 import {
   fetchActivePlannedOutage,
   fetchActiveUnplannedOutage,
@@ -28,7 +29,7 @@ export const useOutages = (
         appliedFilters,
         sorting,
       }),
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM,
   });
 };
 
@@ -67,7 +68,7 @@ export const useActiveUnplannedOutage = (params: CardParams) => {
   return useQuery({
     queryKey: ["ActiveUnplannedOutage", params], // cache will vary by param
     queryFn: () => fetchActiveUnplannedOutage(params),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
@@ -75,7 +76,7 @@ export const useFetchActivePlannedOutage = (params: CardParams) => {
   return useQuery({
     queryKey: ["ActivePlannedOutage", params], // cache will vary by param
     queryFn: () => fetchActivePlannedOutage(params),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 
@@ -83,7 +84,7 @@ export const useFetchEnergizedOutage = (params: CardParams) => {
   return useQuery({
     queryKey: ["EnergizedOutage", params], // cache will vary by param
     queryFn: () => fetchEnergizedOutage(params),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 

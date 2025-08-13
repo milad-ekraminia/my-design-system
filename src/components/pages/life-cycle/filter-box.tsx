@@ -75,7 +75,7 @@ const FilterBox = ({ setOutageNumber, outageNumber }: FilterBoxProps) => {
             }si giriniz`}
           />
         )}
-        <Button variant="full">Ara</Button>
+        <Button variant="primary">Ara</Button>
       </div>
 
       {outageMockData.map((item: OutageTableMockDataType) => {

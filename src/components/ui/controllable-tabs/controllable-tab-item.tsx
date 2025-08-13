@@ -19,8 +19,7 @@ export const ControllableTabItem = ({
     }
   };
   return (
-    <button
-      type="button"
+    <div
       className={getClassNames("controllable-tabs-item", [
         [data?.isActive, "active"],
       ])}
@@ -51,6 +50,6 @@ export const ControllableTabItem = ({
       >
         <CloseSvg stroke={isActive ? "#344054" : undefined} />
       </button>
-    </button>
+    </div>
   );
 };

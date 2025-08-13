@@ -43,8 +43,6 @@ export const HistoricalNetwork = () => {
           nodeNames: matchedNodeNames,
         })
       );
-    } else {
-      // Optionally show "not found" UI
     }
   };
   const onClearSearch = () => {

@@ -13,7 +13,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     | "tertiary"
     | "full"
     | "danger"
-    | "rounded";
+    | "rounded"|'secondary-color';
   className?:string;
 }
 

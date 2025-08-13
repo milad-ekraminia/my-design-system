@@ -86,7 +86,7 @@ export const useDrawerFormLogic = ({
   });
 
   const stationIds = useStationIdFromCbsId({ cbsIds });
-  const autoFilledData = useUnplannedOutageAutofill({ stationId: stationIds });
+  const autoFilledData = useUnplannedOutageAutofill({ stationId: stationIds?.data });
 
   // Auto-fill logic
   useEffect(() => {

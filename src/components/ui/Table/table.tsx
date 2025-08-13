@@ -53,7 +53,9 @@ const Table = <T,>({
 }: ITablePropsWithSorting<T>) => {
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const [columnSizing, setColumnSizing] = useState({});
-
+  const [columnOrder, setColumnOrder] = useState<string[]>(() =>
+    columns.map((col: any) => col.id ?? col.accessorKey)
+  );
   const totalPages = totalPagesProp ?? 1;
   const defaultColumn: Partial<ColumnDef<T>> = {
     cell: (info) => {
@@ -69,7 +71,7 @@ const Table = <T,>({
       return v as React.ReactNode;
     },
   };
-  
+
   const table = useReactTable<T>({
     data,
     columns: columns as ColumnDef<T>[],
@@ -81,12 +83,13 @@ const Table = <T,>({
     state: {
       expanded: expanded,
       columnSizing,
+      columnOrder,
     },
     onExpandedChange: setExpanded,
     columnResizeMode: "onChange", // or 'onEnd'
     enableColumnResizing: true,
     onColumnSizingChange: setColumnSizing,
-  
+    onColumnOrderChange: setColumnOrder, // ✅ allow reordering
   });
   const { rows } = table.getRowModel();
   const tableContainerRef = useRef<HTMLDivElement>(null);
@@ -205,6 +208,8 @@ const Table = <T,>({
             currentSort={currentSort}
             onSortChange={onSortChange}
             columnSizing={columnSizing}
+            columnOrder={columnOrder}
+            setColumnOrder={setColumnOrder}
           />
           <tbody
             className="table-body"

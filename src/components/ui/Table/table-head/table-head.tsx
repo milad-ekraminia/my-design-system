@@ -6,7 +6,19 @@ import { Button } from "@/components/ui/button/button";
 import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
 import { TableFilter } from "@/types/table-filter";
-
+import {
+  DndContext,
+  closestCenter,
+  PointerSensor,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  verticalListSortingStrategy,
+  arrayMove,
+} from "@dnd-kit/sortable";
+import SortableHeaderCell from "../sortable-header-cell/sortable-header-cell";
 interface IHeaderProps {
   headerGroups: HeaderGroup<any>[];
   data: any;
@@ -26,6 +38,8 @@ interface IHeaderProps {
   currentSort?: { field: string; direction: "Asc" | "Desc" } | null;
   onSortChange?: (field: string, direction: "Asc" | "Desc") => void;
   columnSizing: any;
+  columnOrder: any;
+  setColumnOrder: any;
 }
 
 const TableHeaderMemo = ({
@@ -45,9 +59,20 @@ const TableHeaderMemo = ({
   onSortChange,
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   columnSizing,
+  columnOrder,
+  setColumnOrder,
 }: IHeaderProps) => {
   const thRef = useRef<HTMLTableCellElement>(null);
+  const sensors = useSensors(useSensor(PointerSensor));
 
+  const handleDragEnd = (event: any) => {
+    const { active, over } = event;
+    if (active.id !== over?.id) {
+      const oldIndex = columnOrder.indexOf(active.id);
+      const newIndex = columnOrder.indexOf(over.id);
+      setColumnOrder(arrayMove(columnOrder, oldIndex, newIndex));
+    }
+  };
   // Utility to get filter value for a column from appliedFilters
   const getFilterForColumn = (key: string) => {
     return appliedFilters.find((filter) => filter.key === key) || null;
@@ -77,140 +102,168 @@ const TableHeaderMemo = ({
   return (
     <thead className="table-head" data-testid="header">
       {headerGroups.map((headerGroup) => (
-        <tr key={headerGroup.id} className="table-head__row">
-          {headerGroup.headers.map((header, index) => {
-            const columnId = header.column.id as string;
-            const filterComponent =
-              (header?.column?.columnDef as any)?.filterComponent || null;
+        <DndContext
+          key={headerGroup.id}
+          sensors={sensors}
+          collisionDetection={closestCenter}
+          onDragEnd={handleDragEnd}
+        >
+          <SortableContext
+            items={columnOrder}
+            strategy={verticalListSortingStrategy}
+          >
+            <tr key={headerGroup.id} className="table-head__row">
+              {headerGroup.headers.map((header, index) => {
+                const columnId = header.column.id as string;
+                const filterComponent =
+                  (header?.column?.columnDef as any)?.filterComponent || null;
 
-            // Find current filter for this column if any
-            const currentFilter = getFilterForColumn(columnId);
+                // Find current filter for this column if any
+                const currentFilter = getFilterForColumn(columnId);
 
-            const columnDef = header.column.columnDef as {
-              accessorKey?: string;
-            };
-            const accessorKey = columnDef.accessorKey;
-            const checked = checkCategoryStatus();
-            const hasRadioBtn = hasRadio && index === 0;
+                const columnDef = header.column.columnDef as {
+                  accessorKey?: string;
+                };
+                const accessorKey = columnDef.accessorKey;
+                const checked = checkCategoryStatus();
+                const hasRadioBtn = hasRadio && index === 0;
 
-            // Sıralama durumu
-            const canSort =
-              (header?.column?.columnDef as any)?.enableSorting !== false;
-            return (
-              <th
-                ref={thRef}
-                key={header.id}
-                {...{
-                  colSpan: header.colSpan,
-                  style: {
-                    width: header.getSize() + 40,
-                    position: "relative",
-                  },
-                }}
-              >
-                {header.isPlaceholder ? null : (
-                  <div className="table-head__cell-content">
-                    {hasCheckbox && index === 0 ? (
-                      <div>
-                        <Checkbox
-                          onChange={() => {
-                            if (hasCheckbox && selectRowsHandler) {
-                              selectRowsHandler(-1, true);
-                            }
-                          }}
-                          checked={checked === "active" || checked === "semi"}
-                          status={checked}
-                        />
-                      </div>
-                    ) : null}
-                    {hasRadioBtn ? <div></div> : null}
-                    {flexRender(
-                      header.column.columnDef.header,
-                      header.getContext()
-                    )}
+                // Sıralama durumu
+                const canSort =
+                  (header?.column?.columnDef as any)?.enableSorting !== false;
 
-                    {filterComponent && (
-                      <PortalDropdownWrapper
-                        toggleBtn={
-                          <FilterSvg
-                            stroke={
-                              currentFilter ? "var(--brand-600)" : undefined
-                            }
-                          />
-                        }
-                        closeButton={false}
-                        leftOffset={-170}
-                        bottomButtons={
-                          <div style={{ display: "flex", gap: "10px" }}>
-                            <Button variant="primary" onClick={onFilterSubmit}>
-                              Filtre
-                            </Button>
-                            <Button
-                              variant="secondary"
-                              onClick={() => {
-                                removeFilterByKey?.(accessorKey);
+                return (
+                  <th
+                    ref={thRef}
+                    id={columnId}
+                    key={header.id}
+                    {...{
+                      colSpan: header.colSpan,
+                      style: {
+                        width: header.getSize() + 40,
+                        position: "relative",
+                        cursor: "pointer",
+                      },
+                    }}
+                  >
+                    {header.isPlaceholder ? null : (
+                      <div className="table-head__cell-content">
+                        {hasCheckbox && index === 0 ? (
+                          <div>
+                            <Checkbox
+                              onChange={() => {
+                                if (hasCheckbox && selectRowsHandler) {
+                                  selectRowsHandler(-1, true);
+                                }
                               }}
-                            >
-                              Sil
-                            </Button>
+                              checked={
+                                checked === "active" || checked === "semi"
+                              }
+                              status={checked}
+                            />
                           </div>
-                        }
-                      >
-                        {filterComponent(
-                          (value: string | number) =>
-                            onFilterChange?.(
-                              columnId,
-                              currentFilter?.filterType || "string",
-                              value
-                            ),
-                          currentFilter?.value
+                        ) : null}
+                        {hasRadioBtn ? <div></div> : null}
+                        <SortableHeaderCell id={columnId}>
+                          {flexRender(
+                            header.column.columnDef.header,
+                            header.getContext()
+                          )}
+                        </SortableHeaderCell>
+
+                        {filterComponent && (
+                          <PortalDropdownWrapper
+                            toggleBtn={
+                              <FilterSvg
+                                stroke={
+                                  currentFilter ? "var(--brand-600)" : undefined
+                                }
+                              />
+                            }
+                            closeButton={false}
+                            leftOffset={-170}
+                            bottomButtons={
+                              <div style={{ display: "flex", gap: "10px" }}>
+                                <Button
+                                  variant="primary"
+                                  onClick={onFilterSubmit}
+                                >
+                                  Filtre
+                                </Button>
+                                <Button
+                                  variant="secondary"
+                                  onClick={() => {
+                                    removeFilterByKey?.(accessorKey);
+                                  }}
+                                >
+                                  Sil
+                                </Button>
+                              </div>
+                            }
+                          >
+                            {filterComponent(
+                              (value: string | number) =>
+                                onFilterChange?.(
+                                  columnId,
+                                  currentFilter?.filterType || "string",
+                                  value
+                                ),
+                              currentFilter?.value
+                            )}
+                          </PortalDropdownWrapper>
                         )}
-                      </PortalDropdownWrapper>
-                    )}
-                    {canSort && (
-                      <div
-                        onClick={() => handleSortClick(columnId)}
-                        style={{
-                          cursor: "pointer",
-                          display: "flex",
-                          alignItems: "center",
-                        }}
-                      >
-                        <SortSvg
-                          fill={
-                            currentSort?.field === columnId
-                              ? "var(--brand-600)"
-                              : undefined
-                          }
-                        />
+                        {canSort && (
+                          <div
+                            onClick={() => handleSortClick(columnId)}
+                            style={{
+                              cursor: "pointer",
+                              display: "flex",
+                              alignItems: "center",
+                            }}
+                          >
+                            <SortSvg
+                              fill={
+                                currentSort?.field === columnId
+                                  ? "var(--brand-600)"
+                                  : undefined
+                              }
+                            />
+                          </div>
+                        )}
                       </div>
                     )}
-                  </div>
-                )}
-                <div
-                  {...{
-                    onDoubleClick: () => header.column.resetSize(),
-                    onMouseDown: header.getResizeHandler(),
-                    onTouchStart: header.getResizeHandler(),
-                    className: `  ${
-                      header.column.getIsResizing() ? "isResizing" : ""
-                    }`,
-                  }}
-                  style={{
-                    position: "absolute",
-                    right: 0,
-                    top: 0,
-                    height: "100%",
-                    width: "4px",
-                    cursor: "col-resize",
-                    userSelect: "none",
-                    touchAction: "none",
-                  }}
-                />
-              </th>
-            );
-          })}
-        </tr>
+                    <div
+                      {...{
+                        onDoubleClick: () => header.column.resetSize(),
+                        onMouseDown: (e) => {
+                          e.stopPropagation(); // <--- Prevent DnD from starting
+                          header.getResizeHandler()?.(e);
+                        },
+                        onTouchStart: (e) => {
+                          e.stopPropagation(); // <--- Prevent DnD from starting
+                          header.getResizeHandler()?.(e);
+                        },
+                        className: `  ${
+                          header.column.getIsResizing() ? "isResizing" : ""
+                        }`,
+                      }}
+                      style={{
+                        position: "absolute",
+                        right: 0,
+                        top: 0,
+                        height: "100%",
+                        width: "4px",
+                        cursor: "col-resize",
+                        userSelect: "none",
+                        touchAction: "none",
+                      }}
+                    />
+                  </th>
+                );
+              })}
+            </tr>
+          </SortableContext>
+        </DndContext>
       ))}
     </thead>
   );

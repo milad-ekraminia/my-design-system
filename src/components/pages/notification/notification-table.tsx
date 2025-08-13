@@ -183,6 +183,7 @@ const NotificationTable = () => {
           totalCount={data?.data?.totalCount}
           setPageSize={handlePerPageChange}
           pageSize={pageSize}
+          
         />
         {contextMenu && (
           <div

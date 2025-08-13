@@ -676,3 +676,75 @@
     }
   }
 }
+.hover-table-wrapper {
+  position: relative;
+  display: inline-block;
+
+  .hover-trigger {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .hover-table {
+    position: absolute;
+    top: 120%; // slightly below the icon
+    left: 0;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.2s ease;
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+
+      th,
+      td {
+        padding: var(--spacing-lg) var(--spacing-3xl);
+        text-align: left;
+        border-bottom: 1px solid var(--border-secondary);
+        font-size: 14px;
+      }
+
+      th {
+        background: var(--bg-primary-hover);
+        @include text-style(--text-tertiary-600, text-xs, 600, text-xs);
+      }
+      td {
+        @include text-style(--text-primary-900, text-sm, 400, text-sm);
+      }
+      .group-even {
+        background-color: var(--bg-primary-hover);
+      }
+
+      .group-odd {
+        background: var(--bg-primary);
+      }
+      tr {
+        .merged-cell {
+          border-right: 1px solid var(--border-secondary);
+          padding: var(--spacing-xl) var(--spacing-3xl);
+          background-color: var(--bg-primary);
+        }
+        .simple-cell {
+          padding: var(--spacing-md) var(--spacing-3xl);
+        }
+        &:last-child td {
+          border-bottom: none;
+        }
+      }
+    }
+  }
+
+  &:hover .hover-table {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}

@@ -880,12 +880,15 @@ export const logTabColumn = [
     header: "Kullanıcı",
     accessorKey: "kullanici",
     flex: "unset",
+    size: 430,
   },
   {
     header: "Tarih",
     accessorKey: "tarih",
     flex: "unset",
     sortType: "numeric", // Sort behavior
+    size: 430,
+
     cell: (info: any) => {
       const raw = info.getValue();
       if (!raw) return "-";
@@ -897,7 +900,7 @@ export const logTabColumn = [
     header: "Açıklama",
     accessorKey: "aciklama",
     flex: "unset",
-    size: 600,
+    size: 420,
     sortType: "numeric", // Sort behavior
   },
 ];

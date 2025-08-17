@@ -8,6 +8,7 @@ import { usePostDetailCHange } from "./use-post-detail-change";
 import { useToast } from "@/providers/toast-provider";
 import { useQueryClient } from "@tanstack/react-query";
 import { useGetAddressCbsId } from "./use-get-address-cbsId";
+import { useDebounce } from "./use-debounce";
 
 export const useEditDetailFormLogic = ({
   addressData,
@@ -54,6 +55,7 @@ export const useEditDetailFormLogic = ({
   const neighborhood = watch("neighborhood");
   const chosenStationId = watch("stationId");
   const cbsId = watch("cbsId");
+  const debouncedCbsId = useDebounce(cbsId, 2000); // wait 2s
 
   const {
     cities,
@@ -69,7 +71,7 @@ export const useEditDetailFormLogic = ({
     stationId: chosenStationId,
   });
   const { data: cbsAddressData } = useGetAddressCbsId({
-    cbsId,
+    cbsId: debouncedCbsId,
     activeTab,
     initialCbsId,
   });

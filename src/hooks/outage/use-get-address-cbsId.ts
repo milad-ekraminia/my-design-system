@@ -11,7 +11,7 @@ export const useGetAddressCbsId = ({
   initialCbsId: any;
 }) => {
   return useQuery({
-    queryKey: ["outages", cbsId],
+    queryKey: ["GetAddressWithCbsId", cbsId],
     queryFn: () =>
       fetchAddressCbsId({
         cbsId,

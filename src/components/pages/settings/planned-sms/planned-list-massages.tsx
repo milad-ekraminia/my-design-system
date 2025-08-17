@@ -1,38 +1,32 @@
 import { AddPlusSvg } from "@/assets/icons/add-plus-svg";
-import { TrashSvg } from "@/assets/icons/trash-svg";
 import { Button } from "@/components/ui/button/button";
 import Tabs from "@/components/ui/tabs/tabs";
 
-import { Message, Messages } from "@/types/components/pages/settings";
-import { useState } from "react";
-import { MessagesTabSection } from "./messages-tab-section";
+import { Messages } from "@/types/components/pages/settings";
+import { useEffect, useState } from "react";
 import { getClassNames } from "@/helpers/get-class-names";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { TextEditorSvg } from "@/assets/icons/text-editor-svg";
 import { AddMessageModal } from "../modals/add-message-modal";
 import { DangerSvg } from "@/assets/icons/danger-svg";
+import { PlannedMessagesTabSection } from "./planned-messages-tab-section";
+import { plannedSmsTabs } from "@/helpers/data/settings";
+import { SaveSvg } from "@/assets/icons/save-svg";
+import { useGetMessageList } from "@/hooks/settings/use-get-message-list";
 interface ListMessagesProps {
-  handleChosenSms: (sms: Message, section: string) => void;
+  handleChosenSms: (sms: string) => void;
   chosenSms: Messages;
-  title: string;
-  type: string;
-
-  tabList: {
-    title: string;
-    value: string;
-    id: number;
-  }[];
+  setChosenSms: any;
 }
-export const ListMessages = ({
+export const PlannedListMessages = ({
   handleChosenSms,
   chosenSms,
-  title,
-  tabList,
-  type,
+  setChosenSms,
 }: ListMessagesProps) => {
-  const [activeTab, setActiveTab] = useState<string>(tabList[0].value);
+  const [activeTab, setActiveTab] = useState(plannedSmsTabs[0].value);
   const [showAddNewMsg, setShowAddNewMsg] = useState<boolean>(false);
   const [showDelete, setShowDelete] = useState<boolean>(false);
+  const [showEdit, setShowEdit] = useState(null);
   const handleAddUserCancel = () => {
     setShowAddNewMsg(false);
   };
@@ -40,50 +34,56 @@ export const ListMessages = ({
   const handleAddUserConfirm = () => {
     setShowAddNewMsg(false);
   };
+  const { data, isLoading } = useGetMessageList(Number(activeTab));
+  useEffect(() => {
+    if (data?.responseList && Array.isArray(data.responseList)) {
+      const activeItem = data.responseList.find((item: any) => {
+        return item?.isActive;
+      });
+      console.log("🚀 ~ PlannedListMessages ~ activeItem:", activeItem);
+
+      // fallback: if no "isActive" found, pick first
+      setChosenSms(activeItem?.content ?? null); // ✅ just string
+    } else {
+      setChosenSms(null);
+    }
+  }, [data, activeTab]);
   return (
     <>
       <div className="sms-section__list-messages">
         <div className="sms-section__list-messages-header">
           <div className="info">
-            <h3 className="title">{title}</h3>
+            <h3 className="title">Planlı SMS Ayarları</h3>
             <span className="description">Şablonları</span>
           </div>
-          <div
-            className={getClassNames("actions", [
-              [!!chosenSms[activeTab], "active"],
-            ])}
-          >
+          <div className={getClassNames("actions", [[false, "active"]])}>
             <Button
-              variant="secondary"
-              disabled={!chosenSms[activeTab]}
-              leftIcon={
-                <TrashSvg stroke={chosenSms[activeTab] ? "#fff" : "#98A2B3"} />
-              }
-              onClick={() => setShowDelete(true)}
-            >
-              Sil
-            </Button>
-            <Button
-              variant="primary"
-              leftIcon={<AddPlusSvg />}
+              variant="secondary-color"
+              leftIcon={<AddPlusSvg stroke="#175CD3" />}
               onClick={() => setShowAddNewMsg(true)}
             >
               Yeni Şablon
+            </Button>
+            <Button variant="secondary" leftIcon={<SaveSvg />}>
+              Kaydet
             </Button>
           </div>
         </div>
         <div className="sms-section__list-messages-tabs">
           <Tabs
             activeTab={activeTab}
-            tabs={tabList}
+            tabs={plannedSmsTabs}
             onTabClick={setActiveTab}
           />
         </div>
         <div className="sms-section__list-messages-content">
-          <MessagesTabSection
+          <PlannedMessagesTabSection
             chosenSms={chosenSms}
             handleChosenSms={handleChosenSms}
-            activeTab={activeTab}
+            isLoading={isLoading}
+            listTab={data}
+            setShowDelete={setShowDelete}
+            setShowEdit={setShowEdit}
           />
         </div>
       </div>
@@ -92,7 +92,7 @@ export const ListMessages = ({
         onClose={() => {
           setShowAddNewMsg(false);
         }}
-        title={"Yeni Kullanıcı Ekleme"}
+        title={"Yeni Şablon Ekle"}
         onConfirm={handleAddUserConfirm}
         onCancel={handleAddUserCancel}
         submitButtonText="Kaydet"
@@ -100,7 +100,22 @@ export const ListMessages = ({
         footerType="addNotif"
         icon={<TextEditorSvg />}
       >
-        <AddMessageModal type={type} />
+        <AddMessageModal type={"planned"} />
+      </NotificationModal>
+      <NotificationModal
+        isOpen={!!showEdit}
+        onClose={() => {
+          setShowEdit(null);
+        }}
+        title={"Şablon Düzenle"}
+        onConfirm={handleAddUserConfirm}
+        onCancel={handleAddUserCancel}
+        submitButtonText="Kaydet"
+        cancelButtonText="Vazgeç"
+        footerType="addNotif"
+        icon={<TextEditorSvg />}
+      >
+        <AddMessageModal type={"planned"} item={showEdit} />
       </NotificationModal>
       <NotificationModal
         isOpen={showDelete}

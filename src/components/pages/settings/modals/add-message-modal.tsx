@@ -2,46 +2,25 @@ import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
 import {
+  plannedSmsTabs,
   scheduledSmsPlaceholders,
+  unPlannedSmsTabs,
   unScheduledSmsPlaceholders,
 } from "@/helpers/data/settings";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 interface AddMessageModalProps {
   type: string;
+  item?: any;
 }
-export const AddMessageModal = ({ type }: AddMessageModalProps) => {
+export const AddMessageModal = ({ type, item }: AddMessageModalProps) => {
   const [values, setValues] = useState({
-    sablon: "",
-    başlık: "",
+    category: "",
+    title: "",
     text: "",
   });
-  const selectOptions = [
-    {
-      displayName: "Başladı",
-      value: 1,
-      id: 1,
-    },
-    {
-      displayName: "Tamamlandı",
-      value: 2,
-      id: 2,
-    },
-    {
-      displayName: "Güncellendi",
-      value: 3,
-      id: 3,
-    },
-    {
-      displayName: "İptal Edildi",
-      value: 4,
-      id: 4,
-    },
-    {
-      displayName: "Planlandı",
-      value: 5,
-      id: 5,
-    },
-  ];
+  const selectOptions: any =
+    type == "planned" ? plannedSmsTabs : unPlannedSmsTabs;
+  console.log("🚀 ~ AddMessageModal ~ selectOptions:", selectOptions);
   //   will fix type after api
   const selectInputHandler = (data: string | number, type: string) => {
     // todo use values later
@@ -69,23 +48,38 @@ export const AddMessageModal = ({ type }: AddMessageModalProps) => {
       };
     });
   };
+  useEffect(() => {
+    if (item) {
+      setValues({
+        category: item?.messageChannelTypeId,
+        title: type !== "planned" ? item?.title ?? "" : "", // set baslik only if not planned
+        text: item?.content,
+      });
+    }
+  }, []);
   return (
     <div className="add-message-modal">
       <SelectInput
         placeholder="Şablon seçiniz"
         label="Şablon"
+        selected={values?.category}
         setValue={(value: string | number) =>
-          selectInputHandler(value, "sablon")
+          selectInputHandler(value, "category")
         }
-        options={selectOptions}
+        options={selectOptions?.map((item: any) => {
+          return { ...item, displayName: item?.title };
+        })}
       />
-      <Input
-        label="Başlık"
-        placeholder="Başlık giriniz"
-        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-          selectInputHandler(e.target.value, "başlık")
-        }
-      />
+      {type != "planned" ? (
+        <Input
+          label="Başlık"
+          placeholder="Başlık giriniz"
+          value={values?.title}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+            selectInputHandler(e.target.value, "title")
+          }
+        />
+      ) : null}
       <TextArea
         label="Mesaj Metni"
         placeholder="Metin giriniz"

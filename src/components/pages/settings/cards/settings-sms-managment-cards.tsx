@@ -10,7 +10,7 @@ export const SettingsSmsManagmentCards = ({
 }: SettingsSmsManagmentCardsProps) => {
   return (
     <div className="settings-cards">
-      <h2 className="settings-cards_title">SMS Yönetimi</h2>
+      <h2 className="settings-cards__title">SMS Yönetimi</h2>
       <CardsWrapper variant="settings-sms-cards">
         {settingsTopCards.map((item) => (
           <div className="settings-top-cards" key={item.id}>

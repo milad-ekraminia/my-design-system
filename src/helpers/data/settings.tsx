@@ -5,9 +5,7 @@ import { MapSvg } from "@/assets/icons/map-svg";
 import { RotateArrowSvg } from "@/assets/icons/rotate-arrow-svg";
 import { TrashSvg } from "@/assets/icons/trash-svg";
 import { EditSvg } from "@/assets/icons/edit-svg";
-import {
-  SettingsUserDataType,
-} from "@/types/components/pages/settings";
+import { SettingsUserDataType } from "@/types/components/pages/settings";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { Input } from "@/components/ui/input/Input";
 import { MailsSvg } from "@/assets/icons/mails-svg";
@@ -54,51 +52,46 @@ export const settingsBotCards = [
 ];
 export const plannedSmsTabs = [
   {
-    title: "Planlandı",
-    value: "planned",
-    id: 0,
-  },
-  {
-    title: "Başladı",
-    value: "started",
+    title: "PlannedPlanned",
+    value: 1,
     id: 1,
   },
   {
-    title: "Tamamlandı",
-    value: "done",
+    title: "Başladı",
+    value: 2,
     id: 2,
   },
   {
-    title: "Güncellendi",
-    value: "updated",
+    title: "Tamamlandı",
+    value: 3,
     id: 3,
   },
   {
-    title: "İptal Edildi",
-    value: "rejected",
+    title: "Güncellendi",
+    value: 4,
     id: 4,
+  },
+  {
+    title: "İptal Edildi",
+    value: 5,
+    id: 5,
   },
 ];
 export const unPlannedSmsTabs = [
   {
     title: "Başladı",
-    value: "planned",
-    id: 0,
+    value: 6,
+    id: 6,
   },
   {
     title: "Tamamlandı",
-    value: "started",
-    id: 1,
+    value: 7,
+    id: 7,
   },
   {
     title: "Güncellendi",
-    value: "updated",
-    id: 2,
-  },
-  {
-    title: "İptal Edildi",
-    value: "rejected",
-    id: 3,
+    value: 8,
+    id: 8,
   },
 ];
 export const settingsMessagesList = [
@@ -563,7 +556,10 @@ const faultTypeSelectOptions = [
     id: 4,
   },
 ];
-export const userTableColumn = (handleDelete: () => void, handleEdit: () => void) => [
+export const userTableColumn = (
+  handleDelete: () => void,
+  handleEdit: () => void
+) => [
   {
     header: "Adı ",
     accessorKey: "name",
@@ -910,15 +906,15 @@ export const kvkkData = [
   },
 ];
 export const scheduledSmsPlaceholders = [
-  "[İlçe]",
-  "[Mahalle]",
-  "[Planlanan Başlangıç Tarihi]",
-  "[Planlanan Bitiş Tarihi]",
-  "[Kesinti Nedeni]",
+  " {İlçe} ",
+  " {Mahalle} ",
+  " {Planlanan Başlangıç Tarihi} ",
+  " {Planlanan Bitiş Tarihi} ",
+  " {Kesinti Nedeni} ",
 ];
 export const unScheduledSmsPlaceholders = [
-  "[İlçe]",
-  "[Mahalle]",
-  "[[Başlangıç Tarihi]]",
-  "[[Şikayet Türü]]",
+  " {İlçe} ",
+  " {Mahalle} ",
+  " {Başlangıç Tarihi} ",
+  " {Şikayet Türü} ",
 ];

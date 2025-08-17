@@ -14,7 +14,7 @@ export const UnPlannedSmsSection = ({ handlebackClick }: SmsSectionProps) => {
   return (
     <div className="sms-section">
       <ShownMessagesSection
-        chosenSms={chosenSms}
+        chosenSms={chosenSms?.content}
         handlebackClick={handlebackClick}
       />
       <UnPlannedListMessages

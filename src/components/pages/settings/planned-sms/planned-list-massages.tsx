@@ -13,6 +13,7 @@ import { PlannedMessagesTabSection } from "./planned-messages-tab-section";
 import { plannedSmsTabs } from "@/helpers/data/settings";
 import { SaveSvg } from "@/assets/icons/save-svg";
 import { useGetMessageList } from "@/hooks/settings/use-get-message-list";
+import { usePostActiveSms } from "@/hooks/settings/use-post-active-sms";
 interface ListMessagesProps {
   handleChosenSms: (sms: string) => void;
   chosenSms: Messages;
@@ -40,14 +41,22 @@ export const PlannedListMessages = ({
       const activeItem = data.responseList.find((item: any) => {
         return item?.isActive;
       });
-      console.log("🚀 ~ PlannedListMessages ~ activeItem:", activeItem);
 
       // fallback: if no "isActive" found, pick first
-      setChosenSms(activeItem?.content ?? null); // ✅ just string
+      setChosenSms(activeItem ?? null); // ✅ just string
     } else {
       setChosenSms(null);
     }
   }, [data, activeTab]);
+  const mutation = usePostActiveSms();
+  const submit = () => {
+    const activeItem = data.responseList.find((item: any) => {
+      return item?.isActive;
+    });
+    if (chosenSms !== activeItem?.content) {
+      mutation?.mutate({ templateId: chosenSms?.id });
+    }
+  };
   return (
     <>
       <div className="sms-section__list-messages">
@@ -64,7 +73,7 @@ export const PlannedListMessages = ({
             >
               Yeni Şablon
             </Button>
-            <Button variant="secondary" leftIcon={<SaveSvg />}>
+            <Button variant="secondary" leftIcon={<SaveSvg />} onClick={submit}>
               Kaydet
             </Button>
           </div>

@@ -31,7 +31,7 @@ export const UnPlannedMessagesTabSection = ({
               ])}
               key={item.id}
               onClick={() => {
-                handleChosenSms(item?.content);
+                handleChosenSms(item);
               }}
             >
               <p className="message-text">{item.content}</p>

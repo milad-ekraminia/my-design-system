@@ -13,13 +13,12 @@ interface MessagesTabSectionProps {
 export const PlannedMessagesTabSection = ({
   chosenSms,
   handleChosenSms,
-
   listTab,
   isLoading,
   setShowDelete,
   setShowEdit,
 }: MessagesTabSectionProps) => {
-  console.log("🚀 ~ PlannedMessagesTabSection ~ chosenSms:", chosenSms);
+  console.log("🚀 ~ PlannedMessagesTabSection ~ chosenSms:", chosenSms)
   return (
     <>
       <h3 className="title">Hazır Şablonlar</h3>
@@ -31,7 +30,7 @@ export const PlannedMessagesTabSection = ({
               ])}
               key={item.id}
               onClick={() => {
-                handleChosenSms(item?.content);
+                handleChosenSms(item);
               }}
             >
               <p className="message-text">{item.content}</p>

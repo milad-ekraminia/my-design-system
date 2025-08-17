@@ -14,7 +14,7 @@ export const PlannedSmsSection = ({ handlebackClick }: SmsSectionProps) => {
   return (
     <div className="sms-section">
       <ShownMessagesSection
-        chosenSms={chosenSms}
+        chosenSms={chosenSms?.content}
         handlebackClick={handlebackClick}
       />
       <PlannedListMessages

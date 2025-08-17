@@ -35,6 +35,8 @@ export const EditDataDetail = ({
     fullAddressData,
     ompData,
     loadingStates,
+    onSubmit,
+    handleSubmit,
   } = useEditDetailFormLogic({
     data,
     addressData,
@@ -79,7 +81,9 @@ export const EditDataDetail = ({
         </div>
         <div className="edit-footer">
           <Button variant="secondary">İptal Et</Button>
-          <Button variant="primary">Kaydet</Button>
+          <Button variant="primary" onClick={handleSubmit(onSubmit)}>
+            Kaydet
+          </Button>
         </div>
       </div>
     </Modal>

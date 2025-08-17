@@ -11,6 +11,7 @@ import { EditPenSvg } from "@/assets/icons/edit-pen-svg";
 import { EditDataDetail } from "./edit-data-detail";
 
 const DataDetails = ({ data, isDetailLoading }: any) => {
+  console.log("🚀 ~ DataDetails ~ data:", data)
   const [showModal, setShowModal] = useState(false);
 
   const { t } = useTranslation();

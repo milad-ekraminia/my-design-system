@@ -1,0 +1,21 @@
+import { fetchAddressCbsId } from "@/services/outages/address-cbsId";
+import { useQuery } from "@tanstack/react-query";
+
+export const useGetAddressCbsId = ({
+  cbsId,
+  activeTab,
+  initialCbsId,
+}: {
+  cbsId: any;
+  activeTab: string;
+  initialCbsId: any;
+}) => {
+  return useQuery({
+    queryKey: ["outages", cbsId],
+    queryFn: () =>
+      fetchAddressCbsId({
+        cbsId,
+      }),
+    enabled: !!cbsId && cbsId !== initialCbsId && activeTab === "omp",
+  });
+};

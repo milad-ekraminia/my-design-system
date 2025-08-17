@@ -4,6 +4,10 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useAddressData } from "../notifications/use-address-data";
 import { editDetailOutageSchema } from "@/validations/outage/edit-detail-validation-modal";
+import { usePostDetailCHange } from "./use-post-detail-change";
+import { useToast } from "@/providers/toast-provider";
+import { useQueryClient } from "@tanstack/react-query";
+import { useGetAddressCbsId } from "./use-get-address-cbsId";
 
 export const useEditDetailFormLogic = ({
   addressData,
@@ -14,6 +18,8 @@ export const useEditDetailFormLogic = ({
   addressData?: any;
   onClose: () => void;
 }) => {
+  console.log("🚀 ~ useEditDetailFormLogic ~ data:", data);
+  const { showToast } = useToast();
   const [activeTab, setActiveTab] = useState("address");
   const [autoFill, setAutoFill] = useState(true);
   type DrawerFormValues = {
@@ -41,11 +47,13 @@ export const useEditDetailFormLogic = ({
     resolver: yupResolver(editDetailOutageSchema),
     defaultValues,
   });
+  const initialCbsId = data?.cbsId || "";
 
   const city = watch("city");
   const district = watch("district");
   const neighborhood = watch("neighborhood");
   const chosenStationId = watch("stationId");
+  const cbsId = watch("cbsId");
 
   const {
     cities,
@@ -60,7 +68,11 @@ export const useEditDetailFormLogic = ({
     neighborhood,
     stationId: chosenStationId,
   });
-
+  const { data: cbsAddressData } = useGetAddressCbsId({
+    cbsId,
+    activeTab,
+    initialCbsId,
+  });
   useEffect(() => {
     reset(defaultValues);
   }, [activeTab]);
@@ -78,16 +90,50 @@ export const useEditDetailFormLogic = ({
     };
     reset((prev) => ({ ...prev, ...clearForm }));
   }, [city]);
+  useEffect(() => {
+    if (cbsAddressData?.responseList?.[0]) {
+      const d = cbsAddressData.responseList[0];
 
-  const onSubmit = (values: any) => {
-    const dataParams: any = {
-      cbsId: values.cbsId,
-    };
-    if (dataParams == "") {
-      onClose();
+      reset((prev) => ({
+        ...prev,
+        city: d?.cityCode,
+        district: d?.districtCode,
+        neighborhood: d?.neighbourhoodCode,
+        stationId: d?.stationId,
+      }));
     }
-  };
+  }, [cbsAddressData, reset]);
+  const mutation = usePostDetailCHange();
+  const queryClient = useQueryClient();
 
+  const onSubmit = (values: typeof defaultValues) => {
+    mutation.mutate(
+      { cbsId: values?.cbsId, outageId: data?.outageId },
+      {
+        onSuccess: (response) => {
+          const { responseStatusCode, responseMessage } = response || {};
+          const message = responseMessage || "Bilinmeyen hata";
+
+          if ([600, 601, 602].includes(responseStatusCode)) {
+            showToast(message, "error");
+            return;
+          }
+
+          showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+          queryClient.invalidateQueries({
+            queryKey: ["GetOutageDetailWithOutage"],
+          });
+
+          reset(defaultValues);
+          setAutoFill(false);
+          onClose();
+        },
+        onError: () => {
+          showToast("İşlem Başarısız", "error");
+        },
+      }
+    );
+  };
   return {
     control,
     handleSubmit,

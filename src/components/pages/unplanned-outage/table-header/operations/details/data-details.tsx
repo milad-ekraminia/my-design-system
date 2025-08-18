@@ -9,6 +9,7 @@ import { useDetailLocation } from "@/hooks/outage/use-detail-location";
 import { DetailHoverTable } from "@/components/pages/planned-outage/table-header/operations/details/detail-hover-table";
 import { EditPenSvg } from "@/assets/icons/edit-pen-svg";
 import { EditDataDetail } from "@/components/pages/planned-outage/table-header/operations/details/edit-data-detail";
+import { getClassNames } from "@/helpers/get-class-names";
 
 const DataDetails = ({ data, isDetailLoading }: any) => {
   const [showModal, setShowModal] = useState(false);
@@ -65,13 +66,22 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
                 <span className="title">Lokasyon Detayları</span>
               </div>
               <button
-                className="header-action"
+                // className="header-action"
+                className={getClassNames("header-action", [
+                  [data?.OutageStatusTypeId != 1, "disabled"],
+                ])}
                 onClick={() => {
                   setShowModal(true);
                 }}
+                disabled={data?.OutageStatusTypeId != 1}
               >
                 <EditPenSvg />
                 <span>Düzenle</span>
+                <div className="header-action-tooltip">
+                  <span className="text">
+                    Sadece aktif kesintilerin adres bilgisi düzenlenebilir.
+                  </span>
+                </div>
               </button>
             </div>
           </div>

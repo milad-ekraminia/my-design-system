@@ -1,12 +1,15 @@
 import { EditPenSvg } from "@/assets/icons/edit-pen-svg";
 import { TrashSvg } from "@/assets/icons/trash-svg";
+import { Loader } from "@/components/ui/loader/loader";
 import { getClassNames } from "@/helpers/get-class-names";
+import { NoSmsData } from "./no-sms-data";
 interface MessagesTabSectionProps {
   handleChosenSms: (sms: string) => void;
   listTab: any;
   isLoading: any;
   setShowDelete: any;
   setShowEdit: any;
+  setShowAddNewMsg: any;
 }
 export const ListMessagesTab = ({
   handleChosenSms,
@@ -14,6 +17,7 @@ export const ListMessagesTab = ({
   isLoading,
   setShowDelete,
   setShowEdit,
+  setShowAddNewMsg,
 }: MessagesTabSectionProps) => {
   return (
     <>
@@ -48,8 +52,20 @@ export const ListMessagesTab = ({
               </div>
             </button>
           ))
-        : "no data"}
-      {isLoading ? "loading" : ""}
+        : null}
+      {isLoading ? (
+        <div className="loader-wrapper">
+          <Loader />
+          <span className="">Yükleniyor...</span>
+        </div>
+      ) : (
+        ""
+      )}
+      {!isLoading && listTab?.responseList?.length < 1 ? (
+        <NoSmsData setShowAddNewMsg={setShowAddNewMsg} />
+      ) : (
+        ""
+      )}
     </>
   );
 };

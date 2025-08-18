@@ -105,6 +105,7 @@ export const ListMessages = ({
             listTab={data}
             setShowDelete={setShowDelete}
             setShowEdit={setShowEdit}
+            setShowAddNewMsg={setShowAddNewMsg}
           />
         </div>
       </div>

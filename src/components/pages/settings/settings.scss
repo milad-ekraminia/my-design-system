@@ -189,6 +189,31 @@
             }
           }
         }
+        .no-sms-data {
+          width: 100%;
+          height: 100%;
+          @include flex-center(center, center);
+          gap: var(--radius-xl);
+          flex-direction: column;
+          span {
+            @include text-style(
+              text-text-quaternary-500,
+              text-sm,
+              500,
+              text-sm
+            );
+          }
+        }
+        .loader-wrapper {
+          @include flex-center(center, center);
+          flex-direction: column;
+          width: 100%;
+          height: 100%;
+          .container {
+            width: fit-content;
+            height: fit-content;
+          }
+        }
       }
     }
     .mock-up {
@@ -491,7 +516,8 @@
 }
 .add-message-modal {
   width: 480px;
-  padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-4xl) var(--spacing-xl);
+  padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-4xl)
+    var(--spacing-xl);
   @include flex-center(flex-start, flex-start);
   flex-direction: column;
   gap: var(--spacing-xl);

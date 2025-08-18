@@ -9,6 +9,7 @@ const PlannedOutage = () => {
       title="Planlı Kesintiler"
       hasRefresh={true}
       className="layout__page__planned-outage"
+      pageKey={"plannedOutage"}
     >
       <UnplannedOutageCards />
       <PlannedOutageWaitingTable />

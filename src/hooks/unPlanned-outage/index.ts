@@ -6,27 +6,40 @@ import {
 } from "@/services/unplanned-outage/cards";
 import { CardParams } from "@/types/services/cards";
 import { useQuery } from "@tanstack/react-query";
+import { useSelector } from "react-redux";
 
 export const useActiveUnplannedOutage = (params: CardParams) => {
+  const refreshInterval = useSelector(
+    (state: any) => state.refresh["unplannedOutage"] ?? false
+  );
   return useQuery({
     queryKey: ["ActiveUnplannedOutage", params], // cache will vary by param
     queryFn: () => fetchActiveUnplannedOutage(params),
-        staleTime: STALE_TIMES.SHORT, // 15 seconds // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds // 15 seconds
+    refetchInterval: refreshInterval,
   });
 };
 
 export const useFetchEnergizedOutage = (params: CardParams) => {
+  const refreshInterval = useSelector(
+    (state: any) => state.refresh["unplannedOutage"] ?? false
+  );
   return useQuery({
     queryKey: ["EnergizedOutage", params], // cache will vary by param
     queryFn: () => fetchEnergizedOutage(params),
-        staleTime: STALE_TIMES.SHORT, // 15 seconds // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds // 15 seconds
+    refetchInterval: refreshInterval,
   });
 };
 export const useFetchArchiveOutageCount = (params: CardParams) => {
+  const refreshInterval = useSelector(
+    (state: any) => state.refresh["unplannedOutage"] ?? false
+  );
   return useQuery({
     queryKey: ["ArchiveOutageCount", params], // cache will vary by param
     queryFn: () => fetchArchiveOutageCount(params),
-        staleTime: STALE_TIMES.SHORT, // 15 seconds // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds // 15 seconds
+    refetchInterval: refreshInterval,
   });
 };
 export const useUnplannedOutageCards = (params: CardParams) => {

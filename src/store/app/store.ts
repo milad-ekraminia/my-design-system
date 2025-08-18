@@ -8,6 +8,7 @@ import filterReducer from "./filter-slice";
 import columnsReducer from "./columns-slice";
 import outageTabsReducer from "./outage-tabs-slice";
 import highlightedNodesReducer from "./highlighted-nodes-slice";
+import refreshReducer from "./refresh-slice";
 
 const rootReducer = combineReducers({
   drawer: drawerReducer,
@@ -15,12 +16,13 @@ const rootReducer = combineReducers({
   columns: columnsReducer,
   outageTabs: outageTabsReducer,
   highlightedNodes: highlightedNodesReducer,
+  refresh: refreshReducer,
 });
 
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["columns", "tableFilters", "outageTabs"],
+  whitelist: ["columns", "tableFilters", "outageTabs", "refresh"],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

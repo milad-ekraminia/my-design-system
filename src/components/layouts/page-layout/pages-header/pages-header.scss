@@ -16,6 +16,23 @@
     gap: var(--spacing-md);
     &-refresher {
       position: relative;
+      .refresh-icon {
+        transition: transform 0.3s ease;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .refresh-icon .rotate {
+        animation: spin 2s  infinite;
+        stroke: #1570ef !important;
+      }
       .refresh-time {
         position: absolute;
         @include flex-center(flex-start, center);

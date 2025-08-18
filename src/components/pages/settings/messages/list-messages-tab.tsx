@@ -1,24 +1,20 @@
 import { EditPenSvg } from "@/assets/icons/edit-pen-svg";
 import { TrashSvg } from "@/assets/icons/trash-svg";
 import { getClassNames } from "@/helpers/get-class-names";
-import { Messages } from "@/types/components/pages/settings";
 interface MessagesTabSectionProps {
   handleChosenSms: (sms: string) => void;
-  chosenSms: Messages;
   listTab: any;
   isLoading: any;
   setShowDelete: any;
   setShowEdit: any;
 }
-export const PlannedMessagesTabSection = ({
-  chosenSms,
+export const ListMessagesTab = ({
   handleChosenSms,
   listTab,
   isLoading,
   setShowDelete,
   setShowEdit,
 }: MessagesTabSectionProps) => {
-  console.log("🚀 ~ PlannedMessagesTabSection ~ chosenSms:", chosenSms)
   return (
     <>
       <h3 className="title">Hazır Şablonlar</h3>
@@ -37,7 +33,7 @@ export const PlannedMessagesTabSection = ({
               <div className="actions">
                 <button
                   onClick={() => {
-                    setShowEdit(item);
+                    setShowEdit(true);
                   }}
                 >
                   <EditPenSvg stroke="#1570EF" />

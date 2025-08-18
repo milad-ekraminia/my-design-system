@@ -94,28 +94,14 @@ export const unPlannedSmsTabs = [
     id: 8,
   },
 ];
-export const settingsMessagesList = [
-  {
-    id: 0,
-    text: "Değerli müşterimiz, bölgenizde etkileneceğiniz kesinti planlanmıştır.",
-  },
-  {
-    id: 1,
-    text: "Sayın abonemiz, bölgenizde etkileneceğiniz kesinti planlanmıştır.",
-  },
-  {
-    id: 2,
-    text: "Sayın abonemiz, bölgenizde 18:00 - 20:00 saatleri arası etkileneceğiniz kesinti planlanmıştır.",
-  },
-  {
-    id: 3,
-    text: "Sayın abonemiz, bölgenizde 15 Kasım 18:00 - 20:00 saatleri arası etkileneceğiniz kesinti planlanmıştır. İyi günler.",
-  },
-  {
-    id: 4,
-    text: "Sayın abonemiz, bölgenizde 15 Kasım 18:00 - 20:00 saatleri arası 2 saat etkileneceğiniz kesinti kapsamında kesinti planlanmıştır. İyi günler.",
-  },
-];
+export const smsTabs = {
+  planned: plannedSmsTabs,
+  unPlanned: unPlannedSmsTabs,
+};
+
+
+
+
 
 export const settingsUsersTableData = [
   {

@@ -1,11 +1,10 @@
 import MainLayout from "@/components/layouts/page-layout/main-layout";
+import { SmsSection } from "@/components/pages/settings/messages/sms-wrapper";
 import GeneralModalSms from "@/components/pages/settings/modals/general-sms-modal";
 import KvkkDrawer from "@/components/pages/settings/modals/kvkk-drawer";
-import { PlannedSmsSection } from "@/components/pages/settings/planned-sms/planned-sms-section";
 import { SettingsCards } from "@/components/pages/settings/settings-cards";
 import { SettingsRolesTable } from "@/components/pages/settings/settings-roles-table";
 import { SettingsUsersTable } from "@/components/pages/settings/settings-users-table";
-import { UnPlannedSmsSection } from "@/components/pages/settings/unplanned-sms/unplanned-sms-section";
 import Drawer from "@/components/ui/drawer/drawer";
 import { useState } from "react";
 
@@ -42,10 +41,10 @@ const Ayarlar = () => {
           />
         )}
         {activeSection == "unPlanned" && (
-          <UnPlannedSmsSection handlebackClick={handleSectionClick} />
+          <SmsSection type={"unPlanned"} handlebackClick={handleSectionClick} />
         )}
         {activeSection == "planned" && (
-          <PlannedSmsSection handlebackClick={handleSectionClick} />
+          <SmsSection type={"planned"} handlebackClick={handleSectionClick} />
         )}
         {activeSection == "users-table" && (
           <SettingsUsersTable handlebackClick={handleSectionClick} />

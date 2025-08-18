@@ -1,11 +1,5 @@
 import { SvgProps } from "@/types/icons/types";
 
-export type Message = {
-  id: number;
-  text: string;
-};
-
-export type Messages = Record<string, Message>;
 export interface Permission {
   id: string;
   name: string;

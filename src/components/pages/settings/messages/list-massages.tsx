@@ -12,6 +12,8 @@ import { SaveSvg } from "@/assets/icons/save-svg";
 import { useGetMessageList } from "@/hooks/settings/use-get-message-list";
 import { usePostActiveSms } from "@/hooks/settings/use-post-active-sms";
 import { ListMessagesTab } from "./list-messages-tab";
+import { useQueryClient } from "@tanstack/react-query";
+import { useToast } from "@/providers/toast-provider";
 interface ListMessagesProps {
   handleChosenSms: (sms: string) => void;
   chosenSms: any;
@@ -24,6 +26,8 @@ export const ListMessages = ({
   setChosenSms,
   type,
 }: ListMessagesProps) => {
+  const queryClient = useQueryClient();
+  const { showToast } = useToast();
   const [activeTab, setActiveTab] = useState(smsTabs[type][0].value);
   const [showAddNewMsg, setShowAddNewMsg] = useState<boolean>(false);
   const [showDelete, setShowDelete] = useState<boolean>(false);
@@ -53,7 +57,26 @@ export const ListMessages = ({
       return item?.isActive;
     });
     if (chosenSms !== activeItem?.content) {
-      mutation?.mutate({ templateId: chosenSms?.id });
+      mutation?.mutate(
+        { templateId: chosenSms?.id },
+        {
+          onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ["outages"] });
+            const { responseMessage, responseStatusCode } = data ?? {};
+            if (responseStatusCode === 600) {
+              showToast(responseMessage, "success");
+            } else {
+              showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+            }
+          },
+          onError: (error: any) => {
+            const responseMessage =
+              error?.response?.data?.responseMessage ?? "İşlem Başarısız"; // Fallback message
+
+            showToast(responseMessage, "error");
+          },
+        }
+      );
     }
   };
 

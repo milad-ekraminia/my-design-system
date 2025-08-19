@@ -18,6 +18,10 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
   const { data: addressData, isLoading } = useDetailLocation({
     stationId: data?.stationId,
   });
+    console.log(
+      "🚀 ~ DataDetails ~ DataDetails.stationId:",
+      data
+    );
 
   return isDetailLoading || isLoading ? (
     <Loader />
@@ -68,14 +72,16 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
               <button
                 // className="header-action"
                 className={getClassNames("header-action", [
-                  [data?.OutageStatusTypeId != 1, "disabled"],
+                  [data?.outageStatusTypeId != 1, "disabled"],
                 ])}
                 onClick={() => {
                   setShowModal(true);
                 }}
-                disabled={data?.OutageStatusTypeId != 1}
+                disabled={data?.outageStatusTypeId != 1}
               >
-                <EditPenSvg />
+                <EditPenSvg
+                  stroke={data?.outageStatusTypeId != 1 ? "#98A2B3" : undefined}
+                />
                 <span>Düzenle</span>
                 <div className="header-action-tooltip">
                   <span className="text">

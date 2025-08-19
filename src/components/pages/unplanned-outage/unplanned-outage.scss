@@ -189,6 +189,9 @@
               display: none;
             }
             &-disabled {
+              color: var(--fg-disabled);
+
+             
               &:hover {
                 .header-action-tooltip {
                   display: initial;
@@ -202,7 +205,6 @@
                   @include text-style(base-white, text-xs, 400, text-xs);
                   text-align: center;
                 }
-           
 
                 .header-action-tooltip::after {
                   content: "";

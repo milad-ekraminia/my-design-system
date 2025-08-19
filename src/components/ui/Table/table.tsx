@@ -55,7 +55,6 @@ const Table = <T,>({
   setColumnOrder,
   columnOrder,
 }: ITablePropsWithSorting<T>) => {
-  console.log("🚀 ~ Table ~ columnOrder:", columnOrder)
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const [columnSizing, setColumnSizing] = useState({});
 

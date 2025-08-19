@@ -62,7 +62,6 @@ const TableHeaderMemo = ({
   columnOrder,
   setColumnOrder,
 }: IHeaderProps) => {
-  console.log("🚀 ~ TableHeaderMemo ~ columnOrder:", columnOrder)
   const thRef = useRef<HTMLTableCellElement>(null);
   const sensors = useSensors(useSensor(PointerSensor));
 

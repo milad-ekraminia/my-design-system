@@ -42,7 +42,6 @@ export const useTableColumns = ({
   const selectedColumnKeys: string[] = Array.isArray(reduxState?.selected)
     ? reduxState.selected
     : defaultSelected;
-  console.log("🚀 ~ useTableColumns ~ selectedColumnKeys:", selectedColumnKeys);
 
   // --- Dispatchers ---
   const updateSelected = useCallback(

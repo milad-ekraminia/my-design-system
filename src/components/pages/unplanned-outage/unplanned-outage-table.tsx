@@ -184,6 +184,8 @@ const UnplannedOutageTable = () => {
           totalCount={data?.data?.totalCount}
           setPageSize={handlePerPageChange}
           pageSize={pageSize}
+          columnOrder={columnOrder}
+          setColumnOrder={setColumnOrder}
         />
         {contextMenu && (
           <div

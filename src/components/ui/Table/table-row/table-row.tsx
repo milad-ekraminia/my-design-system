@@ -93,12 +93,16 @@ const TableRowMemo = <T,>({
       tabIndex={0}
       role="row"
     >
-      <td className="table-row__container">
-        {row.getVisibleCells().map((cell, cellIndex) => (
-          <div
+      {row.getVisibleCells().map((cell, cellIndex) => {
+        const width = cell.column.getSize() + 40;
+
+        return (
+          <td
             key={cell.id}
             style={{
-              width: cell.column.getSize(),
+              width,
+              maxWidth: width,
+              minWidth: width,
               paddingLeft:
                 (isParentRow && cellIndex === 0) || isStandalone
                   ? "0px"
@@ -107,50 +111,52 @@ const TableRowMemo = <T,>({
             ref={(el) => {
               spanRefs.current[cellIndex] = el;
             }}
-            className="table-row__container-cell"
+            className="table-row__container"
           >
-            {hasCheckbox && cellIndex === 0 ? (
-              <Checkbox
-                checked={isChecked}
-                onChange={() => {
-                  if (selectRowsHandler) {
-                    selectRowsHandler(Number(rowId));
-                  }
+            <div className="table-row__container-cell">
+              {hasCheckbox && cellIndex === 0 ? (
+                <Checkbox
+                  checked={isChecked}
+                  onChange={() => {
+                    if (selectRowsHandler) {
+                      selectRowsHandler(Number(rowId));
+                    }
+                  }}
+                />
+              ) : null}
+              {hasChildren && cellIndex === 0 ? (
+                <button
+                  className="expand-icon"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    row.getToggleExpandedHandler()?.(e);
+                  }}
+                >
+                  {isExpanded ? <ChevronDownSvg /> : <ChevronRightSvg />}
+                </button>
+              ) : null}
+              {hasRadio && cellIndex === 0 ? (
+                <input
+                  type="radio"
+                  checked={selectedItem === rowId}
+                  onChange={() => {
+                    setRadioSelect(rowId);
+                  }}
+                />
+              ) : null}
+              <div
+                ref={(el) => {
+                  spanRefs.current[cellIndex] = el;
                 }}
-              />
-            ) : null}
-            {hasChildren && cellIndex === 0 ? (
-              <button
-                className="expand-icon"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  row.getToggleExpandedHandler()?.(e);
-                }}
+                className="cell-content"
+                title={String(cell.getValue())}
               >
-                {isExpanded ? <ChevronDownSvg /> : <ChevronRightSvg />}
-              </button>
-            ) : null}
-            {hasRadio && cellIndex === 0 ? (
-              <input
-                type="radio"
-                checked={selectedItem === rowId}
-                onChange={() => {
-                  setRadioSelect(rowId);
-                }}
-              />
-            ) : null}
-            <div
-              ref={(el) => {
-                spanRefs.current[cellIndex] = el;
-              }}
-              className="cell-content"
-              title={String(cell.getValue())}
-            >
-              {flexRender(cell.column.columnDef.cell, cell.getContext())}
-            </div>{" "}
-          </div>
-        ))}
-      </td>
+                {flexRender(cell.column.columnDef.cell, cell.getContext())}
+              </div>
+            </div>
+          </td>
+        );
+      })}
     </tr>
   );
 };

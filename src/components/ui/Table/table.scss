@@ -4,23 +4,23 @@
   flex-direction: column;
   max-width: 100%;
   width: 100%;
-
   @include border-style(var(--border-primary), var(--radius-xl));
-
   background: var(--bg-primary);
-  gap: var(--space-4);
+  // gap: var(--space-4);
   box-shadow: 0px 1px 2px 0px var(--shadow-xs);
 
   &-borderless {
     border: none;
     .table-container {
-      border-radius: var(--radius-xl);
+      border-radius: 0;
     }
   }
   &__header {
     width: 100%;
     @include flex-center(space-between, center);
-    padding: var(--space-3) var(--space-6) var(--space-0) var(--space-6);
+    padding: var(--spacing-lg) var(--spacing-3xl) var(--spacing-md)
+      var(--spacing-3xl);
+
     &-title {
       @include text-style(text-primary-900, text-lg, 600, text-lg);
     }
@@ -38,9 +38,12 @@
     .table-x {
       position: relative;
       white-space: nowrap;
+      table-layout: fixed;
       width: 100%;
       display: table;
       overflow: auto;
+      border-collapse: collapse;
+      border-spacing: 0px !important;
       &::-webkit-scrollbar-track {
         background-color: transparent !important;
       }
@@ -60,79 +63,91 @@
       }
 
       .table-head {
-        gap: var(--space-1);
         background-color: var(--base-white);
         border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-        padding: var(--space-1) var(--space-3);
-        border-bottom: 1px solid var(--border-secondary);
+        padding: 0;
         display: table-header-group;
         position: sticky !important;
         top: 0;
         z-index: 1;
         @include text-style(text-tertiary-600, text-sm, 600, text-sm);
+        border-collapse: collapse;
 
         &__row {
-          @include flex-center(space-between, center);
+          display: table-row;
           width: 100%;
           color: var(--text-tertiary-600);
-          flex-direction: row;
-          min-height: 49px;
-          gap: 48px;
           border-radius: var(--radius-xl) var(--radius-xl) 0 0;
           border-bottom: 1px solid var(--border-secondary);
-          padding: var(--space-1) var(--space-3);
+          padding: 0;
 
           th {
-            @include flex-center(flex-start, center);
+            display: table-cell !important;
             gap: var(--spacing-xs);
             position: relative;
             color: var(--text-tertiary-600);
           }
+          .table-head__cell-content {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: var(--spacing-xs);
+            height: 44px;
+            padding: var(--spacing-lg) var(--spacing-3xl);
+            align-self: stretch;
+            border-top: 1px solid var(--border-secondary);
+            border-right: 1px solid var(--border-secondary);
+            background: var(--bg-primary);
+            border-collapse: collapse;
+            width: 100%;
+            .custom-checkbox {
+              margin-right: 12px;
+            }
+          }
         }
       }
       .table-body {
-        display: grid;
+        display: table-row-group;
         position: relative;
-        flex-direction: column;
-        gap: var(--space-1);
         @include text-style(text-tertiary-600, text-sm, 400, text-sm);
-    
+        border-collapse: collapse;
+
         .loading-row {
           height: 400px; // or whatever the loader area should be
           padding: 0;
         }
         .table-row {
-          @include flex-center(space-around, center);
-          min-height: 45px;
+          display: table-row;
           width: 100%;
           border-bottom: 1px solid var(--border-secondary);
-          padding: var(--space-1) var(--space-3);
           position: absolute;
           &:nth-child(odd) {
             background-color: var(--bg-secondary-alt);
           }
-
           &:nth-child(even) {
             background-color: var(--base-white);
           }
           .table-row__container {
-            width: 100%;
-            @include flex-center(space-between, center);
-            gap: 0;
-            min-height: 40px;
+            height: 100%;
+            display: table-cell;
+            vertical-align: middle;
+
             &-cell {
               background: none;
-              padding: 0;
               color: var(--text-tertiary-600);
               text-overflow: ellipsis;
               overflow: hidden;
               width: 100%;
               white-space: nowrap;
               @include flex-center(flex-start, center);
-              gap: var(--spacing-sm);
-
+              gap: var(--spacing-lg);
               display: flex;
               align-items: center;
+              border-right: 1px solid var(--border-secondary);
+              height: 44px; 
+              padding: 0 var(--spacing-3xl);
+              box-sizing: border-box;
+
               .cell-content {
                 overflow: hidden;
                 text-overflow: ellipsis;
@@ -140,8 +155,10 @@
                 width: 100%;
                 display: block;
                 flex: 1 1 0;
-                min-width: 0;
+                min-width: 100%;
+                max-width: 100%;
               }
+
               &:hover {
                 cursor: pointer;
               }

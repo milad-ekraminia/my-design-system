@@ -17,6 +17,8 @@ import noData from "@/assets/images/no-table-data.svg";
 interface ITablePropsWithSorting<T> extends ITableProps<T> {
   currentSort?: { field: string; direction: "Asc" | "Desc" } | null;
   onSortChange?: (field: string, direction: "Asc" | "Desc") => void;
+  columnOrder: any;
+  setColumnOrder: any;
 }
 
 const Table = <T,>({
@@ -50,8 +52,12 @@ const Table = <T,>({
   currentSort,
   onSortChange,
   totalCount,
+  setColumnOrder,
+  columnOrder,
 }: ITablePropsWithSorting<T>) => {
   const [expanded, setExpanded] = useState<ExpandedState>({});
+  const [columnSizing, setColumnSizing] = useState({});
+
   const totalPages = totalPagesProp ?? 1;
   const defaultColumn: Partial<ColumnDef<T>> = {
     cell: (info) => {
@@ -67,8 +73,9 @@ const Table = <T,>({
       return v as React.ReactNode;
     },
   };
+
   const table = useReactTable<T>({
-    data: data,
+    data,
     columns: columns as ColumnDef<T>[],
     defaultColumn,
     getCoreRowModel: getCoreRowModel(),
@@ -77,8 +84,14 @@ const Table = <T,>({
     getRowCanExpand: (row: any) => !!row.original?.children,
     state: {
       expanded: expanded,
+      columnSizing,
+      columnOrder,
     },
     onExpandedChange: setExpanded,
+    columnResizeMode: "onChange", // or 'onEnd'
+    enableColumnResizing: true,
+    onColumnSizingChange: setColumnSizing,
+    onColumnOrderChange: setColumnOrder, // ✅ allow reordering
   });
   const { rows } = table.getRowModel();
   const tableContainerRef = useRef<HTMLDivElement>(null);
@@ -181,7 +194,7 @@ const Table = <T,>({
             </div>
           </div>
         ) : null}
-        <table className="table-x">
+        <table className="table-x" style={{ width: "100%" }}>
           <TableHeader
             headerGroups={table.getHeaderGroups()}
             selectRowsHandler={selectRowsHandler}
@@ -196,6 +209,9 @@ const Table = <T,>({
             removeFilterByKey={removeFilterByKey}
             currentSort={currentSort}
             onSortChange={onSortChange}
+            columnSizing={columnSizing}
+            columnOrder={columnOrder}
+            setColumnOrder={setColumnOrder}
           />
           <tbody
             className="table-body"

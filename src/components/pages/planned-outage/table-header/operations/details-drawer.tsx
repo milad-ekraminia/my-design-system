@@ -13,6 +13,7 @@ import { DetailNotifications } from "./details/detail-notifications";
 import { DetailDevices } from "./details/detail-devices";
 import { DetailListDocuments } from "./details/detail-list-documents";
 import { DetailLogs } from "./details/detail-logs";
+import { useTableColumns } from "@/hooks/use-table-columns";
 interface DetailsDrawerProps {
   onClose: () => void;
   selectedRows: any;
@@ -71,7 +72,10 @@ const DetailsDrawer = ({
 
   
   };
-
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "plannedOutageDetailsDrawerLevels",
+    allColumns: tabContent[activeTab]?.column,
+  });
   return (
     <div className="outage-details-drawer">
       <Tabs
@@ -99,20 +103,20 @@ const DetailsDrawer = ({
         <DetailDevices chosenRows={chosenRows[0]} />
       ) : null}
       {activeTab == "documents" ? (
-        <DetailListDocuments
-          chosenRows={chosenRows[0]}
-        />
+        <DetailListDocuments chosenRows={chosenRows[0]} />
       ) : null}
       {activeTab == "logs" ? <DetailLogs chosenRows={chosenRows[0]} /> : null}
       {activeTab == "levels" ? (
         <Table
           data={tabContent[activeTab]?.data ?? []}
-          columns={tabContent[activeTab]?.column}
+          columns={effectiveColumns}
           isLoading={false}
           maxHeight="400px"
           selectRowsHandler={selectRowsHandler}
           hasCheckbox
           selectedRows={selectedRows}
+          columnOrder={columnOrder}
+          setColumnOrder={setColumnOrder}
         />
       ) : null}
     </div>

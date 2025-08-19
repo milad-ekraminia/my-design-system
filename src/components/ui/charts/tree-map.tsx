@@ -1,4 +1,4 @@
-import { ApexOptions } from "apexcharts";
+import type { ApexOptions } from "apexcharts";
 import React, { Suspense } from "react";
 import { Loader } from "../loader/loader";
 const Chart = React.lazy(() => import("react-apexcharts"));

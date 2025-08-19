@@ -45,10 +45,8 @@ export const outageColumns = (
         />
       );
     },
-
     cell: ({ row }: any) => {
       const info = row.original;
-
       return (
         <button
           className="outage-document-cell"
@@ -57,8 +55,9 @@ export const outageColumns = (
             cursor: "pointer",
             color: "blue",
             background: "none",
-            fontSize: "16px",
+            fontSize: "14px",
             textDecorationLine: "underline",
+            fontWeight:'20px'
           }}
         >
           <span>{info?.outageId}</span>

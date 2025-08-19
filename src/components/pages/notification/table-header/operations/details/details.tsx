@@ -7,8 +7,13 @@ import {
   notificationDetailsTableColumn,
   notificationDetailsTableData,
 } from "@/helpers/data/notification";
+import { useTableColumns } from "@/hooks/use-table-columns";
 
 const Details = () => {
+   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+     tableName: "notificationDetailsTable",
+     allColumns: notificationDetailsTableColumn,
+   });
   return (
     <div className="data-details">
       <div className="data-details__item">
@@ -45,12 +50,14 @@ const Details = () => {
       </div>
       <Table
         data={notificationDetailsTableData}
-        columns={notificationDetailsTableColumn}
+        columns={effectiveColumns}
         headerChildren={
           <div className="data-details__table-header">
             <h2 className="title">Log</h2>
           </div>
         }
+        columnOrder={columnOrder}
+        setColumnOrder={setColumnOrder}
       />
     </div>
   );

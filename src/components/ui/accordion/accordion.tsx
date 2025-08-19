@@ -29,7 +29,7 @@ const Accordion = ({ data, setOutageNumber, isSelected }: AccordionProps) => {
   };
 
   return (
-    <button
+    <div
       onClick={() => handleCardSelect(data.outageNumber)}
       className={getClassNames("accordion", [[isSelected, "active"]])}
     >
@@ -103,7 +103,7 @@ const Accordion = ({ data, setOutageNumber, isSelected }: AccordionProps) => {
           </p>
         </li>
       </ul>
-    </button>
+    </div>
   );
 };
 

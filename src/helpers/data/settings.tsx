@@ -99,10 +99,6 @@ export const smsTabs = {
   unPlanned: unPlannedSmsTabs,
 };
 
-
-
-
-
 export const settingsUsersTableData = [
   {
     id: 1,
@@ -891,16 +887,39 @@ export const kvkkData = [
     id: 8,
   },
 ];
+export const commonFieldsPlaceholders = [
+  { id: 1, label: " {İl} " }, // SmsPlaceholder.City
+  { id: 2, label: " {İlçe} " }, // SmsPlaceholder.District
+  { id: 3, label: " {Mahalle} " }, // SmsPlaceholder.Neighborhood
+  { id: 4, label: " {Tahmini Enerji Veriliş Saati} " }, // SmsPlaceholder.EstimatedRestorationTime
+];
+
+// Planned-specific
 export const scheduledSmsPlaceholders = [
-  " {İlçe} ",
-  " {Mahalle} ",
-  " {Planlanan Başlangıç Tarihi} ",
-  " {Planlanan Bitiş Tarihi} ",
-  " {Kesinti Nedeni} ",
+  { id: 10, label: " {Planlı Başlangıç Tarihi} " },
+  { id: 11, label: " {Planlı Bitiş Tarihi} " },
+  { id: 12, label: " {Planlı Kesinti Nedeni} " },
+  { id: 13, label: " {Tesisat Numarası} " },
+  { id: 14, label: " {Abone Numarası} " },
 ];
+
+// Unplanned-specific
 export const unScheduledSmsPlaceholders = [
-  " {İlçe} ",
-  " {Mahalle} ",
-  " {Başlangıç Tarihi} ",
-  " {Şikayet Türü} ",
+  { id: 20, label: " {Plansız Başlangıç Tarihi} " },
+  { id: 21, label: " {Plansız Bitiş Tarihi} " },
+  { id: 22, label: " {Plansız Kesinti Nedeni} " },
 ];
+export const placeholderMap: Record<string, number> = {
+  "{İl}": 1,
+  "{İlçe}": 2,
+  "{Mahalle}": 3,
+  "{Tahmini Enerji Veriliş Saati}": 4,
+  "{Planlı Başlangıç Tarihi}": 10,
+  "{Planlı Bitiş Tarihi}": 11,
+  "{Planlı Kesinti Nedeni}": 12,
+  "{Tesisat Numarası}": 13,
+  "{Abone Numarası}": 14,
+  "{Plansız Başlangıç Tarihi}": 20,
+  "{Plansız Bitiş Tarihi}": 21,
+  "{Plansız Kesinti Nedeni}": 22,
+};

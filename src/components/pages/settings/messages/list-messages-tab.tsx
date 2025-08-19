@@ -1,8 +1,8 @@
-import { EditPenSvg } from "@/assets/icons/edit-pen-svg";
 import { TrashSvg } from "@/assets/icons/trash-svg";
 import { Loader } from "@/components/ui/loader/loader";
 import { getClassNames } from "@/helpers/get-class-names";
 import { NoSmsData } from "./no-sms-data";
+import { EditSvg } from "@/assets/icons/edit-svg";
 interface MessagesTabSectionProps {
   handleChosenSms: (sms: string) => void;
   listTab: any;
@@ -40,7 +40,7 @@ export const ListMessagesTab = ({
                     setShowEdit(true);
                   }}
                 >
-                  <EditPenSvg stroke="#1570EF" />
+                  <EditSvg stroke="#1570EF" />
                 </button>
                 <button
                   onClick={() => {

@@ -2,6 +2,8 @@ import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
 import {
+  commonFieldsPlaceholders,
+  placeholderMap,
   plannedSmsTabs,
   scheduledSmsPlaceholders,
   unPlannedSmsTabs,
@@ -17,13 +19,12 @@ export const AddMessageModal = ({ type, item }: AddMessageModalProps) => {
     category: "",
     title: "",
     text: "",
+    placeholderIds: [] as number[], 
   });
+  console.log("🚀 ~ AddMessageModal ~ values:", values)
   const selectOptions: any =
     type == "planned" ? plannedSmsTabs : unPlannedSmsTabs;
-  console.log("🚀 ~ AddMessageModal ~ selectOptions:", selectOptions);
-  //   will fix type after api
   const selectInputHandler = (data: string | number, type: string) => {
-    // todo use values later
     setValues((prev) => {
       return {
         ...prev,
@@ -40,23 +41,39 @@ export const AddMessageModal = ({ type, item }: AddMessageModalProps) => {
       };
     });
   };
-  const placeholderItemsHandler = (item: string) => {
+  const placeholderItemsHandler = (item: { id: number; label: string }) => {
     setValues((prev) => {
       return {
         ...prev,
-        text: prev.text + item,
+        text: prev.text + item.label, // append label
+        placeholderIds: [...prev.placeholderIds, item.id], // push id
       };
     });
   };
+
   useEffect(() => {
     if (item) {
-      setValues({
-        category: item?.messageChannelTypeId,
-        title: type !== "planned" ? item?.title ?? "" : "", // set baslik only if not planned
-        text: item?.content,
-      });
+      // find which placeholders exist in the content
+      const foundIds = Object.entries(placeholderMap)
+        .filter(([placeholder]) => item?.content?.includes(placeholder))
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        .map(([_, id]) => id);
+
+      setValues((prev) => ({
+        ...prev,
+        category: item?.messageChannelTypeId ?? "",
+        title: type !== "planned" ? item?.title ?? "" : "",
+        text: item?.content ?? "",
+        placeholderIds: foundIds, // ✅ auto sync with text
+      }));
     }
-  }, []);
+  }, [item, type]);
+  const placeHolderOptions: any[] = [
+    ...commonFieldsPlaceholders,
+    ...(type === "unPlanned"
+      ? unScheduledSmsPlaceholders
+      : scheduledSmsPlaceholders),
+  ];
   return (
     <div className="add-message-modal">
       <SelectInput
@@ -86,11 +103,7 @@ export const AddMessageModal = ({ type, item }: AddMessageModalProps) => {
         rows={4}
         textAreaHandler={textAreaHandler}
         placeholderItemsHandler={placeholderItemsHandler}
-        placeholderItems={
-          type === "unPlanned"
-            ? unScheduledSmsPlaceholders
-            : scheduledSmsPlaceholders
-        }
+        placeholderItems={placeHolderOptions}
         value={values.text}
       />
     </div>

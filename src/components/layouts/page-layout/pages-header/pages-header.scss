@@ -30,7 +30,7 @@
       }
 
       .refresh-icon .rotate {
-        animation: spin 2s  infinite;
+        animation: spin 2s infinite;
         stroke: #1570ef !important;
       }
       .refresh-time {
@@ -51,6 +51,9 @@
         }
         .value {
           @include text-style(text-brand-secondary-700, text-xs, 500, text-xs);
+          &-disabled {
+            color: var(--text-error-primary-600);
+          }
         }
       }
       &:hover {
@@ -83,6 +86,7 @@
         white-space: nowrap;
         border-bottom: 1px solid var(--border-secondary);
         & span {
+          width: 100%;
           @include text-style(text-secondary-700, text-sm, 600, text-sm);
           cursor: pointer;
         }

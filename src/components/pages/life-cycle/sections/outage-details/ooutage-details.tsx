@@ -9,6 +9,7 @@ import Tabs from "@/components/ui/tabs/tabs";
 import Table from "@/components/ui/Table/table";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useDispatch } from "react-redux";
+import { useTableColumns } from "@/hooks/use-table-columns";
 
 const OutageDetails = () => {
   const dispatch = useDispatch();
@@ -22,6 +23,10 @@ const OutageDetails = () => {
   const stepData = stepDataConfig(handleRowClick);
   const data = stepData[1];
   const [activeTab, setActiveTab] = useState<string>(data.tabs[0].value);
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "lifeCycleOutageDetails",
+    allColumns: data?.columns?.[0],
+  });
   return (
     <StepperDataWrapper title="Kesinti Detayları">
       <div className="tabs-wrapper">
@@ -39,11 +44,13 @@ const OutageDetails = () => {
       ) : (
         <Table
           data={data.data?.[0] ?? []}
-          columns={data?.columns?.[0] ?? []}
+          columns={effectiveColumns ?? []}
           isLoading={false}
           renderLoading={() => <div>Loading...</div>}
           maxHeight="400px"
           headerChildren={<></>}
+          columnOrder={columnOrder}
+          setColumnOrder={setColumnOrder}
         />
       )}
     </StepperDataWrapper>

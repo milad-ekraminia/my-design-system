@@ -186,6 +186,8 @@ const PlannedOutageWaitingTable = () => {
           pageSize={pageSize}
           currentSort={sort}
           onSortChange={handleSortChange}
+          columnOrder={columnOrder}
+          setColumnOrder={setColumnOrder}
         />
         {contextMenu && (
           <div

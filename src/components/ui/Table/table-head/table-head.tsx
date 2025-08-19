@@ -62,6 +62,7 @@ const TableHeaderMemo = ({
   columnOrder,
   setColumnOrder,
 }: IHeaderProps) => {
+  console.log("🚀 ~ TableHeaderMemo ~ columnOrder:", columnOrder)
   const thRef = useRef<HTMLTableCellElement>(null);
   const sensors = useSensors(useSensor(PointerSensor));
 
@@ -109,7 +110,7 @@ const TableHeaderMemo = ({
           onDragEnd={handleDragEnd}
         >
           <SortableContext
-            items={columnOrder}
+            items={columnOrder??[]}
             strategy={verticalListSortingStrategy}
           >
             <tr key={headerGroup.id} className="table-head__row">

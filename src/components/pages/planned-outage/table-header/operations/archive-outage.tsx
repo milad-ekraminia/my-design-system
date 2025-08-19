@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { useArchiveOutage } from "@/hooks/outage/use-archive-outages";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
+import { useTableColumns } from "@/hooks/use-table-columns";
 
 interface ArchiveProps {
   selectedRows: number[];
@@ -145,7 +146,10 @@ const ArchiveOutage = ({
   };
 
   const outageColumns = outageColumnsConfig(handleTableRowClick, t);
-
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "plannedOutageArchive",
+    allColumns: outageColumns,
+  });
   return (
     <NotificationModal
       isOpen={isOpen}
@@ -163,13 +167,15 @@ const ArchiveOutage = ({
       <div className="archive-outage-wrapper">
         <Table
           data={tableRows ?? []}
-          columns={outageColumns}
+          columns={effectiveColumns}
           maxHeight="320px"
           idKey="outageId"
           hasPagination={false}
           selectRowsHandler={selectRowsHandler}
           hasCheckbox
           selectedRows={selectedArchiveRows}
+          columnOrder={columnOrder}
+          setColumnOrder={setColumnOrder}
         />
       </div>
     </NotificationModal>

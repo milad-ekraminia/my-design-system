@@ -5,6 +5,7 @@ import {
 } from "@/helpers/data/settings";
 import { useState } from "react";
 import RolesTableHeader from "./roles-table-header";
+import { useTableColumns } from "@/hooks/use-table-columns";
 
 interface SettingsRolesTableProps {
   handlebackClick: (section: string) => void;
@@ -76,10 +77,14 @@ const RolesTable = ({
   const deselectAllRows = () => {
     setSelectedRows([]);
   };
+    const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+      tableName: "settingRolesTable",
+      allColumns: settingsTableColumn,
+    });
   return (
     <Table
       data={settingsRolesTableData}
-      columns={settingsTableColumn}
+      columns={effectiveColumns}
       isLoading={false}
       renderLoading={() => <div>Loading...</div>}
       maxHeight="400px"
@@ -95,6 +100,8 @@ const RolesTable = ({
       selectRowsHandler={selectRowsHandler}
       hasCheckbox
       selectedRows={selectedRows}
+      columnOrder={columnOrder}
+      setColumnOrder={setColumnOrder}
     />
   );
 };

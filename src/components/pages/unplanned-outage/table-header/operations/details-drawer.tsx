@@ -13,6 +13,7 @@ import { DetailNotifications } from "./details/detail-notifications";
 import { DetailDevices } from "./details/detail-devices";
 import { DetailListDocuments } from "./details/detail-list-documents";
 import { DetailLogs } from "./details/detail-logs";
+import { useTableColumns } from "@/hooks/use-table-columns";
 interface DetailsDrawerProps {
   onClose: () => void;
   selectedRows: any;
@@ -69,7 +70,10 @@ const DetailsDrawer = ({
       column: [...stepsTabColumn],
     },
   };
-
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "unPlannedOutageDetailDrawer",
+    allColumns: tabContent[activeTab]?.column,
+  });
   return (
     <div className="outage-details-drawer">
       <Tabs
@@ -103,12 +107,14 @@ const DetailsDrawer = ({
       {activeTab == "levels" ? (
         <Table
           data={tabContent[activeTab]?.data ?? []}
-          columns={tabContent[activeTab]?.column}
+          columns={effectiveColumns}
           isLoading={false}
           maxHeight="400px"
           selectRowsHandler={selectRowsHandler}
           hasCheckbox
           selectedRows={selectedRows}
+          columnOrder={columnOrder}
+          setColumnOrder={setColumnOrder}
         />
       ) : null}
     </div>

@@ -152,13 +152,15 @@ const NotificationOperationsSections = ({
         isLoading={isLoading}
         selectedRows={selectedRows}
       />
-      <DetailsDrawer
-        isOpen={isDetailsDrawerOpen}
-        onClose={() => {
-          setIsDetailsDrawerOpen(false);
-        }}
-        drawerValues={drawerValues}
-      />
+      {isDetailsDrawerOpen ? (
+        <DetailsDrawer
+          isOpen={isDetailsDrawerOpen}
+          onClose={() => {
+            setIsDetailsDrawerOpen(false);
+          }}
+          drawerValues={drawerValues}
+        />
+      ) : null}
       <ForwardNotification
         isOpen={forwardDrawer}
         onClose={() => {

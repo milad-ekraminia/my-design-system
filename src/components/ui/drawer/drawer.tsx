@@ -32,52 +32,54 @@ const Drawer: React.FC<DrawerProps> = ({
 }) => {
   return ReactDOM.createPortal(
     <>
-      <div
-        className={getClassNames("sideBar-modal-overlay", [
-          [isOpen, "expanded"],
-          [isOpen && size == "full", "expanded-full"],
-          [isOpen && size == "lg", "expanded-lg"],
-        ])}
-      >
+      {children ? (
         <div
-          className={getClassNames("sideBar-modal-content", [
-            [!hasHeader, "headerless"],
+          className={getClassNames("sideBar-modal-overlay", [
+            [isOpen, "expanded"],
+            [isOpen && size == "full", "expanded-full"],
+            [isOpen && size == "lg", "expanded-lg"],
           ])}
         >
-          {!hasHeader ? (
-            <button
-              className="sideBar-modal-content__close-btn"
-              onClick={onClose}
-            >
-              <CloseSvg />
-            </button>
-          ) : null}
-          {title ? (
-            <div className="sideBar-modal-content__header">
-              <span className="sideBar-modal-content-header__title">
-                {title}
-              </span>
+          <div
+            className={getClassNames("sideBar-modal-content", [
+              [!hasHeader, "headerless"],
+            ])}
+          >
+            {!hasHeader ? (
               <button
-                className="sideBar-modal-content__header-close-btn"
+                className="sideBar-modal-content__close-btn"
                 onClick={onClose}
               >
                 <CloseSvg />
               </button>
-            </div>
-          ) : null}
-          <div className="sideBar-modal-content__body">{children}</div>
-          {hasFooter ? (
-            <div className="sideBar-modal-content__footer">
-              <Button variant="secondary" onClick={onClose}>
-                {closeBtnText}
-              </Button>
-              <Button variant="primary" onClick={onSubmit}>
-                {submitBtnText}
-              </Button>
-            </div>
-          ) : null}
+            ) : null}
+            {title ? (
+              <div className="sideBar-modal-content__header">
+                <span className="sideBar-modal-content-header__title">
+                  {title}
+                </span>
+                <button
+                  className="sideBar-modal-content__header-close-btn"
+                  onClick={onClose}
+                >
+                  <CloseSvg />
+                </button>
+              </div>
+            ) : null}
+            <div className="sideBar-modal-content__body">{children}</div>
+            {hasFooter ? (
+              <div className="sideBar-modal-content__footer">
+                <Button variant="secondary" onClick={onClose}>
+                  {closeBtnText}
+                </Button>
+                <Button variant="primary" onClick={onSubmit}>
+                  {submitBtnText}
+                </Button>
+              </div>
+            ) : null}
+          </div>
         </div>
-      </div>
+      ) : null}
       {isOpen && (
         <button onClick={onClose} className="drawer-outside-click"></button>
       )}

@@ -135,23 +135,25 @@ const NotificationOperationsSections = ({
           selectedRows={selectedRows}
         />
       ) : null}
-      <DrawerTable
-        onClose={() => {
-          setTableDrawer(false);
-        }}
-        isOpen={tableDrawer}
-        data={data?.data?.items ?? []}
-        columns={assignInterruptionColumns}
-        drawerValues={drawerValues}
-        hasPagination={data?.totalPages > 10}
-        pageChangeHanlder={(page: number) => setCurrentPage(page)}
-        currentPage={currentPage}
-        totalPagesProp={data?.totalPages}
-        pageSize={pageSize}
-        setPageSize={setPageSize}
-        isLoading={isLoading}
-        selectedRows={selectedRows}
-      />
+      {tableDrawer ? (
+        <DrawerTable
+          onClose={() => {
+            setTableDrawer(false);
+          }}
+          isOpen={tableDrawer}
+          data={data?.data?.items ?? []}
+          columns={assignInterruptionColumns}
+          drawerValues={drawerValues}
+          hasPagination={data?.totalPages > 10}
+          pageChangeHanlder={(page: number) => setCurrentPage(page)}
+          currentPage={currentPage}
+          totalPagesProp={data?.totalPages}
+          pageSize={pageSize}
+          setPageSize={setPageSize}
+          isLoading={isLoading}
+          selectedRows={selectedRows}
+        />
+      ) : null}
       {isDetailsDrawerOpen ? (
         <DetailsDrawer
           isOpen={isDetailsDrawerOpen}

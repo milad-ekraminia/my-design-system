@@ -4,7 +4,6 @@ import Tabs from "@/components/ui/tabs/tabs";
 import { useEffect, useState } from "react";
 import { getClassNames } from "@/helpers/get-class-names";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
-import { TextEditorSvg } from "@/assets/icons/text-editor-svg";
 import { AddMessageModal } from "../modals/add-message-modal";
 import { DangerSvg } from "@/assets/icons/danger-svg";
 import { smsTabs } from "@/helpers/data/settings";
@@ -14,6 +13,7 @@ import { usePostActiveSms } from "@/hooks/settings/use-post-active-sms";
 import { ListMessagesTab } from "./list-messages-tab";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
+import { convertIdsToPlaceholders } from "@/helpers/sms-id-to-place-holder";
 interface ListMessagesProps {
   handleChosenSms: (sms: string) => void;
   chosenSms: any;
@@ -32,32 +32,37 @@ export const ListMessages = ({
   const [showAddNewMsg, setShowAddNewMsg] = useState<boolean>(false);
   const [showDelete, setShowDelete] = useState<boolean>(false);
   const [showEdit, setShowEdit] = useState<boolean>(false);
-  const handleAddUserCancel = () => {
-    setShowAddNewMsg(false);
-  };
 
-  const handleAddUserConfirm = () => {
-    setShowAddNewMsg(false);
-  };
+  const postActiveChange = usePostActiveSms();
+
   const { data, isLoading } = useGetMessageList(Number(activeTab));
+
   useEffect(() => {
     if (data?.responseList && Array.isArray(data.responseList)) {
       const activeItem = data?.responseList?.find(
         (item: any) => item?.isActive
       );
-      setChosenSms(activeItem ?? null);
+      if (activeItem?.content) {
+        setChosenSms({
+          ...activeItem,
+          content: convertIdsToPlaceholders(activeItem.content),
+        });
+      } else {
+        setChosenSms(null);
+      }
     } else {
       setChosenSms(null);
     }
   }, [data, activeTab]);
-  const mutation = usePostActiveSms();
 
   const submit = () => {
     const activeItem = data?.responseList?.find((item: any) => {
       return item?.isActive;
     });
-    if (chosenSms !== activeItem?.content) {
-      mutation?.mutate(
+    if (
+      convertIdsToPlaceholders(activeItem?.content ?? "") !== chosenSms?.content
+    ) {
+      postActiveChange?.mutate(
         { templateId: chosenSms?.id },
         {
           onSuccess: (data) => {
@@ -82,7 +87,9 @@ export const ListMessages = ({
 
   const isBtnDisabled = () => {
     const activeItem = data?.responseList?.find((item: any) => item?.isActive);
-    return activeItem == chosenSms;
+    return (
+      convertIdsToPlaceholders(activeItem?.content ?? "") === chosenSms?.content
+    );
   };
   return (
     <>
@@ -132,36 +139,20 @@ export const ListMessages = ({
           />
         </div>
       </div>
-      <NotificationModal
-        isOpen={showAddNewMsg}
-        onClose={() => {
-          setShowAddNewMsg(false);
-        }}
-        title={"Yeni Şablon Ekle"}
-        onConfirm={handleAddUserConfirm}
-        onCancel={handleAddUserCancel}
-        submitButtonText="Kaydet"
-        cancelButtonText="Vazgeç"
-        footerType="addNotif"
-        icon={<TextEditorSvg />}
-      >
-        <AddMessageModal type={type} />
-      </NotificationModal>
-      <NotificationModal
-        isOpen={showEdit}
-        onClose={() => {
-          setShowEdit(false);
-        }}
+      <AddMessageModal
+        type={type}
+        item={showEdit}
+        setShowModal={setShowEdit}
+        showModal={showEdit}
         title={"Şablon Düzenle"}
-        onConfirm={handleAddUserConfirm}
-        onCancel={handleAddUserCancel}
-        submitButtonText="Kaydet"
-        cancelButtonText="Vazgeç"
-        footerType="addNotif"
-        icon={<TextEditorSvg />}
-      >
-        <AddMessageModal type={type} item={showEdit} />
-      </NotificationModal>
+      />
+      <AddMessageModal
+        type={type}
+        setShowModal={setShowAddNewMsg}
+        showModal={showAddNewMsg}
+        title={"Yeni Şablon Ekle"}
+      />
+
       <NotificationModal
         isOpen={showDelete}
         onClose={() => setShowDelete(false)}

@@ -3,6 +3,7 @@ import { Loader } from "@/components/ui/loader/loader";
 import { getClassNames } from "@/helpers/get-class-names";
 import { NoSmsData } from "./no-sms-data";
 import { EditSvg } from "@/assets/icons/edit-svg";
+import { convertIdsToPlaceholders } from "@/helpers/sms-id-to-place-holder";
 interface MessagesTabSectionProps {
   handleChosenSms: (sms: string) => void;
   listTab: any;
@@ -24,7 +25,7 @@ export const ListMessagesTab = ({
       <h3 className="title">Hazır Şablonlar</h3>
       {!isLoading && listTab?.responseList?.length > 0
         ? listTab?.responseList?.map((item: any) => (
-            <button
+            <span
               className={getClassNames("message-item", [
                 [item?.isActive, "active"],
               ])}
@@ -33,11 +34,13 @@ export const ListMessagesTab = ({
                 handleChosenSms(item);
               }}
             >
-              <p className="message-text">{item.content}</p>
+              <p className="message-text">
+                {convertIdsToPlaceholders(item.content ?? "")}
+              </p>
               <div className="actions">
                 <button
                   onClick={() => {
-                    setShowEdit(true);
+                    setShowEdit(item);
                   }}
                 >
                   <EditSvg stroke="#1570EF" />
@@ -50,7 +53,7 @@ export const ListMessagesTab = ({
                   <TrashSvg stroke="#D92D20" />
                 </button>
               </div>
-            </button>
+            </span>
           ))
         : null}
       {isLoading ? (

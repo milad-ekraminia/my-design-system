@@ -12,6 +12,7 @@ import {
 import { Loader } from "@/components/ui/loader/loader";
 import { useToast } from "@/providers/toast-provider";
 import { useQueryClient } from "@tanstack/react-query";
+import { useTableColumns } from "@/hooks/use-table-columns";
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -169,6 +170,10 @@ export const DrawerTable = ({
     </span>
   );
   const isOutageAssignable = !assignModalData?.inconsistentList?.length;
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "notificationDrawerTable",
+    allColumns: columns,
+  });
   return (
     <>
       {drawerValues?.type == "ata" ? (
@@ -184,7 +189,7 @@ export const DrawerTable = ({
             </span>
             <Table
               data={data}
-              columns={columns}
+              columns={effectiveColumns}
               isLoading={isLoading}
               renderLoading={() => <Loader />}
               maxHeight="600px"
@@ -198,6 +203,8 @@ export const DrawerTable = ({
               pageSize={pageSize}
               setPageSize={(num: any) => setPageSize(num)}
               idKey={drawerValues?.type == "ata" ? "outageId" : undefined}
+              columnOrder={columnOrder}
+              setColumnOrder={setColumnOrder}
             />
           </div>
         </Drawer>

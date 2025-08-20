@@ -152,6 +152,8 @@ const NotificationTable = () => {
           isLoading={isLoading || isPending}
           renderLoading={() => <Loader />}
           maxHeight="600px"
+          columnOrder={columnOrder}
+          setColumnOrder={setColumnOrder}
           headerChildren={
             <NotificationTableHeader
               selectedRows={selectedRows}
@@ -183,7 +185,6 @@ const NotificationTable = () => {
           totalCount={data?.data?.totalCount}
           setPageSize={handlePerPageChange}
           pageSize={pageSize}
-          
         />
         {contextMenu && (
           <div

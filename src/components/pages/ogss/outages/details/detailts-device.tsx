@@ -2,6 +2,7 @@ import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
 import { devicesTabColumn as devicesTabColumnConfig } from "@/helpers/data/outage-tree-detail";
 import { useOutageDetailDevices } from "@/hooks/outage/use-get-detail-drawer";
+import { useTableColumns } from "@/hooks/use-table-columns";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 
@@ -29,10 +30,14 @@ export const DetailTreeDevices = ({
     NodeElementHandler,
     highlightedNodes?.markedDevice
   );
+    const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+      tableName: "ogssDetailTreeDevices",
+      allColumns: devicesTabColumn,
+    });
   return (
     <Table
       data={data?.data?.items ?? []}
-      columns={devicesTabColumn}
+      columns={effectiveColumns}
       isLoading={isLoading || isPending}
       renderLoading={() => <Loader />}
       maxHeight="600px"
@@ -40,6 +45,8 @@ export const DetailTreeDevices = ({
       setCurrentPage={setPage}
       currentPage={page}
       pageChangeHanlder={handlePageChange}
+      columnOrder={columnOrder}
+      setColumnOrder={setColumnOrder}
     />
   );
 };

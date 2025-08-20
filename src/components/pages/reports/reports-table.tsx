@@ -11,6 +11,7 @@ import {
 } from "@/helpers/data/reports";
 import { useState } from "react";
 import DateInput from "@/components/ui/input/date-input/date-input";
+import { useTableColumns } from "@/hooks/use-table-columns";
 
 export const ReportsTable = () => {
   const [tableValue, setTableValue] = useState(reportsTableOptions[0]?.value);
@@ -23,7 +24,10 @@ export const ReportsTable = () => {
   const dateSelectHandler = (value: string) => {
     setReportsValue(Number(value));
   };
-
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "ReportsTable",
+    allColumns: reportsColumns,
+  });
   return (
     <div className="reports-table">
       <div className="reports-table__header">
@@ -43,14 +47,12 @@ export const ReportsTable = () => {
           {reportsValue == 4 ? (
             <>
               <DateInput
-       
                 dateFormat="YYYY/MM/DD"
                 hasTime={false}
                 onChange={() => {}}
                 placeHolder="Başlangıç Tarihi Seçiniz"
               />
               <DateInput
-
                 dateFormat="YYYY/MM/DD "
                 hasTime={false}
                 onChange={() => {}}
@@ -66,11 +68,13 @@ export const ReportsTable = () => {
       </div>
       <Table
         data={reportsData}
-        columns={reportsColumns}
+        columns={effectiveColumns}
         isLoading={false}
         renderLoading={() => <div>Loading...</div>}
         maxHeight="400px"
         headerChildren={<TableHeader />}
+        columnOrder={columnOrder}
+        setColumnOrder={setColumnOrder}
       />
     </div>
   );

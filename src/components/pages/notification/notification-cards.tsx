@@ -1,3 +1,4 @@
+import { CardUnplannedOutageSvg } from "@/assets/icons/card-unplanned-outage-svg";
 import Card from "@/components/ui/cards/card";
 import CardWithLoader from "@/components/ui/cards/card-with-loader";
 import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
@@ -21,6 +22,7 @@ const NotificationCards = () => {
       current: response?.activeNotificationCount?.data?.activeNotificationCount,
       previous:
         response?.activeNotificationCount?.data?.previousNotificationCount,
+      icon: <CardUnplannedOutageSvg stroke="#667085" />,
     },
     {
       key: "activePlannedOutage",
@@ -28,6 +30,7 @@ const NotificationCards = () => {
       loader: response?.cancelNotificationCount?.isLoading,
       current: response?.cancelNotificationCount?.data?.cancelNotificationCount,
       previous: response?.cancelNotificationCount?.data?.previousCount,
+      icon: <CardUnplannedOutageSvg stroke="#667085" />,
     },
     {
       key: "energizedOutage",
@@ -37,13 +40,14 @@ const NotificationCards = () => {
         response?.outagesAssignedNotificationCount?.data
           ?.outagesAssignedNotificationCount,
       previous: response?.outagesAssignedNotificationCount?.data?.previousCount,
+      icon: <CardUnplannedOutageSvg stroke="#667085" />,
     },
   ];
 
   return (
     <CardsWrapper variant="notification-outage">
-      {cardConfigs.map(({ key, title, current, previous, loader }) => {
-        if (loader) return <CardWithLoader key={key}/>;
+      {cardConfigs.map(({ key, title, current, previous, icon, loader }) => {
+        if (loader) return <CardWithLoader key={key} />;
         if (current == null || previous == null) return null;
 
         const { percentageChange, isIncrease } = calculateChange(
@@ -59,6 +63,7 @@ const NotificationCards = () => {
             periodicCount={previous}
             percent={percentageChange}
             chartStatus={isIncrease}
+            svgIcon={icon}
           />
         );
       })}

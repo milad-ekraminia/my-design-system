@@ -239,7 +239,7 @@
     color: var(--text-secondary-700);
   }
 }
-.info-container {
+.modal-info-container {
   @include flex-center(flex-start, center);
   flex-direction: column;
   gap: var(--spacing-xl);

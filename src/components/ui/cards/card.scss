@@ -7,10 +7,8 @@
   gap: var(--spacing-xxs);
   padding: 0;
   align-self: stretch;
-  @include border-style(var(--border-primary), var(--radius-xl));
+  @include border-style(var(--border-secondary), var(--radius-xl));
   box-shadow: 0px 1px 2px 0px var(--shadow-xs);
-  border-radius: var(--radius-xl);
-  border: 1px solid var(border-secondary);
   background: var(--bg-secondary-alt);
 
   &__header {
@@ -18,7 +16,6 @@
     height: 32px;
     padding: var(--spacing-lg) var(--spacing-2xl) var(--spacing-md)
       var(--spacing-2xl);
-    // background-color: var(--fg-quinary-400);
     align-self: stretch;
 
     &-title {
@@ -41,7 +38,6 @@
       width: 100%;
       @include flex-center(flex-start, flex-start);
       flex-direction: column;
-      gap: var(--spacing-lg);
       .chart-container {
         width: 100%;
         @include flex-center(space-between, center);
@@ -51,40 +47,31 @@
         align-self: stretch;
         border-bottom: 1px solid var(--border-secondary);
         .count {
-                @include flex-center(center , center);
+          @include flex-center(center, center);
 
-          @include text-style(
-            text-tertiary-600,
-            display-md,
-            700,
-            display-md
-          );
+          @include text-style(text-tertiary-600, display-md, 700, display-md);
           align-self: stretch;
         }
       }
-    }
-
-    .info {
-      @include flex-center(flex-start, center);
-      gap: var(--spacing-md);
-      align-self: stretch;
-
-      .percentage {
-        @include flex-center(center, center);
-        @include text-style(text-success-primary-600, text-sm, 500, text-sm);
-
-        gap: var(--spacing-xxs);
-        text-align: center;
-        &-desc {
-          color: var(--text-error-primary-600);
+      .info {
+        @include flex-center(flex-start, flex-start);
+        gap: var(--spacing-md);
+        align-self: stretch;
+        padding: var(--spacing-lg) var(--spacing-3xl);
+        .percentage {
+          @include flex-center(center, center);
+          @include text-style(text-success-primary-600, text-sm, 500, text-sm);
+          gap: var(--spacing-xxs);
+          &-desc {
+            color: var(--text-error-primary-600);
+          }
         }
-      }
 
-      .description {
-        @include text-style(text-tertiary-600, text-sm, 500, text-sm);
-
-        overflow: hidden;
-        text-overflow: ellipsis;
+        .description {
+          @include text-style(text-tertiary-600, text-sm, 400, text-sm);
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
       }
     }
   }

@@ -4,14 +4,15 @@ import { getClassNames } from "@/helpers/get-class-names";
 import { ArrowDownSvg } from "@/assets/icons/arrow-down-svg";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import { AlertSvg } from "@/assets/icons/alert-svg";
+import { LineSvg } from "@/assets/icons/line-svg";
 
 interface CardProps {
   title: string;
   count: number;
   percent: number;
   periodicCount: number;
-  chartStatus: boolean;
-  svgIcon?:any;
+  chartStatus: boolean | 0;
+  svgIcon?: any;
 }
 
 const Card = ({
@@ -44,7 +45,12 @@ const Card = ({
             <span
               className={getClassNames("percentage", [[!chartStatus, "desc"]])}
             >
-              {chartStatus ? <ArrowUpSvg /> : <ArrowDownSvg />}
+              {chartStatus == 0 && percent == 0 ? <LineSvg /> : ""}
+              {chartStatus != 0 && percent != 0 && chartStatus ? (
+                <ArrowUpSvg />
+              ) : (
+                <ArrowDownSvg />
+              )}
               <span>{percent}%</span>
             </span>
             <span className="description">

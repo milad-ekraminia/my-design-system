@@ -1,4 +1,4 @@
-import { BellSvg } from "@/assets/icons/bell-svg";
+import { ActiveNotificationCardSvg } from "@/assets/icons/active-notification-card-svg";
 import { CardUnplannedOutageSvg } from "@/assets/icons/card-unplanned-outage-svg";
 import { EnergizedCardOutageSvg } from "@/assets/icons/energized-card-outage-svg";
 import { PlannedOutageSvg } from "@/assets/icons/planned-outage-svg";
@@ -48,7 +48,7 @@ const DashboardCards = () => {
       current: response?.activeNotificationCount?.data?.activeNotificationCount,
       previous:
         response?.activeNotificationCount?.data?.previousNotificationCount,
-      icon: <BellSvg stroke="#F04438" width="75" height="76" />,
+      icon: <ActiveNotificationCardSvg />,
     },
   ];
 

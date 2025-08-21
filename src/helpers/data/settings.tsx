@@ -52,7 +52,7 @@ export const settingsBotCards = [
 ];
 export const plannedSmsTabs = [
   {
-    title: "PlannedPlanned",
+    title: "Planlandı",
     value: 1,
     id: 1,
   },

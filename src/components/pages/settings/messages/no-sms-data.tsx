@@ -1,11 +1,11 @@
 import { AddPlusSvg } from "@/assets/icons/add-plus-svg";
 import { Button } from "@/components/ui/button/button";
-import noData from "@/assets/images/no-sms-data.png";
+import noData from "@/assets/images/no-table-data.svg";
 
 export const NoSmsData = ({ setShowAddNewMsg }: { setShowAddNewMsg: any }) => {
   return (
     <div className="no-sms-data">
-      <img src={noData} alt={"noData"} className="" />
+      <img src={noData} alt={"NoDataAvailable"} />
       <span className="">Hiçbir şablon kaydedilmemiştir</span>
       <Button
         variant="primary"

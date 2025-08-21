@@ -1,4 +1,4 @@
-import "./notification.scss";
+import "./notification-items.scss";
 import { BellSvg } from "@/assets/icons/bell-svg";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { NotifFailSvg } from "@/assets/icons/notif-fail-svg";

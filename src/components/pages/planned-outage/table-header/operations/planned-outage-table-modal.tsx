@@ -4,6 +4,7 @@ import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import Table from "@/components/ui/Table/table";
 import { outageAssignModalTableColumn } from "@/helpers/data/outage-planned-assing-modal-table-columns";
+import { useTableColumns } from "@/hooks/use-table-columns";
 import { useState } from "react";
 
 export const PlannedOutageFormTableModal = ({
@@ -37,7 +38,10 @@ export const PlannedOutageFormTableModal = ({
       setSureDelete(null);
     }
   };
-  const columns = outageAssignModalTableColumn(onDelte);
+   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+     tableName: "plannedOutageTableModal",
+     allColumns: outageAssignModalTableColumn(onDelte),
+   });
   return (
     <Modal
       modalSize="md"
@@ -52,11 +56,13 @@ export const PlannedOutageFormTableModal = ({
         <div className="stages-modal__body">
           <Table
             data={stages ?? []}
-            columns={columns ?? []}
+            columns={effectiveColumns ?? []}
             isLoading={false}
             maxHeight="200px"
             hasPagination={false}
             headerChildren={<></>}
+            columnOrder={columnOrder}
+            setColumnOrder={setColumnOrder}
           />
         </div>
         <div className="stages-modal__footer">

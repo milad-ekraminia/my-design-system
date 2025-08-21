@@ -17,6 +17,8 @@ import noData from "@/assets/images/no-table-data.svg";
 interface ITablePropsWithSorting<T> extends ITableProps<T> {
   currentSort?: { field: string; direction: "Asc" | "Desc" } | null;
   onSortChange?: (field: string, direction: "Asc" | "Desc") => void;
+  columnOrder: any;
+  setColumnOrder: any;
 }
 
 const Table = <T,>({
@@ -50,12 +52,12 @@ const Table = <T,>({
   currentSort,
   onSortChange,
   totalCount,
+  setColumnOrder,
+  columnOrder,
 }: ITablePropsWithSorting<T>) => {
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const [columnSizing, setColumnSizing] = useState({});
-  const [columnOrder, setColumnOrder] = useState<string[]>(() =>
-    columns.map((col: any) => col.id ?? col.accessorKey)
-  );
+
   const totalPages = totalPagesProp ?? 1;
   const defaultColumn: Partial<ColumnDef<T>> = {
     cell: (info) => {

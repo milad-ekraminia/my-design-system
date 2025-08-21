@@ -109,7 +109,7 @@ const TableHeaderMemo = ({
           onDragEnd={handleDragEnd}
         >
           <SortableContext
-            items={columnOrder}
+            items={columnOrder??[]}
             strategy={verticalListSortingStrategy}
           >
             <tr key={headerGroup.id} className="table-head__row">

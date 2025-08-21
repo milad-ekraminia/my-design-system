@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.21] - 2025-08-13
+
+- Pagination toplam kayıt sayısı eklendi. Per page özelliği aktif edildi.
+- Tablolara sorting özelliği eklendi.
+- Tüm Filtreleri Temizle buton tasarımı güncellendi.
+- Menüde submenuler için hover, aktif durum ve extra iconlar eklendi.
+- Dropdown açıldığında aşağı okun yukarı dönmesi sağlandı.
+- Kaynak Sistem Numarası, Çağrı Merkezi Numarası olarak değiştirildi.
+- Kesintiye Ata - Aktif Kesinti Listesi - kolonları güncellendi.
+- Auto refresh tasarımı eklendi fonksiyonu eklenecek.
+- Etkilenen abone sayısına tasarım eklendi. Veri geldiğinde api bağlanacak.
+- Realtime notification için hoverda detay bilgisi görünecek şekilde frontend güncellendi. Veri bağlandığında bildirimlerin doğru içeriklerle akması sağlanacak.
+- Code refactoring and performance optimizations
+
 ## [1.0.16] - 2025-07-31
 
 - Plansız Kesinti Oluşturma istek gönderme hatası düzeltildi.

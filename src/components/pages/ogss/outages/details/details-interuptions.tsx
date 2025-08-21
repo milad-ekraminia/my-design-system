@@ -2,6 +2,7 @@ import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
 import { detailInteruptionColumn as detailInteruptionColumnConfig } from "@/helpers/data/outage-tree-detail";
 import { useOutageDetailCombinedDeductions } from "@/hooks/outage/use-get-detail-drawer";
+import { useTableColumns } from "@/hooks/use-table-columns";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 
@@ -31,10 +32,14 @@ export const DetailInterruptions = ({
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };
+    const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+      tableName: "ogssDetailInterruptionsTable",
+      allColumns: detailInteruptionColumn,
+    });
   return (
     <Table
       data={data?.data?.items ?? []}
-      columns={detailInteruptionColumn}
+      columns={effectiveColumns}
       isLoading={isLoading || isPending}
       renderLoading={() => <Loader />}
       maxHeight="600px"
@@ -42,6 +47,8 @@ export const DetailInterruptions = ({
       setCurrentPage={setPage}
       currentPage={page}
       pageChangeHanlder={handlePageChange}
+      columnOrder={columnOrder}
+      setColumnOrder={setColumnOrder}
     />
   );
 };

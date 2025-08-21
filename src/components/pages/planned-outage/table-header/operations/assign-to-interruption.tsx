@@ -12,12 +12,14 @@ interface AssignToInterruptionProps {
   >;
   isDrawerOpen: boolean;
   selectedRows: number[];
+  tooltipHandler:any;
 }
 const AssignToInterruption = ({
   setDrawerValues,
   setIsDrawerOpen,
   isDrawerOpen,
   selectedRows,
+  tooltipHandler,
 }: AssignToInterruptionProps) => {
   const optionsHandler = () => {
     setIsDrawerOpen(!isDrawerOpen);
@@ -39,7 +41,7 @@ const AssignToInterruption = ({
       }}
     >
       <div className="menu-item__tooltip-bottom">
-        <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        <span>{tooltipHandler("zero")}</span>
       </div>
       <div className="menu-item-text">
         <div className="menu-item-text-title">

@@ -15,12 +15,14 @@ interface AssignToInterruptionProps {
   >;
   isDrawerOpen: boolean;
   selectedRows: number[];
+  tooltipHandler: any;
 }
 const AssignToInterruption = ({
   setDrawerValues,
   setIsDrawerOpen,
   isDrawerOpen,
   selectedRows,
+  tooltipHandler,
 }: AssignToInterruptionProps) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(true);
 
@@ -37,7 +39,7 @@ const AssignToInterruption = ({
   };
   return (
     <div
-      className={getClassNames("menu-item", [
+      className={getClassNames("menu-item ", [
         [selectedRows?.length != 0, "disabled"],
       ])}
       onClick={toggleDropdown}
@@ -62,8 +64,13 @@ const AssignToInterruption = ({
             }}
             disabled={selectedRows?.length != 0}
           >
-            <MinusCalenderSvg />
-            <span>Plansız Kesinti Oluştur</span>
+            <div className="menu-item__tooltip">
+              <span>{tooltipHandler("zero")}</span>
+            </div>
+            <div className="menu-item-text-title">
+              <MinusCalenderSvg />
+              <span>Plansız Kesinti Oluştur</span>
+            </div>
           </button>
         </div>
       )}

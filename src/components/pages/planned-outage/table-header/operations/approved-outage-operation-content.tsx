@@ -6,6 +6,7 @@ import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { NetworkSvg } from "@/assets/icons/network-svg";
 import { OutageEnergySvg } from "@/assets/icons/outage-energy-svg";
 import { getClassNames } from "@/helpers/get-class-names";
+import { UnplannedOutageOperationTooltipText as tooltipText } from "@/helpers/data/outage-tooltips";
 
 interface OperationsProps {
   selectedRows: number[];
@@ -20,7 +21,32 @@ const ApprovedOutageOperationContent = ({
   const chosenData = outageData?.find(
     (item: any) => selectedRows[0] == item.outageId
   );
+  const selectLength = selectedRows?.length;
 
+  const tooltipHandler = (condition: any) => {
+    if (condition == "one") {
+      if (selectLength > 1) {
+        return tooltipText.oneSelection.noSelection;
+      } else if (selectLength < 1) {
+        return tooltipText.oneSelection.multiSelection;
+      }
+    }
+    if (condition == "oneOrTwo") {
+      if (selectLength == 0) {
+        return tooltipText.singleOrMulti.noSelection;
+      }
+    }
+    if (condition == "two") {
+      if (selectLength < 2) {
+        return tooltipText.multi.noSelection;
+      }
+    }
+    if (condition == "zero") {
+      if (selectLength < 2) {
+        return tooltipText.noSelection.content;
+      }
+    }
+  };
   return (
     <div className="menu-container menu-container-approved ">
       <button
@@ -34,7 +60,7 @@ const ApprovedOutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip-bottom">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>{tooltipHandler("one")}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -47,30 +73,24 @@ const ApprovedOutageOperationContent = ({
       <button
         className={getClassNames("menu-item", [
           [
-            selectedRows?.length != 1 || chosenData?.statusCode !== 3,
+            selectedRows?.length != 1 || chosenData?.outageStatus != 3,
             "bottom-disabled",
           ],
           [
-            selectedRows?.length != 1 || chosenData?.statusCode !== 3,
+            selectedRows?.length != 1 || chosenData?.outageStatus != 3,
             "disabled",
           ],
         ])}
-        disabled={selectedRows?.length != 1 || chosenData?.statusCode !== 3}
+        disabled={selectedRows?.length != 1 || chosenData?.outageStatus !== 3}
         onClick={() => {
           optionsHandler("energy");
         }}
       >
         <div className="menu-item__tooltip-bottom">
-          {selectedRows?.length != 1 ? (
-            <span>
-              İlgili aksiyon sadece tek bir kesinti için yapılabilir.{" "}
-            </span>
-          ) : null}
-          {selectedRows?.length == 1 && chosenData?.statusCode !== 3 ? (
-            <span>
-              İlgili aksiyon sadece planlı kesinti devam ederken yapılabilir.
-            </span>
-          ) : null}
+          <span>
+            {tooltipHandler("one") ??
+              "İlgili aksiyon sadece planlı kesinti devam ederken yapılabilir."}
+          </span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -89,7 +109,7 @@ const ApprovedOutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>{tooltipHandler("one")}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -105,7 +125,7 @@ const ApprovedOutageOperationContent = ({
         disabled={selectedRows?.length == 0}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>{tooltipHandler("one")}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -124,7 +144,7 @@ const ApprovedOutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>{tooltipHandler("oneOrTwo")}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">

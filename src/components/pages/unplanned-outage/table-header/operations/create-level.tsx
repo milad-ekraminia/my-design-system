@@ -4,11 +4,13 @@ interface CreateLevelProps {
   selectedRows?: number[];
   tableDrawer: boolean;
   setTableDrawer: React.Dispatch<React.SetStateAction<boolean>>;
+  tooltipHandler: any;
 }
 const CreateLevel = ({
   selectedRows = [],
   tableDrawer,
   setTableDrawer,
+  tooltipHandler,
 }: CreateLevelProps) => {
   const optionsHandler = () => {
     setTableDrawer(!tableDrawer);
@@ -24,7 +26,7 @@ const CreateLevel = ({
       }}
     >
       <div className="menu-item__tooltip">
-        <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+        <span>{tooltipHandler("one")} </span>
       </div>
       <div className="menu-item-text">
         <div className="menu-item-text-title">

@@ -1,10 +1,9 @@
 import { ArrowUpSvg } from "@/assets/icons/arrow-up-svg";
 import "./card.scss";
-import { DescendingChartSvg } from "@/assets/icons/descending-chart-svg";
-import { AscendingChartSvg } from "@/assets/icons/ascending-chart-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import { ArrowDownSvg } from "@/assets/icons/arrow-down-svg";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
+import { AlertSvg } from "@/assets/icons/alert-svg";
 
 interface CardProps {
   title: string;
@@ -12,6 +11,7 @@ interface CardProps {
   percent: number;
   periodicCount: number;
   chartStatus: boolean;
+  svgIcon?:any;
 }
 
 const Card = ({
@@ -20,6 +20,7 @@ const Card = ({
   percent,
   periodicCount,
   chartStatus,
+  svgIcon,
 }: CardProps) => {
   const context = useTabContext();
   const cardText = [
@@ -29,12 +30,15 @@ const Card = ({
   ];
   return (
     <div className="information-cards">
-      <h4 className="information-cards__title">{title}</h4>
+      <div className="information-cards__header">
+        <span className="information-cards__header-title">{title}</span>
+        <AlertSvg stroke="#98A2B3" width="20" height="20" />
+      </div>
       <div className="information-cards__content">
         <div className="info-container">
           <div className="chart-container">
             <h1 className="count">{count}</h1>
-            {chartStatus ? <DescendingChartSvg /> : <AscendingChartSvg />}
+            {svgIcon}
           </div>
           <div className="info">
             <span

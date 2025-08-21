@@ -26,7 +26,6 @@ const MainLayout = ({
   className,
   pageKey = "",
 }: MainLayoutProps) => {
-  console.log("🚀 ~ MainLayout ~ key:", pageKey);
   const dispatch = useDispatch();
   const {
     isOpen,

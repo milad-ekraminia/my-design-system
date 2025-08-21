@@ -89,7 +89,6 @@ export const useNotifcation = (
   const refreshInterval = useSelector(
     (state: any) => state.refresh["notification"] ?? false
   );
-  console.log("🚀 ~ useNotifcation ~ refreshInterval:", refreshInterval)
   return useQuery({
     queryKey: [
       "NotificationGrid",

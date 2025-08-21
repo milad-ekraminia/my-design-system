@@ -1,5 +1,6 @@
 import { AddCalenderSvg } from "@/assets/icons/add-calender-svg";
 import { getClassNames } from "@/helpers/get-class-names";
+import { ConditionTypes } from "@/helpers/outage-tooltip-handler";
 interface AssignToInterruptionProps {
   setIsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setDrawerValues: React.Dispatch<
@@ -12,7 +13,10 @@ interface AssignToInterruptionProps {
   >;
   isDrawerOpen: boolean;
   selectedRows: number[];
-  tooltipHandler:any;
+  tooltipHandler: (
+    condition: ConditionTypes,
+    selectLength: number
+  ) => string | undefined;
 }
 const AssignToInterruption = ({
   setDrawerValues,
@@ -41,7 +45,7 @@ const AssignToInterruption = ({
       }}
     >
       <div className="menu-item__tooltip-bottom">
-        <span>{tooltipHandler("zero")}</span>
+        <span>{tooltipHandler("zero", selectedRows?.length)}</span>
       </div>
       <div className="menu-item-text">
         <div className="menu-item-text-title">

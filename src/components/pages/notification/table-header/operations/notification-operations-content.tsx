@@ -16,6 +16,8 @@ interface OperationsProps {
   toggleDropdown: () => void;
   data: any;
 }
+type ConditionTypes = "one" | "oneOrTwo" | "two";
+
 const NotificationOperationsContent = ({
   selectedRows,
   isDropdownOpen,
@@ -48,7 +50,7 @@ const NotificationOperationsContent = ({
 
     return status;
   };
-  const tooltipHandler = (condition: any) => {
+  const tooltipHandler = (condition: ConditionTypes) => {
     if (condition == "one") {
       if (selectLength > 1) {
         return tooltipText.oneSelection.noSelection;

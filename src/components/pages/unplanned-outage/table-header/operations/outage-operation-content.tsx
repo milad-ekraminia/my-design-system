@@ -7,7 +7,7 @@ import { getClassNames } from "@/helpers/get-class-names";
 import AssignToInterruption from "./assign-to-interruption";
 import CreateLevel from "./create-level";
 import { OutageEnergySvg } from "@/assets/icons/outage-energy-svg";
-import { UnplannedOutageOperationTooltipText as tooltipText } from "@/helpers/data/outage-tooltips";
+import { tooltipHandler } from "@/helpers/outage-tooltip-handler";
 
 interface OperationsProps {
   selectedRows: number[];
@@ -41,30 +41,7 @@ const OutageOperationContent = ({
   );
   const selectLength = selectedRows?.length;
 
-  const tooltipHandler = (condition: any) => {
-    if (condition == "one") {
-      if (selectLength > 1) {
-        return tooltipText.oneSelection.noSelection;
-      } else if (selectLength < 1) {
-        return tooltipText.oneSelection.multiSelection;
-      }
-    }
-    if (condition == "oneOrTwo") {
-      if (selectLength == 0) {
-        return tooltipText.singleOrMulti.noSelection;
-      }
-    }
-    if (condition == "two") {
-      if (selectLength < 2) {
-        return tooltipText.multi.noSelection;
-      }
-    }
-    if (condition == "zero") {
-      if (selectLength < 2) {
-        return tooltipText.noSelection.content;
-      }
-    }
-  };
+ 
   return (
     <div className="menu-container">
       <AssignToInterruption
@@ -84,7 +61,7 @@ const OutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip">
-          <span>{tooltipHandler("one")}</span>
+          <span>{tooltipHandler("one", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -118,12 +95,10 @@ const OutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip">
-       
-            <span>
-              {tooltipHandler("one") ??
-                "İlgili aksiyon sadece açık kesintiler için yapılabilir."}
-            </span>
-          
+          <span>
+            {tooltipHandler("one", selectLength) ??
+              "İlgili aksiyon sadece açık kesintiler için yapılabilir."}
+          </span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -142,7 +117,7 @@ const OutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip">
-          <span> {tooltipHandler("one")} </span>
+          <span> {tooltipHandler("one", selectLength)} </span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -158,7 +133,7 @@ const OutageOperationContent = ({
         disabled={selectLength != 1}
       >
         <div className="menu-item__tooltip">
-          <span> {tooltipHandler("one")} </span>{" "}
+          <span> {tooltipHandler("one", selectLength)} </span>{" "}
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -178,7 +153,7 @@ const OutageOperationContent = ({
       >
         <div className="menu-item__tooltip">
           <span>
-            {tooltipHandler("oneOrTwo") ??
+            {tooltipHandler("oneOrTwo", selectLength) ??
               "İptal edildi durumu dışındaki kesintiler için işlem yapılabilir."}
           </span>
         </div>
@@ -200,7 +175,7 @@ const OutageOperationContent = ({
       >
         <div className="menu-item__tooltip">
           <span>
-            {tooltipHandler("oneOrTwo") ??
+            {tooltipHandler("oneOrTwo", selectLength) ??
               "İlgili aksiyon yalnızca kapalı kesintiler için yapılabilir."}
           </span>
         </div>

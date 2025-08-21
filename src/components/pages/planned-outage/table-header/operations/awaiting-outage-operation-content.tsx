@@ -6,7 +6,7 @@ import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { NetworkSvg } from "@/assets/icons/network-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import AssignToInterruption from "./assign-to-interruption";
-import { UnplannedOutageOperationTooltipText as tooltipText } from "@/helpers/data/outage-tooltips";
+import { tooltipHandler } from "@/helpers/outage-tooltip-handler";
 
 interface OperationsProps {
   selectedRows: number[];
@@ -31,30 +31,7 @@ const AwaitingOutageOperationContent = ({
 }: OperationsProps) => {
   const selectLength = selectedRows?.length;
 
-  const tooltipHandler = (condition: any) => {
-    if (condition == "one") {
-      if (selectLength > 1) {
-        return tooltipText.oneSelection.noSelection;
-      } else if (selectLength < 1) {
-        return tooltipText.oneSelection.multiSelection;
-      }
-    }
-    if (condition == "oneOrTwo") {
-      if (selectLength == 0) {
-        return tooltipText.singleOrMulti.noSelection;
-      }
-    }
-    if (condition == "two") {
-      if (selectLength < 2) {
-        return tooltipText.multi.noSelection;
-      }
-    }
-    if (condition == "zero") {
-      if (selectLength < 2) {
-        return tooltipText.noSelection.content;
-      }
-    }
-  };
+ 
   return (
     <div className="menu-container menu-container-approved">
       <AssignToInterruption
@@ -75,7 +52,7 @@ const AwaitingOutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip-bottom">
-          <span>{tooltipHandler("one")}</span>
+          <span>{tooltipHandler("one", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -95,7 +72,7 @@ const AwaitingOutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip-bottom">
-          <span>{tooltipHandler("one")}</span>
+          <span>{tooltipHandler("one", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -111,7 +88,7 @@ const AwaitingOutageOperationContent = ({
         disabled={selectedRows?.length != 1}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>{tooltipHandler("one", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -130,7 +107,7 @@ const AwaitingOutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip">
-          <span>{tooltipHandler("oneOrTwo")}</span>
+          <span>{tooltipHandler("oneOrTwo", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -150,7 +127,7 @@ const AwaitingOutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip">
-          <span>{tooltipHandler("oneOrTwo")}</span>
+          <span>{tooltipHandler("oneOrTwo", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">

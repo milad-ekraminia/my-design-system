@@ -1,6 +1,6 @@
 import React, { Suspense, useMemo } from "react";
 import "./charts.scss";
-import { ApexOptions } from "apexcharts";
+import type { ApexOptions } from "apexcharts";
 import { Loader } from "../loader/loader";
 const Chart = React.lazy(() => import("react-apexcharts"));
 import DonutCustomLegend from "@/components/ui/charts/custom-legends/donut-custom-legend";

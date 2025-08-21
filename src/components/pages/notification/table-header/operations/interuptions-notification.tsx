@@ -3,6 +3,7 @@ import Table from "@/components/ui/Table/table";
 import { OutageStatusTypes, SourceSystems } from "@/definitions/enum";
 import { interuptionsNotificationColumn } from "@/helpers/data/notification";
 import { dateFormater } from "@/helpers/format-data";
+import { useTableColumns } from "@/hooks/use-table-columns";
 import { JSX } from "react";
 import { useTranslation } from "react-i18next";
 interface InteruptionsNotificationProps {
@@ -47,16 +48,24 @@ const InteruptionsNotification = ({
 
   const mappedRows =
     drawerValues?.type == "ayir" ? [extraRow, ...baseRows] : baseRows;
+      const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns(
+        {
+          tableName: "InteruptionsNotificationTable",
+          allColumns: interuptionsNotificationColumn,
+        }
+      );
   return (
     <div className="interuptions-notification">
       <span className="interuptions-notification__title">{text}</span>
       {data?.inconsistentList?.length === 0 && (
         <Table
           data={mappedRows ?? []}
-          columns={interuptionsNotificationColumn}
+          columns={effectiveColumns}
           hasPagination={false}
           isLoading={isLoading}
           renderLoading={() => <Loader />}
+          columnOrder={columnOrder}
+          setColumnOrder={setColumnOrder}
         />
       )}
     </div>

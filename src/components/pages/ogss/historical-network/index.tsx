@@ -131,6 +131,8 @@ export const HistoricalNetwork = () => {
           handleMonitoringChange={toggleCheckbox}
           checkedSystems={checkedSystems}
           onClearSearch={onClearSearch}
+          rotate={rotate}
+          goUp={goUp}
         />
       </div>
       {showInformation && (
@@ -143,7 +145,7 @@ export const HistoricalNetwork = () => {
           isOpen={showFull}
         >
           <div
-            className="simulation"
+            className="simulation history"
             style={{
               padding: "3rem 1rem",
               height: "100%",
@@ -175,6 +177,8 @@ export const HistoricalNetwork = () => {
               handleMonitoringChange={toggleCheckbox}
               checkedSystems={checkedSystems}
               onClearSearch={onClearSearch}
+              rotate={rotate}
+              goUp={goUp}
             />
           </div>
         </Modal>

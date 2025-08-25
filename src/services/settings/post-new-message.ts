@@ -8,7 +8,7 @@ export async function postNewMessage({
   messageCategory: any;
 }) {
   return await getData({
-    endPoint: `message-template/?category=${messageCategory}&message=${message}`,
+    endPoint: `message-template/${messageCategory}?message=${message}`,
     type: "post",
   });
 }

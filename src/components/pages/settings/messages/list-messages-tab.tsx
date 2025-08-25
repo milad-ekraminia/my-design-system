@@ -22,7 +22,6 @@ export const ListMessagesTab = ({
   setShowAddNewMsg,
   chosenSms,
 }: MessagesTabSectionProps) => {
-  console.log("🚀 ~ ListMessagesTab ~ chosenSms:", chosenSms)
   return (
     <>
       <h3 className="title">Hazır Şablonlar</h3>

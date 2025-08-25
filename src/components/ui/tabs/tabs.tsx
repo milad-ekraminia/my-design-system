@@ -2,16 +2,16 @@ import { ReactNode } from "react";
 import "./tabs.scss";
 
 interface TabsType {
-  title: string;
-  value: string;
+  title: string | number;
+  value: string | number;
   id: number;
   icon?: ReactNode;
 }
 
 interface TabsProps {
   tabs?: TabsType[];
-  activeTab: string;
-  onTabClick: (tab: string) => void;
+  activeTab: string | number;
+  onTabClick: any;
 }
 const Tabs = ({ activeTab, onTabClick, tabs }: TabsProps) => {
   return (

@@ -28,7 +28,7 @@
         border: none;
       }
       &__title {
-        @include text-style(text-primary-900, display-xs, 600, display-xs);
+        @include text-style(text-secondary-700, text-xl, 600, text-xl);
       }
     }
   }
@@ -48,7 +48,7 @@
         gap: var(--spacing-md);
 
         .card-title {
-          @include text-style(text-secondary-700, display-xs, 500, display-xs);
+          @include text-style(text-secondary-700, text-xl, 500, text-xl);
         }
       }
       &-actions {
@@ -80,13 +80,17 @@
       align-self: stretch;
       &-title {
         @include flex-center(flex-start, center);
-        @include text-style(text-secondary-700, display-xs, 500, display-xs);
+        @include text-style(text-secondary-700, text-xl, 500, text-xl);
         gap: var(--spacing-md);
       }
       &-actions {
         @include flex-center(flex-end, center);
         gap: var(--spacing-md);
         width: 50%;
+        .custom-button-primary {
+          width: 150px;
+        }
+
         .custom-button {
           font-size: 14px;
         }
@@ -153,27 +157,67 @@
         gap: var(--spacing-xl);
         height: 100%;
         overflow: auto;
+        width: 100%;
         padding: var(--spacing-xl) var(--spacing-3xl) var(--spacing-xl)
           var(--spacing-xl);
         .title {
           @include text-style(text-secondary-700, text-sm, 500, text-sm);
         }
         .message-item {
-          display: flex;
+          @include flex-center(flex-start, flex-start);
           padding: var(--spacing-xl) var(--spacing-md) var(--spacing-xl)
-            var(--spacing-xl, 16px);
-          flex-direction: column;
-          align-items: flex-start;
-          gap: var(--spacing-md, 8px);
+            var(--spacing-xl);
+          gap: var(--spacing-md);
           align-self: stretch;
           @include border-style(var(--border-tertiary), var(--radius-xl));
           background: var(--bg-secondary-alt);
+          width: 100%;
+          @include text-style(text-secondary-700, text-md, 400, text-mdsm);
           .message-text {
             text-align: start;
+            width: 100%;
           }
           &-active {
             border: 1px solid var(--border-brand);
             background: var(--bg-brand-primary-alt);
+            @include text-style(
+              text-brand-secondary-700,
+              text-md,
+              500,
+              text-mdsm
+            );
+          }
+          .actions {
+            @include flex-center(flex-start, center);
+            gap: var(--spacing-md);
+            button {
+              background-color: transparent !important;
+            }
+          }
+        }
+        .no-sms-data {
+          width: 100%;
+          height: 100%;
+          @include flex-center(center, center);
+          gap: var(--radius-xl);
+          flex-direction: column;
+          span {
+            @include text-style(
+              text-text-quaternary-500,
+              text-sm,
+              500,
+              text-sm
+            );
+          }
+        }
+        .loader-wrapper {
+          @include flex-center(center, center);
+          flex-direction: column;
+          width: 100%;
+          height: 100%;
+          .container {
+            width: fit-content;
+            height: fit-content;
           }
         }
       }
@@ -478,10 +522,12 @@
 }
 .add-message-modal {
   width: 480px;
-  padding: var(--spacing-4xl) var(--spacing-xl);
+  padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-4xl)
+    var(--spacing-xl);
   @include flex-center(flex-start, flex-start);
   flex-direction: column;
   gap: var(--spacing-xl);
+  height: 400px;
   .input-wrapper {
     .textarea {
       @include text-style(text-placeholder, text-md, 400, text-md);
@@ -493,7 +539,7 @@
   @include flex-center(flex-start, flex-start);
   flex-direction: column;
   gap: var(--spacing-xl);
-  padding: var(--spacing-5xl) var(--spacing-xl);
+  padding:0;
   .custom-date-input {
     width: 100px;
   }

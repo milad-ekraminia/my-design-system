@@ -30,9 +30,9 @@ const SortableHeaderCell = ({
   };
 
   return (
-    <th ref={setNodeRef} style={draggableStyle} {...attributes} {...listeners}>
+    <div ref={setNodeRef} style={draggableStyle} {...attributes} {...listeners}>
       {children}
-    </th>
+    </div>
   );
 };
 

@@ -1,13 +1,17 @@
 import React from "react";
 import "./textarea.scss";
+interface PlaceholderItem {
+  id: number;
+  label: string;
+}
 
 interface InputProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
   error?: string;
   placeholder?: string;
   rows?: number;
-  placeholderItems?: string[];
-  placeholderItemsHandler?: (item: string) => void;
+  placeholderItems?: PlaceholderItem[];
+  placeholderItemsHandler?: (item: PlaceholderItem) => void;
   textAreaHandler?: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
 }
 
@@ -41,14 +45,14 @@ export const TextArea: React.FC<InputProps> = ({
       />
       {placeholderItems.length > 0 && (
         <div className="placeholder-items">
-          {placeholderItems.map((item, index) => (
+          {placeholderItems.map((item) => (
             <button
               type="button"
               className="placeholder-item"
-              key={index}
+              key={item.id}
               onClick={() => placeholderItemsHandler(item)}
             >
-              {item}
+              {item.label}
             </button>
           ))}
         </div>

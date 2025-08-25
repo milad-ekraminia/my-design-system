@@ -7,6 +7,7 @@ import { getClassNames } from "@/helpers/get-class-names";
 import AssignToInterruption from "./assign-to-interruption";
 import CreateLevel from "./create-level";
 import { OutageEnergySvg } from "@/assets/icons/outage-energy-svg";
+import { tooltipHandler } from "@/helpers/outage-tooltip-handler";
 
 interface OperationsProps {
   selectedRows: number[];
@@ -38,7 +39,9 @@ const OutageOperationContent = ({
   const chosenData = outageData?.find(
     (item: any) => selectedRows[0] == item.outageId
   );
+  const selectLength = selectedRows?.length;
 
+ 
   return (
     <div className="menu-container">
       <AssignToInterruption
@@ -46,18 +49,19 @@ const OutageOperationContent = ({
         setIsDrawerOpen={setIsDrawerOpen}
         isDrawerOpen={isDrawerOpen}
         selectedRows={selectedRows}
+        tooltipHandler={tooltipHandler}
       />
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
+          [selectLength != 1, "disabled"],
         ])}
-        disabled={selectedRows?.length != 1}
+        disabled={selectLength != 1}
         onClick={() => {
           optionsHandler("tree");
         }}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>{tooltipHandler("one", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -70,25 +74,31 @@ const OutageOperationContent = ({
         selectedRows={selectedRows}
         setTableDrawer={setTableDrawer}
         tableDrawer={tableDrawer}
+        tooltipHandler={tooltipHandler}
       />
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length != 1 || chosenData?.status !== 1, "disabled"],
+          [
+            selectLength != 1 ||
+              !chosenData?.outageId ||
+              chosenData?.outageStatus != 1,
+            "disabled",
+          ],
         ])}
-        disabled={selectedRows?.length != 1 || chosenData?.status !== 1}
+        disabled={
+          selectLength != 1 ||
+          !chosenData?.outageId ||
+          chosenData?.outageStatus != 1
+        }
         onClick={() => {
           optionsHandler("energy");
         }}
       >
         <div className="menu-item__tooltip">
-          {selectedRows?.length != 1 ? (
-            <span>
-              İlgili aksiyon sadece tek bir kesinti için yapılabilir.{" "}
-            </span>
-          ) : null}
-          {selectedRows?.length == 1 && chosenData?.status !== "Open" ? (
-            <span>Sadece açık olan kesintiler enerjilendirilebilir.</span>
-          ) : null}
+          <span>
+            {tooltipHandler("one", selectLength) ??
+              "İlgili aksiyon sadece açık kesintiler için yapılabilir."}
+          </span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -99,15 +109,15 @@ const OutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
+          [selectLength != 1, "disabled"],
         ])}
-        disabled={selectedRows?.length != 1}
+        disabled={selectLength != 1}
         onClick={() => {
           optionsHandler("data");
         }}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span> {tooltipHandler("one", selectLength)} </span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -118,12 +128,12 @@ const OutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length == 0, "disabled"],
+          [selectLength != 1, "disabled"],
         ])}
-        disabled={selectedRows?.length == 0}
+        disabled={selectLength != 1}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span> {tooltipHandler("one", selectLength)} </span>{" "}
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -134,15 +144,18 @@ const OutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length < 1, "disabled"],
+          [selectLength < 1 || chosenData?.outageStatus == 8, "disabled"],
         ])}
-        disabled={selectedRows?.length < 1}
+        disabled={selectLength < 1 || chosenData?.outageStatus == 8}
         onClick={() => {
           optionsHandler("cancel-notif", selectedRows);
         }}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>
+            {tooltipHandler("oneOrTwo", selectLength) ??
+              "İptal edildi durumu dışındaki kesintiler için işlem yapılabilir."}
+          </span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -153,15 +166,18 @@ const OutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length < 1, "disabled"],
+          [selectLength < 1 || chosenData?.outageStatus != 3, "disabled"],
         ])}
-        disabled={selectedRows?.length < 1}
+        disabled={selectLength < 1}
         onClick={() => {
           optionsHandler("archive-notif");
         }}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>
+            {tooltipHandler("oneOrTwo", selectLength) ??
+              "İlgili aksiyon yalnızca kapalı kesintiler için yapılabilir."}
+          </span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">

@@ -24,28 +24,40 @@ import { fetchStationWithAddress } from "@/services/notifications/stationWithAdd
 import { CardParams } from "@/types/services/cards";
 import { TableFilter } from "@/types/table-filter";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-
+import { useSelector } from "react-redux";
 export const useActiveNotificationCount = (params: CardParams) => {
+  const refreshInterval = useSelector(
+    (state: any) => state.refresh["notification"] ?? false
+  );
   return useQuery({
-    queryKey: ["ActiveNotificationCount", params], // cache will vary by param
+    queryKey: ["ActiveNotificationCount", "notification", params], // cache will vary by param
     queryFn: () => fetchActiveNotificationCount(params),
     staleTime: STALE_TIMES.SHORT, // 15 seconds
+    refetchInterval: refreshInterval,
   });
 };
 
 export const useFetchCancelNotificationCount = () => {
+  const refreshInterval = useSelector(
+    (state: any) => state.refresh["notification"] ?? false
+  );
   return useQuery({
-    queryKey: ["CancelNotificationCount"], // cache will vary by param
+    queryKey: ["CancelNotificationCount", "notification"], // cache will vary by param
     queryFn: fetchCancelNotificationCount,
     staleTime: STALE_TIMES.SHORT, // 15 seconds
+    refetchInterval: refreshInterval,
   });
 };
 
 export const useFetchOutagesAssignedNotificationCount = () => {
+  const refreshInterval = useSelector(
+    (state: any) => state.refresh["notification"] ?? false
+  );
   return useQuery({
-    queryKey: ["OutagesAssignedNotificationCount"], // cache will vary by param
+    queryKey: ["OutagesAssignedNotificationCount", "notification"], // cache will vary by param
     queryFn: fetchOutagesAssignedNotificationCount,
     staleTime: STALE_TIMES.SHORT, // 15 seconds
+    refetchInterval: refreshInterval,
   });
 };
 
@@ -74,8 +86,18 @@ export const useNotifcation = (
   appliedFilters: TableFilter[] = [],
   sorting?: { field: string; direction: "Asc" | "Desc" } | null
 ) => {
+  const refreshInterval = useSelector(
+    (state: any) => state.refresh["notification"] ?? false
+  );
   return useQuery({
-    queryKey: ["NotificationGrid", page, pageSize, appliedFilters, sorting],
+    queryKey: [
+      "NotificationGrid",
+      "notification",
+      page,
+      pageSize,
+      appliedFilters,
+      sorting,
+    ],
     queryFn: () =>
       fetchNotificationGrid({
         page: page + 1,
@@ -84,8 +106,7 @@ export const useNotifcation = (
         sorting,
       }),
     staleTime: STALE_TIMES.MEDIUM, // 5 minutes
-
-    refetchInterval: 1000 * 60 * 5,
+    refetchInterval: refreshInterval,
   });
 };
 const keysToInvalidate = [

@@ -5,19 +5,20 @@ import { getClassNames } from "@/helpers/get-class-names";
 import { Notification } from "@/components/ui/notification/notification";
 import Tabs from "@/components/ui/tabs/tabs";
 import SelectInput from "@/components/ui/input/select-input/select-input";
-import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
-import { RefreshSvg } from "@/assets/icons/refresh-svg";
 import YearDateInput from "@/components/ui/input/date-input/year-date-input/year-date-input";
+import { Refresh } from "./refresh";
 
 interface PagesHeaderProps {
   title: string;
   hasNotification?: boolean;
   hasRefresh?: boolean;
+  pageKey: string;
 }
 const PagesHeader = ({
   title,
   hasNotification = true,
   hasRefresh = false,
+  pageKey,
 }: PagesHeaderProps) => {
   const context = useTabContext();
   return (
@@ -28,40 +29,7 @@ const PagesHeader = ({
     >
       <h3 className="pages-header__title">{title}</h3>
       <div className="pages-header__actions">
-        {hasRefresh && (
-          <DropdownWrapper
-            toggleBtn={
-              <button
-                style={{ backgroundColor: "unset" }}
-                className="pages-header__actions-refresher"
-              >
-                <RefreshSvg stroke="#344054" />
-                <span className="refresh-time">
-                  <span className="title">Otomatik Yenileme:</span>
-                  <span className="value">15sn</span>
-                </span>
-              </button>
-            }
-            closeButton={false}
-            leftOffset={"-220px"}
-            size="small"
-          >
-            <ul className="pages-header__actions-refresh-list">
-              <li className="refresh-list-item">
-                <span>15 saniye</span>
-              </li>
-              <li className="refresh-list-item">
-                <span>30 saniye</span>
-              </li>
-              <li className="refresh-list-item">
-                <span>1 dakika</span>
-              </li>
-              <li className="refresh-list-item refresh-list-item-disable">
-                <span>Otomatik yenilemeyi durdur</span>
-              </li>
-            </ul>
-          </DropdownWrapper>
-        )}
+        {hasRefresh && <Refresh pageKey={pageKey} />}
         {hasNotification && <Notification />}
       </div>
       {context && (

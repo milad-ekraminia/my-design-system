@@ -75,7 +75,6 @@ export const AddMessageModal = ({
 
   // Populate values on edit
   useEffect(() => {
-    console.log("🚀 ~ AddMessageModal ~ item:", item);
     if (item) {
       // find placeholder ids from text
       const foundIds = Object.entries(placeholderMap)

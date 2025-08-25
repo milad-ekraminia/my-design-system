@@ -2,6 +2,7 @@ import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
 import { NoPowerSvg } from "@/assets/icons/no-power-svg";
 import { getClassNames } from "@/helpers/get-class-names";
+import { ConditionTypes } from "@/helpers/outage-tooltip-handler";
 import { useState } from "react";
 interface AssignToInterruptionProps {
   setIsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -15,12 +16,17 @@ interface AssignToInterruptionProps {
   >;
   isDrawerOpen: boolean;
   selectedRows: number[];
+  tooltipHandler: (
+    condition: ConditionTypes,
+    selectLength: number
+  ) => string | undefined;
 }
 const AssignToInterruption = ({
   setDrawerValues,
   setIsDrawerOpen,
   isDrawerOpen,
   selectedRows,
+  tooltipHandler,
 }: AssignToInterruptionProps) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(true);
 
@@ -37,7 +43,7 @@ const AssignToInterruption = ({
   };
   return (
     <div
-      className={getClassNames("menu-item", [
+      className={getClassNames("menu-item ", [
         [selectedRows?.length != 0, "disabled"],
       ])}
       onClick={toggleDropdown}
@@ -62,8 +68,13 @@ const AssignToInterruption = ({
             }}
             disabled={selectedRows?.length != 0}
           >
-            <MinusCalenderSvg />
-            <span>Plansız Kesinti Oluştur</span>
+            <div className="menu-item__tooltip">
+              <span>{tooltipHandler("zero", selectedRows?.length)}</span>
+            </div>
+            <div className="menu-item-text-title">
+              <MinusCalenderSvg />
+              <span>Plansız Kesinti Oluştur</span>
+            </div>
           </button>
         </div>
       )}

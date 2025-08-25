@@ -154,7 +154,7 @@ export const ListSideBar = () => {
             <DateInput
               dateFormat="YYYY/MM/DD HH:mm"
               onChange={(value) => {
-                const newStart = value?.format("YYYY-MM-DD") || "";
+                const newStart = value?.format("YYYY-MM-DD HH:mm") || "";
                 setStartDate(newStart);
               }}
               label="Başlangıç Tarihi Seçiniz"
@@ -163,7 +163,7 @@ export const ListSideBar = () => {
             <DateInput
               dateFormat="YYYY/MM/DD HH:mm"
               onChange={(value) => {
-                const newEnd = value?.format("YYYY-MM-DD") || "";
+                const newEnd = value?.format("YYYY-MM-DD HH:mm") || "";
                 setEndDate(newEnd);
               }}
               label="Bitiş Tarihi Seçiniz"

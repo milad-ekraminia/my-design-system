@@ -211,17 +211,19 @@ export const ListSideBar = () => {
           <div>sonuç bulunamadı</div>
         )}
       </div>
-      <div className="list-sidebar__footer">
-        <Pagination
-          currentPage={page ?? 1}
-          totalPages={data?.totalPages ?? 1}
-          onPageChange={handlePageChange}
-          hasCount={true}
-          isFullWidth={false}
-          setPageSize={handlePageSize}
-          pageSize={pageSize}
-        />
-      </div>
+      {isSuccess && data?.data?.items?.length > 0 && (
+        <div className="list-sidebar__footer">
+          <Pagination
+            currentPage={page ?? 1}
+            totalPages={data?.totalPages ?? 1}
+            onPageChange={handlePageChange}
+            hasCount={true}
+            isFullWidth={false}
+            setPageSize={handlePageSize}
+            pageSize={pageSize}
+          />
+        </div>
+      )}
     </div>
   );
 };

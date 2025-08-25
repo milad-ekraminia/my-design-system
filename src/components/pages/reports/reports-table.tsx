@@ -47,14 +47,12 @@ export const ReportsTable = () => {
           {reportsValue == 4 ? (
             <>
               <DateInput
-                dateFormat="YYYY/MM/DD"
-                hasTime={false}
+                dateFormat="YYYY/MM/DD HH:mm"
                 onChange={() => {}}
                 placeHolder="Başlangıç Tarihi Seçiniz"
               />
               <DateInput
                 dateFormat="YYYY/MM/DD "
-                hasTime={false}
                 onChange={() => {}}
                 placeHolder="Bitiş Tarihi Seçiniz"
               />

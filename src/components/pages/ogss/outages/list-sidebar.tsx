@@ -44,7 +44,6 @@ export const ListSideBar = () => {
   const [endDate, setEndDate] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  console.log("🚀 ~ ListSideBar ~ pageSize:", pageSize);
   const [hasSearched, setHasSearched] = useState(false);
 
   const handleSelectChange = (value: string) => {
@@ -153,8 +152,7 @@ export const ListSideBar = () => {
         {chosenValue == 4 ? (
           <>
             <DateInput
-              dateFormat="YYYY/MM/DD"
-              hasTime={false}
+              dateFormat="YYYY/MM/DD HH:mm"
               onChange={(value) => {
                 const newStart = value?.format("YYYY-MM-DD") || "";
                 setStartDate(newStart);
@@ -163,8 +161,7 @@ export const ListSideBar = () => {
               value={startDate}
             />
             <DateInput
-              dateFormat="YYYY/MM/DD"
-              hasTime={false}
+              dateFormat="YYYY/MM/DD HH:mm"
               onChange={(value) => {
                 const newEnd = value?.format("YYYY-MM-DD") || "";
                 setEndDate(newEnd);

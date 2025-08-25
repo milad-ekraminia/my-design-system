@@ -15,6 +15,7 @@ interface MainLayoutProps {
   hasNotification?: boolean;
   hasRefresh?: boolean;
   className?: string;
+  pageKey?: string;
 }
 
 const MainLayout = ({
@@ -23,6 +24,7 @@ const MainLayout = ({
   hasNotification,
   hasRefresh = false,
   className,
+  pageKey = "",
 }: MainLayoutProps) => {
   const dispatch = useDispatch();
   const {
@@ -42,6 +44,7 @@ const MainLayout = ({
               title={title}
               hasNotification={hasNotification}
               hasRefresh={hasRefresh}
+              pageKey={pageKey}
             />
             {children}
           </main>
@@ -70,7 +73,6 @@ const MainLayout = ({
           }}
         />
       ) : null}
-    
     </ToastProvider>
   );
 };

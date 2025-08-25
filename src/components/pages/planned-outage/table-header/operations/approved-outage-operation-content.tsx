@@ -6,6 +6,7 @@ import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { NetworkSvg } from "@/assets/icons/network-svg";
 import { OutageEnergySvg } from "@/assets/icons/outage-energy-svg";
 import { getClassNames } from "@/helpers/get-class-names";
+import { tooltipHandler } from "@/helpers/outage-tooltip-handler";
 
 interface OperationsProps {
   selectedRows: number[];
@@ -20,7 +21,9 @@ const ApprovedOutageOperationContent = ({
   const chosenData = outageData?.find(
     (item: any) => selectedRows[0] == item.outageId
   );
+  const selectLength = selectedRows?.length;
 
+ 
   return (
     <div className="menu-container menu-container-approved ">
       <button
@@ -34,7 +37,7 @@ const ApprovedOutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip-bottom">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>{tooltipHandler("one", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -47,30 +50,24 @@ const ApprovedOutageOperationContent = ({
       <button
         className={getClassNames("menu-item", [
           [
-            selectedRows?.length != 1 || chosenData?.statusCode !== 3,
+            selectedRows?.length != 1 || chosenData?.outageStatus != 3,
             "bottom-disabled",
           ],
           [
-            selectedRows?.length != 1 || chosenData?.statusCode !== 3,
+            selectedRows?.length != 1 || chosenData?.outageStatus != 3,
             "disabled",
           ],
         ])}
-        disabled={selectedRows?.length != 1 || chosenData?.statusCode !== 3}
+        disabled={selectedRows?.length != 1 || chosenData?.outageStatus !== 3}
         onClick={() => {
           optionsHandler("energy");
         }}
       >
         <div className="menu-item__tooltip-bottom">
-          {selectedRows?.length != 1 ? (
-            <span>
-              İlgili aksiyon sadece tek bir kesinti için yapılabilir.{" "}
-            </span>
-          ) : null}
-          {selectedRows?.length == 1 && chosenData?.statusCode !== 3 ? (
-            <span>
-              İlgili aksiyon sadece planlı kesinti devam ederken yapılabilir.
-            </span>
-          ) : null}
+          <span>
+            {tooltipHandler("one", selectLength) ??
+              "İlgili aksiyon sadece planlı kesinti devam ederken yapılabilir."}
+          </span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -89,7 +86,7 @@ const ApprovedOutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>{tooltipHandler("one", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -105,7 +102,7 @@ const ApprovedOutageOperationContent = ({
         disabled={selectedRows?.length == 0}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>{tooltipHandler("one", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -124,7 +121,7 @@ const ApprovedOutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>{tooltipHandler("oneOrTwo", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -143,7 +140,7 @@ const ApprovedOutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>{tooltipHandler("one", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -162,7 +159,7 @@ const ApprovedOutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>{tooltipHandler("oneOrTwo", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">

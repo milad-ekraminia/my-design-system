@@ -136,6 +136,7 @@ export const ListMessages = ({
             setShowDelete={setShowDelete}
             setShowEdit={setShowEdit}
             setShowAddNewMsg={setShowAddNewMsg}
+            chosenSms={chosenSms}
           />
         </div>
       </div>

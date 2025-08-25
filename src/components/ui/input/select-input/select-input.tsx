@@ -36,7 +36,6 @@ const SelectInput = ({
   error,
   isLoading = false,
 }: DropDownProps) => {
-  console.log("🚀 ~ SelectInput ~ options:", options)
   const selectRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [selectedOption, setSelectedOption] = useState<

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ShownMessagesSection } from "../messages/shown-messages-section";
 import { ListMessages } from "./list-massages";
+import { convertIdsToPlaceholders } from "@/helpers/sms-id-to-place-holder";
 interface SmsSectionProps {
   handlebackClick: (section: string) => void;
   type: "unPlanned" | "planned";
@@ -14,7 +15,7 @@ export const SmsSection = ({ handlebackClick, type }: SmsSectionProps) => {
   return (
     <div className="sms-section">
       <ShownMessagesSection
-        chosenSms={chosenSms?.content}
+        chosenSms={convertIdsToPlaceholders(chosenSms?.content)}
         handlebackClick={handlebackClick}
       />
       <ListMessages

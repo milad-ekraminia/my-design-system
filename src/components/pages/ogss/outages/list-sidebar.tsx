@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button/button";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import Tabs from "@/components/ui/tabs/tabs";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ListItem } from "./list-item";
 import Pagination from "@/components/ui/Table/pagination/Pagination";
 import { useOutageByFilter } from "@/hooks/ogss/outage/use-outage-by-filter";
@@ -44,12 +44,12 @@ export const ListSideBar = () => {
   const [endDate, setEndDate] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
+  console.log("🚀 ~ ListSideBar ~ pageSize:", pageSize);
   const [hasSearched, setHasSearched] = useState(false);
 
   const handleSelectChange = (value: string) => {
     const numericValue = Number(value);
     setChosenValue(numericValue);
-
     // Reset form state on change
     setInputValue("");
     setStartDate("");
@@ -62,15 +62,16 @@ export const ListSideBar = () => {
   const applyFilter = useOutageByFilter();
   const { data, isPending, isSuccess } = applyFilter;
 
-  const handleSearch = () => {
+  const handleSearch = (
+    isNewPage?: boolean,
+    pageNumber?: number,
+    manualPageSize?: number
+  ) => {
     const filters = [];
     let sorting = "";
+
     if (chosenValue === 1) {
-      filters.push({
-        key: "Id",
-        value: inputValue,
-        filterType: "equals",
-      });
+      filters.push({ key: "Id", value: inputValue, filterType: "equals" });
       sorting = "Id DESC";
     } else if (chosenValue === 2) {
       filters.push({
@@ -95,24 +96,44 @@ export const ListSideBar = () => {
       });
       sorting = "Id";
     }
-    setHasSearched(true);
 
-    applyFilter.mutate({
-      appliedFilters: filters,
-      page: page,
-      pageSize: pageSize,
-      isActive: activeTab === "active",
-      sorting,
-    });
+    setHasSearched(true);
+    if (!isNewPage) {
+      setPage(1);
+      setPageSize(10);
+      applyFilter.mutate({
+        appliedFilters: filters,
+        page: 1, // 👈 Always start at first page
+        pageSize: 10,
+        isActive: activeTab === "active",
+        sorting,
+      });
+    } else {
+      applyFilter.mutate({
+        appliedFilters: filters,
+        page: pageNumber ?? 1,
+        pageSize: manualPageSize ?? pageSize,
+        isActive: activeTab === "active",
+        sorting,
+      });
+    }
   };
+
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
-  };
-  useEffect(() => {
     if (hasSearched) {
-      handleSearch();
+      handleSearch(true, newPage);
     }
-  }, [page, pageSize]);
+  };
+  const handlePageSize = (value: number) => {
+    setPageSize(value);
+    setPage(1);
+
+    if (hasSearched) {
+      handleSearch(true, 1, value);
+    }
+  };
+
   return (
     <div className="list-sidebar">
       <div className="tab-container">
@@ -166,7 +187,12 @@ export const ListSideBar = () => {
             value={inputValue}
           />
         )}
-        <Button variant="primary" onClick={handleSearch}>
+        <Button
+          variant="primary"
+          onClick={() => {
+            handleSearch(false, 1, 10);
+          }}
+        >
           Ara
         </Button>
       </div>
@@ -190,12 +216,12 @@ export const ListSideBar = () => {
       </div>
       <div className="list-sidebar__footer">
         <Pagination
-          currentPage={data?.currentPage ?? 1}
+          currentPage={page ?? 1}
           totalPages={data?.totalPages ?? 1}
           onPageChange={handlePageChange}
           hasCount={true}
           isFullWidth={false}
-          setPageSize={setPageSize}
+          setPageSize={handlePageSize}
           pageSize={pageSize}
         />
       </div>

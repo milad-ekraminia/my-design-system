@@ -173,6 +173,7 @@
           background: var(--bg-secondary-alt);
           width: 100%;
           @include text-style(text-secondary-700, text-md, 400, text-mdsm);
+          cursor: pointer;
           .message-text {
             text-align: start;
             width: 100%;

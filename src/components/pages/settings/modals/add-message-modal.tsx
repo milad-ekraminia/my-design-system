@@ -1,4 +1,3 @@
-import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
 import {
@@ -19,6 +18,7 @@ import { usePostNewMessage } from "@/hooks/settings/use-post-new-message";
 import { TextEditorSvg } from "@/assets/icons/text-editor-svg";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
+import { usePostUpdateMessage } from "@/hooks/settings/use-post-update-message";
 
 interface AddMessageModalProps {
   type: "planned" | "unPlanned";
@@ -39,7 +39,6 @@ export const AddMessageModal = ({
   const { showToast } = useToast();
   const [values, setValues] = useState({
     category: "",
-    title: "",
     text: "",
     placeholderIds: [] as number[],
   });
@@ -84,7 +83,6 @@ export const AddMessageModal = ({
 
       setValues({
         category: item?.messageTypeId ?? "",
-        title: type === "unPlanned" ? item?.title ?? "" : "",
         text: convertIdsToPlaceholders(item?.content ?? ""),
         placeholderIds: foundIds,
       });
@@ -99,35 +97,61 @@ export const AddMessageModal = ({
       : scheduledSmsPlaceholders),
   ];
   const postNewMessage = usePostNewMessage();
-
+  const postUpdateMessage = usePostUpdateMessage();
   const handleCancelModal = () => {
     setShowModal(false);
   };
 
   const handleMessage = () => {
-    postNewMessage?.mutate(
-      {
-        message: convertPlaceholdersToIds(values?.text),
-        messageCategory: values?.category,
-      },
-      {
-        onSuccess: (data) => {
-          queryClient.invalidateQueries({ queryKey: ["outages"] });
-          const { responseMessage, responseStatusCode } = data ?? {};
-          if (responseStatusCode === 600) {
-            showToast(responseMessage, "success");
-          } else {
-            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-          }
+    if (item) {
+      postUpdateMessage?.mutate(
+        {
+          message: convertPlaceholdersToIds(values?.text),
+          TEMPLATE_ID: values?.category,
         },
-        onError: (error: any) => {
-          const responseMessage =
-            error?.response?.data?.responseMessage ?? "İşlem Başarısız"; // Fallback message
+        {
+          onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ["messages"] });
+            const { responseMessage, responseStatusCode } = data ?? {};
+            if (responseStatusCode === 600) {
+              showToast(responseMessage, "success");
+            } else {
+              showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+            }
+          },
+          onError: (error: any) => {
+            const responseMessage =
+              error?.response?.data?.responseMessage ?? "İşlem Başarısız"; // Fallback message
 
-          showToast(responseMessage, "error");
+            showToast(responseMessage, "error");
+          },
+        }
+      );
+    } else {
+      postNewMessage?.mutate(
+        {
+          message: convertPlaceholdersToIds(values?.text),
+          messageCategory: values?.category,
         },
-      }
-    );
+        {
+          onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ["messages"] });
+            const { responseMessage, responseStatusCode } = data ?? {};
+            if (responseStatusCode === 600) {
+              showToast(responseMessage, "success");
+            } else {
+              showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+            }
+          },
+          onError: (error: any) => {
+            const responseMessage =
+              error?.response?.data?.responseMessage ?? "İşlem Başarısız"; // Fallback message
+
+            showToast(responseMessage, "error");
+          },
+        }
+      );
+    }
     setShowModal(false);
   };
   return (
@@ -156,19 +180,8 @@ export const AddMessageModal = ({
             ...opt,
             displayName: opt.title,
           }))}
+          disabled={!!values.category}
         />
-
-        {type === "unPlanned" && (
-          <Input
-            label="Başlık"
-            placeholder="Başlık giriniz"
-            value={values.title}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-              selectInputHandler(e.target.value, "title")
-            }
-          />
-        )}
-
         <TextArea
           label="Mesaj Metni"
           placeholder="Metin giriniz"

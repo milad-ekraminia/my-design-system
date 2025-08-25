@@ -9,7 +9,7 @@ export const idToPlaceholder: Record<number, string> = Object.fromEntries(
 export const convertIdsToPlaceholders = (text: string): string => {
   let newText = text;
   for (const [id, label] of Object.entries(idToPlaceholder)) {
-    newText = newText.replace(new RegExp(`\\{${id}\\}`, "g"), label);
+    newText = newText?.replace(new RegExp(`\\{${id}\\}`, "g"), label);
   }
   return newText;
 };

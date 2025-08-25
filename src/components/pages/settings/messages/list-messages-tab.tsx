@@ -11,6 +11,7 @@ interface MessagesTabSectionProps {
   setShowDelete: any;
   setShowEdit: any;
   setShowAddNewMsg: any;
+  chosenSms: any;
 }
 export const ListMessagesTab = ({
   handleChosenSms,
@@ -19,7 +20,9 @@ export const ListMessagesTab = ({
   setShowDelete,
   setShowEdit,
   setShowAddNewMsg,
+  chosenSms,
 }: MessagesTabSectionProps) => {
+  console.log("🚀 ~ ListMessagesTab ~ chosenSms:", chosenSms)
   return (
     <>
       <h3 className="title">Hazır Şablonlar</h3>
@@ -27,7 +30,7 @@ export const ListMessagesTab = ({
         ? listTab?.responseList?.map((item: any) => (
             <span
               className={getClassNames("message-item", [
-                [item?.isActive, "active"],
+                [chosenSms?.id === item?.id, "active"],
               ])}
               key={item.id}
               onClick={() => {

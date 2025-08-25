@@ -15,7 +15,7 @@ const DateInput = ({
   hasAllOption = true,
   hasMax = false,
   disableDayPicker = false,
-  hasTime = false,
+  hasTime = true,
   placeHolder = "Tarih seçiniz",
   onlyMonthPicker,
   onlyYearPicker,

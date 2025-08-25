@@ -132,8 +132,7 @@ export const ListSideBar = () => {
         {chosenValue == 4 ? (
           <>
             <DateInput
-              dateFormat="YYYY/MM/DD"
-              hasTime={false}
+              dateFormat="YYYY/MM/DD HH:mm"
               onChange={(value) => {
                 const newStart = value?.format("YYYY-MM-DD") || "";
                 setStartDate(newStart);
@@ -142,8 +141,7 @@ export const ListSideBar = () => {
               value={startDate}
             />
             <DateInput
-              dateFormat="YYYY/MM/DD"
-              hasTime={false}
+              dateFormat="YYYY/MM/DD HH:mm"
               onChange={(value) => {
                 const newEnd = value?.format("YYYY-MM-DD") || "";
                 setEndDate(newEnd);

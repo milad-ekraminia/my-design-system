@@ -167,11 +167,11 @@ export const DrawerForms = ({
   const onSubmit = (values: any) => {
     if (fields?.length == 1) {
       const dataParams: any = {
-        cbsId: values[0].cbsId,
-        reasonType: values[0].reason,
-        description: values[0].description,
-        startDateTime: values[0]?.startDateTime,
-        endDateTime: values[0]?.endDateTime,
+        cbsId: values?.stages[0].cbsId,
+        reasonType: values?.stages[0].reason,
+        description: values?.stages[0].description,
+        startDateTime: values?.stages[0]?.startDateTime,
+        endDateTime: values?.stages[0]?.endDateTime,
       };
       createPlannedOutage.mutate(
         { dataParams },
@@ -291,8 +291,8 @@ export const DrawerForms = ({
                               }}
                             >
                               <CloseSvg
-                              width="16"
-                              height="16"
+                                width="16"
+                                height="16"
                                 stroke={
                                   activeStageIndex ? "#53B1FD" : "#98A2B3"
                                 }

@@ -154,7 +154,7 @@ export const ListSideBar = () => {
             <DateInput
               dateFormat="YYYY/MM/DD HH:mm"
               onChange={(value) => {
-                const newStart = value?.format("YYYY-MM-DD") || "";
+                const newStart = value?.format("YYYY-MM-DD HH:mm") || "";
                 setStartDate(newStart);
               }}
               label="Başlangıç Tarihi Seçiniz"
@@ -163,7 +163,7 @@ export const ListSideBar = () => {
             <DateInput
               dateFormat="YYYY/MM/DD HH:mm"
               onChange={(value) => {
-                const newEnd = value?.format("YYYY-MM-DD") || "";
+                const newEnd = value?.format("YYYY-MM-DD HH:mm") || "";
                 setEndDate(newEnd);
               }}
               label="Bitiş Tarihi Seçiniz"
@@ -211,17 +211,19 @@ export const ListSideBar = () => {
           <div>sonuç bulunamadı</div>
         )}
       </div>
-      <div className="list-sidebar__footer">
-        <Pagination
-          currentPage={page ?? 1}
-          totalPages={data?.totalPages ?? 1}
-          onPageChange={handlePageChange}
-          hasCount={true}
-          isFullWidth={false}
-          setPageSize={handlePageSize}
-          pageSize={pageSize}
-        />
-      </div>
+      {isSuccess && data?.data?.items?.length > 0 && (
+        <div className="list-sidebar__footer">
+          <Pagination
+            currentPage={page ?? 1}
+            totalPages={data?.totalPages ?? 1}
+            onPageChange={handlePageChange}
+            hasCount={true}
+            isFullWidth={false}
+            setPageSize={handlePageSize}
+            pageSize={pageSize}
+          />
+        </div>
+      )}
     </div>
   );
 };

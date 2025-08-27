@@ -56,7 +56,7 @@ export const Notification = () => {
       case "error":
         return <NotifFailSvg width="40" height="40" />;
       default:
-        return null;
+        return <NotifSuccessSvg width="40" height="40" />;
     }
   };
   return (

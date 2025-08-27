@@ -4,21 +4,41 @@ import { CloseSvg } from "@/assets/icons/close-svg";
 import { NotifFailSvg } from "@/assets/icons/notif-fail-svg";
 import { NotifSuccessSvg } from "@/assets/icons/notif-success-svg";
 import { NotifWarningSvg } from "@/assets/icons/notif-warning-svg";
-import { useState } from "react";
-const notifications = [
-  {
-    type: "success",
-    message: "156 numaralı kesinti sahadan enerjilendirildi.",
-  },
-  { type: "error", message: "145 ve 146 numaralı kesintiler birleştirildi." },
+import { useEffect, useState } from "react";
+import * as signalR from "@microsoft/signalr";
 
-  {
-    type: "warning",
-    message: "567 numaralı  bölümü kademeli enerjilendirildi.",
-  },
-];
 export const Notification = () => {
   const [showNotifs, setShowNotifs] = useState(false);
+  const [notifications, setNotifications] = useState<
+    { type: string; message: string; details?: string }[]
+  >([]);
+  console.log("🚀 ~ Notification ~ notifications:", notifications)
+  useEffect(() => {
+    const connection = new signalR.HubConnectionBuilder()
+      .withUrl(
+        "http://test.web.gateway.soms.dd-somsappqa/api/controlcenter/RealtimeNotification"
+      )
+      .withAutomaticReconnect()
+      .configureLogging(signalR.LogLevel.Information)
+      .build();
+
+    connection.on("ReceiveOutage", (data: any) => {
+      setNotifications((prev) => [
+        ...prev,
+        {
+          type: data.type ?? "info",
+          message: data.summary,
+          details: data.details,
+        },
+      ]);
+    });
+
+    connection.start().catch((err) => console.error("SignalR error:", err));
+
+    return () => {
+      connection.stop();
+    };
+  }, []);
   const handleClick = () => {
     setShowNotifs(!showNotifs);
   };
@@ -52,10 +72,11 @@ export const Notification = () => {
                   <p>{item.message}</p>
                 </div>
 
-                <div className="notification-container__card-content secondary">
-                  secondary message detail Lorem ipsum dolor sit, amet
-                  consectetur adipisicing elit...
-                </div>
+                {item.details && (
+                  <div className="notification-container__card-content secondary">
+                    {item.details}
+                  </div>
+                )}
                 <button className="notification-card-delete">
                   <CloseSvg />
                 </button>

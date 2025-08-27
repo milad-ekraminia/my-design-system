@@ -20,7 +20,6 @@ export const EditDataDetail = ({
   data: any;
   addressData: any;
 }) => {
-  console.log("🚀 ~ EditDataDetail ~ data:", data)
   const {
     control,
     errors,

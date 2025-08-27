@@ -19,7 +19,6 @@ export const useEditDetailFormLogic = ({
   addressData?: any;
   onClose: () => void;
 }) => {
-  console.log("🚀 ~ useEditDetailFormLogic ~ data:", data);
   const { showToast } = useToast();
   const [activeTab, setActiveTab] = useState("address");
   const [autoFill, setAutoFill] = useState(true);

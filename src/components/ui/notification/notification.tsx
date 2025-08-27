@@ -9,36 +9,41 @@ import * as signalR from "@microsoft/signalr";
 
 export const Notification = () => {
   const [showNotifs, setShowNotifs] = useState(false);
-  const [notifications, setNotifications] = useState<
-    { type: string; message: string; details?: string }[]
-  >([]);
-  console.log("🚀 ~ Notification ~ notifications:", notifications)
-  useEffect(() => {
-    const connection = new signalR.HubConnectionBuilder()
-      .withUrl(
-        "http://test.web.gateway.soms.dd-somsappqa/api/controlcenter/RealtimeNotification"
-      )
-      .withAutomaticReconnect()
-      .configureLogging(signalR.LogLevel.Information)
-      .build();
+ const [connection, setConnection] = useState<signalR.HubConnection | null>(
+   null
+ );
+const [message, setMessage] = useState<
+  { id: string; summary: string; details: string; type: string }[]
+>([]);
 
-    connection.on("ReceiveOutage", (data: any) => {
-      setNotifications((prev) => [
-        ...prev,
-        {
-          type: data.type ?? "info",
-          message: data.summary,
-          details: data.details,
-        },
-      ]);
-    });
+ useEffect(() => {
+   const connect = new signalR.HubConnectionBuilder()
+     .withUrl(
+       "http://test.web.gateway.soms.dd-somsappqa/api/controlcenter/RealtimeNotification"
+     )
+     .withAutomaticReconnect()
+     .configureLogging(signalR.LogLevel.Information)
+     .build();
 
-    connection.start().catch((err) => console.error("SignalR error:", err));
+connect.on("ReceiveOutage", (data: any) => {
+  setMessage((prev) => [
+    { id: data.id || Date.now().toString(), ...data },
+    ...prev,
+  ]);
+});
 
-    return () => {
-      connection.stop();
-    };
-  }, []);
+   connect
+     .start()
+     .then(() => {
+       console.log("SignalR bağlantısı kuruldu");
+       setConnection(connect);
+     })
+     .catch((err) => console.error("Bağlantı hatası:", err));
+
+   return () => {
+     connect.stop();
+   };
+ }, []);
   const handleClick = () => {
     setShowNotifs(!showNotifs);
   };
@@ -65,19 +70,20 @@ export const Notification = () => {
         </button>
         <div className="notification-container__list">
           {showNotifs &&
-            notifications.map((item, index) => (
-              <div className="notification-container__card" key={index}>
+            message.map((msg) => (
+              <div className="notification-container__card" key={msg.id}>
                 <div className="notification-container__card-content primary">
-                  {getIcon(item.type)}
-                  <p>{item.message}</p>
+                  {getIcon(msg.type)}
+                  <p>{msg.summary}</p>
                 </div>
-
-                {item.details && (
+                {msg.details && (
                   <div className="notification-container__card-content secondary">
-                    {item.details}
+                    {msg.details}
                   </div>
                 )}
-                <button className="notification-card-delete">
+                <button
+                  className="notification-card-delete"
+                >
                   <CloseSvg />
                 </button>
               </div>

@@ -17,11 +17,11 @@ export const useTableColumns = ({
   const dispatch = useDispatch();
 
   const defaultSelected = useMemo(
-    () => allColumns.map((col) => col.accessorKey),
+    () => allColumns?.map((col) => col?.accessorKey),
     [allColumns]
   );
   const defaultOrder = useMemo(
-    () => allColumns.map((col) => col.accessorKey),
+    () => allColumns?.map((col) => col?.accessorKey),
     [allColumns]
   );
 
@@ -75,15 +75,15 @@ export const useTableColumns = ({
   );
   const effectiveColumns = useMemo(() => {
     return columnOrder
-      .filter(
+      ?.filter(
         (accessorKey) =>
           Array.isArray(selectedColumnKeys) &&
-          selectedColumnKeys.includes(accessorKey)
+          selectedColumnKeys?.includes(accessorKey)
       )
-      .map((accessorKey) =>
-        allColumns.find((col) => col.accessorKey === accessorKey)
+      ?.map((accessorKey) =>
+        allColumns?.find((col) => col?.accessorKey === accessorKey)
       )
-      .filter(Boolean) as Column[];
+      ?.filter(Boolean) as Column[];
   }, [columnOrder, selectedColumnKeys, allColumns]);
   return {
     selectedColumnKeys,

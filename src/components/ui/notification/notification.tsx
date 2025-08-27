@@ -9,43 +9,43 @@ import * as signalR from "@microsoft/signalr";
 
 export const Notification = () => {
   const [showNotifs, setShowNotifs] = useState(false);
- const [connection, setConnection] = useState<signalR.HubConnection | null>(
-   null
- );
-const [message, setMessage] = useState<
-  { id: string; summary: string; details: string; type: string }[]
->([]);
+  const [connection, setConnection] = useState<signalR.HubConnection | null>(
+    null
+  );
+  const [message, setMessage] = useState<
+    { id: string; summary: string; details: string; type: string }[]
+  >([]);
 
- useEffect(() => {
-   const connect = new signalR.HubConnectionBuilder()
-     .withUrl(
-       "http://test.web.gateway.soms.dd-somsappqa/api/controlcenter/RealtimeNotification"
-     )
-     .withAutomaticReconnect()
-     .configureLogging(signalR.LogLevel.Information)
-     .build();
+  useEffect(() => {
+    const connect = new signalR.HubConnectionBuilder()
+      .withUrl(
+        "http://test.web.gateway.soms.dd-somsappqa/api/controlcenter/RealtimeNotification"
+      )
+      .withAutomaticReconnect()
+      .configureLogging(signalR.LogLevel.Information)
+      .build();
 
-connect.on("ReceiveOutage", (data: any) => {
-  setMessage((prev) => [
-    { id: data.id || Date.now().toString(), ...data },
-    ...prev,
-  ]);
-});
+    connect.on("ReceiveOutage", (data: any) => {
+      setMessage((prev) => [
+        { id: data.id || Date.now().toString(), ...data },
+        ...prev,
+      ]);
+    });
 
-   connect
-     .start()
-     .then(() => {
-       console.log("SignalR bağlantısı kuruldu");
-       setConnection(connect);
-     })
-     .catch((err) => console.error("Bağlantı hatası:", err));
+    connect
+      .start()
+      .then(() => {
+        console.log("SignalR bağlantısı kuruldu");
+        setConnection(connect);
+      })
+      .catch((err) => console.error("Bağlantı hatası:", err));
 
-   return () => {
-     connect.stop();
-   };
- }, []);
+    return () => {
+      connect.stop();
+    };
+  }, []);
   const handleClick = () => {
-    setShowNotifs(!showNotifs);
+    if (message?.length) setShowNotifs(!showNotifs);
   };
   const getIcon = (type: string) => {
     switch (type) {
@@ -70,6 +70,7 @@ connect.on("ReceiveOutage", (data: any) => {
         </button>
         <div className="notification-container__list">
           {showNotifs &&
+            message?.length > 0 &&
             message.map((msg) => (
               <div className="notification-container__card" key={msg.id}>
                 <div className="notification-container__card-content primary">
@@ -81,9 +82,7 @@ connect.on("ReceiveOutage", (data: any) => {
                     {msg.details}
                   </div>
                 )}
-                <button
-                  className="notification-card-delete"
-                >
+                <button className="notification-card-delete">
                   <CloseSvg />
                 </button>
               </div>
@@ -94,6 +93,7 @@ connect.on("ReceiveOutage", (data: any) => {
         <button
           onClick={() => setShowNotifs(false)}
           className="select-input-outside-click"
+          style={{ cursor: "default" }}
         ></button>
       )}
     </>

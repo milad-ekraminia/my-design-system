@@ -97,6 +97,7 @@ const MemoPagination = ({
       id: 4,
     },
   ];
+
   return (
     <div
       className={getClassNames("pagination-container", [
@@ -113,7 +114,7 @@ const MemoPagination = ({
         {!isFullWidth && (
           <Button
             variant="secondary"
-            disabled={currentPage === 0}
+            disabled={currentPage ==1}
             onClick={() => handlePageChange(currentPage - 1)}
           >
             <ArrowLeftSvg />
@@ -181,7 +182,7 @@ const MemoPagination = ({
         {!isFullWidth && (
           <Button
             variant="secondary"
-            disabled={currentPage === totalPages - 1}
+            disabled={currentPage === totalPages}
             onClick={() => handlePageChange(currentPage + 1)}
           >
             <ArrowRightSvg />

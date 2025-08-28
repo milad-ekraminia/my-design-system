@@ -12,6 +12,8 @@ export const HistoricalNetworkTreeWrapper = ({
   handleMonitoringChange,
   checkedSystems,
   onClearSearch,
+  rotate,
+  goUp,
 }: {
   data: any;
   isLoading: boolean;
@@ -22,6 +24,8 @@ export const HistoricalNetworkTreeWrapper = ({
   handleMonitoringChange: (value: string, checked: boolean) => void;
   checkedSystems: any;
   onClearSearch: any;
+  rotate?: boolean;
+  goUp?: boolean;
 }) => {
   return (
     <div className="historical-network__tree__wrapper">
@@ -40,6 +44,8 @@ export const HistoricalNetworkTreeWrapper = ({
               treeData={data}
               isLoading={isLoading}
               showUnWatched={showUnWatched}
+              rotate={rotate}
+              goUp={goUp}
             />
           </div>
         ) : isLoading ? (

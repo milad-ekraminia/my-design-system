@@ -23,6 +23,19 @@ const Sidebar = () => {
   useEffect(() => {
     localStorage.setItem("sidebarExpanded", JSON.stringify(isExpanded));
   }, [isExpanded]);
+  // const toggleTheme = () => {
+  //   const root = document.documentElement;
+  //   const isDark = root.classList.toggle("dark-theme");
+  //   localStorage.setItem("theme", isDark ? "dark" : "light");
+  // };
+
+  // useEffect(() => {
+  //   const savedTheme = localStorage.getItem("theme");
+  //   if (savedTheme === "dark") {
+  //     document.documentElement.classList.add("dark-theme");
+  //   }
+  // }, []);
+
   return (
     <>
       <nav className={getClassNames("sidebar", [[isExpanded, "expanded"]])}>
@@ -174,6 +187,7 @@ const Sidebar = () => {
           <button className="profile-info__expand" onClick={toggleSidebar}>
             <ExpandSvg />
           </button>
+ 
           <SibdeBarDropdown isExpanded={isExpanded} />
         </div>
       </nav>

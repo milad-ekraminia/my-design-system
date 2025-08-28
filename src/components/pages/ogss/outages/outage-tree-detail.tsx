@@ -1,6 +1,7 @@
 import Drawer from "@/components/ui/drawer/drawer";
 import { useOutageDetailWithOutage } from "@/hooks/outage/use-get-detail-drawer";
 import OutageTreeDetailsDrawer from "./outage-tree-drawer-detail";
+import { useSelector } from "react-redux";
 interface OperationsSectionProps {
   selectedRows: number[];
   isDrawerOpen: boolean;
@@ -16,10 +17,26 @@ export const OutageTreeDetails = ({
   closeDrawer,
   clickedNode,
   treeData,
-  isLoading,parentItemData
+  isLoading,
+  parentItemData,
 }: OperationsSectionProps) => {
-  const { data, isLoading:detailLoading, isPending } = useOutageDetailWithOutage({
-    outageId: selectedRows[0],
+  const tabs = useSelector((state: any) => state.outageTabs);
+  const tabList: any = Object.entries(tabs).map(([tabId, data]) => ({
+    tabId,
+    ...(typeof data === "object" && data !== null ? data : {}),
+  }));
+  console.log("🚀 ~ OutageTreeDetails ~ tabs:", tabs, tabList);
+  const activeOutageId = tabList?.find(
+    (tab: any) => tab.isActive === true
+  )?.outageId;
+  const {
+    data,
+    isLoading: detailLoading,
+    isPending,
+  } = useOutageDetailWithOutage({
+    outageId: clickedNode ? activeOutageId : selectedRows[0],
+    clickedNode,
+    ompId: clickedNode ? selectedRows[0] : undefined,
   });
   return (
     <Drawer
@@ -41,6 +58,7 @@ export const OutageTreeDetails = ({
         clickedNode={clickedNode}
         treeData={treeData}
         parentItemData={parentItemData}
+        activeOutageId={activeOutageId}
       />
     </Drawer>
   );

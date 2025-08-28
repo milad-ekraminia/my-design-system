@@ -28,6 +28,7 @@ interface DetailsDrawerProps {
   clickedNode?: boolean;
   treeData: any;
   parentItemData: any;
+  activeOutageId: any;
 }
 const OutageTreeDetailsDrawer = ({
   onClose,
@@ -37,6 +38,7 @@ const OutageTreeDetailsDrawer = ({
   clickedNode,
   treeData,
   parentItemData,
+  activeOutageId,
 }: DetailsDrawerProps) => {
   const [activeTab, setActiveTab] = useState("data");
 
@@ -109,7 +111,7 @@ const OutageTreeDetailsDrawer = ({
       ) : null}
       {activeTab == "interruptions" ? (
         <DetailInterruptions
-          chosenRows={chosenRows[0]}
+          chosenRows={activeOutageId}
           handleRowClick={handleRowClick}
           NodeElementHandler={NodeElementHandler}
         />
@@ -123,7 +125,7 @@ const OutageTreeDetailsDrawer = ({
       ) : null}
       {activeTab == "devices" ? (
         <DetailTreeDevices
-          chosenRows={chosenRows[0]}
+          chosenRows={activeOutageId}
           NodeElementHandler={NodeElementHandler}
         />
       ) : null}

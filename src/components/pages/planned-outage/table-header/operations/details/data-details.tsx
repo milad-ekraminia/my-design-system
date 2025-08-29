@@ -12,7 +12,6 @@ import { EditDataDetail } from "./edit-data-detail";
 import { getClassNames } from "@/helpers/get-class-names";
 
 const DataDetails = ({ data, isDetailLoading }: any) => {
-  console.log("🚀 ~ DataDetails ~ data:", data);
   const [showModal, setShowModal] = useState(false);
 
   const { t } = useTranslation();

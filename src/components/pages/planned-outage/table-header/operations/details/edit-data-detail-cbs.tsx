@@ -9,6 +9,7 @@ export const EditDataDetailCbs = ({
   neighbourhoods,
   fullAddressData,
   ompData,
+  cbsAddressLoading,
 }: {
   control: any;
   cities: any;
@@ -16,6 +17,7 @@ export const EditDataDetailCbs = ({
   neighbourhoods: any;
   fullAddressData: any;
   ompData: any;
+  cbsAddressLoading: any;
 }) => {
   return (
     <div className="edit-detail-form">
@@ -49,6 +51,7 @@ export const EditDataDetailCbs = ({
             selected={field.value}
             setValue={field.onChange}
             disabled
+            isLoading={cbsAddressLoading}
           />
         )}
       />
@@ -71,6 +74,7 @@ export const EditDataDetailCbs = ({
             selected={field.value}
             setValue={field.onChange}
             disabled
+            isLoading={cbsAddressLoading}
           />
         )}
       />
@@ -93,6 +97,7 @@ export const EditDataDetailCbs = ({
             selected={field.value}
             setValue={field.onChange}
             disabled
+            isLoading={cbsAddressLoading}
           />
         )}
       />
@@ -114,6 +119,7 @@ export const EditDataDetailCbs = ({
             selected={field.value}
             setValue={field.onChange}
             disabled
+            isLoading={cbsAddressLoading}
           />
         )}
       />
@@ -135,6 +141,7 @@ export const EditDataDetailCbs = ({
             selected={field.value}
             setValue={(val: any) => field.onChange(val)}
             disabled
+            isLoading={cbsAddressLoading}
           />
         )}
       />

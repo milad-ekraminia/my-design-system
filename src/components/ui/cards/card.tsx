@@ -28,6 +28,8 @@ const Card = ({
     "Geçen Ay Aynı Zamanda",
     "Geçen Yıl Aynı Zamanda",
   ];
+  const isNeutral = chartStatus === 0 && percent === 0;
+  const isUp = chartStatus !== 0 && percent !== 0 && chartStatus;
   return (
     <div className="information-cards">
       <div className="information-cards__header">
@@ -42,14 +44,13 @@ const Card = ({
           </div>
           <div className="info">
             <span
-              className={getClassNames("percentage", [[!chartStatus, "desc"]])}
+              className={getClassNames("percentage", [
+                [isNeutral, "neutral"],
+                [!isNeutral && !isUp, "desc"],
+                [!isNeutral && isUp, "asc"],
+              ])}
             >
-              {chartStatus == 0 && percent == 0 ? '-' :
-              (chartStatus != 0 && percent != 0) && chartStatus ? (
-                <ArrowUpSvg />
-              ) : (
-                <ArrowDownSvg />
-              )}
+              {isNeutral ? "-" : isUp ? <ArrowUpSvg /> : <ArrowDownSvg />}
               <span>{percent}%</span>
             </span>
             <span className="description">

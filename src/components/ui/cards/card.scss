@@ -60,8 +60,11 @@
         padding: var(--spacing-lg) var(--spacing-3xl);
         .percentage {
           @include flex-center(center, center);
-          @include text-style(text-success-primary-600, text-sm, 500, text-sm);
+          @include text-style(text-placeholder, text-sm, 500, text-sm);
           gap: var(--spacing-xxs);
+          &-asc{
+            color: var(--text-success-primary-600);
+          }
           &-desc {
             color: var(--text-error-primary-600);
           }

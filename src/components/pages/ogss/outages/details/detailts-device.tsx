@@ -9,9 +9,13 @@ import { useSelector } from "react-redux";
 export const DetailTreeDevices = ({
   chosenRows,
   NodeElementHandler,
+  clickedNode,
+  activeOutageId,
 }: {
   chosenRows: any;
   NodeElementHandler: any;
+  clickedNode?: boolean;
+  activeOutageId: any;
 }) => {
   const { rowData } = useSelector((state: any) => state.drawer);
   const [page, setPage] = useState<number>(0);
@@ -19,8 +23,8 @@ export const DetailTreeDevices = ({
   const { data, isLoading, isPending } = useOutageDetailDevices({
     page,
     pageSize,
-    outageId: chosenRows,
-    OmpId: rowData?.ompId,
+    outageId: clickedNode ? activeOutageId : chosenRows,
+    OmpId: clickedNode ? chosenRows : rowData?.ompId,
   });
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
@@ -30,10 +34,10 @@ export const DetailTreeDevices = ({
     NodeElementHandler,
     highlightedNodes?.markedDevice
   );
-    const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
-      tableName: "ogssDetailTreeDevices",
-      allColumns: devicesTabColumn,
-    });
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "ogssDetailTreeDevices",
+    allColumns: devicesTabColumn,
+  });
   return (
     <Table
       data={data?.data?.items ?? []}

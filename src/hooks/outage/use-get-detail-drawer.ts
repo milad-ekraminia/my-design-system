@@ -109,6 +109,7 @@ export const useOutageDetailDevices = ({
   pageSize?: number;
   OmpId: number;
 }) => {
+  console.log("🚀 ~ useOutageDetailDevices ~ OmpId:", OmpId, outageId);
   return useQuery({
     queryKey: ["GetMonitoringSystemList", outageId, page, pageSize, OmpId],
 

@@ -25,6 +25,7 @@ const NotificationCards = () => {
       previous:
         response?.activeNotificationCount?.data?.previousNotificationCount,
       icon: <ActiveNotificationCardSvg />,
+      hasInfo: true,
     },
     {
       key: "activePlannedOutage",
@@ -48,27 +49,30 @@ const NotificationCards = () => {
 
   return (
     <CardsWrapper variant="notification-outage">
-      {cardConfigs.map(({ key, title, current, previous, icon, loader }) => {
-        if (loader) return <CardWithLoader key={key} />;
-        if (current == null || previous == null) return null;
+      {cardConfigs.map(
+        ({ key, title, current, previous, icon, loader, hasInfo }) => {
+          if (loader) return <CardWithLoader key={key} />;
+          if (current == null || previous == null) return null;
 
-        const { percentageChange, isIncrease } = calculateChange(
-          current,
-          previous
-        );
+          const { percentageChange, isIncrease } = calculateChange(
+            current,
+            previous
+          );
 
-        return (
-          <Card
-            key={key}
-            title={title}
-            count={current}
-            periodicCount={previous}
-            percent={percentageChange}
-            chartStatus={isIncrease}
-            svgIcon={icon}
-          />
-        );
-      })}
+          return (
+            <Card
+              key={key}
+              title={title}
+              count={current}
+              periodicCount={previous}
+              percent={percentageChange}
+              chartStatus={isIncrease}
+              svgIcon={icon}
+              hasInfo={hasInfo ?? false}
+            />
+          );
+        }
+      )}
     </CardsWrapper>
   );
 };

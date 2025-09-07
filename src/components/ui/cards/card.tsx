@@ -12,6 +12,7 @@ interface CardProps {
   periodicCount: number;
   chartStatus: boolean | 0;
   svgIcon?: any;
+  hasInfo?: boolean;
 }
 
 const Card = ({
@@ -21,6 +22,7 @@ const Card = ({
   periodicCount,
   chartStatus,
   svgIcon,
+  hasInfo = false,
 }: CardProps) => {
   const context = useTabContext();
   const cardText = [
@@ -34,7 +36,7 @@ const Card = ({
     <div className="information-cards">
       <div className="information-cards__header">
         <span className="information-cards__header-title">{title}</span>
-        <AlertSvg stroke="#98A2B3" width="20" height="20" />
+        {hasInfo ? <AlertSvg stroke="#98A2B3" width="20" height="20" /> : null}
       </div>
       <div className="information-cards__content">
         <div className="info-container">

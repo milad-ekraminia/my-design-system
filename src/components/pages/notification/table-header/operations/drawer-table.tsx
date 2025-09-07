@@ -45,7 +45,7 @@ export const DrawerTable = ({
   const handleRowClick = (rowData: any) => {
     dispatch(
       openDrawer({
-        title: "TBC524",
+        title: "",
         type: "outage",
         id: rowData?.outageId,
         rowData,

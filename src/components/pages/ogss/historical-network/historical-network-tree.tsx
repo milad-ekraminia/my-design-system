@@ -73,7 +73,6 @@ const HistoricalTreeChart = ({
       setIsParentLoading(false);
     }
   };
-  console.log("🚀 ~ HistoricalTreeChart ~ goUp:", goUp);
   useEffect(() => {
     getParentNode();
   }, [goUp]);

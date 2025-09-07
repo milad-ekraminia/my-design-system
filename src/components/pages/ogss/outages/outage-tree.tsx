@@ -110,7 +110,6 @@ const OutageTreeChart = ({
   };
 
   const showDetailHandler = (data: any) => {
-    console.log("🚀 ~ showDetailHandler ~ data:", data)
     dispatch(
       openDrawer({
         title: "TBC524",

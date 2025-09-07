@@ -25,7 +25,6 @@ export const OutageTreeDetails = ({
     tabId,
     ...(typeof data === "object" && data !== null ? data : {}),
   }));
-  console.log("🚀 ~ OutageTreeDetails ~ tabs:", selectedRows);
   const activeOutageId = tabList?.find(
     (tab: any) => tab.isActive === true
   )?.outageId;

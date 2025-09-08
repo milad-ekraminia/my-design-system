@@ -81,11 +81,7 @@ export const useTableColumns = ({
           selectedColumnKeys?.includes(accessorKey)
       )
       ?.map((accessorKey) =>
-<<<<<<< HEAD
-        allColumns?.find((col) => col.accessorKey === accessorKey)
-=======
         allColumns?.find((col) => col?.accessorKey === accessorKey)
->>>>>>> 1d8fa57f2ca78fed89232df2630868f2626ae03b
       )
       ?.filter(Boolean) as Column[];
   }, [columnOrder, selectedColumnKeys, allColumns]);

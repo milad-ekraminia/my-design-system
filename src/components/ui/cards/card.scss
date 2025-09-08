@@ -1,68 +1,80 @@
 @use "/src/assets/styles/mixins" as *;
 .information-cards {
-  display: flex;
+  @include flex-center(flex-start, flex-start);
   flex-direction: column;
   min-height: fit-content;
   flex: 1 0 0;
-  gap: var(--spacing-lg);
-  padding: var(--spacing-xl) var(--spacing-lg);
-
+  gap: var(--spacing-xxs);
+  padding: 0;
   align-self: stretch;
-
-  @include border-style(var(--border-primary), var(--radius-xl));
-
-  background-color: var(--bg-primary);
+  @include border-style(var(--border-secondary), var(--radius-xl));
   box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+  background: var(--bg-secondary-alt);
 
-  &__title {
-    @include text-style(text-secondary-700, text-md, 500, text-md);
+  &__header {
+    @include flex-center(space-between, center);
+    height: 32px;
+    padding: var(--spacing-lg) var(--spacing-2xl) var(--spacing-md)
+      var(--spacing-2xl);
+    align-self: stretch;
+
+    &-title {
+      @include text-style(text-secondary-700, text-sm, 600, text-sm);
+    }
   }
 
   &__content {
     width: 100%;
     @include flex-center(flex-start, flex-end);
-    gap: var(--spacing-md);
-    margin-top: auto;
-
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    border-radius: var(--radius-xl);
+    border-top: 1px solid var(--border-secondary);
+    background: var(--bg-primary);
+    box-shadow: 0 1px 2px 0 var(--shadow-xs);
+    padding: var(--spacing-none);
+    align-self: stretch;
     .info-container {
       width: 100%;
       @include flex-center(flex-start, flex-start);
       flex-direction: column;
-      gap: var(--spacing-xl);
       .chart-container {
-        display: flex;
-        justify-content: space-between;
         width: 100%;
-        align-items: center;
-      }
-    }
+        @include flex-center(space-between, center);
+        display: flex;
+        padding: var(--spacing-lg) var(--spacing-2xl);
+        gap: var(--spacing-xl);
+        align-self: stretch;
+        border-bottom: 1px solid var(--border-secondary);
+        .count {
+          @include flex-center(center, center);
 
-    .count {
-      @include text-style(text-secondary-700, display-sm, 600, display-sm);
-      align-self: stretch;
-    }
-
-    .info {
-      @include flex-center(flex-start, center);
-      gap: var(--spacing-md);
-      align-self: stretch;
-
-      .percentage {
-        @include flex-center(center, center);
-        @include text-style(text-success-primary-600, text-sm, 500, text-sm);
-
-        gap: var(--spacing-xxs);
-        text-align: center;
-        &-desc {
-          color: var(--text-error-primary-600);
+          @include text-style(text-tertiary-600, display-md, 700, display-md);
+          align-self: stretch;
         }
       }
+      .info {
+        @include flex-center(flex-start, flex-start);
+        gap: var(--spacing-md);
+        align-self: stretch;
+        padding: var(--spacing-lg) var(--spacing-3xl);
+        .percentage {
+          @include flex-center(center, center);
+          @include text-style(text-placeholder, text-sm, 500, text-sm);
+          gap: var(--spacing-xxs);
+          &-asc{
+            color: var(--text-success-primary-600);
+          }
+          &-desc {
+            color: var(--text-error-primary-600);
+          }
+        }
 
-      .description {
-        @include text-style(text-tertiary-600, text-sm, 500, text-sm);
-
-        overflow: hidden;
-        text-overflow: ellipsis;
+        .description {
+          @include text-style(text-tertiary-600, text-sm, 400, text-sm);
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
       }
     }
   }
@@ -120,10 +132,9 @@
       opacity: 1;
     }
   }
-  &-planned-outage{
+  &-planned-outage {
     height: fit-content !important;
-    .information-cards__content{
-
+    .information-cards__content {
     }
   }
 }

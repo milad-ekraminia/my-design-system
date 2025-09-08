@@ -15,7 +15,7 @@
     }
   }
   &__main {
-    height: calc(100dvh - 44px);
+    height: calc(100dvh - 32px);
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     grid-template-rows: 44px auto;
@@ -30,26 +30,24 @@
   }
   &__page {
     &__notification {
-      grid-template-rows: 44px 156px auto;
+      grid-template-rows: 44px 182px auto;
       @include respond-to("lg") {
         grid-template-rows: auto;
       }
     }
     &__outage {
-      grid-template-rows: 44px 156px auto;
+      grid-template-rows: 44px 182px auto;
       @include respond-to("lg") {
         grid-template-rows: auto;
       }
     }
     &__planned-outage {
-      grid-template-rows: 44px 108px auto;
+      grid-template-rows: 44px 140px auto;
       gap: var(--spacing-md) !important;
-
     }
     &__ogss-outage {
-      grid-template-rows: 44px  auto;
+      grid-template-rows: 44px auto;
       gap: var(--spacing-md) !important;
-
     }
   }
 }

@@ -18,7 +18,7 @@ export const InfoModal = ({
 }) => {
   return (
     <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
-      <div className="info-container">
+      <div className="modal-info-container">
         <div className="info-container__header">
           <div className="icon">
             <AlertSvg stroke="#079455" />

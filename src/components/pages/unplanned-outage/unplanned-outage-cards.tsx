@@ -1,3 +1,6 @@
+import { EnergizedCardOutageSvg } from "@/assets/icons/energized-card-outage-svg";
+import { FolderArchiveSvg } from "@/assets/icons/folder-archive-svg";
+import { UnplannedCardSVG } from "@/assets/icons/unplanned-card-svg";
 import Card from "@/components/ui/cards/card";
 import CardWithLoader from "@/components/ui/cards/card-with-loader";
 import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
@@ -20,6 +23,7 @@ const UnplannedOutageCards = () => {
       loader: response?.activeUnplannedOutage?.isLoading,
       current: response?.activeUnplannedOutage?.data?.unplannedOutage,
       previous: response?.activeUnplannedOutage?.data?.previousUnplannedOutage,
+      icon: <UnplannedCardSVG />,
     },
     {
       key: "energizedOutage",
@@ -27,6 +31,7 @@ const UnplannedOutageCards = () => {
       loader: response?.energizedOutage?.isLoading,
       current: response?.energizedOutage?.data?.energizedOutage,
       previous: response?.energizedOutage?.data?.previousEnergizedOutage,
+      icon: <EnergizedCardOutageSvg />,
     },
     {
       key: "archiveOutageCount",
@@ -34,12 +39,13 @@ const UnplannedOutageCards = () => {
       loader: response?.archiveOutageCount?.isLoading,
       current: response?.archiveOutageCount?.data?.archievedOutage,
       previous: response?.archiveOutageCount?.data?.previousArchievedOutage,
+      icon: <FolderArchiveSvg width="76" height="76" />,
     },
   ];
 
   return (
     <CardsWrapper variant="notification-outage">
-      {cardConfigs.map(({ key, title, current, previous, loader }) => {
+      {cardConfigs.map(({ key, title, current, previous, loader, icon }) => {
         if (loader) return <CardWithLoader key={key} />;
         // if (current == null || previous == null) return null;
 
@@ -56,6 +62,7 @@ const UnplannedOutageCards = () => {
             periodicCount={previous ?? 0}
             percent={percentageChange}
             chartStatus={isIncrease}
+            svgIcon={icon}
           />
         );
       })}

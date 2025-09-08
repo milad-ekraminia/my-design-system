@@ -62,13 +62,8 @@
   @include flex-center(flex-start, flex-start);
   flex-direction: column;
   gap: var(--spacing-xl);
-  &__header {
-    width: 100%;
-    @include flex-center(space-between, center);
-
-    &-title {
-      @include text-style(text-secondary-700, text-md, 500, text-md);
-    }
+  &__title {
+    @include text-style(text-secondary-700, text-md, 500, text-md);
   }
 }
 .interuptions-notification {

@@ -2,7 +2,7 @@ import Drawer from "@/components/ui/drawer/drawer";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import Table from "@/components/ui/Table/table";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useDispatch } from "react-redux";
 import InteruptionsNotification from "./interuptions-notification";
 import {
@@ -13,51 +13,47 @@ import { Loader } from "@/components/ui/loader/loader";
 import { useToast } from "@/providers/toast-provider";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTableColumns } from "@/hooks/use-table-columns";
-import { useTableFilters } from "@/hooks/use-table-filters";
-import { useTableLogic } from "@/hooks/use-table-logic";
-import { useOutages } from "@/hooks/outage";
-import { setTableFilters } from "@/store/app/filter-slice";
-import { assignInterupttionColumns } from "@/helpers/data/assign-interruption-columns";
-import { useTranslation } from "react-i18next";
-import { Button } from "@/components/ui/button/button";
-import { ClearSvg } from "@/assets/icons/clear-svg";
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
+  data: any;
+  columns: any;
   selectedRows: any;
   drawerValues?: {
     title: string;
     type: string;
   };
+  isLoading?: boolean;
+  hasPagination?: boolean;
+  pageChangeHanlder?: (page: number) => void;
+  currentPage?: number;
+  totalPagesProp?: number;
+  pageSize?: number;
+  setPageSize: (pageSize: number) => void;
 }
 
 export const DrawerTable = ({
+  data,
+  columns,
   isOpen,
   onClose,
   drawerValues = {
     title: "",
     type: "",
   },
+  isLoading,
+  hasPagination,
+  pageChangeHanlder,
+  currentPage,
+  totalPagesProp,
+  pageSize,
+  setPageSize,
   selectedRows,
 }: DrawerProps) => {
-  const dispatch = useDispatch();
-  const { t } = useTranslation();
-  const handleRowClick = (rowData: any) => {
-    dispatch(
-      openDrawer({
-        title: "",
-        type: "outage",
-        id: rowData?.outageId,
-        rowData,
-      })
-    );
-  };
-
   const queryClient = useQueryClient();
-  const tableName = "notificationDrawerTable";
 
   const { showToast } = useToast();
-  const [chosenValue, setChosenValue] = useState<any>();
+  const [chosenValue, setChosenValue] = useState<number>();
   const [showNotificationModal, setShowNotificationModal] = useState(false);
   const submitHandler = () => {
     setShowNotificationModal(true);
@@ -94,6 +90,7 @@ export const DrawerTable = ({
     );
   };
 
+  const dispatch = useDispatch();
   const idClickHandler = (type: string, item: any) => {
     handleCloseModal();
     // TODO add rowDAta
@@ -107,38 +104,6 @@ export const DrawerTable = ({
     notificationsId: selectedRows,
     outageId: chosenValue,
   });
-  const {
-    filters: appliedFilters,
-    setFilter: onFilterChange,
-    clearFilters: onFilterClear,
-    removeFilterByKey,
-    setRefetchCallback,
-  } = useTableFilters(tableName);
-  const {
-    data,
-    isLoading,
-    isPending,
-    refetch,
-    page,
-    setPage,
-    pageSize,
-    setPageSize,
-    tempFilters,
-    setFilter,
-    removeTempFilterByKey,
-    sort,
-    setSort,
-    tableWholeFilterClear,
-  } = useTableLogic<any>({
-    removeFilterByKey,
-    onFilterClear,
-    appliedFilters,
-    fetchHook: useOutages,
-    getRowId: (item) => item?.outageId,
-  });
-  useEffect(() => {
-    setRefetchCallback(refetch);
-  }, [refetch]);
   const notifText = (
     <span className="interuptions-notification__title">
       <span>Seçtiğiniz</span>
@@ -205,35 +170,10 @@ export const DrawerTable = ({
     </span>
   );
   const isOutageAssignable = !assignModalData?.inconsistentList?.length;
-
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
-    tableName: tableName,
-    allColumns: assignInterupttionColumns(
-      handleRowClick,
-      t,
-      tempFilters,
-      setFilter
-    ),
+    tableName: "notificationDrawerTable",
+    allColumns: columns,
   });
-  const handlePageChange = (newPage: number) => {
-    setPage(newPage);
-    setChosenValue(null);
-    refetch();
-  };
-
-  const handleSortChange = (field: string, direction: "Asc" | "Desc") => {
-    setSort({ field, direction });
-    setPage(0);
-  };
-
-  const handlePerPageChange = (newSize: any) => {
-    setPageSize(newSize);
-  };
-
-  const onFilterSubmit = () => {
-    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-    setPage(0);
-  };
   return (
     <>
       {drawerValues?.type == "ata" ? (
@@ -242,52 +182,29 @@ export const DrawerTable = ({
           onClose={onClose}
           onSubmit={submitHandler}
           title={drawerValues?.title}
-          size="lg"
         >
           <div className="notification-interuptions-drawer-table">
-            <div className="notification-interuptions-drawer-table__header">
-              <span className="notification-interuptions-drawer-table__header-title">
-                Aktif Kesintiler
-              </span>
-              <Button
-                variant="secondary-color"
-                onClick={tableWholeFilterClear}
-                leftIcon={
-                  <ClearSvg
-                    stroke={appliedFilters?.length < 1 ? "#98A2B3" : undefined}
-                  />
-                }
-                disabled={appliedFilters?.length < 1}
-              >
-                {appliedFilters?.length < 1 ? "" : "Tüm Filtreleri Temizle"}
-              </Button>
-            </div>
+            <span className="notification-interuptions-drawer-table__title">
+              Aktif Kesintiler
+            </span>
             <Table
-              data={data?.data?.items || []}
+              data={data}
               columns={effectiveColumns}
-              isLoading={isLoading || isPending}
+              isLoading={isLoading}
               renderLoading={() => <Loader />}
               maxHeight="600px"
               hasRadio
               selectedItem={chosenValue}
               setRadioSelect={setChosenValue}
-              pageChangeHanlder={handlePageChange}
-              setCurrentPage={setPage}
-              currentPage={page}
-              totalPagesProp={data?.totalPages}
+              hasPagination={hasPagination}
+              pageChangeHanlder={pageChangeHanlder}
+              currentPage={currentPage}
+              totalPagesProp={totalPagesProp}
               pageSize={pageSize}
+              setPageSize={(num: any) => setPageSize(num)}
               idKey={drawerValues?.type == "ata" ? "outageId" : undefined}
               columnOrder={columnOrder}
               setColumnOrder={setColumnOrder}
-              appliedFilters={appliedFilters}
-              onFilterChange={onFilterChange}
-              onFilterSubmit={onFilterSubmit}
-              onFilterClear={onFilterClear}
-              removeFilterByKey={removeTempFilterByKey}
-              currentSort={sort}
-              onSortChange={handleSortChange}
-              totalCount={data?.data?.totalCount}
-              setPageSize={handlePerPageChange}
             />
           </div>
         </Drawer>

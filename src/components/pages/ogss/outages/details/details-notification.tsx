@@ -11,17 +11,19 @@ export const DetailTreeNotifications = ({
   handleRowClick,
   chosenRows,
   NodeElementHandler,
+  clickedNode,
+  activeOutageId,
 }: {
   handleRowClick: any;
   chosenRows: any;
   NodeElementHandler: any;
+  clickedNode?: boolean;
+  activeOutageId: any;
 }) => {
   const [page, setPage] = useState<number>(0);
   const { t } = useTranslation();
   const pageSize = 10;
-    const highlightedNodes = useSelector(
-      (state: any) => state.highlightedNodes
-    );
+  const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
 
   const notificationTabColumn = notificationTabColumnConfig(
     handleRowClick,
@@ -32,15 +34,15 @@ export const DetailTreeNotifications = ({
   const { data, isLoading, isPending } = useOutageDetailNotifications({
     page,
     pageSize,
-    outageId: chosenRows,
+    outageId: clickedNode ? activeOutageId : chosenRows,
   });
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };
-   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
-     tableName: "ogssDetailTreeNotificationTable",
-     allColumns: notificationTabColumn,
-   });
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "ogssDetailTreeNotificationTable",
+    allColumns: notificationTabColumn,
+  });
   return (
     <Table
       data={data?.data?.items ?? []}

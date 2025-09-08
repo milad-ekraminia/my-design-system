@@ -13,6 +13,18 @@ export async function fetchOutageDetailWithOutage({
     type: "get",
   });
 }
+export async function fetchOutageDetailWithOmp({
+  outageId,
+  ompId,
+}: {
+  outageId: number;
+  ompId: number;
+}) {
+  return await getData({
+    endPoint: `omp-network-detail?ompId=${ompId}&outageId=${outageId}`,
+    type: "get",
+  });
+}
 export async function fetchOutageDetailCombinedDeductions({
   outageId,
   page,

@@ -50,7 +50,7 @@ export const useTableLogic = <T>({
   // Row selection logic
   const toggleSelectRow = (id: number, isAll = false) => {
     if (isAll && data?.data?.items) {
-      const allIds = data?.data?.items?.map((item) => getRowId(item));
+      const allIds = data.data.items.map((item) => getRowId(item));
       const isAllSelected =
         selectedRows.length === allIds.length &&
         allIds.every((id) => selectedRows.includes(id));

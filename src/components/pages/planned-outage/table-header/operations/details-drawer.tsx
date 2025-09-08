@@ -36,6 +36,7 @@ const DetailsDrawer = ({
     onClose();
     dispatch(openDrawer({ title: "TBC524", type, id, rowData }));
   };
+  const stepsTabColumn = stepsTabColumnConfig(handleRowClick);
   useEffect(() => {
     setActiveTableData(tabContent[activeTab]?.data);
     deselectAllRows();
@@ -66,12 +67,14 @@ const DetailsDrawer = ({
   const tabContent: Record<string, { data: any[]; column: any[] }> = {
     levels: {
       data: [],
-      column: stepsTabColumnConfig(handleRowClick),
+      column: [...stepsTabColumn],
     },
+
+  
   };
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName: "plannedOutageDetailsDrawerLevels",
-    allColumns: stepsTabColumnConfig(handleRowClick),
+    allColumns: tabContent[activeTab]?.column,
   });
   return (
     <div className="outage-details-drawer">

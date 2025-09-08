@@ -222,24 +222,24 @@ export const notificationTabColumn = (
       );
     },
   },
-  {
-    header: "İl",
-    accessorKey: "",
-    flex: "unset",
-    size: 100,
-  },
-  {
-    header: "İlçe",
-    accessorKey: "",
-    flex: "unset",
-    size: 100,
-  },
-  {
-    header: "Mahalle ",
-    accessorKey: "",
-    flex: "unset",
-    size: 100,
-  },
+  // {
+  //   header: "İl",
+  //   accessorKey: "city",
+  //   flex: "unset",
+  //   size: 100,
+  // },
+  // {
+  //   header: "İlçe",
+  //   accessorKey: "district",
+  //   flex: "unset",
+  //   size: 100,
+  // },
+  // {
+  //   header: "Mahalle ",
+  //   accessorKey: "neighborhood",
+  //   flex: "unset",
+  //   size: 100,
+  // },
 
   {
     header: "OMP Adı",

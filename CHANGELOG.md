@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.22] - 2025-08-29
+
+- OGSS sayfalarındaki stil sorunları düzeltildi.
+- OGSS - Tarihsel şebeke fonksiyonları güncellendi.
+- OGSS - Kesinti filtresindeki pagination ile alakalı problemler düzeltildi.
+- Kesinti Detay - Lokasyon Detayı cbsId api bağlandı.
+- Ayarlar - SMS APIları bağlandı fakat eksiklikleri mevcut. Backend güncellenince tekrar test edilecek.
+- Ayarlar - font sizelar tasarıma göre düzenlendi.
+- Bildirimler ve kesinti sayfasındaki saniyeye göre otomatik yenilenme özelliği eklendi.
+- [545](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/545/) Bildirim operasyon tooltipleri güncellendi.
+- [546](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/546/) Kesinti operasyon tooltipleri güncellendi.
+- Tüm tarih seçim alanlarına saat seçimi de eklendi.
+- Kesintiye Ata - Aktif kesinti listesi sorting ve pagination eklendi.
+
 ## [1.0.21] - 2025-08-13
 
 - Pagination toplam kayıt sayısı eklendi. Per page özelliği aktif edildi.

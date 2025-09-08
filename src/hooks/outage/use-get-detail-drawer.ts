@@ -5,22 +5,33 @@ import {
   fetchOutageDetailListDocuments,
   fetchOutageDetailLogs,
   fetchOutageDetailNotifications,
+  fetchOutageDetailWithOmp,
   fetchOutageDetailWithOutage,
 } from "@/services/outages/outageDetail";
 import { useQuery } from "@tanstack/react-query";
 
 export const useOutageDetailWithOutage = ({
   outageId,
+  clickedNode,
+  ompId,
 }: {
   outageId: number;
+  clickedNode?: boolean;
+  ompId?: number;
 }) => {
   return useQuery({
-    queryKey: ["GetOutageDetailWithOutage", outageId],
+    queryKey: clickedNode
+      ? ["GetOmpDetailWithOutage", outageId, ompId]
+      : ["GetOutageDetailWithOutage", outageId],
 
-    queryFn: () => fetchOutageDetailWithOutage({ outageId }),
-    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
+    queryFn: () =>
+      clickedNode
+        ? fetchOutageDetailWithOmp({ outageId, ompId: ompId as number }) // ✅ Your alternate API
+        : fetchOutageDetailWithOutage({ outageId }),
 
-    enabled: !!outageId,
+    staleTime: STALE_TIMES.MEDIUM,
+
+    enabled: !!outageId && (!clickedNode || !!ompId), // prevent if ompId is required and missing
   });
 };
 export const useOutageDetailCombinedDeductions = ({

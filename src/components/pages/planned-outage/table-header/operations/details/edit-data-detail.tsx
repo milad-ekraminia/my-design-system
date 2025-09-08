@@ -37,6 +37,7 @@ export const EditDataDetail = ({
     loadingStates,
     onSubmit,
     handleSubmit,
+    cbsAddressLoading,
   } = useEditDetailFormLogic({
     data,
     addressData,
@@ -76,6 +77,7 @@ export const EditDataDetail = ({
               neighbourhoods={neighbourhoods}
               fullAddressData={fullAddressData}
               ompData={ompData}
+              cbsAddressLoading={cbsAddressLoading}
             />
           )}
         </div>

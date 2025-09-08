@@ -54,7 +54,7 @@ export const useEditDetailFormLogic = ({
   const neighborhood = watch("neighborhood");
   const chosenStationId = watch("stationId");
   const cbsId = watch("cbsId");
-  const debouncedCbsId = useDebounce(cbsId, 2000); // wait 2s
+  const debouncedCbsId = useDebounce(cbsId, 500); // wait 2s
 
   const {
     cities,
@@ -69,7 +69,7 @@ export const useEditDetailFormLogic = ({
     neighborhood,
     stationId: chosenStationId,
   });
-  const { data: cbsAddressData } = useGetAddressCbsId({
+  const { data: cbsAddressData,isLoading:cbsAddressLoading } = useGetAddressCbsId({
     cbsId: debouncedCbsId,
     activeTab,
     initialCbsId,
@@ -152,5 +152,6 @@ export const useEditDetailFormLogic = ({
     fullAddressData,
     ompData,
     loadingStates,
+    cbsAddressLoading,
   };
 };

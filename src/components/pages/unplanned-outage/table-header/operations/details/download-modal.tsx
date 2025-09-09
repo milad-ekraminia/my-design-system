@@ -1,7 +1,13 @@
+import { DocxFileSvg } from "@/assets/icons/docx-file-svg";
 import { DownloadSvg } from "@/assets/icons/download-svg";
-import { TrashSvg } from "@/assets/icons/trash-svg";
+import { PdfFileSvg } from "@/assets/icons/pdf-file-svg";
+import { XlsFileSvg } from "@/assets/icons/xls-file-svg";
 import { Button } from "@/components/ui/button/button";
-import { ALLOWED_FILE_TYPES, FILE_SIZE_LIMITS, formatFileSize } from "@/helpers/data/file-size";
+import {
+  ALLOWED_FILE_TYPES,
+  FILE_SIZE_LIMITS,
+  formatFileSize,
+} from "@/helpers/data/file-size";
 import { useFileUpload } from "@/hooks/use-file-upload";
 import { useToast } from "@/providers/toast-provider";
 import { useQueryClient } from "@tanstack/react-query";
@@ -75,11 +81,37 @@ const DownloadModal = ({
     );
   };
 
-  const handleDeleteFile = (indexToRemove: number) => {
-    setFiles((prev) => prev.filter((_, i) => i !== indexToRemove));
-    setPreviews((prev) => prev.filter((_, i) => i !== indexToRemove));
-  };
 
+  const getFilePreview = (file: File, previewUrl: string) => {
+    if (file.type.startsWith("image/")) {
+      return (
+        <img
+          src={previewUrl}
+          alt={file.name}
+          style={{ maxWidth: "100%", maxHeight: "45px", borderRadius: "8px",margin:"auto 0" }}
+        />
+      );
+    }
+
+    if (file.type === "application/pdf") {
+      return <PdfFileSvg  />;
+    }
+
+    if (
+      file.type ===
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    ) {
+      return <DocxFileSvg />;
+    }
+
+    if (
+      file.type ===
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ) {
+      return <XlsFileSvg />;
+    }
+
+  };
   return (
     <div className="outage-download-modal">
       <div className="outage-download-modal__header">
@@ -115,14 +147,7 @@ const DownloadModal = ({
               key={item?.name}
             >
               <div className="file-img">
-                <img
-                  src={previews[index]}
-                  alt={`preview-${item?.name}`}
-                  style={{
-                    maxWidth: "100%",
-                    maxHeight: "75px",
-                  }}
-                />
+                {getFilePreview(item, previews[index])}
               </div>
               <div className="detail">
                 <div className="header">
@@ -130,12 +155,12 @@ const DownloadModal = ({
                 </div>
                 <div className="size">{formatFileSize(item.size)}</div>
               </div>
-              <button
+              {/* <button
                 className="deleteIcon"
                 onClick={() => handleDeleteFile(index)}
               >
                 <TrashSvg stroke="#344054" />
-              </button>
+              </button> */}
             </div>
           ))}
         </div>

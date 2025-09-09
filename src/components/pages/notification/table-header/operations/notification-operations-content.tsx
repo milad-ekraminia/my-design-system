@@ -69,6 +69,7 @@ const NotificationOperationsContent = ({
       }
     }
   };
+
   return (
     <div className="menu-container">
       <div className="menu-item">
@@ -136,8 +137,7 @@ const NotificationOperationsContent = ({
           [
             selectLength != 1 ||
               !outageId() ||
-              singleNotificationItem?.outageStatus !=
-                singleNotificationItem?.OutageRelated ||
+              singleNotificationItem?.outageStatus != "OutageRelated" ||
               singleNotificationItem?.statusCode != 3,
             "disabled",
           ],
@@ -145,8 +145,7 @@ const NotificationOperationsContent = ({
         disabled={
           selectLength != 1 ||
           !outageId() ||
-          singleNotificationItem?.outageStatus !=
-            singleNotificationItem?.OutageRelated ||
+          singleNotificationItem?.outageStatus != "OutageRelated" ||
           singleNotificationItem?.statusCode != 3
         }
         onClick={() => {

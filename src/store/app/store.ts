@@ -9,6 +9,7 @@ import columnsReducer from "./columns-slice";
 import outageTabsReducer from "./outage-tabs-slice";
 import highlightedNodesReducer from "./highlighted-nodes-slice";
 import refreshReducer from "./refresh-slice";
+import ogssLayoutReducer from "./ogss-layout-slice";
 
 const rootReducer = combineReducers({
   drawer: drawerReducer,
@@ -17,6 +18,7 @@ const rootReducer = combineReducers({
   outageTabs: outageTabsReducer,
   highlightedNodes: highlightedNodesReducer,
   refresh: refreshReducer,
+  ogssLayout: ogssLayoutReducer,
 });
 
 const persistConfig = {

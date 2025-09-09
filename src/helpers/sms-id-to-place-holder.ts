@@ -25,3 +25,23 @@ export const convertPlaceholdersToIds = (text: string): string => {
   }
   return newText;
 };
+const smsValues: Record<string, string> = {
+  İl: "Diyarbakır",
+  İlçe: "Bağlar",
+  Mahalle: "Bağcılar",
+  "Planlı Başlangıç Tarihi": "01.01.2030 14:00:00",
+  "Planlı Bitiş Tarihi": "01.01.2030 18:00:00",
+  "Tahmini Enerji Veriliş Saati": "15.02.2030 12:30:00",
+  "Tesisat Numarası": "123456",
+  "Abone Numarası": "654321",
+  "Planlı Kesinti Nedeni": "Planlı bakım çalışması",
+  "Plansız Kesinti Başlangıç": "01.01.2030 14:00:00",
+  "Plansız Kesinti Bitiş": "01.01.2030 18:00:00",
+  "Plansız Kesinti Nedeni": "Müteahhit çalışması",
+};
+export function replacePlaceholders(template: string) {
+  return template?.replace(/\{([^}]+)\}/g, (_, key) => {
+    const cleanKey = key.trim();
+    return smsValues[cleanKey] ?? `{${cleanKey}}`;
+  });
+}

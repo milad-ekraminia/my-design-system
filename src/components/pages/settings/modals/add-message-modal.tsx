@@ -27,7 +27,11 @@ interface AddMessageModalProps {
   showModal?: any;
   title?: any;
 }
-
+const initialValues = {
+  category: "",
+  text: "",
+  placeholderIds: [] as number[],
+};
 export const AddMessageModal = ({
   type,
   item,
@@ -37,11 +41,7 @@ export const AddMessageModal = ({
 }: AddMessageModalProps) => {
   const queryClient = useQueryClient();
   const { showToast } = useToast();
-  const [values, setValues] = useState({
-    category: "",
-    text: "",
-    placeholderIds: [] as number[],
-  });
+  const [values, setValues] = useState(initialValues);
 
   // Options depend on planned/unPlanned
   const selectOptions = type === "planned" ? plannedSmsTabs : unPlannedSmsTabs;
@@ -107,7 +107,7 @@ export const AddMessageModal = ({
       postUpdateMessage?.mutate(
         {
           message: convertPlaceholdersToIds(values?.text),
-          TEMPLATE_ID: values?.category,
+          TEMPLATE_ID: item?.id,
         },
         {
           onSuccess: (data) => {
@@ -118,6 +118,7 @@ export const AddMessageModal = ({
             } else {
               showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
             }
+            setValues(initialValues);
           },
           onError: (error: any) => {
             const responseMessage =
@@ -138,7 +139,7 @@ export const AddMessageModal = ({
             queryClient.invalidateQueries({ queryKey: ["messages"] });
             const { responseMessage, responseStatusCode } = data ?? {};
             if (responseStatusCode === 600) {
-              showToast(responseMessage, "success");
+              showToast(responseMessage, "error");
             } else {
               showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
             }
@@ -152,6 +153,7 @@ export const AddMessageModal = ({
         }
       );
     }
+    setValues(initialValues);
     setShowModal(false);
   };
   return (

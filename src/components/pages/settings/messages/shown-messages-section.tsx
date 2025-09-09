@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button/button";
 import IphoneMockUp from "@/assets/images/iPhone mockup.svg";
 import { MessageShape } from "@/assets/icons/messagee-shape";
 import { ArrowLeftSvg } from "@/assets/icons/arrow-left-svg";
+import { replacePlaceholders } from "@/helpers/sms-id-to-place-holder";
 // will add type after api
 interface ShownMessagesSectionProps {
   chosenSms: any;
@@ -11,6 +12,8 @@ export const ShownMessagesSection = ({
   chosenSms,
   handlebackClick,
 }: ShownMessagesSectionProps) => {
+    const smsPreview = replacePlaceholders(chosenSms);
+
   return (
     <div className="mock-up">
       <div className="mock-up__header">
@@ -32,7 +35,7 @@ export const ShownMessagesSection = ({
                 <span>Today 3:25 PM</span>
               </div>
               <div className="sms-texts-item">
-                <span className="description">{chosenSms}</span>
+                <span className="description">{smsPreview}</span>
                 <div className="message-shape">
                   <MessageShape />
                 </div>

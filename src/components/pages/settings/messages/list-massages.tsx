@@ -14,6 +14,7 @@ import { ListMessagesTab } from "./list-messages-tab";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
 import { convertIdsToPlaceholders } from "@/helpers/sms-id-to-place-holder";
+import {  usePostDeleteSms } from "@/hooks/settings/use-post-delete-sms";
 interface ListMessagesProps {
   handleChosenSms: (sms: string) => void;
   chosenSms: any;
@@ -30,10 +31,11 @@ export const ListMessages = ({
   const { showToast } = useToast();
   const [activeTab, setActiveTab] = useState(smsTabs[type][0].value);
   const [showAddNewMsg, setShowAddNewMsg] = useState<boolean>(false);
-  const [showDelete, setShowDelete] = useState<boolean>(false);
+  const [showDelete, setShowDelete] = useState<any>();
   const [showEdit, setShowEdit] = useState<boolean>(false);
 
   const postActiveChange = usePostActiveSms();
+  const postDeleteSms = usePostDeleteSms();
 
   const { data, isLoading } = useGetMessageList(Number(activeTab));
 
@@ -66,10 +68,10 @@ export const ListMessages = ({
         { templateId: chosenSms?.id },
         {
           onSuccess: (data) => {
-            queryClient.invalidateQueries({ queryKey: ["outages"] });
+            queryClient.invalidateQueries({ queryKey: ["messages"] });
             const { responseMessage, responseStatusCode } = data ?? {};
             if (responseStatusCode === 600) {
-              showToast(responseMessage, "success");
+              showToast(responseMessage, "error");
             } else {
               showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
             }
@@ -91,6 +93,29 @@ export const ListMessages = ({
       convertIdsToPlaceholders(activeItem?.content ?? "") === chosenSms?.content
     );
   };
+  const onDeleteSubmit = () => {
+    postDeleteSms?.mutate(
+      { templateId: showDelete },
+      {
+        onSuccess: (data) => {
+          queryClient.invalidateQueries({ queryKey: ["messages"] });
+          const { responseMessage, responseStatusCode } = data ?? {};
+          if (responseStatusCode === 600) {
+            showToast(responseMessage, "error");
+          } else {
+            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+          }
+        },
+        onError: (error: any) => {
+          const responseMessage =
+            error?.response?.data?.responseMessage ?? "İşlem Başarısız"; // Fallback message
+
+          showToast(responseMessage, "error");
+        },
+      }
+    );
+    setShowDelete(null);
+  }
   return (
     <>
       <div className="sms-section__list-messages">
@@ -156,10 +181,10 @@ export const ListMessages = ({
 
       <NotificationModal
         isOpen={showDelete}
-        onClose={() => setShowDelete(false)}
+        onClose={() => setShowDelete(null)}
         title={"UYARI"}
-        onConfirm={() => setShowDelete(false)}
-        onCancel={() => setShowDelete(false)}
+        onConfirm={onDeleteSubmit}
+        onCancel={() => setShowDelete(null)}
         submitButtonText="Sil"
         cancelButtonText="Vazgeç"
         footerType="confirmationError"

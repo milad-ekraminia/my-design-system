@@ -11,10 +11,10 @@ import {
 } from "@/store/app/highlighted-nodes-slice";
 import { useDispatch, useSelector } from "react-redux";
 import { getNodesByMonitoringSystems } from "@/helpers/get-nodes-by-monitoring-system";
-import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 import type { HighlightType } from "@/store/app/highlighted-nodes-slice";
 import { OutageTreeDetails } from "../outages/outage-tree-detail";
 import { closeDrawer } from "@/store/app/drawer-slice";
+import { setFullscreen } from "@/store/app/ogss-layout-slice";
 
 export const HistoricalNetwork = () => {
   const dispatch = useDispatch();
@@ -102,6 +102,12 @@ export const HistoricalNetwork = () => {
   const { isOpen, type, id, clickedNode, rowData } = useSelector(
     (state: any) => state.drawer
   );
+  useEffect(() => {
+    dispatch(setFullscreen(showFull));
+    return () => {
+      dispatch(setFullscreen(false));
+    };
+  }, [showFull, dispatch]);
   return (
     <>
       <div className="simulation history">
@@ -138,51 +144,7 @@ export const HistoricalNetwork = () => {
       {showInformation && (
         <InfoModal setIsOpen={setShowInformation} isOpen={showInformation} />
       )}
-      {showFull && (
-        <Modal
-          modalSize="full"
-          onClose={() => setShowFull(false)}
-          isOpen={showFull}
-        >
-          <div
-            className="simulation history"
-            style={{
-              padding: "3rem 1rem",
-              height: "100%",
-            }}
-          >
-            <div className="simulation__header">
-              <HistoricalNetworkForm onClickHandler={onClickHandler} />
-              {data ? (
-                <ActionRows
-                  showFull={showFull}
-                  setShhowFull={setShowFull}
-                  setGoUp={setGoUp}
-                  goUp={goUp}
-                  setRotate={setRotate}
-                  showUnWatched={showUnWatched}
-                  setShowUnWatched={setShowUnWatched}
-                  rotate={rotate}
-                  setShowInformation={setShowInformation}
-                />
-              ) : null}
-            </div>
-            <HistoricalNetworkTreeWrapper
-              data={data}
-              isLoading={isLoading}
-              showUnWatched={showUnWatched}
-              searchValue={searchValue}
-              setSearchValue={setSearchValue}
-              onSearch={onSearch}
-              handleMonitoringChange={toggleCheckbox}
-              checkedSystems={checkedSystems}
-              onClearSearch={onClearSearch}
-              rotate={rotate}
-              goUp={goUp}
-            />
-          </div>
-        </Modal>
-      )}
+
       {type == "outageTreeDetail" ? (
         <OutageTreeDetails
           selectedRows={[id as number]}

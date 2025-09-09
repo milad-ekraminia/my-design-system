@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { ActionRows } from "./action-rows";
 import "./ogss-outages.scss";
 import { ListSideBar } from "./list-sidebar";
-import { getClassNames } from "@/helpers/get-class-names";
 import { ControllableTabs } from "@/components/ui/controllable-tabs";
 import { TreeFilter } from "./tree-filter";
 import OutageTreeChart from "./outage-tree";
@@ -15,13 +14,15 @@ import {
 } from "@/store/app/highlighted-nodes-slice";
 import { searchNodeInTree } from "@/helpers/get-matching-node-names";
 import { getNodesByMonitoringSystems } from "@/helpers/get-nodes-by-monitoring-system";
-import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 import type { HighlightType } from "@/store/app/highlighted-nodes-slice";
 import { clearAllOutageTabs } from "@/store/app/outage-tabs-slice";
 import { OutageTreeDetails } from "./outage-tree-detail";
 import { closeDrawer } from "@/store/app/drawer-slice";
+import { setFullscreen } from "@/store/app/ogss-layout-slice";
 export const TreeOutagesWrapper = () => {
   const dispatch = useDispatch();
+  const fullscreen = useSelector((state: any) => state.ogssLayout.fullscreen);
+
   const [showFull, setShowFull] = useState(false);
   const [goUp, setGoUp] = useState(false);
   const [rotate, setRotate] = useState(false);
@@ -125,6 +126,12 @@ export const TreeOutagesWrapper = () => {
   const { isOpen, type, id, clickedNode, rowData } = useSelector(
     (state: any) => state.drawer
   );
+  useEffect(() => {
+    dispatch(setFullscreen(showFull));
+    return () => {
+      dispatch(setFullscreen(false));
+    };
+  }, [showFull, dispatch]);
   return (
     <>
       <div className="tree-outages">
@@ -140,7 +147,7 @@ export const TreeOutagesWrapper = () => {
           rotate={rotate}
         />
         <div className={"tree-outages__content"}>
-          <ListSideBar />
+         {!fullscreen ?  <ListSideBar /> : null}
           <div className="outage-tree-wrapper">
             <ControllableTabs refreshHandler={handleRefetch} />
             <div className="tree-content">
@@ -166,59 +173,7 @@ export const TreeOutagesWrapper = () => {
       {showInformation && (
         <InfoModal setIsOpen={setShowInformation} isOpen={showInformation} />
       )}
-      {showFull && (
-        <Modal
-          modalSize="full"
-          onClose={() => setShowFull(false)}
-          isOpen={showFull}
-        >
-          <div
-            className="tree-outages"
-            style={{
-              padding: "3rem 1rem 1rem 1rem",
-            }}
-          >
-            <ActionRows
-              showFull={showFull}
-              setShhowFull={setShowFull}
-              setGoUp={setGoUp}
-              goUp={goUp}
-              setRotate={setRotate}
-              showUnWatched={showUnWatched}
-              setShowUnWatched={setShowUnWatched}
-              setShowInformation={setShowInformation}
-              rotate={rotate}
-            />
-            <div
-              className={getClassNames("tree-outages__content", [
-                [true, "show-full"],
-              ])}
-            >
-              <ListSideBar />
-              <div className="outage-tree-wrapper">
-                <ControllableTabs refreshHandler={handleRefetch} />
-                <div className="tree-content">
-                  <TreeFilter
-                    searchValue={searchValue}
-                    setSearchValue={setSearchValue}
-                    onSearch={onSearch}
-                    handleMonitoringChange={toggleCheckbox}
-                    checkedSystems={checkedSystems}
-                    onClearSearch={onClearSearch}
-                  />
-                  <OutageTreeChart
-                    rotate={rotate}
-                    goUp={goUp}
-                    treeData={treeData}
-                    isLoading={isLoading}
-                    showUnWatched={showUnWatched}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </Modal>
-      )}
+ 
       {type == "outageTreeDetail" ? (
         <OutageTreeDetails
           selectedRows={[id as number]}

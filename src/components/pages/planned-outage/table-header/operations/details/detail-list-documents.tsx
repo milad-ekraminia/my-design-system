@@ -5,7 +5,6 @@ import { useOutageDetailListDocuments } from "@/hooks/outage/use-get-detail-draw
 import DetailsUploadTableHeader from "./details-upload-table-header";
 import { useFileDownload } from "@/hooks/use-file-download";
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
-import DownloadModal from "./download-modal";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { DangerSvg } from "@/assets/icons/danger-svg";
 import { useState } from "react";
@@ -15,6 +14,7 @@ import { useToast } from "@/providers/toast-provider";
 import { base64ToBlob, downloadBlob } from "@/helpers/base-to-blob";
 import { useTranslation } from "react-i18next";
 import { useTableColumns } from "@/hooks/use-table-columns";
+import DownloadModal from "@/components/pages/unplanned-outage/table-header/operations/details/download-modal";
 
 export const DetailListDocuments = ({
   chosenRows,

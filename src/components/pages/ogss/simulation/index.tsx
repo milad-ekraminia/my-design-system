@@ -11,10 +11,10 @@ import { getNodesByMonitoringSystems } from "@/helpers/get-nodes-by-monitoring-s
 import { searchNodeInTree } from "@/helpers/get-matching-node-names";
 import { useDispatch, useSelector } from "react-redux";
 import { InfoModal } from "../outages/info-modal";
-import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 import type { HighlightType } from "@/store/app/highlighted-nodes-slice";
 import { OutageTreeDetails } from "../outages/outage-tree-detail";
 import { closeDrawer } from "@/store/app/drawer-slice";
+import { setFullscreen } from "@/store/app/ogss-layout-slice";
 
 export const Simulation = () => {
   const dispatch = useDispatch();
@@ -105,6 +105,12 @@ export const Simulation = () => {
   const { isOpen, type, id, clickedNode, rowData } = useSelector(
     (state: any) => state.drawer
   );
+    useEffect(() => {
+      dispatch(setFullscreen(showFull));
+      return () => {
+        dispatch(setFullscreen(false));
+      };
+    }, [showFull, dispatch]);
   return (
     <>
       <div className="simulation">
@@ -141,51 +147,7 @@ export const Simulation = () => {
       {showInformation && (
         <InfoModal setIsOpen={setShowInformation} isOpen={showInformation} />
       )}
-      {showFull && (
-        <Modal
-          modalSize="full"
-          onClose={() => setShowFull(false)}
-          isOpen={showFull}
-        >
-          <div
-            className="simulation"
-            style={{
-              padding: "3rem 1rem",
-              height: "100%",
-            }}
-          >
-            <div className="simulation__header">
-              <SimulationForm onClickHandler={onClickHandler} />
-              {data ? (
-                <ActionRows
-                  showFull={showFull}
-                  setShhowFull={setShowFull}
-                  setGoUp={setGoUp}
-                  goUp={goUp}
-                  setRotate={setRotate}
-                  showUnWatched={showUnWatched}
-                  setShowUnWatched={setShowUnWatched}
-                  rotate={rotate}
-                  setShowInformation={setShowInformation}
-                />
-              ) : null}
-            </div>
-            <SimulationTreeWrapper
-              data={data}
-              isLoading={isLoading}
-              showUnWatched={showUnWatched}
-              searchValue={searchValue}
-              setSearchValue={setSearchValue}
-              onSearch={onSearch}
-              handleMonitoringChange={toggleCheckbox}
-              checkedSystems={checkedSystems}
-              onClearSearch={onClearSearch}
-              rotate={rotate}
-              goUp={goUp}
-            />
-          </div>
-        </Modal>
-      )}
+   
       {type == "outageTreeDetail" ? (
         <OutageTreeDetails
           selectedRows={[id as number]}

@@ -50,15 +50,15 @@ const ApprovedOutageOperationContent = ({
       <button
         className={getClassNames("menu-item", [
           [
-            selectedRows?.length != 1 || chosenData?.outageStatus != 3,
+            selectedRows?.length != 1 || chosenData?.statusCode != 2,
             "bottom-disabled",
           ],
           [
-            selectedRows?.length != 1 || chosenData?.outageStatus != 3,
+            selectedRows?.length != 1 || chosenData?.statusCode != 2,
             "disabled",
           ],
         ])}
-        disabled={selectedRows?.length != 1 || chosenData?.outageStatus !== 3}
+        disabled={selectedRows?.length != 1 || chosenData?.statusCode !== 2}
         onClick={() => {
           optionsHandler("energy");
         }}

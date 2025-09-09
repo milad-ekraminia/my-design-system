@@ -33,22 +33,25 @@ const MainLayout = ({
     type,
     id,
   } = useSelector((state: any) => state.drawer);
+  const fullscreen = useSelector((state: any) => state.ogssLayout.fullscreen);
 
   return (
     <ToastProvider>
       <div className="layout">
-        <Sidebar />
+        {!fullscreen ? <Sidebar /> : null}
         <div className="layout__content">
           <main className={`layout__main ${className}`}>
-            <PagesHeader
-              title={title}
-              hasNotification={hasNotification}
-              hasRefresh={hasRefresh}
-              pageKey={pageKey}
-            />
+            {!fullscreen ? (
+              <PagesHeader
+                title={title}
+                hasNotification={hasNotification}
+                hasRefresh={hasRefresh}
+                pageKey={pageKey}
+              />
+            ) : <div></div>}
             {children}
           </main>
-          <Footer />
+          {!fullscreen ? <Footer /> : null}
         </div>
       </div>
       {type == "notification" ? (

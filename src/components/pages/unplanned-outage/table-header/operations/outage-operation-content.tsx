@@ -81,14 +81,12 @@ const OutageOperationContent = ({
           [
             selectLength != 1 ||
               !chosenData?.outageId ||
-              chosenData?.outageStatus != 1,
+              chosenData?.status != 1,
             "disabled",
           ],
         ])}
         disabled={
-          selectLength != 1 ||
-          !chosenData?.outageId ||
-          chosenData?.outageStatus != 1
+          selectLength != 1 || !chosenData?.outageId || chosenData?.status != 1
         }
         onClick={() => {
           optionsHandler("energy");
@@ -144,9 +142,9 @@ const OutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectLength < 1 || chosenData?.outageStatus == 8, "disabled"],
+          [selectLength < 1 || chosenData?.status == 8, "disabled"],
         ])}
-        disabled={selectLength < 1 || chosenData?.outageStatus == 8}
+        disabled={selectLength < 1 || chosenData?.status == 8}
         onClick={() => {
           optionsHandler("cancel-notif", selectedRows);
         }}
@@ -166,7 +164,7 @@ const OutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectLength < 1 || chosenData?.outageStatus != 3, "disabled"],
+          [selectLength < 1 || chosenData?.status != 3, "disabled"],
         ])}
         disabled={selectLength < 1}
         onClick={() => {

@@ -11,18 +11,18 @@ export const EnergizedOutageSvg = () => {
       <path
         d="M39.0177 48.2718L44.169 38H31.8306L36.9819 27.7282"
         stroke="#F79009"
-        stroke-width="4"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <circle
         cx="37.9998"
         cy="38"
         r="27.7616"
         stroke="#F79009"
-        stroke-width="4"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

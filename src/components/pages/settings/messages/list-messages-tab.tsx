@@ -49,7 +49,7 @@ export const ListMessagesTab = ({
                 </button>
                 <button
                   onClick={() => {
-                    setShowDelete(true);
+                    setShowDelete(item?.id);
                   }}
                 >
                   <TrashSvg stroke="#D92D20" />

@@ -25,6 +25,7 @@
     width: 100%;
     gap: 24px;
     transition: all 0.3s ease-in-out;
+    height: 100%;
     .list-sidebar {
       width: 20%;
       @include flex-center(flex-start, flex-start);
@@ -32,7 +33,6 @@
       padding: var(--spacing-xl);
       gap: var(--spacing-xl);
       align-self: stretch;
-      // height: 100%;
       border-radius: var(--radius-2xl);
       border: 1px solid var(--border-primary);
       background: #fff;

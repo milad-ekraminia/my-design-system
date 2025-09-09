@@ -362,7 +362,7 @@ export const getOutageDetailsColumns = ({
     header: "Doküman Id",
     accessorKey: "id",
     flex: "unset",
-    size: 150,
+    size: 250,
     cell: ({ row }: any) => {
       const info = row?.original;
       const itemType = DocumentTypes[info?.documentTypeId];
@@ -695,24 +695,24 @@ export const notificationTabColumn = (
       );
     },
   },
-  {
-    header: "İl",
-    accessorKey: "",
-    flex: "unset",
-    size: 100,
-  },
-  {
-    header: "İlçe",
-    accessorKey: "",
-    flex: "unset",
-    size: 100,
-  },
-  {
-    header: "Mahalle ",
-    accessorKey: "",
-    flex: "unset",
-    size: 100,
-  },
+  // {
+  //   header: "İl",
+  //   accessorKey: "",
+  //   flex: "unset",
+  //   size: 100,
+  // },
+  // {
+  //   header: "İlçe",
+  //   accessorKey: "",
+  //   flex: "unset",
+  //   size: 100,
+  // },
+  // {
+  //   header: "Mahalle ",
+  //   accessorKey: "",
+  //   flex: "unset",
+  //   size: 100,
+  // },
 
   {
     header: "OMP Adı",

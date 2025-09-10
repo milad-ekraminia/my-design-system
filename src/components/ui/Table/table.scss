@@ -120,7 +120,7 @@
           display: table-row;
           width: 100%;
           border-bottom: 1px solid var(--border-secondary);
-          position: absolute;
+          // position: absolute;
           &:nth-child(odd) {
             background-color: var(--bg-secondary-alt);
           }

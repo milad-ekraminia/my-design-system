@@ -15,10 +15,12 @@ import type { HighlightType } from "@/store/app/highlighted-nodes-slice";
 import { OutageTreeDetails } from "../outages/outage-tree-detail";
 import { closeDrawer } from "@/store/app/drawer-slice";
 import { setFullscreen } from "@/store/app/ogss-layout-slice";
+import { transformTreeData } from "@/helpers/tree-utils";
 
 export const Simulation = () => {
   const dispatch = useDispatch();
-
+  const [data, setData] = useState<any>();
+  const [renderKey, setRenderKey] = useState(0);
   const [param, setParam] = useState("");
   const [showFull, setShowFull] = useState(false);
   const [goUp, setGoUp] = useState(false);
@@ -32,7 +34,7 @@ export const Simulation = () => {
   const onClickHandler = (params: string) => {
     setParam(params);
   };
-  const { data, isLoading } = useSimulatiorTreeNodes(param);
+  const { data: treeData, isLoading } = useSimulatiorTreeNodes(param);
   const onSearch = () => {
     const upperCaseSearchValue = searchValue.toUpperCase();
     const matchedNodeNames = searchNodeInTree(data, upperCaseSearchValue);
@@ -105,12 +107,21 @@ export const Simulation = () => {
   const { isOpen, type, id, clickedNode, rowData } = useSelector(
     (state: any) => state.drawer
   );
-    useEffect(() => {
-      dispatch(setFullscreen(showFull));
-      return () => {
-        dispatch(setFullscreen(false));
-      };
-    }, [showFull, dispatch]);
+  useEffect(() => {
+    dispatch(setFullscreen(showFull));
+    return () => {
+      dispatch(setFullscreen(false));
+    };
+  }, [showFull, dispatch]);
+  useEffect(() => {
+    if (treeData) {
+      const transformed = transformTreeData(treeData);
+      setData(transformed);
+      setRenderKey((prev) => prev + 1);
+    } else {
+      setData([]);
+    }
+  }, [treeData]);
   return (
     <>
       <div className="simulation">
@@ -142,12 +153,14 @@ export const Simulation = () => {
           onClearSearch={onClearSearch}
           rotate={rotate}
           goUp={goUp}
+          setData={setData}
+          renderKey={renderKey}
         />
       </div>
       {showInformation && (
         <InfoModal setIsOpen={setShowInformation} isOpen={showInformation} />
       )}
-   
+
       {type == "outageTreeDetail" ? (
         <OutageTreeDetails
           selectedRows={[id as number]}

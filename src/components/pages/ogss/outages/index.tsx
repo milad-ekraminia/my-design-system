@@ -19,6 +19,7 @@ import { clearAllOutageTabs } from "@/store/app/outage-tabs-slice";
 import { OutageTreeDetails } from "./outage-tree-detail";
 import { closeDrawer } from "@/store/app/drawer-slice";
 import { setFullscreen } from "@/store/app/ogss-layout-slice";
+import { transformTreeData } from "@/helpers/tree-utils";
 export const TreeOutagesWrapper = () => {
   const dispatch = useDispatch();
   const fullscreen = useSelector((state: any) => state.ogssLayout.fullscreen);
@@ -30,6 +31,9 @@ export const TreeOutagesWrapper = () => {
   const [showInformation, setShowInformation] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
+
+  const [data, setData] = useState<any>([]);
+  const [renderKey, setRenderKey] = useState(0);
 
   type MonitoringSystem = "OSOS" | "SCADA";
   const tabs = useSelector((state: any) => state.outageTabs);
@@ -48,7 +52,7 @@ export const TreeOutagesWrapper = () => {
   };
   const onSearch = () => {
     const upperCaseSearchValue = searchValue.toUpperCase();
-    const matchedNodeNames = searchNodeInTree(treeData, upperCaseSearchValue);
+    const matchedNodeNames = searchNodeInTree(data, upperCaseSearchValue);
     if (matchedNodeNames.length > 0) {
       dispatch(
         setHighlightedNodes({
@@ -76,9 +80,9 @@ export const TreeOutagesWrapper = () => {
     setCheckedSystems(newChecked);
 
     if (system === "İzlenmeyenler") {
-      if (treeData) {
+      if (data) {
         const matched = isChecked
-          ? getNodesByMonitoringSystems(treeData, [], true)
+          ? getNodesByMonitoringSystems(data, [], true)
           : [];
         dispatch(
           setHighlightedNodes({ type: "unMarkedDevice", nodeNames: matched })
@@ -89,12 +93,8 @@ export const TreeOutagesWrapper = () => {
         ["OSOS", "SCADA"].includes(s)
       );
 
-      if (treeData && validSystems.length > 0) {
-        const matched = getNodesByMonitoringSystems(
-          treeData,
-          validSystems,
-          false
-        );
+      if (data && validSystems.length > 0) {
+        const matched = getNodesByMonitoringSystems(data, validSystems, false);
         dispatch(
           setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
         );
@@ -132,6 +132,15 @@ export const TreeOutagesWrapper = () => {
       dispatch(setFullscreen(false));
     };
   }, [showFull, dispatch]);
+  useEffect(() => {
+    if (treeData) {
+      const transformed = transformTreeData(treeData);
+      setData(transformed);
+      setRenderKey((prev) => prev + 1);
+    } else {
+      setData([]);
+    }
+  }, [treeData]);
   return (
     <>
       <div className="tree-outages">
@@ -147,7 +156,7 @@ export const TreeOutagesWrapper = () => {
           rotate={rotate}
         />
         <div className={"tree-outages__content"}>
-         {!fullscreen ?  <ListSideBar /> : null}
+          {!fullscreen ? <ListSideBar /> : null}
           <div className="outage-tree-wrapper">
             <ControllableTabs refreshHandler={handleRefetch} />
             <div className="tree-content">
@@ -162,9 +171,11 @@ export const TreeOutagesWrapper = () => {
               <OutageTreeChart
                 rotate={rotate}
                 goUp={goUp}
-                treeData={treeData}
                 isLoading={isLoading}
                 showUnWatched={showUnWatched}
+                data={data}
+                setData={setData}
+                renderKey={renderKey}
               />
             </div>
           </div>
@@ -173,7 +184,7 @@ export const TreeOutagesWrapper = () => {
       {showInformation && (
         <InfoModal setIsOpen={setShowInformation} isOpen={showInformation} />
       )}
- 
+
       {type == "outageTreeDetail" ? (
         <OutageTreeDetails
           selectedRows={[id as number]}

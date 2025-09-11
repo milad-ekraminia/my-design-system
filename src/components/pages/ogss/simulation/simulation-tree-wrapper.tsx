@@ -3,7 +3,7 @@ import "./simulation.scss";
 import SimulationTree from "./simulation-tree";
 import { TreeFilter } from "../outages/tree-filter";
 export const SimulationTreeWrapper = ({
-  data,
+  data,setData,
   isLoading,
   showUnWatched,
   searchValue,
@@ -14,8 +14,11 @@ export const SimulationTreeWrapper = ({
   onClearSearch,
   rotate,
   goUp,
+  renderKey,
 }: {
   data: any;
+  setData: any;
+  renderKey: any;
   isLoading: boolean;
   showUnWatched?: any;
   searchValue: string;
@@ -40,10 +43,13 @@ export const SimulationTreeWrapper = ({
             onClearSearch={onClearSearch}
           />
           <SimulationTree
-            treeData={data}
+            data={data}
             showUnWatched={showUnWatched}
             rotate={rotate}
             goUp={goUp}
+            setData={setData}
+            renderKey={renderKey}
+
           />
         </div>
       ) : isLoading ? (

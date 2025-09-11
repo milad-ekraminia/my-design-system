@@ -12,27 +12,27 @@ import { openDrawer } from "@/store/app/drawer-slice";
 interface TreeChartProps {
   rotate: boolean;
   goUp: boolean;
-  treeData?: any;
+  data?: any;
   isLoading?: boolean;
   showUnWatched: any;
+  setData: any;
+  renderKey: any;
 }
 const SimulationTree = ({
   rotate,
   goUp,
   isLoading,
-  treeData,
+  data,
   showUnWatched,
+  setData,
+  renderKey,
 }: TreeChartProps) => {
-    const highlightedNodes = useSelector(
-      (state: any) => state.highlightedNodes
-    );
+  const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
 
-  const [data, setData] = useState(treeData ?? []);
-  const [renderKey, setRenderKey] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate] = useState({ x: 696, y: 200 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
-  
+
   const nodeSize = { x: 260, y: 200 };
   const foreignObjectProps = {
     width: nodeSize.x,
@@ -69,18 +69,9 @@ const SimulationTree = ({
     }
   };
 
-  useEffect(() => {
-    if (treeData) {
-      const transformed = transformTreeData(treeData);
-      setData(transformed);
-      setRenderKey((prev) => prev + 1);
-    } else {
-      setData([]);
-    }
-  }, [treeData]);
   const getParentNode = async () => {
     const parentId = data[0].parentId;
-        setIsParentLoading(true);
+    setIsParentLoading(true);
 
     try {
       const res = await fetchTreeNodes({
@@ -108,9 +99,7 @@ const SimulationTree = ({
   }, [goUp]);
 
   useEffect(() => {
-
-      rotateHandler();
-    
+    rotateHandler();
   }, [rotate]);
   const filterUntrackedItems = (data: any) => {
     return data
@@ -132,19 +121,19 @@ const SimulationTree = ({
       })
       .filter((item: any) => item !== null);
   };
-    const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
-    const showDetailHandler = (data: any) => {
-      dispatch(
-        openDrawer({
-          title: "TBC524",
-          type: "outageTreeDetail",
-          id: data?.id,
-          rowData: data,
-          clickedNode: true,
-        })
-      );
-    };
+  const showDetailHandler = (data: any) => {
+    dispatch(
+      openDrawer({
+        title: "TBC524",
+        type: "outageTreeDetail",
+        id: data?.id,
+        rowData: data,
+        clickedNode: true,
+      })
+    );
+  };
   return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (

@@ -15,10 +15,12 @@ import type { HighlightType } from "@/store/app/highlighted-nodes-slice";
 import { OutageTreeDetails } from "../outages/outage-tree-detail";
 import { closeDrawer } from "@/store/app/drawer-slice";
 import { setFullscreen } from "@/store/app/ogss-layout-slice";
+import { transformTreeData } from "@/helpers/tree-utils";
 
 export const HistoricalNetwork = () => {
   const dispatch = useDispatch();
-
+  const [data, setData] = useState<any>([]);
+  const [renderKey, setRenderKey] = useState(0);
   const [param, setParam] = useState("");
   const [showFull, setShowFull] = useState(false);
   const [goUp, setGoUp] = useState(false);
@@ -32,7 +34,7 @@ export const HistoricalNetwork = () => {
   const onClickHandler = (params: string) => {
     setParam(params);
   };
-  const { data, isLoading } = useSimulatiorTreeNodes(param);
+  const { data: treeData, isLoading } = useSimulatiorTreeNodes(param);
   const onSearch = () => {
     const upperCaseSearchValue = searchValue.toUpperCase();
     const matchedNodeNames = searchNodeInTree(data, upperCaseSearchValue);
@@ -108,6 +110,15 @@ export const HistoricalNetwork = () => {
       dispatch(setFullscreen(false));
     };
   }, [showFull, dispatch]);
+  useEffect(() => {
+    if (treeData) {
+      const transformed = transformTreeData(treeData);
+      setData(transformed);
+      setRenderKey((prev) => prev + 1);
+    } else {
+      setData([]);
+    }
+  }, [treeData]);
   return (
     <>
       <div className="simulation history">
@@ -139,6 +150,8 @@ export const HistoricalNetwork = () => {
           onClearSearch={onClearSearch}
           rotate={rotate}
           goUp={goUp}
+          renderKey={renderKey}
+          setData={setData}
         />
       </div>
       {showInformation && (

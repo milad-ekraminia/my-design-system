@@ -19,14 +19,14 @@ export const InfoModal = ({
   return (
     <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
       <div className="modal-info-container">
-        <div className="info-container__header">
+        <div className="modal-info-container__header">
           <div className="icon">
             <AlertSvg stroke="#079455" />
           </div>
           <span className="title">Hücre Gösterim Bilgileri</span>
         </div>
-        <div className="info-container__body">
-          <div className="info-container__body-table">
+        <div className="modal-info-container__body">
+          <div className="modal-info-container__body-table">
             <div className="column">
               <div className="header">
                 <span className="header-title">{firstColumns.header}</span>
@@ -138,7 +138,8 @@ export const InfoModal = ({
                       background: item.bg,
                       color: item.color,
                       padding: "8px 12px",
-                      borderRadius: "4px",}}
+                      borderRadius: "4px",
+                    }}
                   >
                     <span className="title">{item.title}</span>
                   </div>
@@ -151,7 +152,7 @@ export const InfoModal = ({
             </div>
           </div>
         </div>
-        <div className="info-container__footer">
+        <div className="modal-info-container__footer">
           <Button variant="primary" onClick={() => setIsOpen(false)}>
             Kapat
           </Button>

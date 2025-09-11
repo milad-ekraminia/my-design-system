@@ -36,35 +36,39 @@ export const HistoricalNetworkForm = ({
 
   return (
     <div className="historical-network__form">
-      <Input
-        placeholder="OMP Numarası"
-        value={ompNumber}
-        onChange={(e) => setOmpNumber(e.target.value)}
-        disabled={disableOmpId}
-      />
-      <Input
-        placeholder="OMP Adı"
-        value={ompName}
-        onChange={(e) => setOmpName(e.target.value)}
-        disabled={disableOmpName}
-      />
-      <DateInput
-        value={date}
-        onChange={(val) => setDate(val)}
-        disabled={disableDate}
-      />
-      <Input
-        placeholder="Versiyon"
-        value={version}
-        onChange={(e) => setVersion(e.target.value)}
-        disabled={disableVersion}
-      />
-      <Input
-        placeholder="GIS Numarası"
-        value={gisNumber}
-        onChange={(e) => setGisNumber(e.target.value)}
-        disabled={disableGisId}
-      />
+      <div className="historical-network__form-group">
+        <Input
+          placeholder="OMP Numarası"
+          value={ompNumber}
+          onChange={(e) => setOmpNumber(e.target.value)}
+          disabled={disableOmpId}
+        />
+        <Input
+          placeholder="OMP Adı"
+          value={ompName}
+          onChange={(e) => setOmpName(e.target.value)}
+          disabled={disableOmpName}
+        />
+        <Input
+          placeholder="GIS Numarası"
+          value={gisNumber}
+          onChange={(e) => setGisNumber(e.target.value)}
+          disabled={disableGisId}
+        />
+      </div>
+      <div className="historical-network__form-group">
+        <DateInput
+          value={date}
+          onChange={(val) => setDate(val)}
+          disabled={disableDate}
+        />
+        <Input
+          placeholder="Versiyon"
+          value={version}
+          onChange={(e) => setVersion(e.target.value)}
+          disabled={disableVersion}
+        />
+      </div>
       <Button
         onClick={() => {
           if (!submitButtonDisabled()) {

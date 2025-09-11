@@ -3,7 +3,7 @@ import "./historical-network.scss";
 import { TreeFilter } from "../simulation/tree-filter";
 import HistoricalTreeChart from "./historical-network-tree";
 export const HistoricalNetworkTreeWrapper = ({
-  data,
+  data,renderKey,setData,
   isLoading,
   showUnWatched,
   searchValue,
@@ -16,6 +16,8 @@ export const HistoricalNetworkTreeWrapper = ({
   goUp,
 }: {
   data: any;
+  setData: any;
+  renderKey: any;
   isLoading: boolean;
   showUnWatched?: any;
   searchValue: string;
@@ -41,11 +43,13 @@ export const HistoricalNetworkTreeWrapper = ({
               onClearSearch={onClearSearch}
             />
             <HistoricalTreeChart
-              treeData={data}
+              data={data}
               isLoading={isLoading}
               showUnWatched={showUnWatched}
               rotate={rotate}
               goUp={goUp}
+              setData={setData}
+              renderKey={renderKey}
             />
           </div>
         ) : isLoading ? (

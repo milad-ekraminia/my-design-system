@@ -28,7 +28,7 @@ export const notificationColumns = (
   {
     header: "Bildirim Numarası",
     accessorKey: "notificationId",
-    size: 180,
+    size: 200,
     filterComponent: () => {
       const existingFilter = appliedFilters.find(
         (f) => f.key === "notificationId"
@@ -119,6 +119,8 @@ export const notificationColumns = (
   {
     header: "Kesinti Numarası",
     accessorKey: "outageId",
+    size: 200,
+
     filterComponent: () => {
       const existingFilter = appliedFilters.find((f) => f.key === "outageId");
 

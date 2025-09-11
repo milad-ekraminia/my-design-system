@@ -37,7 +37,7 @@ const highlightedNodesSlice = createSlice({
     ) => {
       const { type, nodeNames } = action.payload;
       if (type === "treeSearch") {
-        state.treeSearch.push(nodeNames as string); // Add new search to stack
+        state.treeSearch.push(...nodeNames as string); // Add new search to stack
       } else if (
         type === "markedNotification" ||
         type == "markedOutage" ||

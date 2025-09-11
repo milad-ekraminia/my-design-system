@@ -131,6 +131,18 @@ const DateInput = ({
                 disabled={disabled}
                 style={{ width: "100%" }}
               />
+              {value && !disabled && (
+                <button
+                  type="button"
+                  className="date-clear-button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onChange(null);
+                  }}
+                >
+                  ✕
+                </button>
+              )}
               {disableDayPicker ? <ClockSvg /> : <CalendarSvg />}
             </div>
           );

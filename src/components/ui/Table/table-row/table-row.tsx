@@ -39,7 +39,6 @@ const TableRowMemo = <T,>({
   const isExpanded = row.getIsExpanded();
   const rowRef = useRef<HTMLTableRowElement>(null);
 
-
   const isOverflowing = (element: HTMLElement | null) =>
     element ? element.scrollWidth > element.clientWidth : false;
   const spanRefs = useRef<(HTMLDivElement | HTMLButtonElement | null)[]>([]);
@@ -58,9 +57,9 @@ const TableRowMemo = <T,>({
 
   // const isChecked = selectedRows?.includes(Number(row?.original?.id));
   const hasChildren =
-    Array.isArray(row.original?.children) && row.original.children.length > 0;
+    Array.isArray(row.original?.children) && row?.original?.children.length > 0;
   const isParentRow =
-    Array.isArray(row.original?.children) && row.original.children.length > 0;
+    Array.isArray(row.original?.children) && row?.original?.children.length > 0;
 
   const isChildRow = row.depth > 0;
   const isStandalone = !hasChildren && !isChildRow;

@@ -11,21 +11,23 @@ import { openDrawer } from "@/store/app/drawer-slice";
 interface OutageTreeChartProps {
   rotate?: boolean;
   goUp?: boolean;
-  treeData?: any;
   isLoading?: boolean;
   showUnWatched?: any;
+  data: any;
+  setData: any;
+  renderKey: any;
 }
 const OutageTreeChart = ({
   rotate,
   goUp,
   isLoading,
-  treeData,
   showUnWatched,
+  data,
+  setData,
+  renderKey,
 }: OutageTreeChartProps) => {
   const dispatch = useDispatch();
 
-  const [data, setData] = useState<any>([]);
-  const [renderKey, setRenderKey] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate] = useState({ x: 696, y: 200 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
@@ -47,15 +49,7 @@ const OutageTreeChart = ({
     );
   };
 
-  useEffect(() => {
-    if (treeData) {
-      const transformed = transformTreeData(treeData);
-      setData(transformed);
-      setRenderKey((prev) => prev + 1);
-    } else {
-      setData([]);
-    }
-  }, [treeData]);
+
   const getParentNode = async () => {
     const parentId = data[0]?.parentId;
     if (!parentId) return;

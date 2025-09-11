@@ -4,17 +4,17 @@ import { CloseSvg } from "@/assets/icons/close-svg";
 import { NotifFailSvg } from "@/assets/icons/notif-fail-svg";
 import { NotifSuccessSvg } from "@/assets/icons/notif-success-svg";
 import { NotifWarningSvg } from "@/assets/icons/notif-warning-svg";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import * as signalR from "@microsoft/signalr";
+import { DisabledBellSvg } from "@/assets/icons/disabled-bell-svg";
 
 export const Notification = () => {
-  const [showNotifs, setShowNotifs] = useState(false);
-  const [connection, setConnection] = useState<signalR.HubConnection | null>(
-    null
-  );
-  const [message, setMessage] = useState<
+  const [paused, setPaused] = useState(false);
+  console.log("🚀 ~ Notification ~ setPaused:", paused);
+  const [messages, setMessages] = useState<
     { id: string; summary: string; details: string; type: string }[]
   >([]);
+  const connectionRef = useRef<signalR.HubConnection | null>(null);
 
   useEffect(() => {
     const connect = new signalR.HubConnectionBuilder()
@@ -25,28 +25,33 @@ export const Notification = () => {
       .configureLogging(signalR.LogLevel.Information)
       .build();
 
-    connect.on("ReceiveOutage", (data: any) => {
-      setMessage((prev) => [
-        { id: data.id || Date.now().toString(), ...data },
-        ...prev,
-      ]);
-    });
+    connectionRef.current = connect;
+
+    const handleMessage = (data: any) => {
+      if (paused) return; // skip if paused
+
+      const msg = { id: data.id || Date.now().toString(), ...data };
+      setMessages((prev) => [...prev, msg]);
+
+      // Remove after 2 seconds
+      setTimeout(() => {
+        setMessages((prev) => prev.filter((m) => m.id !== msg.id));
+      }, 2000);
+    };
+
+    connect.on("ReceiveOutage", handleMessage);
 
     connect
       .start()
-      .then(() => {
-        console.log("SignalR bağlantısı kuruldu");
-        setConnection(connect);
-      })
-      .catch((err) => console.error("Bağlantı hatası:", err));
+      .then(() => console.log("SignalR connected"))
+      .catch((err) => console.error("Connection error:", err));
 
     return () => {
+      connect.off("ReceiveOutage", handleMessage);
       connect.stop();
     };
-  }, []);
-  const handleClick = () => {
-    if (message?.length) setShowNotifs(!showNotifs);
-  };
+  }, [paused]);
+
   const getIcon = (type: string) => {
     switch (type) {
       case "success":
@@ -59,43 +64,40 @@ export const Notification = () => {
         return <NotifSuccessSvg width="40" height="40" />;
     }
   };
+
   return (
-    <>
-      <div className="notification-container">
-        <button
-          className="notification-container__button"
-          onClick={handleClick}
-        >
-          <BellSvg stroke="#344054" />
-        </button>
-        <div className="notification-container__list">
-          {showNotifs &&
-            message?.length > 0 &&
-            message.map((msg) => (
-              <div className="notification-container__card" key={msg.id}>
-                <div className="notification-container__card-content primary">
-                  {getIcon(msg.type)}
-                  <p>{msg.summary}</p>
-                </div>
-                {msg.details && (
-                  <div className="notification-container__card-content secondary">
-                    {msg.details}
-                  </div>
-                )}
-                <button className="notification-card-delete">
-                  <CloseSvg />
-                </button>
+    <div className="notification-container">
+      <button
+        className="notification-container__button"
+        onClick={() => setPaused((prev) => !prev)}
+        title={paused ? "Resume feed" : "Pause feed"}
+      >
+        {paused ? <DisabledBellSvg /> : <BellSvg stroke="#344054" />}
+      </button>
+
+      <div className="notification-container__list">
+        {messages.map((msg) => (
+          <div className="notification-container__card fade-out" key={msg.id}>
+            <div className="notification-container__card-content primary">
+              {getIcon(msg.type)}
+              <p>{msg.summary}</p>
+            </div>
+            {msg.details && (
+              <div className="notification-container__card-content secondary">
+                {msg.details}
               </div>
-            ))}
-        </div>
+            )}
+            <button
+              className="notification-card-delete"
+              onClick={() =>
+                setMessages((prev) => prev.filter((m) => m.id !== msg.id))
+              }
+            >
+              <CloseSvg />
+            </button>
+          </div>
+        ))}
       </div>
-      {showNotifs && (
-        <button
-          onClick={() => setShowNotifs(false)}
-          className="select-input-outside-click"
-          style={{ cursor: "default" }}
-        ></button>
-      )}
-    </>
+    </div>
   );
 };

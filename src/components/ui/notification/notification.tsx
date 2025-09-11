@@ -36,7 +36,7 @@ export const Notification = () => {
       // Remove after 2 seconds
       setTimeout(() => {
         setMessages((prev) => prev.filter((m) => m.id !== msg.id));
-      }, 2000);
+      }, 5000);
     };
 
     connect.on("ReceiveOutage", handleMessage);

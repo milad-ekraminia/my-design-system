@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.23] - 2025-09-09
+
+- Operasyonlar disabled koşulları düzeltildi.
+- Ağaçta amp üzerine tıklandığında detay isteği bağlandı.
+- SMS hataları düzeltildi. Ön izleme alanına örnek verilerin gösterimi sağlandı.
+
 ## [1.0.22] - 2025-08-29
 
 - OGSS sayfalarındaki stil sorunları düzeltildi.

@@ -72,7 +72,11 @@ export const Notification = () => {
         onClick={() => setPaused((prev) => !prev)}
         title={paused ? "Resume feed" : "Pause feed"}
       >
-        {paused ? <DisabledBellSvg /> : <BellSvg stroke="#344054" />}
+        {paused ? (
+          <DisabledBellSvg stroke="#F04438" />
+        ) : (
+          <BellSvg stroke="#344054" />
+        )}
       </button>
 
       <div className="notification-container__list">

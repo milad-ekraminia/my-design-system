@@ -19,6 +19,7 @@ export const useOutageDetailWithOutage = ({
   clickedNode?: boolean;
   ompId?: number;
 }) => {
+      console.log("🚀 ~ useOutageDetailWitwsedfhOutage ~ outageId:", outageId)
   return useQuery({
     queryKey: clickedNode
       ? ["GetOmpDetailWithOutage", outageId, ompId]

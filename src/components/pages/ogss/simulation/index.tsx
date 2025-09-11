@@ -104,7 +104,7 @@ export const Simulation = () => {
       highlightTypes.forEach((type) => dispatch(clearHighlightedNodes(type)));
     };
   }, []);
-  const { isOpen, type, id, clickedNode, rowData } = useSelector(
+  const { isOpen, type, id, rowData } = useSelector(
     (state: any) => state.drawer
   );
   useEffect(() => {
@@ -168,7 +168,7 @@ export const Simulation = () => {
           closeDrawer={() => {
             dispatch(closeDrawer());
           }}
-          clickedNode={clickedNode}
+          clickedNode={false}
           treeData={data}
           isLoading={isLoading}
           parentItemData={rowData}

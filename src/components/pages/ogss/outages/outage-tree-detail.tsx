@@ -37,6 +37,7 @@ export const OutageTreeDetails = ({
     clickedNode,
     ompId: clickedNode ? selectedRows[0] : undefined,
   });
+
   return (
     <Drawer
       isOpen={isDrawerOpen}

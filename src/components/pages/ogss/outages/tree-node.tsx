@@ -24,11 +24,8 @@ export const renderOutageNode = ({
   showDetailHandler: any;
 }) => {
   const highlightType = (name: string): string | null => {
-    console.log(
-      "🚀 ~ highlightType ~ highlightedNodes:",
-      highlightedNodes.treeSearch
-    );
-    if (highlightedNodes.treeSearch.includes(name)) return "tree-search";
+    const flatTreeSearch = highlightedNodes.treeSearch.flat();
+    if (flatTreeSearch.includes(name)) return "tree-search";
     if (highlightedNodes.monitoringSystems.includes(name)) return "monitoring";
     if (highlightedNodes.markedNotification.includes(name))
       return "notification";

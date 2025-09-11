@@ -10,7 +10,7 @@ export type HighlightType =
   | "unMarkedDevice";
 
 export interface HighlightedNodesState {
-  treeSearch: string[];
+  treeSearch: string[][];
   monitoringSystems: string[];
   markedNotification: string[];
   markedOutage: string[];
@@ -36,17 +36,17 @@ const highlightedNodesSlice = createSlice({
       action: PayloadAction<{ type: HighlightType; nodeNames: string[] | string }>
     ) => {
       const { type, nodeNames } = action.payload;
-      if (type === "treeSearch") {
-        state.treeSearch.push(...nodeNames as string); // Add new search to stack
-      } else if (
-        type === "markedNotification" ||
-        type == "markedOutage" ||
-        type == "markedDevice"
-      ) {
-        state[type].push(nodeNames as string); 
-      } else {
-        (state as any)[type] = nodeNames;
-      }
+        if (type === "treeSearch") {
+          state.treeSearch.push(nodeNames as string[]);
+        } else if (
+          type === "markedNotification" ||
+          type == "markedOutage" ||
+          type == "markedDevice"
+        ) {
+          state[type].push(nodeNames as string);
+        } else {
+          (state as any)[type] = nodeNames;
+        }
     },
     clearHighlightedNodes: (state, action: PayloadAction<HighlightType>) => {
       (state as any)[action.payload] = []; // ✅ Fix here as well

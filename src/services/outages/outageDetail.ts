@@ -20,6 +20,7 @@ export async function fetchOutageDetailWithOmp({
   outageId: number;
   ompId: number;
 }) {
+  console.log("🚀 ~ fetchOutageDetailWithOmp ~ outageId:", outageId)
   return await getData({
     endPoint: `omp-network-detail?ompId=${ompId}&outageId=${outageId}`,
     type: "get",

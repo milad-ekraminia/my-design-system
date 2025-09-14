@@ -112,9 +112,19 @@ const NotificationOperationsContent = ({
       </div>
       <button
         className={getClassNames("menu-item", [
-          [selectLength != 1 || !createDeduxtionStatus(), "disabled"],
+          [
+            selectLength != 1 ||
+              !createDeduxtionStatus() ||
+              singleNotificationItem?.statusCode != 1,
+
+            "disabled",
+          ],
         ])}
-        disabled={selectLength != 1 || !createDeduxtionStatus()}
+        disabled={
+          selectLength != 1 ||
+          !createDeduxtionStatus() ||
+          singleNotificationItem?.statusCode != 1
+        }
         onClick={() => {
           optionsHandler("ata");
         }}
@@ -162,6 +172,7 @@ const NotificationOperationsContent = ({
           <div className="menu-item-text-title">
             <CursurSwipeLeftSvg />
             <span>Kesintiden Ayır</span>
+            
           </div>
         </div>
       </button>

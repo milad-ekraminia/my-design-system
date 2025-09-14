@@ -10,7 +10,6 @@ import { DisabledBellSvg } from "@/assets/icons/disabled-bell-svg";
 
 export const Notification = () => {
   const [paused, setPaused] = useState(false);
-  console.log("🚀 ~ Notification ~ setPaused:", paused);
   const [messages, setMessages] = useState<
     { id: string; summary: string; details: string; type: string }[]
   >([]);

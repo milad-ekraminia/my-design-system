@@ -4,10 +4,11 @@ import { SimulationTreeWrapper } from "./simulation-tree-wrapper";
 import { ActionRows } from "./action-rows";
 import { useSimulatiorTreeNodes } from "@/hooks/ogss/simulation/use-get-simulation-data";
 import {
+  clearCheckedSystems,
   clearHighlightedNodes,
+  setCheckedSystems,
   setHighlightedNodes,
 } from "@/store/app/highlighted-nodes-slice";
-import { getNodesByMonitoringSystems } from "@/helpers/get-nodes-by-monitoring-system";
 import { searchNodeInTree } from "@/helpers/get-matching-node-names";
 import { useDispatch, useSelector } from "react-redux";
 import { InfoModal } from "../outages/info-modal";
@@ -16,6 +17,7 @@ import { OutageTreeDetails } from "../outages/outage-tree-detail";
 import { closeDrawer } from "@/store/app/drawer-slice";
 import { setFullscreen } from "@/store/app/ogss-layout-slice";
 import { transformTreeData } from "@/helpers/tree-utils";
+import { applyCheckedSystems } from "@/helpers/ogss-apply-checked-systems";
 
 export const Simulation = () => {
   const dispatch = useDispatch();
@@ -28,9 +30,9 @@ export const Simulation = () => {
   const [showUnWatched, setShowUnWatched] = useState(true);
   const [showInformation, setShowInformation] = useState(false);
   const [searchValue, setSearchValue] = useState("");
-  const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
-  type MonitoringSystem = "OSOS" | "SCADA";
-
+  const checkedSystems = useSelector(
+    (state: any) => state.highlightedNodes.checkedSystems
+  );
   const onClickHandler = (params: string) => {
     setParam(params);
   };
@@ -55,40 +57,15 @@ export const Simulation = () => {
     dispatch(clearHighlightedNodes("markedNotification"));
     dispatch(clearHighlightedNodes("markedOutage"));
     dispatch(clearHighlightedNodes("markedDevice"));
-    setCheckedSystems([]);
+    dispatch(clearCheckedSystems());
   };
   const toggleCheckbox = (system: string, isChecked: boolean) => {
     const newChecked = isChecked
       ? [...checkedSystems, system]
-      : checkedSystems.filter((s) => s !== system);
+      : checkedSystems.filter((s: any) => s !== system);
 
-    setCheckedSystems(newChecked);
-
-    if (system === "İzlenmeyenler") {
-      if (data) {
-        const matched = isChecked
-          ? getNodesByMonitoringSystems(data, [], true)
-          : [];
-        dispatch(
-          setHighlightedNodes({ type: "unMarkedDevice", nodeNames: matched })
-        );
-      }
-    } else {
-      const validSystems = newChecked.filter((s): s is MonitoringSystem =>
-        ["OSOS", "SCADA"].includes(s)
-      );
-
-      if (data && validSystems.length > 0) {
-        const matched = getNodesByMonitoringSystems(data, validSystems, false);
-        dispatch(
-          setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
-        );
-      } else {
-        dispatch(
-          setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] })
-        );
-      }
-    }
+    dispatch(setCheckedSystems(newChecked));
+    applyCheckedSystems(newChecked, data, dispatch);
   };
   useEffect(() => {
     return () => {
@@ -102,8 +79,14 @@ export const Simulation = () => {
       ];
 
       highlightTypes.forEach((type) => dispatch(clearHighlightedNodes(type)));
+      dispatch(clearCheckedSystems());
     };
   }, []);
+  useEffect(() => {
+    if (data && checkedSystems.length > 0) {
+      applyCheckedSystems(checkedSystems, data, dispatch);
+    }
+  }, [data, checkedSystems, dispatch]);
   const { isOpen, type, id, rowData } = useSelector(
     (state: any) => state.drawer
   );

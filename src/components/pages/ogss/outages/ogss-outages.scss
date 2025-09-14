@@ -140,6 +140,23 @@
           }
         }
       }
+      &__footer {
+        width: 100%;
+        @include flex-center(center, center);
+
+        .pagination-container {
+          display: flex;
+          height: 64px;
+          padding: 0;
+          justify-content: space-between;
+          align-items: center;
+          width: 100%;
+          .pagination-wrapper-total-count {
+            align-items: flex-start;
+            gap: 0;
+          }
+        }
+      }
     }
     .outage-tree-wrapper {
       @include flex-center(flex-start, flex-start);

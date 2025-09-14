@@ -1,103 +1,76 @@
 @use "/src/assets/styles/mixins" as *;
-
-.reports-table {
+.reports-wrapper {
   width: 100%;
   grid-column: span 12;
-  border-radius: var(--radius-2xl);
-  border: 1px solid var(--border-primary);
-  background: var(--bg-secondary);
-
-  box-shadow: 0px 1px 2px 0px var(--shadow-xs);
-  display: flex;
-  padding: var(--spacing-xl);
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--spacing-3xl);
-  flex: 1 0 0;
-  align-self: stretch;
-  @include respond-to("2xl") {
-    grid-column: span 8;
-  }
-  &__header {
+  .reports-table {
     width: 100%;
-    @include flex-center(space-between, center);
-    .box {
-      display: flex;
-      align-items: center;
-      gap: var(--spacing-md);
-    }
-    .select-input__dropdown{
-      width: 350px;
-    }
-  }
-}
-.reports-card-column {
-  grid-column: span 3;
-  overflow: auto;
-  @include respond-to("2xl") {
-    grid-column: span 4;
-  }
-  &__list-item {
-    width: 100%;
+    border-radius: var(--radius-2xl);
+    border: 1px solid var(--border-primary);
+    background: var(--bg-secondary);
+    box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+    display: flex;
     padding: var(--spacing-xl);
-    gap: var(--spacing-xl);
-    align-self: stretch;
-    @include border-style(var(--border-disabled-subtle), var(--radius-2xl));
-
-    background: var(--bg-secondary-alt);
-    @include flex-center(space-between, flex-start);
     flex-direction: column;
-    .item-rows {
+    align-items: flex-start;
+    gap: var(--spacing-3xl);
+    flex: 1 0 0;
+    align-self: stretch;
+    @include respond-to("2xl") {
+      grid-column: span 8;
+    }
+    &__header {
       width: 100%;
-      @include flex-center(flex-start, flex-start);
-      flex-direction: column;
-      gap: 11px;
-      .item-row {
-        width: 100%;
-        @include text-style(text-secondary-700, text-md, 500, text-md);
-        @include flex-center(space-between, center);
+      @include flex-center(space-between, center);
+      padding: var(--spacing-xl);
+      .title {
+        @include flex-center(flex-start, center);
+        gap: var(--spacing-md);
+        @include text-style(text-primary-900, text-md, 600, text-md);
       }
     }
-    .handlers {
-      width: 100%;
-      @include flex-center(space-around, center);
-      gap: var(--space-4);
-      button {
-        width: 100%;
+  }
+
+  .reports-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: var(--spacing-3xl);
+    gap: var(--spacing-3xl);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-2xl);
+
+    &__item {
+      @include flex-center(space-between, flex-start);
+      padding: var(--spacing-xl);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-secondary);
+      background: var(--bg-primary);
+      box-shadow: 0 1px 2px 0 var(--shadow-xs);
+      position: relative;
+      .content {
+        @include flex-center(flex-start, flex-start);
+        flex-direction: column;
+        gap: var(--spacing-3xl);
+        .title {
+          @include text-style(text-secondary-700, text-xl, 500, text-xl);
+        }
+        .actions {
+          @include flex-center(flex-start, center);
+          gap: var(--spacing-md);
+        }
+      }
+      .icon-wrapper {
+        position: absolute;
+        bottom: 0;
+        right: calc(var(--spacing-xl) + 21px);
+        @include flex-center(center, flex-end);
       }
     }
   }
 }
-.reports-date__modal {
-  @include flex-center(flex-start, flex-start);
-  flex-direction: column;
-  width: 592px;
-  &-header {
-    width: 100%;
-    padding: var(--spacing-3xl);
-    .title {
-      @include text-style(text-primary-900, text-lg, 600, text-lg);
-    }
-  }
-  &-body {
-    border-top: 1px solid var(--border-secondary);
-    border-bottom: 1px solid var(--border-secondary);
-    width: 100%;
-    padding: var(--spacing-xl) var(--spacing-3xl);
-    @include flex-center(flex-start, flex-start);
-    flex-direction: column;
-    gap: var(--spacing-lg);
-    .date-input {
-      width: 100%;
-    }
-  }
-  &-footer {
-    width: 100%;
-    padding: var(--spacing-3xl);
-    @include flex-center(flex-start, flex-start);
-    gap: var(--spacing-lg);
-    button {
-      width: 100%;
-    }
+.report-card-info-wrapper {
+  height: fit-content;
+  min-height: 160px;
+  .report-card-info {
+    @include text-style(text-secondary-700, text-md, 400, text-md);
   }
 }

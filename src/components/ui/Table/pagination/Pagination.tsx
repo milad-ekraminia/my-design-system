@@ -69,7 +69,6 @@ const MemoPagination = ({
     const end = Math.min(pageNumber * pageSize, totalCount);
     if (!totalCount || totalCount === 0 || totalPages === 0) return null;
 
-
     if (start > totalCount || start < 1 || end < 1) return null;
 
     return `${start} – ${end} arası`;
@@ -114,7 +113,7 @@ const MemoPagination = ({
         {!isFullWidth && (
           <Button
             variant="secondary"
-            disabled={currentPage ==1}
+            disabled={currentPage == 1}
             onClick={() => handlePageChange(currentPage - 1)}
           >
             <ArrowLeftSvg />
@@ -122,22 +121,34 @@ const MemoPagination = ({
         )}
         {isFullWidth && (
           <div className="page-numbers">
-            <button
-              className="arrow-btns"
-              style={{ rotate: "180deg", background: "unset" }}
+            <Button
+              variant="secondary"
               disabled={totalPages === 1 || currentPage == 0}
               onClick={() => handlePageChange(0)}
-            >
-              <ChevronRighDoubletSvg />
-            </button>
-            <button
-              className="arrow-btns"
-              style={{ rotate: "180deg", background: "unset" }}
+              leftIcon={
+                <span
+                  className="arrow-btns"
+                  style={{ rotate: "180deg", background: "unset" }}
+                  onClick={() => handlePageChange(0)}
+                >
+                  <ChevronRighDoubletSvg width="20" height="20" />
+                </span>
+              }
+            />
+            <Button
+              variant="secondary"
               disabled={currentPage === 0}
               onClick={() => handlePageChange(currentPage - 1)}
-            >
-              <ChevronRightSvg stroke="#475467" />
-            </button>
+              leftIcon={
+                <span
+                  className="arrow-btns"
+                  style={{ rotate: "180deg", background: "unset" }}
+                >
+                  <ChevronRightSvg stroke="#475467" />
+                </span>
+              }
+            />
+
             {getPageNumbers().map((page, index) => (
               <button
                 key={index}
@@ -154,22 +165,26 @@ const MemoPagination = ({
                 {page}
               </button>
             ))}
-            <button
+            <Button
+              variant="secondary"
               disabled={currentPage === totalPages - 1}
               onClick={() => handlePageChange(currentPage + 1)}
-              className="arrow-btns"
-              style={{ background: "unset" }}
-            >
-              <ChevronRightSvg stroke="#475467" />{" "}
-            </button>
-            <button
-              className="arrow-btns"
-              style={{ background: "unset" }}
+              leftIcon={
+                <span className="arrow-btns" style={{ background: "unset" }}>
+                  <ChevronRightSvg stroke="#475467" />{" "}
+                </span>
+              }
+            />
+            <Button
+              variant="secondary"
               disabled={totalPages === 1 || currentPage === totalPages - 1}
               onClick={() => handlePageChange(totalPages - 1)}
-            >
-              <ChevronRighDoubletSvg />{" "}
-            </button>
+              leftIcon={
+                <span className="arrow-btns" style={{ background: "unset" }}>
+                  <ChevronRighDoubletSvg />{" "}
+                </span>
+              }
+            />
           </div>
         )}
         {!isFullWidth && (

@@ -1,15 +1,43 @@
 export const reportsCards = [
   {
     id: 1,
-    reportName: "Uzun Süreli Kesinti Tazminat",
-    date: "19.12.2023 - 20.12.2023",
-    user: "Ali Veli",
+    title: "Tablo-1 Raporları",
+    info: "Tablo-1 raporu kesinti kodu, kademe, kesintinin yeri,kesintinin sınıfı, kesinti süresi,kesintinin nedeni, kesintinin bölgesi,etkilenen kullanıcı sayısı ve toplam etkilenme süresi hakkında bilgileri tutar. Kapanan kesintilerin tamamı ile ilgili ilk bilgiyi veren tablodur.",
   },
   {
     id: 2,
-    reportName: "Uzun Süreli Kesinti Tazminat",
-    date: "19.12.2023 - 20.12.2024",
-    user: "Ali Veli",
+    title: "Tablo-5 Raporları",
+    info: "Tablo-1 raporu kesinti kodu, kademe, kesintinin yeri,kesintinin sınıfı, kesinti süresi,kesintinin nedeni, kesintinin bölgesi,etkilenen kullanıcı sayısı ve toplam etkilenme süresi hakkında bilgileri tutar. Kapanan kesintilerin tamamı ile ilgili ilk bilgiyi veren tablodur.",
+  },
+  {
+    id: 3,
+    title: "Tablo-3 Raporları",
+    info: "Tablo-1 raporu kesinti kodu, kademe, kesintinin yeri,kesintinin sınıfı, kesinti süresi,kesintinin nedeni, kesintinin bölgesi,etkilenen kullanıcı sayısı ve toplam etkilenme süresi hakkında bilgileri tutar. Kapanan kesintilerin tamamı ile ilgili ilk bilgiyi veren tablodur.",
+  },
+  {
+    id: 3,
+    title: "Tablo-4 Raporları",
+    info: "Tablo-1 raporu kesinti kodu, kademe, kesintinin yeri,kesintinin sınıfı, kesinti süresi,kesintinin nedeni, kesintinin bölgesi,etkilenen kullanıcı sayısı ve toplam etkilenme süresi hakkında bilgileri tutar. Kapanan kesintilerin tamamı ile ilgili ilk bilgiyi veren tablodur.",
+  },
+  {
+    id: 4,
+    title: "Uzun Süreli Kesinti Tazminat Raporları",
+    info: "Tablo-1 raporu kesinti kodu, kademe, kesintinin yeri,kesintinin sınıfı, kesinti süresi,kesintinin nedeni, kesintinin bölgesi,etkilenen kullanıcı sayısı ve toplam etkilenme süresi hakkında bilgileri tutar. Kapanan kesintilerin tamamı ile ilgili ilk bilgiyi veren tablodur.",
+  },
+  {
+    id: 5,
+    title: "Yıllık Kesinti Tazminat Raporları",
+    info: "Tablo-1 raporu kesinti kodu, kademe, kesintinin yeri,kesintinin sınıfı, kesinti süresi,kesintinin nedeni, kesintinin bölgesi,etkilenen kullanıcı sayısı ve toplam etkilenme süresi hakkında bilgileri tutar. Kapanan kesintilerin tamamı ile ilgili ilk bilgiyi veren tablodur.",
+  },
+  {
+    id: 6,
+    title: "Mutabakatı Yapılan  Kesinti Raporları",
+    info: "Tablo-1 raporu kesinti kodu, kademe, kesintinin yeri,kesintinin sınıfı, kesinti süresi,kesintinin nedeni, kesintinin bölgesi,etkilenen kullanıcı sayısı ve toplam etkilenme süresi hakkında bilgileri tutar. Kapanan kesintilerin tamamı ile ilgili ilk bilgiyi veren tablodur.",
+  },
+  {
+    id: 7,
+    title: "CBS Bağlantısallık Raporları",
+    info: "Tablo-1 raporu kesinti kodu, kademe, kesintinin yeri,kesintinin sınıfı, kesinti süresi,kesintinin nedeni, kesintinin bölgesi,etkilenen kullanıcı sayısı ve toplam etkilenme süresi hakkında bilgileri tutar. Kapanan kesintilerin tamamı ile ilgili ilk bilgiyi veren tablodur.",
   },
 ];
 export const reportsColumns = [

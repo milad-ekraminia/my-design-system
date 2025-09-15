@@ -1,6 +1,5 @@
 import { dateFormater } from "../format-data";
 import {
-  NotificationStatus,
   PriorityTypes,
   SourceSystems,
   SubjectTypes,
@@ -348,35 +347,35 @@ export const notificationColumns = (
     },
   },
   // 10. Durum Kodu - Dropdown
-  {
-    header: "Durum Kodu",
-    accessorKey: "statusCode",
-    cell: ({ row }: any) => {
-      const raw = row.original; // your ISO date string
-      const outageStatus = NotificationStatus[raw?.statusCode]; // e.g., "WFM"
-      const translated = outageStatus
-        ? t(`Enum.${outageStatus}`, { defaultValue: outageStatus })
-        : "-";
-      return <>{translated}</>;
-    },
-    filterComponent: () => {
-      const existingFilter = appliedFilters.find((f) => f.key === "statusCode");
+  // {
+  //   header: "Durum Kodu",
+  //   accessorKey: "statusCode",
+  //   cell: ({ row }: any) => {
+  //     const raw = row.original; // your ISO date string
+  //     const outageStatus = NotificationStatus[raw?.statusCode]; // e.g., "WFM"
+  //     const translated = outageStatus
+  //       ? t(`Enum.${outageStatus}`, { defaultValue: outageStatus })
+  //       : "-";
+  //     return <>{translated}</>;
+  //   },
+  //   filterComponent: () => {
+  //     const existingFilter = appliedFilters.find((f) => f.key === "statusCode");
 
-      return (
-        <MultiSelectInput
-          options={enumToOptions(NotificationStatus).map((o) => ({
-            ...o,
-            displayName: t(`Enum.${o.displayName}`),
-          }))}
-          placeholder="Seçiniz"
-          setValue={(value: any) =>
-            onFilterChange("statusCode", "equals", value)
-          }
-          selected={existingFilter?.value as any}
-        />
-      );
-    },
-  },
+  //     return (
+  //       <MultiSelectInput
+  //         options={enumToOptions(NotificationStatus).map((o) => ({
+  //           ...o,
+  //           displayName: t(`Enum.${o.displayName}`),
+  //         }))}
+  //         placeholder="Seçiniz"
+  //         setValue={(value: any) =>
+  //           onFilterChange("statusCode", "equals", value)
+  //         }
+  //         selected={existingFilter?.value as any}
+  //       />
+  //     );
+  //   },
+  // },
 
   // 12. Öncelik - Dropdown
   {

@@ -18,6 +18,9 @@
     @include respond-to("2xl") {
       grid-column: span 8;
     }
+    .table-wrapper {
+      border: solid 1px var(--border-secondary);
+    }
     &__header {
       width: 100%;
       @include flex-center(space-between, center);

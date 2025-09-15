@@ -30,6 +30,7 @@
   }
   &__page {
     &__notification {
+      // grid-template-rows: 44px 164px auto;
       grid-template-rows: 44px 182px auto;
       @include respond-to("lg") {
         grid-template-rows: auto;

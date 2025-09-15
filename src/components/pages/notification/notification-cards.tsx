@@ -4,6 +4,7 @@ import { CancelledNotificationSvg } from "@/assets/icons/cancelled-notification-
 import Card from "@/components/ui/cards/card";
 import CardWithLoader from "@/components/ui/cards/card-with-loader";
 import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
+// import { NewCard } from "@/components/ui/cards/new-card";
 import { calculateChange } from "@/helpers/calculateChange";
 import { getTodayDate } from "@/helpers/get-today-date";
 import { useNotificationCards } from "@/hooks/notifications";
@@ -24,7 +25,8 @@ const NotificationCards = () => {
       current: response?.activeNotificationCount?.data?.activeNotificationCount,
       previous:
         response?.activeNotificationCount?.data?.previousNotificationCount,
-      icon: <ActiveNotificationCardSvg />,
+      // icon: <ActiveNotificationCardSvg width='48' height='48' />,
+      icon: <ActiveNotificationCardSvg  />,
       hasInfo: true,
     },
     {
@@ -33,6 +35,7 @@ const NotificationCards = () => {
       loader: response?.cancelNotificationCount?.isLoading,
       current: response?.cancelNotificationCount?.data?.cancelNotificationCount,
       previous: response?.cancelNotificationCount?.data?.previousCount,
+      // icon: <CancelledNotificationSvg width='48' height='48' />,
       icon: <CancelledNotificationSvg />,
     },
     {
@@ -43,7 +46,8 @@ const NotificationCards = () => {
         response?.outagesAssignedNotificationCount?.data
           ?.outagesAssignedNotificationCount,
       previous: response?.outagesAssignedNotificationCount?.data?.previousCount,
-      icon: <AssignedNotificationSvg />,
+      // icon: <AssignedNotificationSvg width='48' height='48' />,
+      icon: <AssignedNotificationSvg  />,
     },
   ];
 
@@ -60,6 +64,16 @@ const NotificationCards = () => {
           );
 
           return (
+            // <NewCard
+            //   key={key}
+            //   title={title}
+            //   count={current}
+            //   periodicCount={previous}
+            //   percent={percentageChange}
+            //   chartStatus={isIncrease}
+            //   svgIcon={icon}
+            //   hasInfo={hasInfo ?? false}
+            // />
             <Card
               key={key}
               title={title}

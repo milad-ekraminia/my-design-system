@@ -1,5 +1,5 @@
 import { AlertSvg } from "@/assets/icons/alert-svg";
-import { ReportFileSvg } from "@/assets/icons/report-file-svg";
+// import { ReportFileSvg } from "@/assets/icons/report-file-svg";
 import { Button } from "@/components/ui/button/button";
 import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
 import { useState } from "react";
@@ -40,9 +40,7 @@ export const ReportCard = ({
           </PortalDropdownWrapper>
         </div>
       </div>
-      <div className="icon-wrapper">
-        <ReportFileSvg />
-      </div>
+      <div className="icon-wrapper">{item.Icon ? <item.Icon /> : null}</div>
     </div>
   );
 };

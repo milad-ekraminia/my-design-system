@@ -13,6 +13,8 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps }) => {
   );
 
   const getOutageColor = (value: string): string => {
+        console.log("🚀 ~ getNotificawerftionColor ~ value:", value);
+
     if (value === '0') return "#E4E7EC";
     if (value === '0-1') return "#D1E9FF";
     if (value === '1-2') return "#84CAFF";
@@ -22,6 +24,7 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps }) => {
   };
 
   const getNotificationColor = (value: number): string => {
+    console.log("🚀 ~ getNotificationColor ~ value:", value)
     if (value === 0) return "#E4E7EC";
     if (value > 0 && value <= 1000) return "#D1E9FF";
     if (value > 1000 && value <= 2000) return "#84CAFF";

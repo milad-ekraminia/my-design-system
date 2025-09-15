@@ -27,7 +27,7 @@ const SimulationTree = ({
   setData,
   renderKey,
 }: TreeChartProps) => {
-  const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
+  const highlightedNodes = useSelector((state: any) => state?.highlightedNodes);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate] = useState({ x: 696, y: 200 });
@@ -35,8 +35,8 @@ const SimulationTree = ({
 
   const nodeSize = { x: 260, y: 200 };
   const foreignObjectProps = {
-    width: nodeSize.x,
-    height: nodeSize.y,
+    width: nodeSize?.x,
+    height: nodeSize?.y,
     x: -90,
     y: -52,
   };
@@ -70,7 +70,7 @@ const SimulationTree = ({
   };
 
   const getParentNode = async () => {
-    const parentId = data[0].parentId;
+    const parentId = data?.[0]?.parentId;
     setIsParentLoading(true);
 
     try {
@@ -105,15 +105,15 @@ const SimulationTree = ({
     return data
       .map((item: any) => {
         const newItem = { ...item };
-        if (newItem.children && newItem.children.length > 0) {
-          newItem.children = filterUntrackedItems(newItem.children);
+        if (newItem?.children && newItem?.children?.length > 0) {
+          newItem.children = filterUntrackedItems(newItem?.children);
         }
         const hasMonitoringData =
-          newItem.monitoringSystemInfoList.monitoringSystemInfoDetails.length >
+          newItem.monitoringSystemInfoList?.monitoringSystemInfoDetails?.length >
           0;
         if (
           hasMonitoringData ||
-          (newItem.children && newItem.children.length > 0)
+          (newItem?.children && newItem.children?.length > 0)
         ) {
           return newItem;
         }

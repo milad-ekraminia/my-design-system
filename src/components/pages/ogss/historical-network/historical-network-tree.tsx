@@ -35,8 +35,8 @@ const HistoricalTreeChart = ({
 
   const nodeSize = { x: 260, y: 200 };
   const foreignObjectProps = {
-    width: nodeSize.x,
-    height: nodeSize.y,
+    width: nodeSize?.x,
+    height: nodeSize?.y,
     x: -90,
     y: -60,
   };
@@ -48,7 +48,7 @@ const HistoricalTreeChart = ({
   };
 
   const getParentNode = async () => {
-    const parentId = data[0].parentId;
+    const parentId = data?.[0]?.parentId;
     setIsParentLoading(true);
 
     try {
@@ -76,15 +76,15 @@ const HistoricalTreeChart = ({
     return data
       .map((item: any) => {
         const newItem = { ...item };
-        if (newItem.children && newItem.children.length > 0) {
-          newItem.children = filterUntrackedItems(newItem.children);
+        if (newItem?.children && newItem?.children.length > 0) {
+          newItem.children = filterUntrackedItems(newItem?.children);
         }
         const hasMonitoringData =
-          newItem.monitoringSystemInfoList.monitoringSystemInfoDetails.length >
+          newItem?.monitoringSystemInfoList?.monitoringSystemInfoDetails?.length >
           0;
         if (
           hasMonitoringData ||
-          (newItem.children && newItem.children.length > 0)
+          (newItem?.children && newItem?.children?.length > 0)
         ) {
           return newItem;
         }
@@ -107,7 +107,7 @@ const HistoricalTreeChart = ({
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (
         <Loader />
-      ) : data.length > 0 ? (
+      ) : data?.length > 0 ? (
         <Tree
           key={renderKey}
           zoom={1}

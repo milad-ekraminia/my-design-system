@@ -24,7 +24,6 @@ export const useOutageDetailWithOutage = ({
   version?: any;
   nodeType?: "simulation" | "historical" | "outage";
 }) => {
-  console.log("🚀 ~ useOutageDetailWithOutage ~ d:", ompId, version, nodeType);
   return useQuery({
     queryKey: [
       nodeType,

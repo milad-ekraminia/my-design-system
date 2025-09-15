@@ -90,7 +90,6 @@ export const Simulation = () => {
   const { isOpen, type, id, rowData } = useSelector(
     (state: any) => state.drawer
   );
-  console.log("🚀 ~ Simulation ~ id:", id, rowData);
   useEffect(() => {
     dispatch(setFullscreen(showFull));
     return () => {

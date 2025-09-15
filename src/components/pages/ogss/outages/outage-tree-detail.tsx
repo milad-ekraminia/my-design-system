@@ -23,11 +23,7 @@ export const OutageTreeDetails = ({
   nodeType = "outage",
 }: OperationsSectionProps) => {
   const tabs = useSelector((state: any) => state.outageTabs);
-  console.log(
-    "🚀 ~ OutageTreeDetails ~ tabs:",
-    clickedNode ? selectedRows[0] : undefined,
-    selectedRows[0]
-  );
+ 
   const tabList: any = Object.entries(tabs).map(([tabId, data]) => ({
     tabId,
     ...(typeof data === "object" && data !== null ? data : {}),

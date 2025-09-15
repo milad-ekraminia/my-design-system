@@ -1,10 +1,10 @@
 import { ActiveNotificationCardSvg } from "@/assets/icons/active-notification-card-svg";
-import { AssignedNotificationSvg } from "@/assets/icons/assigned-notification-svg";
 import { CancelledNotificationSvg } from "@/assets/icons/cancelled-notification-svg";
-import Card from "@/components/ui/cards/card";
+import { NoPowerSvg } from "@/assets/icons/no-power-svg";
+// import Card from "@/components/ui/cards/card";
 import CardWithLoader from "@/components/ui/cards/card-with-loader";
 import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
-// import { NewCard } from "@/components/ui/cards/new-card";
+import { NewCard } from "@/components/ui/cards/new-card";
 import { calculateChange } from "@/helpers/calculateChange";
 import { getTodayDate } from "@/helpers/get-today-date";
 import { useNotificationCards } from "@/hooks/notifications";
@@ -25,8 +25,11 @@ const NotificationCards = () => {
       current: response?.activeNotificationCount?.data?.activeNotificationCount,
       previous:
         response?.activeNotificationCount?.data?.previousNotificationCount,
-      // icon: <ActiveNotificationCardSvg width='48' height='48' />,
-      icon: <ActiveNotificationCardSvg  />,
+      icon: (
+        <ActiveNotificationCardSvg width="48" height="48" stroke="#2E90FA" />
+      ),
+      theme: "blue",
+      // icon: <ActiveNotificationCardSvg  />,
       hasInfo: true,
     },
     {
@@ -35,8 +38,9 @@ const NotificationCards = () => {
       loader: response?.cancelNotificationCount?.isLoading,
       current: response?.cancelNotificationCount?.data?.cancelNotificationCount,
       previous: response?.cancelNotificationCount?.data?.previousCount,
-      // icon: <CancelledNotificationSvg width='48' height='48' />,
-      icon: <CancelledNotificationSvg />,
+      icon: <NoPowerSvg width="48" height="48" stroke="#FDB022" />,
+      theme: "yellow",
+      // icon: <CancelledNotificationSvg />,
     },
     {
       key: "energizedOutage",
@@ -46,15 +50,18 @@ const NotificationCards = () => {
         response?.outagesAssignedNotificationCount?.data
           ?.outagesAssignedNotificationCount,
       previous: response?.outagesAssignedNotificationCount?.data?.previousCount,
-      // icon: <AssignedNotificationSvg width='48' height='48' />,
-      icon: <AssignedNotificationSvg  />,
+      icon: (
+        <CancelledNotificationSvg width="48" height="48" stroke="#9B8AFB" />
+      ),
+      theme: "purple",
+      // icon: <AssignedNotificationSvg  />,
     },
   ];
 
   return (
     <CardsWrapper variant="notification-outage">
       {cardConfigs.map(
-        ({ key, title, current, previous, icon, loader, hasInfo }) => {
+        ({ key, title, current, previous, icon, loader, hasInfo, theme }) => {
           if (loader) return <CardWithLoader key={key} />;
           if (current == null || previous == null) return null;
 
@@ -64,7 +71,18 @@ const NotificationCards = () => {
           );
 
           return (
-            // <NewCard
+            <NewCard
+              key={key}
+              title={title}
+              count={current}
+              periodicCount={previous}
+              percent={percentageChange}
+              chartStatus={isIncrease}
+              svgIcon={icon}
+              hasInfo={hasInfo ?? false}
+              theme={theme}
+            />
+            // <Card
             //   key={key}
             //   title={title}
             //   count={current}
@@ -74,16 +92,6 @@ const NotificationCards = () => {
             //   svgIcon={icon}
             //   hasInfo={hasInfo ?? false}
             // />
-            <Card
-              key={key}
-              title={title}
-              count={current}
-              periodicCount={previous}
-              percent={percentageChange}
-              chartStatus={isIncrease}
-              svgIcon={icon}
-              hasInfo={hasInfo ?? false}
-            />
           );
         }
       )}

@@ -82,7 +82,6 @@ export const DetailListDocuments = ({
     tableName: "plannedOutageDetailListDocuments",
     allColumns: columns,
   });
-  console.log("🚀 ~ isOpen:", isOpen)
   return (
     <>
       <Table

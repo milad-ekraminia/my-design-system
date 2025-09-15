@@ -117,11 +117,6 @@ const TableHeaderMemo = ({
                 const columnId = header.column.id as string;
                 const filterComponent =
                   (header?.column?.columnDef as any)?.filterComponent || null;
-                console.log(
-                  "🚀 ~ TableHeaderMemo ~ filterComponent:",
-                  // filterComponent,
-                  header?.column?.columnDef
-                );
 
                 // Find current filter for this column if any
                 const currentFilter = getFilterForColumn(columnId);

@@ -4,7 +4,7 @@ export const ShortArrowUpSvg = ({
   width = "10",
   height = "10",
   fill = "",
-  stroke = "#F79009",
+  stroke = "currentColor",
 }: SvgProps) => {
   return (
     <svg

@@ -1,51 +1,48 @@
 import { SvgProps } from "@/types/icons/types";
 
 export const PlannedOutageCardSvg = ({
-  width = "76",
-  height = "76",
+  width = "48",
+  height = "48",
   fill = "none",
-  stroke = "#FDB022",
+  stroke = "#F97066",
 }: SvgProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width={width}
       height={height}
-      viewBox="0 0 76 76"
+      viewBox="0 0 48 48"
       fill={fill}
     >
       <path
-        d="M24.1195 10.2384V19.4923"
+        d="M24 42H12C8.68629 42 6 39.3137 6 36V15C6 11.6863 8.68629 9 12 9H36C39.3137 9 42 11.6863 42 15V24"
         stroke={stroke}
-        strokeWidth="4"
+        strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M51.8809 10.2384V19.4923"
+        d="M15 6V12"
         stroke={stroke}
-        strokeWidth="4"
+        strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M31.8309 65.7616H19.4924C14.3816 65.7616 10.2385 61.6185 10.2385 56.5077V24.1192C10.2385 19.0084 14.3816 14.8654 19.4924 14.8654H56.5078C61.6186 14.8654 65.7616 19.0084 65.7616 24.1192V31.8308"
+        d="M33 6V12"
         stroke={stroke}
-        strokeWidth="4"
+        strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path
-        d="M51.5508 47.2014V52.6242L55.8137 55.2245"
+      <circle
+        cx="36"
+        cy="36"
+        r="5"
         stroke={stroke}
-        strokeWidth="4"
+        strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
-      />
-      <path
-        d="M51.8808 65.7616C48.1993 65.7616 44.6685 64.2994 42.0653 61.6962C39.4621 59.093 38 55.5623 38 51.8808C38.114 44.2576 44.2698 38.1073 51.8931 38C56.8522 38.0022 61.4335 40.6499 63.9111 44.9457C66.3888 49.2416 66.3864 54.5329 63.905 58.8265C61.4235 63.1201 56.8399 65.7638 51.8808 65.7616"
-        stroke={stroke}
-        strokeWidth="4"
       />
     </svg>
   );

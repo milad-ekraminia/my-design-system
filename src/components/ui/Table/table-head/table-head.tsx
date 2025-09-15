@@ -98,6 +98,7 @@ const TableHeaderMemo = ({
       onSortChange(columnId, "Desc");
     }
   };
+  
 
   return (
     <thead className="table-head" data-testid="header">
@@ -131,7 +132,7 @@ const TableHeaderMemo = ({
                 // Sıralama durumu
                 const canSort =
                   (header?.column?.columnDef as any)?.enableSorting !== false;
-
+console.log("🚀 ~ handleSortClick ~ onSortChange:", canSort && !!onSortChange);
                 return (
                   <th
                     ref={thRef}

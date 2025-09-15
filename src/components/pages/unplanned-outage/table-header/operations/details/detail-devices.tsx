@@ -36,6 +36,7 @@ export const DetailDevices = ({ chosenRows }: { chosenRows: any }) => {
       pageChangeHanlder={handlePageChange}
       columnOrder={columnOrder}
       setColumnOrder={setColumnOrder}
+      totalCount={data?.data?.totalCount ?? 0}
     />
   );
 };

@@ -42,6 +42,7 @@ export const DetailInterruptions = ({
       pageChangeHanlder={handlePageChange}
       columnOrder={columnOrder}
       setColumnOrder={setColumnOrder}
+      totalCount={data?.data?.totalCount ?? 0}
     />
   );
 };

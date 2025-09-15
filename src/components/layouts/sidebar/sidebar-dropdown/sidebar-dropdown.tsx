@@ -43,7 +43,7 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
         <Tabs
           tabs={tabs}
           activeTab={"Test 2"}
-          onTabClick={(tabIndex) => console.log(`Tab ${tabIndex} clicked`)}
+          onTabClick={(tabIndex:any) => console.log(`Tab ${tabIndex} clicked`)}
         />
       </div>
       <div className="profile-info__dropdown-lowerside">

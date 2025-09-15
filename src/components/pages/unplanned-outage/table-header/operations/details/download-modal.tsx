@@ -81,20 +81,24 @@ const DownloadModal = ({
     );
   };
 
-
   const getFilePreview = (file: File, previewUrl: string) => {
     if (file.type.startsWith("image/")) {
       return (
         <img
           src={previewUrl}
           alt={file.name}
-          style={{ maxWidth: "100%", maxHeight: "45px", borderRadius: "8px",margin:"auto 0" }}
+          style={{
+            maxWidth: "100%",
+            maxHeight: "45px",
+            borderRadius: "8px",
+            margin: "auto 0",
+          }}
         />
       );
     }
 
     if (file.type === "application/pdf") {
-      return <PdfFileSvg  />;
+      return <PdfFileSvg />;
     }
 
     if (
@@ -110,7 +114,6 @@ const DownloadModal = ({
     ) {
       return <XlsFileSvg />;
     }
-
   };
   return (
     <div className="outage-download-modal">
@@ -167,7 +170,9 @@ const DownloadModal = ({
       </div>
 
       <div className="outage-download-modal__footer">
-        <Button variant="secondary">İptal</Button>
+        <Button variant="secondary" onClick={onClose}>
+          İptal
+        </Button>
         <Button variant="primary" onClick={handleUpload}>
           {uploadFile?.isPending ? "yükleniyor" : "Kaydet"}
         </Button>

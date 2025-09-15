@@ -43,13 +43,17 @@ const NotificationOperationsContent = ({
       const notificationItem = data?.find(
         (item: any) => item.notificationId === row
       );
-      if (notificationItem?.outageId == 1 && notificationItem?.statusCode == 1)
+      if (
+        !!notificationItem?.outageId &&
+        notificationItem?.outageStatus == "NotOutageRelated"
+      )
         status = false;
       else status = true;
     });
 
     return status;
   };
+
   const tooltipHandler = (condition: ConditionTypes) => {
     if (condition == "one") {
       if (selectLength > 1) {
@@ -115,7 +119,7 @@ const NotificationOperationsContent = ({
           [
             selectLength != 1 ||
               !createDeduxtionStatus() ||
-              singleNotificationItem?.statusCode != 1,
+              singleNotificationItem?.outageStatus != 'NotOutageRelated',
 
             "disabled",
           ],
@@ -123,7 +127,7 @@ const NotificationOperationsContent = ({
         disabled={
           selectLength != 1 ||
           !createDeduxtionStatus() ||
-          singleNotificationItem?.statusCode != 1
+          singleNotificationItem?.outageStatus != 'NotOutageRelated'
         }
         onClick={() => {
           optionsHandler("ata");
@@ -172,7 +176,6 @@ const NotificationOperationsContent = ({
           <div className="menu-item-text-title">
             <CursurSwipeLeftSvg />
             <span>Kesintiden Ayır</span>
-            
           </div>
         </div>
       </button>

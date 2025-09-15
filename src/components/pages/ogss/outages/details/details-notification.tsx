@@ -56,6 +56,7 @@ export const DetailTreeNotifications = ({
       pageChangeHanlder={handlePageChange}
       columnOrder={columnOrder}
       setColumnOrder={setColumnOrder}
+      totalCount={data?.data?.totalCount ?? 0}
     />
   );
 };

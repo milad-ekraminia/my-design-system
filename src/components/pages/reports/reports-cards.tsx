@@ -15,7 +15,7 @@ export const reportsCards = [
   {
     id: 2,
     title: "Tablo-5 Raporları",
-    info: "Tablo5 Raporları kesinti süreleri ve sıklığı ile ilgili bilgi verir. Bu bilgileri kullanıcı özelliklerine ve bildirim durumuna göre ayırarak formül hesaplamaları ile sunar.",
+    info: "Tablo-5 Raporları kesinti süreleri ve sıklığı ile ilgili bilgi verir. Bu bilgileri kullanıcı özelliklerine ve bildirim durumuna göre ayırarak formül hesaplamaları ile sunar.",
     Icon: ReportFileSvg,
   },
   {
@@ -33,27 +33,27 @@ export const reportsCards = [
   {
     id: 4,
     title: "Uzun Süreli Kesinti Tazminat Raporları",
-    info: "enerji sektöründe EPDK düzenlemeleri kapsamında dağıtım şirketleri tarafından hazırlanan, tüketicilere ödenmesi gereken kesinti tazminatlarının hesaplandığı resmi rapordur.",
+    info: "Uzun Süreli Kesinti Tazminat Raporu enerji sektöründe EPDK düzenlemeleri kapsamında dağıtım şirketleri tarafından hazırlanan, tüketicilere ödenmesi gereken kesinti tazminatlarının hesaplandığı resmi rapordur.",
     Icon: ReportFileOutageSvg,
   },
   {
     id: 5,
     title: "Yıllık Kesinti Tazminat Raporları",
-    info: "Elektrik Dağıtım ve Perakende Satış Hizmet Kalitesi Yönetmeliği kapsamında, bir dağıtım şirketinin, bir takvim yılı içinde gerçekleşen uzun süreli planlı ve plansız kesintiler nedeniyle müşterilere otomatik olarak ödediği veya faturalarına mahsup ettiği tazminatların tamamını resmi olarak belgelediği rapordur.",
+    info: "Yıllık Kesinti Tazminat Raporu Elektrik Dağıtım ve Perakende Satış Hizmet Kalitesi Yönetmeliği kapsamında, bir dağıtım şirketinin, bir takvim yılı içinde gerçekleşen uzun süreli planlı ve plansız kesintiler nedeniyle müşterilere otomatik olarak ödediği veya faturalarına mahsup ettiği tazminatların tamamını resmi olarak belgelediği rapordur.",
 
     Icon: ReportFileOutageGlobeSvg,
   },
   {
     id: 6,
     title: "Mutabakatı Yapılan  Kesinti Raporları",
-    info: "iki farklı sistem, kurum veya taraf arasında bulunan kayıtların (ör. tüketim, fatura, ödeme, tazminat, sayaç verisi, tahakkuk vb.) karşılaştırılması ve tutarlılığının teyit edilmesi amacıyla hazırlanır.",
+    info: "Mutabakat raporu, iki farklı sistem, kurum veya taraf arasında bulunan kayıtların (ör. tüketim, fatura, ödeme, tazminat, sayaç verisi, tahakkuk vb.) karşılaştırılması ve tutarlılığının teyit edilmesi amacıyla hazırlanır.",
 
     Icon: ReportsHandInHandSvg,
   },
   {
     id: 7,
     title: "CBS Bağlantısallık Raporları",
-    info: "şebekenin doğru ve güncel şekilde modellenip modellenmediğini kontrol eden, “şebeke elemanları arasındaki bağlantıların” doğru olup olmadığını gösteren rapordur.",
+    info: "CBS (Coğrafi Bilgi Sistemi) bağlantısallık raporları, şebekenin doğru ve güncel şekilde modellenip modellenmediğini kontrol eden, “şebeke elemanları arasındaki bağlantıların” doğru olup olmadığını gösteren rapordur.",
 
     Icon: ReportsWarningSvg,
   },

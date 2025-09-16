@@ -59,7 +59,12 @@ const ArchiveOutage = ({
     onCancel();
   };
   const archiveOutage = useArchiveOutage();
-
+  const unPlannedOutageKeys = [
+    ["activeUnplannedOutage"],
+    ["energizedOutage"],
+    ["archiveOutageCount"],
+    ["outages"],
+  ];
   const onConfirm = () => {
     archiveOutage.mutate(
       {
@@ -67,7 +72,9 @@ const ArchiveOutage = ({
       },
       {
         onSuccess: (data) => {
-          queryClient.invalidateQueries({ queryKey: ["outages"] });
+          unPlannedOutageKeys.forEach((key) =>
+            queryClient.invalidateQueries({ queryKey: key })
+          );
           const { responseMessage, responseStatusCode } = data ?? {};
           if (responseStatusCode === 600) {
             showToast(responseMessage, "success");
@@ -88,11 +95,12 @@ const ArchiveOutage = ({
   };
 
   const [selectedArchiveRows, setSelectedArchiveRows] = useState<number[]>(
-    tableRows?.map((item) => {
-      if (!!item?.reason && !!item?.cause && !!item?.outageSource) {
-        return item?.outageId;
-      }
-    }) ?? []
+    () =>
+      tableRows
+        ?.filter(
+          (item) => !!item?.reason && !!item?.cause && !!item?.outageSource
+        )
+        ?.map((item) => item.outageId) ?? []
   );
 
   const selectRowsHandler = (id: number, isAll = false) => {
@@ -143,6 +151,8 @@ const ArchiveOutage = ({
     tableName: "unPlannedOutageArchive",
     allColumns: outageColumns,
   });
+  console.log("🚀 ~ selectedArchiveRows:", selectedArchiveRows);
+
   return (
     <NotificationModal
       isOpen={isOpen}

@@ -87,9 +87,11 @@ export const useOutageActions = (
   const handleConfirm = ({
     chosenRows,
     formValues,
+    onSuccess,
   }: {
     chosenRows: number[];
     formValues: { reason: number; description: string };
+    onSuccess?: any;
   }) => {
     if (modalValues.type === "cancel-notif") {
       if (cancelationStep === 0) {
@@ -115,6 +117,7 @@ export const useOutageActions = (
                   setCancelationStep(0);
                   setIsModalOpen(false);
                 }
+                onSuccess?.();
                 if (setSelectedRows) setSelectedRows([]);
               },
             }
@@ -139,6 +142,7 @@ export const useOutageActions = (
                   setCancelationStep(0);
                   setIsModalOpen(false);
                 }
+                onSuccess?.();
               },
             }
           );
@@ -164,6 +168,7 @@ export const useOutageActions = (
               setIsModalOpen(false);
             }
             if (setSelectedRows) setSelectedRows([]);
+            onSuccess?.();
           },
         }
       );

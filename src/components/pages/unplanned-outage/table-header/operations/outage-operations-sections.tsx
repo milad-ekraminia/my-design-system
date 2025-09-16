@@ -40,9 +40,11 @@ interface OperationsSectionProps {
   handleConfirm: ({
     chosenRows,
     formValues,
+    onSuccess,
   }: {
     chosenRows: number[];
     formValues: { reason: number; description: string };
+    onSuccess?: any;
   }) => void;
   handleCancel: () => void;
   modalSizeHanlder: () => void;
@@ -73,7 +75,18 @@ const OutageOperationSections = ({
     description: "",
   });
   const [chosenRows, setChosenRows] = useState<number[]>([]);
-
+  const handleSubmitForm = () => {
+    handleConfirm({
+      chosenRows: selectedRows,
+      formValues,
+      onSuccess: () => {
+        setFormValues({
+          reason: -1,
+          description: "",
+        });
+      },
+    });
+  };
   return (
     <>
       {modalValues?.type == "cancel-notif" ? (
@@ -82,7 +95,7 @@ const OutageOperationSections = ({
           onClose={handleCloseModal}
           title={modalValues.title}
           onConfirm={() => {
-            handleConfirm({ chosenRows: selectedRows, formValues });
+            handleSubmitForm();
           }}
           onCancel={handleCancel}
           submitButtonText={"Onayla"}
@@ -107,7 +120,7 @@ const OutageOperationSections = ({
           onClose={handleCloseModal}
           title={modalValues.title}
           onConfirm={() => {
-            handleConfirm({ chosenRows: selectedRows, formValues });
+            handleSubmitForm();
           }}
           onCancel={handleCancel}
           submitButtonText={"Onayla"}

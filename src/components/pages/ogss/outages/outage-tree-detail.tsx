@@ -77,6 +77,7 @@ export const OutageTreeDetails = ({
         treeData={treeData}
         parentItemData={parentItemData}
         activeOutageId={activeOutageId}
+        nodeType={nodeType}
       />
     </Drawer>
   );

@@ -7,7 +7,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { closeDrawer } from "@/store/app/drawer-slice";
 import Details from "@/components/pages/notification/table-header/operations/details/details";
 import { ToastProvider } from "@/providers/toast-provider";
-import { DetailDrawerWrapper } from "@/components/pages/planned-outage/table-header/operations/details/details-drawer-wrapper";
+import { DetailDrawerWrapper } from "@/components/pages/unplanned-outage/table-header/operations/details/details-drawer-wrapper";
+import { DetailDrawerWrapper as PlannedDetailDrawer } from "@/components/pages/planned-outage/table-header/operations/details/details-drawer-wrapper";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -48,7 +49,9 @@ const MainLayout = ({
                 hasRefresh={hasRefresh}
                 pageKey={pageKey}
               />
-            ) : <div></div>}
+            ) : (
+              <div></div>
+            )}
             {children}
           </main>
           {!fullscreen ? <Footer /> : null}
@@ -69,6 +72,15 @@ const MainLayout = ({
       ) : null}
       {type == "outage" ? (
         <DetailDrawerWrapper
+          selectedRows={[id as number]}
+          isDrawerOpen={isOpen}
+          closeDrawer={() => {
+            dispatch(closeDrawer());
+          }}
+        />
+      ) : null}
+      {type == "plannedOutage" ? (
+        <PlannedDetailDrawer
           selectedRows={[id as number]}
           isDrawerOpen={isOpen}
           closeDrawer={() => {

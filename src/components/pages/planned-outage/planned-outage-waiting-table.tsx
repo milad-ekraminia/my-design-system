@@ -78,8 +78,8 @@ const PlannedOutageWaitingTable = () => {
     dispatch(
       openDrawer({
         title: "TBC524",
-        type: "outage",
-        id: rowData?.outageId,
+        type: "plannedOutage",
+        id: rowData?.plannedOutageId,
         rowData,
       })
     );

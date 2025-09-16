@@ -29,6 +29,7 @@ const ApprovedOutageOperationContent = ({
         className={getClassNames("menu-item", [
           [selectedRows?.length != 1, "bottom-disabled"],
           // [selectedRows?.length != 1, "disabled"],
+          [true, "bottom-disabled"],
           [true, "disabled"],
         ])}
         // disabled={selectedRows?.length != 1}
@@ -37,9 +38,10 @@ const ApprovedOutageOperationContent = ({
           optionsHandler("tree");
         }}
       >
-        {/* <div className="menu-item__tooltip-bottom">
-          <span>{tooltipHandler("one", selectLength)}</span>
-        </div> */}
+        <div className="menu-item__tooltip-bottom">
+          {/* <span>{tooltipHandler("one", selectLength)}</span> */}
+          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <NetworkSvg stroke="#475467" />
@@ -50,14 +52,15 @@ const ApprovedOutageOperationContent = ({
 
       <button
         className={getClassNames("menu-item", [
-          [
-            selectedRows?.length != 1 || chosenData?.statusCode != 2,
-            "bottom-disabled",
-          ],
+          // [
+          //   selectedRows?.length != 1 || chosenData?.statusCode != 2,
+          //   "bottom-disabled",
+          // ],
           // [
           //   selectedRows?.length != 1 || chosenData?.statusCode != 2,
           //   "disabled",
           // ],
+          [true, "bottom-disabled"],
           [true, "disabled"],
         ])}
         // disabled={selectedRows?.length != 1 || chosenData?.statusCode !== 2}
@@ -66,12 +69,13 @@ const ApprovedOutageOperationContent = ({
           optionsHandler("energy");
         }}
       >
-        {/* <div className="menu-item__tooltip-bottom">
-          <span>
+        <div className="menu-item__tooltip-bottom">
+          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
+          {/* <span>
             {tooltipHandler("one", selectLength) ??
               "İlgili aksiyon sadece planlı kesinti devam ederken yapılabilir."}
-          </span>
-        </div> */}
+          </span> */}
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <OutageEnergySvg />
@@ -106,9 +110,10 @@ const ApprovedOutageOperationContent = ({
         // disabled={selectedRows?.length != 1}
         disabled={true}
       >
-        {/* <div className="menu-item__tooltip">
-          <span>{tooltipHandler("one", selectLength)}</span>
-        </div> */}
+        <div className="menu-item__tooltip">
+          {/* <span>{tooltipHandler("one", selectLength)}</span> */}
+          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <EarthLocationSvg />
@@ -146,9 +151,10 @@ const ApprovedOutageOperationContent = ({
           optionsHandler("sms");
         }}
       >
-        {/* <div className="menu-item__tooltip">
-          <span>{tooltipHandler("one", selectLength)}</span>
-        </div> */}
+        <div className="menu-item__tooltip">
+          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
+          {/* <span>{tooltipHandler("one", selectLength)}</span> */}
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <EmailSvg />
@@ -167,9 +173,10 @@ const ApprovedOutageOperationContent = ({
           optionsHandler("archive-notif");
         }}
       >
-        {/* <div className="menu-item__tooltip">
-          <span>{tooltipHandler("oneOrTwo", selectLength)}</span>
-        </div> */}
+        <div className="menu-item__tooltip">
+          {/* <span>{tooltipHandler("oneOrTwo", selectLength)}</span> */}
+          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <FolderArchiveSvg />

@@ -42,8 +42,9 @@ const AwaitingOutageOperationContent = ({
       />
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "bottom-disabled"],
+          // [selectedRows?.length != 1, "bottom-disabled"],
           // [selectedRows?.length != 1, "disabled"],
+          [true, "bottom-disabled"],
           [true, "disabled"],
         ])}
         // disabled={selectedRows?.length != 1}
@@ -52,9 +53,10 @@ const AwaitingOutageOperationContent = ({
           optionsHandler("tree");
         }}
       >
-        {/* <div className="menu-item__tooltip-bottom">
-          <span>{tooltipHandler("one", selectLength)}</span>
-        </div> */}
+        <div className="menu-item__tooltip-bottom">
+          {/* <span>{tooltipHandler("one", selectLength)}</span> */}
+          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <NetworkSvg stroke="#475467" />
@@ -90,9 +92,10 @@ const AwaitingOutageOperationContent = ({
         // disabled={selectedRows?.length != 1}
         disabled={true}
       >
-        {/* <div className="menu-item__tooltip">
-          <span>{tooltipHandler("one", selectLength)}</span>
-        </div> */}
+        <div className="menu-item__tooltip">
+          {/* <span>{tooltipHandler("one", selectLength)}</span> */}
+          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
+        </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <EarthLocationSvg />

@@ -151,7 +151,6 @@ const ArchiveOutage = ({
     tableName: "unPlannedOutageArchive",
     allColumns: outageColumns,
   });
-  console.log("🚀 ~ selectedArchiveRows:", selectedArchiveRows);
 
   return (
     <NotificationModal

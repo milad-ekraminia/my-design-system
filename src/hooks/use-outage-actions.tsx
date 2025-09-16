@@ -71,7 +71,19 @@ export const useOutageActions = (
   const deleteOutageMutation = useDeleteOutage();
   const deletePlannedAwaitingOutageMutation = useDeleteAwaitingPlannedOutage();
   const plannedOutageConfirm = usePlannedOutageConfirm();
-
+  const plannedOutagePageKeys = [
+    ["awaitingPlannedoutages"],
+    ["approvedPlannedoutages"],
+    ["GetPlannedStatusCountOne"],
+    ["GetPlannedStatusCountTwo"],
+    ["GetPlannedStatusCountThree"],
+  ];
+  const unPlannedOutageKeys = [
+    ["activeUnplannedOutage"],
+    ["energizedOutage"],
+    ["archiveOutageCount"],
+    ["outages"],
+  ];
   const handleConfirm = ({
     chosenRows,
     formValues,
@@ -83,14 +95,7 @@ export const useOutageActions = (
       if (cancelationStep === 0) {
         setCancelationStep(1);
       } else {
-        if (tableName == "awaiting" || tableName == 'approved') {
-          const keysToInvalidate = [
-            ["awaitingPlannedoutages"],
-            ["approvedPlannedoutages"],
-            ["GetPlannedStatusCountOne"],
-            ["GetPlannedStatusCountTwo"],
-            ["GetPlannedStatusCountThree"],
-          ];
+        if (tableName == "awaiting" || tableName == "approved") {
           deletePlannedAwaitingOutageMutation.mutate(
             {
               list: chosenRows,
@@ -103,7 +108,7 @@ export const useOutageActions = (
                   "İşleminiz başarıyla gerçekleştirilmiştir.",
                   "success"
                 );
-                keysToInvalidate.forEach((key) =>
+                plannedOutagePageKeys.forEach((key) =>
                   queryClient.invalidateQueries({ queryKey: key })
                 );
                 if (modalValues.type === "cancel-notif") {
@@ -115,12 +120,6 @@ export const useOutageActions = (
             }
           );
         } else {
-          const keysToInvalidate = [
-            ["awaitingPlannedoutages"],
-            ["GetPlannedStatusCountOne"],
-            ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
-            ["GetPlannedStatusCountThree"],
-          ];
           deleteOutageMutation.mutate(
             {
               list: chosenRows,
@@ -133,7 +132,7 @@ export const useOutageActions = (
                   "İşleminiz başarıyla gerçekleştirilmiştir.",
                   "success"
                 );
-                keysToInvalidate.forEach((key) =>
+                unPlannedOutageKeys.forEach((key) =>
                   queryClient.invalidateQueries({ queryKey: key })
                 );
                 if (modalValues.type === "cancel-notif") {
@@ -151,13 +150,6 @@ export const useOutageActions = (
       }
     }
     if (modalValues.type === "planned-outage") {
-      const keysToInvalidate = [
-        ["awaitingPlannedoutages"],
-        ["approvedPlannedoutages"],
-        ["GetPlannedStatusCountOne"],
-        ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
-        ["GetPlannedStatusCountThree"],
-      ];
       plannedOutageConfirm.mutate(
         {
           list: chosenRows,
@@ -165,7 +157,7 @@ export const useOutageActions = (
         {
           onSuccess: () => {
             showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-            keysToInvalidate.forEach((key) =>
+            plannedOutagePageKeys.forEach((key) =>
               queryClient.invalidateQueries({ queryKey: key })
             );
             if (modalValues.type === "planned-outage") {

@@ -136,6 +136,13 @@ const SimulationTree = ({
       })
     );
   };
+    const filteredData = showUnWatched ? filterUntrackedItems(data) : data;
+
+    // If filtering removes all nodes, fallback to original data
+    const safeData =
+      Array.isArray(filteredData) && filteredData.length > 0
+        ? filteredData
+        : data;
   return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (
@@ -145,7 +152,7 @@ const SimulationTree = ({
           key={renderKey}
           zoom={1}
           zoomable={true}
-          data={showUnWatched ? filterUntrackedItems(data) : data}
+          data={safeData}
           translate={translate}
           nodeSize={nodeSize}
           renderCustomNodeElement={(rd3tProps) =>

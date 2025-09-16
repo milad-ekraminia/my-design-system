@@ -98,7 +98,7 @@ const DetailsDrawer = ({
         />
       ) : null}
       {activeTab == "devices" ? (
-        <DetailDevices chosenRows={chosenRows[0]} />
+        <DetailDevices chosenRows={chosenRows[0]} ompId={detailData?.ompId} />
       ) : null}
       {activeTab == "documents" ? (
         <DetailListDocuments chosenRows={chosenRows[0]} />

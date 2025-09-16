@@ -31,7 +31,6 @@ const AwaitingOutageOperationContent = ({
 }: OperationsProps) => {
   const selectLength = selectedRows?.length;
 
- 
   return (
     <div className="menu-container menu-container-approved">
       <AssignToInterruption
@@ -53,9 +52,9 @@ const AwaitingOutageOperationContent = ({
           optionsHandler("tree");
         }}
       >
-        <div className="menu-item__tooltip-bottom">
+        {/* <div className="menu-item__tooltip-bottom">
           <span>{tooltipHandler("one", selectLength)}</span>
-        </div>
+        </div> */}
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <NetworkSvg stroke="#475467" />
@@ -85,13 +84,15 @@ const AwaitingOutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
+          // [selectedRows?.length != 1, "disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectedRows?.length != 1}
+        // disabled={selectedRows?.length != 1}
+        disabled={true}
       >
-        <div className="menu-item__tooltip">
+        {/* <div className="menu-item__tooltip">
           <span>{tooltipHandler("one", selectLength)}</span>
-        </div>
+        </div> */}
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <EarthLocationSvg />

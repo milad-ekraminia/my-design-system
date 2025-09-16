@@ -12,10 +12,14 @@ export async function PostOutagesCancellation({list, description, status}: Outag
     formData: [...list],
   });
 }
-export async function PostPlannedAwaitingOutagesCancellation({list}: OutageParams) {
-  console.log("🚀 ~ PostPlannedAwaitingOutagesCancellation ~ list:", list)
+export async function PostPlannedAwaitingOutagesCancellation({
+  list,
+  description,
+  status,
+}: OutageParams) {
+  console.log("🚀 ~ PostPlannedAwaitingOutagesCancellation ~ list:", list);
   return await getFormDataPost({
-    endPoint: `planned-outage-canceled`,
+    endPoint: `planned-outage-canceled?description=${description}&status=${status}`,
     type: "post",
     formData: [...list],
   });

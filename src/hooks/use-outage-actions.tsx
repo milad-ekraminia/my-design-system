@@ -86,10 +86,10 @@ export const useOutageActions = (
         if (tableName == "awaiting") {
           const keysToInvalidate = [
             ["awaitingPlannedoutages"],
+            ["approvedPlannedoutages"],
             ["GetPlannedStatusCountOne"],
-            ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
+            ["GetPlannedStatusCountTwo"],
             ["GetPlannedStatusCountThree"],
-            ["plannedOutage"],
           ];
           deletePlannedAwaitingOutageMutation.mutate(
             {
@@ -153,10 +153,10 @@ export const useOutageActions = (
     if (modalValues.type === "planned-outage") {
       const keysToInvalidate = [
         ["awaitingPlannedoutages"],
+        ["approvedPlannedoutages"],
         ["GetPlannedStatusCountOne"],
         ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
         ["GetPlannedStatusCountThree"],
-        ["plannedOutage"],
       ];
       plannedOutageConfirm.mutate(
         {

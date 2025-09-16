@@ -5,10 +5,12 @@ export async function fetchOutageApprovedGrid({
   page,
   pageSize,
   appliedFilters,
+  sorting,
 }: {
   page: number;
   pageSize: number;
   appliedFilters: TableFilter[];
+  sorting?: { field: string; direction: "Asc" | "Desc" } | null;
 }) {
   const normalizedFilters = appliedFilters.map((filter) => {
     let normalizedValue = filter.value;
@@ -47,6 +49,10 @@ export async function fetchOutageApprovedGrid({
         ...normalizedFilters,
       ];
 
+  const sortingString = sorting
+    ? `${sorting.field} ${sorting.direction}`
+    : "plannedOutageId Desc";
+
   return await getFormDataPost({
     endPoint: `planned-status-list`,
     type: "post",
@@ -55,7 +61,7 @@ export async function fetchOutageApprovedGrid({
         filters,
         pageNumber: page,
         pageSize: pageSize,
-        sorting: "outageId",
+        sorting: sortingString,
       },
     },
   });

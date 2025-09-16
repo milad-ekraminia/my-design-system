@@ -11,7 +11,7 @@ export const usePlannedStatusCountOne = ({ status }: { status: number }) => {
     (state: any) => state.refresh["plannedOutage"] ?? false
   );
   return useQuery({
-    queryKey: ["ActiveUnplannedOutage", status], // cache will vary by param
+    queryKey: ["GetPlannedStatusCountOne", status], // cache will vary by param
     queryFn: () => fetchPlannedStatusCount({ status }),
     staleTime: STALE_TIMES.SHORT, // 15 seconds
     refetchInterval: refreshInterval,
@@ -23,7 +23,7 @@ export const usePlannedStatusCountTwo = ({ status }: { status: number }) => {
     (state: any) => state.refresh["plannedOutage"] ?? false
   );
   return useQuery({
-    queryKey: ["ActivePlannedOutage", status], // cache will vary by param
+    queryKey: ["GetPlannedStatusCountTwo", status], // cache will vary by param
     queryFn: () => fetchPlannedStatusCount({ status }),
     staleTime: STALE_TIMES.SHORT, // 15 seconds
     refetchInterval: refreshInterval,
@@ -39,7 +39,7 @@ export const usePlannedStatusCountOneThree = ({
     (state: any) => state.refresh["plannedOutage"] ?? false
   );
   return useQuery({
-    queryKey: ["EnergizedOutage", status], // cache will vary by param
+    queryKey: ["GetPlannedStatusCountThree", status], // cache will vary by param
     queryFn: () => fetchPlannedStatusCount({ status }),
     staleTime: STALE_TIMES.SHORT, // 15 seconds
     refetchInterval: refreshInterval,
@@ -69,16 +69,28 @@ export const usePlannedOutageCards = ({ status }: { status: number[] }) => {
 export const usePlannedAwaitingOutages = (
   page: number = 0,
   pageSize = 10,
-  appliedFilters: TableFilter[] = []
+  appliedFilters: TableFilter[] = [],
+  sorting?: { field: string; direction: "Asc" | "Desc" } | null
 ) => {
   const refreshInterval = useSelector(
     (state: any) => state.refresh["plannedOutage"] ?? false
   );
   return useQuery({
-    queryKey: ["awaitingPlannedoutages", page, pageSize, appliedFilters],
+    queryKey: [
+      "awaitingPlannedoutages",
+      page,
+      pageSize,
+      appliedFilters,
+      sorting,
+    ],
 
     queryFn: () =>
-      fetchOutageAwaitingGrid({ page: page + 1, pageSize, appliedFilters }),
+      fetchOutageAwaitingGrid({
+        page: page + 1,
+        pageSize,
+        appliedFilters,
+        sorting,
+      }),
     staleTime: STALE_TIMES.MEDIUM, // 5 minutes
     refetchInterval: refreshInterval,
   });
@@ -86,16 +98,28 @@ export const usePlannedAwaitingOutages = (
 export const usePlannedApprovedOutages = (
   page: number = 0,
   pageSize = 10,
-  appliedFilters: TableFilter[] = []
+  appliedFilters: TableFilter[] = [],
+  sorting?: { field: string; direction: "Asc" | "Desc" } | null
 ) => {
   const refreshInterval = useSelector(
     (state: any) => state.refresh["plannedOutage"] ?? false
   );
   return useQuery({
-    queryKey: ["approvedPlannedoutages", page, pageSize, appliedFilters],
+    queryKey: [
+      "approvedPlannedoutages",
+      page,
+      pageSize,
+      appliedFilters,
+      sorting,
+    ],
 
     queryFn: () =>
-      fetchOutageApprovedGrid({ page: page + 1, pageSize, appliedFilters }),
+      fetchOutageApprovedGrid({
+        page: page + 1,
+        pageSize,
+        appliedFilters,
+        sorting,
+      }),
     staleTime: STALE_TIMES.MEDIUM, // 5 minutes
     refetchInterval: refreshInterval,
   });

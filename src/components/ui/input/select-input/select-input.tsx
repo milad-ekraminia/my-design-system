@@ -36,6 +36,7 @@ const SelectInput = ({
   error,
   isLoading = false,
 }: DropDownProps) => {
+  console.log("🚀 ~ SelectInput ~ options:", options, label);
   const selectRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [selectedOption, setSelectedOption] = useState<
@@ -102,7 +103,7 @@ const SelectInput = ({
           {isOpen ? <ChevronUpSvg /> : <ChevronDownSvg />}
         </button>
       )}
-      {isOpen && (
+      {isOpen && options?.length ? (
         <ul
           className={`select-input__dropdown ${
             openDirection === "up" ? "dropdown-up" : "dropdown-down"
@@ -125,7 +126,7 @@ const SelectInput = ({
             </li>
           ))}
         </ul>
-      )}
+      ) : null}
       {error && <span className="select-input__error-message">{error}</span>}
     </div>
   );

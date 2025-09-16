@@ -23,22 +23,23 @@ const ApprovedOutageOperationContent = ({
   );
   const selectLength = selectedRows?.length;
 
- 
   return (
     <div className="menu-container menu-container-approved ">
       <button
         className={getClassNames("menu-item", [
           [selectedRows?.length != 1, "bottom-disabled"],
-          [selectedRows?.length != 1, "disabled"],
+          // [selectedRows?.length != 1, "disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectedRows?.length != 1}
+        // disabled={selectedRows?.length != 1}
+        disabled={true}
         onClick={() => {
           optionsHandler("tree");
         }}
       >
-        <div className="menu-item__tooltip-bottom">
+        {/* <div className="menu-item__tooltip-bottom">
           <span>{tooltipHandler("one", selectLength)}</span>
-        </div>
+        </div> */}
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <NetworkSvg stroke="#475467" />
@@ -53,22 +54,24 @@ const ApprovedOutageOperationContent = ({
             selectedRows?.length != 1 || chosenData?.statusCode != 2,
             "bottom-disabled",
           ],
-          [
-            selectedRows?.length != 1 || chosenData?.statusCode != 2,
-            "disabled",
-          ],
+          // [
+          //   selectedRows?.length != 1 || chosenData?.statusCode != 2,
+          //   "disabled",
+          // ],
+          [true, "disabled"],
         ])}
-        disabled={selectedRows?.length != 1 || chosenData?.statusCode !== 2}
+        // disabled={selectedRows?.length != 1 || chosenData?.statusCode !== 2}
+        disabled={true}
         onClick={() => {
           optionsHandler("energy");
         }}
       >
-        <div className="menu-item__tooltip-bottom">
+        {/* <div className="menu-item__tooltip-bottom">
           <span>
             {tooltipHandler("one", selectLength) ??
               "İlgili aksiyon sadece planlı kesinti devam ederken yapılabilir."}
           </span>
-        </div>
+        </div> */}
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <OutageEnergySvg />
@@ -97,13 +100,15 @@ const ApprovedOutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length == 0, "disabled"],
+          // [selectedRows?.length != 1, "disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectedRows?.length == 0}
+        // disabled={selectedRows?.length != 1}
+        disabled={true}
       >
-        <div className="menu-item__tooltip">
+        {/* <div className="menu-item__tooltip">
           <span>{tooltipHandler("one", selectLength)}</span>
-        </div>
+        </div> */}
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <EarthLocationSvg />
@@ -132,16 +137,18 @@ const ApprovedOutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
+          // [selectedRows?.length != 1, "disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectedRows?.length != 1}
+        // disabled={selectedRows?.length != 1}
+        disabled={true}
         onClick={() => {
           optionsHandler("sms");
         }}
       >
-        <div className="menu-item__tooltip">
+        {/* <div className="menu-item__tooltip">
           <span>{tooltipHandler("one", selectLength)}</span>
-        </div>
+        </div> */}
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <EmailSvg />
@@ -151,16 +158,18 @@ const ApprovedOutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length < 1, "disabled"],
+          // [selectedRows?.length != 1, "disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectedRows?.length < 1}
+        // disabled={selectedRows?.length != 1}
+        disabled={true}
         onClick={() => {
           optionsHandler("archive-notif");
         }}
       >
-        <div className="menu-item__tooltip">
+        {/* <div className="menu-item__tooltip">
           <span>{tooltipHandler("oneOrTwo", selectLength)}</span>
-        </div>
+        </div> */}
         <div className="menu-item-text">
           <div className="menu-item-text-title">
             <FolderArchiveSvg />

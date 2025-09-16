@@ -24,7 +24,7 @@ interface ModalValues {
 }
 
 export const useOutageActions = (
-  tableName: any = "approved",
+  tableName: any = "unPlanned",
   setSelectedRows?: any
 ) => {
   const dispatch = useDispatch();
@@ -83,7 +83,7 @@ export const useOutageActions = (
       if (cancelationStep === 0) {
         setCancelationStep(1);
       } else {
-        if (tableName == "awaiting") {
+        if (tableName == "awaiting" || tableName == 'approved') {
           const keysToInvalidate = [
             ["awaitingPlannedoutages"],
             ["approvedPlannedoutages"],

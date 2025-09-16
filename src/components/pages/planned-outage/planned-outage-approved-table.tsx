@@ -72,7 +72,7 @@ const PlannedOutageApprovedTable = () => {
     optionsHandler,
     setTableDrawer,
     setIsDrawerOpen,
-  } = useOutageActions();
+  } = useOutageActions("approved", setSelectedRows);
   useEffect(() => {
     setRefetchCallback(refetch);
   }, [refetch]);

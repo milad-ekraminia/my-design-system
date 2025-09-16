@@ -73,7 +73,6 @@ const OutageOperationSections = ({
     description: "",
   });
   const [chosenRows, setChosenRows] = useState<number[]>([]);
-            console.log("🚀 ~ selectedRows:", selectedRows);
 
   return (
     <>

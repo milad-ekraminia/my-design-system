@@ -17,7 +17,6 @@ export async function PostPlannedAwaitingOutagesCancellation({
   description,
   status,
 }: OutageParams) {
-  console.log("🚀 ~ PostPlannedAwaitingOutagesCancellation ~ list:", list);
   return await getFormDataPost({
     endPoint: `planned-outage-canceled?description=${description}&status=${status}`,
     type: "post",

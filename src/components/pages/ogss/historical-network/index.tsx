@@ -152,10 +152,11 @@ export const HistoricalNetwork = () => {
           closeDrawer={() => {
             dispatch(closeDrawer());
           }}
-          clickedNode={false}
+          clickedNode={true}
           treeData={data}
           isLoading={isLoading}
           parentItemData={rowData}
+          nodeType="historical"
         />
       ) : null}
     </>

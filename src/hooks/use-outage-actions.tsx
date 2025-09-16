@@ -4,7 +4,11 @@ import { openDrawer } from "@/store/app/drawer-slice";
 import { useQueryClient } from "@tanstack/react-query";
 import { Fragment, JSX, useState } from "react";
 import { useDispatch } from "react-redux";
-import { useDeleteAwaitingPlannedOutage, useDeleteOutage,  usePlannedOutageConfirm } from "./outage";
+import {
+  useDeleteAwaitingPlannedOutage,
+  useDeleteOutage,
+  usePlannedOutageConfirm,
+} from "./outage";
 
 interface DrawerValues {
   title: string;
@@ -19,7 +23,10 @@ interface ModalValues {
   text: JSX.Element | null;
 }
 
-export const useOutageActions = (tableName: any = "approved") => {
+export const useOutageActions = (
+  tableName: any = "approved",
+  setSelectedRows?: any
+) => {
   const dispatch = useDispatch();
   const { showToast } = useToast();
   const queryClient = useQueryClient();
@@ -64,13 +71,6 @@ export const useOutageActions = (tableName: any = "approved") => {
   const deleteOutageMutation = useDeleteOutage();
   const deletePlannedAwaitingOutageMutation = useDeleteAwaitingPlannedOutage();
   const plannedOutageConfirm = usePlannedOutageConfirm();
-  const keysToInvalidate = [
-    ["approvedPlannedoutages"],
-    ["GetPlannedStatusCountOne"],
-    ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
-    ["GetPlannedStatusCountThree"],
-  ];
-                 
 
   const handleConfirm = ({
     chosenRows,
@@ -89,6 +89,7 @@ export const useOutageActions = (tableName: any = "approved") => {
             ["GetPlannedStatusCountOne"],
             ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
             ["GetPlannedStatusCountThree"],
+            ["plannedOutage"],
           ];
           deletePlannedAwaitingOutageMutation.mutate(
             {
@@ -109,16 +110,17 @@ export const useOutageActions = (tableName: any = "approved") => {
                   setCancelationStep(0);
                   setIsModalOpen(false);
                 }
+                if (setSelectedRows) setSelectedRows([]);
               },
             }
           );
         } else {
-             const keysToInvalidate = [
-               ["awaitingPlannedoutages"],
-               ["GetPlannedStatusCountOne"],
-               ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
-               ["GetPlannedStatusCountThree"],
-             ];
+          const keysToInvalidate = [
+            ["awaitingPlannedoutages"],
+            ["GetPlannedStatusCountOne"],
+            ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
+            ["GetPlannedStatusCountThree"],
+          ];
           deleteOutageMutation.mutate(
             {
               list: chosenRows,
@@ -149,6 +151,13 @@ export const useOutageActions = (tableName: any = "approved") => {
       }
     }
     if (modalValues.type === "planned-outage") {
+      const keysToInvalidate = [
+        ["awaitingPlannedoutages"],
+        ["GetPlannedStatusCountOne"],
+        ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
+        ["GetPlannedStatusCountThree"],
+        ["plannedOutage"],
+      ];
       plannedOutageConfirm.mutate(
         {
           list: chosenRows,
@@ -162,6 +171,7 @@ export const useOutageActions = (tableName: any = "approved") => {
             if (modalValues.type === "planned-outage") {
               setIsModalOpen(false);
             }
+            if (setSelectedRows) setSelectedRows([]);
           },
         }
       );

@@ -52,7 +52,8 @@ const PlannedOutageApprovedTable = () => {
     onFilterClear,
     appliedFilters,
     fetchHook: usePlannedApprovedOutages,
-    getRowId: (item) => item.outageId,
+    getRowId: (item) => item.plannedOutageId,
+    dataFormat: "responseList",
   });
   const {
     isModalOpen,
@@ -172,7 +173,7 @@ const PlannedOutageApprovedTable = () => {
           hasCheckbox
           selectedRows={selectedRows}
           handleContextMenu={openContextMenu}
-          idKey="outageId"
+          idKey="plannedOutageId"
           totalPagesProp={data?.responseList?.[0]?.totalPages}
           pageChangeHanlder={handlePageChange}
           setCurrentPage={setPage}

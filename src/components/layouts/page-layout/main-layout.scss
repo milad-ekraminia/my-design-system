@@ -44,7 +44,7 @@
     }
     &__planned-outage {
       grid-template-rows: 44px 132px auto;
-      gap: var(--spacing-md) !important;
+      // gap: var(--spacing-md) !important;
     }
     &__ogss-outage {
       grid-template-rows: 44px auto;

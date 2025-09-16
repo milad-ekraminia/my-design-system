@@ -44,9 +44,11 @@ const AwaitingOutageOperationContent = ({
       <button
         className={getClassNames("menu-item", [
           [selectedRows?.length != 1, "bottom-disabled"],
-          [selectedRows?.length != 1, "disabled"],
+          // [selectedRows?.length != 1, "disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectedRows?.length != 1}
+        // disabled={selectedRows?.length != 1}
+        disabled={true}
         onClick={() => {
           optionsHandler("tree");
         }}

@@ -20,7 +20,8 @@ interface HistoricalTreeChartProps {
 const HistoricalTreeChart = ({
   rotate,
   goUp,
-  data,setData,
+  data,
+  setData,
   isLoading,
   showUnWatched,
   renderKey,
@@ -52,6 +53,7 @@ const HistoricalTreeChart = ({
     setIsParentLoading(true);
 
     try {
+      if (!parentId) return;
       const res = await fetchTreeNodes({
         ompId: Number(parentId),
         requestReason: 0,
@@ -80,8 +82,8 @@ const HistoricalTreeChart = ({
           newItem.children = filterUntrackedItems(newItem?.children);
         }
         const hasMonitoringData =
-          newItem?.monitoringSystemInfoList?.monitoringSystemInfoDetails?.length >
-          0;
+          newItem?.monitoringSystemInfoList?.monitoringSystemInfoDetails
+            ?.length > 0;
         if (
           hasMonitoringData ||
           (newItem?.children && newItem?.children?.length > 0)

@@ -25,6 +25,7 @@ type UseTableLogicProps<T> = {
     Error
   >;
   getRowId: (item: T) => number;
+  dataFormat?: "main" | "responseList";
 };
 
 export const useTableLogic = <T>({
@@ -33,6 +34,7 @@ export const useTableLogic = <T>({
   appliedFilters,
   fetchHook,
   getRowId,
+  dataFormat = "main",
 }: UseTableLogicProps<T>) => {
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [tempFilters, setTempFilters] = useState<FilterItem[]>([]);
@@ -48,12 +50,17 @@ export const useTableLogic = <T>({
   );
 
   // Row selection logic
+  const dataItems =
+    dataFormat === "main"
+      ? data?.data?.items
+      : data?.responseList?.[0]?.data?.items;
   const toggleSelectRow = (id: number, isAll = false) => {
-    if (isAll && data?.data?.items) {
-      const allIds = data.data.items.map((item) => getRowId(item));
+
+    if (isAll && dataItems) {
+      const allIds = dataItems.map((item: any) => getRowId(item));
       const isAllSelected =
         selectedRows.length === allIds.length &&
-        allIds.every((id) => selectedRows.includes(id));
+        allIds.every((id: any) => selectedRows.includes(id));
 
       setSelectedRows(isAllSelected ? [] : allIds);
     } else {
@@ -97,7 +104,9 @@ export const useTableLogic = <T>({
       setTempFilters(appliedFilters);
     }
   }, []);
-
+  useEffect(() => {
+    setSelectedRows([]); // ✅ Clear selection when new data arrives
+  }, [dataItems]);
   return {
     data,
     isLoading,

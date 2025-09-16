@@ -23,7 +23,7 @@ export const tooltipHandler = (
     }
   }
   if (condition == "zero") {
-    if (selectLength < 2) {
+    if (selectLength != 0) {
       return tooltipText.noSelection.content;
     }
   }

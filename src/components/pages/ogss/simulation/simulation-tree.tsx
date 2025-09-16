@@ -74,6 +74,8 @@ const SimulationTree = ({
     setIsParentLoading(true);
 
     try {
+      if (!parentId) return;
+
       const res = await fetchTreeNodes({
         ompId: Number(parentId),
         requestReason: 0,
@@ -109,8 +111,8 @@ const SimulationTree = ({
           newItem.children = filterUntrackedItems(newItem?.children);
         }
         const hasMonitoringData =
-          newItem.monitoringSystemInfoList?.monitoringSystemInfoDetails?.length >
-          0;
+          newItem.monitoringSystemInfoList?.monitoringSystemInfoDetails
+            ?.length > 0;
         if (
           hasMonitoringData ||
           (newItem?.children && newItem.children?.length > 0)

@@ -19,7 +19,7 @@ const ApprovedOutageOperationContent = ({
   outageData,
 }: OperationsProps) => {
   const chosenData = outageData?.find(
-    (item: any) => selectedRows[0] == item.outageId
+    (item: any) => selectedRows[0] == item.plannedOutageId
   );
   const selectLength = selectedRows?.length;
 
@@ -52,29 +52,25 @@ const ApprovedOutageOperationContent = ({
 
       <button
         className={getClassNames("menu-item", [
-          // [
-          //   selectedRows?.length != 1 || chosenData?.statusCode != 2,
-          //   "bottom-disabled",
-          // ],
-          // [
-          //   selectedRows?.length != 1 || chosenData?.statusCode != 2,
-          //   "disabled",
-          // ],
-          [true, "bottom-disabled"],
-          [true, "disabled"],
+          [
+            selectedRows?.length != 1 || chosenData?.statusCode != 2,
+            "bottom-disabled",
+          ],
+          [
+            selectedRows?.length != 1 || chosenData?.statusCode != 2,
+            "disabled",
+          ],
         ])}
-        // disabled={selectedRows?.length != 1 || chosenData?.statusCode !== 2}
-        disabled={true}
+        disabled={selectedRows?.length != 1 || chosenData?.statusCode !== 2}
         onClick={() => {
           optionsHandler("energy");
         }}
       >
         <div className="menu-item__tooltip-bottom">
-          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
-          {/* <span>
+          <span>
             {tooltipHandler("one", selectLength) ??
               "İlgili aksiyon sadece planlı kesinti devam ederken yapılabilir."}
-          </span> */}
+          </span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">

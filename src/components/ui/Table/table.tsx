@@ -5,7 +5,6 @@ import {
   getExpandedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { useVirtualizer } from "@tanstack/react-virtual";
 import { ExpandedState, ITableProps } from "@/types/components/ui/table";
 import TableHeader from "./table-head/table-head";
 import TableRow from "./table-row/table-row";
@@ -95,17 +94,6 @@ const Table = <T,>({
   });
   const { rows } = table.getRowModel();
   const tableContainerRef = useRef<HTMLDivElement>(null);
-  const rowVirtualizer = useVirtualizer({
-    count: rows.length,
-    estimateSize: () => 40,
-    getScrollElement: () => tableContainerRef.current,
-    measureElement:
-      typeof window !== "undefined" &&
-      navigator.userAgent.indexOf("Firefox") === -1
-        ? (element) => element?.getBoundingClientRect().height
-        : undefined,
-    overscan: 4,
-  });
 
   const renderNotExist = useCallback(
     () => (
@@ -216,28 +204,24 @@ const Table = <T,>({
           <tbody
             className="table-body"
             style={{
-              // maxHeight: maxHeight,
               height:
                 isLoading || data?.length === 0
                   ? `${ROW_HEIGHT * LOADING_ROWS}px`
-                  : `${rowVirtualizer.getTotalSize()}px`,
-              // minHeight: isLoading ? "400px" : "",
+                  : "auto",
             }}
           >
             {!isLoading &&
               data?.length !== 0 &&
-              rowVirtualizer.getVirtualItems().map((virtualRow) => {
-                const row = rows[virtualRow.index];
+              rows.map((row, rowIndex) => {
                 return (
-                  <React.Fragment key={row.id ?? virtualRow.key}>
+                  <React.Fragment key={row.id ?? rowIndex}>
                     <TableRow
-                      key={virtualRow.index}
-                      rowIndex={virtualRow.index}
-                      data-testid={`row-${virtualRow.index}`}
+                      key={rowIndex}
+                      rowIndex={rowIndex}
+                      data-testid={`row-${rowIndex}`}
                       onClick={() => {}}
                       columns={memoizedColumns}
-                      rowVirtualizer={rowVirtualizer}
-                      virtualRow={virtualRow}
+              
                       row={row}
                       selectRowsHandler={selectRowsHandler}
                       hasCheckbox={hasCheckbox}

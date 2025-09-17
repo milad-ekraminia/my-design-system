@@ -22,7 +22,8 @@ const CreateLevel = ({
   return (
     <button
       className={getClassNames("menu-item", [
-        [selectedRows?.length != 1, "disabled"],
+        // [selectedRows?.length != 1, "disabled"],
+        [true, "disabled"],
       ])}
       disabled={true}
       onClick={() => {
@@ -30,7 +31,8 @@ const CreateLevel = ({
       }}
     >
       <div className="menu-item__tooltip">
-        <span>{tooltipHandler("one", selectedRows?.length)} </span>
+        {/* <span>{tooltipHandler("one", selectedRows?.length)} </span> */}
+        <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
       </div>
       <div className="menu-item-text">
         <div className="menu-item-text-title">

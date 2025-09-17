@@ -2,28 +2,28 @@ import { TreeLinkDatum } from "react-d3-tree";
 
 export const transformTreeData = (data: any) => {
   const map = new Map(
-    data?.map((item: any) => [item.id, { ...item, children: [] }])
+    data?.map((item: any) => [item?.id, { ...item, children: [] }])
   );
 
   const visited = new Set();
 
   data?.forEach((item: any) => {
     if (
-      item.parentId &&
-      item.id !== item.parentId &&
-      !visited.has(`${item.parentId}->${item.id}`)
+      item?.parentId &&
+      item?.id !== item?.parentId &&
+      !visited.has(`${item?.parentId}->${item?.id}`)
     ) {
-      const parent: any = map.get(item.parentId);
-      const child = map.get(item.id);
+      const parent: any = map.get(item?.parentId);
+      const child = map.get(item?.id);
       if (parent && child) {
-        parent.children.push(child);
-        visited.add(`${item.parentId}->${item.id}`);
+        parent?.children.push(child);
+        visited?.add(`${item?.parentId}->${item?.id}`);
       }
     }
   });
 
-  const result = Array.from(map.values()).filter(
-    (item: any) => !data?.some((child: any) => child.id === item.parentId)
+  const result = Array.from(map?.values()).filter(
+    (item: any) => !data?.some((child: any) => child?.id === item?.parentId)
   );
   return result;
 };
@@ -61,11 +61,11 @@ export function energyColors(energyDataDatum: { mainOrSubOutage: number }) {
   // 1 Ana Kesinti
   // 2 Alt Kesinti
   // 3 Etkilenen Nokta
-  if (energyDataDatum.mainOrSubOutage == 0) {
+  if (energyDataDatum?.mainOrSubOutage == 0) {
     energyState = "Enerji Var";
-  } else if (energyDataDatum.mainOrSubOutage == 1) {
+  } else if (energyDataDatum?.mainOrSubOutage == 1) {
     energyState = "Ana Kesinti";
-  } else if (energyDataDatum.mainOrSubOutage == 2) {
+  } else if (energyDataDatum?.mainOrSubOutage == 2) {
     energyState = "Alt Kesinti";
   } else {
     energyState = "Etkilenen Nokta";
@@ -92,25 +92,25 @@ export function lightenColor(varName: string, percent: number) {
   const value = getComputedStyle(document.documentElement)
     .getPropertyValue(varName)
     .trim();
-  if (!value.startsWith("#")) {
+  if (!value?.startsWith("#")) {
     return value;
   }
 
-  const num = parseInt(value.replace("#", ""), 16);
+  const num = parseInt(value?.replace("#", ""), 16);
   const r = Math.min(255, ((num >> 16) & 255) + 255 * percent);
   const g = Math.min(255, ((num >> 8) & 255) + 255 * percent);
   const b = Math.min(255, (num & 255) + 255 * percent);
 
   return (
     "#" +
-    ((1 << 24) + (Math.round(r) << 16) + (Math.round(g) << 8) + Math.round(b))
+    ((1 << 24) + (Math?.round(r) << 16) + (Math?.round(g) << 8) + Math?.round(b))
       .toString(16)
       .slice(1)
   );
 }
 
 export const getDynamicPathClass = (link: TreeLinkDatum) => {
-  const targetNode = link.target;
+  const targetNode = link?.target;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   if ((targetNode?.data as any)?.feedingTypeString === "AG") {
     return "link__ag";

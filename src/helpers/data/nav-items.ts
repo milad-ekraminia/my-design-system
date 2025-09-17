@@ -12,6 +12,7 @@ import { PlannedOutageSvg } from "@/assets/icons/planned-outage-svg";
 import { OutageSvg } from "@/assets/icons/outage-svg";
 import { SimulationSvg } from "@/assets/icons/simulation-svg";
 import { NetworkHistorySvg } from "@/assets/icons/network-history-svg";
+import { EmbeddedBiSvg } from "@/assets/icons/embedded-bi-svg";
 
 export interface ItemsProps {
   title: string;
@@ -107,5 +108,12 @@ export const NAV_ITEMS = [
         id: 83,
       },
     ],
+  },
+  {
+    title: "Embedded BI",
+    Icon: EmbeddedBiSvg,
+    route: "http://10.34.200.2/",
+    id: 10,
+    external: true,
   },
 ] as const;

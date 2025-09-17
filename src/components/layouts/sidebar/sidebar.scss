@@ -10,7 +10,7 @@
   border-right: 1px solid var(--border-primary);
   height: 100dvh;
   transition: width 0.5s ease;
-  overflow: hidden;
+  // overflow: hidden;
   @include respond-to("2xl") {
     position: fixed;
     z-index: 60;

@@ -1,10 +1,6 @@
 import { PdfFileSvg } from "@/assets/icons/pdf-file-svg";
 import { TrashSvg } from "@/assets/icons/trash-svg";
-import DateInput from "@/components/ui/input/date-input/date-input";
-import { Input } from "@/components/ui/input/Input";
-import SelectInput from "@/components/ui/input/select-input/select-input";
 import { dateFormater } from "../format-data";
-import { getTodayDate } from "../get-today-date";
 import {
   DocumentTypes,
   OutageCauseTypes,
@@ -18,38 +14,6 @@ import { XlsFileSvg } from "@/assets/icons/xls-file-svg";
 import { JpegFileSvg } from "@/assets/icons/jpeg-file-svg";
 import { DocxFileSvg } from "@/assets/icons/docx-file-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
-
-const todayDate = getTodayDate();
-
-const citySelectOptions = [
-  {
-    displayName: "",
-    value: 1,
-    id: 1,
-  },
-];
-const districtSelectOptions = [
-  {
-    displayName: "",
-    value: 1,
-    id: 1,
-  },
-];
-const outageStatusTypeIdSelectOptions = [
-  {
-    displayName: "",
-    value: 1,
-    id: 1,
-  },
-];
-
-const outageTypeIdSelectOptions = [
-  {
-    displayName: "",
-    value: 1,
-    id: 1,
-  },
-];
 
 export const outageOperationColumns = [
   {
@@ -914,14 +878,7 @@ export const outageArchiveTableColumns = (
     flex: "unset",
     size: 200,
     sortType: "numeric",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
+    
     cell: ({ row }: any) => {
       const info = row.original;
 
@@ -947,46 +904,21 @@ export const outageArchiveTableColumns = (
     accessorKey: "city", // (Dropdown)
     flex: "unset",
     size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={citySelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
+
   },
   {
     header: "İlçe",
     accessorKey: "district", // (Dropdown)
     flex: "unset",
     size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={districtSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
+ 
   },
   {
     header: "Mahalle",
     accessorKey: "neighborhood", // (Input)
     flex: "unset",
     size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
+
   },
   {
     header: "Başlangıç Zamanı",
@@ -998,14 +930,7 @@ export const outageArchiveTableColumns = (
       if (!raw) return "-";
       return dateFormater(raw);
     },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <DateInput
-          value={todayDate}
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
+ 
   },
   {
     header: "Bitiş Zamanı",
@@ -1020,30 +945,14 @@ export const outageArchiveTableColumns = (
       // otherwise format as normal
       return dateFormater(raw);
     },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <DateInput
-          value={todayDate}
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
+
   },
   {
     header: "Kesinti Sebebi",
     accessorKey: "cause", // (Dropdown)
     flex: "unset",
     size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={outageTypeIdSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
+
     cell: ({ row }: any) => {
       const cause = OutageCauseTypes[row.original.cause];
       return <>{cause ? t(`Enum.${cause}`, { defaultValue: cause }) : "-"}</>;
@@ -1065,32 +974,14 @@ export const outageArchiveTableColumns = (
 
       return <>{translated}</>;
     },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={outageTypeIdSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
+
   },
   {
     header: "Kesinti Nedeni",
     accessorKey: "reason", // (Dropdown)
     flex: "unset",
     size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={outageTypeIdSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
+
     cell: ({ row }: any) => {
       const reason = OutageReasonTypes[row.original.reason];
       return (
@@ -1115,15 +1006,6 @@ export const outageArchiveTableColumns = (
         </span>
       );
     },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={outageStatusTypeIdSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
+ 
   },
 ];

@@ -31,7 +31,6 @@ const AwaitingOutageOperationContent = ({
 }: OperationsProps) => {
   const selectLength = selectedRows?.length;
 
- 
   return (
     <div className="menu-container menu-container-approved">
       <AssignToInterruption
@@ -43,16 +42,20 @@ const AwaitingOutageOperationContent = ({
       />
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "bottom-disabled"],
-          [selectedRows?.length != 1, "disabled"],
+          // [selectedRows?.length != 1, "bottom-disabled"],
+          // [selectedRows?.length != 1, "disabled"],
+          [true, "bottom-disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectedRows?.length != 1}
+        // disabled={selectedRows?.length != 1}
+        disabled={true}
         onClick={() => {
           optionsHandler("tree");
         }}
       >
         <div className="menu-item__tooltip-bottom">
-          <span>{tooltipHandler("one", selectLength)}</span>
+          {/* <span>{tooltipHandler("one", selectLength)}</span> */}
+          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -83,12 +86,15 @@ const AwaitingOutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
+          // [selectedRows?.length != 1, "disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectedRows?.length != 1}
+        // disabled={selectedRows?.length != 1}
+        disabled={true}
       >
         <div className="menu-item__tooltip">
-          <span>{tooltipHandler("one", selectLength)}</span>
+          {/* <span>{tooltipHandler("one", selectLength)}</span> */}
+          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">

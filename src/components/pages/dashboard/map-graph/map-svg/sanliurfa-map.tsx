@@ -1,5 +1,9 @@
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
-import { DataProps, DistrictsProps, GeneralTooltipDataType } from "@/types/components/pages/dashboard";
+import {
+  DataProps,
+  DistrictsProps,
+  GeneralTooltipDataType,
+} from "@/types/components/pages/dashboard";
 import { useMemo, useState } from "react";
 import GeneralMapTooltip from "../tooltip/general-map-tooltip";
 
@@ -7,17 +11,14 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps }) => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
   const [tooltip, setTooltip] = useState<GeneralTooltipDataType | null>(null);
 
-  const mapData: any = useMemo(
-    () => data,
-    [activeTab, data]
-  );
+  const mapData: any = useMemo(() => data, [activeTab, data]);
 
   const getOutageColor = (value: string): string => {
-    if (value === '0') return "#E4E7EC";
-    if (value === '0-1') return "#D1E9FF";
-    if (value === '1-2') return "#84CAFF";
-    if (value === '2-5') return "#FEC84B";
-    if (value === '5-10') return "#DC6803";
+    if (value === "0") return "#E4E7EC";
+    if (value === "0-1") return "#D1E9FF";
+    if (value === "1-2") return "#84CAFF";
+    if (value === "2-5") return "#FEC84B";
+    if (value === "5-10") return "#DC6803";
     return "#B42318";
   };
 
@@ -29,27 +30,37 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps }) => {
     return "#1570EF";
   };
 
-  const getColor = (value : number | string) => {
-    return activeTab === "outages" ? 
-    getOutageColor(value as string)
-    : getNotificationColor(value as number)
-  }
+  const getColor = (value: number | string) => {
+    return activeTab === "outages"
+      ? getOutageColor(value as string)
+      : getNotificationColor(value as number);
+  };
 
   const getValue = (cityName: string, type?: string) => {
     if (activeTab === "outages")
-      return getOutageValue(cityName)?.[type === "group" ? 'durationGroup' : 'totalOutages'] ?? "0"
-    else {
-      return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.totalNotifications ?? 0
-    }
-  }
-
-    const getOutageValue = (cityName: string) => {
-      const outages = mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.outages
-      const maxOutageGroup = outages?.reduce((max: any, curr: any) =>
-        curr?.totalOutages > max?.totalOutages ? curr : max
+      return (
+        getOutageValue(cityName)?.[
+          type === "group" ? "durationGroup" : "totalOutages"
+        ] ?? "0"
       );
-      return maxOutageGroup
+    else {
+      return (
+        mapData?.districts?.find(
+          (district: DistrictsProps) => district.district === cityName
+        )?.totalNotifications ?? 0
+      );
     }
+  };
+
+  const getOutageValue = (cityName: string) => {
+    const outages = mapData?.districts?.find(
+      (district: DistrictsProps) => district.district === cityName
+    )?.outages;
+    const maxOutageGroup = outages?.reduce((max: any, curr: any) =>
+      curr?.totalOutages > max?.totalOutages ? curr : max
+    );
+    return maxOutageGroup;
+  };
 
   return (
     <div className="map-graph">

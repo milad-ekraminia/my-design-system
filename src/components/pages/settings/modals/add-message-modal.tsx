@@ -1,5 +1,4 @@
 import SelectInput from "@/components/ui/input/select-input/select-input";
-import { TextArea } from "@/components/ui/input/textarea/textarea";
 import {
   commonFieldsPlaceholders,
   placeholderMap,
@@ -19,6 +18,7 @@ import { TextEditorSvg } from "@/assets/icons/text-editor-svg";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
 import { usePostUpdateMessage } from "@/hooks/settings/use-post-update-message";
+import { DynamicTextArea } from "@/components/ui/input/textarea/dynamic-textarea";
 
 interface AddMessageModalProps {
   type: "planned" | "unPlanned";
@@ -62,14 +62,30 @@ export const AddMessageModal = ({
       text: value,
     }));
   };
-
-  // Insert placeholder into text + track ID
-  const placeholderItemsHandler = (item: { id: number; label: string }) => {
+  const placeholderItemsHandler = (
+    item: { id: number; label: string },
+    cursorPos: number
+  ) => {
     setValues((prev) => ({
       ...prev,
-      text: prev.text + item.label,
+      text:
+        prev.text.substring(0, cursorPos) +
+        item.label +
+        prev.text.substring(cursorPos),
       placeholderIds: [...prev.placeholderIds, item.id],
     }));
+
+    // Move cursor after inserted placeholder
+    setTimeout(() => {
+      const textarea = document.getElementById(
+        "message-textarea"
+      ) as HTMLTextAreaElement;
+      if (textarea) {
+        textarea.selectionStart = textarea.selectionEnd =
+          cursorPos + item.label.length;
+        textarea.focus();
+      }
+    }, 0);
   };
 
   // Populate values on edit
@@ -184,7 +200,17 @@ export const AddMessageModal = ({
           }))}
           disabled={!!values.category}
         />
-        <TextArea
+        {/* <TextArea
+          label="Mesaj Metni"
+          placeholder="Metin giriniz"
+          rows={4}
+          textAreaHandler={textAreaHandler}
+          placeholderItemsHandler={placeholderItemsHandler}
+          placeholderItems={placeHolderOptions}
+          value={values.text}
+        /> */}
+        <DynamicTextArea
+          id="message-textarea" // important for cursor restore
           label="Mesaj Metni"
           placeholder="Metin giriniz"
           rows={4}

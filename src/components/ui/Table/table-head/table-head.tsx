@@ -98,6 +98,7 @@ const TableHeaderMemo = ({
       onSortChange(columnId, "Desc");
     }
   };
+  
 
   return (
     <thead className="table-head" data-testid="header">
@@ -109,7 +110,7 @@ const TableHeaderMemo = ({
           onDragEnd={handleDragEnd}
         >
           <SortableContext
-            items={columnOrder??[]}
+            items={columnOrder ?? []}
             strategy={verticalListSortingStrategy}
           >
             <tr key={headerGroup.id} className="table-head__row">
@@ -131,7 +132,6 @@ const TableHeaderMemo = ({
                 // Sıralama durumu
                 const canSort =
                   (header?.column?.columnDef as any)?.enableSorting !== false;
-
                 return (
                   <th
                     ref={thRef}
@@ -212,7 +212,7 @@ const TableHeaderMemo = ({
                             )}
                           </PortalDropdownWrapper>
                         )}
-                        {canSort && (
+                        {canSort && !!onSortChange && (
                           <div
                             onClick={() => handleSortClick(columnId)}
                             style={{

@@ -29,7 +29,7 @@ export const plannedOutageAwaitingColumns = (
     header: "Planlı Kesinti Numarası",
     accessorKey: "plannedOutageId",
     flex: "unset",
-    size: 200,
+    size: 220,
     sortType: "numeric",
     filterComponent: () => {
       // Find existing filter for this column

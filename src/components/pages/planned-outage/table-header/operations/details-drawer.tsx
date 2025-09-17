@@ -81,7 +81,7 @@ const DetailsDrawer = ({
       <Tabs
         tabs={outageDetailsTabs}
         activeTab={activeTab}
-        onTabClick={setActiveTab}
+        onTabClick={()=>{}}
       />
 
       {activeTab == "data" ? (

@@ -159,6 +159,7 @@ export const ListSideBar = () => {
               }}
               label="Başlangıç Tarihi Seçiniz"
               value={startDate}
+              hasClearBtn
             />
             <DateInput
               dateFormat="YYYY/MM/DD HH:mm"
@@ -168,6 +169,7 @@ export const ListSideBar = () => {
               }}
               label="Bitiş Tarihi Seçiniz"
               value={endDate}
+              hasClearBtn
             />
           </>
         ) : (

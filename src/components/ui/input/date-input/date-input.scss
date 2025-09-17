@@ -30,6 +30,13 @@
       left: 8px;
       top: 9px;
     }
+    .date-clear-button {
+      background: none;
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-60%);
+    }
   }
   &__error {
     @include text-style(text-error-primary-600, text-sm, 400, text-sm);

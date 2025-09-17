@@ -4,6 +4,7 @@ import SimulationTree from "./simulation-tree";
 import { TreeFilter } from "../outages/tree-filter";
 export const SimulationTreeWrapper = ({
   data,
+  setData,
   isLoading,
   showUnWatched,
   searchValue,
@@ -14,8 +15,11 @@ export const SimulationTreeWrapper = ({
   onClearSearch,
   rotate,
   goUp,
+  renderKey,
 }: {
   data: any;
+  setData: any;
+  renderKey: any;
   isLoading: boolean;
   showUnWatched?: any;
   searchValue: string;
@@ -29,28 +33,32 @@ export const SimulationTreeWrapper = ({
 }) => {
   return (
     <div className="simulation__wrapper">
-      {data && !isLoading ? (
-        <div className="simulation__wrapper-content">
-          <TreeFilter
-            searchValue={searchValue}
-            setSearchValue={setSearchValue}
-            onSearch={onSearch}
-            handleMonitoringChange={handleMonitoringChange}
-            checkedSystems={checkedSystems}
-            onClearSearch={onClearSearch}
-          />
-          <SimulationTree
-            treeData={data}
-            showUnWatched={showUnWatched}
-            rotate={rotate}
-            goUp={goUp}
-          />
-        </div>
-      ) : isLoading ? (
-        <Loader />
-      ) : (
-        "Lütfen OMP Id giriniz."
-      )}
+      <div className="simulation__wrapper-content">
+        {data && !isLoading ? (
+          <>
+            <TreeFilter
+              searchValue={searchValue}
+              setSearchValue={setSearchValue}
+              onSearch={onSearch}
+              handleMonitoringChange={handleMonitoringChange}
+              checkedSystems={checkedSystems}
+              onClearSearch={onClearSearch}
+            />
+            <SimulationTree
+              data={data}
+              showUnWatched={showUnWatched}
+              rotate={rotate}
+              goUp={goUp}
+              setData={setData}
+              renderKey={renderKey}
+            />
+          </>
+        ) : isLoading ? (
+          <Loader />
+        ) : (
+          "Lütfen OMP Id giriniz."
+        )}
+      </div>
     </div>
   );
 };

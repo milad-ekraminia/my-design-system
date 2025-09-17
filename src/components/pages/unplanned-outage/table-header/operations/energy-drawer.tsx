@@ -53,7 +53,12 @@ const EnergyDrawer = ({
   } = useForm({
     resolver: yupResolver(schema),
   });
-
+  const unPlannedOutageKeys = [
+    ["activeUnplannedOutage"],
+    ["energizedOutage"],
+    ["archiveOutageCount"],
+    ["outages"],
+  ];
   const onSubmit = (data: any) => {
     energizeInterruption.mutate(
       {
@@ -67,8 +72,9 @@ const EnergyDrawer = ({
       },
       {
         onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ["outages"] });
-          showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+    unPlannedOutageKeys.forEach((key) =>
+      queryClient.invalidateQueries({ queryKey: key })
+    );          showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
           reset();
           setIsDrawerOpen(false);
         },

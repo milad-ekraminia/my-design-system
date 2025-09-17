@@ -1,17 +1,4 @@
-export const reportsCards = [
-  {
-    id: 1,
-    reportName: "Uzun Süreli Kesinti Tazminat",
-    date: "19.12.2023 - 20.12.2023",
-    user: "Ali Veli",
-  },
-  {
-    id: 2,
-    reportName: "Uzun Süreli Kesinti Tazminat",
-    date: "19.12.2023 - 20.12.2024",
-    user: "Ali Veli",
-  },
-];
+
 export const reportsColumns = [
   { header: "Kesinti Kodu", accessorKey: "outageCode" },
   { header: "KADEME", accessorKey: "level" },

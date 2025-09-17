@@ -4,10 +4,11 @@ import { SimulationTreeWrapper } from "./simulation-tree-wrapper";
 import { ActionRows } from "./action-rows";
 import { useSimulatiorTreeNodes } from "@/hooks/ogss/simulation/use-get-simulation-data";
 import {
+  clearCheckedSystems,
   clearHighlightedNodes,
+  setCheckedSystems,
   setHighlightedNodes,
 } from "@/store/app/highlighted-nodes-slice";
-import { getNodesByMonitoringSystems } from "@/helpers/get-nodes-by-monitoring-system";
 import { searchNodeInTree } from "@/helpers/get-matching-node-names";
 import { useDispatch, useSelector } from "react-redux";
 import { InfoModal } from "../outages/info-modal";
@@ -15,10 +16,13 @@ import type { HighlightType } from "@/store/app/highlighted-nodes-slice";
 import { OutageTreeDetails } from "../outages/outage-tree-detail";
 import { closeDrawer } from "@/store/app/drawer-slice";
 import { setFullscreen } from "@/store/app/ogss-layout-slice";
+import { transformTreeData } from "@/helpers/tree-utils";
+import { applyCheckedSystems } from "@/helpers/ogss-apply-checked-systems";
 
 export const Simulation = () => {
   const dispatch = useDispatch();
-
+  const [data, setData] = useState<any>();
+  const [renderKey, setRenderKey] = useState(0);
   const [param, setParam] = useState("");
   const [showFull, setShowFull] = useState(false);
   const [goUp, setGoUp] = useState(false);
@@ -26,13 +30,13 @@ export const Simulation = () => {
   const [showUnWatched, setShowUnWatched] = useState(true);
   const [showInformation, setShowInformation] = useState(false);
   const [searchValue, setSearchValue] = useState("");
-  const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
-  type MonitoringSystem = "OSOS" | "SCADA";
-
+  const checkedSystems = useSelector(
+    (state: any) => state.highlightedNodes.checkedSystems
+  );
   const onClickHandler = (params: string) => {
     setParam(params);
   };
-  const { data, isLoading } = useSimulatiorTreeNodes(param);
+  const { data: treeData, isLoading } = useSimulatiorTreeNodes(param);
   const onSearch = () => {
     const upperCaseSearchValue = searchValue.toUpperCase();
     const matchedNodeNames = searchNodeInTree(data, upperCaseSearchValue);
@@ -53,40 +57,15 @@ export const Simulation = () => {
     dispatch(clearHighlightedNodes("markedNotification"));
     dispatch(clearHighlightedNodes("markedOutage"));
     dispatch(clearHighlightedNodes("markedDevice"));
-    setCheckedSystems([]);
+    dispatch(clearCheckedSystems());
   };
   const toggleCheckbox = (system: string, isChecked: boolean) => {
     const newChecked = isChecked
       ? [...checkedSystems, system]
-      : checkedSystems.filter((s) => s !== system);
+      : checkedSystems.filter((s: any) => s !== system);
 
-    setCheckedSystems(newChecked);
-
-    if (system === "İzlenmeyenler") {
-      if (data) {
-        const matched = isChecked
-          ? getNodesByMonitoringSystems(data, [], true)
-          : [];
-        dispatch(
-          setHighlightedNodes({ type: "unMarkedDevice", nodeNames: matched })
-        );
-      }
-    } else {
-      const validSystems = newChecked.filter((s): s is MonitoringSystem =>
-        ["OSOS", "SCADA"].includes(s)
-      );
-
-      if (data && validSystems.length > 0) {
-        const matched = getNodesByMonitoringSystems(data, validSystems, false);
-        dispatch(
-          setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
-        );
-      } else {
-        dispatch(
-          setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] })
-        );
-      }
-    }
+    dispatch(setCheckedSystems(newChecked));
+    applyCheckedSystems(newChecked, data, dispatch);
   };
   useEffect(() => {
     return () => {
@@ -100,17 +79,32 @@ export const Simulation = () => {
       ];
 
       highlightTypes.forEach((type) => dispatch(clearHighlightedNodes(type)));
+      dispatch(clearCheckedSystems());
     };
   }, []);
-  const { isOpen, type, id, clickedNode, rowData } = useSelector(
+  useEffect(() => {
+    if (data && checkedSystems.length > 0) {
+      applyCheckedSystems(checkedSystems, data, dispatch);
+    }
+  }, [data, checkedSystems, dispatch]);
+  const { isOpen, type, id, rowData } = useSelector(
     (state: any) => state.drawer
   );
-    useEffect(() => {
-      dispatch(setFullscreen(showFull));
-      return () => {
-        dispatch(setFullscreen(false));
-      };
-    }, [showFull, dispatch]);
+  useEffect(() => {
+    dispatch(setFullscreen(showFull));
+    return () => {
+      dispatch(setFullscreen(false));
+    };
+  }, [showFull, dispatch]);
+  useEffect(() => {
+    if (treeData) {
+      const transformed = transformTreeData(treeData);
+      setData(transformed);
+      setRenderKey((prev) => prev + 1);
+    } else {
+      setData([]);
+    }
+  }, [treeData]);
   return (
     <>
       <div className="simulation">
@@ -142,12 +136,14 @@ export const Simulation = () => {
           onClearSearch={onClearSearch}
           rotate={rotate}
           goUp={goUp}
+          setData={setData}
+          renderKey={renderKey}
         />
       </div>
       {showInformation && (
         <InfoModal setIsOpen={setShowInformation} isOpen={showInformation} />
       )}
-   
+
       {type == "outageTreeDetail" ? (
         <OutageTreeDetails
           selectedRows={[id as number]}
@@ -155,10 +151,11 @@ export const Simulation = () => {
           closeDrawer={() => {
             dispatch(closeDrawer());
           }}
-          clickedNode={clickedNode}
+          clickedNode={true}
           treeData={data}
           isLoading={isLoading}
           parentItemData={rowData}
+          nodeType="simulation"
         />
       ) : null}
     </>

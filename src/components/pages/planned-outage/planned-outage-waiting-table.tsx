@@ -52,7 +52,8 @@ const PlannedOutageWaitingTable = () => {
     onFilterClear,
     appliedFilters,
     fetchHook: usePlannedAwaitingOutages,
-    getRowId: (item) => item.outageId,
+    getRowId: (item) => item.plannedOutageId,
+    dataFormat: "responseList",
   });
   const {
     isModalOpen,
@@ -72,13 +73,13 @@ const PlannedOutageWaitingTable = () => {
     setTableDrawer,
     setDrawerValues,
     setIsDrawerOpen,
-  } = useOutageActions("awaiting");
+  } = useOutageActions("awaiting", setSelectedRows);
   const handleRowClick = (rowData: any) => {
     dispatch(
       openDrawer({
         title: "TBC524",
-        type: "outage",
-        id: rowData?.outageId,
+        type: "plannedOutage",
+        id: rowData?.plannedOutageId,
         rowData,
       })
     );
@@ -171,7 +172,7 @@ const PlannedOutageWaitingTable = () => {
           hasCheckbox
           selectedRows={selectedRows}
           handleContextMenu={openContextMenu}
-          idKey="outageId"
+          idKey="plannedOutageId"
           totalPagesProp={data?.responseList?.[0]?.totalPages}
           pageChangeHanlder={handlePageChange}
           setCurrentPage={setPage}

@@ -40,8 +40,17 @@ const OutageOperationContent = ({
     (item: any) => selectedRows[0] == item.outageId
   );
   const selectLength = selectedRows?.length;
+  const canArchive = () => {
+    let status = true;
+    selectedRows?.map((row) => {
+      const outageItem = outageData?.find((item: any) => row == item.outageId);
+      if (outageItem?.status != 3) status = false;
+      else status = true;
+    });
 
- 
+    return status;
+  };
+
   return (
     <div className="menu-container">
       <AssignToInterruption
@@ -164,9 +173,9 @@ const OutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectLength < 1 || chosenData?.status != 3, "disabled"],
+          [selectLength < 1 || !canArchive(), "disabled"],
         ])}
-        disabled={selectLength < 1}
+        disabled={selectLength < 1 || !canArchive()}
         onClick={() => {
           optionsHandler("archive-notif");
         }}

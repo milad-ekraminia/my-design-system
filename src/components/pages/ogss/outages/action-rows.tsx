@@ -1,9 +1,10 @@
-import CircledArrowTopSvg from "@/assets/icons/circled-arrow-top-svg";
+import { AlertSvg } from "@/assets/icons/alert-svg";
+import { ArrowCircleBrokenSVG } from "@/assets/icons/arrow-circle-broken-svg";
+import { ExpandSvg } from "@/assets/icons/expand-svg";
 import { EyeSvg } from "@/assets/icons/eye-svg";
-import FullScreenSvg from "@/assets/icons/full-screen-svg";
-import RotateSvg from "@/assets/icons/rotate-svg";
-import { WardInfoSvg } from "@/assets/icons/warn-info-svg";
+import { RotateTreeSVG } from "@/assets/icons/rotate-tree-svg";
 import { Button } from "@/components/ui/button/button";
+import Tooltip from "@/components/ui/tooltip/tooltip";
 
 export const ActionRows = ({
   setShhowFull,
@@ -28,46 +29,48 @@ export const ActionRows = ({
 }) => {
   return (
     <div className="action-rows">
-      <Button
-        type="button"
-        variant="secondary"
-        leftIcon={<WardInfoSvg stroke="#344054" />}
-        onClick={() => setShowInformation(true)}
+      <Tooltip text="Bilgiler">
+        <Button
+          type="button"
+          variant="secondary"
+          leftIcon={<AlertSvg width="20" height="20"  stroke="#344054" />}
+          onClick={() => setShowInformation(true)}
+        />
+      </Tooltip>
+      <Tooltip text="Tam Ekran">
+        <Button
+          type="button"
+          variant="secondary"
+          leftIcon={<ExpandSvg stroke="#344054" />}
+          onClick={() => setShhowFull(!showFull)}
+        />
+      </Tooltip>
+      <Tooltip text={rotate ? "Yatay Göster" : "Dikey Göster"}>
+        <Button
+          type="button"
+          variant="secondary"
+          leftIcon={<RotateTreeSVG stroke="#344054" />}
+          onClick={() => setRotate(!rotate)}
+        />
+      </Tooltip>
+      <Tooltip text="Bir Üste Çık">
+        <Button
+          type="button"
+          variant="secondary"
+          leftIcon={<ArrowCircleBrokenSVG stroke="#344054" />}
+          onClick={() => setGoUp(!goUp)}
+        />
+      </Tooltip>
+      <Tooltip
+        text={showUnWatched ? "İzlenmeyenleri Göster" : "İzlenmeyenleri Gizle"}
       >
-        Bilgiler
-      </Button>
-      <Button
-        type="button"
-        variant="secondary"
-        leftIcon={<FullScreenSvg stroke="#344054" />}
-        onClick={() => setShhowFull(!showFull)}
-      >
-        Tam Ekran
-      </Button>
-      <Button
-        type="button"
-        variant="secondary"
-        leftIcon={<RotateSvg stroke="#344054" />}
-        onClick={() => setRotate(!rotate)}
-      >
-        {rotate ? "Yatay Göster" : "Dikey Göster"}
-      </Button>
-      <Button
-        type="button"
-        variant="secondary"
-        leftIcon={<CircledArrowTopSvg stroke="#344054" />}
-        onClick={() => setGoUp(!goUp)}
-      >
-        Bir Üste Çık
-      </Button>
-      <Button
-        type="button"
-        variant="secondary"
-        leftIcon={<EyeSvg />}
-        onClick={() => setShowUnWatched(!showUnWatched)}
-      >
-        {showUnWatched ? "İzlenmeyenleri Göster" : "İzlenmeyenleri Gizle"}
-      </Button>
+        <Button
+          type="button"
+          variant="secondary"
+          leftIcon={<EyeSvg />}
+          onClick={() => setShowUnWatched(!showUnWatched)}
+        />
+      </Tooltip>
     </div>
   );
 };

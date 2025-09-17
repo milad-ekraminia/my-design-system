@@ -5,7 +5,6 @@ import * as yup from "yup";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import Drawer from "@/components/ui/drawer/drawer";
 import DateInput from "@/components/ui/input/date-input/date-input";
-import { useEnergizeInterruption } from "@/hooks/outage/use-energize-interruption";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
 import {
@@ -15,6 +14,7 @@ import {
 } from "@/definitions/enum";
 import { enumToOptions } from "@/helpers/enum-converter";
 import { useTranslation } from "react-i18next";
+import { usePlannedEnergizeInterruption } from "@/hooks/planned-outage/use-planned-energize-interruption";
 
 const schema = yup.object().shape({
   outageReason: yup.string().required("Kesinti sebebi zorunludur."),
@@ -42,9 +42,9 @@ const EnergyDrawer = ({
   const { showToast } = useToast();
 
   const chosenData = outageData?.find(
-    (item: any) => selectedRows[0] == item.outageId
+    (item: any) => selectedRows[0] == item.plannedOutageId
   );
-  const energizeInterruption = useEnergizeInterruption();
+  const energizeInterruption = usePlannedEnergizeInterruption();
   const {
     control,
     handleSubmit,
@@ -53,11 +53,17 @@ const EnergyDrawer = ({
   } = useForm({
     resolver: yupResolver(schema),
   });
-
+  const plannedOutagePageKeys = [
+    ["awaitingPlannedoutages"],
+    ["approvedPlannedoutages"],
+    ["GetPlannedStatusCountOne"],
+    ["GetPlannedStatusCountTwo"],
+    ["GetPlannedStatusCountThree"],
+  ];
   const onSubmit = (data: any) => {
     energizeInterruption.mutate(
       {
-        outageId: chosenData?.outageId,
+        plannedOutageId: chosenData?.plannedOutageId,
         formData: {
           energizeTime: data.energizeTime,
           outageReason: data.outageReason,
@@ -67,7 +73,9 @@ const EnergyDrawer = ({
       },
       {
         onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ["outages"] });
+          plannedOutagePageKeys.forEach((key) =>
+            queryClient.invalidateQueries({ queryKey: key })
+          );
           showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
           reset();
           setIsDrawerOpen(false);

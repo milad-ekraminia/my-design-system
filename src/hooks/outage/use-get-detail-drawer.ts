@@ -1,4 +1,5 @@
 import { STALE_TIMES } from "@/helpers/data/query";
+import { fetchOutageDetailByType } from "@/services/ogss/get-detail-omp-version";
 import {
   fetchOutageDetailCombinedDeductions,
   fetchOutageDetailDevices,
@@ -14,24 +15,50 @@ export const useOutageDetailWithOutage = ({
   outageId,
   clickedNode,
   ompId,
+  version,
+  nodeType = "outage",
 }: {
-  outageId: number;
+  outageId?: number; // 👈 now optional
   clickedNode?: boolean;
   ompId?: number;
+  version?: any;
+  nodeType?: "simulation" | "historical" | "outage";
 }) => {
   return useQuery({
-    queryKey: clickedNode
-      ? ["GetOmpDetailWithOutage", outageId, ompId]
-      : ["GetOutageDetailWithOutage", outageId],
+    queryKey: [
+      nodeType,
+      clickedNode ? "GetOmpDetailWithOutage" : "GetOutageDetailWithOutage",
+      outageId ?? null,
+      clickedNode ? ompId : null,
+      version ?? null,
+    ],
 
-    queryFn: () =>
-      clickedNode
-        ? fetchOutageDetailWithOmp({ outageId, ompId: ompId as number }) // ✅ Your alternate API
-        : fetchOutageDetailWithOutage({ outageId }),
+    queryFn: () => {
+      if (clickedNode && nodeType == "outage") {
+        // ✅ clickedNode logic
+        return fetchOutageDetailWithOmp({
+          outageId: outageId as number,
+          ompId: ompId as number,
+        });
+      }
+
+      // ✅ branch by nodeType
+      if (nodeType == "simulation" || nodeType == "historical") {
+        return fetchOutageDetailByType({
+          omdId: ompId as number,
+          version: version,
+        });
+      }
+
+      return fetchOutageDetailWithOutage({ outageId: outageId as number });
+    },
 
     staleTime: STALE_TIMES.MEDIUM,
 
-    enabled: !!outageId && (!clickedNode || !!ompId), // prevent if ompId is required and missing
+    enabled:
+      nodeType === "simulation" || nodeType === "historical"
+        ? !!version && !!ompId
+        : !!outageId && (!clickedNode || !!ompId),
   });
 };
 export const useOutageDetailCombinedDeductions = ({

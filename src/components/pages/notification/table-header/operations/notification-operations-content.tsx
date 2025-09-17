@@ -43,13 +43,17 @@ const NotificationOperationsContent = ({
       const notificationItem = data?.find(
         (item: any) => item.notificationId === row
       );
-      if (notificationItem?.outageId == 1 && notificationItem?.statusCode == 1)
+      if (
+        !!notificationItem?.outageId &&
+        notificationItem?.outageStatus == "NotOutageRelated"
+      )
         status = false;
       else status = true;
     });
 
     return status;
   };
+
   const tooltipHandler = (condition: ConditionTypes) => {
     if (condition == "one") {
       if (selectLength > 1) {
@@ -112,9 +116,19 @@ const NotificationOperationsContent = ({
       </div>
       <button
         className={getClassNames("menu-item", [
-          [selectLength != 1 || !createDeduxtionStatus(), "disabled"],
+          [
+            selectLength != 1 ||
+              !createDeduxtionStatus() ||
+              singleNotificationItem?.outageStatus != 'NotOutageRelated',
+
+            "disabled",
+          ],
         ])}
-        disabled={selectLength != 1 || !createDeduxtionStatus()}
+        disabled={
+          selectLength != 1 ||
+          !createDeduxtionStatus() ||
+          singleNotificationItem?.outageStatus != 'NotOutageRelated'
+        }
         onClick={() => {
           optionsHandler("ata");
         }}

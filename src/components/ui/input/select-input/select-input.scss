@@ -45,7 +45,7 @@
   &__dropdown {
     position: absolute;
     width: 100%;
-    height: 153px;
+    max-height: 153px;
     display: flex;
     padding: var(--spacing-xs);
     flex-direction: column;
@@ -92,7 +92,7 @@
   .multi-select-input__dropdown {
     position: absolute;
     width: 100%;
-    height: 153px;
+    max-height: 153px;
     display: flex;
     padding: var(--spacing-xs);
     flex-direction: column;

@@ -25,6 +25,7 @@ const DateInput = ({
   hideSeconds = true,
   minuteStep = 5,
   disabled = false,
+  hasClearBtn=false,
 }: {
   periodType?: string;
   dateFormat?: string;
@@ -46,6 +47,7 @@ const DateInput = ({
   error?: string;
   minuteStep?: number;
   disabled?: boolean;
+  hasClearBtn?: boolean;
 }) => {
   const periodTypeDataValue = hasAllOption
     ? parseInt(periodType)
@@ -131,6 +133,18 @@ const DateInput = ({
                 disabled={disabled}
                 style={{ width: "100%" }}
               />
+              {value && !disabled && hasClearBtn && (
+                <button
+                  type="button"
+                  className="date-clear-button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onChange(null);
+                  }}
+                >
+                  ✕
+                </button>
+              )}
               {disableDayPicker ? <ClockSvg /> : <CalendarSvg />}
             </div>
           );

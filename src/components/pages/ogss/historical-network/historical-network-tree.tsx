@@ -11,21 +11,24 @@ import { openDrawer } from "@/store/app/drawer-slice";
 interface HistoricalTreeChartProps {
   rotate?: boolean;
   goUp?: boolean;
-  treeData: any;
+  data: any;
+  setData: any;
+  renderKey: any;
   isLoading: any;
   showUnWatched?: any;
 }
 const HistoricalTreeChart = ({
   rotate,
   goUp,
-  treeData,
+  data,
+  setData,
   isLoading,
   showUnWatched,
+  renderKey,
 }: HistoricalTreeChartProps) => {
   const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
   const dispatch = useDispatch();
-  const [data, setData] = useState<any>([]);
-  const [renderKey, setRenderKey] = useState(0);
+
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate] = useState({ x: 696, y: 200 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
@@ -33,8 +36,8 @@ const HistoricalTreeChart = ({
 
   const nodeSize = { x: 260, y: 200 };
   const foreignObjectProps = {
-    width: nodeSize.x,
-    height: nodeSize.y,
+    width: nodeSize?.x,
+    height: nodeSize?.y,
     x: -90,
     y: -60,
   };
@@ -45,21 +48,12 @@ const HistoricalTreeChart = ({
     );
   };
 
-  useEffect(() => {
-    if (treeData) {
-      const transformed = transformTreeData(treeData);
-      setData(transformed);
-      setRenderKey((prev) => prev + 1);
-    } else {
-      setData([]);
-    }
-  }, [treeData]);
-
   const getParentNode = async () => {
-    const parentId = data[0].parentId;
+    const parentId = data?.[0]?.parentId;
     setIsParentLoading(true);
 
     try {
+      if (!parentId) return;
       const res = await fetchTreeNodes({
         ompId: Number(parentId),
         requestReason: 0,
@@ -84,15 +78,15 @@ const HistoricalTreeChart = ({
     return data
       .map((item: any) => {
         const newItem = { ...item };
-        if (newItem.children && newItem.children.length > 0) {
-          newItem.children = filterUntrackedItems(newItem.children);
+        if (newItem?.children && newItem?.children.length > 0) {
+          newItem.children = filterUntrackedItems(newItem?.children);
         }
         const hasMonitoringData =
-          newItem.monitoringSystemInfoList.monitoringSystemInfoDetails.length >
-          0;
+          newItem?.monitoringSystemInfoList?.monitoringSystemInfoDetails
+            ?.length > 0;
         if (
           hasMonitoringData ||
-          (newItem.children && newItem.children.length > 0)
+          (newItem?.children && newItem?.children?.length > 0)
         ) {
           return newItem;
         }
@@ -111,16 +105,23 @@ const HistoricalTreeChart = ({
       })
     );
   };
+  const filteredData = showUnWatched ? filterUntrackedItems(data) : data;
+
+  // If filtering removes all nodes, fallback to original data
+  const safeData =
+    Array.isArray(filteredData) && filteredData.length > 0
+      ? filteredData
+      : data;
   return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (
         <Loader />
-      ) : data.length > 0 ? (
+      ) : data?.length > 0 ? (
         <Tree
           key={renderKey}
           zoom={1}
           zoomable={true}
-          data={showUnWatched ? filterUntrackedItems(data) : data}
+          data={safeData}
           translate={translate}
           nodeSize={nodeSize}
           renderCustomNodeElement={(rd3tProps) =>

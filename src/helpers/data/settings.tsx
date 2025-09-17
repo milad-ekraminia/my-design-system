@@ -6,8 +6,6 @@ import { RotateArrowSvg } from "@/assets/icons/rotate-arrow-svg";
 import { TrashSvg } from "@/assets/icons/trash-svg";
 import { EditSvg } from "@/assets/icons/edit-svg";
 import { SettingsUserDataType } from "@/types/components/pages/settings";
-import SelectInput from "@/components/ui/input/select-input/select-input";
-import { Input } from "@/components/ui/input/Input";
 import { MailsSvg } from "@/assets/icons/mails-svg";
 import { EmailsSvg } from "@/assets/icons/emails-svg";
 import { OpenMailSvg } from "@/assets/icons/open-mail-svg";
@@ -464,80 +462,7 @@ export const rolesData = {
   ],
   fullControl: false,
 };
-const provinceSelectOptions = [
-  {
-    displayName: "Eşittir",
-    value: 1,
-    id: 1,
-  },
-  {
-    displayName: "İçerir",
-    value: 2,
-    id: 2,
-  },
-  {
-    displayName: "İçermez",
-    value: 3,
-    id: 3,
-  },
-  {
-    displayName: "İle Başlar",
-    value: 4,
-    id: 4,
-  },
-  {
-    displayName: "İle Başlamaz",
-    value: 5,
-    id: 5,
-  },
-  {
-    displayName: "İle Biter",
-    value: 6,
-    id: 6,
-  },
-  {
-    displayName: "İle Bitmez",
-    value: 7,
-    id: 7,
-  },
-  {
-    displayName: "Boş",
-    value: 8,
-    id: 8,
-  },
-  {
-    displayName: "Dolu",
-    value: 9,
-    id: 9,
-  },
-];
-const faultTypeSelectOptions = [
-  {
-    displayName: "Sistem Yönetici",
-    value: 1,
-    id: 1,
-  },
-  {
-    displayName: "Mühendis/Tekniker",
-    value: 2,
-    id: 2,
-  },
-  {
-    displayName: "Vardiya Amiri",
-    value: 3,
-    id: 3,
-  },
-  {
-    displayName: "Mühendis",
-    value: 4,
-    id: 4,
-  },
-  {
-    displayName: "Tümü",
-    value: 4,
-    id: 4,
-  },
-];
+
 export const userTableColumn = (
   handleDelete: () => void,
   handleEdit: () => void
@@ -547,20 +472,7 @@ export const userTableColumn = (
     accessorKey: "name",
     flex: "unset",
     size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={provinceSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
+  
   },
 
   {
@@ -568,116 +480,42 @@ export const userTableColumn = (
     accessorKey: "lastName",
     flex: "unset",
     size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={provinceSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
+   
   },
   {
     header: "Kullanıcı Adı",
     accessorKey: "userName",
     flex: "unset",
     size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={provinceSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
+  
   },
   {
     header: "E-Posta",
     accessorKey: "email",
     flex: "unset",
     size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={provinceSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
+ 
   },
   {
     header: "İletişim Numarası",
     accessorKey: "phoneNumber",
     flex: "unset",
     size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={provinceSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
+  
   },
   {
     header: "Birim ",
     accessorKey: "unit",
     flex: "unset",
     size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={provinceSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
+
   },
   {
     header: "Roller",
     accessorKey: "roles",
     flex: "unset",
     size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={faultTypeSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
+ 
   },
   {
     header: "Statü",

@@ -12,31 +12,31 @@ import { openDrawer } from "@/store/app/drawer-slice";
 interface TreeChartProps {
   rotate: boolean;
   goUp: boolean;
-  treeData?: any;
+  data?: any;
   isLoading?: boolean;
   showUnWatched: any;
+  setData: any;
+  renderKey: any;
 }
 const SimulationTree = ({
   rotate,
   goUp,
   isLoading,
-  treeData,
+  data,
   showUnWatched,
+  setData,
+  renderKey,
 }: TreeChartProps) => {
-    const highlightedNodes = useSelector(
-      (state: any) => state.highlightedNodes
-    );
+  const highlightedNodes = useSelector((state: any) => state?.highlightedNodes);
 
-  const [data, setData] = useState(treeData ?? []);
-  const [renderKey, setRenderKey] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate] = useState({ x: 696, y: 200 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
-  
+
   const nodeSize = { x: 260, y: 200 };
   const foreignObjectProps = {
-    width: nodeSize.x,
-    height: nodeSize.y,
+    width: nodeSize?.x,
+    height: nodeSize?.y,
     x: -90,
     y: -52,
   };
@@ -69,20 +69,13 @@ const SimulationTree = ({
     }
   };
 
-  useEffect(() => {
-    if (treeData) {
-      const transformed = transformTreeData(treeData);
-      setData(transformed);
-      setRenderKey((prev) => prev + 1);
-    } else {
-      setData([]);
-    }
-  }, [treeData]);
   const getParentNode = async () => {
-    const parentId = data[0].parentId;
-        setIsParentLoading(true);
+    const parentId = data?.[0]?.parentId;
+    setIsParentLoading(true);
 
     try {
+      if (!parentId) return;
+
       const res = await fetchTreeNodes({
         ompId: Number(parentId),
         requestReason: 0,
@@ -108,23 +101,21 @@ const SimulationTree = ({
   }, [goUp]);
 
   useEffect(() => {
-
-      rotateHandler();
-    
+    rotateHandler();
   }, [rotate]);
   const filterUntrackedItems = (data: any) => {
     return data
       .map((item: any) => {
         const newItem = { ...item };
-        if (newItem.children && newItem.children.length > 0) {
-          newItem.children = filterUntrackedItems(newItem.children);
+        if (newItem?.children && newItem?.children?.length > 0) {
+          newItem.children = filterUntrackedItems(newItem?.children);
         }
         const hasMonitoringData =
-          newItem.monitoringSystemInfoList.monitoringSystemInfoDetails.length >
-          0;
+          newItem.monitoringSystemInfoList?.monitoringSystemInfoDetails
+            ?.length > 0;
         if (
           hasMonitoringData ||
-          (newItem.children && newItem.children.length > 0)
+          (newItem?.children && newItem.children?.length > 0)
         ) {
           return newItem;
         }
@@ -132,19 +123,26 @@ const SimulationTree = ({
       })
       .filter((item: any) => item !== null);
   };
-    const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
-    const showDetailHandler = (data: any) => {
-      dispatch(
-        openDrawer({
-          title: "TBC524",
-          type: "outageTreeDetail",
-          id: data?.id,
-          rowData: data,
-          clickedNode: true,
-        })
-      );
-    };
+  const showDetailHandler = (data: any) => {
+    dispatch(
+      openDrawer({
+        title: "TBC524",
+        type: "outageTreeDetail",
+        id: data?.id,
+        rowData: data,
+        clickedNode: true,
+      })
+    );
+  };
+    const filteredData = showUnWatched ? filterUntrackedItems(data) : data;
+
+    // If filtering removes all nodes, fallback to original data
+    const safeData =
+      Array.isArray(filteredData) && filteredData.length > 0
+        ? filteredData
+        : data;
   return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (
@@ -154,7 +152,7 @@ const SimulationTree = ({
           key={renderKey}
           zoom={1}
           zoomable={true}
-          data={showUnWatched ? filterUntrackedItems(data) : data}
+          data={safeData}
           translate={translate}
           nodeSize={nodeSize}
           renderCustomNodeElement={(rd3tProps) =>

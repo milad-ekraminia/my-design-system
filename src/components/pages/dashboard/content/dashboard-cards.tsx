@@ -76,17 +76,8 @@ const DashboardCards = () => {
             percent={percentageChange}
             chartStatus={isIncrease}
             theme={theme}
-            // svgIcon={icon}
           />
-          // <Card
-          //   key={key}
-          //   title={title}
-          //   count={current}
-          //   periodicCount={previous}
-          //   percent={percentageChange}
-          //   chartStatus={isIncrease}
-          //   svgIcon={icon}
-          // />
+     
         );
       })}
     </CardsWrapper>

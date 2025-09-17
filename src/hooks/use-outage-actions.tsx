@@ -398,32 +398,6 @@ export const useOutageActions = (
               )}
             </>
           ),
-          // text: (
-
-          //   <>
-          //     Seçtiğiniz
-          //     <button
-          //       className="operation-notif-body__item-id"
-          //       onClick={(e) => {
-          //         e.stopPropagation();
-          //         // TODO add rowdata after api setting
-
-          //         dispatch(
-          //           openDrawer({
-          //             title: "TBC524",
-          //             type: "outage",
-          //             id: 12345,
-          //             rowData: 123,
-          //           })
-          //         );
-          //         handleCloseModal();
-          //       }}
-          //     >
-          //       12345
-          //     </button>{" "}
-          //     numaralı planlı kesinti onaylanacaktır.Onaylıyor musunuz?
-          //   </>
-          // ),
         });
         break;
       case "sms":

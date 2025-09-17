@@ -150,131 +150,6 @@ export const drawerFormsSelectOptions = [
   },
 ];
 
-// export const plannedOutageColumn = (
-//   handleRowClick: (rowData: number, type: string) => void
-// ) => [
-//   {
-//     header: "Kesinti Numarası",
-//     accessorKey: "kesintiNumarası",
-//     flex: "unset",
-//     size: 150,
-
-//     cell: ({ getValue }: any) => (
-//       <button
-//         className="outage-document-cell"
-//         onClick={() => handleRowClick(getValue(), "outage")}
-//         style={{
-//           cursor: "pointer",
-//           color: "blue",
-//           background: "none",
-//           fontSize: "16px",
-//           textDecorationLine: "underline",
-//         }}
-//       >
-//         <span>{getValue()}</span>
-//       </button>
-//     ),
-//   },
-
-//   {
-//     header: "İl",
-//     accessorKey: "province",
-//     flex: "unset",
-//     size: 100,
-//   },
-
-//   {
-//     header: "İlçe",
-//     accessorKey: "district",
-//     flex: "unset",
-//     size: 100,
-//   },
-//   {
-//     header: "Mahalle",
-//     accessorKey: "neighbourhood",
-//     flex: "unset",
-//     size: 100,
-//   },
-
-//   {
-//     header: "CBS ID",
-//     accessorKey: "cbsId",
-//     flex: "unset",
-//     size: 100,
-//   },
-// ];
-
-// export const archiveOutageColumn = (
-//   handleRowClick: (rowData: number, type: string) => void
-// ) => [
-//   {
-//     header: "Kesinti Numarası",
-//     accessorKey: "kesintiNumarası",
-//     flex: "unset",
-//     size: 150,
-
-//     cell: ({ getValue }: any) => (
-//       <button
-//         className="outage-document-cell"
-//         onClick={() => handleRowClick(getValue(), "outage")}
-//         style={{
-//           cursor: "pointer",
-//           color: "blue",
-//           background: "none",
-//           fontSize: "16px",
-//           textDecorationLine: "underline",
-//         }}
-//       >
-//         <span>{getValue()}</span>
-//       </button>
-//     ),
-//   },
-
-//   {
-//     header: "İl",
-//     accessorKey: "province",
-//     flex: "unset",
-//     size: 100,
-//   },
-
-//   {
-//     header: "İlçe",
-//     accessorKey: "district",
-//     flex: "unset",
-//     size: 100,
-//   },
-//   {
-//     header: "Mahalle",
-//     accessorKey: "neighbourhood",
-//     flex: "unset",
-//     size: 100,
-//   },
-
-//   {
-//     header: "CBS ID",
-//     accessorKey: "cbsId",
-//     flex: "unset",
-//     size: 100,
-//   },
-//   {
-//     header: "Etkilenen Müşteri Sayısı",
-//     accessorKey: "source",
-//     flex: "unset",
-//     size: 200,
-//   },
-//   {
-//     header: "Başlangıç Tarihi",
-//     accessorKey: "startDate",
-//     flex: "unset",
-//     size: 200,
-//   },
-//   {
-//     header: "Bitiş Tarihi",
-//     accessorKey: "endDate",
-//     flex: "unset",
-//     size: 200,
-//   },
-// ];
 export const outageDetailsTabs = [
   {
     title: "DETAY",
@@ -659,24 +534,6 @@ export const notificationTabColumn = (
       );
     },
   },
-  // {
-  //   header: "İl",
-  //   accessorKey: "",
-  //   flex: "unset",
-  //   size: 100,
-  // },
-  // {
-  //   header: "İlçe",
-  //   accessorKey: "",
-  //   flex: "unset",
-  //   size: 100,
-  // },
-  // {
-  //   header: "Mahalle ",
-  //   accessorKey: "",
-  //   flex: "unset",
-  //   size: 100,
-  // },
 
   {
     header: "OMP Adı",
@@ -772,7 +629,7 @@ export const stepsTabColumn = (
     accessorKey: "outageNumber",
     flex: "unset",
     size: 200,
-    sortType: "numeric", 
+    sortType: "numeric",
     cell: ({ row }: any) => {
       const info = row.original;
 
@@ -878,7 +735,7 @@ export const outageArchiveTableColumns = (
     flex: "unset",
     size: 200,
     sortType: "numeric",
-    
+
     cell: ({ row }: any) => {
       const info = row.original;
 
@@ -904,21 +761,18 @@ export const outageArchiveTableColumns = (
     accessorKey: "city", // (Dropdown)
     flex: "unset",
     size: 150,
-
   },
   {
     header: "İlçe",
     accessorKey: "district", // (Dropdown)
     flex: "unset",
     size: 150,
- 
   },
   {
     header: "Mahalle",
     accessorKey: "neighborhood", // (Input)
     flex: "unset",
     size: 150,
-
   },
   {
     header: "Başlangıç Zamanı",
@@ -930,7 +784,6 @@ export const outageArchiveTableColumns = (
       if (!raw) return "-";
       return dateFormater(raw);
     },
- 
   },
   {
     header: "Bitiş Zamanı",
@@ -945,7 +798,6 @@ export const outageArchiveTableColumns = (
       // otherwise format as normal
       return dateFormater(raw);
     },
-
   },
   {
     header: "Kesinti Sebebi",
@@ -974,7 +826,6 @@ export const outageArchiveTableColumns = (
 
       return <>{translated}</>;
     },
-
   },
   {
     header: "Kesinti Nedeni",
@@ -1006,6 +857,5 @@ export const outageArchiveTableColumns = (
         </span>
       );
     },
- 
   },
 ];

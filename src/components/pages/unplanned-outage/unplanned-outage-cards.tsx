@@ -69,15 +69,6 @@ const UnplannedOutageCards = () => {
               svgIcon={icon}
               theme={theme}
             />
-            // <Card
-            //   key={key}
-            //   title={title}
-            //   count={current}
-            //   periodicCount={previous ?? 0}
-            //   percent={percentageChange}
-            //   chartStatus={isIncrease}
-            //   svgIcon={icon}
-            // />
           );
         }
       )}

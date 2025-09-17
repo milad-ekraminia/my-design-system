@@ -1,6 +1,5 @@
 import { enumToOptions } from "../enum-converter";
 import {
-
   PlannedOutageStatusTypes,
   PlannedReasonTypes,
 } from "@/definitions/enum";
@@ -129,25 +128,7 @@ export const plannedOutageAwaitingColumns = (
     accessorKey: "durationInHours",
     size: 250,
     sortType: "numeric",
-    // cell: ({ row }: any) => {
-    //   const start: any = new Date(row.original.plannedStartDate);
-    //   const end: any = new Date(row.original.plannedEndDate);
-    //   if (isNaN(start.getTime()) || isNaN(end.getTime())) return "-";
 
-    //   const diffInSeconds = Math.floor(
-    //     (end.getTime() - start.getTime()) / 1000
-    //   );
-    //   if (diffInSeconds < 0) return "-";
-
-    //   const hours = Math.floor(diffInSeconds / 3600);
-    //   const minutes = Math.floor((diffInSeconds % 3600) / 60);
-    //   const seconds = diffInSeconds % 60;
-
-    //   return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(
-    //     2,
-    //     "0"
-    //   )}:${String(seconds).padStart(2, "0")}`;
-    // },
     filterComponent: () => {
       const existingFilter = appliedFilters.find(
         (f) => f.key === "durationInHours"
@@ -310,5 +291,4 @@ export const plannedOutageAwaitingColumns = (
       );
     },
   },
-  
 ];

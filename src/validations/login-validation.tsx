@@ -1,7 +1,5 @@
 import * as yup from "yup";
 
-// Extract allowed values
-
 export const loginInitialValues = {
   username: undefined,
   password: undefined,

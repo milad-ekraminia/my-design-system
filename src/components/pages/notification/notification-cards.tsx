@@ -82,16 +82,6 @@ const NotificationCards = () => {
               hasInfo={hasInfo ?? false}
               theme={theme}
             />
-            // <Card
-            //   key={key}
-            //   title={title}
-            //   count={current}
-            //   periodicCount={previous}
-            //   percent={percentageChange}
-            //   chartStatus={isIncrease}
-            //   svgIcon={icon}
-            //   hasInfo={hasInfo ?? false}
-            // />
           );
         }
       )}

@@ -42,34 +42,6 @@ const TreeChart = ({
     );
   };
 
-  // async function getTree() {
-  //   try {
-  //     const selectedRowData = outages?.data?.data?.items.find((item: any) =>
-  //       selectedRows?.includes(item.outageId)
-  //     );
-  //     if (
-  //       selectedRowData?.networkElementId !== undefined &&
-  //       selectedRowData?.outageId !== undefined
-  //     ) {
-  //       const { data, isLoading, isError, refetch } = useTreeData({
-  //         outages,
-  //         selectedRows,
-  //       });
-  //       const res = await fetchTreeNodes({
-  //         outageId: selectedRowData?.outageId,
-  //         ompId: selectedRowData?.networkElementId,
-  //         requestReason: 1,
-  //       });
-  //       const transformedData = transformTreeData(res);
-  //       console.log(transformedData);
-  //       setData(transformedData);
-  //       setRenderKey((prev) => prev + 1);
-  //     }
-  //   } catch (error: any) {
-  //     console.log("Fetch error:", error.response);
-  //   }
-  // }
-
   const { data: treeData, isLoading } = useTreeData({
     outageData,
     selectedRows,

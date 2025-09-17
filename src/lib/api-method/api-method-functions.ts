@@ -104,16 +104,4 @@ export const getFormDataPost = async ({
   } catch (error) {
     return handleResponse(error as AxiosResponse);
   }
-
-  //   const response: AxiosResponse<any> = await axios[type](
-  //     url,
-  //     formData,
-  //     headers,
-  //   );
-
-  //   if (response?.status === 200) {
-  //     return response.data;
-  //   } else {
-  //     return response;
-  //   }
 };

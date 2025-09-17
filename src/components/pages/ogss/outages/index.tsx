@@ -30,7 +30,7 @@ export const TreeOutagesWrapper = () => {
   );
   const [showFull, setShowFull] = useState(false);
   const [goUp, setGoUp] = useState(false);
-  const [rotate, setRotate] = useState(false);
+  const [rotate, setRotate] = useState<"horizontal" | "vertical">("vertical");
   const [showUnWatched, setShowUnWatched] = useState(true);
   const [showInformation, setShowInformation] = useState(false);
   const [searchValue, setSearchValue] = useState("");
@@ -158,6 +158,7 @@ export const TreeOutagesWrapper = () => {
                 data={data}
                 setData={setData}
                 renderKey={renderKey}
+                setShowUnWatched={setShowUnWatched}
               />
             </div>
           </div>

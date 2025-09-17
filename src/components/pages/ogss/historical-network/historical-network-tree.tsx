@@ -9,13 +9,14 @@ import { renderOutageNode } from "./historical-tree-nodes";
 import { openDrawer } from "@/store/app/drawer-slice";
 
 interface HistoricalTreeChartProps {
-  rotate?: boolean;
+  rotate?: "horizontal" | "vertical";
   goUp?: boolean;
   data: any;
   setData: any;
   renderKey: any;
   isLoading: any;
   showUnWatched?: any;
+  setShowUnWatched?: any;
 }
 const HistoricalTreeChart = ({
   rotate,
@@ -25,6 +26,7 @@ const HistoricalTreeChart = ({
   isLoading,
   showUnWatched,
   renderKey,
+  setShowUnWatched,
 }: HistoricalTreeChartProps) => {
   const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
   const dispatch = useDispatch();
@@ -72,7 +74,7 @@ const HistoricalTreeChart = ({
   }, [goUp]);
 
   useEffect(() => {
-    rotateHandler();
+    if (orientation != rotate) rotateHandler();
   }, [rotate]);
   const filterUntrackedItems = (data: any) => {
     return data
@@ -105,13 +107,20 @@ const HistoricalTreeChart = ({
       })
     );
   };
-  const filteredData = showUnWatched ? filterUntrackedItems(data) : data;
+  const filteredData = showUnWatched
+    ? filterUntrackedItems(data) ?? []
+    : data ?? [];
 
-  // If filtering removes all nodes, fallback to original data
-  const safeData =
-    Array.isArray(filteredData) && filteredData.length > 0
-      ? filteredData
-      : data;
+  // Do not fallback to original data if filter result is empty
+  const safeData = Array.isArray(filteredData) ? filteredData : [];
+
+  useEffect(() => {
+    if (showUnWatched && safeData.length == 0) {
+      if (data.length > 0) {
+        setShowUnWatched(false);
+      }
+    }
+  }, []);
   return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (

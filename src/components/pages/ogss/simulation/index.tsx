@@ -18,7 +18,6 @@ import { closeDrawer } from "@/store/app/drawer-slice";
 import { setFullscreen } from "@/store/app/ogss-layout-slice";
 import { transformTreeData } from "@/helpers/tree-utils";
 import { applyCheckedSystems } from "@/helpers/ogss-apply-checked-systems";
-import dataJson from './data.json'
 export const Simulation = () => {
   const dispatch = useDispatch();
   const [data, setData] = useState<any>();
@@ -26,7 +25,7 @@ export const Simulation = () => {
   const [param, setParam] = useState("");
   const [showFull, setShowFull] = useState(false);
   const [goUp, setGoUp] = useState(false);
-  const [rotate, setRotate] = useState(false);
+  const [rotate, setRotate] = useState<"horizontal" | "vertical">("vertical");
   const [showUnWatched, setShowUnWatched] = useState(true);
   const [showInformation, setShowInformation] = useState(false);
   const [searchValue, setSearchValue] = useState("");
@@ -105,12 +104,7 @@ export const Simulation = () => {
       setData([]);
     }
   }, [treeData]);
-  // useEffect(() => {
-  //     const transformed = transformTreeData(dataJson);
-  //     setData(transformed);
-  //     setRenderKey((prev) => prev + 1);
-    
-  // }, []);
+
   return (
     <>
       <div className="simulation">
@@ -144,6 +138,7 @@ export const Simulation = () => {
           goUp={goUp}
           setData={setData}
           renderKey={renderKey}
+          setShowUnWatched={setShowUnWatched}
         />
       </div>
       {showInformation && (

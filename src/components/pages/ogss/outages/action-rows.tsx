@@ -1,6 +1,7 @@
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import { ArrowCircleBrokenSVG } from "@/assets/icons/arrow-circle-broken-svg";
 import { ExpandSvg } from "@/assets/icons/expand-svg";
+import { EyeOffSvg } from "@/assets/icons/eye-off-svg";
 import { EyeSvg } from "@/assets/icons/eye-svg";
 import { RotateTreeSVG } from "@/assets/icons/rotate-tree-svg";
 import { Button } from "@/components/ui/button/button";
@@ -19,10 +20,10 @@ export const ActionRows = ({
 }: {
   showFull: boolean;
   goUp: boolean;
-  rotate: boolean;
+  rotate: "horizontal" | "vertical";
   setShhowFull: (value: boolean) => void;
   setGoUp: (value: boolean) => void;
-  setRotate: (value: boolean) => void;
+  setRotate: React.Dispatch<React.SetStateAction<"horizontal" | "vertical">>;
   showUnWatched: boolean;
   setShowUnWatched: (value: boolean) => void;
   setShowInformation: (value: boolean) => void;
@@ -33,7 +34,7 @@ export const ActionRows = ({
         <Button
           type="button"
           variant="secondary"
-          leftIcon={<AlertSvg width="20" height="20"  stroke="#344054" />}
+          leftIcon={<AlertSvg width="20" height="20" stroke="#344054" />}
           onClick={() => setShowInformation(true)}
         />
       </Tooltip>
@@ -50,7 +51,11 @@ export const ActionRows = ({
           type="button"
           variant="secondary"
           leftIcon={<RotateTreeSVG stroke="#344054" />}
-          onClick={() => setRotate(!rotate)}
+          onClick={() =>
+            setRotate((prev) =>
+              prev === "vertical" ? "horizontal" : "vertical"
+            )
+          }
         />
       </Tooltip>
       <Tooltip text="Bir Üste Çık">
@@ -67,7 +72,7 @@ export const ActionRows = ({
         <Button
           type="button"
           variant="secondary"
-          leftIcon={<EyeSvg />}
+          leftIcon={showUnWatched ? <EyeSvg /> : <EyeOffSvg />}
           onClick={() => setShowUnWatched(!showUnWatched)}
         />
       </Tooltip>

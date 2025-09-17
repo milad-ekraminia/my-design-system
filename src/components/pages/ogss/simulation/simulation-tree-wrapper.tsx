@@ -7,6 +7,7 @@ export const SimulationTreeWrapper = ({
   setData,
   isLoading,
   showUnWatched,
+  setShowUnWatched,
   searchValue,
   setSearchValue,
   onSearch,
@@ -22,13 +23,14 @@ export const SimulationTreeWrapper = ({
   renderKey: any;
   isLoading: boolean;
   showUnWatched?: any;
+  setShowUnWatched?: any;
   searchValue: string;
   setSearchValue: (value: string) => void;
   onSearch: () => void;
   handleMonitoringChange: (value: string, checked: boolean) => void;
   checkedSystems: any;
   onClearSearch: any;
-  rotate: boolean;
+  rotate: "horizontal" | "vertical";
   goUp: boolean;
 }) => {
   return (
@@ -51,6 +53,7 @@ export const SimulationTreeWrapper = ({
               goUp={goUp}
               setData={setData}
               renderKey={renderKey}
+              setShowUnWatched={setShowUnWatched}
             />
           </>
         ) : isLoading ? (

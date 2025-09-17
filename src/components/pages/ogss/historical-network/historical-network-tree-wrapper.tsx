@@ -16,19 +16,21 @@ export const HistoricalNetworkTreeWrapper = ({
   onClearSearch,
   rotate,
   goUp,
+  setShowUnWatched,
 }: {
   data: any;
   setData: any;
   renderKey: any;
   isLoading: boolean;
   showUnWatched?: any;
+  setShowUnWatched?: any;
   searchValue: string;
   setSearchValue: (value: string) => void;
   onSearch: () => void;
   handleMonitoringChange: (value: string, checked: boolean) => void;
   checkedSystems: any;
   onClearSearch: any;
-  rotate?: boolean;
+  rotate: "horizontal" | "vertical";
   goUp?: boolean;
 }) => {
   return (
@@ -53,6 +55,7 @@ export const HistoricalNetworkTreeWrapper = ({
                 goUp={goUp}
                 setData={setData}
                 renderKey={renderKey}
+                setShowUnWatched={setShowUnWatched}
               />
             </>
           ) : isLoading ? (

@@ -10,11 +10,12 @@ import { Loader } from "@/components/ui/loader/loader";
 import { openDrawer } from "@/store/app/drawer-slice";
 
 interface TreeChartProps {
-  rotate: boolean;
+  rotate: "horizontal" | "vertical";
   goUp: boolean;
   data?: any;
   isLoading?: boolean;
   showUnWatched: any;
+  setShowUnWatched: any;
   setData: any;
   renderKey: any;
 }
@@ -24,6 +25,7 @@ const SimulationTree = ({
   isLoading,
   data,
   showUnWatched,
+  setShowUnWatched,
   setData,
   renderKey,
 }: TreeChartProps) => {
@@ -101,25 +103,28 @@ const SimulationTree = ({
   }, [goUp]);
 
   useEffect(() => {
-    rotateHandler();
+    if (orientation != rotate) rotateHandler();
   }, [rotate]);
-const filterUntrackedItems = (nodes: any[] = []): any[] => {
-  return nodes
-    .map((item) => {
-      const newItem = { ...item, children: item.children ?? [] };
+  const filterUntrackedItems = (nodes: any[] = []): any[] => {
+    return nodes
+      .map((item) => {
+        const newItem = { ...item, children: item.children ?? [] };
 
-      if (newItem.children.length > 0) {
-        newItem.children = filterUntrackedItems(newItem.children);
-      }
+        if (newItem.children.length > 0) {
+          newItem.children = filterUntrackedItems(newItem.children);
+        }
 
-      const hasMonitoringData =
-        newItem.monitoringSystemInfoList?.monitoringSystemInfoDetails?.length >
-        0;
+        const hasMonitoringData =
+          newItem.monitoringSystemInfoList?.monitoringSystemInfoDetails
+            ?.length > 0;
 
-      return hasMonitoringData || newItem.children.length > 0 ? newItem : null;
-    })
-    .filter(Boolean);
-};
+        return hasMonitoringData || newItem.children.length > 0
+          ? newItem
+          : null;
+      })
+      .filter(Boolean);
+  };
+
   const dispatch = useDispatch();
 
   const showDetailHandler = (data: any) => {
@@ -133,12 +138,21 @@ const filterUntrackedItems = (nodes: any[] = []): any[] => {
       })
     );
   };
+
   const filteredData = showUnWatched
     ? filterUntrackedItems(data) ?? []
     : data ?? [];
 
   // Do not fallback to original data if filter result is empty
   const safeData = Array.isArray(filteredData) ? filteredData : [];
+
+  useEffect(() => {
+    if (showUnWatched && safeData.length == 0) {
+      if (data.length > 0) {
+        setShowUnWatched(false);
+      }
+    }
+  }, []);
   return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (

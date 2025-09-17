@@ -103,26 +103,23 @@ const SimulationTree = ({
   useEffect(() => {
     rotateHandler();
   }, [rotate]);
-  const filterUntrackedItems = (data: any) => {
-    return data
-      .map((item: any) => {
-        const newItem = { ...item };
-        if (newItem?.children && newItem?.children?.length > 0) {
-          newItem.children = filterUntrackedItems(newItem?.children);
-        }
-        const hasMonitoringData =
-          newItem.monitoringSystemInfoList?.monitoringSystemInfoDetails
-            ?.length > 0;
-        if (
-          hasMonitoringData ||
-          (newItem?.children && newItem.children?.length > 0)
-        ) {
-          return newItem;
-        }
-        return null;
-      })
-      .filter((item: any) => item !== null);
-  };
+const filterUntrackedItems = (nodes: any[] = []): any[] => {
+  return nodes
+    .map((item) => {
+      const newItem = { ...item, children: item.children ?? [] };
+
+      if (newItem.children.length > 0) {
+        newItem.children = filterUntrackedItems(newItem.children);
+      }
+
+      const hasMonitoringData =
+        newItem.monitoringSystemInfoList?.monitoringSystemInfoDetails?.length >
+        0;
+
+      return hasMonitoringData || newItem.children.length > 0 ? newItem : null;
+    })
+    .filter(Boolean);
+};
   const dispatch = useDispatch();
 
   const showDetailHandler = (data: any) => {
@@ -136,18 +133,17 @@ const SimulationTree = ({
       })
     );
   };
-    const filteredData = showUnWatched ? filterUntrackedItems(data) : data;
+  const filteredData = showUnWatched
+    ? filterUntrackedItems(data) ?? []
+    : data ?? [];
 
-    // If filtering removes all nodes, fallback to original data
-    const safeData =
-      Array.isArray(filteredData) && filteredData.length > 0
-        ? filteredData
-        : data;
+  // Do not fallback to original data if filter result is empty
+  const safeData = Array.isArray(filteredData) ? filteredData : [];
   return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (
         <Loader />
-      ) : data?.length > 0 ? (
+      ) : safeData.length > 0 ? (
         <Tree
           key={renderKey}
           zoom={1}

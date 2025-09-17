@@ -18,7 +18,7 @@ import { closeDrawer } from "@/store/app/drawer-slice";
 import { setFullscreen } from "@/store/app/ogss-layout-slice";
 import { transformTreeData } from "@/helpers/tree-utils";
 import { applyCheckedSystems } from "@/helpers/ogss-apply-checked-systems";
-
+import dataJson from './data.json'
 export const Simulation = () => {
   const dispatch = useDispatch();
   const [data, setData] = useState<any>();
@@ -105,6 +105,12 @@ export const Simulation = () => {
       setData([]);
     }
   }, [treeData]);
+  // useEffect(() => {
+  //     const transformed = transformTreeData(dataJson);
+  //     setData(transformed);
+  //     setRenderKey((prev) => prev + 1);
+    
+  // }, []);
   return (
     <>
       <div className="simulation">

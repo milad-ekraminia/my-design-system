@@ -1,4 +1,4 @@
-import "axios";
+import {  InternalAxiosRequestConfig } from "axios";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type Headers = {
@@ -34,12 +34,16 @@ export type ApiErrorResponse = {
   message?: string; // Optional message field
 };
 
-declare module "axios" {
-  export interface AxiosRequestConfig {
-    baseUrlKey?: "main" | "auth" | "analytics" | "notifications";
-    isHeaderJson?: boolean;
-    hasTenant?: boolean;
-    hasExcel?: boolean;
-    default_token?: string | null;
-  }
+export type BaseUrlKey = "main" | "auth" | "analytics" | "notifications";
+
+export interface CustomAxiosConfig
+  extends Omit<InternalAxiosRequestConfig, "headers"> {
+  baseUrlKey?: BaseUrlKey;
+  isHeaderJson?: boolean;
+  default_token?: string | null;
+  hasTenant?: boolean;
+  hasExcel?: boolean;
+
+  // make headers optional here
+  headers?: InternalAxiosRequestConfig["headers"];
 }

@@ -1,20 +1,23 @@
 // api-methods.ts
 import { axiosInstance } from "./axios/axios-instance";
 import { constructGetParams } from "./construct-get-params";
-import { GetData } from "@/types/api-method";
+import { CustomAxiosConfig, GetData } from "@/types/api-method";
 
 export const getData = async ({
   endPoint,
   type,
   dataParams = {},
-  baseUrlKey = "main", // 👈 NEW: choose which base URL to use
+  baseUrlKey = "main",
   isHeaderJson = false,
   default_token = null,
   hasTenant = false,
-}: GetData & {
-  baseUrlKey?: "main" | "auth" | "analytics" | "notifications";
-}) => {
-  const options = { baseUrlKey, isHeaderJson, default_token, hasTenant };
+}: GetData & Omit<CustomAxiosConfig, "url" | "method">) => {
+  const options: CustomAxiosConfig = {
+    baseUrlKey,
+    isHeaderJson,
+    default_token,
+    hasTenant,
+  };
 
   if (type === "post") {
     const body = isHeaderJson ? dataParams : new URLSearchParams(dataParams);
@@ -29,33 +32,37 @@ export const getData = async ({
   return axiosInstance.get(`${endPoint}${params}`, options);
 };
 
+// api-methods.ts
 export const getFormDataPost = async ({
   endPoint,
   formData,
   type = "post",
   baseUrlKey = "main",
   default_token,
-  isHeaderJson = false,
   hasTenant = false,
   hasExcel = false,
+  isHeaderJson, // optional now
 }: {
   endPoint: string;
   formData: any;
   type?: "post" | "put";
-  baseUrlKey?: "main" | "auth" | "analytics" | "notifications";
-  default_token?: string;
-  isHeaderJson?: boolean;
-  hasTenant?: boolean;
-  hasExcel?: boolean;
-}) => {
+} & CustomAxiosConfig) => {
+  // Automatically detect if we should send JSON
+  const shouldSendJson =
+    typeof formData === "object" &&
+    formData !== null ||
+    Array.isArray(formData)
+      ? true
+      : false;
+
   return axiosInstance.request({
     url: endPoint,
     method: type,
     data: formData,
     baseUrlKey,
-    isHeaderJson,
     hasTenant,
     hasExcel,
     default_token,
-  });
+    isHeaderJson: isHeaderJson ?? shouldSendJson, // use auto detection if not explicitly set
+  } as CustomAxiosConfig);
 };

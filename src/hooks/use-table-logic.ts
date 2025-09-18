@@ -48,6 +48,7 @@ export const useTableLogic = <T>({
     appliedFilters,
     sort
   );
+  console.log("🚀 ~ useTableLogic ~ data:", data)
 
   // Row selection logic
   const dataItems =

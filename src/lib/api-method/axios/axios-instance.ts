@@ -1,14 +1,18 @@
 // axios-instance.ts
-import axios, { AxiosResponse, AxiosError } from "axios";
+import axios, {
+  AxiosResponse,
+  AxiosError,
+  InternalAxiosRequestConfig,
+} from "axios";
 import { handleResponse, handleError } from "./axios-responce-handler";
+import { BaseUrlKey, CustomAxiosConfig } from "@/types/api-method";
 
-// ENV
 const MAIN_URL = import.meta.env.VITE_API_MAIN_URL;
 const AUTH_URL = import.meta.env.VITE_API_AUTHENTICATION_URL;
 const ANALYTICS_URL = import.meta.env.VITE_API_ANALYTICS_URL;
 const NOTIFICATIONS_URL = import.meta.env.VITE_API_NOTIFICATIONS_URL;
 
-const baseUrls: Record<string, string> = {
+const baseUrls: Record<BaseUrlKey, string> = {
   main: MAIN_URL,
   auth: AUTH_URL,
   analytics: ANALYTICS_URL,
@@ -23,40 +27,48 @@ export const axiosInstance = axios.create({
 });
 
 axiosInstance.interceptors.request.use(
-  (config) => {
-    // ✅ config.baseUrlKey now works without error
-    if (config.baseUrlKey && baseUrls[config.baseUrlKey]) {
-      config.baseURL = baseUrls[config.baseUrlKey];
+  (config: InternalAxiosRequestConfig) => {
+    // treat incoming config as CustomAxiosConfig inside interceptor
+    const custom = config as CustomAxiosConfig;
+
+    // choose baseURL by custom.baseUrlKey
+    if (custom.baseUrlKey && baseUrls[custom.baseUrlKey]) {
+      custom.baseURL = baseUrls[custom.baseUrlKey];
     } else {
-      config.baseURL = baseUrls.main;
+      custom.baseURL = baseUrls.main;
     }
 
-    // headers setup
-    config.headers = config.headers ?? {};
-    const token = config.default_token ?? localStorage.getItem("token");
+    // ensure headers object exists
+    custom.headers =
+      custom.headers ?? ({} as InternalAxiosRequestConfig["headers"]);
+
+    // token priority: custom.default_token -> localStorage
+    const token = custom.default_token ?? localStorage.getItem("token");
     if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+      // headers typing can be awkward — cast to any for assignment
+      (custom.headers as any).Authorization = `Bearer ${token}`;
     }
 
-    if (config.hasExcel) {
-      config.headers["Content-Type"] =
+    // Content-Type selection
+    if (custom.hasExcel) {
+      (custom.headers as any)["Content-Type"] =
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-    } else if (config.isHeaderJson) {
-      config.headers["Content-Type"] = "application/json";
+    } else if (custom.isHeaderJson) {
+      (custom.headers as any)["Content-Type"] = "application/json";
     } else {
-      config.headers["Content-Type"] = "application/x-www-form-urlencoded";
+      (custom.headers as any)["Content-Type"] =
+        "application/x-www-form-urlencoded";
     }
 
-    if (config.hasTenant) {
+    if (custom.hasTenant) {
       const tenantId = localStorage.getItem("tenantId");
-      if (tenantId) {
-        config.headers["X-Tenant-ID"] = tenantId;
-      }
+      if (tenantId) (custom.headers as any)["X-Tenant-ID"] = tenantId;
     }
 
-    return config;
+    // return as InternalAxiosRequestConfig (CustomAxiosConfig is compatible)
+    return custom as InternalAxiosRequestConfig;
   },
-  (error) => Promise.reject(error)
+  (error: AxiosError) => Promise.reject(error)
 );
 
 axiosInstance.interceptors.response.use(

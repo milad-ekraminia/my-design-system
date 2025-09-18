@@ -1,4 +1,4 @@
-import axiosInstance from "@/lib/api-method/axios/axios-instance";
+import { getFormDataPost } from "@/lib/api-method/api-method-functions";
 import { TableFilter } from "@/types/table-filter";
 
 export async function fetchNotificationGrid({
@@ -45,12 +45,16 @@ export async function fetchNotificationGrid({
     : "notificationId Desc";
 
   // Use axiosInstance directly (no manual handleResponse)
-  return axiosInstance.post("/check-notification-grid", {
-    filtersAndSorting: {
-      filters: normalizedFilters,
-      pageNumber: page,
-      pageSize,
-      sorting: sortingString,
+  return await getFormDataPost({
+    endPoint: `check-notification-grid`,
+    type: "post",
+    formData: {
+      filtersAndSorting: {
+        filters: [...normalizedFilters],
+        pageNumber: page,
+        pageSize: pageSize,
+        sorting: sortingString,
+      },
     },
   });
 }

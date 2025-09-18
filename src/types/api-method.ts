@@ -34,7 +34,7 @@ export type ApiErrorResponse = {
   message?: string; // Optional message field
 };
 
-export type BaseUrlKey = "main" | "auth" | "analytics" | "notifications";
+export type BaseUrlKey = "main" | "auth" | "sms" | "notifications";
 
 export interface CustomAxiosConfig
   extends Omit<InternalAxiosRequestConfig, "headers"> {

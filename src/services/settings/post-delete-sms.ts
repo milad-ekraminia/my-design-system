@@ -5,5 +5,6 @@ export async function postDeleteSms({ templateId }: { templateId: any }) {
     endPoint: `delete-template/${templateId}`,
     type: "post",
     dataParams: {},
+    baseUrlKey: "sms",
   });
 }

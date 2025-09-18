@@ -9,13 +9,13 @@ import { BaseUrlKey, CustomAxiosConfig } from "@/types/api-method";
 
 const MAIN_URL = import.meta.env.VITE_API_MAIN_URL;
 const AUTH_URL = import.meta.env.VITE_API_AUTHENTICATION_URL;
-const ANALYTICS_URL = import.meta.env.VITE_API_ANALYTICS_URL;
+const SMS_URL = import.meta.env.VITE_API_SMS_URL;
 const NOTIFICATIONS_URL = import.meta.env.VITE_API_NOTIFICATIONS_URL;
 
 const baseUrls: Record<BaseUrlKey, string> = {
   main: MAIN_URL,
   auth: AUTH_URL,
-  analytics: ANALYTICS_URL,
+  sms: SMS_URL,
   notifications: NOTIFICATIONS_URL,
 };
 

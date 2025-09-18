@@ -10,5 +10,6 @@ export async function postNewMessage({
   return await getData({
     endPoint: `message-template/${messageCategory}?message=${message}`,
     type: "post",
+    baseUrlKey: "sms",
   });
 }

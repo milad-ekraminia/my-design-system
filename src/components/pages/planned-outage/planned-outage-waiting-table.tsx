@@ -53,7 +53,6 @@ const PlannedOutageWaitingTable = () => {
     appliedFilters,
     fetchHook: usePlannedAwaitingOutages,
     getRowId: (item) => item.plannedOutageId,
-    dataFormat: "responseList",
   });
   const {
     isModalOpen,
@@ -147,7 +146,7 @@ const PlannedOutageWaitingTable = () => {
         onBlur={closeContextMenu}
       >
         <Table
-          data={data?.responseList?.[0]?.data?.items ?? []}
+          data={data?.items ?? []}
           columns={effectiveColumns}
           renderLoading={() => <Loader />}
           maxHeight="350px"
@@ -159,7 +158,7 @@ const PlannedOutageWaitingTable = () => {
               selectedColumnKeys={selectedColumnKeys}
               columnOrder={columnOrder}
               setColumnOrder={setColumnOrder}
-              outageData={data?.responseList?.[0]?.data?.items ?? []}
+              outageData={data?.items ?? []}
               onFilterClear={tableWholeFilterClear}
               title={"Onay Bekleyen Planlı Kesintiler"}
               direction={"down"}
@@ -173,7 +172,7 @@ const PlannedOutageWaitingTable = () => {
           selectedRows={selectedRows}
           handleContextMenu={openContextMenu}
           idKey="plannedOutageId"
-          totalPagesProp={data?.responseList?.[0]?.totalPages}
+          totalPagesProp={data?.totalPages}
           pageChangeHanlder={handlePageChange}
           setCurrentPage={setPage}
           currentPage={page}
@@ -182,7 +181,7 @@ const PlannedOutageWaitingTable = () => {
           onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
           removeFilterByKey={removeTempFilterByKey}
-          totalCount={data?.responseList?.[0]?.data?.totalCount}
+          totalCount={data?.totalCount}
           setPageSize={handlePerPageChange}
           pageSize={pageSize}
           currentSort={sort}
@@ -234,7 +233,7 @@ const PlannedOutageWaitingTable = () => {
         modalSizeHanlder={modalSizeHanlder}
         closeDrawer={closeDrawer}
         cancelationStep={cancelationStep}
-        outageData={data?.responseList?.[0]?.data?.items ?? []}
+        outageData={data?.items ?? []}
       />
     </>
   );

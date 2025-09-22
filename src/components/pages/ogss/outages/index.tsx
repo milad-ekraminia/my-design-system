@@ -50,7 +50,6 @@ export const TreeOutagesWrapper = () => {
     requestReason: activeTab?.requestReason,
   });
   const handleRefetch = () => {
-    console.log("🚀 ~ handleRefetch ~ handleRefetch:");
     refetch();
   };
   const onSearch = () => {

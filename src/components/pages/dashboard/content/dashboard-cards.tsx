@@ -40,6 +40,7 @@ const DashboardCards = () => {
       current: response?.energizedOutage?.data?.energizedOutage,
       previous: response?.energizedOutage?.data?.previousEnergizedOutage,
       theme: "yellowwithred",
+      data: response,
 
       // icon: <EnergizedCardOutageSvg width="75" height="76" />,
     },
@@ -55,6 +56,7 @@ const DashboardCards = () => {
       // icon: <ActiveNotificationCardSvg />,
     },
   ];
+  console.log("🚀 ~ DashboardCards ~ cardConfigs:", cardConfigs)
 
   return (
     <CardsWrapper variant="dashboard">

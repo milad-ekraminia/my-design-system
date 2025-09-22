@@ -1,8 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { FilterItem } from "@/store/app/filter-slice";
 import { UseQueryResult } from "@tanstack/react-query";
+import { TableQueryResult } from "@/types/hooks/table-hook";
 
 type SortType = { field: string; direction: "Asc" | "Desc" };
+
+type NormalizedTableData<T> = {
+  items: T[];
+  totalCount: number;
+  totalPages: number;
+  currentPage: number;
+};
 
 type UseTableLogicProps<T> = {
   removeFilterByKey: (key: string) => void;
@@ -13,19 +21,8 @@ type UseTableLogicProps<T> = {
     pageSize: number,
     filters: FilterItem[],
     sort: SortType | null
-  ) => UseQueryResult<
-    {
-      data: {
-        items: T[];
-        totalCount: number;
-      };
-      currentPage?: number;
-      totalPages: number;
-    },
-    Error
-  >;
+  ) => UseQueryResult<TableQueryResult<T>, Error>;
   getRowId: (item: T) => number;
-  dataFormat?: "main" | "responseList";
 };
 
 export const useTableLogic = <T>({
@@ -34,7 +31,6 @@ export const useTableLogic = <T>({
   appliedFilters,
   fetchHook,
   getRowId,
-  dataFormat = "main",
 }: UseTableLogicProps<T>) => {
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [tempFilters, setTempFilters] = useState<FilterItem[]>([]);
@@ -48,20 +44,43 @@ export const useTableLogic = <T>({
     appliedFilters,
     sort
   );
-  console.log("🚀 ~ useTableLogic ~ data:", data)
 
-  // Row selection logic
-  const dataItems =
-    dataFormat === "main"
-      ? data?.data?.items
-      : data?.responseList?.[0]?.data?.items;
+  // --- Normalize API data ---
+  const normalizedData: NormalizedTableData<T> = useMemo(() => {
+    if (!data)
+      return { items: [], totalCount: 0, totalPages: 0, currentPage: 0 };
+    
+    if ("data" in data) {
+      return {
+        items: data.data.items,
+        totalCount: data.data.totalCount,
+        totalPages: data.totalPages,
+        currentPage: data.currentPage ?? 0,
+      };
+    }
+
+    if ("responseList" in data && data.responseList.length > 0) {
+      const first = data.responseList[0];
+      return {
+        items: first.data.items,
+        totalCount: first.data.totalCount,
+        totalPages: first.totalPages,
+        currentPage: first.currentPage ?? 0,
+      };
+    }
+
+    return { items: [], totalCount: 0, totalPages: 0, currentPage: 0 };
+  }, [data]);
+
+  // --- Row selection ---
   const toggleSelectRow = (id: number, isAll = false) => {
+    const dataItems = normalizedData.items;
 
     if (isAll && dataItems) {
-      const allIds = dataItems.map((item: any) => getRowId(item));
+      const allIds = dataItems.map((item) => getRowId(item));
       const isAllSelected =
         selectedRows.length === allIds.length &&
-        allIds.every((id: any) => selectedRows.includes(id));
+        allIds.every((id) => selectedRows.includes(id));
 
       setSelectedRows(isAllSelected ? [] : allIds);
     } else {
@@ -71,7 +90,7 @@ export const useTableLogic = <T>({
     }
   };
 
-  // Filtering logic
+  // --- Filtering logic ---
   const setFilter = (key: string, filterType: string, value: any) => {
     const isEmpty =
       value === "" ||
@@ -98,18 +117,19 @@ export const useTableLogic = <T>({
     onFilterClear();
   };
 
+  // --- Effects ---
   useEffect(() => {
-    const isEqual =
-      JSON.stringify(tempFilters) === JSON.stringify(appliedFilters);
-    if (!isEqual) {
+    if (JSON.stringify(tempFilters) !== JSON.stringify(appliedFilters)) {
       setTempFilters(appliedFilters);
     }
-  }, []);
+  }, [appliedFilters]);
+
   useEffect(() => {
-    setSelectedRows([]); // ✅ Clear selection when new data arrives
-  }, [dataItems]);
+    setSelectedRows([]); // Clear selection on new data
+  }, [normalizedData.items]);
+
   return {
-    data,
+    data: normalizedData,
     isLoading,
     isPending,
     refetch,

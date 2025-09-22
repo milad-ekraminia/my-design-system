@@ -3,7 +3,7 @@ import { axiosInstance } from "./axios/axios-instance";
 import { constructGetParams } from "./construct-get-params";
 import { CustomAxiosConfig, GetData } from "@/types/api-method";
 
-export const getData = async ({
+export const getData = async <T = any>({
   endPoint,
   type,
   dataParams = {},
@@ -11,7 +11,7 @@ export const getData = async ({
   isHeaderJson = false,
   default_token = null,
   hasTenant = false,
-}: GetData & Omit<CustomAxiosConfig, "url" | "method">) => {
+}: GetData & Omit<CustomAxiosConfig, "url" | "method">): Promise<T> => {
   const options: CustomAxiosConfig = {
     baseUrlKey,
     isHeaderJson,
@@ -21,19 +21,25 @@ export const getData = async ({
 
   if (type === "post") {
     const body = isHeaderJson ? dataParams : new URLSearchParams(dataParams);
-    return axiosInstance.post(endPoint, body, options);
+    const res = await axiosInstance.post<T>(endPoint, body, options);
+    return res as unknown as T; // <- cast to T
   }
 
   if (type === "delete") {
-    return axiosInstance.delete(endPoint, { ...options, data: dataParams });
+    const res = await axiosInstance.delete<T>(endPoint, {
+      ...options,
+      data: dataParams,
+    });
+    return res as unknown as T;
   }
 
   const params = constructGetParams(dataParams);
-  return axiosInstance.get(`${endPoint}${params}`, options);
+  const res = await axiosInstance.get<T>(`${endPoint}${params}`, options);
+  return res as unknown as T;
 };
 
 // api-methods.ts
-export const getFormDataPost = async ({
+export const getFormDataPost = async <T = any>({
   endPoint,
   formData,
   type = "post",
@@ -46,16 +52,13 @@ export const getFormDataPost = async ({
   endPoint: string;
   formData: any;
   type?: "post" | "put";
-} & CustomAxiosConfig) => {
+} & CustomAxiosConfig): Promise<T> => {
   // Automatically detect if we should send JSON
   const shouldSendJson =
-    typeof formData === "object" &&
-    formData !== null ||
-    Array.isArray(formData)
-      ? true
-      : false;
+    (typeof formData === "object" && formData !== null) ||
+    Array.isArray(formData);
 
-  return axiosInstance.request({
+  const res = await axiosInstance.request<T>({
     url: endPoint,
     method: type,
     data: formData,
@@ -63,6 +66,7 @@ export const getFormDataPost = async ({
     hasTenant,
     hasExcel,
     default_token,
-    isHeaderJson: isHeaderJson ?? shouldSendJson, // use auto detection if not explicitly set
+    isHeaderJson: isHeaderJson ?? shouldSendJson,
   } as CustomAxiosConfig);
+  return res as unknown as T; // <- cast to T so TS is happy
 };

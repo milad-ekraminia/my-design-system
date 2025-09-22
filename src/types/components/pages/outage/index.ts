@@ -1,23 +1,23 @@
 export type OutageItemType = {
   outageId: number;
-  startTime: string; // ISO datetime
-  endTime: string; // sometimes "0001-01-01T00:00:00", still string
-  durationInHours: number | null;
+  startTime: string;
+  endTime: string;
+  durationInHours: string | null;
   description: string | null;
   status: number;
   sourceLevelCode: number;
   outageType: number;
-  triggerType: string | null;
+  triggerType: number | null;
   createdAt: string;
   updatedAt: string;
-  outageSource: string | null;
-  reason: string | null;
-  cause: string | null;
+  outageSource: number | null;
+  reason: number | null;
+  cause: number | null;
   ompId: number;
   wfmExternalId: string | null;
-  city: string;
-  district: string;
-  neighborhood: string;
+  city: string | null;
+  district: string | null;
+  neighborhood: string | null;
   street: string | null;
   plannedOutageReason: string | null;
   plannedStart: string | null;
@@ -25,8 +25,19 @@ export type OutageItemType = {
   gisId: string;
   stationName: string;
   componentName: string | null;
-  notificationSource: string | null;
+  notificationSource: number | null;
   mainStep: string | null;
   step: string | null;
   totalAffectedSubscribers: number;
+};
+
+export type OutageData = {
+  totalCount: number;
+  items: OutageItemType[];
+};
+
+export type OutageApiResponse = {
+  data: OutageData;
+  totalPages: number;
+  currentPage: number;
 };

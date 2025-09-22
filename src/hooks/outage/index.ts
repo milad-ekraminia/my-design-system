@@ -19,15 +19,25 @@ export const useOutages = (
   const refreshInterval = useSelector(
     (state: any) => state.refresh["unplannedOutage"] ?? false
   );
+
   return useQuery({
     queryKey: ["outages", page, pageSize, appliedFilters, sorting],
-    queryFn: () =>
-      fetchOutageGrid({
+    queryFn: async () => {
+      const response = await fetchOutageGrid({
         page: page + 1,
         pageSize,
         appliedFilters,
         sorting,
-      }),
+      });
+
+      const items = response?.data?.items;
+      const totalCount = response?.data?.totalCount;
+      return {
+        data: { items, totalCount },
+        currentPage: page,
+        totalPages: response?.totalPages,
+      };
+    },
     staleTime: STALE_TIMES.MEDIUM,
     refetchInterval: refreshInterval,
   });

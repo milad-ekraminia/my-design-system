@@ -1,6 +1,5 @@
 // axios-instance.ts
 import axios, {
-  AxiosResponse,
   AxiosError,
   InternalAxiosRequestConfig,
 } from "axios";
@@ -72,6 +71,6 @@ axiosInstance.interceptors.request.use(
 );
 
 axiosInstance.interceptors.response.use(
-  (response: AxiosResponse) => handleResponse(response),
+  (response) => handleResponse(response) ,
   (error: AxiosError) => handleError(error)
 );

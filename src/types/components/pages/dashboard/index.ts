@@ -1,3 +1,5 @@
+import { JSX } from "react";
+
 export interface TabComponentsTypes {
   overview: JSX.Element;
   outages: JSX.Element;
@@ -49,3 +51,19 @@ export interface DashboardMapProps {
   isLoading: boolean;
   data: DataProps[];
 }
+export type unPlannedOutageCard = {
+  unplannedOutage: number;
+  previousUnplannedOutage: number;
+};
+export type PlannedOutageCard = {
+  plannedOutage: number;
+  previousPlannedOutage: number;
+};
+export type NotificationCard = {
+  activeNotificationCount: number;
+  previousNotificationCount: number;
+};
+export type EnergizedOutageCard = {
+  energizedOutage: number;
+  previousEnergizedOutage: number;
+};

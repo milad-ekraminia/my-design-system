@@ -19,6 +19,10 @@
       width: 100vw;
     }
   }
+  &-closing {
+    width: 0; // smoothly closes
+    transition: width 0.4s ease-in; // reverse animation
+  }
   .sideBar-modal-content {
     background-color: white;
     border-radius: var(--radius-md) 0 0 var(--radius-md);
@@ -57,7 +61,7 @@
         var(--spacing-3xl);
       gap: var(--spacing-xl);
       border-bottom: 1px solid var(--border-secondary);
-      &-close-btn{
+      &-close-btn {
         background: none;
       }
     }

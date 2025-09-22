@@ -70,6 +70,7 @@ const Ayarlar = () => {
         title={"KVKK Ayarları"}
         submitBtnText="Kaydet"
         closeBtnText="Vazgeç"
+        size="md"
       >
         <KvkkDrawer />
       </Drawer>

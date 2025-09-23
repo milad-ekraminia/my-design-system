@@ -59,8 +59,8 @@ const OutagesAside = () => {
     statusId: 2,
   });
 
-  const responseStatusId1Data = responseStatusId1?.data ?? {};
-  const responseStatusId2Data = responseStatusId2?.data ?? {};
+  const responseStatusId1Data = responseStatusId1?.data ?? [];
+  const responseStatusId2Data = responseStatusId2?.data ?? [];
 
   return (
     <>

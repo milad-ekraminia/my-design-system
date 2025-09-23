@@ -1,13 +1,11 @@
 import Table from "@/components/ui/Table/table";
-import {
-  districts,
-  outagesCountColumns
-} from "@/helpers/data/dashboard";
+import { districts, outagesCountColumns } from "@/helpers/data/dashboard";
 import { useGetOutageByCityWithHourGroup } from "@/hooks/dashboard";
 import { useState } from "react";
 import DashboardMap from "../../map-graph/dashboard-map";
 import DashboardTableHeader from "../dashboard-table-header";
 import { useTableColumns } from "@/hooks/use-table-columns";
+import { CityOutage, DistrictOutage } from "@/types/components/pages/dashboard";
 
 const outageLegendItems = [
   { label: "Sorunsuz", color: "#E4E7EC" },
@@ -26,17 +24,33 @@ const OutagesContent = () => {
 
   const province = districts.find((elem) => elem.value === provinceValue);
 
-  let filteredList = provinceValue > 0 ?
-    data?.find((elem: any) => elem?.city === province?.id)?.districts :
-    data ?? [];
+  let filteredList: CityOutage[] | DistrictOutage[] = [];
 
-  if (cityValue !== -1) {
-    filteredList = filteredList?.filter((elem: any) => elem?.district === cityValue);
+  if (provinceValue > 0) {
+    filteredList =
+      data?.find((city) => city.city === province?.id)?.districts ?? [];
+  } else {
+    filteredList = data ?? [];
   }
-    const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
-      tableName: "dashboardOutageTable",
-      allColumns: outagesCountColumns,
-    });
+
+  // Narrow before using
+  if (cityValue !== -1) {
+    if (provinceValue > 0) {
+      // filteredList is DistrictOutage[]
+      filteredList = (filteredList as DistrictOutage[]).filter(
+        (district: any) => district?.district == cityValue
+      );
+    } else {
+      // filteredList is CityOutage[]
+      filteredList = (filteredList as CityOutage[]).filter(
+        (city: any) => city.city === cityValue
+      );
+    }
+  }
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "dashboardOutageTable",
+    allColumns: outagesCountColumns,
+  });
   return (
     <>
       <DashboardMap
@@ -107,7 +121,7 @@ const OutagesContent = () => {
                         elem?.durationGroup === "10+"
                     )?.totalOutages ?? 0,
                 })),
-              }))
+              })) ?? []
             : filteredList?.map((child: any, index: number) => ({
                 ...child,
                 id: index + 1,
@@ -137,7 +151,7 @@ const OutagesContent = () => {
                     (elem: { durationGroup: string; count: number }) =>
                       elem?.durationGroup === "10+"
                   )?.totalOutages ?? 0,
-              }))
+              })) ?? []
         }
         columns={effectiveColumns}
         columnOrder={columnOrder}

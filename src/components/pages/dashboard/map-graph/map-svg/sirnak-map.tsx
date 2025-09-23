@@ -1,13 +1,14 @@
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import {
-  ProvinceData,
-  DistrictsProps,
   GeneralTooltipDataType,
+  DistrictOutage,
+  CityOutage,
+  DataProps,
 } from "@/types/components/pages/dashboard";
 import { useMemo, useState } from "react";
 import GeneralMapTooltip from "../tooltip/general-map-tooltip";
 
-export const SirnakSvg = ({ data }: { data?: ProvinceData }) => {
+export const SirnakSvg = ({ data }: { data?: DataProps | CityOutage }) => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
   const [tooltip, setTooltip] = useState<GeneralTooltipDataType | null>(null);
 
@@ -36,30 +37,25 @@ export const SirnakSvg = ({ data }: { data?: ProvinceData }) => {
       : getNotificationColor(value as number);
   };
 
-  const getValue = (cityName: string, type?: string) => {
-    if (activeTab === "outages")
-      return (
-        getOutageValue(cityName)?.[
-          type === "group" ? "durationGroup" : "totalOutages"
-        ] ?? "0"
+  const getValue = (cityName: string, type?: "group" | "total") => {
+    if (activeTab === "outages") {
+      const safeGaurdData = mapData as CityOutage;
+      const district: DistrictOutage | undefined =
+        safeGaurdData?.districts?.find((d) => d?.district == cityName);
+      const maxOutage = district?.outages?.reduce((max, curr) =>
+        curr?.totalOutages > max?.totalOutages ? curr : max
       );
-    else {
-      return (
-        mapData?.districts?.find(
-          (district: DistrictsProps) => district.district === cityName
-        )?.totalNotifications ?? 0
-      );
-    }
-  };
+      return type === "group"
+        ? maxOutage?.durationGroup ?? "0"
+        : maxOutage?.totalOutages ?? 0;
+    } else {
+      const safeGaurdData = mapData as DataProps;
 
-  const getOutageValue = (cityName: string) => {
-    const outages = mapData?.districts?.find(
-      (district: DistrictsProps) => district.district === cityName
-    )?.outages;
-    const maxOutageGroup = outages?.reduce((max: any, curr: any) =>
-      curr?.totalOutages > max?.totalOutages ? curr : max
-    );
-    return maxOutageGroup;
+      const district = safeGaurdData?.districts?.find(
+        (d) => "totalNotifications" in d
+      );
+      return district?.totalNotifications ?? 0;
+    }
   };
 
   return (

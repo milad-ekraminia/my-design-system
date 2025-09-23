@@ -1,13 +1,11 @@
 import Table from "@/components/ui/Table/table";
-import {
-  districts,
-  notificationCountColumns
-} from "@/helpers/data/dashboard";
+import { districts, notificationCountColumns } from "@/helpers/data/dashboard";
 import { useNotificationSourceSystemCount } from "@/hooks/dashboard";
 import { useState } from "react";
 import DashboardMap from "../../map-graph/dashboard-map";
 import DashboardTableHeader from "../dashboard-table-header";
 import { useTableColumns } from "@/hooks/use-table-columns";
+import { DataProps, DistrictsProps } from "@/types/components/pages/dashboard";
 
 const outageLegendItems = [
   { label: "0 Bildirim", color: "#E4E7EC" },
@@ -18,20 +16,29 @@ const outageLegendItems = [
 ];
 
 const NotificationsContent = () => {
-
   const [provinceValue, setProvinceValue] = useState<number>(-1);
-  const [cityValue, setCityValue] = useState(-1);
+  const [cityValue, setCityValue] = useState<any>(-1);
 
   const { data, isLoading } = useNotificationSourceSystemCount();
+  console.log("🚀 ~ NotificationsContent ~ data:", data);
 
   const province = districts.find((elem) => elem.value === provinceValue);
+  let filteredList: DataProps[] | DistrictsProps[] | undefined;
 
-  let filteredList = provinceValue > 0 ?
-    data?.find((elem: any) => elem?.city === province?.id)?.districts :
-    data ?? [];
+  if (provinceValue > 0) {
+    const selectedCity = data?.find((elem) => elem.city === province?.id);
+    filteredList = selectedCity?.districts; // DistrictsProps[]
+  } else {
+    filteredList = data; // DataProps[]
+  }
 
-  if (cityValue !== -1) {
-    filteredList = filteredList?.filter((elem: any) => elem?.district === cityValue);
+  if (cityValue !== -1 && Array.isArray(filteredList)) {
+    // If we're in the districts case, `district` exists
+    if ((filteredList as DistrictsProps[])[0]?.district) {
+      filteredList = (filteredList as DistrictsProps[]).filter(
+        (elem) => elem.district === cityValue
+      );
+    }
   }
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName: "dashboardNotificationTable",
@@ -43,7 +50,7 @@ const NotificationsContent = () => {
         title="Bildirim Sürelerine Göre Toplam Bildirim Sayısı"
         legendItems={outageLegendItems}
         isLoading={isLoading}
-        data={data}
+        data={data as DataProps[]}
       />
       <Table
         data={
@@ -57,12 +64,12 @@ const NotificationsContent = () => {
                   id: index + 1,
                   name: child?.district,
                 })),
-              }))
+              })) ?? []
             : filteredList?.map((child: any, index: number) => ({
                 ...child,
                 id: index + 1,
                 name: child?.district,
-              }))
+              })) ?? []
         }
         columns={effectiveColumns}
         columnOrder={columnOrder}

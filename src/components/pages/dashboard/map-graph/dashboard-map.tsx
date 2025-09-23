@@ -5,8 +5,10 @@ import { Loader } from "@/components/ui/loader/loader";
 import { districts } from "@/helpers/data/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import {
+  CityOutage,
   DashboardMapProps,
-  ProvinceData,
+  DataProps,
+  OutageSummary,
 } from "@/types/components/pages/dashboard";
 
 const BatmanSvg = React.lazy(() =>
@@ -39,6 +41,7 @@ const DashboardMap = ({
   isLoading,
   data,
 }: DashboardMapProps) => {
+  console.log("🚀 ~ DashboardMap ~ data:", data);
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
 
   const [selectedMap, setSelectedMap] = useState<MapKey>(1);
@@ -52,7 +55,7 @@ const DashboardMap = ({
   };
   const mapComponents: Record<
     MapKey,
-    React.FC<{ data: ProvinceData | undefined }>
+    React.FC<{ data: DataProps | CityOutage | undefined }>
   > = {
     1: SanliurfaSvg,
     2: DiyarbakirSvg,
@@ -88,12 +91,16 @@ const DashboardMap = ({
         ) : (
           <Suspense fallback={<Loader />}>
             {activeTab === "overview" ? (
-              <ProvinceMap data={data} />
+              <ProvinceMap data={data as OutageSummary} />
             ) : (
               <SelectedMapComponent
-                data={data?.find(
-                  (elem) => elem?.il === cityNames[selectedMap ?? 1]
-                )}
+                data={
+                  data?.find(
+                    // TODO: Fix type error
+                    // TODO : Fix maps types
+                    (elem: any) => elem?.city === cityNames[selectedMap ?? 1]
+                  ) as DataProps | CityOutage
+                }
               />
             )}
           </Suspense>

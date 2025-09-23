@@ -5,14 +5,33 @@ export interface TabComponentsTypes {
   outages: JSX.Element;
   notifications: JSX.Element;
 }
-
-export interface TooltipInfoType {
-  city: string;
+type DistrictData = {
+  ilce: string;
   totalOutageCount: number;
   plannedOutageCount: number;
   unplannedOutageCount: number;
   activeOutageCount: number;
   totalNotifications: number;
+};
+
+export type ProvinceData = {
+  il: string;
+  totalOutageCount: number;
+  plannedOutageCount: number;
+  unplannedOutageCount: number;
+  activeOutageCount: number;
+  totalNotifications: number;
+  ilceler: DistrictData[];
+};
+
+export type OutageSummary = ProvinceData[];
+export interface TooltipInfoType {
+  city: string;
+  totalOutageCount?: number;
+  plannedOutageCount?: number;
+  unplannedOutageCount?: number;
+  activeOutageCount?: number;
+  totalNotifications?: number;
 }
 
 export interface OverviewTooltipDataType {
@@ -33,23 +52,23 @@ export interface MapGraphCustomLegendItemsProps {
 }
 
 export interface DistrictsProps {
-  district: string,
-  totalNotifications: number,
-  scadaNotifications: number,
-  ososNotifications: number,
-  crmNotifications: number
+  district: string;
+  totalNotifications: number;
+  scadaNotifications: number;
+  ososNotifications: number;
+  crmNotifications: number;
 }
 
 export interface DataProps {
   city: string;
-  districts: DistrictsProps[]
-  totalCityNotifications: number
+  districts: DistrictsProps[];
+  totalCityNotifications: number;
 }
 export interface DashboardMapProps {
   title: string;
   legendItems: MapGraphCustomLegendItemsProps[];
   isLoading: boolean;
-  data: DataProps[];
+  data: OutageSummary | undefined;
 }
 export type unPlannedOutageCard = {
   unplannedOutage: number;

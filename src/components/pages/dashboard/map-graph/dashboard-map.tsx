@@ -4,7 +4,10 @@ import SelectInput from "@/components/ui/input/select-input/select-input";
 import { Loader } from "@/components/ui/loader/loader";
 import { districts } from "@/helpers/data/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
-import { DashboardMapProps } from "@/types/components/pages/dashboard";
+import {
+  DashboardMapProps,
+  ProvinceData,
+} from "@/types/components/pages/dashboard";
 
 const BatmanSvg = React.lazy(() =>
   import("./map-svg/batman-map").then((m) => ({ default: m.BatmanSvg }))
@@ -28,6 +31,7 @@ const SiirtSvg = React.lazy(() =>
 const SirnakSvg = React.lazy(() =>
   import("./map-svg/sirnak-map").then((m) => ({ default: m.SirnakSvg }))
 );
+type MapKey = 1 | 2 | 3 | 4 | 5 | 6;
 
 const DashboardMap = ({
   title,
@@ -37,8 +41,8 @@ const DashboardMap = ({
 }: DashboardMapProps) => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
 
-  const [selectedMap, setSelectedMap] = useState<any>(1);
-  const cityNames: Record<number, string> = {
+  const [selectedMap, setSelectedMap] = useState<MapKey>(1);
+  const cityNames: Record<MapKey, string> = {
     1: "ŞANLIURFA",
     2: "DİYARBAKIR",
     3: "MARDİN",
@@ -46,7 +50,10 @@ const DashboardMap = ({
     5: "SİİRT",
     6: "ŞIRNAK",
   };
-  const mapComponents: Record<number, React.FC<{ data?: any }>> = {
+  const mapComponents: Record<
+    MapKey,
+    React.FC<{ data: ProvinceData | undefined }>
+  > = {
     1: SanliurfaSvg,
     2: DiyarbakirSvg,
     3: MardinSvg,
@@ -81,11 +88,11 @@ const DashboardMap = ({
         ) : (
           <Suspense fallback={<Loader />}>
             {activeTab === "overview" ? (
-              <ProvinceMap />
+              <ProvinceMap data={data} />
             ) : (
               <SelectedMapComponent
                 data={data?.find(
-                  (elem) => elem.city === cityNames[selectedMap ?? 1]
+                  (elem) => elem?.il === cityNames[selectedMap ?? 1]
                 )}
               />
             )}

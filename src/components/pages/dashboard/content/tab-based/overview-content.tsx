@@ -1,6 +1,8 @@
 import DashboardCards from "../dashboard-cards";
 import DashboardMap from "../../map-graph/dashboard-map";
 import DashboardSubCards from "../dashboard-sub-cards";
+import { useNumberOfOutagesCityAndDistrict } from "@/hooks/dashboard";
+import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 
 const overviewLegendItems = [
   { label: "0-10", color: "#D0D5DD" },
@@ -9,6 +11,12 @@ const overviewLegendItems = [
 ];
 
 const OverviewContent = () => {
+  const context = useTabContext();
+
+  const response = useNumberOfOutagesCityAndDistrict({
+    referenceDate: context?.activeDate,
+    dateType: context?.activePeriod ?? 1,
+  });
   return (
     <>
       <DashboardCards />
@@ -16,7 +24,7 @@ const OverviewContent = () => {
         title="İl Bazlı Kesinti Sayıları"
         legendItems={overviewLegendItems}
         isLoading={false}
-        data={[]}
+        data={response?.data}
       />
       <DashboardSubCards />
     </>

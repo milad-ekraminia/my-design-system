@@ -21,7 +21,6 @@ const DashboardCards = () => {
       previous: response?.activeUnplannedOutage?.data?.previousUnplannedOutage,
       theme: "redGreen",
 
-      // icon: <CardUnplannedOutageSvg stroke="#667085" />,
     },
     {
       key: "activePlannedOutage",
@@ -31,7 +30,6 @@ const DashboardCards = () => {
       previous: response?.activePlannedOutage?.data?.previousPlannedOutage,
       theme: "redwithyellow",
 
-      // icon: <PlannedOutageSvg stroke="#2E90FA" width="75" height="76" />,
     },
     {
       key: "energizedOutage",
@@ -42,7 +40,6 @@ const DashboardCards = () => {
       theme: "yellowwithred",
       data: response,
 
-      // icon: <EnergizedCardOutageSvg width="75" height="76" />,
     },
     {
       key: "activeNotificationCount",
@@ -53,10 +50,8 @@ const DashboardCards = () => {
         response?.activeNotificationCount?.data?.previousNotificationCount,
       theme: "blue",
 
-      // icon: <ActiveNotificationCardSvg />,
     },
   ];
-  console.log("🚀 ~ DashboardCards ~ cardConfigs:", cardConfigs)
 
   return (
     <CardsWrapper variant="dashboard">

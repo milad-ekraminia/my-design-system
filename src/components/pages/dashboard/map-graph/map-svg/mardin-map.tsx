@@ -1,9 +1,9 @@
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
-import { DataProps, DistrictsProps, GeneralTooltipDataType } from "@/types/components/pages/dashboard";
+import { ProvinceData, DistrictsProps, GeneralTooltipDataType } from "@/types/components/pages/dashboard";
 import { useMemo, useState } from "react";
 import GeneralMapTooltip from "../tooltip/general-map-tooltip";
 
-export const MardinSvg = ({ data }: { data?: DataProps }) => {
+export const MardinSvg = ({ data }: { data?: ProvinceData }) => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
   const [tooltip, setTooltip] = useState<GeneralTooltipDataType | null>(null);
 

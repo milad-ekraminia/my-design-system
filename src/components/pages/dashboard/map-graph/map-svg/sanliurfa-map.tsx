@@ -1,13 +1,13 @@
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import {
-  DataProps,
+  ProvinceData,
   DistrictsProps,
   GeneralTooltipDataType,
 } from "@/types/components/pages/dashboard";
 import { useMemo, useState } from "react";
 import GeneralMapTooltip from "../tooltip/general-map-tooltip";
 
-export const SanliurfaSvg = ({ data }: { data?: DataProps }) => {
+export const SanliurfaSvg = ({ data }: { data?: ProvinceData }) => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
   const [tooltip, setTooltip] = useState<GeneralTooltipDataType | null>(null);
 

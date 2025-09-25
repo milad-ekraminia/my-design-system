@@ -41,3 +41,15 @@ export type OutageApiResponse = {
   totalPages: number;
   currentPage: number;
 };
+export type ActiveUnplannedOutageResponse = {
+  unplannedOutage: number;
+  previousUnplannedOutage: number;
+};
+export type ArchievedOutageResponse = {
+  archievedOutage: number;
+  previousArchievedOutage: number;
+};
+export type EnergizedOutageResponse = {
+  energizedOutage: number;
+  previousEnergizedOutage: number;
+};

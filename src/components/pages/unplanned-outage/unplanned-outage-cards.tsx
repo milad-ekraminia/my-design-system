@@ -51,18 +51,17 @@ const UnplannedOutageCards = () => {
       {cardConfigs.map(
         ({ key, title, current, previous, loader, icon, theme }) => {
           if (loader) return <CardWithLoader key={key} />;
-          // if (current == null || previous == null) return null;
 
           const { percentageChange, isIncrease } = calculateChange(
-            current,
-            previous
+            current ?? 0,
+            previous ?? 0
           );
 
           return (
             <Card
               key={key}
               title={title}
-              count={current}
+              count={current ?? 0}
               periodicCount={previous ?? 0}
               percent={percentageChange}
               chartStatus={isIncrease}

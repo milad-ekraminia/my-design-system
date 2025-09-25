@@ -33,3 +33,12 @@ export type PlannedOutageApiResponse = {
   responseMessage: string;
   responseList: PlannedOutageResponseItem[];
 };
+export type PlannedOutageCardResponseItem = {
+  count: number;
+};
+
+export type PlannedOutageCardResponse = {
+  responseStatusCode: number;
+  responseMessage: string;
+  responseList: PlannedOutageCardResponseItem[];
+};

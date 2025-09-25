@@ -37,3 +37,30 @@ export type TreeNode = {
 
 // For an array of these nodes:
 export type OgssTreeResponse = TreeNode[];
+export type OutageNodeDetail = {
+  stationName: string;
+  ompName: string;
+  sourceSystemId: number;
+  treeLevel: number;
+  cbsId: string;
+  parentStationName: string;
+  parentOmpName: string;
+  affectedCustomerCount: number;
+  outageId: number;
+  stationId: string;
+  ompId: number;
+  startDateTime: string; // ISO string
+  endDateTime: string; // ISO string
+  outageStatusTypeId: number;
+};
+export interface StationInfoByType {
+  stationName: string | null;
+  cellName: string | null;
+  treeLevel: number;
+  stationType: number;
+  gisId: string;
+  ompId: number;
+  parentStationName: string;
+  parentCellName: string | null;
+  installationCount: number;
+}

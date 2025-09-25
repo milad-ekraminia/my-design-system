@@ -20,7 +20,6 @@ const NotificationsContent = () => {
   const [cityValue, setCityValue] = useState<any>(-1);
 
   const { data, isLoading } = useNotificationSourceSystemCount();
-  console.log("🚀 ~ NotificationsContent ~ data:", data);
 
   const province = districts.find((elem) => elem.value === provinceValue);
   let filteredList: DataProps[] | DistrictsProps[] | undefined;

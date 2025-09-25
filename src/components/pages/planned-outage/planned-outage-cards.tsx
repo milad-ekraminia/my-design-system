@@ -10,7 +10,6 @@ const PlannedOutageCards = () => {
   const response = usePlannedOutageCards({
     status: [1, 5, 3],
   });
-  console.log("🚀 ~ PlannedOutageCards ~ response:", response);
 
   const cardConfigs = [
     {

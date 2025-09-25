@@ -32,7 +32,6 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
   useEffect(() => {
     document.documentElement.classList.toggle("dark-theme", theme === "dark");
   }, [theme]);
-  console.log("🚀 ~ SibdeBarDropdown ~ theme:", theme);
   const dropdownContent = (
     <div className="profile-info__dropdown">
       <div className="profile-info__dropdown-upperside">

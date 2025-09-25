@@ -2,13 +2,14 @@ import {
   getData,
   getFormDataPost,
 } from "@/lib/api-method/api-method-functions";
+import { OutageNodeDetail } from "@/types/components/pages/ogss/ogss";
 
 export async function fetchOutageDetailWithOutage({
   outageId,
 }: {
   outageId: number;
-}) {
-  return await getData({
+}): Promise<OutageNodeDetail> {
+  return await getData<OutageNodeDetail>({
     endPoint: `outage-detail-with-outage-id/${outageId}`,
     type: "get",
   });
@@ -19,8 +20,8 @@ export async function fetchOutageDetailWithOmp({
 }: {
   outageId: number;
   ompId: number;
-}) {
-  return await getData({
+}): Promise<OutageNodeDetail> {
+  return await getData<OutageNodeDetail>({
     endPoint: `omp-network-detail?ompId=${ompId}&outageId=${outageId}`,
     type: "get",
   });

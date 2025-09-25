@@ -49,7 +49,6 @@ export const TreeOutagesWrapper = () => {
     outageId: activeTab?.outageId,
     requestReason: activeTab?.requestReason,
   });
-  console.log("🚀 ~ TreeOutagesWrapper ~ treeData:", treeData);
   const handleRefetch = () => {
     refetch();
   };

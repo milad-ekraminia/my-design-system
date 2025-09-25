@@ -41,7 +41,6 @@ const DashboardMap = ({
   isLoading,
   data,
 }: DashboardMapProps) => {
-  console.log("🚀 ~ DashboardMap ~ data:", data);
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
 
   const [selectedMap, setSelectedMap] = useState<MapKey>(1);

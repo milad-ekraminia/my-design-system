@@ -31,7 +31,6 @@
   &__page {
     &__notification {
       grid-template-rows: 44px 164px auto;
-      // grid-template-rows: 44px 182px auto;
       @include respond-to("lg") {
         grid-template-rows: auto;
       }
@@ -44,7 +43,6 @@
     }
     &__planned-outage {
       grid-template-rows: 44px 132px auto;
-      // gap: var(--spacing-md) !important;
     }
     &__ogss-outage {
       grid-template-rows: 44px auto;

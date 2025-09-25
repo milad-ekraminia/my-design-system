@@ -2,6 +2,7 @@ import { Loader } from "@/components/ui/loader/loader";
 import "./simulation.scss";
 import SimulationTree from "./simulation-tree";
 import { TreeFilter } from "../outages/tree-filter";
+import { OgssStationItemArray } from "@/types/components/pages/ogss/simulation";
 export const SimulationTreeWrapper = ({
   data,
   setData,
@@ -18,7 +19,7 @@ export const SimulationTreeWrapper = ({
   goUp,
   renderKey,
 }: {
-  data: any;
+  data: OgssStationItemArray | null;
   setData: any;
   renderKey: any;
   isLoading: boolean;

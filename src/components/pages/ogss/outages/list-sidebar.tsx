@@ -60,6 +60,7 @@ export const ListSideBar = () => {
 
   const applyFilter = useOutageByFilter();
   const { data, isPending, isSuccess } = applyFilter;
+  console.log("🚀 ~ ListSideBar ~ data:", data);
 
   const handleSearch = (
     isNewPage?: boolean,

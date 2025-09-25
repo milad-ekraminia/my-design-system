@@ -8,11 +8,12 @@ import { renderSimulationNode } from "./simulation-tree-node";
 import { useDispatch, useSelector } from "react-redux";
 import { Loader } from "@/components/ui/loader/loader";
 import { openDrawer } from "@/store/app/drawer-slice";
+import { OgssStationItemArray } from "@/types/components/pages/ogss/simulation";
 
 interface TreeChartProps {
   rotate: "horizontal" | "vertical";
   goUp: boolean;
-  data?: any;
+  data: OgssStationItemArray | null;
   isLoading?: boolean;
   showUnWatched: any;
   setShowUnWatched: any;
@@ -140,7 +141,7 @@ const SimulationTree = ({
   };
 
   const filteredData = showUnWatched
-    ? filterUntrackedItems(data) ?? []
+    ? filterUntrackedItems(data ?? []) ?? []
     : data ?? [];
 
   // Do not fallback to original data if filter result is empty
@@ -148,7 +149,7 @@ const SimulationTree = ({
 
   useEffect(() => {
     if (showUnWatched && safeData.length == 0) {
-      if (data.length > 0) {
+      if (!!data && data.length > 0) {
         setShowUnWatched(false);
       }
     }

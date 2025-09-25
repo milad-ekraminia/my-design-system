@@ -2,6 +2,7 @@ import { Loader } from "@/components/ui/loader/loader";
 import "./historical-network.scss";
 import { TreeFilter } from "../simulation/tree-filter";
 import HistoricalTreeChart from "./historical-network-tree";
+import { OgssStationItemArray } from "@/types/components/pages/ogss/simulation";
 export const HistoricalNetworkTreeWrapper = ({
   data,
   renderKey,
@@ -18,7 +19,7 @@ export const HistoricalNetworkTreeWrapper = ({
   goUp,
   setShowUnWatched,
 }: {
-  data: any;
+  data: OgssStationItemArray | null;
   setData: any;
   renderKey: any;
   isLoading: boolean;

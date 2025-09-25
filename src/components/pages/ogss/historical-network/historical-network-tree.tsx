@@ -7,11 +7,12 @@ import { Loader } from "@/components/ui/loader/loader";
 import { useDispatch, useSelector } from "react-redux";
 import { renderOutageNode } from "./historical-tree-nodes";
 import { openDrawer } from "@/store/app/drawer-slice";
+import { OgssStationItemArray } from "@/types/components/pages/ogss/simulation";
 
 interface HistoricalTreeChartProps {
   rotate?: "horizontal" | "vertical";
   goUp?: boolean;
-  data: any;
+  data: OgssStationItemArray | null;
   setData: any;
   renderKey: any;
   isLoading: any;
@@ -116,7 +117,7 @@ const HistoricalTreeChart = ({
 
   useEffect(() => {
     if (showUnWatched && safeData.length == 0) {
-      if (data.length > 0) {
+      if (!!data && data.length > 0) {
         setShowUnWatched(false);
       }
     }
@@ -125,7 +126,7 @@ const HistoricalTreeChart = ({
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (
         <Loader />
-      ) : data?.length > 0 ? (
+      ) : !!data && data.length > 0 ? (
         <Tree
           key={renderKey}
           zoom={1}

@@ -36,6 +36,7 @@ export const Simulation = () => {
     setParam(params);
   };
   const { data: treeData, isLoading } = useSimulatiorTreeNodes(param);
+  console.log("🚀 ~ Simulation ~ treeData:", treeData)
   const onSearch = () => {
     const upperCaseSearchValue = searchValue.toUpperCase();
     const matchedNodeNames = searchNodeInTree(data, upperCaseSearchValue);

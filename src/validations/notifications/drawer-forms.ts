@@ -1,6 +1,6 @@
 import * as yup from "yup";
 
-export const unplannedOutageSchema = yup.object().shape({
+export const createUnplannedOutageSchema = yup.object().shape({
   city: yup.string().required(),
   district: yup.string().required(),
   neighborhood: yup.string().required(),

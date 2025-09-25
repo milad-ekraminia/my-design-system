@@ -11,28 +11,13 @@ import { ListSvg } from "@/assets/icons/list-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
-import { DrawerForms } from "./drawer-forms";
 import "./operations.scss";
-import { DrawerTable } from "./drawer-table";
-import {
-  outageOperationColumns,
-  outageOperationData,
-} from "@/helpers/data/outage";
-
-interface OperationsProps {
-  selectedRows?: number[];
-}
-export const Operations = ({ selectedRows = [] }: OperationsProps) => {
+export const Operations = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [tableDrawer, setTableDrawer] = useState(false);
   const [treeChartModal, setTreeChartModal] = useState(false);
   const [modalValues, setModalValues] = useState({
-    title: "",
-    description: "",
-  });
-  const [drawerValues, setDrawerValues] = useState({
     title: "",
     description: "",
   });
@@ -54,20 +39,6 @@ export const Operations = ({ selectedRows = [] }: OperationsProps) => {
   };
   const optionsHandler = (option: string) => {
     switch (option) {
-      case "Plansız":
-        setIsDrawerOpen(!isDrawerOpen);
-        setDrawerValues({
-          title: "Plansız",
-          description: "",
-        });
-        break;
-      case "Planlı":
-        setIsDrawerOpen(!isDrawerOpen);
-        setDrawerValues({
-          title: "Planlı",
-          description: "",
-        });
-        break;
       case "notif":
         setIsModalOpen(!isModalOpen);
         setModalValues({
@@ -223,22 +194,6 @@ export const Operations = ({ selectedRows = [] }: OperationsProps) => {
           eşleştirilecektir. Onaylıyor musunuz?
         </p>
       </NotificationModal>
-      <DrawerForms
-        title={drawerValues.title}
-        onClose={() => {
-          setIsDrawerOpen(false);
-        }}
-        isOpen={isDrawerOpen}
-      />
-      <DrawerTable
-        title="Kesintiye Ata"
-        onClose={() => {
-          setTableDrawer(false);
-        }}
-        isOpen={tableDrawer}
-        data={outageOperationData}
-        columns={outageOperationColumns}
-      />
     </>
   );
 };

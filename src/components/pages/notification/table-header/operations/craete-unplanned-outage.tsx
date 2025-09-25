@@ -1,6 +1,6 @@
 import Drawer from "@/components/ui/drawer/drawer";
 import Tabs from "@/components/ui/tabs/tabs";
-import { drawerFormsSelectOptions } from "@/helpers/data/notification";
+import { createUnplannedOutageSelectOptions } from "@/helpers/data/notification";
 
 import { DrawerFormsOmp } from "./drawer-forms-omp";
 import { DrawerFormsAddress } from "./drawer-forms-address";
@@ -15,7 +15,7 @@ interface DrawerProps {
   data?: any;
   selectedRows?: any;
 }
-export const DrawerForms = ({
+export const CreateUnplannedOutage = ({
   isOpen,
   onClose,
   drawerValues,
@@ -40,8 +40,8 @@ export const DrawerForms = ({
     ompData,
     loadingStates,
   } = useDrawerFormLogic({ selectedRows, data, onClose });
-  const addressSelectOptions = drawerFormsSelectOptions[0];
-  const ompSelectOptions = drawerFormsSelectOptions[1];
+  const addressSelectOptions = createUnplannedOutageSelectOptions[0];
+  const ompSelectOptions = createUnplannedOutageSelectOptions[1];
   const tabs = [
     { id: 0, title: "Adres", active: true, value: "Address" },
     { id: 1, title: "CBS ID", active: false, value: "OMP" },

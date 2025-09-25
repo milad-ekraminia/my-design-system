@@ -33,7 +33,7 @@ interface DrawerProps {
   data: any;
   selectedRows: any;
 }
-export const DrawerForms = ({
+export const CreatePlannedOutageForm = ({
   isOpen,
   onClose,
   drawerValues,

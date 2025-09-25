@@ -29,3 +29,11 @@ export interface NotificationGridResponse {
   totalPages: number;
   currentPage: number;
 }
+export interface CancelNotificationCounts {
+  cancelNotificationCount: number;
+  previousCount: number;
+}
+export type OutagesAssignedNotificationResponse = {
+  outagesAssignedNotificationCount: number;
+  previousCount: number;
+};

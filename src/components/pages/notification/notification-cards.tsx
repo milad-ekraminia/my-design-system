@@ -1,7 +1,6 @@
 import { ActiveNotificationCardSvg } from "@/assets/icons/active-notification-card-svg";
 import { CancelledNotificationSvg } from "@/assets/icons/cancelled-notification-svg";
 import { NoPowerSvg } from "@/assets/icons/no-power-svg";
-// import Card from "@/components/ui/cards/card";
 import CardWithLoader from "@/components/ui/cards/card-with-loader";
 import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
 import { Card } from "@/components/ui/cards/card";

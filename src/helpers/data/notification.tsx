@@ -431,7 +431,7 @@ export const notificationColumns = (
     },
   },
 ];
-export const drawerFormsSelectOptions = [
+export const createUnplannedOutageSelectOptions = [
   {
     il: [
       { displayName: "Diyarbakır", value: 1, id: 1 },

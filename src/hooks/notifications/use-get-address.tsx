@@ -14,11 +14,13 @@ export const useCityAddressData = () => {
 };
 export const useDistrictsAddressData = ({
   cityId,
+  selectedRows,
 }: {
   cityId: number | string;
+  selectedRows: number[];
 }) => {
   return useQuery({
-    queryKey: ["getDistrictsAddresses", cityId],
+    queryKey: ["getDistrictsAddresses", cityId, selectedRows],
     queryFn: () => fetchAddress({ city: cityId }),
     staleTime: STALE_TIMES.SHORT, // 15 seconds
     enabled: !!cityId,
@@ -27,12 +29,14 @@ export const useDistrictsAddressData = ({
 export const useNeighborhoodsAddresses = ({
   cityId,
   districtID,
+  selectedRows,
 }: {
   cityId: number | string;
   districtID: number | string;
+  selectedRows: number[];
 }) => {
   return useQuery({
-    queryKey: ["getneighborhoodsAddresses", cityId, districtID],
+    queryKey: ["getneighborhoodsAddresses", cityId, districtID, selectedRows],
     queryFn: () => fetchAddress({ city: cityId, district: districtID }),
     staleTime: STALE_TIMES.SHORT, // 15 seconds
     enabled: !!cityId && !!districtID,
@@ -42,13 +46,21 @@ export const useFullAddresses = ({
   cityId,
   districtID,
   neighbourhood,
+  selectedRows,
 }: {
   cityId: number | string;
   districtID: number | string;
   neighbourhood: number | string;
+  selectedRows: number[];
 }) => {
   return useQuery({
-    queryKey: ["getFullAddresses", cityId, districtID, neighbourhood],
+    queryKey: [
+      "getFullAddresses",
+      cityId,
+      districtID,
+      neighbourhood,
+      selectedRows,
+    ],
     queryFn: () =>
       fetchAddress({ city: cityId, district: districtID, neighbourhood }),
     staleTime: STALE_TIMES.SHORT, // 15 seconds
@@ -61,14 +73,23 @@ export const useOmpAddresses = ({
   districtID,
   neighbourhood,
   stationId,
+  selectedRows,
 }: {
   cityId: number | string;
   districtID: number | string;
   neighbourhood: number | string;
   stationId: number | string;
+  selectedRows: number[];
 }) => {
   return useQuery({
-    queryKey: ["getOmpAddresses", cityId, districtID, neighbourhood, stationId],
+    queryKey: [
+      "getOmpAddresses",
+      cityId,
+      districtID,
+      neighbourhood,
+      stationId,
+      selectedRows,
+    ],
     queryFn: () =>
       fetchAddressWithStationId({
         city: cityId,

@@ -8,7 +8,6 @@
   gap: var(--spacing-lg);
   border-left: 1px solid var(--border-primary);
   padding-left: var(--spacing-xl);
-  order: 2;
   @include respond-to("xl") {
     grid-column: 1 / -1; // move below content
     order: 2; // show after content

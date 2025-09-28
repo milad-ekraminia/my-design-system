@@ -128,3 +128,10 @@
     @include flex-center(flex-start, center);
   }
 }
+.linked-button {
+  cursor: pointer;
+  background: none;
+  text-decoration-line: underline;
+  @include text-style(text-brand-600, text-md, 500, text-md);
+  color: var(--brand-600) !important;
+}

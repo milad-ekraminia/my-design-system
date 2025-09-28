@@ -181,6 +181,9 @@
   }
   &__description {
     display: inline-flex;
+    @include respond-to("xl") {
+      display: inline;
+    }
     &-item-id {
       @include text-style(text-brand-secondary-700, text-md, 400, text-md);
       background: none;

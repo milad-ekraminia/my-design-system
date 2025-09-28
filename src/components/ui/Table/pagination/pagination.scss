@@ -16,7 +16,9 @@
     grid-column: span 7;
     @include flex-center(space-between, center);
     width: 100%;
-
+    @include respond-to("xl") {
+      grid-column: span 9;
+    }
     &-record {
       p {
         font-size: var(--font-size-text-sm);
@@ -29,6 +31,9 @@
       @include flex-center(flex-end, center);
       grid-column: span 5;
       gap: var(--spacing-lg);
+      @include respond-to("xl") {
+        grid-column: span 3;
+      }
       .row-select-box {
         width: 74px !important;
         max-width: 74px !important;
@@ -77,6 +82,9 @@
   &-minified-pagination {
     @include flex-center(space-between, center);
     flex-direction: row-reverse;
+    @include respond-to("xl") {
+      padding-left: 0;
+    }
     .pagination-wrapper {
       @include flex-center(flex-end, center);
       gap: var(--spacing-md);

@@ -31,13 +31,13 @@
   &__page {
     &__notification {
       grid-template-rows: 44px 164px auto;
-      @include respond-to("lg") {
+      @include respond-to("xl") {
         grid-template-rows: auto;
       }
     }
     &__outage {
       grid-template-rows: 44px 164px auto;
-      @include respond-to("lg") {
+      @include respond-to("xl") {
         grid-template-rows: auto;
       }
     }

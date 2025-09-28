@@ -1,5 +1,4 @@
 import { AlertSvg } from "@/assets/icons/alert-svg";
-// import { ReportFileSvg } from "@/assets/icons/report-file-svg";
 import { Button } from "@/components/ui/button/button";
 import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
 import { useState } from "react";

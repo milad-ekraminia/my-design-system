@@ -21,7 +21,6 @@
     padding: var(--spacing-lg) var(--spacing-3xl) var(--spacing-md)
       var(--spacing-3xl);
     border-bottom: 1px solid var(--border-secondary);
-
     &-title {
       @include text-style(text-primary-900, text-lg, 600, text-lg);
     }
@@ -72,6 +71,7 @@
         z-index: 1;
         @include text-style(text-tertiary-600, text-sm, 600, text-sm);
         border-collapse: collapse;
+        background-color: inherit;
 
         &__row {
           display: table-row;
@@ -97,7 +97,8 @@
             align-self: stretch;
             // border-top: 1px solid var(--border-secondary);
             border-right: 1px solid var(--border-secondary);
-            // background: var(--bg-primary);
+            background: var(--bg-primary);
+
             border-collapse: collapse;
             width: 100%;
             .custom-checkbox {

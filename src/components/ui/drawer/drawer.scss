@@ -12,8 +12,14 @@
   z-index: 1000;
   &-expanded {
     width: 45vw;
+    @include respond-to("xl") {
+      width: 65%;
+    }
     &-lg {
       width: 75vw;
+      @include respond-to("xl") {
+        width: 90%;
+      }
     }
     &-full {
       width: 100vw;
@@ -41,10 +47,11 @@
       right: 2%;
       background: none;
     }
-    @media screen and (max-width: 1024px) {
+    @include respond-to("xl") {
       overflow: auto;
-      width: 70%;
+      width: 100%;
     }
+
     &-headerless {
       padding: 0;
       .sideBar-modal-content__body {

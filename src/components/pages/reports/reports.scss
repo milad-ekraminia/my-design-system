@@ -40,6 +40,9 @@
     gap: var(--spacing-3xl);
     background: var(--bg-secondary);
     border-radius: var(--radius-2xl);
+    @include respond-to("xl") {
+      grid-template-columns: repeat(2, 1fr);
+    }
 
     &__item {
       @include flex-center(space-between, flex-start);
@@ -66,6 +69,14 @@
         bottom: 0;
         right: calc(var(--spacing-xl) + 21px);
         @include flex-center(center, flex-end);
+        @include respond-to("xl") {
+          right: calc(var(--spacing-xl) + 8px);
+
+          svg {
+            width: 60px;
+            height: 60px;
+          }
+        }
       }
     }
   }

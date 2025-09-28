@@ -8,7 +8,8 @@
   gap: var(--spacing-lg);
   border-left: 1px solid var(--border-primary);
   padding-left: var(--spacing-xl);
-  @include respond-to("lg") {
+  order: 2;
+  @include respond-to("xl") {
     grid-column: 1 / -1; // move below content
     order: 2; // show after content
 
@@ -17,6 +18,12 @@
     border-top: 1px solid var(--border-primary); // optional separator
     padding-left: 0;
     padding-top: var(--spacing-xl);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-xl);
+    .dashboard-aside__line {
+      display: none;
+    }
   }
   .breadcrumb {
     width: 100%;

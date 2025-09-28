@@ -59,7 +59,7 @@ export const Card = ({
                 </span>
               ) : null}
             </div>
-            {svgIcon}
+            <div className="card-icon-wrapper">{svgIcon}</div>
           </div>
           {type == "normal" ? (
             <div className="info">

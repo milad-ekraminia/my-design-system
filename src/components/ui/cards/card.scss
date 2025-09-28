@@ -12,6 +12,19 @@
 
   /* Shadows/shadow-xs */
   box-shadow: 0 1px 2px 0 var(--shadow-xs);
+  @include respond-to("xl") {
+    position: relative;
+    .card-icon-wrapper {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      opacity: 0.3;
+      svg {
+        width: 70%;
+        height: 70%;
+      }
+    }
+  }
   &__header {
     @include flex-center(flex-start, center);
     height: 20px;

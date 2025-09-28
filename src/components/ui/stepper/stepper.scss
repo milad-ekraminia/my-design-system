@@ -6,6 +6,9 @@
   width: 800px;
   margin: auto;
   gap: var(--spacing-4xl);
+  @include respond-to("xl") {
+    // padding: 20px var(--spacing-xl);
+  }
   .stepper-container {
     @include flex-center(space-between, center);
     width: 100%;
@@ -264,7 +267,6 @@
     border-bottom-color: var(--brand-700);
     border-left-color: var(--brand-700);
   }
-
 
   .step:nth-child(even) .circle-border {
     border-top-color: var(--brand-700);

@@ -6,15 +6,8 @@
   width: 100%;
   @include border-style(var(--border-primary), var(--radius-xl));
   background: var(--bg-primary);
-  // gap: var(--space-4);
   box-shadow: 0px 1px 2px 0px var(--shadow-xs);
 
-  // &-borderless {
-  //   border: none;
-  //   .table-container {
-  //     border-radius: 0;
-  //   }
-  // }
   &__header {
     width: 100%;
     @include flex-center(space-between, center);
@@ -34,6 +27,7 @@
     width: 100%;
     overflow: auto !important;
     position: relative !important;
+    border-radius: var(--radius-xl);
     &::-webkit-scrollbar-track {
       background-color: transparent !important;
     }
@@ -62,7 +56,6 @@
       border-spacing: 0px !important;
 
       .table-head {
-        // background-color: var(--base-white);
         border-radius: var(--radius-xl) var(--radius-xl) 0 0;
         padding: 0;
         display: table-header-group;
@@ -71,7 +64,7 @@
         z-index: 1;
         @include text-style(text-tertiary-600, text-sm, 600, text-sm);
         border-collapse: collapse;
-        background-color: inherit;
+        background: var(--bg-primary);
 
         &__row {
           display: table-row;
@@ -95,12 +88,10 @@
             height: 44px;
             padding: var(--spacing-lg) var(--spacing-3xl);
             align-self: stretch;
-            // border-top: 1px solid var(--border-secondary);
             border-right: 1px solid var(--border-secondary);
-            background: var(--bg-primary);
-
             border-collapse: collapse;
             width: 100%;
+
             .custom-checkbox {
               margin-right: 12px;
             }
@@ -230,6 +221,9 @@
         justify-content: flex-start;
         gap: var(--spacing-sm);
         align-items: center;
+        touch-action: none; /* Prevent touch scrolling from breaking drag */
+        user-select: none; /* Prevent text selection while dragging */
+        cursor: grab;
       }
     }
     &__footer {
@@ -356,7 +350,6 @@
     }
   }
   .pagination-container {
-    // padding-top: var(--spacing-md);
     border-top: 1px solid var(--border-secondary);
   }
   th {

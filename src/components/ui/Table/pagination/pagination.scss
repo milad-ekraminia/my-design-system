@@ -14,12 +14,19 @@
 
   .pagination-wrapper {
     grid-column: span 7;
-    @include flex-center(space-between, center);
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
     width: 100%;
     @include respond-to("xl") {
       grid-column: span 9;
     }
     &-record {
+      grid-column: span 3;
+      @include flex-center(flex-start, center);
+      @include respond-to("xl") {
+        grid-column: span 3;
+      }
+
       p {
         font-size: var(--font-size-text-sm);
         font-weight: 600;
@@ -49,9 +56,14 @@
       }
     }
     .page-numbers {
-      @include flex-center(flex-start, center);
+      @include flex-center(flex-end, center);
       gap: 12px;
       background-color: var(--base-white);
+      grid-column: span 9;
+      @include respond-to("xl") {
+        grid-column: span 9;
+        @include flex-center(center, center);
+      }
       .page-number {
         @include flex-center(center, center);
         width: 40px;

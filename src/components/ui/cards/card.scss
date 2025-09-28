@@ -15,14 +15,7 @@
   @include respond-to("xl") {
     position: relative;
     .card-icon-wrapper {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      opacity: 0.3;
-      svg {
-        width: 70%;
-        height: 70%;
-      }
+      display: none;
     }
   }
   &__header {

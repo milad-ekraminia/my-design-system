@@ -18,7 +18,7 @@
     &-lg {
       width: 75vw;
       @include respond-to("xl") {
-        width: 90%;
+        width: 96%;
       }
     }
     &-full {

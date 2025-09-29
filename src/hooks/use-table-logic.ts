@@ -49,7 +49,7 @@ export const useTableLogic = <T>({
   const normalizedData: NormalizedTableData<T> = useMemo(() => {
     if (!data)
       return { items: [], totalCount: 0, totalPages: 0, currentPage: 0 };
-    
+
     if ("data" in data) {
       return {
         items: data.data.items,
@@ -119,14 +119,16 @@ export const useTableLogic = <T>({
 
   // --- Effects ---
   useEffect(() => {
-    if (JSON.stringify(tempFilters) !== JSON.stringify(appliedFilters)) {
+    const isEqual =
+      JSON.stringify(tempFilters) === JSON.stringify(appliedFilters);
+    if (!isEqual) {
       setTempFilters(appliedFilters);
     }
-  }, [appliedFilters]);
+  }, []);
 
   useEffect(() => {
-    setSelectedRows([]); // Clear selection on new data
-  }, [normalizedData.items]);
+    setSelectedRows([]);
+  }, [normalizedData.items.map(getRowId).join(",")]);
 
   return {
     data: normalizedData,

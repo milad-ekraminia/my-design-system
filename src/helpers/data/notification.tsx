@@ -150,7 +150,7 @@ export const notificationColumns = (
             {
               displayName: "Bağlı Değil",
               value: "NotOutageRelated",
-              id: "OutageRelated",
+              id: "notOutageRelated",
             },
           ]}
           placeholder="Seçiniz"

@@ -89,7 +89,8 @@ const PlannedOutageWaitingTable = () => {
     handleRowClick,
     t,
     tempFilters,
-    setFilter
+    setFilter,
+    true
   );
   const {
     selectedColumnKeys,

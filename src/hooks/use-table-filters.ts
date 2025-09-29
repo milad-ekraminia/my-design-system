@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useCallback, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import {
@@ -16,10 +16,10 @@ export const useTableFilters = (tableName: string) => {
   };
 
   const filters: FilterItem[] =
-    useSelector((state: any) => state.tableFilters.filters[tableName]) ||
-    [];
+    useSelector((state: any) => state.tableFilters.filters[tableName]) || [];
 
-    const setFilter = (key: string, filterType: string, value: any) => {
+  const setFilter = useCallback(
+    (key: string, filterType: string, value: any) => {
       const isEmpty =
         value === "" ||
         value == null ||
@@ -29,7 +29,7 @@ export const useTableFilters = (tableName: string) => {
           !value.start?.trim() &&
           !value.end?.trim());
 
-      if (isEmpty ) {
+      if (isEmpty) {
         dispatch(removeTableFilter({ table: tableName, key }));
       } else {
         dispatch(
@@ -39,22 +39,26 @@ export const useTableFilters = (tableName: string) => {
           })
         );
       }
+    },
+    [dispatch, tableName]
+  );
 
-    };
-
-  const clearFilters = () => {
+  const clearFilters = useCallback(() => {
     dispatch(clearTableFilters(tableName));
     refetchRef.current?.();
-  };
+  }, [dispatch, tableName]);
 
   const getFilterValue = (key: string) => {
     return filters.find((f) => f.key === key)?.value;
   };
 
-  const removeFilterByKey = (key: string) => {
-    dispatch(removeTableFilter({ table: tableName, key }));
-    refetchRef.current?.(); 
-  };
+  const removeFilterByKey = useCallback(
+    (key: string) => {
+      dispatch(removeTableFilter({ table: tableName, key }));
+      refetchRef.current?.();
+    },
+    [dispatch, tableName]
+  );
 
   return {
     filters,

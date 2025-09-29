@@ -201,10 +201,7 @@ export const plannedOutageAwaitingColumns = (
           cell: ({ row }: any) => {
             const translated =
               PlannedOutageStatusTypes[row.original.statusCode];
-            console.log(
-              "🚀 ~ PlannedOutageStatusTypes:",
-              PlannedOutageStatusTypes
-            );
+
             return <>{translated ? t(`Enum.${translated}`) : "-"}</>;
           },
           filterComponent: () => {

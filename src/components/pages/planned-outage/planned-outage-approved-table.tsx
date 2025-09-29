@@ -22,6 +22,7 @@ const PlannedOutageApprovedTable = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const tableName = "plannedOutageApproved";
+
   const {
     filters: appliedFilters,
     setFilter: onFilterChange,
@@ -75,7 +76,6 @@ const PlannedOutageApprovedTable = () => {
   useEffect(() => {
     setRefetchCallback(refetch);
   }, [refetch]);
-
   const handleRowClick = (rowData: any) => {
     dispatch(
       openDrawer({

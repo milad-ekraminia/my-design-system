@@ -13,6 +13,7 @@ export async function fetchOutageApprovedGrid({
   appliedFilters: TableFilter[];
   sorting?: { field: string; direction: "Asc" | "Desc" } | null;
 }): Promise<PlannedOutageApiResponse> {
+  
   const normalizedFilters = appliedFilters.map((filter) => {
     let normalizedValue = filter.value;
 
@@ -36,15 +37,15 @@ export async function fetchOutageApprovedGrid({
   });
 
   const hasStatusFilter = normalizedFilters.some(
-    (filter) => filter.key === "StatusCode"
+    (filter) => filter.key === "statusCode"
   );
 
   const filters = hasStatusFilter
     ? normalizedFilters
     : [
         {
-          key: "StatusCode",
-          value: "2",
+          key: "statusCode",
+          value: "2,3,4,5",
           filterType: "equals",
         },
         ...normalizedFilters,

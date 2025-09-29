@@ -166,7 +166,6 @@ export const CreatePlannedOutageForm = ({
   ];
   const onSubmit = (values: any) => {
     if (fields?.length == 1) {
-      console.log("🚀 ~ onSubmit ~ values:", values);
       const dataParams: any = {
         cbsId: values?.stages[0].cbsId,
         reasonType: values?.stages[0].reason,

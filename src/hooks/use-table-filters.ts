@@ -1,4 +1,4 @@
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import {
@@ -6,14 +6,19 @@ import {
   FilterItem,
   removeTableFilter,
   setTableFilter,
+  setTableFilters,
 } from "@/store/app/filter-slice";
 
-export const useTableFilters = (tableName: string) => {
+export const useTableFilters = (
+  tableName: string,
+  defaultFilters?: FilterItem[]
+) => {
   const dispatch = useDispatch();
   const refetchRef = useRef<() => void | undefined>(undefined);
   const setRefetchCallback = (cb: () => void) => {
     refetchRef.current = cb;
   };
+  const hasInitializedDefaults = useRef(false); // ✅ ensure we only apply once
 
   const filters: FilterItem[] =
     useSelector((state: any) => state.tableFilters.filters[tableName]) || [];
@@ -59,7 +64,21 @@ export const useTableFilters = (tableName: string) => {
     },
     [dispatch, tableName]
   );
+  useEffect(() => {
+    if (hasInitializedDefaults.current) return;
 
+    if (defaultFilters && defaultFilters.length > 0 && filters.length === 0) {
+      // ✅ use plural reducer for multiple filters
+      dispatch(
+        setTableFilters({
+          table: tableName,
+          filters: defaultFilters,
+        })
+      );
+    }
+
+    hasInitializedDefaults.current = true;
+  }, [dispatch, tableName, defaultFilters, filters.length]);
   return {
     filters,
     setFilter,

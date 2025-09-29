@@ -17,7 +17,7 @@ export const useDistrictsAddressData = ({
   selectedRows,
 }: {
   cityId: number | string;
-  selectedRows: number[];
+  selectedRows?: number[];
 }) => {
   return useQuery({
     queryKey: ["getDistrictsAddresses", cityId, selectedRows],
@@ -33,7 +33,7 @@ export const useNeighborhoodsAddresses = ({
 }: {
   cityId: number | string;
   districtID: number | string;
-  selectedRows: number[];
+  selectedRows?: number[];
 }) => {
   return useQuery({
     queryKey: ["getneighborhoodsAddresses", cityId, districtID, selectedRows],
@@ -51,7 +51,7 @@ export const useFullAddresses = ({
   cityId: number | string;
   districtID: number | string;
   neighbourhood: number | string;
-  selectedRows: number[];
+  selectedRows?: number[];
 }) => {
   return useQuery({
     queryKey: [
@@ -79,7 +79,7 @@ export const useOmpAddresses = ({
   districtID: number | string;
   neighbourhood: number | string;
   stationId: number | string;
-  selectedRows: number[];
+  selectedRows?: number[];
 }) => {
   return useQuery({
     queryKey: [

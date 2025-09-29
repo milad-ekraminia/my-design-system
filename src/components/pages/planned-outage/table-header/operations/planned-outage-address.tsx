@@ -223,7 +223,7 @@ export const PlannedOutageAddress = ({
               label="Planlanan Başlangıç Zamanı"
               value={field.value}
               onChange={(dateStr: any) => {
-                field.onChange(dateStr?.format("YYYY-MM-DD HH:mm"));
+                field.onChange(dateStr?.format("YYYY-MM-DD HH:mm:ss"));
               }}
             />
           )}
@@ -239,7 +239,7 @@ export const PlannedOutageAddress = ({
               label="Planlanan Bitiş Zamanı"
               value={field.value}
               onChange={(dateStr: any) => {
-                field.onChange(dateStr?.format("YYYY-MM-DD HH:mm"));
+                field.onChange(dateStr?.format("YYYY-MM-DD HH:mm:ss"));
               }}
             />
           )}

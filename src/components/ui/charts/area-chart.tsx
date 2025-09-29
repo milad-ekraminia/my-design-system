@@ -70,6 +70,7 @@ const AreaChart = ({
     [curveType, type, categories]
   );
 
+  console.log("🚀 ~ AreaChart ~ series:", series, options);
   return (
     <div className="fill-map-wrapper ">
       <Suspense fallback={<Loader />}>

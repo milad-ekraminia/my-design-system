@@ -47,9 +47,11 @@ const OutagesContent = () => {
       );
     }
   }
+  const isDistrictView = provinceValue > -1 || cityValue > -1;
+
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName: "dashboardOutageTable",
-    allColumns: outagesCountColumns,
+    allColumns: outagesCountColumns({ isDistrict: isDistrictView }),
   });
   return (
     <>

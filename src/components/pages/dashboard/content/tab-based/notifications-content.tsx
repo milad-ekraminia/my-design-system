@@ -39,9 +39,11 @@ const NotificationsContent = () => {
       );
     }
   }
+  const isDistrictView = provinceValue > -1 || cityValue > -1;
+
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName: "dashboardNotificationTable",
-    allColumns: notificationCountColumns,
+    allColumns: notificationCountColumns({ isDistrict: isDistrictView }),
   });
   return (
     <>

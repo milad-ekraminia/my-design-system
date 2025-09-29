@@ -218,7 +218,7 @@ export const PlannedOutageAddress = ({
           render={({ field }) => (
             <DateInput
               {...field}
-              dateFormat="YYYY/MM/DD HH:mm"
+              dateFormat="YYYY/MM/DD HH:mm:ss"
               hasTime={true}
               label="Planlanan Başlangıç Zamanı"
               value={field.value}
@@ -234,7 +234,7 @@ export const PlannedOutageAddress = ({
           render={({ field }) => (
             <DateInput
               {...field}
-              dateFormat="YYYY/MM/DD HH:mm"
+              dateFormat="YYYY/MM/DD HH:mm:ss"
               hasTime={true}
               label="Planlanan Bitiş Zamanı"
               value={field.value}

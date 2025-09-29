@@ -166,6 +166,7 @@ export const CreatePlannedOutageForm = ({
   ];
   const onSubmit = (values: any) => {
     if (fields?.length == 1) {
+      console.log("🚀 ~ onSubmit ~ values:", values);
       const dataParams: any = {
         cbsId: values?.stages[0].cbsId,
         reasonType: values?.stages[0].reason,
@@ -173,6 +174,13 @@ export const CreatePlannedOutageForm = ({
         startDateTime: values?.stages[0]?.startDateTime,
         endDateTime: values?.stages[0]?.endDateTime,
       };
+      if (activeTab == "OMP") {
+        dataParams.cbsId = values?.cbsId;
+        dataParams.reasonType = values?.reason;
+        dataParams.description = values?.description;
+        dataParams.startDateTime = values?.startDateTime;
+        dataParams.endDateTime = values?.endDateTime;
+      }
       createPlannedOutage.mutate(
         { dataParams },
         {

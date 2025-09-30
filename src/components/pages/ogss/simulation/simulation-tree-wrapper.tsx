@@ -2,11 +2,13 @@ import { Loader } from "@/components/ui/loader/loader";
 import "./simulation.scss";
 import SimulationTree from "./simulation-tree";
 import { TreeFilter } from "../outages/tree-filter";
+import { OgssStationItemArray } from "@/types/components/pages/ogss/simulation";
 export const SimulationTreeWrapper = ({
   data,
   setData,
   isLoading,
   showUnWatched,
+  setShowUnWatched,
   searchValue,
   setSearchValue,
   onSearch,
@@ -17,18 +19,19 @@ export const SimulationTreeWrapper = ({
   goUp,
   renderKey,
 }: {
-  data: any;
+  data: OgssStationItemArray | null;
   setData: any;
   renderKey: any;
   isLoading: boolean;
   showUnWatched?: any;
+  setShowUnWatched?: any;
   searchValue: string;
   setSearchValue: (value: string) => void;
   onSearch: () => void;
   handleMonitoringChange: (value: string, checked: boolean) => void;
   checkedSystems: any;
   onClearSearch: any;
-  rotate: boolean;
+  rotate: "horizontal" | "vertical";
   goUp: boolean;
 }) => {
   return (
@@ -51,6 +54,7 @@ export const SimulationTreeWrapper = ({
               goUp={goUp}
               setData={setData}
               renderKey={renderKey}
+              setShowUnWatched={setShowUnWatched}
             />
           </>
         ) : isLoading ? (

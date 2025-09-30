@@ -8,13 +8,15 @@ import { renderSimulationNode } from "./simulation-tree-node";
 import { useDispatch, useSelector } from "react-redux";
 import { Loader } from "@/components/ui/loader/loader";
 import { openDrawer } from "@/store/app/drawer-slice";
+import { OgssStationItemArray } from "@/types/components/pages/ogss/simulation";
 
 interface TreeChartProps {
-  rotate: boolean;
+  rotate: "horizontal" | "vertical";
   goUp: boolean;
-  data?: any;
+  data: OgssStationItemArray | null;
   isLoading?: boolean;
   showUnWatched: any;
+  setShowUnWatched: any;
   setData: any;
   renderKey: any;
 }
@@ -24,6 +26,7 @@ const SimulationTree = ({
   isLoading,
   data,
   showUnWatched,
+  setShowUnWatched,
   setData,
   renderKey,
 }: TreeChartProps) => {
@@ -101,28 +104,28 @@ const SimulationTree = ({
   }, [goUp]);
 
   useEffect(() => {
-    rotateHandler();
+    if (orientation != rotate) rotateHandler();
   }, [rotate]);
-  const filterUntrackedItems = (data: any) => {
-    return data
-      .map((item: any) => {
-        const newItem = { ...item };
-        if (newItem?.children && newItem?.children?.length > 0) {
-          newItem.children = filterUntrackedItems(newItem?.children);
+  const filterUntrackedItems = (nodes: any[] = []): any[] => {
+    return nodes
+      .map((item) => {
+        const newItem = { ...item, children: item.children ?? [] };
+
+        if (newItem.children.length > 0) {
+          newItem.children = filterUntrackedItems(newItem.children);
         }
+
         const hasMonitoringData =
           newItem.monitoringSystemInfoList?.monitoringSystemInfoDetails
             ?.length > 0;
-        if (
-          hasMonitoringData ||
-          (newItem?.children && newItem.children?.length > 0)
-        ) {
-          return newItem;
-        }
-        return null;
+
+        return hasMonitoringData || newItem.children.length > 0
+          ? newItem
+          : null;
       })
-      .filter((item: any) => item !== null);
+      .filter(Boolean);
   };
+
   const dispatch = useDispatch();
 
   const showDetailHandler = (data: any) => {
@@ -136,18 +139,26 @@ const SimulationTree = ({
       })
     );
   };
-    const filteredData = showUnWatched ? filterUntrackedItems(data) : data;
 
-    // If filtering removes all nodes, fallback to original data
-    const safeData =
-      Array.isArray(filteredData) && filteredData.length > 0
-        ? filteredData
-        : data;
+  const filteredData = showUnWatched
+    ? filterUntrackedItems(data ?? []) ?? []
+    : data ?? [];
+
+  // Do not fallback to original data if filter result is empty
+  const safeData = Array.isArray(filteredData) ? filteredData : [];
+
+  useEffect(() => {
+    if (showUnWatched && safeData.length == 0) {
+      if (!!data && data.length > 0) {
+        setShowUnWatched(false);
+      }
+    }
+  }, []);
   return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (
         <Loader />
-      ) : data?.length > 0 ? (
+      ) : safeData.length > 0 ? (
         <Tree
           key={renderKey}
           zoom={1}

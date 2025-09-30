@@ -1,26 +1,29 @@
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
-import { DataProps, DistrictsProps, GeneralTooltipDataType } from "@/types/components/pages/dashboard";
+import {
+  GeneralTooltipDataType,
+  DataProps,
+  CityOutage,
+  DistrictOutage,
+} from "@/types/components/pages/dashboard";
 import { useMemo, useState } from "react";
 import GeneralMapTooltip from "../tooltip/general-map-tooltip";
 
-export const BatmanSvg = ({ data }: { data?: DataProps }) => {
+export const BatmanSvg = ({ data }: { data?: DataProps | CityOutage }) => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
+
+  // Narrow mapData based on activeTab
+  const mapData = useMemo(() => data, [activeTab, data]);
+
   const [tooltip, setTooltip] = useState<GeneralTooltipDataType | null>(null);
 
-  const mapData: any = useMemo(
-    () => data,
-    [activeTab, data]
-  );
-
   const getOutageColor = (value: string): string => {
-    if (value === '0') return "#E4E7EC";
-    if (value === '0-1') return "#D1E9FF";
-    if (value === '1-2') return "#84CAFF";
-    if (value === '2-5') return "#FEC84B";
-    if (value === '5-10') return "#DC6803";
+    if (value === "0") return "#E4E7EC";
+    if (value === "0-1") return "#D1E9FF";
+    if (value === "1-2") return "#84CAFF";
+    if (value === "2-5") return "#FEC84B";
+    if (value === "5-10") return "#DC6803";
     return "#B42318";
   };
-
   const getNotificationColor = (value: number): string => {
     if (value === 0) return "#E4E7EC";
     if (value > 0 && value <= 1000) return "#D1E9FF";
@@ -30,26 +33,31 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
   };
 
   const getColor = (value: number | string) => {
-    return activeTab === "outages" ?
-      getOutageColor(value as string)
-      : getNotificationColor(value as number)
-  }
+    return activeTab === "outages"
+      ? getOutageColor(value as string)
+      : getNotificationColor(value as number);
+  };
 
-  const getValue = (cityName: string, type?: string) => {
-    if (activeTab === "outages")
-      return getOutageValue(cityName)?.[type === "group" ? 'durationGroup' : 'totalOutages'] ?? "0"
-    else {
-      return mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.totalNotifications ?? 0
+  const getValue = (cityName: string, type?: "group" | "total") => {
+    if (activeTab === "outages") {
+      const safeGaurdData = mapData as CityOutage;
+      const district: DistrictOutage | undefined =
+        safeGaurdData?.districts?.find((d) => d?.district == cityName);
+      const maxOutage = district?.outages?.reduce((max, curr) =>
+        curr?.totalOutages > max?.totalOutages ? curr : max
+      );
+      return type === "group"
+        ? maxOutage?.durationGroup ?? "0"
+        : maxOutage?.totalOutages ?? 0;
+    } else {
+      const safeGaurdData = mapData as DataProps;
+
+      const district = safeGaurdData?.districts?.find(
+        (d) => "totalNotifications" in d
+      );
+      return district?.totalNotifications ?? 0;
     }
-  }
-
-  const getOutageValue = (cityName: string) => {
-    const outages = mapData?.districts?.find((district: DistrictsProps) => district.district === cityName)?.outages
-    const maxOutageGroup = outages?.reduce((max: any, curr: any) =>
-      curr?.totalOutages > max?.totalOutages ? curr : max
-    );
-    return maxOutageGroup
-  }
+  };
 
   return (
     <div className="map-graph">
@@ -73,7 +81,7 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("BEŞİRİ")
+                info: getValue("BEŞİRİ"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -92,7 +100,7 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("SASON")
+                info: getValue("SASON"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -113,7 +121,7 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("KOZLUK")
+                info: getValue("KOZLUK"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -134,7 +142,7 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("GERCÜŞ")
+                info: getValue("GERCÜŞ"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -155,7 +163,7 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("HASANKEYF")
+                info: getValue("HASANKEYF"),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -176,7 +184,7 @@ export const BatmanSvg = ({ data }: { data?: DataProps }) => {
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("BATMAN MERKEZ")
+                info: getValue("BATMAN MERKEZ"),
               })
             }
             onMouseLeave={() => setTooltip(null)}

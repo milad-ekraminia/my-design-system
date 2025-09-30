@@ -1,7 +1,6 @@
-
 import CardWithLoader from "@/components/ui/cards/card-with-loader";
 import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
-import { NewCard } from "@/components/ui/cards/new-card";
+import { Card } from "@/components/ui/cards/card";
 import { calculateChange } from "@/helpers/calculateChange";
 import { useDashboardCards } from "@/hooks/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
@@ -22,7 +21,6 @@ const DashboardCards = () => {
       previous: response?.activeUnplannedOutage?.data?.previousUnplannedOutage,
       theme: "redGreen",
 
-      // icon: <CardUnplannedOutageSvg stroke="#667085" />,
     },
     {
       key: "activePlannedOutage",
@@ -32,7 +30,6 @@ const DashboardCards = () => {
       previous: response?.activePlannedOutage?.data?.previousPlannedOutage,
       theme: "redwithyellow",
 
-      // icon: <PlannedOutageSvg stroke="#2E90FA" width="75" height="76" />,
     },
     {
       key: "energizedOutage",
@@ -41,8 +38,8 @@ const DashboardCards = () => {
       current: response?.energizedOutage?.data?.energizedOutage,
       previous: response?.energizedOutage?.data?.previousEnergizedOutage,
       theme: "yellowwithred",
+      data: response,
 
-      // icon: <EnergizedCardOutageSvg width="75" height="76" />,
     },
     {
       key: "activeNotificationCount",
@@ -53,45 +50,33 @@ const DashboardCards = () => {
         response?.activeNotificationCount?.data?.previousNotificationCount,
       theme: "blue",
 
-      // icon: <ActiveNotificationCardSvg />,
     },
   ];
 
   return (
     <CardsWrapper variant="dashboard">
-      {cardConfigs.map(
-        ({ key, title, current, previous, loader, theme }) => {
-          if (loader) return <CardWithLoader key={key} />;
-          if (current == null || previous == null) return null;
+      {cardConfigs.map(({ key, title, current, previous, loader, theme }) => {
+        if (loader) return <CardWithLoader key={key} />;
+        if (current == null || previous == null) return null;
 
-          const { percentageChange, isIncrease } = calculateChange(
-            current,
-            previous
-          );
+        const { percentageChange, isIncrease } = calculateChange(
+          current,
+          previous
+        );
 
-          return (
-            <NewCard
-              key={key}
-              title={title}
-              count={current}
-              periodicCount={previous}
-              percent={percentageChange}
-              chartStatus={isIncrease}
-              theme={theme}
-              // svgIcon={icon}
-            />
-            // <Card
-            //   key={key}
-            //   title={title}
-            //   count={current}
-            //   periodicCount={previous}
-            //   percent={percentageChange}
-            //   chartStatus={isIncrease}
-            //   svgIcon={icon}
-            // />
-          );
-        }
-      )}
+        return (
+          <Card
+            key={key}
+            title={title}
+            count={current}
+            periodicCount={previous}
+            percent={percentageChange}
+            chartStatus={isIncrease}
+            theme={theme}
+          />
+     
+        );
+      })}
     </CardsWrapper>
   );
 };

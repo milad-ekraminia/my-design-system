@@ -19,7 +19,7 @@ interface DropDownProps {
   disabled?: boolean;
   openDirection?: "up" | "down";
   selected?: number | string;
-  dummySet?: (e: number | string | undefined) => void;
+  dummySet?: (e: any) => void;
   error?: string;
   isLoading?: boolean;
 }

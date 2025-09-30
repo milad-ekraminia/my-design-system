@@ -1,26 +1,18 @@
 import { getData } from "@/lib/api-method/api-method-functions";
-import { CardParams } from "@/types/services/cards";
+import {
+  CancelNotificationCounts,
+  OutagesAssignedNotificationResponse,
+} from "@/types/components/pages/notification";
 
-export async function fetchActiveNotificationCount({
-  referenceDate,
-  dateType,
-}: CardParams) {
-  return await getData({
-    endPoint: `${dateType}/active-notification-count`,
-    type: "get",
-    dataParams: { referenceDate },
-  });
-}
-
-export async function fetchCancelNotificationCount() {
-  return await getData({
+export async function fetchCancelNotificationCount(): Promise<CancelNotificationCounts> {
+  return await getData<CancelNotificationCounts>({
     endPoint: `cancel-notification-count`,
     type: "get",
   });
 }
 
-export async function fetchOutagesAssignedNotificationCount() {
-  return await getData({
+export async function fetchOutagesAssignedNotificationCount(): Promise<OutagesAssignedNotificationResponse> {
+  return await getData<OutagesAssignedNotificationResponse>({
     endPoint: `outages-assigned-notification-count`,
     type: "get",
   });

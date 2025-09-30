@@ -7,12 +7,12 @@ import {
 } from "@/helpers/data/outage";
 import { JSX, useState } from "react";
 import CancelNotification from "./cancel-notification";
-import { DrawerForms } from "./drawer-forms";
+import { CreatePlannedOutageForm } from "./create-planned-outage";
 import { DrawerTable } from "./drawer-table";
 import EnergyDrawer from "./energy-drawer";
 import RedirectOutage from "./redirect-outage";
 import { DetailDrawerWrapper } from "./details/details-drawer-wrapper";
-import { DrawerForms as NotificationForm } from "@/components/pages/notification/table-header/operations/drawer-forms";
+import { CreateUnplannedOutage as NotificationCreateUnplannedOutageForm } from "@/components/pages/notification/table-header/operations/craete-unplanned-outage";
 import ArchiveOutage from "./archive-outage";
 
 interface OperationsSectionProps {
@@ -151,7 +151,7 @@ const OutageOperationSections = ({
         />
       ) : null}
       {drawerValues?.formType == "plansiz" ? (
-        <NotificationForm
+        <NotificationCreateUnplannedOutageForm
           drawerValues={drawerValues}
           onClose={() => {
             setIsDrawerOpen(false);
@@ -192,23 +192,11 @@ const OutageOperationSections = ({
             drawerValues?.type == "redirect-outage" ? "Vazgeç " : undefined
           }
         >
-          {drawerValues?.type == "redirect-outage" ? (
-            <RedirectOutage />
-          ) : (
-            <DrawerForms
-              drawerValues={drawerValues}
-              onClose={() => {
-                setIsDrawerOpen(false);
-              }}
-              isOpen={isDrawerOpen}
-              data={outageData}
-              selectedRows={selectedRows}
-            />
-          )}
+          {drawerValues?.type == "redirect-outage" ? <RedirectOutage /> : null}
         </Drawer>
       ) : null}
       {drawerValues?.formType == "planlı" ? (
-        <DrawerForms
+        <CreatePlannedOutageForm
           drawerValues={drawerValues}
           onClose={() => {
             setIsDrawerOpen(false);

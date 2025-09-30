@@ -270,7 +270,7 @@ export const DrawerTable = ({
               </Button>
             </div>
             <Table
-              data={data?.data?.items ?? []}
+              data={data?.items ?? []}
               columns={effectiveColumns}
               isLoading={isLoading}
               renderLoading={() => <Loader />}
@@ -293,7 +293,7 @@ export const DrawerTable = ({
               removeFilterByKey={removeTempFilterByKey}
               onSortChange={handleSortChange}
               currentSort={sort}
-              totalCount={data?.data?.totalCount}
+              totalCount={data?.totalCount}
             />
           </div>
         </Drawer>

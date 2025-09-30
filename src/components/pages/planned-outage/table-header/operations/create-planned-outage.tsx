@@ -33,7 +33,7 @@ interface DrawerProps {
   data: any;
   selectedRows: any;
 }
-export const DrawerForms = ({
+export const CreatePlannedOutageForm = ({
   isOpen,
   onClose,
   drawerValues,
@@ -173,6 +173,13 @@ export const DrawerForms = ({
         startDateTime: values?.stages[0]?.startDateTime,
         endDateTime: values?.stages[0]?.endDateTime,
       };
+      if (activeTab == "OMP") {
+        dataParams.cbsId = values?.cbsId;
+        dataParams.reasonType = values?.reason;
+        dataParams.description = values?.description;
+        dataParams.startDateTime = values?.startDateTime;
+        dataParams.endDateTime = values?.endDateTime;
+      }
       createPlannedOutage.mutate(
         { dataParams },
         {

@@ -22,6 +22,7 @@ const PlannedOutageApprovedTable = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const tableName = "plannedOutageApproved";
+
   const {
     filters: appliedFilters,
     setFilter: onFilterChange,
@@ -53,7 +54,6 @@ const PlannedOutageApprovedTable = () => {
     appliedFilters,
     fetchHook: usePlannedApprovedOutages,
     getRowId: (item) => item.plannedOutageId,
-    dataFormat: "responseList",
   });
   const {
     isModalOpen,
@@ -76,7 +76,6 @@ const PlannedOutageApprovedTable = () => {
   useEffect(() => {
     setRefetchCallback(refetch);
   }, [refetch]);
-
   const handleRowClick = (rowData: any) => {
     dispatch(
       openDrawer({
@@ -148,7 +147,7 @@ const PlannedOutageApprovedTable = () => {
         onBlur={closeContextMenu}
       >
         <Table
-          data={data?.responseList?.[0]?.data?.items ?? []}
+          data={data?.items ?? []}
           columns={effectiveColumns}
           renderLoading={() => <Loader />}
           maxHeight={"600px"}
@@ -160,7 +159,7 @@ const PlannedOutageApprovedTable = () => {
               selectedColumnKeys={selectedColumnKeys}
               columnOrder={columnOrder}
               setColumnOrder={setColumnOrder}
-              outageData={data?.responseList?.[0]?.data?.items ?? []}
+              outageData={data?.items ?? []}
               onFilterClear={tableWholeFilterClear}
               title="Planlı Kesintiler"
               direction={"up"}
@@ -174,7 +173,7 @@ const PlannedOutageApprovedTable = () => {
           selectedRows={selectedRows}
           handleContextMenu={openContextMenu}
           idKey="plannedOutageId"
-          totalPagesProp={data?.responseList?.[0]?.totalPages}
+          totalPagesProp={data?.totalPages}
           pageChangeHanlder={handlePageChange}
           setCurrentPage={setPage}
           currentPage={page}
@@ -183,7 +182,7 @@ const PlannedOutageApprovedTable = () => {
           onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
           removeFilterByKey={removeTempFilterByKey}
-          totalCount={data?.responseList?.[0]?.data?.totalCount}
+          totalCount={data?.totalCount}
           setPageSize={handlePerPageChange}
           pageSize={pageSize}
           currentSort={sort}
@@ -211,7 +210,7 @@ const PlannedOutageApprovedTable = () => {
             <ApprovedOutageOperationContent
               optionsHandler={optionsHandler}
               selectedRows={selectedRows}
-              outageData={data?.responseList?.[0]?.data?.items ?? []}
+              outageData={data?.items ?? []}
             />
           </div>
         )}
@@ -233,7 +232,7 @@ const PlannedOutageApprovedTable = () => {
         modalSizeHanlder={modalSizeHanlder}
         closeDrawer={closeDrawer}
         cancelationStep={cancelationStep}
-        outageData={data?.responseList?.[0]?.data?.items ?? []}
+        outageData={data?.items ?? []}
       />
     </>
   );

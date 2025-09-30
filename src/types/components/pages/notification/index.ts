@@ -21,3 +21,19 @@ export type NotificationItemType = {
   outageNetworkGisId: string;
   notificationNetworkGisId: string;
 };
+export interface NotificationGridResponse {
+  data: {
+    totalCount: number;
+    items: NotificationItemType[];
+  };
+  totalPages: number;
+  currentPage: number;
+}
+export interface CancelNotificationCounts {
+  cancelNotificationCount: number;
+  previousCount: number;
+}
+export type OutagesAssignedNotificationResponse = {
+  outagesAssignedNotificationCount: number;
+  previousCount: number;
+};

@@ -12,8 +12,9 @@
   gap: var(--space-3);
   overflow: auto;
   @include respond-to("xl") {
-    grid-column: span 4;
+    grid-column: span 5;
   }
+ 
 
   &__body {
     height: 100%;

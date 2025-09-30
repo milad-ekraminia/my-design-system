@@ -14,7 +14,7 @@ import { ListMessagesTab } from "./list-messages-tab";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
 import { convertIdsToPlaceholders } from "@/helpers/sms-id-to-place-holder";
-import {  usePostDeleteSms } from "@/hooks/settings/use-post-delete-sms";
+import { usePostDeleteSms } from "@/hooks/settings/use-post-delete-sms";
 interface ListMessagesProps {
   handleChosenSms: (sms: string) => void;
   chosenSms: any;
@@ -115,7 +115,7 @@ export const ListMessages = ({
       }
     );
     setShowDelete(null);
-  }
+  };
   return (
     <>
       <div className="sms-section__list-messages">

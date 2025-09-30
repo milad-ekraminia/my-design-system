@@ -148,7 +148,7 @@ const UnplannedOutageTable = () => {
         onBlur={closeContextMenu}
       >
         <Table
-          data={data?.data?.items ?? []}
+          data={data?.items ?? []}
           columns={effectiveColumns}
           isLoading={isLoading || isPending}
           renderLoading={() => <Loader />}
@@ -160,7 +160,7 @@ const UnplannedOutageTable = () => {
               selectedColumnKeys={selectedColumnKeys}
               columnOrder={columnOrder}
               setColumnOrder={setColumnOrder}
-              outageData={data?.data?.items ?? []}
+              outageData={data?.items ?? []}
               onFilterClear={tableWholeFilterClear}
               appliedFilters={appliedFilters}
             />
@@ -181,7 +181,7 @@ const UnplannedOutageTable = () => {
           removeFilterByKey={removeTempFilterByKey}
           currentSort={sort}
           onSortChange={handleSortChange}
-          totalCount={data?.data?.totalCount}
+          totalCount={data?.totalCount}
           setPageSize={handlePerPageChange}
           pageSize={pageSize}
           columnOrder={columnOrder}
@@ -212,7 +212,7 @@ const UnplannedOutageTable = () => {
               setDrawerValues={setDrawerValues}
               setIsDrawerOpen={setIsDrawerOpen}
               isDrawerOpen={isDrawerOpen}
-              outageData={data?.data?.items ?? []}
+              outageData={data?.items ?? []}
             />
           </div>
         )}
@@ -234,7 +234,7 @@ const UnplannedOutageTable = () => {
         modalSizeHanlder={modalSizeHanlder}
         closeDrawer={closeDrawer}
         cancelationStep={cancelationStep}
-        outageData={data?.data?.items ?? []}
+        outageData={data?.items ?? []}
       />
     </>
   );

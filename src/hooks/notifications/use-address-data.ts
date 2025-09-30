@@ -12,28 +12,36 @@ export const useAddressData = ({
   district,
   neighborhood,
   stationId,
+  selectedRows,
 }: {
   city: string;
   district: string;
   neighborhood: string;
   stationId: string | number;
+  selectedRows: number[];
 }) => {
   const { data: cities, isLoading: isCitiesLoading } = useCityAddressData();
   const { data: districts, isLoading: isDistrictsLoading } =
-    useDistrictsAddressData({ cityId: city });
+    useDistrictsAddressData({ cityId: city, selectedRows });
   const { data: neighbourhoods, isLoading: isneighbourhoodsLoading } =
-    useNeighborhoodsAddresses({ cityId: city, districtID: district });
+    useNeighborhoodsAddresses({
+      cityId: city,
+      districtID: district,
+      selectedRows,
+    });
   const { data: fullAddressData, isLoading: isFullAddressLoading } =
     useFullAddresses({
       cityId: city,
       districtID: district,
       neighbourhood: neighborhood,
+      selectedRows,
     });
   const { data: ompData, isLoading: isOmpDataLoading } = useOmpAddresses({
     cityId: city,
     districtID: district,
     neighbourhood: neighborhood,
     stationId,
+    selectedRows,
   });
 
   return {

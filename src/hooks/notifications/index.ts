@@ -23,7 +23,11 @@ import { fetchStationIdFromCbsId } from "@/services/notifications/stationIdFromC
 import { fetchStationWithAddress } from "@/services/notifications/stationWithAddres";
 import { CardParams } from "@/types/services/cards";
 import { TableFilter } from "@/types/table-filter";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { useSelector } from "react-redux";
 export const useActiveNotificationCount = (params: CardParams) => {
   const refreshInterval = useSelector(
@@ -80,33 +84,32 @@ export const useNotificationCards = (params: CardParams) => {
     },
   };
 };
+
 export const useNotifcation = (
   page: number = 1,
-  pageSize = 10,
+  pageSize: number = 10,
   appliedFilters: TableFilter[] = [],
   sorting?: { field: string; direction: "Asc" | "Desc" } | null
 ) => {
   const refreshInterval = useSelector(
-    (state: any) => state.refresh["notification"] ?? false
+    (state: { refresh: Record<string, number | false> }) =>
+      state.refresh["notification"] ?? false
   );
+
   return useQuery({
-    queryKey: [
-      "NotificationGrid",
-      "notification",
-      page,
-      pageSize,
-      appliedFilters,
-      sorting,
-    ],
-    queryFn: () =>
-      fetchNotificationGrid({
-        page: page + 1,
+    queryKey: ["NotificationGrid", page, pageSize, appliedFilters, sorting],
+    queryFn: async () => {
+      const response = await fetchNotificationGrid({
+        page: page + 1, // careful: page indexing here
         pageSize,
         appliedFilters,
         sorting,
-      }),
-    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
-    refetchInterval: refreshInterval,
+      });
+
+      return response;
+    },
+    staleTime: STALE_TIMES.MEDIUM,
+    refetchInterval: refreshInterval || undefined,
   });
 };
 const keysToInvalidate = [

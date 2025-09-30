@@ -1,4 +1,5 @@
 import { getData } from "@/lib/api-method/api-method-functions";
+import { DataProps } from "@/types/components/pages/dashboard";
 
 interface OutageParams {
   dataParams: {
@@ -14,8 +15,8 @@ export async function fetchNotificationByCity({ dataParams }: OutageParams) {
   });
 }
 
-export async function fetchNotificationSourceSystemCount() {
-  return await getData({
+export async function fetchNotificationSourceSystemCount():Promise<DataProps[]> {
+  return await getData<DataProps[]>({
     endPoint: `notification-source-system-count`,
     type: "get",
   });

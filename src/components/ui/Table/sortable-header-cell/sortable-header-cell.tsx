@@ -26,6 +26,9 @@ const SortableHeaderCell = ({
     transform: CSS.Transform.toString(transform),
     transition,
     zIndex: isDragging ? 100 : 0, // Higher when dragging
+    touchAction: "none" /* Prevent touch scrolling from breaking drag */,
+    userSelect: "none" /* Prevent text selection while dragging */,
+    cursor: "grab",
     ...style,
   };
 

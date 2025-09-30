@@ -3,7 +3,7 @@ import { FolderArchiveSvg } from "@/assets/icons/folder-archive-svg";
 import { UnplannedCardSVG } from "@/assets/icons/unplanned-card-svg";
 import CardWithLoader from "@/components/ui/cards/card-with-loader";
 import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
-import { NewCard } from "@/components/ui/cards/new-card";
+import { Card } from "@/components/ui/cards/card";
 import { calculateChange } from "@/helpers/calculateChange";
 import { getTodayDate } from "@/helpers/get-today-date";
 import { useUnplannedOutageCards } from "@/hooks/unPlanned-outage";
@@ -51,33 +51,23 @@ const UnplannedOutageCards = () => {
       {cardConfigs.map(
         ({ key, title, current, previous, loader, icon, theme }) => {
           if (loader) return <CardWithLoader key={key} />;
-          // if (current == null || previous == null) return null;
 
           const { percentageChange, isIncrease } = calculateChange(
-            current,
-            previous
+            current ?? 0,
+            previous ?? 0
           );
 
           return (
-            <NewCard
+            <Card
               key={key}
               title={title}
-              count={current}
+              count={current ?? 0}
               periodicCount={previous ?? 0}
               percent={percentageChange}
               chartStatus={isIncrease}
               svgIcon={icon}
               theme={theme}
             />
-            // <Card
-            //   key={key}
-            //   title={title}
-            //   count={current}
-            //   periodicCount={previous ?? 0}
-            //   percent={percentageChange}
-            //   chartStatus={isIncrease}
-            //   svgIcon={icon}
-            // />
           );
         }
       )}

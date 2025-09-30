@@ -12,6 +12,9 @@
   background: var(--bg-secondary);
   min-height: calc(100dvh - 152px);
   height: 100%;
+  @include respond-to("xl") {
+    min-height: unset;
+  }
   .settings-cards-wrapper {
     width: 100%;
     @include flex-center(flex-start, flex-start);
@@ -111,7 +114,9 @@
       @include border-style(var(--border-secondary), var(--radius-xl));
       background: var(--bg-primary);
       overflow: auto;
-
+      @include respond-to("xl") {
+        grid-column: span 7;
+      }
       &-header {
         width: 100%;
         @include flex-center(space-between, flex-start);
@@ -128,6 +133,9 @@
         .actions {
           width: 40%;
           @include flex-center(flex-end, flex-start);
+          @include respond-to("xl") {
+            width: 70%;
+          }
           gap: var(--spacing-2xl);
           .custom-button {
             &-secondary {
@@ -230,6 +238,9 @@
       height: 100%;
       @include border-style(var(--border-secondary), var(--radius-xl));
       background: var(--bg-primary);
+      @include respond-to("xl") {
+        grid-column: span 5;
+      }
       &__header {
         width: 100%;
         @include flex-center(space-between, center);
@@ -540,7 +551,7 @@
   @include flex-center(flex-start, flex-start);
   flex-direction: column;
   gap: var(--spacing-xl);
-  padding:0;
+  padding: 0;
   .custom-date-input {
     width: 100px;
   }

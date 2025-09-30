@@ -22,7 +22,7 @@ const DateInput = ({
   range = false,
   calendarPosition,
   error,
-  hideSeconds = true,
+  hideSeconds = false,
   minuteStep = 5,
   disabled = false,
   hasClearBtn=false,

@@ -12,12 +12,22 @@
   z-index: 1000;
   &-expanded {
     width: 45vw;
+    @include respond-to("xl") {
+      width: 65%;
+    }
     &-lg {
       width: 75vw;
+      @include respond-to("xl") {
+        width: 96%;
+      }
     }
     &-full {
       width: 100vw;
     }
+  }
+  &-closing {
+    width: 0; // smoothly closes
+    transition: width 0.4s ease-in; // reverse animation
   }
   .sideBar-modal-content {
     background-color: white;
@@ -37,10 +47,11 @@
       right: 2%;
       background: none;
     }
-    @media screen and (max-width: 1024px) {
+    @include respond-to("xl") {
       overflow: auto;
-      width: 70%;
+      width: 100%;
     }
+
     &-headerless {
       padding: 0;
       .sideBar-modal-content__body {
@@ -57,7 +68,7 @@
         var(--spacing-3xl);
       gap: var(--spacing-xl);
       border-bottom: 1px solid var(--border-secondary);
-      &-close-btn{
+      &-close-btn {
         background: none;
       }
     }

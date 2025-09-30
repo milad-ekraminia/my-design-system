@@ -7,6 +7,9 @@
   align-self: stretch;
   &-small {
     grid-column: span 9;
+    @include respond-to("xl") {
+      grid-column: span 12;
+    }
   }
   &__title {
     @include text-style(text-secondary-700, display-xs, 600, display-xs);

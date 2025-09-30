@@ -17,10 +17,10 @@ export const DetailLogs = ({ chosenRows }: { chosenRows: any }) => {
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };
-   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
-     tableName: "unPlannedOutageDetailLogsColumns",
-     allColumns: logTabColumn,
-   });
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "unPlannedOutageDetailLogsColumns",
+    allColumns: logTabColumn,
+  });
   return (
     <Table
       data={data?.data?.items ?? []}
@@ -34,6 +34,7 @@ export const DetailLogs = ({ chosenRows }: { chosenRows: any }) => {
       pageChangeHanlder={handlePageChange}
       columnOrder={columnOrder}
       setColumnOrder={setColumnOrder}
+      totalCount={data?.data?.totalCount ?? 0}
     />
   );
 };

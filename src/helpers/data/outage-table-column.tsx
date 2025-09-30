@@ -49,16 +49,9 @@ export const outageColumns = (
       const info = row.original;
       return (
         <button
-          className="outage-document-cell"
+          className="outage-document-cell linked-button"
           onClick={() => handleRowClick(info)}
-          style={{
-            cursor: "pointer",
-            color: "blue",
-            background: "none",
-            fontSize: "14px",
-            textDecorationLine: "underline",
-            fontWeight:'20px'
-          }}
+      
         >
           <span>{info?.outageId}</span>
         </button>

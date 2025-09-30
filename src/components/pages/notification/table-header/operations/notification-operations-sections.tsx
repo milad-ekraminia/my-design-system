@@ -1,7 +1,7 @@
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { useState } from "react";
 import DetailsDrawer from "./details-drawer";
-import { DrawerForms } from "./drawer-forms";
+import { CreateUnplannedOutage } from "./craete-unplanned-outage";
 import { DrawerTable } from "./drawer-table";
 import ForwardNotification from "./forward-notification-drawer";
 import NotificationCancelation from "./notification-cancelation";
@@ -60,7 +60,6 @@ const NotificationOperationsSections = ({
     reason: -1,
     description: "",
   });
- 
 
   const outageRow = () => {
     let outageId;
@@ -71,7 +70,6 @@ const NotificationOperationsSections = ({
     }
     return outageId;
   };
-
 
   return (
     <>
@@ -96,7 +94,7 @@ const NotificationOperationsSections = ({
         />
       </NotificationModal>
       {drawerValues?.type == "plansız" ? (
-        <DrawerForms
+        <CreateUnplannedOutage
           drawerValues={drawerValues}
           onClose={() => {
             setIsDrawerOpen(false);

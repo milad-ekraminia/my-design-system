@@ -26,7 +26,7 @@ export const HistoricalNetwork = () => {
   const [param, setParam] = useState("");
   const [showFull, setShowFull] = useState(false);
   const [goUp, setGoUp] = useState(false);
-  const [rotate, setRotate] = useState(false);
+  const [rotate, setRotate] = useState<"horizontal" | "vertical">("vertical");
   const [showUnWatched, setShowUnWatched] = useState(true);
   const [showInformation, setShowInformation] = useState(false);
   const [searchValue, setSearchValue] = useState("");
@@ -139,6 +139,7 @@ export const HistoricalNetwork = () => {
           goUp={goUp}
           renderKey={renderKey}
           setData={setData}
+          setShowUnWatched={setShowUnWatched}
         />
       </div>
       {showInformation && (

@@ -9,6 +9,10 @@ import {
   fetchOutageDetailWithOmp,
   fetchOutageDetailWithOutage,
 } from "@/services/outages/outageDetail";
+import {
+  OutageNodeDetail,
+  StationInfoByType,
+} from "@/types/components/pages/ogss/ogss";
 import { useQuery } from "@tanstack/react-query";
 
 export const useOutageDetailWithOutage = ({
@@ -24,7 +28,7 @@ export const useOutageDetailWithOutage = ({
   version?: any;
   nodeType?: "simulation" | "historical" | "outage";
 }) => {
-  return useQuery({
+  return useQuery<StationInfoByType | OutageNodeDetail, Error>({
     queryKey: [
       nodeType,
       clickedNode ? "GetOmpDetailWithOutage" : "GetOutageDetailWithOutage",

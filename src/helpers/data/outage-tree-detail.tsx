@@ -36,15 +36,8 @@ export const detailInteruptionColumn = (
     size: 200,
     cell: ({ getValue }: any) => (
       <button
-        className="outage-document-cell"
+        className="outage-document-cell linked-button"
         onClick={() => handleRowClick(getValue(), "outage")}
-        style={{
-          cursor: "pointer",
-          color: "blue",
-          background: "none",
-          fontSize: "16px",
-          textDecorationLine: "underline",
-        }}
       >
         <span>{getValue()}</span>
       </button>
@@ -151,17 +144,10 @@ export const notificationTabColumn = (
 
       return (
         <button
-          className="outage-document-cell"
+          className="outage-document-cell linked-button"
           onClick={() =>
             handleRowClick(info?.notificationId, info, "notification")
           }
-          style={{
-            cursor: "pointer",
-            color: "blue",
-            background: "none",
-            fontSize: "16px",
-            textDecorationLine: "underline",
-          }}
         >
           <span>{info?.notificationId}</span>
         </button>
@@ -178,15 +164,8 @@ export const notificationTabColumn = (
 
       return (
         <button
-          className="outage-document-cell"
+          className="outage-document-cell linked-button"
           onClick={() => handleRowClick(info, info, "outage")}
-          style={{
-            cursor: "pointer",
-            color: "blue",
-            background: "none",
-            fontSize: "16px",
-            textDecorationLine: "underline",
-          }}
         >
           <span>{info?.outageId}</span>
         </button>

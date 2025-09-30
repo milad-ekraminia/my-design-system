@@ -9,7 +9,7 @@ import {
   useUnplannedOutageFromExistingNotifications,
   useStationIdFromCbsId,
 } from "@/hooks/notifications";
-import { unplannedOutageSchema } from "@/validations/notifications/drawer-forms";
+import { createUnplannedOutageSchema } from "@/validations/notifications/drawer-forms";
 import { useUnplannedOutageAutofill } from "./use-unplanned-outage-autofill";
 import { useAddressData } from "./use-address-data";
 
@@ -46,7 +46,6 @@ export const useDrawerFormLogic = ({
     description: "",
   };
 
-
   const {
     control,
     handleSubmit,
@@ -55,7 +54,7 @@ export const useDrawerFormLogic = ({
     setValue,
     formState: { errors },
   } = useForm({
-    resolver: yupResolver(unplannedOutageSchema),
+    resolver: yupResolver(createUnplannedOutageSchema),
     defaultValues,
   });
 
@@ -76,6 +75,7 @@ export const useDrawerFormLogic = ({
     district,
     neighborhood,
     stationId: chosenStationId,
+    selectedRows,
   });
 
   const cbsIds = selectedRows?.map((selectedRow: any) => {
@@ -86,7 +86,9 @@ export const useDrawerFormLogic = ({
   });
 
   const stationIds = useStationIdFromCbsId({ cbsIds });
-  const autoFilledData = useUnplannedOutageAutofill({ stationId: stationIds?.data });
+  const autoFilledData = useUnplannedOutageAutofill({
+    stationId: stationIds?.data,
+  });
 
   // Auto-fill logic
   useEffect(() => {
@@ -214,7 +216,12 @@ export const useDrawerFormLogic = ({
       }
     );
   };
-
+  useEffect(() => {
+    // Whenever selectedRows changes, reset the entire form to its default state
+    reset(defaultValues);
+    setHasAutoFilled(false); // allow auto-fill logic to run again for new selection
+    setAutoFill(false);
+  }, [selectedRows, reset]);
   return {
     control,
     handleSubmit,

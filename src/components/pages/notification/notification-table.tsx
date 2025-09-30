@@ -147,7 +147,7 @@ const NotificationTable = () => {
         onBlur={closeContextMenu}
       >
         <Table
-          data={data?.data?.items ?? []}
+          data={data?.items ?? []}
           columns={effectiveColumns}
           isLoading={isLoading || isPending}
           renderLoading={() => <Loader />}
@@ -161,7 +161,7 @@ const NotificationTable = () => {
               selectedColumnKeys={selectedColumnKeys}
               columnOrder={columnOrder}
               setColumnOrder={setColumnOrder}
-              data={data?.data?.items ?? []}
+              data={data?.items ?? []}
               onFilterClear={tableWholeFilterClear}
               appliedFilters={appliedFilters}
             />
@@ -182,7 +182,7 @@ const NotificationTable = () => {
           removeFilterByKey={removeTempFilterByKey}
           currentSort={sort}
           onSortChange={handleSortChange}
-          totalCount={data?.data?.totalCount}
+          totalCount={data?.totalCount}
           setPageSize={handlePerPageChange}
           pageSize={pageSize}
         />
@@ -208,7 +208,7 @@ const NotificationTable = () => {
               selectedRows={selectedRows}
               toggleDropdown={toggleDropdown}
               isDropdownOpen={isDropdownOpen}
-              data={data?.data?.items ?? []}
+              data={data?.items ?? []}
             />
           </div>
         )}
@@ -231,7 +231,7 @@ const NotificationTable = () => {
         handleCloseModal={handleCloseModal}
         seperateInterruptionShow={seperateInterruptionShow}
         setSeperateInterruptionShow={setSeperateInterruptionShow}
-        notifData={data?.data?.items ?? []}
+        notifData={data?.items ?? []}
       />
     </>
   );

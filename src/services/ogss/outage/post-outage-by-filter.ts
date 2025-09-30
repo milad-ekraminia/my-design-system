@@ -1,4 +1,5 @@
 import { getFormDataPost } from "@/lib/api-method/api-method-functions";
+import { OgssOutageResponse } from "@/types/components/pages/ogss/outage";
 
 export async function PostOutageByFilter({
   isActive,
@@ -12,8 +13,8 @@ export async function PostOutageByFilter({
   page: number;
   pageSize: number;
   sorting?: string;
-}) {
-  return await getFormDataPost({
+}): Promise<OgssOutageResponse> {
+  return await getFormDataPost<OgssOutageResponse>({
     endPoint: `outages-by-filter?isActive=${isActive}`,
     type: "post",
     formData: {

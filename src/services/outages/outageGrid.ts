@@ -1,4 +1,5 @@
 import { getFormDataPost } from "@/lib/api-method/api-method-functions";
+import { OutageApiResponse } from "@/types/components/pages/outage";
 import { TableFilter } from "@/types/table-filter";
 
 export async function fetchOutageGrid({
@@ -11,17 +12,13 @@ export async function fetchOutageGrid({
   pageSize: number;
   appliedFilters: TableFilter[];
   sorting?: { field: string; direction: "Asc" | "Desc" } | null;
-}) {
+}): Promise<OutageApiResponse> {
   const normalizedFilters = appliedFilters.map((filter) => {
     let normalizedValue = filter.value;
 
-    // If value is an array (e.g. multi-select), join with comma
     if (Array.isArray(filter.value)) {
       normalizedValue = filter.value.join(",");
-    }
-
-    // If it's a date range object, convert to "start,end"
-    else if (
+    } else if (
       filter.filterType === "between" &&
       typeof filter.value === "object" &&
       filter.value !== null &&
@@ -38,7 +35,6 @@ export async function fetchOutageGrid({
     };
   });
 
-  // Check if "status" filter exists in user-applied filters
   const hasStatusFilter = normalizedFilters.some(
     (filter) => filter.key === "outageType"
   );
@@ -48,7 +44,7 @@ export async function fetchOutageGrid({
     : [
         {
           key: "outageType",
-          value: "2", // default filter for plansiz kesintiler page
+          value: "2",
           filterType: "equals",
         },
         ...normalizedFilters,
@@ -56,16 +52,16 @@ export async function fetchOutageGrid({
 
   const sortingString = sorting
     ? `${sorting.field} ${sorting.direction}`
-    : "outageId Desc"; 
+    : "outageId Desc";
 
-  return await getFormDataPost({
+  return await getFormDataPost<OutageApiResponse>({
     endPoint: `check-outage-grid`,
     type: "post",
     formData: {
       filtersAndSorting: {
         filters,
         pageNumber: page,
-        pageSize: pageSize,
+        pageSize,
         sorting: sortingString,
       },
     },

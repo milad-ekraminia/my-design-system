@@ -100,10 +100,6 @@ const DetailsDrawer = ({
       {activeTab == "devices" ? (
         <DetailDevices chosenRows={chosenRows[0]} ompId={detailData?.ompId} />
       ) : null}
-      {activeTab == "documents" ? (
-        <DetailListDocuments chosenRows={chosenRows[0]} />
-      ) : null}
-      {activeTab == "logs" ? <DetailLogs chosenRows={chosenRows[0]} /> : null}
       {activeTab == "levels" ? (
         <Table
           data={tabContent[activeTab]?.data ?? []}
@@ -117,6 +113,10 @@ const DetailsDrawer = ({
           setColumnOrder={setColumnOrder}
         />
       ) : null}
+      {activeTab == "documents" ? (
+        <DetailListDocuments chosenRows={chosenRows[0]} />
+      ) : null}
+      {activeTab == "logs" ? <DetailLogs chosenRows={chosenRows[0]} /> : null}
     </div>
   );
 };

@@ -18,7 +18,6 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { DotsGridSvg } from "@/assets/icons/dots-grid-svg";
-import { Button } from "../../button/button";
 
 interface Column {
   accessorKey: string;
@@ -159,14 +158,7 @@ export const ColumnSelector: React.FC<Props> = ({
               </SortableItem>
             ))}
           </div>
-          <div className="export__footer">
-            <Button
-              variant="secondary"
-              onClick={() => toggleKey("all", true, true)}
-            >
-              Temizle
-            </Button>
-          </div>
+     
         </SortableContext>
       </DndContext>
     </div>

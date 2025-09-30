@@ -61,6 +61,7 @@ export const HistoricalNetworkForm = ({
           value={date}
           onChange={(val) => setDate(val)}
           disabled={disableDate}
+          hasClearBtn
         />
         <Input
           placeholder="Versiyon"

@@ -1,9 +1,5 @@
 import { dateFormater } from "../format-data";
-import {
-  PriorityTypes,
-  SourceSystems,
-  SubjectTypes,
-} from "@/definitions/enum";
+import { PriorityTypes, SourceSystems, SubjectTypes } from "@/definitions/enum";
 import { TableFilter } from "@/types/table-filter";
 import {
   DateRangeFilter,
@@ -47,15 +43,9 @@ export const notificationColumns = (
 
       return (
         <button
-          className="outage-document-cell"
+          className="outage-document-cell linked-button"
           onClick={() => handleRowClick(info)}
-          style={{
-            cursor: "pointer",
-            color: "blue",
-            background: "none",
-            fontSize: "16px",
-            textDecorationLine: "underline",
-          }}
+ 
         >
           <span>{info?.notificationId}</span>
         </button>
@@ -160,7 +150,7 @@ export const notificationColumns = (
             {
               displayName: "Bağlı Değil",
               value: "NotOutageRelated",
-              id: "OutageRelated",
+              id: "notOutageRelated",
             },
           ]}
           placeholder="Seçiniz"
@@ -346,36 +336,6 @@ export const notificationColumns = (
       );
     },
   },
-  // 10. Durum Kodu - Dropdown
-  // {
-  //   header: "Durum Kodu",
-  //   accessorKey: "statusCode",
-  //   cell: ({ row }: any) => {
-  //     const raw = row.original; // your ISO date string
-  //     const outageStatus = NotificationStatus[raw?.statusCode]; // e.g., "WFM"
-  //     const translated = outageStatus
-  //       ? t(`Enum.${outageStatus}`, { defaultValue: outageStatus })
-  //       : "-";
-  //     return <>{translated}</>;
-  //   },
-  //   filterComponent: () => {
-  //     const existingFilter = appliedFilters.find((f) => f.key === "statusCode");
-
-  //     return (
-  //       <MultiSelectInput
-  //         options={enumToOptions(NotificationStatus).map((o) => ({
-  //           ...o,
-  //           displayName: t(`Enum.${o.displayName}`),
-  //         }))}
-  //         placeholder="Seçiniz"
-  //         setValue={(value: any) =>
-  //           onFilterChange("statusCode", "equals", value)
-  //         }
-  //         selected={existingFilter?.value as any}
-  //       />
-  //     );
-  //   },
-  // },
 
   // 12. Öncelik - Dropdown
   {
@@ -465,7 +425,7 @@ export const notificationColumns = (
     },
   },
 ];
-export const drawerFormsSelectOptions = [
+export const createUnplannedOutageSelectOptions = [
   {
     il: [
       { displayName: "Diyarbakır", value: 1, id: 1 },

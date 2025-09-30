@@ -5,5 +5,6 @@ export async function postActiveSms({ templateId }: { templateId: any }) {
     endPoint: `change-active-template/${templateId}`,
     type: "post",
     dataParams: {},
+    baseUrlKey: "sms",
   });
 }

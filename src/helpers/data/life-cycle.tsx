@@ -1,8 +1,6 @@
 import { OutageTableMockDataType } from "@/types/components/pages/life-cycle";
 
-export const stepData = (
-  handleRowClick: (rowData: number, type: string) => void
-) => [
+export const stepData = (handleRowClick: (rowData: number, type: string) => void) => [
   {
     title: "Bildirim Detayları",
     tabs: [
@@ -120,17 +118,10 @@ export const stepData = (
         {
           header: "Bildirim Numarası",
           accessorKey: "name",
-          cell: ({ getValue }) => (
+          cell: ({ getValue }: any) => (
             <button
-              className="outage-document-cell"
+              className="outage-document-cell linked-button"
               onClick={() => handleRowClick(getValue(), "notification")}
-              style={{
-                cursor: "pointer",
-                color: "blue",
-                background: "none",
-                fontSize: "16px",
-                textDecorationLine: "underline",
-              }}
             >
               <span>{getValue()}</span>
             </button>
@@ -139,17 +130,10 @@ export const stepData = (
         {
           header: "Kesinti Numarası",
           accessorKey: "age",
-          cell: ({ getValue }) => (
+          cell: ({ getValue }: any) => (
             <button
-              className="outage-document-cell"
+              className="outage-document-cell linked-button"
               onClick={() => handleRowClick(getValue(), "outage")}
-              style={{
-                cursor: "pointer",
-                color: "blue",
-                background: "none",
-                fontSize: "16px",
-                textDecorationLine: "underline",
-              }}
             >
               <span>{getValue()}</span>
             </button>
@@ -168,17 +152,10 @@ export const stepData = (
         {
           header: "Bildirim Numarası",
           accessorKey: "startDate",
-          cell: ({ getValue }) => (
+          cell: ({ getValue }: any) => (
             <button
-              className="outage-document-cell"
+              className="outage-document-cell linked-button"
               onClick={() => handleRowClick(getValue(), "notification")}
-              style={{
-                cursor: "pointer",
-                color: "blue",
-                background: "none",
-                fontSize: "16px",
-                textDecorationLine: "underline",
-              }}
             >
               <span>{getValue()}</span>
             </button>
@@ -187,17 +164,11 @@ export const stepData = (
         {
           header: "Kesinti Numarası",
           accessorKey: "age",
-          cell: ({ getValue }) => (
+          cell: ({ getValue }: any) => (
             <button
-              className="outage-document-cell"
+              className="outage-document-cell linked-button"
               onClick={() => handleRowClick(getValue(), "outage")}
-              style={{
-                cursor: "pointer",
-                color: "blue",
-                background: "none",
-                fontSize: "16px",
-                textDecorationLine: "underline",
-              }}
+         
             >
               <span>{getValue()}</span>
             </button>

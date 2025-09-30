@@ -2,7 +2,7 @@ import { AlertSvg } from "@/assets/icons/alert-svg";
 import Drawer from "@/components/ui/drawer/drawer";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import {
-  drawerFormsSelectOptions,
+  createUnplannedOutageSelectOptions,
   notificationForward,
 } from "@/helpers/data/notification";
 import { openDrawer } from "@/store/app/drawer-slice";
@@ -69,13 +69,13 @@ const ForwardNotification = ({
               placeholder="İl seçiniz."
               label="İl"
               setValue={() => {}}
-              options={drawerFormsSelectOptions[0]?.il ?? []}
+              options={createUnplannedOutageSelectOptions[0]?.il ?? []}
             />
             <SelectInput
               placeholder="İlçe seçiniz."
               label="İlçe"
               setValue={() => {}}
-              options={drawerFormsSelectOptions[0]?.ilce ?? []}
+              options={createUnplannedOutageSelectOptions[0]?.ilce ?? []}
             />
           </div>
         </div>

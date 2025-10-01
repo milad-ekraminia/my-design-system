@@ -9,6 +9,7 @@ import Details from "@/components/pages/notification/table-header/operations/det
 import { ToastProvider } from "@/providers/toast-provider";
 import { DetailDrawerWrapper } from "@/components/pages/unplanned-outage/table-header/operations/details/details-drawer-wrapper";
 import { DetailDrawerWrapper as PlannedDetailDrawer } from "@/components/pages/planned-outage/table-header/operations/details/details-drawer-wrapper";
+import { getClassNames } from "@/helpers/get-class-names";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -40,7 +41,11 @@ const MainLayout = ({
     <ToastProvider>
       <div className="layout">
         {!fullscreen ? <Sidebar /> : null}
-        <div className="layout__content">
+        <div
+          className={getClassNames("layout__content", [
+            [fullscreen, "expanded"],
+          ])}
+        >
           <main className={`layout__main ${className}`}>
             {!fullscreen ? (
               <PagesHeader

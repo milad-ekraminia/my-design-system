@@ -8,7 +8,11 @@ const YasamDongusu = () => {
   const [outageNumber, setOutageNumber] = useState<number | null>(null);
 
   return (
-    <MainLayout title="Yaşam Döngüsü" hasNotification={false}>
+    <MainLayout
+      title="Yaşam Döngüsü"
+      hasNotification={false}
+      className="layout__page__life-cycle"
+    >
       <FilterBox
         outageNumber={outageNumber}
         setOutageNumber={setOutageNumber}

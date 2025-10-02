@@ -58,6 +58,7 @@
         gap: var(--spacing-3xl);
         .title {
           @include text-style(text-secondary-700, text-xl, 500, text-xl);
+          z-index: 1;
         }
         .actions {
           @include flex-center(flex-start, center);
@@ -71,10 +72,13 @@
         @include flex-center(center, flex-end);
         @include respond-to("xl") {
           right: calc(var(--spacing-xl) + 8px);
-
+          // bottom: -22px;
+          overflow: hidden;
+          padding: 16px 16px 0 16px;
+          z-index: 0;
           svg {
-            width: 60px;
-            height: 60px;
+            width: 96px;
+            height: 96px;
           }
         }
       }

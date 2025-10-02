@@ -13,6 +13,7 @@
     flex-direction: column;
     @include respond-to("2xl") {
       margin-left: 80px;
+      overflow-x: hidden;
     }
     &-expanded {
       @include respond-to("xl") {
@@ -56,6 +57,14 @@
       @include respond-to("xl") {
         overflow: hidden;
         overflow-x: overlay;
+      }
+    }
+    &__life-cycle {
+      grid-template-rows: 44px auto;
+      @include respond-to("xl") {
+        overflow: hidden;
+        overflow-x: overlay;
+        width: 100%;
       }
     }
   }

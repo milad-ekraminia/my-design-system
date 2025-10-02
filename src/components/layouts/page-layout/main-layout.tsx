@@ -7,8 +7,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { closeDrawer } from "@/store/app/drawer-slice";
 import Details from "@/components/pages/notification/table-header/operations/details/details";
 import { ToastProvider } from "@/providers/toast-provider";
-import { DetailDrawerWrapper } from "@/components/pages/unplanned-outage/table-header/operations/details/details-drawer-wrapper";
-import { DetailDrawerWrapper as PlannedDetailDrawer } from "@/components/pages/planned-outage/table-header/operations/details/details-drawer-wrapper";
+import { DetailDrawerWrapper } from "@/components/pages/outages/unplanned/table-header/operations/details/details-drawer-wrapper";
+import { DetailDrawerWrapper as PlannedDetailDrawer } from "@/components/pages/outages/planned/shared/operations/details-drawer-wrapper";
 import { getClassNames } from "@/helpers/get-class-names";
 
 interface MainLayoutProps {

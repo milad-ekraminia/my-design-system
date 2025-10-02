@@ -19,7 +19,7 @@ const baseUrls: Record<BaseUrlKey, string> = {
 };
 
 export const axiosInstance = axios.create({
-  timeout: 15000,
+  timeout: 120000,
   headers: {
     "Content-Type": "application/json",
   },

@@ -3,7 +3,7 @@ import {
   fetchActiveUnplannedOutage,
   fetchArchiveOutageCount,
   fetchEnergizedOutage,
-} from "@/services/unplanned-outage/cards";
+} from "@/services/outages/unplanned-outage/cards";
 import { CardParams } from "@/types/services/cards";
 import { useQuery } from "@tanstack/react-query";
 import { useSelector } from "react-redux";

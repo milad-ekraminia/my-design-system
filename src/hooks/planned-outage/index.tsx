@@ -1,7 +1,7 @@
 import { STALE_TIMES } from "@/helpers/data/query";
-import { fetchPlannedStatusCount } from "@/services/planned-outage/cards";
-import { fetchOutageApprovedGrid } from "@/services/planned-outage/planned-approved-grid";
-import { fetchOutageAwaitingGrid } from "@/services/planned-outage/planned-awaiting-grid";
+import { fetchPlannedStatusCount } from "@/services/outages/planned-outage/cards";
+import { fetchOutageApprovedGrid } from "@/services/outages/planned-outage/planned-approved-grid";
+import { fetchOutageAwaitingGrid } from "@/services/outages/planned-outage/planned-awaiting-grid";
 import { TableFilter } from "@/types/table-filter";
 import { useQuery } from "@tanstack/react-query";
 import { useSelector } from "react-redux";

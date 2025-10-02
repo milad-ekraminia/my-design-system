@@ -1,6 +1,6 @@
 import { STALE_TIMES } from "@/helpers/data/query";
 
-import { fetchPlannedOutageDetailWithOutage } from "@/services/planned-outage/planned-outage-details";
+import { fetchPlannedOutageDetailWithOutage } from "@/services/outages/planned-outage/planned-outage-details";
 import { useQuery } from "@tanstack/react-query";
 
 export const usePlannedOutageDetail = ({

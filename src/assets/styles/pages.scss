@@ -8,10 +8,10 @@
 @use "../../components/pages/ogss/historical-network/historical-network.scss";
 @use "../../components/pages/ogss/outages/ogss-outages.scss";
 @use "../../components/pages/ogss/simulation/simulation.scss";
-@use "../../components/pages/planned-outage/planned-outage.scss";
 @use "../../components/pages/reports/reports.scss";
 @use "../../components/pages/settings/settings.scss";
-@use "../../components/pages/unplanned-outage/unplanned-outage.scss";
+@use "../../components/pages/outages/planned/planned-outage.scss";
+@use "../../components/pages/outages/unplanned/unplanned-outage.scss";
 // components
 @use "../../components/ui/accordion/accordion.scss";
 @use "../../components/ui/button/button.scss";

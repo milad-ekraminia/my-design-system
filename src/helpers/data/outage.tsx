@@ -15,83 +15,8 @@ import { JpegFileSvg } from "@/assets/icons/jpeg-file-svg";
 import { DocxFileSvg } from "@/assets/icons/docx-file-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
 
-export const outageOperationColumns = [
-  {
-    header: "Kesinti Numarası",
-    accessorKey: "outageNumber",
-    flex: "unset",
-    size: 150,
-  },
-  { header: "İl", accessorKey: "province", flex: "unset" },
-  { header: "İlçe", accessorKey: "district", flex: "unset" },
-  { header: "Mahalle", accessorKey: "neighbourhood", flex: "unset" },
-];
-export const outageOperationData = [
-  {
-    id: 1,
-    outageNumber: "56525583",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-  },
-  {
-    id: 2,
-    outageNumber: "56525583",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-  },
-  {
-    id: 3,
-    outageNumber: "56525583",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-  },
-  {
-    id: 4,
-    outageNumber: "56525583",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-  },
-  {
-    id: 5,
-    outageNumber: "56525583",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-  },
-  {
-    id: 6,
-    outageNumber: "56525583",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-  },
-  {
-    id: 7,
-    outageNumber: "56525583",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-  },
-  {
-    id: 8,
-    outageNumber: "56525583",
-    province: "Şırnak",
-    district: "Uludere",
-    neighbourhood: "Aktepe",
-    street: "Sumbül Sk",
-  },
-];
+
+
 export const drawerFormsSelectOptions = [
   {
     il: [

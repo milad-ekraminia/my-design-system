@@ -15,8 +15,6 @@ import { JpegFileSvg } from "@/assets/icons/jpeg-file-svg";
 import { DocxFileSvg } from "@/assets/icons/docx-file-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
 
-
-
 export const drawerFormsSelectOptions = [
   {
     il: [
@@ -462,6 +460,24 @@ export const notificationTabColumn = (
     accessorKey: "cbsId",
     flex: "unset",
     size: 250,
+  },
+  {
+    header: "İl",
+    accessorKey: "city",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "İlçe",
+    accessorKey: "district",
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Mahalle",
+    accessorKey: "neighbourhood",
+    flex: "unset",
+    size: 150,
   },
 ];
 

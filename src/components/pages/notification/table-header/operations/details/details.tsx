@@ -8,12 +8,15 @@ import {
   notificationDetailsTableData,
 } from "@/helpers/data/notification";
 import { useTableColumns } from "@/hooks/use-table-columns";
+import { useSelector } from "react-redux";
 
 const Details = () => {
-   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
-     tableName: "notificationDetailsTable",
-     allColumns: notificationDetailsTableColumn,
-   });
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "notificationDetailsTable",
+    allColumns: notificationDetailsTableColumn,
+  });
+  const { rowData } = useSelector((state: any) => state.drawer);
+  console.log("🚀 ~ Details ~ data:", rowData);
   return (
     <div className="data-details">
       <div className="data-details__item">
@@ -27,7 +30,7 @@ const Details = () => {
           {notificationDetailsData?.map((item) => (
             <div className="item" key={item?.id}>
               <span className="title">{item?.title}</span>
-              <span className="value">{item?.value}</span>
+              <span className="value">{rowData?.[item?.value] ?? "-"}</span>
             </div>
           ))}
         </div>
@@ -43,7 +46,7 @@ const Details = () => {
           {notificationDetailsLocationData?.map((item) => (
             <div className="item" key={item?.id}>
               <span className="title">{item?.title}</span>
-              <span className="value">{item?.value}</span>
+              <span className="value">{rowData?.[item?.value] ?? "-"}</span>
             </div>
           ))}
         </div>

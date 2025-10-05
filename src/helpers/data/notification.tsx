@@ -535,75 +535,52 @@ export const notificationDetailsData = [
   {
     id: 1,
     title: "Bildirim Numarası",
-    value: "24215852",
+    value: "notificationId",
   },
   {
     id: 2,
     title: "İstasyon ID",
-    value: "TCA423",
+    value: "istasyonId",
   },
   {
     id: 3,
     title: "Hücre ID",
-    value: "H3",
+    value: "hucreId",
   },
   {
     id: 4,
     title: "Seviye",
-    value: "57",
+    value: "treeLevel",
   },
+
   {
     id: 5,
     title: "Birleştiği Kesinti Numarası",
-    value: "112345",
-  },
-  {
-    id: 6,
-    title: "Kesintinin Kaynağı",
-    value: "Dağıtım",
+    value: "treeLevel",
   },
   {
     id: 7,
     title: "Bildirimin Kaynağı",
-    value: "SCADA",
+    value: "sourceName",
   },
 ];
 export const notificationDetailsLocationData = [
   {
     id: 1,
     title: "İl",
-    value: "Diyarbakır",
+    value: "city",
   },
   {
     id: 2,
     title: "İlçe",
-    value: "Kayapınar",
+    value: "district",
   },
   {
     id: 3,
     title: "Mahalle",
-    value: "Peyas",
+    value: "neighborhood",
   },
-  {
-    id: 4,
-    title: "Cadde",
-    value: "Kayapınar",
-  },
-  {
-    id: 5,
-    title: "Sokak",
-    value: "470",
-  },
-  {
-    id: 6,
-    title: "Bina No",
-    value: "10",
-  },
-  {
-    id: 7,
-    title: "Açık Adres",
-    value: "Peyas Mah. 470. Sk. XX Market yanı Kayapınar/Diyarbakır",
-  },
+
 ];
 export const notificationDetailsTableColumn = [
   {

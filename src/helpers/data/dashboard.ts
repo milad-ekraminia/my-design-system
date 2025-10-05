@@ -93,20 +93,28 @@ export const dashboardCards: MockCardProps[] = [
   },
 ];
 
-export const outagesCountColumns = ({ isDistrict }: { isDistrict?: boolean }) => [
-  { header: `${isDistrict ? "İlçe" : "İl"}`, accessorKey: "name", size: 190 },
-  { header: "0-1 saat", accessorKey: "period0", size: 190 },
-  { header: "1-2 saat", accessorKey: "period1", size: 190 },
-  { header: "2-5 saat", accessorKey: "period2", size: 190 },
-  { header: "5-10 saat", accessorKey: "period5", size: 190 },
-  { header: "10+ saat", accessorKey: "period10", size: 190 },
+export const outagesCountColumns = ({
+  isDistrict,
+}: {
+  isDistrict?: boolean;
+}) => [
+  { header: `${isDistrict ? "İlçe" : "İl"}`, accessorKey: "name" },
+  { header: "0-1 saat", accessorKey: "period0" },
+  { header: "1-2 saat", accessorKey: "period1" },
+  { header: "2-5 saat", accessorKey: "period2" },
+  { header: "5-10 saat", accessorKey: "period5" },
+  { header: "10+ saat", accessorKey: "period10" },
 ];
 
-export const notificationCountColumns = ({ isDistrict }: { isDistrict?: boolean }) => [
-  { header: `${isDistrict ? "İlçe" : "İl"}`, accessorKey: "name", size: 300 },
-  { header: "CRM", accessorKey: "crmNotifications", size: 300 },
-  { header: "OSOS", accessorKey: "ososNotifications", size: 300 },
-  { header: "SCADA", accessorKey: "scadaNotifications", size: 300 },
+export const notificationCountColumns = ({
+  isDistrict,
+}: {
+  isDistrict?: boolean;
+}) => [
+  { header: `${isDistrict ? "İlçe" : "İl"}`, accessorKey: "name" },
+  { header: "CRM", accessorKey: "crmNotifications" },
+  { header: "OSOS", accessorKey: "ososNotifications" },
+  { header: "SCADA", accessorKey: "scadaNotifications" },
 ];
 
 export const sanliurfaOutageMapMockData = {

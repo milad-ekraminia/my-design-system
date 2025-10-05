@@ -45,7 +45,12 @@ const SelectInput = ({
   useEffect(() => {
     setSelectedOption(selected);
   }, [selected]);
-
+  useEffect(() => {
+    if (!selected) {
+      setSelectedOption(undefined);
+      setIsOpen(false);
+    }
+  }, [selected]);
   const handleOpenDropdown = () => {
     if (!disabled) setIsOpen(!isOpen);
   };
@@ -71,6 +76,8 @@ const SelectInput = ({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+  const value = options?.find((option) => option.value === selectedOption);
+
   return (
     <div
       className={getClassNames("select-input", [[!!isLoading, "loading"]])}
@@ -94,10 +101,8 @@ const SelectInput = ({
           onClick={handleOpenDropdown}
           type="button"
         >
-          {selectedOption
-            ? options?.find((option) => option.value === selectedOption)
-                ?.displayName ||
-              options?.find((option) => option?.id === selectedOption)?.label
+          {selectedOption && value
+            ? value?.displayName || value?.label
             : placeholder}
           {isOpen ? <ChevronUpSvg /> : <ChevronDownSvg />}
         </button>

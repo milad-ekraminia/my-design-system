@@ -39,7 +39,7 @@ const DashboardTableHeader = ({
           onClick={onFilterClear}
           leftIcon={<ClearSvg stroke={isDIsabled ? "#98A2B3" : undefined} />}
           disabled={isDIsabled}
-        ></Button>
+        />
         <SelectInput
           options={districts}
           selected={provinceValue > 0 ? provinceValue : undefined}

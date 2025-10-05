@@ -2,10 +2,10 @@ import { NotificationModal } from "@/components/ui/notification/notification-mod
 import { useState } from "react";
 import DetailsDrawer from "./details-drawer";
 import { CreateUnplannedOutage } from "./craete-unplanned-outage";
-import { DrawerTable } from "./drawer-table";
 import ForwardNotification from "./forward-notification-drawer";
 import NotificationCancelation from "./notification-cancelation";
 import { SeperateInterruption } from "./seperate-interruption";
+import { AssignToInterruption } from "./assign-to-interruptions";
 
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -105,7 +105,7 @@ const NotificationOperationsSections = ({
         />
       ) : null}
       {tableDrawer ? (
-        <DrawerTable
+        <AssignToInterruption
           onClose={() => {
             setTableDrawer(false);
           }}

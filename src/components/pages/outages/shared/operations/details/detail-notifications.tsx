@@ -26,7 +26,7 @@ export const DetailNotifications = ({
     setPage(newPage);
   };
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
-    tableName: "unPlannedOutageDetailNotificationCOlumns",
+    tableName: "unPlannedOutageDetailNotificationCOlumnss",
     allColumns: notificationTabColumn,
   });
   return (

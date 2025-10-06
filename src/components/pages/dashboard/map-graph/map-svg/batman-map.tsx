@@ -4,6 +4,7 @@ import {
   DataProps,
   CityOutage,
   DistrictOutage,
+  DistrictsProps,
 } from "@/types/components/pages/dashboard";
 import { useMemo, useState } from "react";
 import GeneralMapTooltip from "../tooltip/general-map-tooltip";
@@ -51,10 +52,9 @@ export const BatmanSvg = ({ data }: { data?: DataProps | CityOutage }) => {
         : maxOutage?.totalOutages ?? 0;
     } else {
       const safeGaurdData = mapData as DataProps;
+      const district: DistrictsProps | undefined =
+        safeGaurdData?.districts?.find((d: any) => d.district === cityName);
 
-      const district = safeGaurdData?.districts?.find(
-        (d) => "totalNotifications" in d
-      );
       return district?.totalNotifications ?? 0;
     }
   };

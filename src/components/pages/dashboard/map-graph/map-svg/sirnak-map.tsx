@@ -4,6 +4,7 @@ import {
   DistrictOutage,
   CityOutage,
   DataProps,
+  DistrictsProps,
 } from "@/types/components/pages/dashboard";
 import { useMemo, useState } from "react";
 import GeneralMapTooltip from "../tooltip/general-map-tooltip";
@@ -49,13 +50,12 @@ export const SirnakSvg = ({ data }: { data?: DataProps | CityOutage }) => {
         ? maxOutage?.durationGroup ?? "0"
         : maxOutage?.totalOutages ?? 0;
     } else {
-      const safeGaurdData = mapData as DataProps;
-
-      const district = safeGaurdData?.districts?.find(
-        (d) => "totalNotifications" in d
-      );
-      return district?.totalNotifications ?? 0;
-    }
+          const safeGaurdData = mapData as DataProps;
+          const district: DistrictsProps | undefined =
+            safeGaurdData?.districts?.find((d: any) => d.district === cityName);
+    
+          return district?.totalNotifications ?? 0;
+        }
   };
 
   return (

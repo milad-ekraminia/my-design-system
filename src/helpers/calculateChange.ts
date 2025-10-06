@@ -10,7 +10,7 @@ export function calculateChange(
   if (previous == 0 && current == 0) {
     return {
       percentageChange: 0,
-      isIncrease: 0,
+      isIncrease: false,
     };
   }
   if (previous === 0) {

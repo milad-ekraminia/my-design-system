@@ -159,7 +159,13 @@ export const EnergizeDrawer = ({
           <Controller
             key={name}
             control={control}
-            name={name}
+            name={
+              name as
+                | "outageReason"
+                | "outageCause"
+                | "outageSource"
+                | "energizeTime"
+            }
             render={({ field }) => (
               <SelectInput
                 placeholder={`${label} seçiniz`}
@@ -170,7 +176,15 @@ export const EnergizeDrawer = ({
                 }))}
                 setValue={field.onChange}
                 selected={field.value}
-                error={errors[name]?.message}
+                error={
+                  errors[
+                    name as
+                      | "outageReason"
+                      | "outageCause"
+                      | "outageSource"
+                      | "energizeTime"
+                  ]?.message
+                }
               />
             )}
           />

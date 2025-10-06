@@ -14,11 +14,11 @@ export const useAddressData = ({
   stationId,
   selectedRows,
 }: {
-  city: string;
-  district: string;
-  neighborhood: string;
-  stationId: string | number;
-  selectedRows: number[];
+  city?: string;
+  district?: string;
+  neighborhood?: string;
+  stationId?: string | number;
+  selectedRows?: number[];
 }) => {
   const { data: cities, isLoading: isCitiesLoading } = useCityAddressData();
   const { data: districts, isLoading: isDistrictsLoading } =

@@ -6,7 +6,8 @@ import "./select-input.scss";
 import SkeletonLoader from "../../skeleton/skeleton-loader";
 import { ChevronUpSvg } from "@/assets/icons/chevron-up-svg";
 interface DropDownOptionsType {
-  displayName: string;
+  displayName?: string;
+  label?: string;
   value: number | string;
   id: string | number;
 }

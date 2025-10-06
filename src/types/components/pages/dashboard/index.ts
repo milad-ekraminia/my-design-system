@@ -106,6 +106,7 @@ export type OutageSummarySubCard = {
   previousTotalOutage: number;
   previousPlannedOutageCount: number;
   previousUnplannedOutageCount: number;
+  [key: string]: number | undefined;
 };
 export type NotificationSourseRate = {
   scadaOutageCount: number;

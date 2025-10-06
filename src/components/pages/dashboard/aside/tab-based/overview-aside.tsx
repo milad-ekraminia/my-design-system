@@ -96,7 +96,6 @@ const OverviewAside = () => {
         ) : (
           <DonutChart
             series={donutChartSeries}
-            stats={donutChartSeries}
             title={legendTitle}
           />
         )}

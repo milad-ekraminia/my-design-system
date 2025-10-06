@@ -296,6 +296,11 @@ export const CreatePlannedOutageForm = ({
                               onClick={() => {
                                 handleRemoveStage(index);
                               }}
+                              style={{
+                                display: "flex",
+                                justifyContent: "center",
+                                alignItems: "center",
+                              }}
                             >
                               <CloseSvg
                                 width="16"

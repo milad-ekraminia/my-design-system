@@ -109,7 +109,7 @@ const TableRowMemo = <T,>({
                   className="expand-icon"
                   onClick={(e) => {
                     e.stopPropagation();
-                    row.getToggleExpandedHandler()?.(e);
+                    row.getToggleExpandedHandler()?.();
                   }}
                 >
                   {isExpanded ? <ChevronDownSvg /> : <ChevronRightSvg />}

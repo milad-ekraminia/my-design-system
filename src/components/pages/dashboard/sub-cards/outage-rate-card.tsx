@@ -19,7 +19,6 @@ const OutageRateCard = () => {
     referenceDate: context?.activeDate,
     dateType: context?.activePeriod ?? 1,
   });
-  console.log("🚀 ~ OutageRateCard ~ outageData:", outageData);
 
   if (isLoading) {
     return <Loader />;

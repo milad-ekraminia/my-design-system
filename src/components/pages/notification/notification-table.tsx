@@ -80,7 +80,6 @@ const NotificationTable = () => {
   } = useNotificationOperations();
 
   const handleRowClick = (rowData: any) => {
-    console.log("🚀 ~ handleRowClick ~ handleRowClick.rowData:", rowData)
     dispatch(
       openDrawer({
         title: "TBC524",

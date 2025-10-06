@@ -16,7 +16,6 @@ const Details = () => {
     allColumns: notificationDetailsTableColumn,
   });
   const { rowData } = useSelector((state: any) => state.drawer);
-  console.log("🚀 ~ Details ~ data:", rowData);
   return (
     <div className="data-details">
       <div className="data-details__item">

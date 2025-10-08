@@ -1,4 +1,12 @@
 @use "/src/assets/styles/mixins" as *;
+.awaiting-table {
+  max-height: 400px;
+  min-height: unset !important;
+}
+.approved-table {
+  max-height: 800px;
+  min-height: unset !important;
+}
 .outage-drawer-forms-cotainer {
   height: 100%;
   display: flex;

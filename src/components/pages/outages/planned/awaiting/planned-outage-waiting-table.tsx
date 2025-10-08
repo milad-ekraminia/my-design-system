@@ -137,7 +137,7 @@ const PlannedOutageWaitingTable = () => {
     <>
       <div
         style={{ gridColumn: "span 12" }}
-        className="outage-main-table"
+        className="outage-main-table awaiting-table"
         onContextMenu={openContextMenu}
         onClick={closeContextMenu}
         onKeyDown={(event) => {

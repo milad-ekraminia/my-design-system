@@ -1,5 +1,5 @@
 import { getData } from "@/lib/api-method/api-method-functions";
-import { PlannedOutageCardResponse } from "@/types/components/pages/planned-outage";
+import { PlannedOutageCardResponse } from "@/types/components/pages/outage/planned-outage";
 
 export async function fetchPlannedStatusCount({
   status,

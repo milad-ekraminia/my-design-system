@@ -1,5 +1,5 @@
 import { getFormDataPost } from "@/lib/api-method/api-method-functions";
-import { PlannedOutageApiResponse } from "@/types/components/pages/planned-outage";
+import { PlannedOutageApiResponse } from "@/types/components/pages/outage/planned-outage";
 import { TableFilter } from "@/types/table-filter";
 
 export async function fetchOutageAwaitingGrid({

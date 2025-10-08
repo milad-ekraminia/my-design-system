@@ -1,5 +1,5 @@
 import Drawer from "@/components/ui/drawer/drawer";
-import { usePlannedOutageDetail } from "@/hooks/planned-outage/use-get-detail-drawer";
+import { usePlannedOutageDetail } from "@/hooks/outage/planned-outage/use-get-detail-drawer";
 import SharedDetailsDrawer from "@/components/pages/outages/shared/operations/shared-detail-drawer";
 import { outageDetailsTabs } from "@/helpers/data/outage";
 interface OperationsSectionProps {

@@ -1,5 +1,5 @@
 import { getFormDataPost } from "@/lib/api-method/api-method-functions";
-import { PlannedOutageApiResponse } from "@/types/components/pages/planned-outage";
+import { PlannedOutageApiResponse } from "@/types/components/pages/outage/planned-outage";
 import { TableFilter } from "@/types/table-filter";
 
 export async function fetchOutageApprovedGrid({
@@ -13,7 +13,6 @@ export async function fetchOutageApprovedGrid({
   appliedFilters: TableFilter[];
   sorting?: { field: string; direction: "Asc" | "Desc" } | null;
 }): Promise<PlannedOutageApiResponse> {
-  
   const normalizedFilters = appliedFilters.map((filter) => {
     let normalizedValue = filter.value;
 

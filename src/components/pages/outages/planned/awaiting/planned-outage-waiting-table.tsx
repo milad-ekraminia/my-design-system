@@ -9,7 +9,7 @@ import "../planned-outage.scss";
 import { useTranslation } from "react-i18next";
 import { useTableFilters } from "@/hooks/use-table-filters";
 import { setTableFilters } from "@/store/app/filter-slice";
-import { usePlannedAwaitingOutages } from "@/hooks/planned-outage";
+import { usePlannedAwaitingOutages } from "@/hooks/outage/planned-outage";
 import { plannedOutageAwaitingColumns } from "@/helpers/data/outage-awating-planned-outage-column";
 import { setOrder, setSelected } from "@/store/app/columns-slice";
 import { useTableLogic } from "@/hooks/use-table-logic";

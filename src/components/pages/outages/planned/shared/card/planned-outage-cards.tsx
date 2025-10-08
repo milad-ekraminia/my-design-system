@@ -1,6 +1,6 @@
 import CardWithLoader from "@/components/ui/cards/card-with-loader";
 import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
-import { usePlannedOutageCards } from "@/hooks/planned-outage";
+import { usePlannedOutageCards } from "@/hooks/outage/planned-outage";
 import { PlannedOutageCardSvg } from "@/assets/icons/planned-outage-card-svg";
 import { Card } from "@/components/ui/cards/card";
 import { CheckedPlannedOutageCardSvg } from "@/assets/icons/checked-planned-outage-card-svg";

@@ -8,7 +8,7 @@ import { DetailDrawerWrapper } from "./details-drawer-wrapper";
 import { CreateUnplannedOutage as NotificationCreateUnplannedOutageForm } from "@/components/pages/notification/table-header/operations/craete-unplanned-outage";
 import ArchiveOutage from "../../../shared/operations/archive-outage";
 import CancelNotification from "../../../shared/operations/cancel-notification";
-import { usePlannedEnergizeInterruption } from "@/hooks/planned-outage/use-planned-energize-interruption";
+import { usePlannedEnergizeInterruption } from "@/hooks/outage/planned-outage/use-planned-energize-interruption";
 import { EnergizeDrawer } from "../../../shared/operations/energize-drawer";
 
 interface OperationsSectionProps {

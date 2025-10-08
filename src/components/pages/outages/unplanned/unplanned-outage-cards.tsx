@@ -6,7 +6,7 @@ import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
 import { Card } from "@/components/ui/cards/card";
 import { calculateChange } from "@/helpers/calculateChange";
 import { getTodayDate } from "@/helpers/get-today-date";
-import { useUnplannedOutageCards } from "@/hooks/unPlanned-outage";
+import { useUnplannedOutageCards } from "@/hooks/outage/unPlanned-outage";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 
 const UnplannedOutageCards = () => {

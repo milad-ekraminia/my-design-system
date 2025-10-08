@@ -120,6 +120,7 @@ const SharedDetailsDrawer = ({
       )}
       {activeTab === "logs" && <DetailLogs chosenRows={chosenRows[0]} />}
       {activeTab === "levels" && (
+        <div className="detail-levels">
         <Table
           data={tabContent[activeTab]?.data ?? []}
           columns={effectiveColumns}
@@ -131,6 +132,7 @@ const SharedDetailsDrawer = ({
           columnOrder={columnOrder}
           setColumnOrder={setColumnOrder}
         />
+        </div>
       )}
     </div>
   );

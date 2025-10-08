@@ -85,6 +85,7 @@ export const DetailListDocuments = ({
   });
   return (
     <>
+      <div className="detail-list-documents">
       <Table
         data={data?.responseList?.[0]?.data?.items ?? []}
         columns={effectiveColumns}
@@ -96,6 +97,7 @@ export const DetailListDocuments = ({
         columnOrder={columnOrder}
         setColumnOrder={setColumnOrder}
       />
+      </div>
       <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} modalSize="sm">
         <DownloadModal outageId={chosenRows} onClose={() => setIsOpen(false)} />
       </Modal>

@@ -71,7 +71,7 @@ const AreaChart = ({
   );
 
   return (
-    <div className="fill-map-wrapper ">
+    <div className="fill-map-wrapper">
       <Suspense fallback={<Loader />}>
         <Chart options={options} series={series} type="area" height="100%" />
       </Suspense>

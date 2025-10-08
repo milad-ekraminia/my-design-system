@@ -15,7 +15,7 @@ export const DetailNotifications = ({
 }) => {
   const [page, setPage] = useState<number>(0);
   const { t } = useTranslation();
-  const pageSize = 10;
+  const [pageSize, setPageSize] = useState<number>(10);
   const notificationTabColumn = notificationTabColumnConfig(handleRowClick, t);
   const { data, isLoading, isPending } = useOutageDetailNotifications({
     page,
@@ -25,24 +25,31 @@ export const DetailNotifications = ({
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };
+  const handlePerPageChange = (newSize: any) => {
+    setPageSize(newSize);
+  };
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName: "unPlannedOutageDetailNotificationCOlumnss",
     allColumns: notificationTabColumn,
   });
   return (
-    <Table
-      data={data?.data?.items ?? []}
-      columns={effectiveColumns}
-      isLoading={isLoading || isPending}
-      renderLoading={() => <Loader />}
-      maxHeight="400px"
-      totalPagesProp={data?.totalPages}
-      setCurrentPage={setPage}
-      currentPage={page}
-      pageChangeHanlder={handlePageChange}
-      columnOrder={columnOrder}
-      setColumnOrder={setColumnOrder}
-      totalCount={data?.data?.totalCount ?? 0}
-    />
+    <div className="detail-notifications">
+      <Table
+        data={data?.data?.items ?? []}
+        columns={effectiveColumns}
+        isLoading={isLoading || isPending}
+        renderLoading={() => <Loader />}
+        maxHeight="400px"
+        totalPagesProp={data?.totalPages}
+        setCurrentPage={setPage}
+        currentPage={page}
+        pageChangeHanlder={handlePageChange}
+        columnOrder={columnOrder}
+        setColumnOrder={setColumnOrder}
+        totalCount={data?.data?.totalCount ?? 0}
+        setPageSize={handlePerPageChange}
+        pageSize={pageSize}
+      />
+    </div>
   );
 };

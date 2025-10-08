@@ -42,6 +42,8 @@ const OutageDetails = () => {
           <DetailsCardWrapper data={outageDetailsCardData.data.location} />
         </div>
       ) : (
+              <div className="stepper-data__body-table-parent">
+
         <Table
           data={data.data?.[0] ?? []}
           columns={effectiveColumns ?? []}
@@ -52,6 +54,7 @@ const OutageDetails = () => {
           columnOrder={columnOrder}
           setColumnOrder={setColumnOrder}
         />
+        </div>
       )}
     </StepperDataWrapper>
   );

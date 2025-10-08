@@ -50,17 +50,19 @@ const Details = () => {
           ))}
         </div>
       </div>
-      <Table
-        data={notificationDetailsTableData}
-        columns={effectiveColumns}
-        headerChildren={
-          <div className="data-details__table-header">
-            <h2 className="title">Log</h2>
-          </div>
-        }
-        columnOrder={columnOrder}
-        setColumnOrder={setColumnOrder}
-      />
+      <div className="notification-detail-table">
+        <Table
+          data={notificationDetailsTableData}
+          columns={effectiveColumns}
+          headerChildren={
+            <div className="data-details__table-header">
+              <h2 className="title">Log</h2>
+            </div>
+          }
+          columnOrder={columnOrder}
+          setColumnOrder={setColumnOrder}
+        />
+      </div>
     </div>
   );
 };

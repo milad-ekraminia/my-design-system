@@ -44,6 +44,8 @@ export const DetailTreeNotifications = ({
     allColumns: notificationTabColumn,
   });
   return (
+        <div className="ogss-detail-tables">
+
     <Table
       data={data?.data?.items ?? []}
       columns={effectiveColumns}
@@ -58,5 +60,6 @@ export const DetailTreeNotifications = ({
       setColumnOrder={setColumnOrder}
       totalCount={data?.data?.totalCount ?? 0}
     />
+    </div>
   );
 };

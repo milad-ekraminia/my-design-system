@@ -112,6 +112,7 @@
   @include flex-center(center, center);
   flex-direction: column;
   gap: var(--spacing-2xl);
+  max-height: 100%;
   .tabs {
     width: 100%;
   }
@@ -258,6 +259,17 @@
         }
       }
     }
+  }
+  .detail-notifications,
+  .detail-logs,
+  .detail-interruptions,
+  .detail-devices,
+  .detail-list-documents,
+  .detail-levels {
+    width: 100%;
+    min-height: 0;
+    height: 100%;
+    display: flex;
   }
 }
 .outage-download-modal {
@@ -498,6 +510,11 @@
   }
 }
 .outage-main-table {
+  min-height: 0;
+  height: 100%;
+  display: flex;
+
+  grid-column: span 12;
   .operation-title {
     @include text-style(text-primary-900, text-lg, 600, text-lg);
     display: flex;

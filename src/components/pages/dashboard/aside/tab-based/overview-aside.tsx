@@ -78,6 +78,7 @@ const OverviewAside = () => {
     ? "Bildirim Kaynak Sistem Sayısı"
     : "Kesinti Kaynak Sistem Oranı";
   const legendTitle = isNotification ? "Bildirim Sayısı" : "Kesinti Sayısı";
+  console.log("🚀 ~ OverviewAside ~ outageByHour:", outageByHourCount);
 
   return (
     <>
@@ -122,6 +123,7 @@ const OverviewAside = () => {
             categories={outageByHour}
             curveType="smooth"
           />
+          
         )}
       </SideChartContainer>
     </>

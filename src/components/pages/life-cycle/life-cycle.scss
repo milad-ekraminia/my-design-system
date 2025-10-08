@@ -81,6 +81,12 @@
       padding: 0px var(--spacing-xl);
       width: 100%;
     }
+    &-table-parent {
+      width: 100%;
+      min-height: 0;
+      height: 100%;
+      display: flex;
+    }
   }
 }
 

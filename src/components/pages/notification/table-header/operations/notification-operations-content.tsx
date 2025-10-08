@@ -30,6 +30,10 @@ const NotificationOperationsContent = ({
   const singleNotificationItem = data?.find(
     (item: any) => item.notificationId === selectedRows[0]
   );
+  console.log(
+    "🚀 ~ NotificationOperationsContent ~ singleNotificationItem:",
+    singleNotificationItem
+  );
   const outageId = () => {
     let outageId = "";
     if (selectedRows.length == 1) {
@@ -118,16 +122,15 @@ const NotificationOperationsContent = ({
         className={getClassNames("menu-item", [
           [
             selectLength != 1 ||
-              !createDeduxtionStatus() ||
-              singleNotificationItem?.outageStatus != 'NotOutageRelated',
-
+              !!outageId() ||
+              singleNotificationItem?.statusCode != 1,
             "disabled",
           ],
         ])}
         disabled={
           selectLength != 1 ||
-          !createDeduxtionStatus() ||
-          singleNotificationItem?.outageStatus != 'NotOutageRelated'
+          !!outageId() ||
+          singleNotificationItem?.statusCode != 1
         }
         onClick={() => {
           optionsHandler("ata");
@@ -151,16 +154,14 @@ const NotificationOperationsContent = ({
           [
             selectLength != 1 ||
               !outageId() ||
-              singleNotificationItem?.outageStatus != "OutageRelated" ||
-              singleNotificationItem?.statusCode != 3,
+              singleNotificationItem?.outageStatus != "OutageRelated",
             "disabled",
           ],
         ])}
         disabled={
           selectLength != 1 ||
           !outageId() ||
-          singleNotificationItem?.outageStatus != "OutageRelated" ||
-          singleNotificationItem?.statusCode != 3
+          singleNotificationItem?.outageStatus != "OutageRelated"
         }
         onClick={() => {
           optionsHandler("ayir");

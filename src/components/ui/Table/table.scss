@@ -1,12 +1,16 @@
 @use "/src/assets/styles/mixins" as *;
 .table-wrapper {
-  @include flex-center(center, flex-start);
+  @include flex-center(flex-start, flex-start);
   flex-direction: column;
   max-width: 100%;
   width: 100%;
   @include border-style(var(--border-primary), var(--radius-xl));
   background: var(--bg-primary);
   box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: fit-content;
+  // height: 100%;
 
   &__header {
     width: 100%;
@@ -28,6 +32,8 @@
     overflow: auto !important;
     position: relative !important;
     border-radius: var(--radius-xl);
+    // flex: 1 1 0;
+    min-height: 0;
     &::-webkit-scrollbar-track {
       background-color: transparent !important;
     }
@@ -119,7 +125,7 @@
           &:nth-child(even) {
             background-color: var(--bg-primary);
           }
-       
+
           .table-row__container {
             height: 100%;
             display: table-cell;

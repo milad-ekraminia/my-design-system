@@ -134,7 +134,7 @@ const Table = <T,>({
   };
 
   const ROW_HEIGHT = 40;
-  const LOADING_ROWS = 8;
+  const LOADING_ROWS = 10;
   const memoizedColumns = useMemo(() => columns, [columns]);
 
   return (
@@ -148,7 +148,7 @@ const Table = <T,>({
         ref={tableContainerRef}
         className={`table-container`}
         style={{
-          maxHeight: maxHeight,
+          // maxHeight: maxHeight,
           // overflowY: "auto",
           // overflowX: isLoading ? "hidden" : "auto",
         }}

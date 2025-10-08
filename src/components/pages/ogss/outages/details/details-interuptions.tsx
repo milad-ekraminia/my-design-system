@@ -41,19 +41,21 @@ export const DetailInterruptions = ({
     allColumns: detailInteruptionColumn,
   });
   return (
-    <Table
-      data={data?.data?.items ?? []}
-      columns={effectiveColumns}
-      isLoading={isLoading || isPending}
-      renderLoading={() => <Loader />}
-      maxHeight="600px"
-      totalPagesProp={data?.totalPages}
-      setCurrentPage={setPage}
-      currentPage={page}
-      pageChangeHanlder={handlePageChange}
-      columnOrder={columnOrder}
-      setColumnOrder={setColumnOrder}
-      totalCount={data?.data?.totalCount ?? 0}
-    />
+    <div className="ogss-detail-tables">
+      <Table
+        data={data?.data?.items ?? []}
+        columns={effectiveColumns}
+        isLoading={isLoading || isPending}
+        renderLoading={() => <Loader />}
+        maxHeight="600px"
+        totalPagesProp={data?.totalPages}
+        setCurrentPage={setPage}
+        currentPage={page}
+        pageChangeHanlder={handlePageChange}
+        columnOrder={columnOrder}
+        setColumnOrder={setColumnOrder}
+        totalCount={data?.data?.totalCount ?? 0}
+      />
+    </div>
   );
 };

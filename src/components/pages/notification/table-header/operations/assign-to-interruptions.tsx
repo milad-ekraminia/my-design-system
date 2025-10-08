@@ -121,32 +121,34 @@ export const AssignToInterruption = ({
               {appliedFilters?.length ? "Tüm Filtreleri Temizle" : ""}
             </Button>
           </div>
-          <Table
-            {...table}
-            data={table.data?.items ?? []}
-            columns={effectiveColumns}
-            isLoading={table.isLoading}
-            renderLoading={() => <Loader />}
-            maxHeight="600px"
-            hasRadio
-            selectedItem={chosenValue}
-            setRadioSelect={setChosenValue}
-            idKey={drawerValues?.type == "ata" ? "outageId" : undefined}
-            columnOrder={columnOrder}
-            setColumnOrder={setColumnOrder}
-            onFilterSubmit={onFilterSubmit}
-            totalCount={table.data?.totalCount || 0}
-            appliedFilters={appliedFilters}
-            onFilterChange={table?.setFilter}
-            onFilterClear={table?.clearFilters}
-            removeFilterByKey={table?.removeTempFilterByKey}
-            onSortChange={handleSortChange}
-            currentSort={table?.sort}
-            pageSize={table?.pageSize}
-            setPageSize={handlePerPageChange}
-            pageChangeHanlder={handlePageChange}
-            totalPagesProp={table?.data?.totalPages}
-          />
+          <div className="notification-interuptions-drawer-table__body">
+            <Table
+              {...table}
+              data={table.data?.items ?? []}
+              columns={effectiveColumns}
+              isLoading={table.isLoading}
+              renderLoading={() => <Loader />}
+              maxHeight="600px"
+              hasRadio
+              selectedItem={chosenValue}
+              setRadioSelect={setChosenValue}
+              idKey={drawerValues?.type == "ata" ? "outageId" : undefined}
+              columnOrder={columnOrder}
+              setColumnOrder={setColumnOrder}
+              onFilterSubmit={onFilterSubmit}
+              totalCount={table.data?.totalCount || 0}
+              appliedFilters={appliedFilters}
+              onFilterChange={table?.setFilter}
+              onFilterClear={table?.clearFilters}
+              removeFilterByKey={table?.removeTempFilterByKey}
+              onSortChange={handleSortChange}
+              currentSort={table?.sort}
+              pageSize={table?.pageSize}
+              setPageSize={handlePerPageChange}
+              pageChangeHanlder={handlePageChange}
+              totalPagesProp={table?.data?.totalPages}
+            />
+          </div>
         </div>
       </Drawer>
 

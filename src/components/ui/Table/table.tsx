@@ -25,7 +25,7 @@ const Table = <T,>({
   data,
   columns,
   renderLoading,
-  maxHeight,
+  
   headerChildren,
   selectRowsHandler,
   hasRadio = false,

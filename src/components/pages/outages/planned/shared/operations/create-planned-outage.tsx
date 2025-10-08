@@ -241,8 +241,7 @@ export const CreatePlannedOutageForm = ({
     remove(index);
 
     setTimeout(() => {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      setActiveStageIndex((prev) => {
+      setActiveStageIndex(() => {
         const newLength = fields.length - 1; // because fields is not updated immediately
         if (newLength <= 0) return 0;
         if (index >= newLength) return newLength - 1; // if last removed, go to previous

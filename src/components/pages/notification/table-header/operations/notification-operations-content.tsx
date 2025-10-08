@@ -30,10 +30,7 @@ const NotificationOperationsContent = ({
   const singleNotificationItem = data?.find(
     (item: any) => item.notificationId === selectedRows[0]
   );
-  console.log(
-    "🚀 ~ NotificationOperationsContent ~ singleNotificationItem:",
-    singleNotificationItem
-  );
+
   const outageId = () => {
     let outageId = "";
     if (selectedRows.length == 1) {

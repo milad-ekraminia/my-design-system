@@ -49,13 +49,13 @@ export const DiyarbakirSvg = ({ data }: { data?: DataProps | CityOutage }) => {
       return type === "group"
         ? maxOutage?.durationGroup ?? "0"
         : maxOutage?.totalOutages ?? 0;
-    }else {
-          const safeGaurdData = mapData as DataProps;
-          const district: DistrictsProps | undefined =
-            safeGaurdData?.districts?.find((d: any) => d.district === cityName);
-    
-          return district?.totalNotifications ?? 0;
-        }
+    } else {
+      const safeGaurdData = mapData as DataProps;
+      const district: DistrictsProps | undefined =
+        safeGaurdData?.districts?.find((d: any) => d.district === cityName);
+
+      return district?.totalNotifications ?? 0;
+    }
   };
 
   return (

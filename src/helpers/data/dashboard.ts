@@ -23,6 +23,7 @@ export type District = {
 };
 
 export const districts: District[] = [
+  { displayName: "Tümü", value: 10, id: "Tümü" },
   { displayName: "ŞANLIURFA", value: 1, id: "ŞANLIURFA" },
   { displayName: "DİYARBAKIR", value: 2, id: "DİYARBAKIR" },
   { displayName: "MARDİN", value: 3, id: "MARDİN" },

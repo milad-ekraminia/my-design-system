@@ -50,7 +50,7 @@ const DashboardMap = ({
 
   const [selectedMap, setSelectedMap] = useState<MapKey>(10);
   const cityNames: Record<MapKey, string> = {
-    10: "Tümü",
+    10: "TÜMÜ",
     1: "ŞANLIURFA",
     2: "DİYARBAKIR",
     3: "MARDİN",

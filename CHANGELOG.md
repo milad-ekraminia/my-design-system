@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.32] - 2025-09-30
+
+- Planlı Kesinti - Onay Bekleyen Planlı Kesintiler - Planlanan Kesinti Durumu kaldırıldı.
+- Planlı Kesintiler - Planlı Kesintiler Listesi - Planlanan Kesinti Durumu'undan Onay Bekleniyor seçeneği kaldırıldı.
+- Planlı Kesintiler - Planlı Kesintiler Listesi - default statusCode filtresi 2 yerine 2,3,4,5 olarak güncellendi.
+- Dashboard - Kesintiler - Illere Gore Kesinti / Bildirim Kaynak Sistem Sayisi filtre temizleme eklendi. İl kolon isimlendirilmesindeki mantık hatası ilçe seviyesinde düzeltildi.
+- Listelenecek Sutunlar - Temizle butonunu kaldırıldı.
+- Planlı Kesinti Oluştur - CBS ID tabından ekleme yapılamaması sorunu düzeltildi.
+
 ## [1.0.23] - 2025-09-09
 
 - Operasyonlar disabled koşulları düzeltildi.

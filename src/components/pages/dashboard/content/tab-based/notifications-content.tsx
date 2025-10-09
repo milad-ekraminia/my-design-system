@@ -16,7 +16,7 @@ const outageLegendItems = [
 ];
 
 const NotificationsContent = () => {
-  const [provinceValue, setProvinceValue] = useState<number>(-1);
+  const [provinceValue, setProvinceValue] = useState<number>(10);
   const [cityValue, setCityValue] = useState<any>(-1);
 
   const { data, isLoading } = useNotificationSourceSystemCount();
@@ -24,7 +24,7 @@ const NotificationsContent = () => {
   const province = districts.find((elem) => elem.value === provinceValue);
   let filteredList: DataProps[] | DistrictsProps[] | undefined;
 
-  if (provinceValue > 0) {
+  if (provinceValue!=10 && provinceValue > 0) {
     const selectedCity = data?.find((elem) => elem.city === province?.id);
     filteredList = selectedCity?.districts; // DistrictsProps[]
   } else {
@@ -39,7 +39,7 @@ const NotificationsContent = () => {
       );
     }
   }
-  const isDistrictView = provinceValue > -1 || cityValue > -1;
+  const isDistrictView = provinceValue != 10 && provinceValue > 0;
 
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName: "dashboardNotificationTable",
@@ -55,7 +55,7 @@ const NotificationsContent = () => {
       />
       <Table
         data={
-          provinceValue === -1
+          provinceValue === 10
             ? filteredList?.map((elem: any, index: number) => ({
                 ...elem,
                 id: index + 1,

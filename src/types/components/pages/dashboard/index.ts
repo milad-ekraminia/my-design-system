@@ -98,6 +98,7 @@ export type NotificationCard = {
 export type EnergizedOutageCard = {
   energizedOutage: number;
   previousEnergizedOutage: number;
+  breakdown?: any;
 };
 export type SubscriberWithoutEnergyCountType = {
   affectedByTheOutageCount: number;

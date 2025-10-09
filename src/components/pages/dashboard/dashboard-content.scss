@@ -367,9 +367,11 @@
     width: 100%;
     display: flex;
     padding: var(--spacing-xl);
+    padding-bottom: var(--spacing-lg);
     align-items: center;
     justify-content: space-between;
     align-self: stretch;
+    border-bottom: solid 1px var(--border-primary);
     & > h3 {
       @include text-style(text-secondary-70, text-md, 600, text-md);
     }

@@ -8,6 +8,7 @@ import { calculateChange } from "@/helpers/calculateChange";
 import { getTodayDate } from "@/helpers/get-today-date";
 import { useUnplannedOutageCards } from "@/hooks/outage/unPlanned-outage";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
+import { CardsDetail } from "@/components/ui/cards/cards-detail";
 
 const UnplannedOutageCards = () => {
   const context = useTabContext();
@@ -25,6 +26,16 @@ const UnplannedOutageCards = () => {
       previous: response?.activeUnplannedOutage?.data?.previousUnplannedOutage,
       icon: <UnplannedCardSVG width="48" height="48" stroke="#F97066" />,
       theme: "redGreen",
+      hasInfo: true,
+
+      detailComponent: (
+        <CardsDetail
+          type="unplanned-outage"
+          data={{
+            ...response?.activeUnplannedOutage?.data?.breakdown,
+          }}
+        />
+      ),
     },
     {
       key: "energizedOutage",
@@ -34,6 +45,16 @@ const UnplannedOutageCards = () => {
       previous: response?.energizedOutage?.data?.previousEnergizedOutage,
       icon: <EnergizedCardOutageSvg width="48" height="48" stroke="#FDB022" />,
       theme: "yellowwithred",
+      hasInfo: true,
+
+      detailComponent: (
+        <CardsDetail
+          type="unplanned-outage"
+          data={{
+            ...response?.energizedOutage?.data?.breakdown,
+          }}
+        />
+      ),
     },
     {
       key: "archiveOutageCount",
@@ -49,7 +70,17 @@ const UnplannedOutageCards = () => {
   return (
     <CardsWrapper variant="notification-outage">
       {cardConfigs.map(
-        ({ key, title, current, previous, loader, icon, theme }) => {
+        ({
+          key,
+          title,
+          current,
+          previous,
+          loader,
+          icon,
+          theme,
+          detailComponent,
+          hasInfo
+        }) => {
           if (loader) return <CardWithLoader key={key} />;
 
           const { percentageChange, isIncrease } = calculateChange(
@@ -67,6 +98,8 @@ const UnplannedOutageCards = () => {
               chartStatus={isIncrease}
               svgIcon={icon}
               theme={theme}
+              detailComponent={detailComponent}
+              hasInfo={hasInfo}
             />
           );
         }

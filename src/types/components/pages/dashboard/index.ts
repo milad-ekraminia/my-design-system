@@ -32,6 +32,7 @@ export interface TooltipInfoType {
   unplannedOutageCount?: number;
   activeOutageCount?: number;
   totalNotifications?: number;
+  breakdown?: any;
 }
 
 export interface OverviewTooltipDataType {
@@ -82,14 +83,17 @@ export interface DashboardMapProps {
 export type unPlannedOutageCard = {
   unplannedOutage: number;
   previousUnplannedOutage: number;
+  breakdown?: any;
 };
 export type PlannedOutageCard = {
   plannedOutage: number;
   previousPlannedOutage: number;
+  breakdown?: any;
 };
 export type NotificationCard = {
   activeNotificationCount: number;
   previousNotificationCount: number;
+  breakdown?: any;
 };
 export type EnergizedOutageCard = {
   energizedOutage: number;

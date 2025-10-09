@@ -120,14 +120,14 @@ const NotificationOperationsContent = ({
           [
             selectLength != 1 ||
               !!outageId() ||
-              singleNotificationItem?.statusCode != 1,
+              singleNotificationItem?.outageStatus != "NotOutageRelated",
             "disabled",
           ],
         ])}
         disabled={
           selectLength != 1 ||
           !!outageId() ||
-          singleNotificationItem?.statusCode != 1
+          singleNotificationItem?.outageStatus != "NotOutageRelated"
         }
         onClick={() => {
           optionsHandler("ata");

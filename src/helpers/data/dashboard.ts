@@ -106,15 +106,12 @@ export const outagesCountColumns = ({
   { header: "10+ saat", accessorKey: "period10" },
 ];
 
-export const notificationCountColumns = ({
-  isDistrict,
-}: {
-  isDistrict?: boolean;
-}) => [
+export const notificationCountColumns = ({ isDistrict }: { isDistrict?: boolean }) => [
   { header: `${isDistrict ? "İlçe" : "İl"}`, accessorKey: "name" },
   { header: "CRM", accessorKey: "crmNotifications" },
   { header: "OSOS", accessorKey: "ososNotifications" },
   { header: "SCADA", accessorKey: "scadaNotifications" },
+  { header: "Toplam", accessorKey: "totalNotifications" },
 ];
 
 export const sanliurfaOutageMapMockData = {

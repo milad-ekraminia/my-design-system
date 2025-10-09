@@ -44,6 +44,7 @@ export type OutageApiResponse = {
 export type ActiveUnplannedOutageResponse = {
   unplannedOutage: number;
   previousUnplannedOutage: number;
+  breakdown?:any;
 };
 export type ArchievedOutageResponse = {
   archievedOutage: number;
@@ -52,4 +53,5 @@ export type ArchievedOutageResponse = {
 export type EnergizedOutageResponse = {
   energizedOutage: number;
   previousEnergizedOutage: number;
+  breakdown?: any;
 };

@@ -71,23 +71,19 @@ const DashboardMap = ({
           <div className="dashboard-map-container__subject">
             <h1>{title}</h1>
           </div>
-          {isLoading ? (
-            <Loader />
-          ) : (
-            activeTab !== "overview" && (
-              <div className="dashboard-map-container__select">
-                <SelectInput
-                  selected={1}
-                  dummySet={setSelectedMap}
-                  options={districts}
-                />
-              </div>
-            )
-          )}
+          {isLoading
+            ? null
+            : activeTab !== "overview" && (
+                <div className="dashboard-map-container__select">
+                  <SelectInput
+                    selected={1}
+                    dummySet={setSelectedMap}
+                    options={districts}
+                  />
+                </div>
+              )}
         </div>
-        {isLoading ? (
-          <Loader />
-        ) : (
+        {isLoading ? null : (
           <Suspense fallback={<Loader />}>
             {activeTab === "overview" ? (
               <ProvinceMap data={data as OutageSummary} />

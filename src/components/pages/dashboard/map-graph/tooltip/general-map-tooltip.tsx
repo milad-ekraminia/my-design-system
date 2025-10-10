@@ -30,7 +30,7 @@ const GeneralMapTooltip = ({
             </span>
           </li>
           <li className="overview-map-tooltip__rows">
-            <span className="title">Planlısız Kesinti Aktif:</span>
+            <span className="title">Plansız Kesinti Aktif:</span>
             <span className="value">
               {data?.info?.district?.activeUnplanned ?? 0}
             </span>

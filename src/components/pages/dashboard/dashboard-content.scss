@@ -130,7 +130,8 @@
   }
 
   .general-map-tooltip {
-    @include flex-center(flex-start, center);
+    @include flex-center(flex-start, flex-start);
+    flex-direction: column;
     padding: var(--spacing-md) var(--spacing-lg);
     @include border-style(var(--border-primary), var(--radius-md));
     background-color: var(--bg-primary-hover);
@@ -150,6 +151,10 @@
     }
     span {
       @include text-style(text-secondary-700, text-sm, 600, text-sm);
+    }
+    h5 {
+      @include text-style(text-secondary-700, text-xs, 600, text-sm);
+      margin-bottom: 4px;
     }
   }
 

@@ -45,7 +45,6 @@ export const notificationColumns = (
         <button
           className="outage-document-cell linked-button"
           onClick={() => handleRowClick(info)}
- 
         >
           <span>{info?.notificationId}</span>
         </button>
@@ -580,7 +579,11 @@ export const notificationDetailsLocationData = [
     title: "Mahalle",
     value: "neighborhood",
   },
-
+  {
+    id: 4,
+    title: "Cadde/Sokak",
+    value: "street",
+  },
 ];
 export const notificationDetailsTableColumn = [
   {

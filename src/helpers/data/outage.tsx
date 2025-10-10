@@ -223,6 +223,16 @@ export const detailsOutageData = [
     value: "parentStationName",
   },
   {
+    id: 11,
+    title: "Kesinti Nedeni",
+    value: "outageReasonTypeId",
+  },
+  {
+    id: 12,
+    title: "Kesinti Sebebi",
+    value: "outageCauseTypeId",
+  },
+  {
     id: 7,
     title: "Üst Kesinti Noktası",
     value: "parentOmpName",

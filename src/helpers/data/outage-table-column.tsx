@@ -51,7 +51,6 @@ export const outageColumns = (
         <button
           className="outage-document-cell linked-button"
           onClick={() => handleRowClick(info)}
-      
         >
           <span>{info?.outageId}</span>
         </button>
@@ -258,10 +257,12 @@ export const outageColumns = (
 
       return (
         <MultiSelectInput
-          options={enumToOptions(OutageStatusTypes).map((o) => ({
-            ...o,
-            displayName: t(`Enum.${o.displayName}`),
-          }))}
+          options={enumToOptions(OutageStatusTypes)
+            .filter((o) => o.displayName !== "Energized")
+            .map((o) => ({
+              ...o,
+              displayName: t(`Enum.${o.displayName}`),
+            }))}
           placeholder="Seçiniz"
           setValue={(value: any) => onFilterChange?.("status", "equals", value)}
           selected={existingFilter?.value as any}

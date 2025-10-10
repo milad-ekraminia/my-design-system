@@ -234,6 +234,11 @@ export const detailsOutageData = [
   },
   {
     id: 9,
+    title: "Şikayet Türü",
+    value: "subjectTypeId",
+  },
+  {
+    id: 10,
     title: "Etkilenen Abone Sayısı",
     value: "affectedCustomerCount",
     Icon: <AlertSvg width="16" height="16" stroke="#344054" />,

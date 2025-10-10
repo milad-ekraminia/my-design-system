@@ -3,7 +3,7 @@ import { PinSvg } from "@/assets/icons/pin-svg";
 import { detailsLocationData, detailsOutageData } from "@/helpers/data/outage";
 import { useState } from "react";
 import { Loader } from "@/components/ui/loader/loader";
-import { OutageStatusTypes } from "@/definitions/enum";
+import { OutageStatusTypes, SubjectTypes } from "@/definitions/enum";
 import { useTranslation } from "react-i18next";
 import { useDetailLocation } from "@/hooks/outage/use-detail-location";
 import { EditPenSvg } from "@/assets/icons/edit-pen-svg";
@@ -36,6 +36,9 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
               if (returnedValue) {
                 if (item?.value === "outageStatusTypeId") {
                   returnedValue = OutageStatusTypes[returnedValue];
+                }
+                if (item?.value === "subjectTypeId") {
+                  returnedValue = SubjectTypes[returnedValue];
                 }
               }
               return (

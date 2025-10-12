@@ -89,7 +89,7 @@ export const useOutageActions = (
     onSuccess,
   }: {
     chosenRows: number[];
-    formValues: { reason: number; description: string };
+    formValues?: { reason: number; description?: string };
     onSuccess?: any;
   }) => {
     if (modalValues.type === "cancel-notif") {
@@ -97,11 +97,13 @@ export const useOutageActions = (
         setCancelationStep(1);
       } else {
         if (tableName == "awaiting" || tableName == "approved") {
+          if (!formValues) return; // guard for safety
+
           deletePlannedAwaitingOutageMutation.mutate(
             {
               list: chosenRows,
-              status: formValues.reason,
-              description: formValues.description,
+              status: formValues?.reason,
+              description: formValues?.description,
             },
             {
               onSuccess: () => {
@@ -122,11 +124,13 @@ export const useOutageActions = (
             }
           );
         } else {
+          if (!formValues) return; // guard for safety
+
           deleteOutageMutation.mutate(
             {
               list: chosenRows,
-              status: formValues.reason,
-              description: formValues.description,
+              status: formValues?.reason,
+              description: formValues?.description,
             },
             {
               onSuccess: () => {

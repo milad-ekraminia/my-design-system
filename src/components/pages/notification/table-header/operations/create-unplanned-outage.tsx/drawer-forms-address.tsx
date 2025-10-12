@@ -41,6 +41,7 @@ export const DrawerFormsAddress = ({
   isFullAddressLoading: any;
   isOmpDataLoading: any;
 }) => {
+  console.log("🚀 ~ DrawerFormsAddress ~ errors:", errors)
   return (
     <div className="notification-drawer-forms-cotainer__content-adress">
       {/* City */}

@@ -27,7 +27,7 @@ interface UseNotificationOperationsReturn {
     formValues,
   }: {
     chosenRows: number[];
-    formValues: { reason: number; description: string };
+    formValues?: { reason: number; description?: string };
   }) => void;
   optionsHandler: (option: string) => void;
   setIsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -71,29 +71,35 @@ export const useNotificationOperations =
     const handleConfirm = ({
       chosenRows,
       formValues,
+      onSuccess,
     }: {
       chosenRows: number[];
-      formValues: { reason: number; description: string };
+      formValues?: { reason: number; description?: string };
+      onSuccess?: any;
     }) => {
       if (cancelationStep === 0) {
         setCancelationStep(1);
-      } else {
-        deleteNotificationMutation.mutate(
-          {
-            list: chosenRows,
-            status: formValues.reason,
-            description: formValues.description,
-          },
-          {
-            onSuccess: () => {
-              showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-              queryClient.invalidateQueries({ queryKey: ["NotificationGrid"] });
-              setCancelationStep(0);
-              setIsModalOpen(false);
-            },
-          }
-        );
+        return;
       }
+
+      if (!formValues) return; // guard for safety
+
+      deleteNotificationMutation.mutate(
+        {
+          list: chosenRows,
+          status: formValues.reason,
+          description: formValues.description,
+        },
+        {
+          onSuccess: () => {
+            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+            queryClient.invalidateQueries({ queryKey: ["NotificationGrid"] });
+            setCancelationStep(0);
+            setIsModalOpen(false);
+            onSuccess?.();
+          },
+        }
+      );
     };
 
     const optionsHandler = (option: string) => {

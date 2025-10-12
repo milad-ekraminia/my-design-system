@@ -9,6 +9,9 @@ import { CreateUnplannedOutage as NotificationCreateUnplannedOutageForm } from "
 import ArchiveOutage from "../../../shared/operations/archive-outage";
 import { EnergizeDrawer } from "../../../shared/operations/energize-drawer";
 import { useEnergizeInterruption } from "@/hooks/outage/use-energize-interruption";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useForm } from "react-hook-form";
+import * as yup from "yup";
 
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -36,7 +39,7 @@ interface OperationsSectionProps {
     onSuccess,
   }: {
     chosenRows: number[];
-    formValues: { reason: number; description: string };
+    formValues?: { reason: number; description?: string };
     onSuccess?: any;
   }) => void;
   handleCancel: () => void;
@@ -69,23 +72,24 @@ const OutageOperationSections = ({
   closeDrawer,
   outageData,
 }: OperationsSectionProps) => {
-  const [formValues, setFormValues] = useState({
-    reason: -1,
-    description: "",
+  const schema = yup.object({
+    reason: yup.number().min(0, "İptal nedeni zorunludur"),
+    description: yup.string().optional(),
+  });
+
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm({
+    resolver: yupResolver(schema),
+    defaultValues: {
+      reason: -1,
+      description: "",
+    },
   });
   const [chosenRows, setChosenRows] = useState<number[]>([]);
-  const handleSubmitForm = () => {
-    handleConfirm({
-      chosenRows: selectedRows,
-      formValues,
-      onSuccess: () => {
-        setFormValues({
-          reason: -1,
-          description: "",
-        });
-      },
-    });
-  };
 
   return (
     <>
@@ -95,9 +99,33 @@ const OutageOperationSections = ({
           isOpen={isModalOpen}
           onClose={handleCloseModal}
           title={modalValues.title}
-          onConfirm={() => {
-            handleSubmitForm();
-          }}
+          // onConfirm={() => {
+          //   handleSubmitForm();
+          // }}
+          onConfirm={
+            cancelationStep === 0
+              ? () =>
+                  handleConfirm({
+                    chosenRows: selectedRows,
+                    formValues: undefined,
+                  }) // just move to step 1
+              : handleSubmit((values) => {
+                  if (values.reason === undefined) return; // guard
+                  handleConfirm({
+                    chosenRows: selectedRows,
+                    formValues: values as {
+                      reason: number;
+                      description?: string;
+                    },
+                    onSuccess: () => {
+                      reset({
+                        reason: -1,
+                        description: "",
+                      });
+                    },
+                  });
+                })
+          }
           onCancel={handleCancel}
           submitButtonText={"Onayla"}
           cancelButtonText="Vazgeç"
@@ -108,10 +136,10 @@ const OutageOperationSections = ({
             modalValues={modalValues}
             cancelationStep={cancelationStep}
             handleCloseModal={handleCloseModal}
-            formValues={formValues}
-            setFormValues={setFormValues}
             chosenRows={chosenRows}
             setChosenRows={setChosenRows}
+            control={control}
+            errors={errors}
           />
         </NotificationModal>
       ) : null}

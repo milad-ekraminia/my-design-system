@@ -12,7 +12,6 @@ const DashboardCards = () => {
     referenceDate: context?.activeDate,
     dateType: context?.activePeriod ?? 1,
   });
-  console.log("🚀 ~ NotificationCards ~ response:", response);
 
   const cardConfigs = [
     {

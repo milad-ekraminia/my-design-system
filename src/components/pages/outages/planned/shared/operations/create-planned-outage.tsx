@@ -165,7 +165,7 @@ export const CreatePlannedOutageForm = ({
     ["GetPlannedStatusCountThree"],
   ];
   const onSubmit = (values: any) => {
-    if (fields?.length == 1) {
+    if (fields?.length == 1 || activeTab == "OMP") {
       const dataParams: any = {
         cbsId: values?.stages[0].cbsId,
         reasonType: values?.stages[0].reason,
@@ -249,11 +249,57 @@ export const CreatePlannedOutageForm = ({
       });
     });
   };
+  const stageHasError = (index: number) => {
+    if (!("stages" in errors)) return false;
+    return Boolean(errors.stages?.[index]);
+  };
+  useEffect(() => {
+    if ("stages" in errors) {
+      const stagesErrors = errors.stages || [];
+
+      // Make sure findIndex exists
+      const firstErrorIndex =
+        Array.isArray(stagesErrors) && stagesErrors.findIndex
+          ? stagesErrors.findIndex((stage) => stage != null)
+          : -1;
+
+      if (firstErrorIndex !== -1) {
+        setActiveStageIndex(firstErrorIndex);
+      }
+    }
+  }, [errors]);
+  const handleClose = () => {
+    reset({
+      stages: [
+        {
+          city: "",
+          district: "",
+          neighborhood: "",
+          stationId: "",
+          cbsId: "",
+          reason: "",
+          description: "",
+          startDateTime: "",
+          endDateTime: "",
+        },
+      ],
+      // if using OMP tab, you can reset those fields too
+      cbsId: "",
+      reason: "",
+      description: "",
+      startDateTime: "",
+      endDateTime: "",
+    });
+    setActiveStageIndex(0);
+    setAutoFill(false);
+    onClose(); // actually close the drawer
+  };
+
   return (
     <>
       <Drawer
         isOpen={isOpen}
-        onClose={onClose}
+        onClose={handleClose}
         onSubmit={handleSubmit(onSubmit)}
         title={drawerValues?.title}
         submitBtnText={
@@ -284,36 +330,40 @@ export const CreatePlannedOutageForm = ({
                   </div>
                   {fields?.length > 1 ? (
                     <div className="stage-box__body">
-                      {fields?.map((item, index) => (
-                        <Button
-                          key={item?.id}
-                          onClick={() => setActiveStageIndex(index)}
-                          variant={"secondary"}
-                          className={index === activeStageIndex ? "active" : ""}
-                          rightIcon={
-                            <span
-                              onClick={() => {
-                                handleRemoveStage(index);
-                              }}
-                              style={{
-                                display: "flex",
-                                justifyContent: "center",
-                                alignItems: "center",
-                              }}
-                            >
-                              <CloseSvg
-                                width="16"
-                                height="16"
-                                stroke={
-                                  activeStageIndex ? "#53B1FD" : "#98A2B3"
-                                }
-                              />
-                            </span>
-                          }
-                        >
-                          {`${index + 1}. Kademe`}
-                        </Button>
-                      ))}
+                      {fields?.map((item, index) => {
+                        const hasError = stageHasError(index);
+
+                        return (
+                          <Button
+                            key={item?.id}
+                            onClick={() => setActiveStageIndex(index)}
+                            variant={"secondary"}
+                            className={`${
+                              index === activeStageIndex ? "active" : ""
+                            } ${hasError ? "error" : ""}`}
+                            rightIcon={
+                              <span
+                                onClick={() => {
+                                  handleRemoveStage(index);
+                                }}
+                                style={{
+                                  display: "flex",
+                                  justifyContent: "center",
+                                  alignItems: "center",
+                                }}
+                              >
+                                <CloseSvg
+                                  width="16"
+                                  height="16"
+                                  stroke="currentColor"
+                                />
+                              </span>
+                            }
+                          >
+                            {`${index + 1}. Kademe`}
+                          </Button>
+                        );
+                      })}
                     </div>
                   ) : null}
                 </div>

@@ -35,6 +35,7 @@ export const PlannedOutageAddress = ({
   index: any;
   setValue: any;
 }) => {
+  console.log("🚀 ~ PlannedOutageAddress ~ errors:", errors)
   const { t } = useTranslation();
   const city = watch(`stages.${index}.city`);
   const district = watch(`stages.${index}.district`);
@@ -225,6 +226,7 @@ export const PlannedOutageAddress = ({
               onChange={(dateStr: any) => {
                 field.onChange(dateStr?.format("YYYY-MM-DD HH:mm:ss"));
               }}
+              error={errors?.startDateTime?.message}
             />
           )}
         />
@@ -241,6 +243,7 @@ export const PlannedOutageAddress = ({
               onChange={(dateStr: any) => {
                 field.onChange(dateStr?.format("YYYY-MM-DD HH:mm:ss"));
               }}
+              error={errors?.endDateTime?.message}
             />
           )}
         />

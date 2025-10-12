@@ -44,6 +44,7 @@ export const PlannedOutageOmp = ({
               label="Planlanan Başlangıç Zamanı"
               value={field.value}
               onChange={(dateStr: string) => field.onChange(dateStr)}
+              error={errors?.startDateTime?.message}
             />
           )}
         />
@@ -58,6 +59,7 @@ export const PlannedOutageOmp = ({
               label="Planlanan Bitiş Zamanı"
               value={field.value}
               onChange={(dateStr: string) => field.onChange(dateStr)}
+              error={errors?.endDateTime?.message}
             />
           )}
         />

@@ -20,6 +20,8 @@
     background: none;
     gap: var(--spacing-md);
     border-radius: var(--radius-md);
+    max-height: 90dvh;
+    overflow: auto;
     button {
       background: none;
     }
@@ -36,6 +38,8 @@
     position: relative;
     overflow: hidden;
     height: 80px;
+    min-height: 80px;
+    max-height: 80px;
     &-content {
       display: flex;
       align-items: center;

@@ -10,22 +10,62 @@ const GeneralMapTooltip = ({
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
   const isVisible = data !== null;
   const position = isVisible
-    ? { left: data.x - 90, top: data.y - 100 }
+    ? { left: data?.x - 90, top: data?.y - 100 }
     : { left: 250, top: 20 };
 
-  return (
-    <div
-      className={getClassNames("general-map-tooltip", [[isVisible, "visible"]])}
-      style={position}
-    >
-      <p>
-        {activeTab === "outages"
-          ? "Toplam Kesinti Sayısı:"
-          : "Bildirim Sayısı:"}
-      </p>
-      <span>{data?.info}</span>
-    </div>
-  );
+  if (activeTab === "outages") {
+    return (
+      <div
+        className={getClassNames("general-map-tooltip", [
+          [isVisible, "visible"],
+        ])}
+        style={position}
+      >
+        <h5>{data?.info?.cityName}</h5>
+        <ul className="overview-map-tooltip__info">
+          <li className="overview-map-tooltip__rows">
+            <span className="title">Planlı Kesinti Aktif:</span>
+            <span className="value">
+              {data?.info?.district?.activePlanned ?? 0}
+            </span>
+          </li>
+          <li className="overview-map-tooltip__rows">
+            <span className="title">Plansız Kesinti Aktif:</span>
+            <span className="value">
+              {data?.info?.district?.activeUnplanned ?? 0}
+            </span>
+          </li>
+          <li className="overview-map-tooltip__rows">
+            <span className="title">Toplam Kesinti:</span>
+            <span className="value">
+              {data?.info?.district?.totalCount ?? 0}
+            </span>
+          </li>
+        </ul>
+      </div>
+    );
+  } else {
+    return (
+      <div
+        className={getClassNames("general-map-tooltip", [
+          [isVisible, "visible"],
+        ])}
+        style={position}
+      >
+        <h5>{data?.info?.cityName}</h5>
+        <ul className="overview-map-tooltip__info">
+          <li className="overview-map-tooltip__rows">
+            <span className="title">Toplam Bildirim:</span>
+            <span className="value">
+              {data?.info?.district?.totalNotifications ?? 0}
+            </span>
+          </li>
+        </ul>
+      </div>
+    );
+  }
+
+  return <></>;
 };
 
 export default GeneralMapTooltip;

@@ -1,7 +1,5 @@
 import { enumToOptions } from "../enum-converter";
-import {
-  OutageTypes,
-} from "@/definitions/enum";
+import { OutageTypes } from "@/definitions/enum";
 import { dateFormater } from "../format-data";
 import { TFunction } from "i18next";
 import { TableFilter } from "@/types/table-filter";

@@ -44,7 +44,7 @@ export interface OverviewTooltipDataType {
 export interface GeneralTooltipDataType {
   x: number;
   y: number;
-  info: string | number;
+  info: any;
 }
 
 export interface MapGraphCustomLegendItemsProps {

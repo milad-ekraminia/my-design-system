@@ -23,7 +23,7 @@ const DashboardCards = () => {
       theme: "redGreen",
       detailComponent: (
         <CardsDetail
-          type="notification"
+          type="unplanned-outage"
           data={{ ...response?.activeUnplannedOutage?.data?.breakdown }}
         />
       ),
@@ -37,7 +37,7 @@ const DashboardCards = () => {
       theme: "redwithyellow",
       detailComponent: (
         <CardsDetail
-          type="notification"
+          type="unplanned-outage"
           data={{ ...response?.activePlannedOutage?.data?.breakdown }}
         />
       ),
@@ -52,7 +52,7 @@ const DashboardCards = () => {
       data: response,
       detailComponent: (
         <CardsDetail
-          type="notification"
+          type="unplanned-outage"
           data={{ ...response?.energizedOutage?.data?.breakdown }}
         />
       ),
@@ -96,7 +96,8 @@ const DashboardCards = () => {
               chartStatus={isIncrease}
               theme={theme}
               hasInfo={true}
-              detailComponent={detailComponent} />
+              detailComponent={detailComponent}
+            />
           );
         }
       )}

@@ -8,6 +8,8 @@ import { useEffect, useState, useRef } from "react";
 import * as signalR from "@microsoft/signalr";
 import { DisabledBellSvg } from "@/assets/icons/disabled-bell-svg";
 
+const BASE_URL = import.meta.env.VITE_BASE_URL;
+
 export const Notification = () => {
   const [paused, setPaused] = useState(false);
   const [messages, setMessages] = useState<
@@ -17,9 +19,7 @@ export const Notification = () => {
 
   useEffect(() => {
     const connect = new signalR.HubConnectionBuilder()
-      .withUrl(
-        "http://test.web.gateway.soms.dd-somsappqa/api/controlcenter/RealtimeNotification"
-      )
+      .withUrl(`${BASE_URL}/api/controlcenter/RealtimeNotification`)
       .withAutomaticReconnect()
       .configureLogging(signalR.LogLevel.Information)
       .build();

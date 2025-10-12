@@ -23,7 +23,7 @@ export type District = {
 };
 
 export const districts: District[] = [
-  { displayName: "Tümü", value: 10, id: "Tümü" },
+  { displayName: "TÜMÜ", value: 10, id: "TÜMÜ" },
   { displayName: "ŞANLIURFA", value: 1, id: "ŞANLIURFA" },
   { displayName: "DİYARBAKIR", value: 2, id: "DİYARBAKIR" },
   { displayName: "MARDİN", value: 3, id: "MARDİN" },
@@ -107,7 +107,11 @@ export const outagesCountColumns = ({
   { header: "10+ saat", accessorKey: "period10" },
 ];
 
-export const notificationCountColumns = ({ isDistrict }: { isDistrict?: boolean }) => [
+export const notificationCountColumns = ({
+  isDistrict,
+}: {
+  isDistrict?: boolean;
+}) => [
   { header: `${isDistrict ? "İlçe" : "İl"}`, accessorKey: "name" },
   { header: "CRM", accessorKey: "crmNotifications" },
   { header: "OSOS", accessorKey: "ososNotifications" },

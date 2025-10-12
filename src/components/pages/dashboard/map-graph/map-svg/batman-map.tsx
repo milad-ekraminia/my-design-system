@@ -3,11 +3,10 @@ import {
   GeneralTooltipDataType,
   DataProps,
   CityOutage,
-  DistrictOutage,
-  DistrictsProps,
 } from "@/types/components/pages/dashboard";
 import { useMemo, useState } from "react";
 import GeneralMapTooltip from "../tooltip/general-map-tooltip";
+import { getColor, getValue, getTooltipInfo } from "@/helpers/map-get-value";
 
 export const BatmanSvg = ({ data }: { data?: DataProps | CityOutage }) => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
@@ -16,48 +15,6 @@ export const BatmanSvg = ({ data }: { data?: DataProps | CityOutage }) => {
   const mapData = useMemo(() => data, [activeTab, data]);
 
   const [tooltip, setTooltip] = useState<GeneralTooltipDataType | null>(null);
-
-  const getOutageColor = (value: string): string => {
-    if (value === "0") return "#E4E7EC";
-    if (value === "0-1") return "#D1E9FF";
-    if (value === "1-2") return "#84CAFF";
-    if (value === "2-5") return "#FEC84B";
-    if (value === "5-10") return "#DC6803";
-    return "#B42318";
-  };
-  const getNotificationColor = (value: number): string => {
-    if (value === 0) return "#E4E7EC";
-    if (value > 0 && value <= 1000) return "#D1E9FF";
-    if (value > 1000 && value <= 2000) return "#84CAFF";
-    if (value > 2000 && value <= 3000) return "#2E90FA";
-    return "#1570EF";
-  };
-
-  const getColor = (value: number | string) => {
-    return activeTab === "outages"
-      ? getOutageColor(value as string)
-      : getNotificationColor(value as number);
-  };
-
-  const getValue = (cityName: string, type?: "group" | "total") => {
-    if (activeTab === "outages") {
-      const safeGaurdData = mapData as CityOutage;
-      const district: DistrictOutage | undefined =
-        safeGaurdData?.districts?.find((d) => d?.district == cityName);
-      const maxOutage = district?.outages?.reduce((max, curr) =>
-        curr?.totalOutages > max?.totalOutages ? curr : max
-      );
-      return type === "group"
-        ? maxOutage?.durationGroup ?? "0"
-        : maxOutage?.totalOutages ?? 0;
-    } else {
-      const safeGaurdData = mapData as DataProps;
-      const district: DistrictsProps | undefined =
-        safeGaurdData?.districts?.find((d: any) => d.district === cityName);
-
-      return district?.totalNotifications ?? 0;
-    }
-  };
 
   return (
     <div className="map-graph">
@@ -76,12 +33,12 @@ export const BatmanSvg = ({ data }: { data?: DataProps | CityOutage }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("BEŞİRİ", "group"))}
+            fill={getColor(getValue("BEŞİRİ", activeTab, mapData), activeTab)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("BEŞİRİ"),
+                info: getTooltipInfo("BEŞİRİ", activeTab, mapData),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -95,12 +52,12 @@ export const BatmanSvg = ({ data }: { data?: DataProps | CityOutage }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("SASON", "group"))}
+            fill={getColor(getValue("SASON", activeTab, mapData), activeTab)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("SASON"),
+                info: getTooltipInfo("SASON", activeTab, mapData),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -116,12 +73,12 @@ export const BatmanSvg = ({ data }: { data?: DataProps | CityOutage }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("KOZLUK", "group"))}
+            fill={getColor(getValue("KOZLUK", activeTab, mapData), activeTab)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("KOZLUK"),
+                info: getTooltipInfo("KOZLUK", activeTab, mapData),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -137,12 +94,12 @@ export const BatmanSvg = ({ data }: { data?: DataProps | CityOutage }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("GERCÜŞ", "group"))}
+            fill={getColor(getValue("GERCÜŞ", activeTab, mapData), activeTab)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("GERCÜŞ"),
+                info: getTooltipInfo("GERCÜŞ", activeTab, mapData),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -158,12 +115,15 @@ export const BatmanSvg = ({ data }: { data?: DataProps | CityOutage }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("HASANKEYF", "group"))}
+            fill={getColor(
+              getValue("HASANKEYF", activeTab, mapData),
+              activeTab
+            )}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("HASANKEYF"),
+                info: getTooltipInfo("HASANKEYF", activeTab, mapData),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -179,12 +139,15 @@ export const BatmanSvg = ({ data }: { data?: DataProps | CityOutage }) => {
             stroke="white"
             strokeWidth="1.2296"
             strokeMiterlimit="10"
-            fill={getColor(getValue("BATMAN MERKEZ", "group"))}
+            fill={getColor(
+              getValue("BATMAN MERKEZ", activeTab, mapData),
+              activeTab
+            )}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("BATMAN MERKEZ"),
+                info: getTooltipInfo("BATMAN MERKEZ", activeTab, mapData),
               })
             }
             onMouseLeave={() => setTooltip(null)}

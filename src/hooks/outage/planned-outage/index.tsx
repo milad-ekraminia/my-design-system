@@ -1,9 +1,10 @@
 import { STALE_TIMES } from "@/helpers/data/query";
+import { postPlannedArchiveOutages } from "@/services/outages/planned-outage/archive-planned-outage";
 import { fetchPlannedStatusCount } from "@/services/outages/planned-outage/cards";
 import { fetchOutageApprovedGrid } from "@/services/outages/planned-outage/planned-approved-grid";
 import { fetchOutageAwaitingGrid } from "@/services/outages/planned-outage/planned-awaiting-grid";
 import { TableFilter } from "@/types/table-filter";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useSelector } from "react-redux";
 
 export const usePlannedStatusCountOne = ({ status }: { status: number }) => {
@@ -122,5 +123,13 @@ export const usePlannedApprovedOutages = (
       }),
     staleTime: STALE_TIMES.MEDIUM, // 5 minutes
     refetchInterval: refreshInterval,
+  });
+};
+
+
+export const usePlannedArchiveOutage = () => {
+
+  return useMutation({
+    mutationFn: postPlannedArchiveOutages,
   });
 };

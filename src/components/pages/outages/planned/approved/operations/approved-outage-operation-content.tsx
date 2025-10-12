@@ -22,7 +22,18 @@ const ApprovedOutageOperationContent = ({
     (item: any) => selectedRows[0] == item.plannedOutageId
   );
   const selectLength = selectedRows?.length;
+  const canArchive = () => {
+    let status = true;
+    selectedRows?.map((row) => {
+      const outageItem = outageData?.find(
+        (item: any) => row == item.plannedOutageId
+      );
+      if (outageItem?.status != 3) status = false;
+      else status = true;
+    });
 
+    return status;
+  };
   return (
     <div className="menu-container menu-container-approved ">
       <button
@@ -160,18 +171,18 @@ const ApprovedOutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          // [selectedRows?.length != 1, "disabled"],
-          [true, "disabled"],
+          [selectedRows?.length < 1 || !canArchive(), "disabled"],
         ])}
-        // disabled={selectedRows?.length != 1}
-        disabled={true}
+        disabled={selectedRows?.length < 1 || !canArchive()}
         onClick={() => {
           optionsHandler("archive-notif");
         }}
       >
         <div className="menu-item__tooltip">
-          {/* <span>{tooltipHandler("oneOrTwo", selectLength)}</span> */}
-          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
+          <span>
+            {tooltipHandler("oneOrTwo", selectLength) ??
+              "İlgili aksiyon yalnızca kapalı kesintiler için yapılabilir."}
+          </span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">

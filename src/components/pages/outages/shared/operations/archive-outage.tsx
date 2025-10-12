@@ -9,6 +9,7 @@ import { useArchiveOutage } from "@/hooks/outage/use-archive-outages";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
 import { useTableColumns } from "@/hooks/use-table-columns";
+import { usePlannedArchiveOutage } from "@/hooks/outage/planned-outage";
 
 interface ArchiveProps {
   selectedRows: number[];
@@ -66,8 +67,7 @@ const ArchiveOutage = ({
     onCancel();
   };
   const outageMutation = useArchiveOutage();
-//   TODO: create useArchivePlannedOutage
-  const plannedOutageMutation = useArchiveOutage();
+  const plannedOutageMutation = usePlannedArchiveOutage();
   const archiveMutation =
     idKey === "outageId" ? outageMutation : plannedOutageMutation;
 

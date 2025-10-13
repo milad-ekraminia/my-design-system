@@ -20,7 +20,7 @@ type UseTableLogicProps<T> = {
     page: number,
     pageSize: number,
     filters: FilterItem[],
-    sort: SortType | null
+    sort?: SortType | null
   ) => UseQueryResult<TableQueryResult<T>, Error>;
   getRowId: (item: T) => number;
 };

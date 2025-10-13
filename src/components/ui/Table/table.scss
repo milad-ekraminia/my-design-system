@@ -195,8 +195,8 @@
     // background-color: var(--bg-primary);
     @include flex-center(center, center);
     border-radius: var(--radius-md);
-    padding: var(--spacing-xl);
-    gap: var(--spacing-3xl);
+    padding: 0;
+    gap: var(--spacing-md);
     &__image {
       padding: var(--spacing-lg);
 

@@ -13,6 +13,7 @@ import {
   OutageNodeDetail,
   StationInfoByType,
 } from "@/types/components/pages/ogss/ogss";
+import { TableFilter } from "@/types/table-filter";
 import { useQuery } from "@tanstack/react-query";
 
 export const useOutageDetailWithOutage = ({
@@ -69,19 +70,28 @@ export const useOutageDetailCombinedDeductions = ({
   outageId,
   page = 1,
   pageSize = 10,
+  appliedFilters=[],
 }: {
   outageId: number;
   page?: number;
   pageSize?: number;
+  appliedFilters?: TableFilter[];
 }) => {
   return useQuery({
-    queryKey: ["GetMergedOutagesFromOutage", outageId, page, pageSize],
+    queryKey: [
+      "GetMergedOutagesFromOutage",
+      outageId,
+      page,
+      pageSize,
+      appliedFilters,
+    ],
 
     queryFn: () =>
       fetchOutageDetailCombinedDeductions({
         outageId,
         page: page + 1,
         pageSize,
+        appliedFilters,
       }),
     staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
@@ -90,19 +100,28 @@ export const useOutageDetailNotifications = ({
   outageId,
   page = 1,
   pageSize = 10,
+  appliedFilters = [],
 }: {
   outageId: number;
   page?: number;
   pageSize?: number;
+  appliedFilters?: TableFilter[];
 }) => {
   return useQuery({
-    queryKey: ["GetNotificationsForAnOutage", outageId, page, pageSize],
+    queryKey: [
+      "GetNotificationsForAnOutage",
+      outageId,
+      page,
+      pageSize,
+      appliedFilters,
+    ],
 
     queryFn: () =>
       fetchOutageDetailNotifications({
         outageId,
         page: page + 1,
         pageSize,
+        appliedFilters,
       }),
     staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
@@ -134,14 +153,23 @@ export const useOutageDetailDevices = ({
   OmpId,
   page = 1,
   pageSize = 10,
+  appliedFilters = [],
 }: {
   outageId: number;
   page?: number;
   pageSize?: number;
   OmpId: number;
+  appliedFilters?: TableFilter[];
 }) => {
   return useQuery({
-    queryKey: ["GetMonitoringSystemList", outageId, page, pageSize, OmpId],
+    queryKey: [
+      "GetMonitoringSystemList",
+      outageId,
+      page,
+      pageSize,
+      OmpId,
+      appliedFilters,
+    ],
 
     queryFn: () =>
       fetchOutageDetailDevices({
@@ -149,6 +177,7 @@ export const useOutageDetailDevices = ({
         page: page + 1,
         pageSize,
         OmpId,
+        appliedFilters,
       }),
     staleTime: STALE_TIMES.MEDIUM, // 5 minutes
     enabled: !!outageId || !!OmpId,

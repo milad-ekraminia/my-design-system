@@ -35,7 +35,6 @@ export const PlannedOutageAddress = ({
   index: any;
   setValue: any;
 }) => {
-  console.log("🚀 ~ PlannedOutageAddress ~ errors:", errors)
   const { t } = useTranslation();
   const city = watch(`stages.${index}.city`);
   const district = watch(`stages.${index}.district`);

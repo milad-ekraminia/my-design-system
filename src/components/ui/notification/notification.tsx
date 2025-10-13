@@ -115,21 +115,21 @@ export const Notification = () => {
 
       <div className="notification-container__list">
         {messages.map((msg) => (
-          <div className="notification-container__card fade-out" key={msg.id}>
+          <div className="notification-container__card fade-out" key={msg?.id}>
             <div className="notification-container__card-content primary">
-              {getIcon(msg.type)}
-              <p>{msg.summary}</p>
+              {getIcon(msg?.type)}
+              <p>{msg?.summary}</p>
             </div>
             {msg.details && (
               <div className="notification-container__card-content secondary">
-                {msg.details}
+                {msg?.details}
               </div>
             )}
             <button
               className="notification-card-delete"
               onClick={() => {
                 messagesRef.current = messagesRef.current.filter(
-                  (m) => m.id !== msg.id
+                  (m) => m?.id !== msg?.id
                 );
                 setMessages([...messagesRef.current]);
               }}

@@ -5,5 +5,6 @@ export const PostFileUpload = async (fileId: number, formData: any) => {
     endPoint: `upload-file/${fileId}`,
     type: "post",
     formData,
+    
   });
 };

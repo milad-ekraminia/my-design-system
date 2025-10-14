@@ -62,9 +62,8 @@ const MainLayout = ({
           {!fullscreen ? <Footer /> : null}
         </div>
       </div>
-      {type == "notification" ? (
         <Drawer
-          isOpen={isOpen}
+          isOpen={type == "notification" && !!isOpen}
           onClose={() => dispatch(closeDrawer())}
           title={drawerTitle}
           size={"lg"}
@@ -74,25 +73,20 @@ const MainLayout = ({
             <Details />
           </div>
         </Drawer>
-      ) : null}
-      {type == "outage" ? (
         <DetailDrawerWrapper
           selectedRows={[id as number]}
-          isDrawerOpen={isOpen}
+          isDrawerOpen={type == "outage" && !!isOpen}
           closeDrawer={() => {
             dispatch(closeDrawer());
           }}
         />
-      ) : null}
-      {type == "plannedOutage" ? (
         <PlannedDetailDrawer
           selectedRows={[id as number]}
-          isDrawerOpen={isOpen}
+          isDrawerOpen={type == "plannedOutage" && isOpen}
           closeDrawer={() => {
             dispatch(closeDrawer());
           }}
         />
-      ) : null}
     </ToastProvider>
   );
 };

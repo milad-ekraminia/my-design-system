@@ -94,6 +94,7 @@ export const useOutageDetailCombinedDeductions = ({
         appliedFilters,
       }),
     staleTime: STALE_TIMES.MEDIUM, // 5 minutes
+    enabled: !!outageId,
   });
 };
 export const useOutageDetailNotifications = ({
@@ -124,6 +125,7 @@ export const useOutageDetailNotifications = ({
         appliedFilters,
       }),
     staleTime: STALE_TIMES.MEDIUM, // 5 minutes
+    enabled: !!outageId,
   });
 };
 export const useOutageDetailLogs = ({
@@ -198,5 +200,6 @@ export const useOutageDetailListDocuments = ({
         outageId,
       }),
     staleTime: STALE_TIMES.MEDIUM, // 5 minutes
+    enabled: !!outageId,
   });
 };

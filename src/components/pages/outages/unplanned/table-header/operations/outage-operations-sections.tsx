@@ -170,33 +170,29 @@ const OutageOperationSections = ({
         />
       ) : null}
       {/* energize drawer */}
-      {drawerValues?.type == "energy" ? (
-        <EnergizeDrawer
-          isDrawerOpen={isDrawerOpen}
-          setIsDrawerOpen={setIsDrawerOpen}
-          drawerValues={drawerValues}
-          selectedRows={selectedRows}
-          outageData={outageData}
-          idKey="outageId"
-          useMutationHook={useEnergizeInterruption}
-          invalidateKeys={[
-            ["activeUnplannedOutage"],
-            ["energizedOutage"],
-            ["archiveOutageCount"],
-            ["outages"],
-          ]}
-        />
-      ) : null}
+      <EnergizeDrawer
+        isDrawerOpen={drawerValues?.type == "energy" && isDrawerOpen}
+        setIsDrawerOpen={setIsDrawerOpen}
+        drawerValues={drawerValues}
+        selectedRows={selectedRows}
+        outageData={outageData}
+        idKey="outageId"
+        useMutationHook={useEnergizeInterruption}
+        invalidateKeys={[
+          ["activeUnplannedOutage"],
+          ["energizedOutage"],
+          ["archiveOutageCount"],
+          ["outages"],
+        ]}
+      />
       {/* detail drawer */}
-      {drawerValues?.type == "data" ? (
-        <DetailDrawerWrapper
-          selectedRows={selectedRows}
-          isDrawerOpen={isDrawerOpen}
-          closeDrawer={() => {
-            setIsDrawerOpen(false);
-          }}
-        />
-      ) : null}
+      <DetailDrawerWrapper
+        selectedRows={selectedRows}
+        isDrawerOpen={drawerValues?.type == "data" && isDrawerOpen}
+        closeDrawer={() => {
+          setIsDrawerOpen(false);
+        }}
+      />
       {/* tree chart */}
       <Drawer
         isOpen={treeChartModal}

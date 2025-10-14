@@ -1,5 +1,4 @@
 import { DataSettingSvg } from "@/assets/icons/data-setting-svg";
-import { ServersSvg } from "@/assets/icons/servers-svg";
 import { Button } from "@/components/ui/button/button";
 import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
 interface SettingsDataManagmentCardsProps {
@@ -11,18 +10,13 @@ const SettingsDataManagmentCards = ({
   return (
     <div className="settings-cards">
       <h2 className="settings-cards__title">
-        <span>
-          <ServersSvg width="24" height="24" stroke="#344054" />
-        </span>
         <span> Veri Yönetimi</span>
       </h2>
       <CardsWrapper variant="settings-data-cards">
-        <div className="settings-top-cards">
-          <div className="settings-top-cards__item">
-            <div className="settings-top-cards__item-info">
-              <h2 className="card-title">KVKK Ayarları</h2>
-            </div>
-            <div className="settings-top-cards__item-actions">
+        <div className="cards-wrapper__item">
+          <div className="cards-wrapper__item-info">
+            <h2 className="cards-wrapper__item-info-title">KVKK Ayarları</h2>
+            <div className="cards-wrapper__item-info-actions">
               <Button
                 variant="secondary"
                 onClick={() => handleSectionClick("kvkk")}
@@ -30,9 +24,9 @@ const SettingsDataManagmentCards = ({
                 Ayarları Görüntüle
               </Button>
             </div>
-            <div className="settings-top-cards__item-icon">
-              <DataSettingSvg />
-            </div>
+          </div>
+          <div className="cards-wrapper__item-icon">
+            <DataSettingSvg width="48" height="48" stroke="#D1E9FF" />
           </div>
         </div>
       </CardsWrapper>

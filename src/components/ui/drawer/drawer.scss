@@ -8,7 +8,7 @@
   opacity: 0;
   pointer-events: none; /* prevent interaction when closed */
   transition: opacity 0.4s ease;
-  z-index: 1000;
+  z-index: 1;
   background-color: transparent; /* default */
   .sideBar-modal-content {
     position: absolute;
@@ -72,6 +72,7 @@
     opacity: 1;
     pointer-events: auto;
     background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
     .sideBar-modal-content {
       transform: translateX(0);
     }

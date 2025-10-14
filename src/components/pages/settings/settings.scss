@@ -23,146 +23,58 @@
       width: 100%;
       @include flex-center(flex-start, flex-start);
       flex-direction: column;
+      padding: var(--spacing-3xl);
       border-radius: var(--radius-2xl);
       border: 1px solid var(--border-primary);
-      &:last-of-type {
-        border: none;
-      }
-      &__title {
-        border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+      background: var(--bg-secondary);
+      align-self: stretch;
+      gap: var(--spacing-3xl);
 
-        @include flex-center(flex-start, center);
-        padding: var(--spacing-3xl);
-        gap: 8px;
-        align-self: stretch;
+      &__title {
         @include text-style(text-secondary-700, text-xl, 600, text-xl);
-        background: var(--bg-primary);
-        border-bottom: 1px solid var(--border-primary);
-        span {
-          @include flex-center(flex-start, center);
-        }
+        @include flex-center(flex-start, center);
       }
       .cards-wrapper {
-        @include flex-center(flex-start, flex-start);
-        height: 170px;
-        padding: var(--spacing-3xl);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
         gap: var(--spacing-3xl);
         align-self: stretch;
         background: var(--bg-secondary);
         border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
-        .settings-top-cards {
-          &__item {
+        &__item {
+          @include flex-center(flex-start, center);
+          gap: var(--spacing-3xl);
+          @include border-style(var(--border-secondary), var(--radius-xl));
+          box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+          position: relative;
+          border: 1px solid var(--border-secondary);
+          background: var(--bg-primary);
+          padding: var(--spacing-2xl) var(--spacing-3xl);
+          &-info {
             @include flex-center(flex-start, flex-start);
-            width: 400px;
             flex-direction: column;
             gap: var(--spacing-3xl);
-            @include border-style(var(--border-secondary), var(--radius-xl));
-            box-shadow: 0px 1px 2px 0px var(--shadow-xs);
-            position: relative;
-            border-radius: var(--radius-xl);
-            border: 1px solid var(--border-secondary);
-            background: var(--bg-primary);
-            padding: var(--spacing-xl);
-
-            &-info {
-              width: 100%;
-              @include flex-center(flex-start, flex-start);
-              gap: var(--spacing-md);
-
-              .card-title {
-                @include text-style(text-secondary-700, text-xl, 500, text-xl);
-              }
+            width: 100%;
+            &-title {
+              @include text-style(text-secondary-700, text-xl, 500, text-xl);
             }
             &-actions {
               @include flex-center(flex-end, flex-end);
             }
-            &-icon {
-              position: absolute;
-              bottom: 0;
-              right: calc(var(--spacing-xl));
-              display: flex;
-              justify-content: center;
-              align-items: flex-end;
-            }
-            .custom-button {
-              &-secondary {
-                height: 36px;
-                display: flex;
-                padding: var(--spacing-md) var(--spacing-lg);
-                justify-content: center;
-                align-items: center;
-                gap: var(--spacing-xs);
-                .label {
-                  @include text-style(
-                    button-secondary-fg,
-                    text-sm,
-                    600,
-                    text-sm
-                  );
-                }
-              }
-            }
           }
-        }
-        .settings-bot-cards {
-          &__item {
-            @include flex-center(flex-start, flex-start);
-            width: 432px;
-            flex-direction: column;
-            gap: var(--spacing-3xl);
-            @include border-style(var(--border-secondary), var(--radius-xl));
-            box-shadow: 0px 1px 2px 0px var(--shadow-xs);
-            position: relative;
-            border-radius: var(--radius-xl);
-            border: 1px solid var(--border-secondary);
-            background: var(--bg-primary);
-            padding: var(--spacing-xl);
-            &-info {
-              width: 100%;
-              @include flex-center(flex-start, flex-start);
-              gap: var(--spacing-md);
-              &-title {
-                @include text-style(text-secondary-700, text-xl, 500, text-xl);
-              }
-            }
-            &-actions {
-              @include flex-center(flex-start, center);
-              gap: var(--spacing-md);      
-            }
-            &-icon {
-              position: absolute;
-              bottom: 0;
-              right: calc(var(--spacing-xl));
-              display: flex;
-              justify-content: center;
-              align-items: flex-end;
-            }
-            .custom-button {
+          &-icon {
+            @include flex-center(flex-end, center);
+          }
+          .custom-button {
+            &-secondary {
               height: 36px;
               display: flex;
               padding: var(--spacing-md) var(--spacing-lg);
               justify-content: center;
               align-items: center;
               gap: var(--spacing-xs);
-              &-secondary {
-                .label {
-                  @include text-style(
-                    button-secondary-fg,
-                    text-sm,
-                    600,
-                    text-sm
-                  );
-                }
-              }
-              &-primary {
-                .label {
-                  @include text-style(
-                    button-primary-fg,
-                    text-sm,
-                    600,
-                    text-sm
-                  );
-                }
+              .label {
+                @include text-style(button-secondary-fg, text-sm, 600, text-sm);
               }
             }
           }

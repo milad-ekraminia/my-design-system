@@ -45,7 +45,7 @@ export const ReportsHandInHandSvg = () => {
       />
       <path
         fill-rule="evenodd"
-        clip-rule="evenodd"
+        clipRule="evenodd"
         d="M50 98C76.5097 98 98 76.5097 98 50C98 23.4903 76.5097 2 50 2C23.4903 2 2 23.4903 2 50C2 76.5097 23.4903 98 50 98Z"
         stroke="#D1E9FF"
         stroke-width="4"

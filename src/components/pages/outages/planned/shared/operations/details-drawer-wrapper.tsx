@@ -14,7 +14,9 @@ export const DetailDrawerWrapper = ({
 }: OperationsSectionProps) => {
   const { data, isLoading, isPending } = usePlannedOutageDetail({
     plannedOutageId: selectedRows[0],
+    forceEnabled: isDrawerOpen,
   });
+      console.log("🚀 ~ DetailDrawerWrapper ~ isDrawerOpen:", isDrawerOpen)
   return (
     <Drawer
       isOpen={isDrawerOpen}

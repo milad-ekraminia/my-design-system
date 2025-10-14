@@ -37,6 +37,13 @@ const MainLayout = ({
   } = useSelector((state: any) => state.drawer);
   const fullscreen = useSelector((state: any) => state.ogssLayout.fullscreen);
 
+          console.log(
+            `🚀 ~ type == "plannedOutage" && isOpen:`,
+            type == "plannedOutage" && isOpen,
+            type
+          );
+
+
   return (
     <ToastProvider>
       <div className="layout">

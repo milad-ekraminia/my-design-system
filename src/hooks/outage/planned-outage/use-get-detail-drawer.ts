@@ -5,8 +5,10 @@ import { useQuery } from "@tanstack/react-query";
 
 export const usePlannedOutageDetail = ({
   plannedOutageId,
+  forceEnabled = true, // <-- new optional prop
 }: {
   plannedOutageId: number;
+  forceEnabled?: boolean; // optional override
 }) => {
   return useQuery({
     queryKey: ["plannedOutageDetail", plannedOutageId],
@@ -19,6 +21,6 @@ export const usePlannedOutageDetail = ({
 
     staleTime: STALE_TIMES.MEDIUM,
 
-    enabled: !!plannedOutageId,
+    enabled: forceEnabled && !!plannedOutageId,
   });
 };

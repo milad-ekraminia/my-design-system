@@ -18,16 +18,18 @@ import { useQuery } from "@tanstack/react-query";
 
 export const useOutageDetailWithOutage = ({
   outageId,
-  clickedNode,
+  clickedNode = false,
   ompId,
   version,
   nodeType = "outage",
+  forceEnabled = true,
 }: {
-  outageId?: number; // 👈 now optional
+  outageId?: number;
   clickedNode?: boolean;
   ompId?: number;
   version?: any;
   nodeType?: "simulation" | "historical" | "outage";
+  forceEnabled?: boolean; 
 }) => {
   return useQuery<StationInfoByType | OutageNodeDetail, Error>({
     queryKey: [
@@ -61,16 +63,17 @@ export const useOutageDetailWithOutage = ({
     staleTime: STALE_TIMES.MEDIUM,
 
     enabled:
-      nodeType === "simulation" || nodeType === "historical"
+      forceEnabled &&
+      (nodeType === "simulation" || nodeType === "historical"
         ? !!version && !!ompId
-        : !!outageId && (!clickedNode || !!ompId),
+        : !!outageId && (!clickedNode || !!ompId)),
   });
 };
 export const useOutageDetailCombinedDeductions = ({
   outageId,
   page = 1,
   pageSize = 10,
-  appliedFilters=[],
+  appliedFilters = [],
 }: {
   outageId: number;
   page?: number;

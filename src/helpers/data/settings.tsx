@@ -6,33 +6,36 @@ import { RotateArrowSvg } from "@/assets/icons/rotate-arrow-svg";
 import { TrashSvg } from "@/assets/icons/trash-svg";
 import { EditSvg } from "@/assets/icons/edit-svg";
 import { SettingsUserDataType } from "@/types/components/pages/settings";
-import { MailsSvg } from "@/assets/icons/mails-svg";
-import { EmailsSvg } from "@/assets/icons/emails-svg";
-import { OpenMailSvg } from "@/assets/icons/open-mail-svg";
+
 import { InterfaceSvg } from "@/assets/icons/interface-svg";
 import { ChartAnalyticsSvg } from "@/assets/icons/chart-analytics-svg";
 import { GearSvg } from "@/assets/icons/gear-svg";
+import { PlannedSmsSettingSvg } from "@/assets/icons/planned-sms-setting-svg";
+import { UnplannedSmsSettingSvg } from "@/assets/icons/unplanned-sms-setting-svg";
+import { GeneralSmsSettingSvg } from "@/assets/icons/general-sms-setting-svg";
+import { UsersSettingSvg } from "@/assets/icons/users-settings-svg";
+import { RolesSettingSvg } from "@/assets/icons/roles-setting-svg";
 export const settingsTopCards = [
   {
     title: "Planlı SMS Ayarları",
     btnText: "Ayarları Görüntüle",
     id: 0,
     type: "planned",
-    icon: <MailsSvg />,
+    icon: <PlannedSmsSettingSvg />,
   },
   {
     title: "Plansız SMS Ayarları",
     btnText: "Ayarları Görüntüle",
     id: 1,
     type: "unPlanned",
-    icon: <EmailsSvg />,
+    icon: <UnplannedSmsSettingSvg />,
   },
   {
     title: "Genel SMS Ayarları",
     btnText: "Ayarları Görüntüle",
     id: 2,
     type: "general",
-    icon: <OpenMailSvg />,
+    icon: <GeneralSmsSettingSvg />,
   },
 ];
 export const settingsBotCards = [
@@ -41,11 +44,13 @@ export const settingsBotCards = [
     primaryBtnText: "Yönetim",
     secondaryBtnText: "Ayarları Görüntüle",
     id: 0,
+    icon: <UsersSettingSvg />,
   },
   {
     title: "Rol ve Yetki Ayarları ",
     secondaryBtnText: "Rol ve Yetkileri Görüntüle",
     id: 1,
+    icon: <RolesSettingSvg />,
   },
 ];
 export const plannedSmsTabs = [

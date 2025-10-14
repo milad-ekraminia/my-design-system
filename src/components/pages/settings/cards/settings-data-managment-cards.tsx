@@ -1,4 +1,5 @@
-import { SecuritySvg } from "@/assets/icons/security-svg";
+import { DataSettingSvg } from "@/assets/icons/data-setting-svg";
+import { ServersSvg } from "@/assets/icons/servers-svg";
 import { Button } from "@/components/ui/button/button";
 import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
 interface SettingsDataManagmentCardsProps {
@@ -9,12 +10,16 @@ const SettingsDataManagmentCards = ({
 }: SettingsDataManagmentCardsProps) => {
   return (
     <div className="settings-cards">
-      <h2 className="settings-cards__title">Veri Yönetimi</h2>
+      <h2 className="settings-cards__title">
+        <span>
+          <ServersSvg width="24" height="24" stroke="#344054" />
+        </span>
+        <span> Veri Yönetimi</span>
+      </h2>
       <CardsWrapper variant="settings-data-cards">
         <div className="settings-top-cards">
           <div className="settings-top-cards__item">
             <div className="settings-top-cards__item-info">
-              <SecuritySvg />
               <h2 className="card-title">KVKK Ayarları</h2>
             </div>
             <div className="settings-top-cards__item-actions">
@@ -24,6 +29,9 @@ const SettingsDataManagmentCards = ({
               >
                 Ayarları Görüntüle
               </Button>
+            </div>
+            <div className="settings-top-cards__item-icon">
+              <DataSettingSvg />
             </div>
           </div>
         </div>

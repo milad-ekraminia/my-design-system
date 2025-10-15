@@ -10,6 +10,7 @@
   transition: opacity 0.4s ease;
   z-index: 1;
   background-color: transparent; /* default */
+  overflow: auto;
   .sideBar-modal-content {
     position: absolute;
     top: 0;

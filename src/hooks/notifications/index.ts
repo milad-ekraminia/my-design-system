@@ -23,11 +23,7 @@ import { fetchStationIdFromCbsId } from "@/services/notifications/stationIdFromC
 import { fetchStationWithAddress } from "@/services/notifications/stationWithAddres";
 import { CardParams } from "@/types/services/cards";
 import { TableFilter } from "@/types/table-filter";
-import {
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSelector } from "react-redux";
 export const useActiveNotificationCount = (params: CardParams) => {
   const refreshInterval = useSelector(
@@ -146,14 +142,20 @@ export const useCreatePlannedOutage = () => {
   });
 };
 
-export const useStationIdFromCbsId = ({ cbsIds }: { cbsIds: any }) => {
+export const useStationIdFromCbsId = ({
+  cbsIds,
+  enabled = true,
+}: {
+  cbsIds: any;
+  enabled?: boolean;
+}) => {
   return useQuery({
     queryKey: ["GetStationIdFromGisId", cbsIds],
     queryFn: () =>
       fetchStationIdFromCbsId({
         cbsIds,
       }),
-    enabled: cbsIds?.length > 0,
+    enabled: enabled && cbsIds?.length > 0,
     staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
 };

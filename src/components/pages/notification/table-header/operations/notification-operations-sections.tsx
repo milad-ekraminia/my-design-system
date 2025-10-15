@@ -127,18 +127,15 @@ const NotificationOperationsSections = ({
           errors={errors}
         />
       </NotificationModal>
-      {drawerValues?.type == "plansız" ? (
         <CreateUnplannedOutage
           drawerValues={drawerValues}
           onClose={() => {
             setIsDrawerOpen(false);
           }}
-          isOpen={isDrawerOpen}
+          isOpen={drawerValues?.type == "plansız" && isDrawerOpen}
           data={notifData}
           selectedRows={selectedRows}
         />
-      ) : null}
-      {tableDrawer ? (
         <AssignToInterruption
           onClose={() => {
             setTableDrawer(false);
@@ -147,7 +144,6 @@ const NotificationOperationsSections = ({
           drawerValues={drawerValues}
           selectedRows={selectedRows}
         />
-      ) : null}
       {isDetailsDrawerOpen ? (
         <DetailsDrawer
           isOpen={isDetailsDrawerOpen}

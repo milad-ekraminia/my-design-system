@@ -39,7 +39,7 @@ export const CreateUnplannedOutage = ({
     fullAddressData,
     ompData,
     loadingStates,
-  } = useDrawerFormLogic({ selectedRows, data, onClose });
+  } = useDrawerFormLogic({ selectedRows, data, onClose, isOpen });
   const addressSelectOptions = createUnplannedOutageSelectOptions[0];
   const ompSelectOptions = createUnplannedOutageSelectOptions[1];
   const tabs = [

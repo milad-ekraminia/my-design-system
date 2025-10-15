@@ -5,11 +5,12 @@ import {
 } from "@/services/notifications/get-address";
 import { useQuery } from "@tanstack/react-query";
 
-export const useCityAddressData = () => {
+export const useCityAddressData = ({ enabled }: { enabled?: boolean }) => {
   return useQuery({
     queryKey: ["getCitiesAddresses"],
     queryFn: () => fetchAddress({}),
     staleTime: STALE_TIMES.SHORT, // 15 seconds
+    enabled,
   });
 };
 export const useDistrictsAddressData = ({

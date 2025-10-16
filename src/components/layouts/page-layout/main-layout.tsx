@@ -36,14 +36,6 @@ const MainLayout = ({
     id,
   } = useSelector((state: any) => state.drawer);
   const fullscreen = useSelector((state: any) => state.ogssLayout.fullscreen);
-
-          console.log(
-            `🚀 ~ type == "plannedOutage" && isOpen:`,
-            type == "plannedOutage" && isOpen,
-            type
-          );
-
-
   return (
     <ToastProvider>
       <div className="layout">
@@ -69,31 +61,31 @@ const MainLayout = ({
           {!fullscreen ? <Footer /> : null}
         </div>
       </div>
-        <Drawer
-          isOpen={type == "notification" && !!isOpen}
-          onClose={() => dispatch(closeDrawer())}
-          title={drawerTitle}
-          size={"lg"}
-          hasFooter={false}
-        >
-          <div className="outage-details-drawer">
-            <Details />
-          </div>
-        </Drawer>
-        <DetailDrawerWrapper
-          selectedRows={[id as number]}
-          isDrawerOpen={type == "outage" && !!isOpen}
-          closeDrawer={() => {
-            dispatch(closeDrawer());
-          }}
-        />
-        <PlannedDetailDrawer
-          selectedRows={[id as number]}
-          isDrawerOpen={type == "plannedOutage" && isOpen}
-          closeDrawer={() => {
-            dispatch(closeDrawer());
-          }}
-        />
+      <Drawer
+        isOpen={type == "notification" && !!isOpen}
+        onClose={() => dispatch(closeDrawer())}
+        title={drawerTitle}
+        size={"lg"}
+        hasFooter={false}
+      >
+        <div className="outage-details-drawer">
+          <Details />
+        </div>
+      </Drawer>
+      <DetailDrawerWrapper
+        selectedRows={[id as number]}
+        isDrawerOpen={type == "outage" && !!isOpen}
+        closeDrawer={() => {
+          dispatch(closeDrawer());
+        }}
+      />
+      <PlannedDetailDrawer
+        selectedRows={[id as number]}
+        isDrawerOpen={type == "plannedOutage" && isOpen}
+        closeDrawer={() => {
+          dispatch(closeDrawer());
+        }}
+      />
     </ToastProvider>
   );
 };

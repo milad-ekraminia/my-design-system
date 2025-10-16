@@ -149,19 +149,16 @@ const OutageOperationSections = ({
         />
       ) : null}
       {/* create planned outage */}
-      {drawerValues?.formType == "plansiz" ? (
         <NotificationCreateUnplannedOutageForm
           drawerValues={drawerValues}
           onClose={() => {
             setIsDrawerOpen(false);
           }}
-          isOpen={isDrawerOpen}
+          isOpen={drawerValues?.formType == "plansiz"  && isDrawerOpen}
         />
-      ) : null}
       {/* energize drawer */}
-      {drawerValues?.type == "energy" ? (
         <EnergizeDrawer
-          isDrawerOpen={isDrawerOpen}
+          isDrawerOpen={drawerValues?.type == "energy"  && isDrawerOpen}
           setIsDrawerOpen={setIsDrawerOpen}
           drawerValues={drawerValues}
           selectedRows={selectedRows}
@@ -176,30 +173,25 @@ const OutageOperationSections = ({
             ["GetPlannedStatusCountThree"],
           ]}
         />
-      ) : null}
 
       {/* create unplanned outage form  */}
-      {drawerValues?.formType == "planlı" ? (
         <CreatePlannedOutageForm
           drawerValues={drawerValues}
           onClose={() => {
             setIsDrawerOpen(false);
           }}
-          isOpen={isDrawerOpen}
+          isOpen={drawerValues?.formType == "planlı" && isDrawerOpen}
           data={outageData}
           selectedRows={selectedRows}
         />
-      ) : null}
       {/* detail drawer */}
-      {drawerValues?.type == "data" ? (
         <DetailDrawerWrapper
           selectedRows={selectedRows}
-          isDrawerOpen={isDrawerOpen}
+          isDrawerOpen={drawerValues?.type == "data" && isDrawerOpen}
           closeDrawer={() => {
             setIsDrawerOpen(false);
           }}
         />
-      ) : null}
       {/* tree drawer */}
       <Drawer
         isOpen={treeChartModal}

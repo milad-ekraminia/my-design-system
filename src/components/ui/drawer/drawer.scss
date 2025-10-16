@@ -21,7 +21,10 @@
     transform: translateX(100%);
     transition: transform 0.4s ease;
     will-change: transform;
+    overflow: auto;
+          @include flex-center(space-between, flex-start);
 
+    flex-direction: column;
     &__close-btn {
       position: absolute;
       top: 2%;
@@ -56,7 +59,8 @@
       width: 100%;
       padding: var(--spacing-xl) var(--spacing-3xl);
       height: 100%;
-      overflow: auto;
+      overflow: hidden;
+      overflow-y: auto;
     }
 
     &__footer {

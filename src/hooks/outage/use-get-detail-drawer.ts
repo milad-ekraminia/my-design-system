@@ -135,19 +135,22 @@ export const useOutageDetailLogs = ({
   outageId,
   page = 1,
   pageSize = 10,
+  appliedFilters,
 }: {
   outageId: number;
   page?: number;
   pageSize?: number;
+  appliedFilters?: TableFilter[];
 }) => {
   return useQuery({
-    queryKey: ["CheckLogs", outageId, page, pageSize],
+    queryKey: ["CheckLogs", outageId, page, pageSize, appliedFilters],
 
     queryFn: () =>
       fetchOutageDetailLogs({
         outageId,
         page: page + 1,
         pageSize,
+        appliedFilters,
       }),
     staleTime: STALE_TIMES.MEDIUM, // 5 minutes
     enabled: !!outageId,

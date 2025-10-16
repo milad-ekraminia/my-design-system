@@ -1032,12 +1032,31 @@ export const stepsTabColumn = (
   },
 ];
 
-export const logTabColumn = [
+export const logTabColumn = (
+  appliedFilters: TableFilter[] = [],
+  onFilterChange?: (
+    key: string,
+    filterType: string,
+    value: string | number | { start?: string; end?: string }
+  ) => void
+) => [
   {
     header: "Kullanıcı",
     accessorKey: "kullanici",
     flex: "unset",
     size: 430,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "kullanici");
+      return (
+        <TextFilter
+          columnKey="kullanici"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
   {
     header: "Tarih",
@@ -1052,6 +1071,24 @@ export const logTabColumn = [
 
       return dateFormater(raw);
     },
+    filterComponent: () => {
+      const filter = appliedFilters.find(
+        (f) => f.key === "tarih" && f.filterType === "between"
+      );
+
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
+
+      return (
+        <DateRangeFilter
+          onFilterChange={onFilterChange ?? noop}
+          value={value}
+          type={"tarih"}
+        />
+      );
+    },
   },
   {
     header: "Açıklama",
@@ -1059,6 +1096,18 @@ export const logTabColumn = [
     flex: "unset",
     size: 420,
     sortType: "numeric", // Sort behavior
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "aciklama");
+      return (
+        <TextFilter
+          columnKey="aciklama"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
 ];
 export const outageArchiveTableColumns = (

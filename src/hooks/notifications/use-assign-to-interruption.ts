@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { useAssignToInterruptionPost } from "@/hooks/notifications";
 import { useToast } from "@/providers/toast-provider";
 import { useQueryClient } from "@tanstack/react-query";
-export const useAssignToInterruptionTableLogic = (tableName: string) => {
+export const useAssignToInterruptionTableLogic = (tableName: string, isOpen?:boolean) => {
   const {
     filters: appliedFilters,
     setFilter: onFilterChange,
@@ -21,6 +21,7 @@ export const useAssignToInterruptionTableLogic = (tableName: string) => {
     appliedFilters,
     fetchHook: useOutages,
     getRowId: (item) => item.outageId,
+    enabledFetch: isOpen,
   });
 
   useEffect(() => {

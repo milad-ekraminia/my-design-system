@@ -1,11 +1,6 @@
-import { BrokenCheckSvg } from "@/assets/icons/broken-check-svg";
 import { PdfFileSvg } from "@/assets/icons/pdf-file-svg";
 import { TrashSvg } from "@/assets/icons/trash-svg";
-import DateInput from "@/components/ui/input/date-input/date-input";
-import { Input } from "@/components/ui/input/Input";
-import SelectInput from "@/components/ui/input/select-input/select-input";
 import { dateFormater } from "../format-data";
-import { getTodayDate } from "../get-today-date";
 import {
   DocumentTypes,
   OutageCauseTypes,
@@ -18,38 +13,7 @@ import { DownloadSvgIcon } from "@/assets/icons/download-svg-icon";
 import { XlsFileSvg } from "@/assets/icons/xls-file-svg";
 import { JpegFileSvg } from "@/assets/icons/jpeg-file-svg";
 import { DocxFileSvg } from "@/assets/icons/docx-file-svg";
-
-const todayDate = getTodayDate();
-
-const citySelectOptions = [
-  {
-    displayName: "",
-    value: 1,
-    id: 1,
-  },
-];
-const districtSelectOptions = [
-  {
-    displayName: "",
-    value: 1,
-    id: 1,
-  },
-];
-const outageStatusTypeIdSelectOptions = [
-  {
-    displayName: "",
-    value: 1,
-    id: 1,
-  },
-];
-
-const outageTypeIdSelectOptions = [
-  {
-    displayName: "",
-    value: 1,
-    id: 1,
-  },
-];
+import { AlertSvg } from "@/assets/icons/alert-svg";
 
 export const outageOperationColumns = [
   {
@@ -186,131 +150,6 @@ export const drawerFormsSelectOptions = [
   },
 ];
 
-export const plannedOutageColumn = (
-  handleRowClick: (rowData: number, type: string) => void
-) => [
-  {
-    header: "Kesinti Numarası",
-    accessorKey: "kesintiNumarası",
-    flex: "unset",
-    size: 150,
-
-    cell: ({ getValue }: any) => (
-      <button
-        className="outage-document-cell"
-        onClick={() => handleRowClick(getValue(), "outage")}
-        style={{
-          cursor: "pointer",
-          color: "blue",
-          background: "none",
-          fontSize: "16px",
-          textDecorationLine: "underline",
-        }}
-      >
-        <span>{getValue()}</span>
-      </button>
-    ),
-  },
-
-  {
-    header: "İl",
-    accessorKey: "province",
-    flex: "unset",
-    size: 100,
-  },
-
-  {
-    header: "İlçe",
-    accessorKey: "district",
-    flex: "unset",
-    size: 100,
-  },
-  {
-    header: "Mahalle",
-    accessorKey: "neighbourhood",
-    flex: "unset",
-    size: 100,
-  },
-
-  {
-    header: "CBS ID",
-    accessorKey: "cbsId",
-    flex: "unset",
-    size: 100,
-  },
-];
-
-export const archiveOutageColumn = (
-  handleRowClick: (rowData: number, type: string) => void
-) => [
-  {
-    header: "Kesinti Numarası",
-    accessorKey: "kesintiNumarası",
-    flex: "unset",
-    size: 150,
-
-    cell: ({ getValue }: any) => (
-      <button
-        className="outage-document-cell"
-        onClick={() => handleRowClick(getValue(), "outage")}
-        style={{
-          cursor: "pointer",
-          color: "blue",
-          background: "none",
-          fontSize: "16px",
-          textDecorationLine: "underline",
-        }}
-      >
-        <span>{getValue()}</span>
-      </button>
-    ),
-  },
-
-  {
-    header: "İl",
-    accessorKey: "province",
-    flex: "unset",
-    size: 100,
-  },
-
-  {
-    header: "İlçe",
-    accessorKey: "district",
-    flex: "unset",
-    size: 100,
-  },
-  {
-    header: "Mahalle",
-    accessorKey: "neighbourhood",
-    flex: "unset",
-    size: 100,
-  },
-
-  {
-    header: "CBS ID",
-    accessorKey: "cbsId",
-    flex: "unset",
-    size: 100,
-  },
-  {
-    header: "Etkilenen Müşteri Sayısı",
-    accessorKey: "source",
-    flex: "unset",
-    size: 200,
-  },
-  {
-    header: "Başlangıç Tarihi",
-    accessorKey: "startDate",
-    flex: "unset",
-    size: 200,
-  },
-  {
-    header: "Bitiş Tarihi",
-    accessorKey: "endDate",
-    flex: "unset",
-    size: 200,
-  },
-];
 export const outageDetailsTabs = [
   {
     title: "DETAY",
@@ -362,7 +201,7 @@ export const getOutageDetailsColumns = ({
     header: "Doküman Id",
     accessorKey: "id",
     flex: "unset",
-    size: 150,
+    size: 250,
     cell: ({ row }: any) => {
       const info = row?.original;
       const itemType = DocumentTypes[info?.documentTypeId];
@@ -388,7 +227,6 @@ export const getOutageDetailsColumns = ({
     accessorKey: "documentTypeId",
     flex: "unset",
     cell: ({ row }: any) => {
-      console.log("aaaa");
       const documentTypeId = DocumentTypes[row.original.documentTypeId];
       return (
         <>
@@ -429,32 +267,7 @@ export const getOutageDetailsColumns = ({
     ),
   },
 ];
-export const outageDetailDocumentDownloadList = [
-  {
-    id: 1,
-    img: <PdfFileSvg />,
-    title: "requirements.pdf",
-    size: "200 KB",
-    icon: <BrokenCheckSvg />,
-    complition: 30,
-  },
-  {
-    id: 2,
-    img: <PdfFileSvg />,
-    title: "requirements.pdf",
-    size: "200 KB",
-    icon: <BrokenCheckSvg />,
-    complition: 80,
-  },
-  {
-    id: 3,
-    img: <PdfFileSvg />,
-    title: "requirements.pdf",
-    size: "200 KB",
-    icon: <TrashSvg stroke="#475467" />,
-    complition: 50,
-  },
-];
+
 export const detailsOutageData = [
   {
     id: 1,
@@ -500,6 +313,7 @@ export const detailsOutageData = [
     id: 9,
     title: "Etkilenen Abone Sayısı",
     value: "affectedCustomerCount",
+    Icon: <AlertSvg width="16" height="16" stroke="#344054" />,
   },
 ];
 export const detailsLocationData = [
@@ -554,7 +368,7 @@ export const redirectOutage = [
   { title: "İlçe", value: "Sur" },
 ];
 
-export const tabTwoColumn = (
+export const detailInteruptionTabColumn = (
   handleRowClick: (rowData: number, type: string) => void
 ) => [
   {
@@ -564,15 +378,8 @@ export const tabTwoColumn = (
     size: 200,
     cell: ({ getValue }: any) => (
       <button
-        className="outage-document-cell"
+        className="outage-document-cell linked-button"
         onClick={() => handleRowClick(getValue(), "outage")}
-        style={{
-          cursor: "pointer",
-          color: "blue",
-          background: "none",
-          fontSize: "16px",
-          textDecorationLine: "underline",
-        }}
       >
         <span>{getValue()}</span>
       </button>
@@ -636,7 +443,7 @@ export const tabTwoColumn = (
   },
 ];
 
-export const tabThreeColumn = (
+export const notificationTabColumn = (
   handleRowClick: (id: any, rowData: any, type: string) => void,
   t: TFunction
 ) => [
@@ -649,17 +456,10 @@ export const tabThreeColumn = (
 
       return (
         <button
-          className="outage-document-cell"
+          className="outage-document-cell linked-button"
           onClick={() =>
             handleRowClick(info?.notificationId, info, "notification")
           }
-          style={{
-            cursor: "pointer",
-            color: "blue",
-            background: "none",
-            fontSize: "16px",
-            textDecorationLine: "underline",
-          }}
         >
           <span>{info?.notificationId}</span>
         </button>
@@ -676,15 +476,8 @@ export const tabThreeColumn = (
 
       return (
         <button
-          className="outage-document-cell"
+          className="outage-document-cell linked-button"
           onClick={() => handleRowClick(info?.outageId, info, "outage")}
-          style={{
-            cursor: "pointer",
-            color: "blue",
-            background: "none",
-            fontSize: "16px",
-            textDecorationLine: "underline",
-          }}
         >
           <span>{info?.outageId}</span>
         </button>
@@ -720,24 +513,6 @@ export const tabThreeColumn = (
       );
     },
   },
-  {
-    header: "İl",
-    accessorKey: "",
-    flex: "unset",
-    size: 100,
-  },
-  {
-    header: "İlçe",
-    accessorKey: "",
-    flex: "unset",
-    size: 100,
-  },
-  {
-    header: "Mahalle ",
-    accessorKey: "",
-    flex: "unset",
-    size: 100,
-  },
 
   {
     header: "OMP Adı",
@@ -765,7 +540,7 @@ export const tabThreeColumn = (
   },
 ];
 
-export const tabFourColumn = [
+export const devicesTabColumn = [
   {
     header: "Cihaz Seri Numarası",
     accessorKey: "sourceSystemDeviceId",
@@ -818,7 +593,7 @@ export const tabFourColumn = [
   },
 ];
 
-export const tabFiveColumn = (
+export const stepsTabColumn = (
   handleRowClick: (id: any, rowData: number, type: string) => void
 ) => [
   {
@@ -833,36 +608,14 @@ export const tabFiveColumn = (
     accessorKey: "outageNumber",
     flex: "unset",
     size: 200,
-    sortType: "numeric", // Sort behavior
-    // cell: ({ getValue }) => (
-    //   <button
-    //     className="outage-document-cell"
-    //     onClick={() => handleRowClick(getValue(), "outage")}
-    //     style={{
-    //       cursor: "pointer",
-    //       color: "blue",
-    //       background: "none",
-    //       fontSize: "16px",
-    //       textDecorationLine: "underline",
-    //     }}
-    //   >
-    //     <span>{getValue()}</span>
-    //   </button>
-    // ),
+    sortType: "numeric",
     cell: ({ row }: any) => {
       const info = row.original;
 
       return (
         <button
-          className="outage-document-cell"
+          className="outage-document-cell linked-button"
           onClick={() => handleRowClick(info?.outageNumber, info, "outage")}
-          style={{
-            cursor: "pointer",
-            color: "blue",
-            background: "none",
-            fontSize: "16px",
-            textDecorationLine: "underline",
-          }}
         >
           <span>{info?.outageNumber}</span>
         </button>
@@ -915,17 +668,20 @@ export const tabFiveColumn = (
   },
 ];
 
-export const tabSixColumn = [
+export const logTabColumn = [
   {
     header: "Kullanıcı",
     accessorKey: "kullanici",
     flex: "unset",
+    size: 430,
   },
   {
     header: "Tarih",
     accessorKey: "tarih",
     flex: "unset",
     sortType: "numeric", // Sort behavior
+    size: 430,
+
     cell: (info: any) => {
       const raw = info.getValue();
       if (!raw) return "-";
@@ -937,7 +693,7 @@ export const tabSixColumn = [
     header: "Açıklama",
     accessorKey: "aciklama",
     flex: "unset",
-    size: 600,
+    size: 420,
     sortType: "numeric", // Sort behavior
   },
 ];
@@ -951,28 +707,14 @@ export const outageArchiveTableColumns = (
     flex: "unset",
     size: 200,
     sortType: "numeric",
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
+
     cell: ({ row }: any) => {
       const info = row.original;
 
       return (
         <button
-          className="outage-document-cell"
+          className="outage-document-cell linked-button"
           onClick={() => handleRowClick(info)}
-          style={{
-            cursor: "pointer",
-            color: "blue",
-            background: "none",
-            fontSize: "16px",
-            textDecorationLine: "underline",
-          }}
         >
           <span>{info?.outageId}</span>
         </button>
@@ -984,46 +726,18 @@ export const outageArchiveTableColumns = (
     accessorKey: "city", // (Dropdown)
     flex: "unset",
     size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={citySelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
   },
   {
     header: "İlçe",
     accessorKey: "district", // (Dropdown)
     flex: "unset",
     size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={districtSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
   },
   {
     header: "Mahalle",
     accessorKey: "neighborhood", // (Input)
     flex: "unset",
     size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <Input
-          placeholder="Değeri Gir"
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
   },
   {
     header: "Başlangıç Zamanı",
@@ -1035,14 +749,6 @@ export const outageArchiveTableColumns = (
       if (!raw) return "-";
       return dateFormater(raw);
     },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <DateInput
-          value={todayDate}
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
   },
   {
     header: "Bitiş Zamanı",
@@ -1057,30 +763,13 @@ export const outageArchiveTableColumns = (
       // otherwise format as normal
       return dateFormater(raw);
     },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <DateInput
-          value={todayDate}
-          onChange={(e) => onFilterChange(e.target.value)}
-        />
-      </div>
-    ),
   },
   {
     header: "Kesinti Sebebi",
     accessorKey: "cause", // (Dropdown)
     flex: "unset",
     size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={outageTypeIdSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
+
     cell: ({ row }: any) => {
       const cause = OutageCauseTypes[row.original.cause];
       return <>{cause ? t(`Enum.${cause}`, { defaultValue: cause }) : "-"}</>;
@@ -1102,32 +791,13 @@ export const outageArchiveTableColumns = (
 
       return <>{translated}</>;
     },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={outageTypeIdSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
   },
   {
     header: "Kesinti Nedeni",
     accessorKey: "reason", // (Dropdown)
     flex: "unset",
     size: 150,
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={outageTypeIdSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
+
     cell: ({ row }: any) => {
       const reason = OutageReasonTypes[row.original.reason];
       return (
@@ -1152,15 +822,5 @@ export const outageArchiveTableColumns = (
         </span>
       );
     },
-    filterComponent: (onFilterChange: (value: string | number) => void) => (
-      <div className="table-header-filter-content">
-        <SelectInput
-          placeholder="Eşittir"
-          options={outageStatusTypeIdSelectOptions}
-          setValue={(value: number) => onFilterChange(value)}
-        />
-        <div className="second-element"></div>
-      </div>
-    ),
   },
 ];

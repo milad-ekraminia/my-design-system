@@ -1,15 +1,19 @@
 import { getFormDataPost } from "@/lib/api-method/api-method-functions";
+import { PlannedOutageApiResponse } from "@/types/components/pages/planned-outage";
 import { TableFilter } from "@/types/table-filter";
 
 export async function fetchOutageApprovedGrid({
   page,
   pageSize,
   appliedFilters,
+  sorting,
 }: {
   page: number;
   pageSize: number;
   appliedFilters: TableFilter[];
-}) {
+  sorting?: { field: string; direction: "Asc" | "Desc" } | null;
+}): Promise<PlannedOutageApiResponse> {
+  
   const normalizedFilters = appliedFilters.map((filter) => {
     let normalizedValue = filter.value;
 
@@ -33,21 +37,25 @@ export async function fetchOutageApprovedGrid({
   });
 
   const hasStatusFilter = normalizedFilters.some(
-    (filter) => filter.key === "StatusCode"
+    (filter) => filter.key === "statusCode"
   );
 
   const filters = hasStatusFilter
     ? normalizedFilters
     : [
         {
-          key: "StatusCode",
-          value: "2",
+          key: "statusCode",
+          value: "2,3,4,5",
           filterType: "equals",
         },
         ...normalizedFilters,
       ];
 
-  return await getFormDataPost({
+  const sortingString = sorting
+    ? `${sorting.field} ${sorting.direction}`
+    : "plannedOutageId Desc";
+
+  return await getFormDataPost<PlannedOutageApiResponse>({
     endPoint: `planned-status-list`,
     type: "post",
     formData: {
@@ -55,7 +63,7 @@ export async function fetchOutageApprovedGrid({
         filters,
         pageNumber: page,
         pageSize: pageSize,
-        sorting: "outageId",
+        sorting: sortingString,
       },
     },
   });

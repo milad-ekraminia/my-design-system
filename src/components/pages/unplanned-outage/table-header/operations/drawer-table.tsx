@@ -1,14 +1,12 @@
 import Drawer from "@/components/ui/drawer/drawer";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import Table from "@/components/ui/Table/table";
+import { useTableColumns } from "@/hooks/use-table-columns";
 import { useState } from "react";
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
-  title: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   data: any;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   columns: any;
 }
 
@@ -23,7 +21,10 @@ export const DrawerTable = ({
   const submitHandler = () => {
     setShowNotification(true);
   };
-
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "unPlannedOutageDrawerTableColumns",
+    allColumns: columns,
+  });
   return (
     <>
       <Drawer
@@ -34,13 +35,15 @@ export const DrawerTable = ({
       >
         <Table
           data={data}
-          columns={columns}
+          columns={effectiveColumns}
           isLoading={false}
           renderLoading={() => <div>Loading...</div>}
           maxHeight="400px"
           selectedItem={chosenValue}
           setRadioSelect={setChosenValue}
           hasRadio
+          columnOrder={columnOrder}
+          setColumnOrder={setColumnOrder}
         />
       </Drawer>
       <NotificationModal

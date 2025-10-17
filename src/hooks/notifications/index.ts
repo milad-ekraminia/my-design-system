@@ -1,3 +1,4 @@
+import { STALE_TIMES } from "@/helpers/data/query";
 import { fetchActiveNotificationCount } from "@/services/dashboard/cards";
 import {
   fetchAssignToInterruption,
@@ -22,29 +23,45 @@ import { fetchStationIdFromCbsId } from "@/services/notifications/stationIdFromC
 import { fetchStationWithAddress } from "@/services/notifications/stationWithAddres";
 import { CardParams } from "@/types/services/cards";
 import { TableFilter } from "@/types/table-filter";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { useSelector } from "react-redux";
 export const useActiveNotificationCount = (params: CardParams) => {
+  const refreshInterval = useSelector(
+    (state: any) => state.refresh["notification"] ?? false
+  );
   return useQuery({
-    queryKey: ["ActiveNotificationCount", params], // cache will vary by param
+    queryKey: ["ActiveNotificationCount", "notification", params], // cache will vary by param
     queryFn: () => fetchActiveNotificationCount(params),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
+    refetchInterval: refreshInterval,
   });
 };
 
 export const useFetchCancelNotificationCount = () => {
+  const refreshInterval = useSelector(
+    (state: any) => state.refresh["notification"] ?? false
+  );
   return useQuery({
-    queryKey: ["CancelNotificationCount"], // cache will vary by param
+    queryKey: ["CancelNotificationCount", "notification"], // cache will vary by param
     queryFn: fetchCancelNotificationCount,
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
+    refetchInterval: refreshInterval,
   });
 };
 
 export const useFetchOutagesAssignedNotificationCount = () => {
+  const refreshInterval = useSelector(
+    (state: any) => state.refresh["notification"] ?? false
+  );
   return useQuery({
-    queryKey: ["OutagesAssignedNotificationCount"], // cache will vary by param
+    queryKey: ["OutagesAssignedNotificationCount", "notification"], // cache will vary by param
     queryFn: fetchOutagesAssignedNotificationCount,
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
+    refetchInterval: refreshInterval,
   });
 };
 
@@ -67,16 +84,32 @@ export const useNotificationCards = (params: CardParams) => {
     },
   };
 };
+
 export const useNotifcation = (
   page: number = 1,
-  pageSize = 10,
-  appliedFilters: TableFilter[] = []
+  pageSize: number = 10,
+  appliedFilters: TableFilter[] = [],
+  sorting?: { field: string; direction: "Asc" | "Desc" } | null
 ) => {
+  const refreshInterval = useSelector(
+    (state: { refresh: Record<string, number | false> }) =>
+      state.refresh["notification"] ?? false
+  );
+
   return useQuery({
-    queryKey: ["NotificationGrid", page, pageSize, appliedFilters],
-    queryFn: () =>
-      fetchNotificationGrid({ page: page + 1, pageSize, appliedFilters }),
-    staleTime: 1000 * 60 * 5,
+    queryKey: ["NotificationGrid", page, pageSize, appliedFilters, sorting],
+    queryFn: async () => {
+      const response = await fetchNotificationGrid({
+        page: page + 1, // careful: page indexing here
+        pageSize,
+        appliedFilters,
+        sorting,
+      });
+
+      return response;
+    },
+    staleTime: STALE_TIMES.MEDIUM,
+    refetchInterval: refreshInterval || undefined,
   });
 };
 const keysToInvalidate = [
@@ -108,14 +141,12 @@ export const useCreateUnplannedOutage = () => {
   });
 };
 export const useCreatePlannedOutage = () => {
-  console.log("esfsef");
   return useMutation({
     mutationFn: PostCreatePlannedOutage,
   });
 };
 
 export const useStationIdFromCbsId = ({ cbsIds }: { cbsIds: any }) => {
-  console.log("🚀 ~ useStationIdFromCbsId ~ cbsIds:", cbsIds);
   return useQuery({
     queryKey: ["GetStationIdFromGisId", cbsIds],
     queryFn: () =>
@@ -123,8 +154,7 @@ export const useStationIdFromCbsId = ({ cbsIds }: { cbsIds: any }) => {
         cbsIds,
       }),
     enabled: cbsIds?.length > 0,
-
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
 };
 export const useStationWithAddress = ({
@@ -145,7 +175,7 @@ export const useStationWithAddress = ({
         stationId,
       }),
     enabled: !!city && !!district && !!neighborhood && !!stationId, // only run if all are filled
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
 };
 export const useAssignToInterruption = ({
@@ -163,7 +193,7 @@ export const useAssignToInterruption = ({
         outageId,
       }),
     enabled: notificationsId?.length > 0 && !!outageId,
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
 };
 export const useAssignToInterruptionPost = () => {
@@ -186,7 +216,7 @@ export const useSeperateInterruption = ({
         outageId,
       }),
     enabled: notificationsId?.length > 0 && !!outageId,
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
 };
 export const useSeperateToInterruptionPost = () => {

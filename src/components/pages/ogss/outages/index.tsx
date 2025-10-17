@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { ActionRows } from "./action-rows";
-import "./index.scss";
+import "./ogss-outages.scss";
 import { ListSideBar } from "./list-sidebar";
-import { getClassNames } from "@/helpers/get-class-names";
 import { ControllableTabs } from "@/components/ui/controllable-tabs";
 import { TreeFilter } from "./tree-filter";
 import OutageTreeChart from "./outage-tree";
@@ -10,28 +9,35 @@ import { InfoModal } from "./info-modal";
 import { useDispatch, useSelector } from "react-redux";
 import { useOutageTreeNodes } from "@/hooks/ogss/outage/use-outage-tree-nodes";
 import {
+  clearCheckedSystems,
   clearHighlightedNodes,
+  setCheckedSystems,
   setHighlightedNodes,
 } from "@/store/app/highlighted-nodes-slice";
 import { searchNodeInTree } from "@/helpers/get-matching-node-names";
-import { getNodesByMonitoringSystems } from "@/helpers/get-nodes-by-monitoring-system";
-import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 import type { HighlightType } from "@/store/app/highlighted-nodes-slice";
 import { clearAllOutageTabs } from "@/store/app/outage-tabs-slice";
 import { OutageTreeDetails } from "./outage-tree-detail";
 import { closeDrawer } from "@/store/app/drawer-slice";
+import { setFullscreen } from "@/store/app/ogss-layout-slice";
+import { transformTreeData } from "@/helpers/tree-utils";
+import { applyCheckedSystems } from "@/helpers/ogss-apply-checked-systems";
 export const TreeOutagesWrapper = () => {
   const dispatch = useDispatch();
+  const fullscreen = useSelector((state: any) => state.ogssLayout.fullscreen);
+  const checkedSystems = useSelector(
+    (state: any) => state.highlightedNodes.checkedSystems
+  );
   const [showFull, setShowFull] = useState(false);
   const [goUp, setGoUp] = useState(false);
-  const [rotate, setRotate] = useState(false);
+  const [rotate, setRotate] = useState<"horizontal" | "vertical">("vertical");
   const [showUnWatched, setShowUnWatched] = useState(true);
   const [showInformation, setShowInformation] = useState(false);
   const [searchValue, setSearchValue] = useState("");
-  const [checkedSystems, setCheckedSystems] = useState<string[]>([]);
 
-  // type MonitoringSystem = "OSOS" | "SCADA" | "YGVT";
-  type MonitoringSystem = "OSOS" | "SCADA";
+  const [data, setData] = useState<any>([]);
+  const [renderKey, setRenderKey] = useState(0);
+
   const tabs = useSelector((state: any) => state.outageTabs);
   const activeTab: any = Object.values(tabs).find((tab: any) => tab.isActive);
   const {
@@ -48,7 +54,7 @@ export const TreeOutagesWrapper = () => {
   };
   const onSearch = () => {
     const upperCaseSearchValue = searchValue.toUpperCase();
-    const matchedNodeNames = searchNodeInTree(treeData, upperCaseSearchValue);
+    const matchedNodeNames = searchNodeInTree(data, upperCaseSearchValue);
     if (matchedNodeNames.length > 0) {
       dispatch(
         setHighlightedNodes({
@@ -66,59 +72,16 @@ export const TreeOutagesWrapper = () => {
     dispatch(clearHighlightedNodes("markedNotification"));
     dispatch(clearHighlightedNodes("markedOutage"));
     dispatch(clearHighlightedNodes("markedDevice"));
-    setCheckedSystems([]);
+    dispatch(clearCheckedSystems());
   };
   const toggleCheckbox = (system: string, isChecked: boolean) => {
     const newChecked = isChecked
       ? [...checkedSystems, system]
-      : checkedSystems.filter((s) => s !== system);
+      : checkedSystems.filter((s: any) => s !== system);
 
-    setCheckedSystems(newChecked);
-
-    if (system === "İzlenmeyenler") {
-      if (treeData) {
-        const matched = isChecked
-          ? getNodesByMonitoringSystems(treeData, [], true)
-          : [];
-        dispatch(
-          setHighlightedNodes({ type: "unMarkedDevice", nodeNames: matched })
-        );
-      }
-    } else {
-      const validSystems = newChecked.filter((s): s is MonitoringSystem =>
-        ["OSOS", "SCADA"].includes(s)
-      );
-
-      if (treeData && validSystems.length > 0) {
-        const matched = getNodesByMonitoringSystems(
-          treeData,
-          validSystems,
-          false
-        );
-        dispatch(
-          setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
-        );
-      } else {
-        dispatch(
-          setHighlightedNodes({ type: "monitoringSystems", nodeNames: [] })
-        );
-      }
-    }
+    dispatch(setCheckedSystems(newChecked));
+    applyCheckedSystems(newChecked, data, dispatch);
   };
-
-  //     if (treeData) {
-  //        const validSystems = checkedSystems.filter(
-  //          (s): s is MonitoringSystem => ["OSOS", "SCADA"].includes(s)
-  //        );
-  //       const matched = checked
-  //         ? getNodesByMonitoringSystems(treeData, validSystems)
-  //         : [];
-  //       console.log("🚀 ~ handleMonitoringChange ~ matched:", matched);
-  //       dispatch(
-  //         setHighlightedNodes({ type: "monitoringSystems", nodeNames: matched })
-  //       );
-  //     }
-  // };
   useEffect(() => {
     return () => {
       // This runs when component unmounts (page is changed)
@@ -134,11 +97,32 @@ export const TreeOutagesWrapper = () => {
         dispatch(clearHighlightedNodes(type));
       });
       dispatch(clearAllOutageTabs());
+      dispatch(clearCheckedSystems());
     };
   }, []);
   const { isOpen, type, id, clickedNode, rowData } = useSelector(
     (state: any) => state.drawer
   );
+  useEffect(() => {
+    dispatch(setFullscreen(showFull));
+    return () => {
+      dispatch(setFullscreen(false));
+    };
+  }, [showFull, dispatch]);
+  useEffect(() => {
+    if (treeData) {
+      const transformed = transformTreeData(treeData);
+      setData(transformed);
+      setRenderKey((prev) => prev + 1);
+    } else {
+      setData([]);
+    }
+  }, [treeData]);
+  useEffect(() => {
+    if (data && checkedSystems.length > 0) {
+      applyCheckedSystems(checkedSystems, data, dispatch);
+    }
+  }, [data, checkedSystems, dispatch]);
   return (
     <>
       <div className="tree-outages">
@@ -154,7 +138,7 @@ export const TreeOutagesWrapper = () => {
           rotate={rotate}
         />
         <div className={"tree-outages__content"}>
-          <ListSideBar />
+          {!fullscreen ? <ListSideBar /> : null}
           <div className="outage-tree-wrapper">
             <ControllableTabs refreshHandler={handleRefetch} />
             <div className="tree-content">
@@ -169,9 +153,12 @@ export const TreeOutagesWrapper = () => {
               <OutageTreeChart
                 rotate={rotate}
                 goUp={goUp}
-                treeData={treeData}
                 isLoading={isLoading}
                 showUnWatched={showUnWatched}
+                data={data}
+                setData={setData}
+                renderKey={renderKey}
+                setShowUnWatched={setShowUnWatched}
               />
             </div>
           </div>
@@ -180,59 +167,7 @@ export const TreeOutagesWrapper = () => {
       {showInformation && (
         <InfoModal setIsOpen={setShowInformation} isOpen={showInformation} />
       )}
-      {showFull && (
-        <Modal
-          modalSize="full"
-          onClose={() => setShowFull(false)}
-          isOpen={showFull}
-        >
-          <div
-            className="tree-outages"
-            style={{
-              padding: "3rem 1rem 1rem 1rem",
-            }}
-          >
-            <ActionRows
-              showFull={showFull}
-              setShhowFull={setShowFull}
-              setGoUp={setGoUp}
-              goUp={goUp}
-              setRotate={setRotate}
-              showUnWatched={showUnWatched}
-              setShowUnWatched={setShowUnWatched}
-              setShowInformation={setShowInformation}
-              rotate={rotate}
-            />
-            <div
-              className={getClassNames("tree-outages__content", [
-                [true, "show-full"],
-              ])}
-            >
-              <ListSideBar />
-              <div className="outage-tree-wrapper">
-                <ControllableTabs refreshHandler={handleRefetch} />
-                <div className="tree-content">
-                  <TreeFilter
-                    searchValue={searchValue}
-                    setSearchValue={setSearchValue}
-                    onSearch={onSearch}
-                    handleMonitoringChange={toggleCheckbox}
-                    checkedSystems={checkedSystems}
-                    onClearSearch={onClearSearch}
-                  />
-                  <OutageTreeChart
-                    rotate={rotate}
-                    goUp={goUp}
-                    treeData={treeData}
-                    isLoading={isLoading}
-                    showUnWatched={showUnWatched}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </Modal>
-      )}
+
       {type == "outageTreeDetail" ? (
         <OutageTreeDetails
           selectedRows={[id as number]}

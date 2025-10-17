@@ -1,4 +1,4 @@
-import { JSX, useEffect, useState } from "react";
+import { JSX,  useState } from "react";
 import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { useArchiveOutage } from "@/hooks/outage/use-archive-outages";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
+import { useTableColumns } from "@/hooks/use-table-columns";
 
 interface ArchiveProps {
   selectedRows: number[];
@@ -22,10 +23,8 @@ interface ArchiveProps {
   onClose: () => void;
   title: string;
 
-  handleConfirm: any;
   onCancel: () => void;
 
-  formValues: any;
 }
 const ArchiveOutage = ({
   selectedRows,
@@ -34,8 +33,7 @@ const ArchiveOutage = ({
   isOpen,
   onClose,
   title,
-  formValues,
-  handleConfirm,
+
   onCancel,
 }: ArchiveProps) => {
   const queryClient = useQueryClient();
@@ -53,17 +51,6 @@ const ArchiveOutage = ({
     return outageId;
   };
 
-  const handleRowClick = (rowData: number) => {
-    dispatch(
-      openDrawer({
-        title: "TBC524",
-        type: "outage",
-        id: rowData,
-        rowData: outageRow(rowData),
-      })
-    );
-    onCancel();
-  };
   const handleTableRowClick = (rowData: any) => {
     dispatch(
       openDrawer({
@@ -102,32 +89,8 @@ const ArchiveOutage = ({
         },
       }
     );
-    // handleConfirm({ chosenRows: selectedRows, formValues });
   };
-  const notifText = (
-    <span className="archive-outage__title">
-      <span>Seçtiğiniz</span>
-      {selectedRows?.length > 0
-        ? selectedRows?.map((item: number, index: number) => (
-            <span key={item} className="archive-outage__title-items">
-              <button
-                className="item-id"
-                onClick={() => {
-                  handleRowClick(item);
-                }}
-              >
-                {item}
-              </button>
-              {index < selectedRows.length - 1 && <span>, </span>}
-            </span>
-          ))
-        : null}
 
-      <span>numaralı kesintiye </span>
-      <span>arşivlenecektir.</span>
-      <span> Onaylıyor musunuz?</span>
-    </span>
-  );
   const [selectedArchiveRows, setSelectedArchiveRows] = useState<number[]>(
     tableRows?.map((item) => {
       if (!!item?.reason && !!item?.cause && !!item?.outageSource) {
@@ -181,11 +144,12 @@ const ArchiveOutage = ({
   const deselectAllRows = () => {
     setSelectedArchiveRows([]);
   };
-  const renderContent = () => {
-    return <p className="archive-outage">{notifText}</p>;
-  };
-  const outageColumns = outageColumnsConfig(handleTableRowClick, t);
 
+  const outageColumns = outageColumnsConfig(handleTableRowClick, t);
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "plannedOutageArchive",
+    allColumns: outageColumns,
+  });
   return (
     <NotificationModal
       isOpen={isOpen}
@@ -196,7 +160,6 @@ const ArchiveOutage = ({
       submitButtonText={"Uygun Olan Kesintileri Arşivle"}
       cancelButtonText="Vazgeç"
       footerType="confirmationNotif"
-      // modalSize={"md"}
       description={modalValues?.description}
       disabled={!selectedArchiveRows[0] || selectedArchiveRows?.length < 1}
       modalSize="md"
@@ -204,13 +167,15 @@ const ArchiveOutage = ({
       <div className="archive-outage-wrapper">
         <Table
           data={tableRows ?? []}
-          columns={outageColumns}
+          columns={effectiveColumns}
           maxHeight="320px"
           idKey="outageId"
           hasPagination={false}
           selectRowsHandler={selectRowsHandler}
           hasCheckbox
           selectedRows={selectedArchiveRows}
+          columnOrder={columnOrder}
+          setColumnOrder={setColumnOrder}
         />
       </div>
     </NotificationModal>

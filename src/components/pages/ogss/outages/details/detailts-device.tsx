@@ -1,16 +1,21 @@
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import { tabFourColumn as tabFourColumnConfig } from "@/helpers/data/outage-tree-detail";
+import { devicesTabColumn as devicesTabColumnConfig } from "@/helpers/data/outage-tree-detail";
 import { useOutageDetailDevices } from "@/hooks/outage/use-get-detail-drawer";
+import { useTableColumns } from "@/hooks/use-table-columns";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 
 export const DetailTreeDevices = ({
   chosenRows,
   NodeElementHandler,
+  clickedNode,
+  activeOutageId,
 }: {
   chosenRows: any;
   NodeElementHandler: any;
+  clickedNode?: boolean;
+  activeOutageId: any;
 }) => {
   const { rowData } = useSelector((state: any) => state.drawer);
   const [page, setPage] = useState<number>(0);
@@ -18,21 +23,25 @@ export const DetailTreeDevices = ({
   const { data, isLoading, isPending } = useOutageDetailDevices({
     page,
     pageSize,
-    outageId: chosenRows,
-    OmpId: rowData?.ompId,
+    outageId: clickedNode ? activeOutageId : chosenRows,
+    OmpId: clickedNode ? chosenRows : rowData?.ompId,
   });
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };
   const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
-  const tabFourColumn = tabFourColumnConfig(
+  const devicesTabColumn = devicesTabColumnConfig(
     NodeElementHandler,
     highlightedNodes?.markedDevice
   );
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "ogssDetailTreeDevices",
+    allColumns: devicesTabColumn,
+  });
   return (
     <Table
       data={data?.data?.items ?? []}
-      columns={tabFourColumn}
+      columns={effectiveColumns}
       isLoading={isLoading || isPending}
       renderLoading={() => <Loader />}
       maxHeight="600px"
@@ -40,6 +49,9 @@ export const DetailTreeDevices = ({
       setCurrentPage={setPage}
       currentPage={page}
       pageChangeHanlder={handlePageChange}
+      columnOrder={columnOrder}
+      setColumnOrder={setColumnOrder}
+      totalCount={data?.data?.totalCount ?? 0}
     />
   );
 };

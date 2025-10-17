@@ -25,9 +25,11 @@ interface DetailsDrawerProps {
   selectedRows: any;
   detailData?: any;
   isDetailLoading?: boolean;
-  clickedNode?: boolean;
   treeData: any;
   parentItemData: any;
+  clickedNode?: boolean;
+  activeOutageId: any;
+  nodeType?: "simulation" | "historical" | "outage";
 }
 const OutageTreeDetailsDrawer = ({
   onClose,
@@ -37,6 +39,8 @@ const OutageTreeDetailsDrawer = ({
   clickedNode,
   treeData,
   parentItemData,
+  activeOutageId,
+  nodeType = "outage",
 }: DetailsDrawerProps) => {
   const [activeTab, setActiveTab] = useState("data");
 
@@ -48,7 +52,7 @@ const OutageTreeDetailsDrawer = ({
     onClose();
     dispatch(openDrawer({ title: "TBC524", type, id, rowData }));
   };
-  const effectiveTabs = clickedNode
+  const effectiveTabs = !clickedNode
     ? [
         ...outageTreeDetailsTabs,
         {
@@ -101,7 +105,9 @@ const OutageTreeDetailsDrawer = ({
       <Tabs
         tabs={effectiveTabs}
         activeTab={activeTab}
-        onTabClick={setActiveTab}
+        onTabClick={(val: any) => {
+          if (nodeType == "outage") setActiveTab(val);
+        }}
       />
 
       {activeTab == "data" ? (
@@ -112,6 +118,8 @@ const OutageTreeDetailsDrawer = ({
           chosenRows={chosenRows[0]}
           handleRowClick={handleRowClick}
           NodeElementHandler={NodeElementHandler}
+          clickedNode={clickedNode}
+          activeOutageId={activeOutageId}
         />
       ) : null}
       {activeTab == "notifications" ? (
@@ -119,15 +127,24 @@ const OutageTreeDetailsDrawer = ({
           chosenRows={chosenRows[0]}
           handleRowClick={handleRowClick}
           NodeElementHandler={NodeElementHandler}
+          clickedNode={clickedNode}
+          activeOutageId={activeOutageId}
         />
       ) : null}
       {activeTab == "devices" ? (
         <DetailTreeDevices
           chosenRows={chosenRows[0]}
           NodeElementHandler={NodeElementHandler}
+          clickedNode={clickedNode}
+          activeOutageId={activeOutageId}
         />
       ) : null}
-      {activeTab == "controlls" ? <DetailControlls /> : null}
+      {activeTab == "controlls" ? (
+        <DetailControlls
+          handleRowClick={handleRowClick}
+          NodeElementHandler={NodeElementHandler}
+        />
+      ) : null}
     </div>
   );
 };

@@ -4,7 +4,11 @@ import { openDrawer } from "@/store/app/drawer-slice";
 import { useQueryClient } from "@tanstack/react-query";
 import { Fragment, JSX, useState } from "react";
 import { useDispatch } from "react-redux";
-import { useDeleteAwaitingPlannedOutage, useDeleteOutage,  usePlannedOutageConfirm } from "./outage";
+import {
+  useDeleteAwaitingPlannedOutage,
+  useDeleteOutage,
+  usePlannedOutageConfirm,
+} from "./outage";
 
 interface DrawerValues {
   title: string;
@@ -19,7 +23,10 @@ interface ModalValues {
   text: JSX.Element | null;
 }
 
-export const useOutageActions = (tableName: any = "approved") => {
+export const useOutageActions = (
+  tableName: any = "unPlanned",
+  setSelectedRows?: any
+) => {
   const dispatch = useDispatch();
   const { showToast } = useToast();
   const queryClient = useQueryClient();
@@ -64,32 +71,33 @@ export const useOutageActions = (tableName: any = "approved") => {
   const deleteOutageMutation = useDeleteOutage();
   const deletePlannedAwaitingOutageMutation = useDeleteAwaitingPlannedOutage();
   const plannedOutageConfirm = usePlannedOutageConfirm();
-  const keysToInvalidate = [
+  const plannedOutagePageKeys = [
+    ["awaitingPlannedoutages"],
     ["approvedPlannedoutages"],
     ["GetPlannedStatusCountOne"],
-    ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
+    ["GetPlannedStatusCountTwo"],
     ["GetPlannedStatusCountThree"],
   ];
-                 
-
+  const unPlannedOutageKeys = [
+    ["activeUnplannedOutage"],
+    ["energizedOutage"],
+    ["archiveOutageCount"],
+    ["outages"],
+  ];
   const handleConfirm = ({
     chosenRows,
     formValues,
+    onSuccess,
   }: {
     chosenRows: number[];
     formValues: { reason: number; description: string };
+    onSuccess?: any;
   }) => {
     if (modalValues.type === "cancel-notif") {
       if (cancelationStep === 0) {
         setCancelationStep(1);
       } else {
-        if (tableName == "awaiting") {
-          const keysToInvalidate = [
-            ["awaitingPlannedoutages"],
-            ["GetPlannedStatusCountOne"],
-            ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
-            ["GetPlannedStatusCountThree"],
-          ];
+        if (tableName == "awaiting" || tableName == "approved") {
           deletePlannedAwaitingOutageMutation.mutate(
             {
               list: chosenRows,
@@ -102,23 +110,19 @@ export const useOutageActions = (tableName: any = "approved") => {
                   "İşleminiz başarıyla gerçekleştirilmiştir.",
                   "success"
                 );
-                keysToInvalidate.forEach((key) =>
+                plannedOutagePageKeys.forEach((key) =>
                   queryClient.invalidateQueries({ queryKey: key })
                 );
                 if (modalValues.type === "cancel-notif") {
                   setCancelationStep(0);
                   setIsModalOpen(false);
                 }
+                onSuccess?.();
+                if (setSelectedRows) setSelectedRows([]);
               },
             }
           );
         } else {
-             const keysToInvalidate = [
-               ["awaitingPlannedoutages"],
-               ["GetPlannedStatusCountOne"],
-               ["ActiveGetPlannedStatusCountTwoPlannedOutage"],
-               ["GetPlannedStatusCountThree"],
-             ];
           deleteOutageMutation.mutate(
             {
               list: chosenRows,
@@ -131,13 +135,14 @@ export const useOutageActions = (tableName: any = "approved") => {
                   "İşleminiz başarıyla gerçekleştirilmiştir.",
                   "success"
                 );
-                keysToInvalidate.forEach((key) =>
+                unPlannedOutageKeys.forEach((key) =>
                   queryClient.invalidateQueries({ queryKey: key })
                 );
                 if (modalValues.type === "cancel-notif") {
                   setCancelationStep(0);
                   setIsModalOpen(false);
                 }
+                onSuccess?.();
               },
             }
           );
@@ -156,12 +161,14 @@ export const useOutageActions = (tableName: any = "approved") => {
         {
           onSuccess: () => {
             showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-            keysToInvalidate.forEach((key) =>
+            plannedOutagePageKeys.forEach((key) =>
               queryClient.invalidateQueries({ queryKey: key })
             );
             if (modalValues.type === "planned-outage") {
               setIsModalOpen(false);
             }
+            if (setSelectedRows) setSelectedRows([]);
+            onSuccess?.();
           },
         }
       );
@@ -391,32 +398,6 @@ export const useOutageActions = (tableName: any = "approved") => {
               )}
             </>
           ),
-          // text: (
-
-          //   <>
-          //     Seçtiğiniz
-          //     <button
-          //       className="operation-notif-body__item-id"
-          //       onClick={(e) => {
-          //         e.stopPropagation();
-          //         // TODO add rowdata after api setting
-
-          //         dispatch(
-          //           openDrawer({
-          //             title: "TBC524",
-          //             type: "outage",
-          //             id: 12345,
-          //             rowData: 123,
-          //           })
-          //         );
-          //         handleCloseModal();
-          //       }}
-          //     >
-          //       12345
-          //     </button>{" "}
-          //     numaralı planlı kesinti onaylanacaktır.Onaylıyor musunuz?
-          //   </>
-          // ),
         });
         break;
       case "sms":

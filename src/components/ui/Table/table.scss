@@ -4,23 +4,16 @@
   flex-direction: column;
   max-width: 100%;
   width: 100%;
-
   @include border-style(var(--border-primary), var(--radius-xl));
-
   background: var(--bg-primary);
-  gap: var(--space-4);
   box-shadow: 0px 1px 2px 0px var(--shadow-xs);
 
-  &-borderless {
-    border: none;
-    .table-container {
-      border-radius: var(--radius-xl);
-    }
-  }
   &__header {
     width: 100%;
     @include flex-center(space-between, center);
-    padding: var(--space-3) var(--space-6) var(--space-0) var(--space-6);
+    padding: var(--spacing-lg) var(--spacing-3xl) var(--spacing-md)
+      var(--spacing-3xl);
+    border-bottom: 1px solid var(--border-secondary);
     &-title {
       @include text-style(text-primary-900, text-lg, 600, text-lg);
     }
@@ -34,93 +27,120 @@
     width: 100%;
     overflow: auto !important;
     position: relative !important;
-
+    border-radius: var(--radius-xl);
+    &::-webkit-scrollbar-track {
+      background-color: transparent !important;
+    }
+    &::-webkit-scrollbar-thumb {
+      background-color: #e9eef5;
+      border-radius: 16px;
+      border: 4px solid transparent;
+      background-clip: padding-box;
+    }
+    &:focus {
+      border: none;
+      outline: none;
+    }
+    &:focus-visible {
+      border: none;
+      outline: none;
+    }
     .table-x {
       position: relative;
-      background-color: var(--base-white);
       white-space: nowrap;
+      table-layout: fixed;
       width: 100%;
-      display: grid;
+      display: table;
       overflow: auto;
-
-      &:focus {
-        border: none;
-        outline: none;
-      }
-      &:focus-visible {
-        border: none;
-        outline: none;
-      }
+      border-collapse: collapse;
+      border-spacing: 0px !important;
 
       .table-head {
-        background-color: var(--base-white);
-        gap: var(--space-1);
-        font-size: var(--font-size-text-md);
-        padding: var(--space-1) var(--space-3);
-        border-bottom: 1px solid var(--border-secondary);
-        display: grid;
-        position: sticky;
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        padding: 0;
+        display: table-header-group;
+        position: sticky !important;
         top: 0;
         z-index: 1;
+        @include text-style(text-tertiary-600, text-sm, 600, text-sm);
+        border-collapse: collapse;
+        background: var(--bg-primary);
 
         &__row {
-          @include flex-center(space-between, center);
+          display: table-row;
           width: 100%;
           color: var(--text-tertiary-600);
-          flex-direction: row;
-          min-height: 49px;
-          gap: 48px;
+          border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+          border-bottom: 1px solid var(--border-secondary);
+          padding: 0;
+
           th {
-            @include flex-center(flex-start, center);
+            display: table-cell !important;
             gap: var(--spacing-xs);
             position: relative;
             color: var(--text-tertiary-600);
           }
+          .table-head__cell-content {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: var(--spacing-xs);
+            height: 44px;
+            padding: var(--spacing-lg) var(--spacing-3xl);
+            align-self: stretch;
+            border-right: 1px solid var(--border-secondary);
+            border-collapse: collapse;
+            width: 100%;
+
+            .custom-checkbox {
+              margin-right: 12px;
+            }
+          }
         }
       }
       .table-body {
-        background-color: var(--base-white);
-        display: grid;
+        display: table-row-group;
         position: relative;
-        flex-direction: column;
-        gap: var(--space-1);
-        font-size: var(--font-size-text-md);
+        @include text-style(text-tertiary-600, text-sm, 400, text-sm);
+        border-collapse: collapse;
+
         .loading-row {
           height: 400px; // or whatever the loader area should be
           padding: 0;
         }
         .table-row {
-          @include flex-center(space-around, center);
-          min-height: 45px;
+          display: table-row;
           width: 100%;
           border-bottom: 1px solid var(--border-secondary);
-          padding: var(--space-1) var(--space-3);
-          position: absolute;
+          // position: absolute;
           &:nth-child(odd) {
             background-color: var(--bg-secondary-alt);
           }
-
           &:nth-child(even) {
-            background-color: var(--base-white);
+            background-color: var(--bg-primary);
           }
+       
           .table-row__container {
-            width: 100%;
-            @include flex-center(space-between, center);
-            gap: 0;
-            min-height: 40px;
+            height: 100%;
+            display: table-cell;
+            vertical-align: middle;
+
             &-cell {
               background: none;
-              padding: 0;
               color: var(--text-tertiary-600);
               text-overflow: ellipsis;
               overflow: hidden;
               width: 100%;
               white-space: nowrap;
               @include flex-center(flex-start, center);
-              gap: var(--spacing-sm);
-
+              gap: var(--spacing-lg);
               display: flex;
               align-items: center;
+              border-right: 1px solid var(--border-secondary);
+              height: 44px;
+              padding: 0 var(--spacing-3xl);
+              box-sizing: border-box;
+
               .cell-content {
                 overflow: hidden;
                 text-overflow: ellipsis;
@@ -128,8 +148,10 @@
                 width: 100%;
                 display: block;
                 flex: 1 1 0;
-                min-width: 0;
+                min-width: 100%;
+                max-width: 100%;
               }
+
               &:hover {
                 cursor: pointer;
               }
@@ -163,7 +185,7 @@
     margin: 0 auto;
     @include flex-center(center, center);
     flex-direction: column;
-    background-color: var(--bg-primary);
+    // background-color: var(--bg-primary);
     @include flex-center(center, center);
     border-radius: var(--radius-md);
     padding: var(--spacing-xl);
@@ -200,7 +222,14 @@
         justify-content: flex-start;
         gap: var(--spacing-sm);
         align-items: center;
+        touch-action: none; /* Prevent touch scrolling from breaking drag */
+        user-select: none; /* Prevent text selection while dragging */
+        cursor: grab;
       }
+    }
+    &__footer {
+      width: 100%;
+      @include flex-center(flex-end, center);
     }
   }
   .operation-title {
@@ -322,7 +351,6 @@
     }
   }
   .pagination-container {
-    padding-top: var(--spacing-md);
     border-top: 1px solid var(--border-secondary);
   }
   th {

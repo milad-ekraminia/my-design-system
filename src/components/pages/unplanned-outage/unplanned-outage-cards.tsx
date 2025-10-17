@@ -1,6 +1,9 @@
-import Card from "@/components/ui/cards/card";
+import { EnergizedCardOutageSvg } from "@/assets/icons/energized-card-outage-svg";
+import { FolderArchiveSvg } from "@/assets/icons/folder-archive-svg";
+import { UnplannedCardSVG } from "@/assets/icons/unplanned-card-svg";
 import CardWithLoader from "@/components/ui/cards/card-with-loader";
 import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
+import { Card } from "@/components/ui/cards/card";
 import { calculateChange } from "@/helpers/calculateChange";
 import { getTodayDate } from "@/helpers/get-today-date";
 import { useUnplannedOutageCards } from "@/hooks/unPlanned-outage";
@@ -20,6 +23,8 @@ const UnplannedOutageCards = () => {
       loader: response?.activeUnplannedOutage?.isLoading,
       current: response?.activeUnplannedOutage?.data?.unplannedOutage,
       previous: response?.activeUnplannedOutage?.data?.previousUnplannedOutage,
+      icon: <UnplannedCardSVG width="48" height="48" stroke="#F97066" />,
+      theme: "redGreen",
     },
     {
       key: "energizedOutage",
@@ -27,6 +32,8 @@ const UnplannedOutageCards = () => {
       loader: response?.energizedOutage?.isLoading,
       current: response?.energizedOutage?.data?.energizedOutage,
       previous: response?.energizedOutage?.data?.previousEnergizedOutage,
+      icon: <EnergizedCardOutageSvg width="48" height="48" stroke="#FDB022" />,
+      theme: "yellowwithred",
     },
     {
       key: "archiveOutageCount",
@@ -34,31 +41,36 @@ const UnplannedOutageCards = () => {
       loader: response?.archiveOutageCount?.isLoading,
       current: response?.archiveOutageCount?.data?.archievedOutage,
       previous: response?.archiveOutageCount?.data?.previousArchievedOutage,
+      icon: <FolderArchiveSvg width="48" height="48" stroke="#9B8AFB" />,
+      theme: "justpurple",
     },
   ];
 
   return (
     <CardsWrapper variant="notification-outage">
-      {cardConfigs.map(({ key, title, current, previous, loader }) => {
-        if (loader) return <CardWithLoader key={key} />;
-        // if (current == null || previous == null) return null;
+      {cardConfigs.map(
+        ({ key, title, current, previous, loader, icon, theme }) => {
+          if (loader) return <CardWithLoader key={key} />;
 
-        const { percentageChange, isIncrease } = calculateChange(
-          current,
-          previous
-        );
+          const { percentageChange, isIncrease } = calculateChange(
+            current ?? 0,
+            previous ?? 0
+          );
 
-        return (
-          <Card
-            key={key}
-            title={title}
-            count={current}
-            periodicCount={previous ?? 0}
-            percent={percentageChange}
-            chartStatus={isIncrease}
-          />
-        );
-      })}
+          return (
+            <Card
+              key={key}
+              title={title}
+              count={current ?? 0}
+              periodicCount={previous ?? 0}
+              percent={percentageChange}
+              chartStatus={isIncrease}
+              svgIcon={icon}
+              theme={theme}
+            />
+          );
+        }
+      )}
     </CardsWrapper>
   );
 };

@@ -14,15 +14,13 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
 import { base64ToBlob, downloadBlob } from "@/helpers/base-to-blob";
 import { useTranslation } from "react-i18next";
+import { useTableColumns } from "@/hooks/use-table-columns";
 
 export const DetailListDocuments = ({
   chosenRows,
-  selectedRows,
 }: {
   chosenRows: any;
-  selectedRows: any;
 }) => {
-  console.log("🚀 ~ selectedRows:", selectedRows);
   const queryClient = useQueryClient();
   const { showToast } = useToast();
   const { t } = useTranslation();
@@ -64,7 +62,6 @@ export const DetailListDocuments = ({
   const handleDownload = (id: number) => {
     fileDownload.mutate(id, {
       onSuccess: (data) => {
-        console.log("🚀 ~ fileDownload.mutate ~ data:", data);
         const base64 = data?.responseList?.[0].content;
         const contentType = data?.responseList?.[0]?.mimeType ?? "image/png";
         const fileName = data?.responseList?.[0]?.fileName ?? "";
@@ -82,17 +79,22 @@ export const DetailListDocuments = ({
   const { data, isLoading, isPending } = useOutageDetailListDocuments({
     outageId: chosenRows,
   });
-
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "unPlannedOutageDetailListDocumentCOlumn",
+    allColumns: columns,
+  });
   return (
     <>
       <Table
         data={data?.responseList?.[0]?.data?.items ?? []}
-        columns={columns}
+        columns={effectiveColumns}
         isLoading={isLoading || isPending}
         renderLoading={() => <Loader />}
         maxHeight="400px"
         hasPagination={false}
         headerChildren={<DetailsUploadTableHeader setIsOpen={setIsOpen} />}
+        columnOrder={columnOrder}
+        setColumnOrder={setColumnOrder}
       />
       <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} modalSize="sm">
         <DownloadModal outageId={chosenRows} onClose={() => setIsOpen(false)} />

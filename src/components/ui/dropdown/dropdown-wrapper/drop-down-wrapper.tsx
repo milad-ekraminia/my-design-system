@@ -11,6 +11,7 @@ interface DropdownProps {
   leftOffset?: string;
   direction?: "left" | "right" | "up" | "down";
   size?: "small" | "medium" | "large";
+  closeOnClick?: boolean;
 }
 
 export const DropdownWrapper: React.FC<DropdownProps> = ({
@@ -21,7 +22,8 @@ export const DropdownWrapper: React.FC<DropdownProps> = ({
   toggleBtn,
   leftOffset = "0px",
   direction = "down",
-  size='medium',
+  size = "medium",
+  closeOnClick = false,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -59,14 +61,19 @@ export const DropdownWrapper: React.FC<DropdownProps> = ({
   } else if (direction === "down") {
     dropdownStyle.top = "100%";
   }
-
+  const clickHandler = () => {
+    if (closeOnClick) {
+      closeDropdown();
+    }
+  };
   return (
     <div className="dropdown-container" ref={dropdownRef}>
-      <button onClick={toggleDropdown}>{toggleBtn}</button>
+      <span onClick={toggleDropdown}>{toggleBtn}</span>
       {isOpen && (
         <div
           className={`dropdown-content dropdown-${direction} dropdown-content-${size}`}
           style={dropdownStyle}
+          onClick={clickHandler}
         >
           {(title || closeButton) && (
             <div className="dropdown-content-header">

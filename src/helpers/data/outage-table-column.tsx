@@ -13,11 +13,12 @@ import {
   TextFilter,
 } from "@/components/ui/Table/filter-items/filter-items";
 import MultiSelectInput from "@/components/ui/input/multi-select-input/multi-select-input";
+import { OutageItemType } from "@/types/components/pages/outage";
 
 const noop = () => {};
 
 export const outageColumns = (
-  handleRowClick: (rowData: number) => void,
+  handleRowClick: (rowData: OutageItemType) => void,
   t: TFunction,
   appliedFilters: TableFilter[] = [],
   onFilterChange?: (
@@ -44,21 +45,13 @@ export const outageColumns = (
         />
       );
     },
-
     cell: ({ row }: any) => {
       const info = row.original;
-
       return (
         <button
-          className="outage-document-cell"
+          className="outage-document-cell linked-button"
           onClick={() => handleRowClick(info)}
-          style={{
-            cursor: "pointer",
-            color: "blue",
-            background: "none",
-            fontSize: "16px",
-            textDecorationLine: "underline",
-          }}
+      
         >
           <span>{info?.outageId}</span>
         </button>

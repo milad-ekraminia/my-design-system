@@ -2,27 +2,24 @@ import { AlertSvg } from "@/assets/icons/alert-svg";
 import { PinSvg } from "@/assets/icons/pin-svg";
 import { detailsLocationData, detailsOutageData } from "@/helpers/data/outage";
 import { useState } from "react";
-import UpdateDataModal from "./update-data-modal";
-import Drawer from "@/components/ui/drawer/drawer";
 import { Loader } from "@/components/ui/loader/loader";
 import { OutageStatusTypes } from "@/definitions/enum";
 import { useTranslation } from "react-i18next";
 import { useDetailLocation } from "@/hooks/outage/use-detail-location";
+import { DetailHoverTable } from "@/components/pages/planned-outage/table-header/operations/details/detail-hover-table";
+import { EditPenSvg } from "@/assets/icons/edit-pen-svg";
+import { EditDataDetail } from "@/components/pages/planned-outage/table-header/operations/details/edit-data-detail";
+import { getClassNames } from "@/helpers/get-class-names";
 
 const DataDetails = ({ data, isDetailLoading }: any) => {
   const [showModal, setShowModal] = useState(false);
-  const handleCloseModal = () => {
-    setShowModal(false);
-  };
 
-  const handleConfirm = () => {
-    setShowModal(false);
-  };
   const { t } = useTranslation();
   const { data: addressData, isLoading } = useDetailLocation({
     stationId: data?.stationId,
   });
-  console.log("🚀 ~ DataDetails ~ addressData:", addressData);
+    
+
   return isDetailLoading || isLoading ? (
     <Loader />
   ) : (
@@ -45,7 +42,11 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
               }
               return (
                 <div className="item" key={item?.id}>
-                  <span className="title">{item?.title}</span>
+                  <div className="title">
+                    <span>{item?.title}</span>
+                    <DetailHoverTable item={item} />
+                  </div>
+
                   <span>
                     {t(`Enum.${returnedValue}`, {
                       defaultValue: returnedValue ?? "-",
@@ -58,21 +59,39 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
         </div>
         <div className="data-details__item">
           <div className="data-details__item-header">
-            <div className="icon">
-              <PinSvg stroke="#1570EF" />
+            <div className="data-details__item-header-with-action">
+              <div className="header-title">
+                <div className="icon">
+                  <PinSvg stroke="#1570EF" />
+                </div>
+                <span className="title">Lokasyon Detayları</span>
+              </div>
+              <button
+                // className="header-action"
+                className={getClassNames("header-action", [
+                  [data?.outageStatusTypeId != 1, "disabled"],
+                ])}
+                onClick={() => {
+                  setShowModal(true);
+                }}
+                disabled={data?.outageStatusTypeId != 1}
+              >
+                <EditPenSvg
+                  stroke={data?.outageStatusTypeId != 1 ? "#98A2B3" : undefined}
+                />
+                <span>Düzenle</span>
+                <div className="header-action-tooltip">
+                  <span className="text">
+                    Sadece aktif kesintilerin adres bilgisi düzenlenebilir.
+                  </span>
+                </div>
+              </button>
             </div>
-            <span className="title">Lokasyon Detayları</span>
           </div>
           <div className="data-details__item-body">
             {detailsLocationData?.map((item) => {
               const returnedValue =
                 addressData?.responseList?.[0]?.[item?.value];
-              console.log(
-                "🚀 ~ {detailsLocationData?.map ~ returnedValue:",
-                returnedValue,
-                addressData[0],
-                item?.value
-              );
               return (
                 <div className="item" key={item?.id}>
                   <span className="title">{item?.title}</span>
@@ -82,45 +101,13 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
             })}
           </div>
         </div>
-        {/* <div className="data-details__item">
-          <div className="data-details__item-header data-details__item-header-with-action">
-            <div className="header-title">
-              <div className="icon">
-                <AlertSvg stroke="#1570EF" />
-              </div>
-              <span className="title">Kesinti Tamamlama Bilgileri</span>
-            </div>
-            <button
-              className="header-action"
-              onClick={() => {
-                setShowModal(true);
-              }}
-            >
-              <EditPenSvg stroke="#175CD3" />
-              <span>Güncelle</span>
-            </button>
-          </div>
-          <div className="data-details__item-body">
-            {detailsCompletionData?.map((item) => (
-              <div className="item" key={item?.id}>
-                <span className="title">{item?.title}</span>
-                <span className="value">{item?.value}</span>
-              </div>
-            ))}
-          </div>
-        </div> */}
       </div>
-      <Drawer
-        isOpen={showModal}
-        onClose={handleCloseModal}
-        title={"Kesinti Tamamlama Bilgileri"}
-        onSubmit={handleConfirm}
-        submitBtnText="Kaydet"
-        closeBtnText="Vazgeç"
-        size="lg"
-      >
-        <UpdateDataModal />
-      </Drawer>
+      <EditDataDetail
+        setShowEdit={setShowModal}
+        showEdit={showModal}
+        addressData={addressData}
+        data={data}
+      />
     </>
   );
 };

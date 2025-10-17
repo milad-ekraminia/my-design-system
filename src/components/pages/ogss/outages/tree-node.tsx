@@ -23,9 +23,9 @@ export const renderOutageNode = ({
   highlightedNodes: any;
   showDetailHandler: any;
 }) => {
-
   const highlightType = (name: string): string | null => {
-    if (highlightedNodes.treeSearch.includes(name)) return "tree-search";
+    const flatTreeSearch = highlightedNodes.treeSearch.flat();
+    if (flatTreeSearch.includes(name)) return "tree-search";
     if (highlightedNodes.monitoringSystems.includes(name)) return "monitoring";
     if (highlightedNodes.markedNotification.includes(name))
       return "notification";
@@ -45,8 +45,8 @@ export const renderOutageNode = ({
             [nodeDatum?.feedingTypeString == "AG", "ag"],
             [!!highlightClass, highlightClass ?? ""],
           ])}
-          onClick={()=>{
-            showDetailHandler(nodeDatum)
+          onClick={() => {
+            showDetailHandler(nodeDatum);
           }}
         >
           <div className="node-item">

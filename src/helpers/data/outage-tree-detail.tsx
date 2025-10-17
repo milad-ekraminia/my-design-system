@@ -24,7 +24,7 @@ export const outageTreeDetailsTabs = [
     id: 4,
   },
 ];
-export const tabTwoColumn = (
+export const detailInteruptionColumn = (
   handleRowClick: (rowData: number, type: string) => void,
   NodeElementHandler: (rowData: number, type: string) => void,
   sliceData: any
@@ -36,15 +36,8 @@ export const tabTwoColumn = (
     size: 200,
     cell: ({ getValue }: any) => (
       <button
-        className="outage-document-cell"
+        className="outage-document-cell linked-button"
         onClick={() => handleRowClick(getValue(), "outage")}
-        style={{
-          cursor: "pointer",
-          color: "blue",
-          background: "none",
-          fontSize: "16px",
-          textDecorationLine: "underline",
-        }}
       >
         <span>{getValue()}</span>
       </button>
@@ -136,7 +129,7 @@ export const tabTwoColumn = (
     },
   },
 ];
-export const tabThreeColumn = (
+export const notificationTabColumn = (
   handleRowClick: (id: any, rowData: any, type: string) => void,
   t: TFunction,
   NodeElementHandler: (rowData: number, type: string) => void,
@@ -151,17 +144,10 @@ export const tabThreeColumn = (
 
       return (
         <button
-          className="outage-document-cell"
+          className="outage-document-cell linked-button"
           onClick={() =>
             handleRowClick(info?.notificationId, info, "notification")
           }
-          style={{
-            cursor: "pointer",
-            color: "blue",
-            background: "none",
-            fontSize: "16px",
-            textDecorationLine: "underline",
-          }}
         >
           <span>{info?.notificationId}</span>
         </button>
@@ -178,15 +164,8 @@ export const tabThreeColumn = (
 
       return (
         <button
-          className="outage-document-cell"
+          className="outage-document-cell linked-button"
           onClick={() => handleRowClick(info, info, "outage")}
-          style={{
-            cursor: "pointer",
-            color: "blue",
-            background: "none",
-            fontSize: "16px",
-            textDecorationLine: "underline",
-          }}
         >
           <span>{info?.outageId}</span>
         </button>
@@ -222,24 +201,24 @@ export const tabThreeColumn = (
       );
     },
   },
-  {
-    header: "İl",
-    accessorKey: "",
-    flex: "unset",
-    size: 100,
-  },
-  {
-    header: "İlçe",
-    accessorKey: "",
-    flex: "unset",
-    size: 100,
-  },
-  {
-    header: "Mahalle ",
-    accessorKey: "",
-    flex: "unset",
-    size: 100,
-  },
+  // {
+  //   header: "İl",
+  //   accessorKey: "city",
+  //   flex: "unset",
+  //   size: 100,
+  // },
+  // {
+  //   header: "İlçe",
+  //   accessorKey: "district",
+  //   flex: "unset",
+  //   size: 100,
+  // },
+  // {
+  //   header: "Mahalle ",
+  //   accessorKey: "neighborhood",
+  //   flex: "unset",
+  //   size: 100,
+  // },
 
   {
     header: "OMP Adı",
@@ -293,7 +272,7 @@ export const tabThreeColumn = (
     },
   },
 ];
-export const tabFourColumn = (
+export const devicesTabColumn = (
   NodeElementHandler: (rowData: number, type: string) => void,
   sliceData: any
 ) => [
@@ -370,6 +349,88 @@ export const tabFourColumn = (
           })}
         >
           Cihazı Göster
+        </button>
+      );
+    },
+  },
+];
+export const detailControllsColumn = (
+  NodeElementHandler: (rowData: number, type: string) => void,
+  sliceData: any
+) => [
+  {
+    header: "Cihaz Seri Numarası",
+    accessorKey: "sourceSystemDeviceId",
+    flex: "unset",
+    // size: 200,
+  },
+
+  {
+    header: "Isteğin Atıldığı zaman",
+    accessorKey: "ompId",
+    flex: "unset",
+    // size: 200,
+  },
+
+  {
+    header: "Cevabın Alındığı zaman",
+    accessorKey: "ompName",
+    flex: "unset",
+    size: 170,
+  },
+  {
+    header: "Durum",
+    accessorKey: "cbsId",
+    flex: "unset",
+    size: 50,
+  },
+  {
+    header: "Açıklama",
+    accessorKey: "sourceSystemId",
+    flex: "unset",
+    size: 50,
+  },
+  {
+    header: "Bildirim Numarası",
+    accessorKey: "isIncomingFalse",
+    flex: "unset",
+    // size: 150,
+  },
+  {
+    header: "Geliş Kanalı",
+    accessorKey: "isIncomingTrue",
+    flex: "unset",
+    size: 80,
+  },
+  {
+    header: "Bildirim Tipi",
+    accessorKey: "isCesData",
+    flex: "unset",
+    size: 80,
+  },
+  {
+    header: "",
+    accessorKey: "action",
+    flex: "unset",
+    size: 80,
+    cell: ({ row }: any) => {
+      const rowData = row.original;
+      return (
+        <button
+          className="outage-document-cell"
+          onClick={() => NodeElementHandler(rowData, "markedDevice")}
+          style={{
+            cursor: "pointer",
+            color: "#175CD3",
+            background: "none",
+            fontSize: "14px",
+            fontWeight: "600",
+          }}
+          disabled={sliceData?.find((item: any) => {
+            return item == row.ompName;
+          })}
+        >
+          Noktayı göster
         </button>
       );
     },

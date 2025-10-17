@@ -1,9 +1,6 @@
 import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { getClassNames } from "@/helpers/get-class-names";
-import {
-
-  stationTypeColors,
-} from "@/helpers/tree-utils";
+import { stationTypeColors } from "@/helpers/tree-utils";
 import { Orientation } from "react-d3-tree";
 
 export const renderOutageNode = ({
@@ -12,26 +9,30 @@ export const renderOutageNode = ({
   foreignObjectProps,
   orientation,
   highlightedNodes,
+  showDetailHandler,
 }: {
   nodeDatum: any;
   toggleNode: () => void;
   foreignObjectProps: any;
   orientation: Orientation;
   highlightedNodes: any;
+  showDetailHandler: any;
 }) => {
   const highlightType = (name: string): string | null => {
-    if (highlightedNodes.treeSearch.includes(name)) return "tree-search";
-    if (highlightedNodes.monitoringSystems.includes(name)) return "monitoring";
-    if (highlightedNodes.markedNotification.includes(name))
+    const flatTreeSearch = highlightedNodes?.treeSearch.flat();
+
+    if (flatTreeSearch.includes(name)) return "tree-search";
+    if (highlightedNodes?.monitoringSystems?.includes(name)) return "monitoring";
+    if (highlightedNodes?.markedNotification?.includes(name))
       return "notification";
-    if (highlightedNodes.markedOutage.includes(name)) return "outage";
-    if (highlightedNodes.markedDevice.includes(name)) return "device";
+    if (highlightedNodes?.markedOutage?.includes(name)) return "outage";
+    if (highlightedNodes?.markedDevice?.includes(name)) return "device";
     if (highlightedNodes?.unMarkedDevice?.includes(name)) return "monitoring";
 
     return "";
   };
 
-  const highlightClass = highlightType(nodeDatum.name); // Use nodeDatum.name to check
+  const highlightClass = highlightType(nodeDatum?.name); // Use nodeDatum.name to check
 
   return (
     <g>
@@ -41,6 +42,9 @@ export const renderOutageNode = ({
             [nodeDatum?.feedingTypeString == "AG", "ag"],
             [!!highlightClass, highlightClass ?? ""],
           ])}
+          onClick={() => {
+            showDetailHandler(nodeDatum);
+          }}
         >
           <div className="node-item">
             <span
@@ -48,22 +52,22 @@ export const renderOutageNode = ({
                 [nodeDatum?.feedingTypeString === "AG", "secondary"],
               ])} node-icon`}
               title={
-                nodeDatum.feedingTypeString == "OG"
+                nodeDatum?.feedingTypeString == "OG"
                   ? "Orta Gerilim"
                   : "Alçak Gerilim"
               }
             >
               {nodeDatum?.feedingTypeString}
             </span>
-            <h3 className="node-title" title={nodeDatum.name}>
-              {nodeDatum.name}
+            <h3 className="node-title" title={nodeDatum?.name}>
+              {nodeDatum?.name}
             </h3>
           </div>
           <div className="node-item">
             <span
               className="node-icon"
               style={{
-                backgroundColor: stationTypeColors(nodeDatum.stationType),
+                backgroundColor: stationTypeColors(nodeDatum?.stationType),
               }}
             ></span>
             <h3 className="node-secondary-title" title={nodeDatum?.stationType}>
@@ -96,10 +100,10 @@ export const renderOutageNode = ({
               (item: any) => (
                 <span
                   className="node-item-monitoring-prefix"
-                  title={item.monitoringSystemName}
-                  key={item.monitoringSystemPrefix}
+                  title={item?.monitoringSystemName}
+                  key={item?.monitoringSystemPrefix}
                 >
-                  {item.monitoringSystemPrefix}
+                  {item?.monitoringSystemPrefix}
                 </span>
               )
             )}

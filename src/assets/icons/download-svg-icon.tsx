@@ -1,5 +1,4 @@
 import { SvgProps } from "@/types/icons/types";
-import React from "react";
 
 export const DownloadSvgIcon = ({
   width = "20",

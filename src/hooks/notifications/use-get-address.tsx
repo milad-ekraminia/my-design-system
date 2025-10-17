@@ -1,40 +1,44 @@
+import { STALE_TIMES } from "@/helpers/data/query";
 import {
   fetchAddress,
   fetchAddressWithStationId,
 } from "@/services/notifications/get-address";
 import { useQuery } from "@tanstack/react-query";
 
-
 export const useCityAddressData = () => {
   return useQuery({
     queryKey: ["getCitiesAddresses"],
     queryFn: () => fetchAddress({}),
-    staleTime: 1000 * 15,
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
   });
 };
 export const useDistrictsAddressData = ({
   cityId,
+  selectedRows,
 }: {
   cityId: number | string;
+  selectedRows?: number[];
 }) => {
   return useQuery({
-    queryKey: ["getDistrictsAddresses", cityId],
+    queryKey: ["getDistrictsAddresses", cityId, selectedRows],
     queryFn: () => fetchAddress({ city: cityId }),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
     enabled: !!cityId,
   });
 };
 export const useNeighborhoodsAddresses = ({
   cityId,
   districtID,
+  selectedRows,
 }: {
   cityId: number | string;
   districtID: number | string;
+  selectedRows?: number[];
 }) => {
   return useQuery({
-    queryKey: ["getneighborhoodsAddresses", cityId, districtID],
+    queryKey: ["getneighborhoodsAddresses", cityId, districtID, selectedRows],
     queryFn: () => fetchAddress({ city: cityId, district: districtID }),
-    staleTime: 1000 * 15,
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
     enabled: !!cityId && !!districtID,
   });
 };
@@ -42,16 +46,25 @@ export const useFullAddresses = ({
   cityId,
   districtID,
   neighbourhood,
+  selectedRows,
 }: {
   cityId: number | string;
   districtID: number | string;
   neighbourhood: number | string;
+  selectedRows?: number[];
 }) => {
   return useQuery({
-    queryKey: ["getFullAddresses", cityId, districtID, neighbourhood],
+    queryKey: [
+      "getFullAddresses",
+      cityId,
+      districtID,
+      neighbourhood,
+      selectedRows,
+    ],
     queryFn: () =>
       fetchAddress({ city: cityId, district: districtID, neighbourhood }),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
+    // 15 seconds
     enabled: !!cityId && !!districtID && !!neighbourhood,
   });
 };
@@ -60,20 +73,32 @@ export const useOmpAddresses = ({
   districtID,
   neighbourhood,
   stationId,
+  selectedRows,
 }: {
   cityId: number | string;
   districtID: number | string;
   neighbourhood: number | string;
   stationId: number | string;
+  selectedRows?: number[];
 }) => {
   return useQuery({
-    queryKey: ["getOmpAddresses", cityId, districtID, neighbourhood, stationId],
+    queryKey: [
+      "getOmpAddresses",
+      cityId,
+      districtID,
+      neighbourhood,
+      stationId,
+      selectedRows,
+    ],
     queryFn: () =>
       fetchAddressWithStationId({
-        city: cityId, district: districtID, neighbourhood,
+        city: cityId,
+        district: districtID,
+        neighbourhood,
         stationId,
       }),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
+    // 15 seconds
     enabled: !!cityId && !!districtID && !!neighbourhood && !!stationId,
   });
 };

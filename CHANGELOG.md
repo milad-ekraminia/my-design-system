@@ -2,6 +2,49 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.32] - 2025-09-30
+
+- Planlı Kesinti - Onay Bekleyen Planlı Kesintiler - Planlanan Kesinti Durumu kaldırıldı.
+- Planlı Kesintiler - Planlı Kesintiler Listesi - Planlanan Kesinti Durumu'undan Onay Bekleniyor seçeneği kaldırıldı.
+- Planlı Kesintiler - Planlı Kesintiler Listesi - default statusCode filtresi 2 yerine 2,3,4,5 olarak güncellendi.
+- Dashboard - Kesintiler - Illere Gore Kesinti / Bildirim Kaynak Sistem Sayisi filtre temizleme eklendi. İl kolon isimlendirilmesindeki mantık hatası ilçe seviyesinde düzeltildi.
+- Listelenecek Sutunlar - Temizle butonunu kaldırıldı.
+- Planlı Kesinti Oluştur - CBS ID tabından ekleme yapılamaması sorunu düzeltildi.
+
+## [1.0.23] - 2025-09-09
+
+- Operasyonlar disabled koşulları düzeltildi.
+- Ağaçta amp üzerine tıklandığında detay isteği bağlandı.
+- SMS hataları düzeltildi. Ön izleme alanına örnek verilerin gösterimi sağlandı.
+
+## [1.0.22] - 2025-08-29
+
+- OGSS sayfalarındaki stil sorunları düzeltildi.
+- OGSS - Tarihsel şebeke fonksiyonları güncellendi.
+- OGSS - Kesinti filtresindeki pagination ile alakalı problemler düzeltildi.
+- Kesinti Detay - Lokasyon Detayı cbsId api bağlandı.
+- Ayarlar - SMS APIları bağlandı fakat eksiklikleri mevcut. Backend güncellenince tekrar test edilecek.
+- Ayarlar - font sizelar tasarıma göre düzenlendi.
+- Bildirimler ve kesinti sayfasındaki saniyeye göre otomatik yenilenme özelliği eklendi.
+- [545](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/545/) Bildirim operasyon tooltipleri güncellendi.
+- [546](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/546/) Kesinti operasyon tooltipleri güncellendi.
+- Tüm tarih seçim alanlarına saat seçimi de eklendi.
+- Kesintiye Ata - Aktif kesinti listesi sorting ve pagination eklendi.
+
+## [1.0.21] - 2025-08-13
+
+- Pagination toplam kayıt sayısı eklendi. Per page özelliği aktif edildi.
+- Tablolara sorting özelliği eklendi.
+- Tüm Filtreleri Temizle buton tasarımı güncellendi.
+- Menüde submenuler için hover, aktif durum ve extra iconlar eklendi.
+- Dropdown açıldığında aşağı okun yukarı dönmesi sağlandı.
+- Kaynak Sistem Numarası, Çağrı Merkezi Numarası olarak değiştirildi.
+- Kesintiye Ata - Aktif Kesinti Listesi - kolonları güncellendi.
+- Auto refresh tasarımı eklendi fonksiyonu eklenecek.
+- Etkilenen abone sayısına tasarım eklendi. Veri geldiğinde api bağlanacak.
+- Realtime notification için hoverda detay bilgisi görünecek şekilde frontend güncellendi. Veri bağlandığında bildirimlerin doğru içeriklerle akması sağlanacak.
+- Code refactoring and performance optimizations
+
 ## [1.0.16] - 2025-07-31
 
 - Plansız Kesinti Oluşturma istek gönderme hatası düzeltildi.

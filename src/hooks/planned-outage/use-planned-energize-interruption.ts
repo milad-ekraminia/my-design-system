@@ -1,0 +1,10 @@
+import { postPlannedEnergizeInterruption } from "@/services/planned-outage/planned-energize-interruption";
+import { useMutation } from "@tanstack/react-query";
+
+export const usePlannedEnergizeInterruption = () => {
+
+  return useMutation({
+    mutationFn: postPlannedEnergizeInterruption,
+ 
+  });
+};

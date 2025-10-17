@@ -40,14 +40,12 @@ const outageTabsSlice = createSlice({
       const tabId = action.payload;
 
       for (const key in state) {
-        console.log("🚀 ~ setActiveTab ~ key:", key, key == tabId);
         state[key].isActive = key == tabId;
       }
     },
 
     removeOutageTab(state, action: PayloadAction<string>) {
       const tabId = action.payload;
-      console.log("🚀 ~ removeOutageTab ~ remainingTabs:", tabId);
       const wasActive = state[tabId]?.isActive;
       delete state[tabId];
 

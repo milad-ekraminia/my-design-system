@@ -1,23 +1,68 @@
+import { STALE_TIMES } from "@/helpers/data/query";
+import { fetchOutageDetailByType } from "@/services/ogss/get-detail-omp-version";
 import {
   fetchOutageDetailCombinedDeductions,
   fetchOutageDetailDevices,
   fetchOutageDetailListDocuments,
   fetchOutageDetailLogs,
   fetchOutageDetailNotifications,
+  fetchOutageDetailWithOmp,
   fetchOutageDetailWithOutage,
 } from "@/services/outages/outageDetail";
+import {
+  OutageNodeDetail,
+  StationInfoByType,
+} from "@/types/components/pages/ogss/ogss";
 import { useQuery } from "@tanstack/react-query";
 
 export const useOutageDetailWithOutage = ({
   outageId,
+  clickedNode,
+  ompId,
+  version,
+  nodeType = "outage",
 }: {
-  outageId: number;
+  outageId?: number; // 👈 now optional
+  clickedNode?: boolean;
+  ompId?: number;
+  version?: any;
+  nodeType?: "simulation" | "historical" | "outage";
 }) => {
-  return useQuery({
-    queryKey: ["GetOutageDetailWithOutage", outageId],
+  return useQuery<StationInfoByType | OutageNodeDetail, Error>({
+    queryKey: [
+      nodeType,
+      clickedNode ? "GetOmpDetailWithOutage" : "GetOutageDetailWithOutage",
+      outageId ?? null,
+      clickedNode ? ompId : null,
+      version ?? null,
+    ],
 
-    queryFn: () => fetchOutageDetailWithOutage({ outageId }),
-    staleTime: 1000 * 60 * 5,
+    queryFn: () => {
+      if (clickedNode && nodeType == "outage") {
+        // ✅ clickedNode logic
+        return fetchOutageDetailWithOmp({
+          outageId: outageId as number,
+          ompId: ompId as number,
+        });
+      }
+
+      // ✅ branch by nodeType
+      if (nodeType == "simulation" || nodeType == "historical") {
+        return fetchOutageDetailByType({
+          omdId: ompId as number,
+          version: version,
+        });
+      }
+
+      return fetchOutageDetailWithOutage({ outageId: outageId as number });
+    },
+
+    staleTime: STALE_TIMES.MEDIUM,
+
+    enabled:
+      nodeType === "simulation" || nodeType === "historical"
+        ? !!version && !!ompId
+        : !!outageId && (!clickedNode || !!ompId),
   });
 };
 export const useOutageDetailCombinedDeductions = ({
@@ -38,7 +83,7 @@ export const useOutageDetailCombinedDeductions = ({
         page: page + 1,
         pageSize,
       }),
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
 };
 export const useOutageDetailNotifications = ({
@@ -59,7 +104,7 @@ export const useOutageDetailNotifications = ({
         page: page + 1,
         pageSize,
       }),
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
 };
 export const useOutageDetailLogs = ({
@@ -80,7 +125,8 @@ export const useOutageDetailLogs = ({
         page: page + 1,
         pageSize,
       }),
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
+    enabled: !!outageId,
   });
 };
 export const useOutageDetailDevices = ({
@@ -104,7 +150,8 @@ export const useOutageDetailDevices = ({
         pageSize,
         OmpId,
       }),
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
+    enabled: !!outageId || !!OmpId,
   });
 };
 export const useOutageDetailListDocuments = ({
@@ -121,6 +168,6 @@ export const useOutageDetailListDocuments = ({
       fetchOutageDetailListDocuments({
         outageId,
       }),
-    staleTime: 1000 * 60 * 5,
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
   });
 };

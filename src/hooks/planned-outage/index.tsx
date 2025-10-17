@@ -1,22 +1,32 @@
+import { STALE_TIMES } from "@/helpers/data/query";
 import { fetchPlannedStatusCount } from "@/services/planned-outage/cards";
 import { fetchOutageApprovedGrid } from "@/services/planned-outage/planned-approved-grid";
 import { fetchOutageAwaitingGrid } from "@/services/planned-outage/planned-awaiting-grid";
 import { TableFilter } from "@/types/table-filter";
 import { useQuery } from "@tanstack/react-query";
+import { useSelector } from "react-redux";
 
 export const usePlannedStatusCountOne = ({ status }: { status: number }) => {
+  const refreshInterval = useSelector(
+    (state: any) => state.refresh["plannedOutage"] ?? false
+  );
   return useQuery({
-    queryKey: ["ActiveUnplannedOutage", status], // cache will vary by param
+    queryKey: ["GetPlannedStatusCountOne", status], // cache will vary by param
     queryFn: () => fetchPlannedStatusCount({ status }),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
+    refetchInterval: refreshInterval,
   });
 };
 
 export const usePlannedStatusCountTwo = ({ status }: { status: number }) => {
+  const refreshInterval = useSelector(
+    (state: any) => state.refresh["plannedOutage"] ?? false
+  );
   return useQuery({
-    queryKey: ["ActivePlannedOutage", status], // cache will vary by param
+    queryKey: ["GetPlannedStatusCountTwo", status], // cache will vary by param
     queryFn: () => fetchPlannedStatusCount({ status }),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
+    refetchInterval: refreshInterval,
   });
 };
 
@@ -25,10 +35,14 @@ export const usePlannedStatusCountOneThree = ({
 }: {
   status: number;
 }) => {
+  const refreshInterval = useSelector(
+    (state: any) => state.refresh["plannedOutage"] ?? false
+  );
   return useQuery({
-    queryKey: ["EnergizedOutage", status], // cache will vary by param
+    queryKey: ["GetPlannedStatusCountThree", status], // cache will vary by param
     queryFn: () => fetchPlannedStatusCount({ status }),
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: STALE_TIMES.SHORT, // 15 seconds
+    refetchInterval: refreshInterval,
   });
 };
 
@@ -55,26 +69,58 @@ export const usePlannedOutageCards = ({ status }: { status: number[] }) => {
 export const usePlannedAwaitingOutages = (
   page: number = 0,
   pageSize = 10,
-  appliedFilters: TableFilter[] = []
+  appliedFilters: TableFilter[] = [],
+  sorting?: { field: string; direction: "Asc" | "Desc" } | null
 ) => {
+  const refreshInterval = useSelector(
+    (state: any) => state.refresh["plannedOutage"] ?? false
+  );
   return useQuery({
-    queryKey: ["awaitingPlannedoutages", page, pageSize, appliedFilters],
+    queryKey: [
+      "awaitingPlannedoutages",
+      page,
+      pageSize,
+      appliedFilters,
+      sorting,
+    ],
 
     queryFn: () =>
-      fetchOutageAwaitingGrid({ page: page + 1, pageSize, appliedFilters }),
-    staleTime: 1000 * 60 * 5,
+      fetchOutageAwaitingGrid({
+        page: page + 1,
+        pageSize,
+        appliedFilters,
+        sorting,
+      }),
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
+    refetchInterval: refreshInterval,
   });
 };
 export const usePlannedApprovedOutages = (
   page: number = 0,
   pageSize = 10,
-  appliedFilters: TableFilter[] = []
+  appliedFilters: TableFilter[] = [],
+  sorting?: { field: string; direction: "Asc" | "Desc" } | null
 ) => {
+  const refreshInterval = useSelector(
+    (state: any) => state.refresh["plannedOutage"] ?? false
+  );
   return useQuery({
-    queryKey: ["approvedPlannedoutages", page, pageSize, appliedFilters],
+    queryKey: [
+      "approvedPlannedoutages",
+      page,
+      pageSize,
+      appliedFilters,
+      sorting,
+    ],
 
     queryFn: () =>
-      fetchOutageApprovedGrid({ page: page + 1, pageSize, appliedFilters }),
-    staleTime: 1000 * 60 * 5,
+      fetchOutageApprovedGrid({
+        page: page + 1,
+        pageSize,
+        appliedFilters,
+        sorting,
+      }),
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
+    refetchInterval: refreshInterval,
   });
 };

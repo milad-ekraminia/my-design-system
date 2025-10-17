@@ -21,7 +21,7 @@ export const stepData = (handleRowClick: (rowData: number, type: string) => void
           id: 1,
           name: "12345",
           age: 98765,
-          occupation: "2024-10-01 14:30",
+          occupation: "12.03.2025 10:00:00",
           location: "Açık",
           department: "CRM",
           salary: "0012345678",
@@ -38,7 +38,7 @@ export const stepData = (handleRowClick: (rowData: number, type: string) => void
           id: 2,
           name: "54321",
           age: 56789,
-          occupation: "2024-10-02 09:45",
+          occupation: "27.03.2025 12:29:00",
           location: "Kapalı",
           department: "SCADA",
           salary: "0098765432",
@@ -55,7 +55,7 @@ export const stepData = (handleRowClick: (rowData: number, type: string) => void
           id: 3,
           name: "67890",
           age: 43210,
-          occupation: "2024-10-03 18:15",
+          occupation: "30.03.2025 15:33:00",
           location: "Beklemede",
           department: "OSOS",
           salary: "0076543210",
@@ -69,7 +69,7 @@ export const stepData = (handleRowClick: (rowData: number, type: string) => void
           id: 1,
           name: "Asılsız",
           age: 98765,
-          occupation: "2024-10-01 14:30",
+          occupation: "11.03.2025 19:11:00",
           location: "Açık",
           department: "CRM",
           salary: "0012345678",
@@ -86,7 +86,7 @@ export const stepData = (handleRowClick: (rowData: number, type: string) => void
           id: 2,
           name: "Asılsız",
           age: 56789,
-          occupation: "2024-10-02 09:45",
+          occupation: "18.03.2025 22:09:00",
           location: "Kapalı",
           department: "SCADA",
           salary: "0098765432",
@@ -103,7 +103,7 @@ export const stepData = (handleRowClick: (rowData: number, type: string) => void
           id: 3,
           name: "Asılsız",
           age: 43210,
-          occupation: "2024-10-03 18:15",
+          occupation: "19.03.2025 11:00:00",
           location: "Beklemede",
           department: "OSOS",
           salary: "0076543210",
@@ -118,17 +118,10 @@ export const stepData = (handleRowClick: (rowData: number, type: string) => void
         {
           header: "Bildirim Numarası",
           accessorKey: "name",
-          cell: ({ getValue }) => (
+          cell: ({ getValue }: any) => (
             <button
-              className="outage-document-cell"
+              className="outage-document-cell linked-button"
               onClick={() => handleRowClick(getValue(), "notification")}
-              style={{
-                cursor: "pointer",
-                color: "blue",
-                background: "none",
-                fontSize: "16px",
-                textDecorationLine: "underline",
-              }}
             >
               <span>{getValue()}</span>
             </button>
@@ -137,17 +130,10 @@ export const stepData = (handleRowClick: (rowData: number, type: string) => void
         {
           header: "Kesinti Numarası",
           accessorKey: "age",
-          cell: ({ getValue }) => (
+          cell: ({ getValue }: any) => (
             <button
-              className="outage-document-cell"
+              className="outage-document-cell linked-button"
               onClick={() => handleRowClick(getValue(), "outage")}
-              style={{
-                cursor: "pointer",
-                color: "blue",
-                background: "none",
-                fontSize: "16px",
-                textDecorationLine: "underline",
-              }}
             >
               <span>{getValue()}</span>
             </button>
@@ -166,17 +152,10 @@ export const stepData = (handleRowClick: (rowData: number, type: string) => void
         {
           header: "Bildirim Numarası",
           accessorKey: "startDate",
-          cell: ({ getValue }) => (
+          cell: ({ getValue }: any) => (
             <button
-              className="outage-document-cell"
+              className="outage-document-cell linked-button"
               onClick={() => handleRowClick(getValue(), "notification")}
-              style={{
-                cursor: "pointer",
-                color: "blue",
-                background: "none",
-                fontSize: "16px",
-                textDecorationLine: "underline",
-              }}
             >
               <span>{getValue()}</span>
             </button>
@@ -185,17 +164,11 @@ export const stepData = (handleRowClick: (rowData: number, type: string) => void
         {
           header: "Kesinti Numarası",
           accessorKey: "age",
-          cell: ({ getValue }) => (
+          cell: ({ getValue }: any) => (
             <button
-              className="outage-document-cell"
+              className="outage-document-cell linked-button"
               onClick={() => handleRowClick(getValue(), "outage")}
-              style={{
-                cursor: "pointer",
-                color: "blue",
-                background: "none",
-                fontSize: "16px",
-                textDecorationLine: "underline",
-              }}
+         
             >
               <span>{getValue()}</span>
             </button>
@@ -386,7 +359,7 @@ export const consensusDetailsCardData = {
       {
         title: "SOMS Kesinti Numarası",
         value: 12345,
-        type:'link'
+        type: "link",
       },
       {
         title: "Tesisat Numarası",
@@ -404,19 +377,19 @@ export const consensusDetailsCardData = {
     dates: [
       {
         title: "Sayaç Kesintisi Başlangıç Zamanı",
-        value: "15.03.2024 15:03",
+        value: "15.03.2024 15:03:00",
       },
       {
         title: "Sayaç Kesinti Bitiş Zamanı",
-        value: "15.03.2024 18:09",
+        value: "15.03.2024 18:09:00",
       },
       {
         title: "Osos Kesinti Başlangıç Zamanı",
-        value: "15.03.2024 18:09",
+        value: "15.03.2024 18:09:00",
       },
       {
         title: "Osos Kesintisi Bitiş Zamanı",
-        value: "15.03.2024 15:05",
+        value: "15.03.2024 19:09:00",
       },
     ],
   },

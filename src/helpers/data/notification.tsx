@@ -1,10 +1,5 @@
 import { dateFormater } from "../format-data";
-import {
-  NotificationStatus,
-  PriorityTypes,
-  SourceSystems,
-  SubjectTypes,
-} from "@/definitions/enum";
+import { PriorityTypes, SourceSystems, SubjectTypes } from "@/definitions/enum";
 import { TableFilter } from "@/types/table-filter";
 import {
   DateRangeFilter,
@@ -28,7 +23,7 @@ export const notificationColumns = (
   {
     header: "Bildirim Numarası",
     accessorKey: "notificationId",
-    size: 180,
+    size: 200,
     filterComponent: () => {
       const existingFilter = appliedFilters.find(
         (f) => f.key === "notificationId"
@@ -48,15 +43,9 @@ export const notificationColumns = (
 
       return (
         <button
-          className="outage-document-cell"
+          className="outage-document-cell linked-button"
           onClick={() => handleRowClick(info)}
-          style={{
-            cursor: "pointer",
-            color: "blue",
-            background: "none",
-            fontSize: "16px",
-            textDecorationLine: "underline",
-          }}
+ 
         >
           <span>{info?.notificationId}</span>
         </button>
@@ -96,7 +85,7 @@ export const notificationColumns = (
 
   // 5. Crm Dış Id - Dropdown
   {
-    header: "Çağrı Merkezi Numarası",
+    header: "Kaynak Sistem Numarası",
     size: 200,
     accessorKey: "crmExternalId",
     filterComponent: () => {
@@ -119,6 +108,8 @@ export const notificationColumns = (
   {
     header: "Kesinti Numarası",
     accessorKey: "outageId",
+    size: 200,
+
     filterComponent: () => {
       const existingFilter = appliedFilters.find((f) => f.key === "outageId");
 
@@ -159,7 +150,7 @@ export const notificationColumns = (
             {
               displayName: "Bağlı Değil",
               value: "NotOutageRelated",
-              id: "OutageRelated",
+              id: "notOutageRelated",
             },
           ]}
           placeholder="Seçiniz"
@@ -345,36 +336,6 @@ export const notificationColumns = (
       );
     },
   },
-  // 10. Durum Kodu - Dropdown
-  {
-    header: "Durum Kodu",
-    accessorKey: "statusCode",
-    cell: ({ row }: any) => {
-      const raw = row.original; // your ISO date string
-      const outageStatus = NotificationStatus[raw?.statusCode]; // e.g., "WFM"
-      const translated = outageStatus
-        ? t(`Enum.${outageStatus}`, { defaultValue: outageStatus })
-        : "-";
-      return <>{translated}</>;
-    },
-    filterComponent: () => {
-      const existingFilter = appliedFilters.find((f) => f.key === "statusCode");
-
-      return (
-        <MultiSelectInput
-          options={enumToOptions(NotificationStatus).map((o) => ({
-            ...o,
-            displayName: t(`Enum.${o.displayName}`),
-          }))}
-          placeholder="Seçiniz"
-          setValue={(value: any) =>
-            onFilterChange("statusCode", "equals", value)
-          }
-          selected={existingFilter?.value as any}
-        />
-      );
-    },
-  },
 
   // 12. Öncelik - Dropdown
   {
@@ -464,7 +425,7 @@ export const notificationColumns = (
     },
   },
 ];
-export const drawerFormsSelectOptions = [
+export const createUnplannedOutageSelectOptions = [
   {
     il: [
       { displayName: "Diyarbakır", value: 1, id: 1 },
@@ -649,19 +610,19 @@ export const notificationDetailsTableColumn = [
     header: "Tarih",
     accessorKey: "date",
     flex: "unset",
-    size: 150,
+    size: 500,
   },
   {
     header: "Açıklama",
     accessorKey: "explanation",
     flex: "unset",
-    size: 100,
+    size: 400,
   },
   {
     header: "Kullanıcı",
     accessorKey: "user",
     flex: "unset",
-    size: 100,
+    size: 400,
   },
 ];
 export const notificationDetailsTableData = [
@@ -696,107 +657,7 @@ export const notificationDetailsTableData = [
     user: "CES",
   },
 ];
-export const notificationCancelationData = [
-  {
-    id: 1,
-    outageNumber: "24215852",
-    notificationNumber: "56525583",
-    province: "Diyarbakır",
-    district: "Kayapınar",
-    neighbourhood: "Peyas",
-    streetType: "Sokak",
-    startDate: "2024-10-22 18:00 ",
-    source: "Kaynak",
-    cbsId: "12345",
-  },
-  {
-    id: 2,
-    outageNumber: "24215852",
-    notificationNumber: "56525583",
-    province: "Diyarbakır",
-    district: "Kayapınar",
-    neighbourhood: "Peyas",
-    streetType: "Sokak",
-    startDate: "2024-10-22 18:00 ",
-    source: "Kaynak",
-    cbsId: "12345",
-  },
-  {
-    id: 3,
-    outageNumber: "24215852",
-    notificationNumber: "56525583",
-    province: "Diyarbakır",
-    district: "Kayapınar",
-    neighbourhood: "Peyas",
-    streetType: "Sokak",
-    startDate: "2024-10-22 18:00 ",
-    source: "Kaynak",
-    cbsId: "12345",
-  },
-  {
-    id: 4,
-    outageNumber: "24215852",
-    notificationNumber: "56525583",
-    province: "Diyarbakır",
-    district: "Kayapınar",
-    neighbourhood: "Peyas",
-    streetType: "Sokak",
-    startDate: "2024-10-22 18:00 ",
-    source: "Kaynak",
-    cbsId: "12345",
-  },
-];
-export const notificationCancelationColumn = [
-  {
-    header: "Kesinti Numarası",
-    accessorKey: "outageNumber",
-    flex: "unset",
-    size: 150,
-  },
-  {
-    header: "Bildirim Numarası",
-    accessorKey: "notificationNumber",
-    flex: "unset",
-    size: 150,
-  },
-  {
-    header: "İl",
-    accessorKey: "province",
-    flex: "unset",
-    size: 100,
-  },
-  {
-    header: "İlçe",
-    accessorKey: "district",
-    flex: "unset",
-    size: 100,
-  },
-  {
-    header: "Mahalle",
-    accessorKey: "neighbourhood",
-    flex: "unset",
-    size: 100,
-  },
 
-  {
-    header: "Başlangıç Tarihi",
-    accessorKey: "startDate",
-    flex: "unset",
-    size: 200,
-  },
-  {
-    header: "Bildirimin Kaynağı",
-    accessorKey: "source",
-    flex: "unset",
-    size: 150,
-  },
-  {
-    header: "CBS ID",
-    accessorKey: "cbsId",
-    flex: "unset",
-    size: 100,
-  },
-];
 export const cancelationReasonsOptions = [
   {
     displayName: "Bildirimleri Açığa Çıkar",

@@ -2,8 +2,7 @@ import Table from "@/components/ui/Table/table";
 import Tabs from "@/components/ui/tabs/tabs";
 import {
   outageDetailsTabs,
-  tabFiveColumn as tabFiveColumnConfig,
-  tabSixColumn,
+  stepsTabColumn as stepsTabColumnConfig,
 } from "@/helpers/data/outage";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useEffect, useState } from "react";
@@ -14,6 +13,7 @@ import { DetailNotifications } from "./details/detail-notifications";
 import { DetailDevices } from "./details/detail-devices";
 import { DetailListDocuments } from "./details/detail-list-documents";
 import { DetailLogs } from "./details/detail-logs";
+import { useTableColumns } from "@/hooks/use-table-columns";
 interface DetailsDrawerProps {
   onClose: () => void;
   selectedRows: any;
@@ -36,7 +36,7 @@ const DetailsDrawer = ({
     onClose();
     dispatch(openDrawer({ title: "TBC524", type, id, rowData }));
   };
-  const tabFiveColumn = tabFiveColumnConfig(handleRowClick);
+  const stepsTabColumn = stepsTabColumnConfig(handleRowClick);
   useEffect(() => {
     setActiveTableData(tabContent[activeTab]?.data);
     deselectAllRows();
@@ -67,15 +67,13 @@ const DetailsDrawer = ({
   const tabContent: Record<string, { data: any[]; column: any[] }> = {
     levels: {
       data: [],
-      column: [...tabFiveColumn],
-    },
-
-    logs: {
-      data: [],
-      column: [...tabSixColumn],
+      column: [...stepsTabColumn],
     },
   };
-
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "unPlannedOutageDetailDrawer",
+    allColumns: tabContent[activeTab]?.column,
+  });
   return (
     <div className="outage-details-drawer">
       <Tabs
@@ -100,26 +98,25 @@ const DetailsDrawer = ({
         />
       ) : null}
       {activeTab == "devices" ? (
-        <DetailDevices chosenRows={chosenRows[0]} />
+        <DetailDevices chosenRows={chosenRows[0]} ompId={detailData?.ompId} />
       ) : null}
-      {activeTab == "documents" ? (
-        <DetailListDocuments
-          chosenRows={chosenRows[0]}
-          selectedRows={selectedRows}
-        />
-      ) : null}
-      {activeTab == "logs" ? <DetailLogs chosenRows={chosenRows[0]} /> : null}
       {activeTab == "levels" ? (
         <Table
           data={tabContent[activeTab]?.data ?? []}
-          columns={tabContent[activeTab]?.column}
+          columns={effectiveColumns}
           isLoading={false}
           maxHeight="400px"
           selectRowsHandler={selectRowsHandler}
           hasCheckbox
           selectedRows={selectedRows}
+          columnOrder={columnOrder}
+          setColumnOrder={setColumnOrder}
         />
       ) : null}
+      {activeTab == "documents" ? (
+        <DetailListDocuments chosenRows={chosenRows[0]} />
+      ) : null}
+      {activeTab == "logs" ? <DetailLogs chosenRows={chosenRows[0]} /> : null}
     </div>
   );
 };

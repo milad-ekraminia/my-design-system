@@ -62,8 +62,13 @@
   @include flex-center(flex-start, flex-start);
   flex-direction: column;
   gap: var(--spacing-xl);
-  &__title {
-    @include text-style(text-secondary-700, text-md, 500, text-md);
+  &__header {
+    @include flex-center(space-between, center);
+    width: 100%;
+
+    &-title {
+      @include text-style(text-secondary-700, text-md, 500, text-md);
+    }
   }
 }
 .interuptions-notification {
@@ -176,6 +181,9 @@
   }
   &__description {
     display: inline-flex;
+    @include respond-to("xl") {
+      display: inline;
+    }
     &-item-id {
       @include text-style(text-brand-secondary-700, text-md, 400, text-md);
       background: none;

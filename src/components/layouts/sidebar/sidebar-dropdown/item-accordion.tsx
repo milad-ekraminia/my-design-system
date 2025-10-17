@@ -17,7 +17,6 @@ const ItemAccordion = ({
   icon,
   pathname,
   isActive,
-  
 }: AccordionProps) => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const toggleAccordion = (e: React.MouseEvent) => {
@@ -40,9 +39,9 @@ const ItemAccordion = ({
             {item?.title}
           </h3>
         </div>
-        <button className={getClassNames("icon", [[isExpanded, "expanded"]])}>
+        <span className={getClassNames("icon", [[isExpanded, "expanded"]])}>
           <ChevronDownSvg />
-        </button>
+        </span>
       </div>
       <ul
         className={getClassNames("accordion__details", [
@@ -50,16 +49,19 @@ const ItemAccordion = ({
         ])}
       >
         {item?.children?.length > 0 &&
-          item?.children?.map((child: any) => (
-            <li className="accordion__details-item" key={item?.id}>
+          item?.children?.map(({ Icon, id, route, title }: any) => (
+            <li className="accordion__details-item" key={id}>
               <Link
-                key={child?.id}
-                to={child?.route}
+                key={id}
+                to={route}
                 className={getClassNames("accordion__details-item-item", [
-                  [child?.route == pathname, "isActive"],
+                  [route == pathname, "isActive"],
                 ])}
               >
-                <span>{child?.title}</span>
+                <Icon
+                  {...(route == pathname ? { stroke: "var(--brand-600)" } : {})}
+                />
+                <span>{title}</span>
               </Link>
             </li>
           ))}

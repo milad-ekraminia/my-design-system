@@ -8,35 +8,38 @@ import { renderSimulationNode } from "./simulation-tree-node";
 import { useDispatch, useSelector } from "react-redux";
 import { Loader } from "@/components/ui/loader/loader";
 import { openDrawer } from "@/store/app/drawer-slice";
+import { OgssStationItemArray } from "@/types/components/pages/ogss/simulation";
 
 interface TreeChartProps {
-  rotate: boolean;
+  rotate: "horizontal" | "vertical";
   goUp: boolean;
-  treeData?: any;
+  data: OgssStationItemArray | null;
   isLoading?: boolean;
   showUnWatched: any;
+  setShowUnWatched: any;
+  setData: any;
+  renderKey: any;
 }
 const SimulationTree = ({
   rotate,
   goUp,
   isLoading,
-  treeData,
+  data,
   showUnWatched,
+  setShowUnWatched,
+  setData,
+  renderKey,
 }: TreeChartProps) => {
-    const highlightedNodes = useSelector(
-      (state: any) => state.highlightedNodes
-    );
+  const highlightedNodes = useSelector((state: any) => state?.highlightedNodes);
 
-  const [data, setData] = useState(treeData ?? []);
-  const [renderKey, setRenderKey] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate] = useState({ x: 696, y: 200 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
-  
+
   const nodeSize = { x: 260, y: 200 };
   const foreignObjectProps = {
-    width: nodeSize.x,
-    height: nodeSize.y,
+    width: nodeSize?.x,
+    height: nodeSize?.y,
     x: -90,
     y: -52,
   };
@@ -45,7 +48,6 @@ const SimulationTree = ({
   const [isParentLoading, setIsParentLoading] = useState(false);
 
   const sendCutNotification = async (id: number) => {
-    console.log(id);
     try {
       await createNotificationFromTree({
         id,
@@ -58,7 +60,6 @@ const SimulationTree = ({
   };
 
   const sendGiveNotification = async (id: number) => {
-    console.log(id);
     try {
       const res = await createNotificationFromTree({
         id,
@@ -71,20 +72,13 @@ const SimulationTree = ({
     }
   };
 
-  useEffect(() => {
-    if (treeData) {
-      const transformed = transformTreeData(treeData);
-      setData(transformed);
-      setRenderKey((prev) => prev + 1);
-    } else {
-      setData([]);
-    }
-  }, [treeData]);
   const getParentNode = async () => {
-    const parentId = data[0].parentId;
-        setIsParentLoading(true);
+    const parentId = data?.[0]?.parentId;
+    setIsParentLoading(true);
 
     try {
+      if (!parentId) return;
+
       const res = await fetchTreeNodes({
         ompId: Number(parentId),
         requestReason: 0,
@@ -110,53 +104,66 @@ const SimulationTree = ({
   }, [goUp]);
 
   useEffect(() => {
-
-      rotateHandler();
-    
+    if (orientation != rotate) rotateHandler();
   }, [rotate]);
-  const filterUntrackedItems = (data: any) => {
-    return data
-      .map((item: any) => {
-        const newItem = { ...item };
-        if (newItem.children && newItem.children.length > 0) {
+  const filterUntrackedItems = (nodes: any[] = []): any[] => {
+    return nodes
+      .map((item) => {
+        const newItem = { ...item, children: item.children ?? [] };
+
+        if (newItem.children.length > 0) {
           newItem.children = filterUntrackedItems(newItem.children);
         }
-        const hasMonitoringData =
-          newItem.monitoringSystemInfoList.monitoringSystemInfoDetails.length >
-          0;
-        if (
-          hasMonitoringData ||
-          (newItem.children && newItem.children.length > 0)
-        ) {
-          return newItem;
-        }
-        return null;
-      })
-      .filter((item: any) => item !== null);
-  };
-    const dispatch = useDispatch();
 
-    const showDetailHandler = (data: any) => {
-      dispatch(
-        openDrawer({
-          title: "TBC524",
-          type: "outageTreeDetail",
-          id: data?.id,
-          rowData: data,
-          clickedNode: true,
-        })
-      );
-    };
+        const hasMonitoringData =
+          newItem.monitoringSystemInfoList?.monitoringSystemInfoDetails
+            ?.length > 0;
+
+        return hasMonitoringData || newItem.children.length > 0
+          ? newItem
+          : null;
+      })
+      .filter(Boolean);
+  };
+
+  const dispatch = useDispatch();
+
+  const showDetailHandler = (data: any) => {
+    dispatch(
+      openDrawer({
+        title: "TBC524",
+        type: "outageTreeDetail",
+        id: data?.id,
+        rowData: data,
+        clickedNode: true,
+      })
+    );
+  };
+
+  const filteredData = showUnWatched
+    ? filterUntrackedItems(data ?? []) ?? []
+    : data ?? [];
+
+  // Do not fallback to original data if filter result is empty
+  const safeData = Array.isArray(filteredData) ? filteredData : [];
+
+  useEffect(() => {
+    if (showUnWatched && safeData.length == 0) {
+      if (!!data && data.length > 0) {
+        setShowUnWatched(false);
+      }
+    }
+  }, []);
   return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (
         <Loader />
-      ) : data?.length > 0 ? (
+      ) : safeData.length > 0 ? (
         <Tree
           key={renderKey}
           zoom={1}
           zoomable={true}
-          data={showUnWatched ? filterUntrackedItems(data) : data}
+          data={safeData}
           translate={translate}
           nodeSize={nodeSize}
           renderCustomNodeElement={(rd3tProps) =>

@@ -6,12 +6,12 @@ import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { NetworkSvg } from "@/assets/icons/network-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import AssignToInterruption from "./assign-to-interruption";
+import { tooltipHandler } from "@/helpers/outage-tooltip-handler";
 
 interface OperationsProps {
   selectedRows: number[];
   optionsHandler: (type: string, selectedRows?: number[]) => void;
   setIsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setTableDrawer: React.Dispatch<React.SetStateAction<boolean>>;
   setDrawerValues: React.Dispatch<
     React.SetStateAction<{
       title: string;
@@ -21,8 +21,6 @@ interface OperationsProps {
     }>
   >;
   isDrawerOpen: boolean;
-  tableDrawer: boolean;
-  outageData: any;
 }
 const AwaitingOutageOperationContent = ({
   selectedRows,
@@ -30,10 +28,9 @@ const AwaitingOutageOperationContent = ({
   setDrawerValues,
   setIsDrawerOpen,
   isDrawerOpen,
-  setTableDrawer,
-  tableDrawer,
-  outageData,
 }: OperationsProps) => {
+  const selectLength = selectedRows?.length;
+
   return (
     <div className="menu-container menu-container-approved">
       <AssignToInterruption
@@ -41,19 +38,24 @@ const AwaitingOutageOperationContent = ({
         setIsDrawerOpen={setIsDrawerOpen}
         isDrawerOpen={isDrawerOpen}
         selectedRows={selectedRows}
+        tooltipHandler={tooltipHandler}
       />
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "bottom-disabled"],
-          [selectedRows?.length != 1, "disabled"],
+          // [selectedRows?.length != 1, "bottom-disabled"],
+          // [selectedRows?.length != 1, "disabled"],
+          [true, "bottom-disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectedRows?.length != 1}
+        // disabled={selectedRows?.length != 1}
+        disabled={true}
         onClick={() => {
           optionsHandler("tree");
         }}
       >
         <div className="menu-item__tooltip-bottom">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          {/* <span>{tooltipHandler("one", selectLength)}</span> */}
+          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -73,7 +75,7 @@ const AwaitingOutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip-bottom">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>{tooltipHandler("one", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -84,12 +86,15 @@ const AwaitingOutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length == 0, "disabled"],
+          // [selectedRows?.length != 1, "disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectedRows?.length == 0}
+        // disabled={selectedRows?.length != 1}
+        disabled={true}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          {/* <span>{tooltipHandler("one", selectLength)}</span> */}
+          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -108,7 +113,7 @@ const AwaitingOutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>{tooltipHandler("oneOrTwo", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -128,7 +133,7 @@ const AwaitingOutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>{tooltipHandler("oneOrTwo", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">

@@ -1,3 +1,5 @@
+import {  InternalAxiosRequestConfig } from "axios";
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type Headers = {
   Authorization?: string;
@@ -27,27 +29,21 @@ export type GetData = {
   isExcel?: boolean; // is needed only when download excel file
 };
 
-export type ResponseData = {
-  status: number;
-  [key: string]: any; // This allows any other properties from the response data
-};
-
-export type ErrorResponse = {
-  status: number;
-  error: any; // This can be more specific if the error structure is known
-};
-
 export type ApiErrorResponse = {
   errors?: Record<string, any>; // Define a flexible structure for 'errors'
   message?: string; // Optional message field
 };
 
-export type dataParamsProps = {
-  "api-version": string;
-  maxResultCount: number;
-  skipCount: number;
-  sorting?: string;
-  filterText?: string;
-  Filter?: string;
-  Id?: number;
-};
+export type BaseUrlKey = "main" | "auth" | "sms" | "notifications";
+
+export interface CustomAxiosConfig
+  extends Omit<InternalAxiosRequestConfig, "headers"> {
+  baseUrlKey?: BaseUrlKey;
+  isHeaderJson?: boolean;
+  default_token?: string | null;
+  hasTenant?: boolean;
+  hasExcel?: boolean;
+
+  // make headers optional here
+  headers?: InternalAxiosRequestConfig["headers"];
+}

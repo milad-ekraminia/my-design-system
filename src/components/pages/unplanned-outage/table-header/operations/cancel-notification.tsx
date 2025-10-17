@@ -4,9 +4,7 @@ import { cancelationReasonsOptions } from "@/helpers/data/notification";
 import { JSX } from "react";
 
 interface CancelNotificationProps {
-  selectedRows: number[];
   cancelationStep: number;
-
   modalValues?: {
     title: string;
     type: string;
@@ -22,7 +20,6 @@ interface CancelNotificationProps {
   setChosenRows: React.Dispatch<React.SetStateAction<number[]>>;
 }
 const CancelNotification = ({
-  selectedRows,
   modalValues,
   cancelationStep,
   formValues,
@@ -35,7 +32,6 @@ const CancelNotification = ({
     }));
   };
 
-  console.log("selectedRows:  ", selectedRows, "modalValues : ", modalValues);
 
   const renderContent = () => {
     if (cancelationStep == 0 || modalValues?.type != "cancel-notif") {

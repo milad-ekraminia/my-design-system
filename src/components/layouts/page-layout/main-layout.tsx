@@ -7,7 +7,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { closeDrawer } from "@/store/app/drawer-slice";
 import Details from "@/components/pages/notification/table-header/operations/details/details";
 import { ToastProvider } from "@/providers/toast-provider";
-import { DetailDrawerWrapper } from "@/components/pages/outage/table-header/operations/details/details-drawer-wrapper";
+import { DetailDrawerWrapper } from "@/components/pages/unplanned-outage/table-header/operations/details/details-drawer-wrapper";
+import { DetailDrawerWrapper as PlannedDetailDrawer } from "@/components/pages/planned-outage/table-header/operations/details/details-drawer-wrapper";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -15,6 +16,7 @@ interface MainLayoutProps {
   hasNotification?: boolean;
   hasRefresh?: boolean;
   className?: string;
+  pageKey?: string;
 }
 
 const MainLayout = ({
@@ -23,6 +25,7 @@ const MainLayout = ({
   hasNotification,
   hasRefresh = false,
   className,
+  pageKey = "",
 }: MainLayoutProps) => {
   const dispatch = useDispatch();
   const {
@@ -31,21 +34,27 @@ const MainLayout = ({
     type,
     id,
   } = useSelector((state: any) => state.drawer);
+  const fullscreen = useSelector((state: any) => state.ogssLayout.fullscreen);
 
   return (
     <ToastProvider>
       <div className="layout">
-        <Sidebar />
+        {!fullscreen ? <Sidebar /> : null}
         <div className="layout__content">
           <main className={`layout__main ${className}`}>
-            <PagesHeader
-              title={title}
-              hasNotification={hasNotification}
-              hasRefresh={hasRefresh}
-            />
+            {!fullscreen ? (
+              <PagesHeader
+                title={title}
+                hasNotification={hasNotification}
+                hasRefresh={hasRefresh}
+                pageKey={pageKey}
+              />
+            ) : (
+              <div></div>
+            )}
             {children}
           </main>
-          <Footer />
+          {!fullscreen ? <Footer /> : null}
         </div>
       </div>
       {type == "notification" ? (
@@ -70,7 +79,15 @@ const MainLayout = ({
           }}
         />
       ) : null}
-    
+      {type == "plannedOutage" ? (
+        <PlannedDetailDrawer
+          selectedRows={[id as number]}
+          isDrawerOpen={isOpen}
+          closeDrawer={() => {
+            dispatch(closeDrawer());
+          }}
+        />
+      ) : null}
     </ToastProvider>
   );
 };

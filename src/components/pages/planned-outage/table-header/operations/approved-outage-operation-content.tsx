@@ -6,53 +6,41 @@ import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { NetworkSvg } from "@/assets/icons/network-svg";
 import { OutageEnergySvg } from "@/assets/icons/outage-energy-svg";
 import { getClassNames } from "@/helpers/get-class-names";
+import { tooltipHandler } from "@/helpers/outage-tooltip-handler";
 
 interface OperationsProps {
   selectedRows: number[];
   optionsHandler: (type: string, selectedRows?: number[]) => void;
-  setIsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setTableDrawer: React.Dispatch<React.SetStateAction<boolean>>;
-  setDrawerValues: React.Dispatch<
-    React.SetStateAction<{
-      title: string;
-      type: string;
-      formType: string;
-      description?: string;
-    }>
-  >;
-  isDrawerOpen: boolean;
-  tableDrawer: boolean;
   outageData: any;
 }
 const ApprovedOutageOperationContent = ({
   selectedRows,
   optionsHandler,
-  setDrawerValues,
-  setIsDrawerOpen,
-  isDrawerOpen,
-  setTableDrawer,
-  tableDrawer,
   outageData,
 }: OperationsProps) => {
   const chosenData = outageData?.find(
-    (item: any) => selectedRows[0] == item.outageId
+    (item: any) => selectedRows[0] == item.plannedOutageId
   );
-  console.log("🚀 ~ chosenData:", chosenData);
+  const selectLength = selectedRows?.length;
 
   return (
     <div className="menu-container menu-container-approved ">
       <button
         className={getClassNames("menu-item", [
           [selectedRows?.length != 1, "bottom-disabled"],
-          [selectedRows?.length != 1, "disabled"],
+          // [selectedRows?.length != 1, "disabled"],
+          [true, "bottom-disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectedRows?.length != 1}
+        // disabled={selectedRows?.length != 1}
+        disabled={true}
         onClick={() => {
           optionsHandler("tree");
         }}
       >
         <div className="menu-item__tooltip-bottom">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          {/* <span>{tooltipHandler("one", selectLength)}</span> */}
+          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -65,30 +53,24 @@ const ApprovedOutageOperationContent = ({
       <button
         className={getClassNames("menu-item", [
           [
-            selectedRows?.length != 1 || chosenData?.statusCode !== 3,
+            selectedRows?.length != 1 || chosenData?.statusCode != 2,
             "bottom-disabled",
           ],
           [
-            selectedRows?.length != 1 || chosenData?.statusCode !== 3,
+            selectedRows?.length != 1 || chosenData?.statusCode != 2,
             "disabled",
           ],
         ])}
-        disabled={selectedRows?.length != 1 || chosenData?.statusCode !== 3}
+        disabled={selectedRows?.length != 1 || chosenData?.statusCode !== 2}
         onClick={() => {
           optionsHandler("energy");
         }}
       >
         <div className="menu-item__tooltip-bottom">
-          {selectedRows?.length != 1 ? (
-            <span>
-              İlgili aksiyon sadece tek bir kesinti için yapılabilir.{" "}
-            </span>
-          ) : null}
-          {selectedRows?.length == 1 && chosenData?.statusCode !== 3 ? (
-            <span>
-              İlgili aksiyon sadece planlı kesinti devam ederken yapılabilir.
-            </span>
-          ) : null}
+          <span>
+            {tooltipHandler("one", selectLength) ??
+              "İlgili aksiyon sadece planlı kesinti devam ederken yapılabilir."}
+          </span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -107,7 +89,7 @@ const ApprovedOutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>{tooltipHandler("one", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -118,12 +100,15 @@ const ApprovedOutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length == 0, "disabled"],
+          // [selectedRows?.length != 1, "disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectedRows?.length == 0}
+        // disabled={selectedRows?.length != 1}
+        disabled={true}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          {/* <span>{tooltipHandler("one", selectLength)}</span> */}
+          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -142,7 +127,7 @@ const ApprovedOutageOperationContent = ({
         }}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>{tooltipHandler("oneOrTwo", selectLength)}</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -153,15 +138,18 @@ const ApprovedOutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
+          // [selectedRows?.length != 1, "disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectedRows?.length != 1}
+        // disabled={selectedRows?.length != 1}
+        disabled={true}
         onClick={() => {
           optionsHandler("sms");
         }}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
+          {/* <span>{tooltipHandler("one", selectLength)}</span> */}
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -172,15 +160,18 @@ const ApprovedOutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length < 1, "disabled"],
+          // [selectedRows?.length != 1, "disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectedRows?.length < 1}
+        // disabled={selectedRows?.length != 1}
+        disabled={true}
         onClick={() => {
           optionsHandler("archive-notif");
         }}
       >
         <div className="menu-item__tooltip">
-          <span>İlgili aksiyon sadece tek bir kesinti için yapılabilir. </span>
+          {/* <span>{tooltipHandler("oneOrTwo", selectLength)}</span> */}
+          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">

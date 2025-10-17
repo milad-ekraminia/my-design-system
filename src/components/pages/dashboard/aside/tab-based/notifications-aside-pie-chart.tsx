@@ -1,6 +1,7 @@
-import PieChart from "@/components/ui/charts/pie-chart";
+import React from "react";
+const PieChart = React.lazy(() => import("@/components/ui/charts/pie-chart"));
 import { Loader } from "@/components/ui/loader/loader";
-import { calculateChange, calculatePortion } from "@/helpers/calculateChange";
+import {  calculatePortion } from "@/helpers/calculateChange";
 import { usePlumbedNotificationRate } from "@/hooks/dashboard";
 import SideChartContainer from "../side-chart-container";
 
@@ -10,9 +11,7 @@ const NotificationsAsidePieChart = () => {
   const { data, isLoading } = usePlumbedNotificationRate();
 
   const withInstallationPercent = calculatePortion(Number(data?.withInstallation), Number(data?.totalCount));
-  const withInstallationChangePercent = calculateChange(Number(data?.withInstallation), Number(data?.totalCount))?.percentageChange; // TODO add prev data
   const withoutInstallationPercent = calculatePortion(Number(data?.withoutInstallation), Number(data?.totalCount));
-  const withoutInstallationChangePercent = calculateChange(Number(data?.withoutInstallation), Number(data?.totalCount))?.percentageChange; // TODO add prev data
 
   return (
     <SideChartContainer title="Tesisatlı Bildirim Oranı">
@@ -34,10 +33,6 @@ const NotificationsAsidePieChart = () => {
                   </div>
                   <p className="stat">{data?.withInstallation ?? 0}</p>
                 </div>
-                {/* <div className="info">
-                  <p>Dün Aynı Saatte 90</p>
-                  <span className="percent">{withInstallationChangePercent ?? 0}%</span>
-                </div> */}
               </li>
               <li className="subs-info">
                 <div className="legends">
@@ -52,10 +47,6 @@ const NotificationsAsidePieChart = () => {
                   </div>
                   <p className="stat">{data?.withoutInstallation ?? 0}</p>
                 </div>
-                {/* <div className="info">
-                  <p>Dün Aynı Saatte 8</p> 
-                  <span className="percent">{withoutInstallationChangePercent ?? 0}%</span>
-                </div> */}
               </li>
             </ul>
           </>

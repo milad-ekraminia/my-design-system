@@ -1,13 +1,12 @@
-import Card from "@/components/ui/cards/card";
 import CardWithLoader from "@/components/ui/cards/card-with-loader";
 import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
+import { Card } from "@/components/ui/cards/card";
 import { calculateChange } from "@/helpers/calculateChange";
 import { useDashboardCards } from "@/hooks/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 
 const DashboardCards = () => {
   const context = useTabContext();
-  console.log("context : ", context);
   const response = useDashboardCards({
     referenceDate: context?.activeDate,
     dateType: context?.activePeriod ?? 1,
@@ -20,6 +19,8 @@ const DashboardCards = () => {
       loader: response?.activeUnplannedOutage?.isLoading,
       current: response?.activeUnplannedOutage?.data?.unplannedOutage,
       previous: response?.activeUnplannedOutage?.data?.previousUnplannedOutage,
+      theme: "redGreen",
+
     },
     {
       key: "activePlannedOutage",
@@ -27,6 +28,8 @@ const DashboardCards = () => {
       loader: response?.activePlannedOutage?.isLoading,
       current: response?.activePlannedOutage?.data?.plannedOutage,
       previous: response?.activePlannedOutage?.data?.previousPlannedOutage,
+      theme: "redwithyellow",
+
     },
     {
       key: "energizedOutage",
@@ -34,6 +37,9 @@ const DashboardCards = () => {
       loader: response?.energizedOutage?.isLoading,
       current: response?.energizedOutage?.data?.energizedOutage,
       previous: response?.energizedOutage?.data?.previousEnergizedOutage,
+      theme: "yellowwithred",
+      data: response,
+
     },
     {
       key: "activeNotificationCount",
@@ -42,13 +48,15 @@ const DashboardCards = () => {
       current: response?.activeNotificationCount?.data?.activeNotificationCount,
       previous:
         response?.activeNotificationCount?.data?.previousNotificationCount,
+      theme: "blue",
+
     },
   ];
 
   return (
     <CardsWrapper variant="dashboard">
-      {cardConfigs.map(({ key, title, current, previous, loader }) => {
-        if (loader) return <CardWithLoader />;
+      {cardConfigs.map(({ key, title, current, previous, loader, theme }) => {
+        if (loader) return <CardWithLoader key={key} />;
         if (current == null || previous == null) return null;
 
         const { percentageChange, isIncrease } = calculateChange(
@@ -64,7 +72,9 @@ const DashboardCards = () => {
             periodicCount={previous}
             percent={percentageChange}
             chartStatus={isIncrease}
+            theme={theme}
           />
+     
         );
       })}
     </CardsWrapper>

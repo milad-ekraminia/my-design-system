@@ -1,16 +1,12 @@
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
-import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage-table-column";
-import { useOutages } from "@/hooks/outage";
-import { openDrawer } from "@/store/app/drawer-slice";
 import { useState } from "react";
-import { useDispatch } from "react-redux";
 import DetailsDrawer from "./details-drawer";
-import { DrawerForms } from "./drawer-forms";
+import { CreateUnplannedOutage } from "./craete-unplanned-outage";
 import { DrawerTable } from "./drawer-table";
 import ForwardNotification from "./forward-notification-drawer";
 import NotificationCancelation from "./notification-cancelation";
 import { SeperateInterruption } from "./seperate-interruption";
-import { useTranslation } from "react-i18next";
+
 interface OperationsSectionProps {
   selectedRows: number[];
   isModalOpen: boolean;
@@ -60,15 +56,10 @@ const NotificationOperationsSections = ({
   setSeperateInterruptionShow,
   notifData,
 }: OperationsSectionProps) => {
-  const dispatch = useDispatch();
-  const [chosenRows, setChosenRows] = useState<number[]>([]);
   const [formValues, setFormValues] = useState({
     reason: -1,
     description: "",
   });
-  const [currentPage, setCurrentPage] = useState(0);
-  const [pageSize, setPageSize] = useState(10);
-  const { t } = useTranslation();
 
   const outageRow = () => {
     let outageId;
@@ -79,26 +70,6 @@ const NotificationOperationsSections = ({
     }
     return outageId;
   };
-
-  const handleRowClick = (rowData: number) => {
-    dispatch(
-      openDrawer({
-        title: "TBC524",
-        type: "outage",
-        id: rowData,
-        rowData: outageRow(),
-      })
-    );
-  };
-  const outageColumns = outageColumnsConfig(handleRowClick, t);
-  const appliedFilter = [
-    {
-      key: "status",
-      value: "1",
-      filterType: "equals",
-    },
-  ];
-  const { data, isLoading } = useOutages(currentPage, pageSize, appliedFilter);
 
   return (
     <>
@@ -119,14 +90,11 @@ const NotificationOperationsSections = ({
           selectedRows={selectedRows}
           cancelationStep={cancelationStep}
           handleCancel={handleCancel}
-          formValues={formValues}
           setFormValues={setFormValues}
-          chosenRows={chosenRows}
-          setChosenRows={setChosenRows}
         />
       </NotificationModal>
       {drawerValues?.type == "plansız" ? (
-        <DrawerForms
+        <CreateUnplannedOutage
           drawerValues={drawerValues}
           onClose={() => {
             setIsDrawerOpen(false);
@@ -136,30 +104,25 @@ const NotificationOperationsSections = ({
           selectedRows={selectedRows}
         />
       ) : null}
-      <DrawerTable
-        onClose={() => {
-          setTableDrawer(false);
-        }}
-        isOpen={tableDrawer}
-        data={data?.data?.items ?? []}
-        columns={outageColumns}
-        drawerValues={drawerValues}
-        hasPagination={data?.totalPages > 10}
-        pageChangeHanlder={(page: number) => setCurrentPage(page)}
-        currentPage={currentPage}
-        totalPagesProp={data?.totalPages}
-        pageSize={pageSize}
-        setPageSize={setPageSize}
-        isLoading={isLoading}
-        selectedRows={selectedRows}
-      />
-      <DetailsDrawer
-        isOpen={isDetailsDrawerOpen}
-        onClose={() => {
-          setIsDetailsDrawerOpen(false);
-        }}
-        drawerValues={drawerValues}
-      />
+      {tableDrawer ? (
+        <DrawerTable
+          onClose={() => {
+            setTableDrawer(false);
+          }}
+          isOpen={tableDrawer}
+          drawerValues={drawerValues}
+          selectedRows={selectedRows}
+        />
+      ) : null}
+      {isDetailsDrawerOpen ? (
+        <DetailsDrawer
+          isOpen={isDetailsDrawerOpen}
+          onClose={() => {
+            setIsDetailsDrawerOpen(false);
+          }}
+          drawerValues={drawerValues}
+        />
+      ) : null}
       <ForwardNotification
         isOpen={forwardDrawer}
         onClose={() => {

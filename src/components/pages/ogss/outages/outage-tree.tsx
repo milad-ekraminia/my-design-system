@@ -9,21 +9,27 @@ import { renderOutageNode } from "./tree-node";
 import { openDrawer } from "@/store/app/drawer-slice";
 
 interface OutageTreeChartProps {
-  rotate?: boolean;
+  rotate: "horizontal" | "vertical";
   goUp?: boolean;
-  treeData?: any;
   isLoading?: boolean;
   showUnWatched?: any;
+  data: any;
+  setData: any;
+  renderKey: any;
+  setShowUnWatched: any;
 }
 const OutageTreeChart = ({
   rotate,
   goUp,
   isLoading,
-  treeData,
   showUnWatched,
+  data,
+  setData,
+  renderKey,
+  setShowUnWatched,
 }: OutageTreeChartProps) => {
-  const [data, setData] = useState<any>([]);
-  const [renderKey, setRenderKey] = useState(0);
+  const dispatch = useDispatch();
+
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [translate] = useState({ x: 696, y: 200 });
   const [orientation, setOrientation] = useState<Orientation>("vertical");
@@ -45,17 +51,8 @@ const OutageTreeChart = ({
     );
   };
 
-  useEffect(() => {
-    if (treeData) {
-      const transformed = transformTreeData(treeData);
-      setData(transformed);
-      setRenderKey((prev) => prev + 1);
-    } else {
-      setData([]);
-    }
-  }, [treeData]);
   const getParentNode = async () => {
-    const parentId = data[0].parentId;
+    const parentId = data[0]?.parentId;
     if (!parentId) return;
 
     setIsParentLoading(true);
@@ -78,7 +75,7 @@ const OutageTreeChart = ({
   }, [goUp]);
 
   useEffect(() => {
-    rotateHandler();
+    if (orientation != rotate) rotateHandler();
   }, [rotate]);
   const filterUntrackedItems = (data: any[]) => {
     return data
@@ -107,8 +104,6 @@ const OutageTreeChart = ({
       .filter(Boolean); // Removes nulls
   };
 
-  const dispatch = useDispatch();
-
   const showDetailHandler = (data: any) => {
     dispatch(
       openDrawer({
@@ -120,6 +115,20 @@ const OutageTreeChart = ({
       })
     );
   };
+  const filteredData = showUnWatched
+    ? filterUntrackedItems(data) ?? []
+    : data ?? [];
+
+  // Do not fallback to original data if filter result is empty
+  const safeData = Array.isArray(filteredData) ? filteredData : [];
+
+  useEffect(() => {
+    if (showUnWatched && safeData.length == 0) {
+      if (data.length > 0) {
+        setShowUnWatched(false);
+      }
+    }
+  }, []);
   return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (
@@ -130,7 +139,7 @@ const OutageTreeChart = ({
             key={renderKey}
             zoom={1}
             zoomable={true}
-            data={showUnWatched ? filterUntrackedItems(data) : data}
+            data={safeData}
             translate={translate}
             nodeSize={nodeSize}
             renderCustomNodeElement={(rd3tProps) =>

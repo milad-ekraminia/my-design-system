@@ -10,12 +10,13 @@ export type HighlightType =
   | "unMarkedDevice";
 
 export interface HighlightedNodesState {
-  treeSearch: string[];
+  treeSearch: string[][];
   monitoringSystems: string[];
   markedNotification: string[];
   markedOutage: string[];
   markedDevice: string[];
   unMarkedDevice: string[];
+  checkedSystems: string[]; // ✅ NEW
 }
 
 const initialState: HighlightedNodesState = {
@@ -25,6 +26,7 @@ const initialState: HighlightedNodesState = {
   markedOutage: [],
   markedDevice: [],
   unMarkedDevice: [],
+  checkedSystems: [], // ✅ NEW
 };
 
 const highlightedNodesSlice = createSlice({
@@ -33,17 +35,20 @@ const highlightedNodesSlice = createSlice({
   reducers: {
     setHighlightedNodes: (
       state,
-      action: PayloadAction<{ type: HighlightType; nodeNames: string[] | string }>
+      action: PayloadAction<{
+        type: HighlightType;
+        nodeNames: string[] | string;
+      }>
     ) => {
       const { type, nodeNames } = action.payload;
       if (type === "treeSearch") {
-        state.treeSearch.push(nodeNames as string); // Add new search to stack
+        state.treeSearch.push(nodeNames as string[]);
       } else if (
         type === "markedNotification" ||
         type == "markedOutage" ||
         type == "markedDevice"
       ) {
-        state[type].push(nodeNames as string); 
+        state[type].push(nodeNames as string);
       } else {
         (state as any)[type] = nodeNames;
       }
@@ -56,10 +61,21 @@ const highlightedNodesSlice = createSlice({
         state.treeSearch.pop();
       }
     },
+    setCheckedSystems: (state, action: PayloadAction<string[]>) => {
+      state.checkedSystems = action.payload;
+    },
+    clearCheckedSystems: (state) => {
+      state.checkedSystems = [];
+    },
   },
 });
 
-export const { setHighlightedNodes, clearHighlightedNodes, popLastTreeSearch } =
-  highlightedNodesSlice.actions;
+export const {
+  setHighlightedNodes,
+  clearHighlightedNodes,
+  popLastTreeSearch,
+  setCheckedSystems,
+  clearCheckedSystems,
+} = highlightedNodesSlice.actions;
 
 export default highlightedNodesSlice.reducer;

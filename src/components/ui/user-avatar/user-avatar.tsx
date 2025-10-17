@@ -13,8 +13,8 @@ const UserAvatar = ({ isExpanded }: UserAvatarProps) => {
           [isExpanded, "expanded"],
         ])}
       >
-        <h4>Olivia Rhye</h4>
-        <p>olivia@untitledui.com</p>
+        <h4>Serdar Yel</h4>
+        <p>serdar.yel@dedas...</p>
       </div>
       <div
         className={getClassNames("user-profile__signout", [

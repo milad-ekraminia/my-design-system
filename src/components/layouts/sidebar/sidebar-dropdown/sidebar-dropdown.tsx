@@ -3,7 +3,7 @@ import { NightSvg } from "@/assets/icons/night-svg";
 import { SingleUserSvg } from "@/assets/icons/single-user-svg";
 import Tabs from "@/components/ui/tabs/tabs";
 import Somms from "@/assets/images/soms.png";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SignOutSvg } from "@/assets/icons/sign-out-svg";
 import UserAvatar from "@/components/ui/user-avatar/user-avatar";
 import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
@@ -15,6 +15,8 @@ interface SibdeBarDropdownProps {
   isExpanded: boolean;
 }
 export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+
   const [showModal, setShowModal] = useState(false);
   const tabs = [
     { id: 0, icon: <LightSvg />, title: "Light", active: true, value: "light" },
@@ -27,7 +29,9 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
       title: "Profili görüntüle",
     },
   ];
-
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark-theme", theme === "dark");
+  }, [theme]);
   const dropdownContent = (
     <div className="profile-info__dropdown">
       <div className="profile-info__dropdown-upperside">
@@ -41,9 +45,12 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
           {linkItems[0]?.title}
         </Button>
         <Tabs
-          tabs={tabs}
-          activeTab={"Test 2"}
-          onTabClick={(tabIndex) => console.log(`Tab ${tabIndex} clicked`)}
+          tabs={tabs.map((tab) => ({
+            ...tab,
+            active: tab.value === theme, // ✅ mark active tab based on state
+          }))}
+          activeTab={theme}
+          onTabClick={setTheme}
         />
       </div>
       <div className="profile-info__dropdown-lowerside">
@@ -62,9 +69,9 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
         </div>
       </div>
       <div className="profile-info__dropdown-bottom">
-        <div >
+        <div>
           <SignOutSvg />
-          <span >Çıkış yap</span>
+          <span>Çıkış yap</span>
         </div>
       </div>
     </div>

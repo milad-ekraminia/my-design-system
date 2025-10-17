@@ -8,7 +8,6 @@
   height: 40px;
   transition: background-color 0.3s;
   gap: var(--spacing-xs);
-  // TODO: MILAD CONSIDER CHECKING THIS CLASS
   &.button-full {
     border: 1px solid;
     border-image-source: linear-gradient(
@@ -108,9 +107,31 @@
       background: var(--button-tertiary-bg-hover);
     }
   }
-
+  &-secondary-color {
+    border-radius: var(--radius-md);
+    border: 1px solid #84caff;
+    background: var(--button-secondary-color-bg);
+    @include text-style(button-secondary-color-fg, text-sm, 600, text-sm);
+    &:hover:not(:disabled) {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--button-secondary-color-border-hover);
+      background: var(--button-secondary-color-bg-hover);
+      color: var(--button-secondary-color-fg);
+    }
+    &:disabled {
+      color: #98a2b3;
+      border: 1px solid var(--border-disabled-subtle);
+    }
+  }
   .icon {
     display: flex;
     @include flex-center(flex-start, center);
   }
+}
+.linked-button {
+  cursor: pointer;
+  background: none;
+  text-decoration-line: underline;
+  @include text-style(text-brand-600, text-md, 500, text-md);
+  color: var(--brand-600) !important;
 }

@@ -4,9 +4,7 @@ import { Button } from "@/components/ui/button/button";
 import { CloseSvg } from "@/assets/icons/close-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
-import { DottedPatternSvg } from "@/assets/icons/dotted-pattern-svg";
 import { getClassNames } from "@/helpers/get-class-names";
-import { CircularPatternSvg } from "@/assets/icons/circular-pattern-svg";
 
 interface ModalProps {
   isOpen: boolean;
@@ -27,6 +25,7 @@ interface ModalProps {
     | "noFooter";
   icon?: React.ReactNode;
   disabled?: boolean;
+  styles?: any;
 }
 
 export const NotificationModal: React.FC<ModalProps> = ({
@@ -43,6 +42,7 @@ export const NotificationModal: React.FC<ModalProps> = ({
   modalSize = "sm",
   icon = <AlertSvg fill="#FEF0C7" />,
   disabled = false,
+  styles,
 }) => {
   if (!isOpen) return null;
   const footerSection = () => {
@@ -83,16 +83,15 @@ export const NotificationModal: React.FC<ModalProps> = ({
     );
   };
   return (
-    <Modal isOpen={isOpen} onClose={onClose} modalSize={modalSize}>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      modalSize={modalSize}
+      styles={styles}
+    >
       <div className="notification-modal">
         <div className="notification-modal__header">
-          <div className="notification-modal__header-pattern">
-            {footerType == "confirmationNotif" ? (
-              <DottedPatternSvg width="160" height="160" />
-            ) : (
-              <CircularPatternSvg width="160" height="160" />
-            )}
-          </div>
+         
           <div
             className={getClassNames("notification-modal__header-icon", [
               [

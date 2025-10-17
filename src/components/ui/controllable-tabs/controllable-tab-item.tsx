@@ -12,17 +12,14 @@ export const ControllableTabItem = ({
   refreshHandler: any;
 }) => {
   const isActive = data?.isActive;
-  console.log("🚀 ~ isActive:", isActive, data);
   const dispatch = useDispatch();
   const deleteHandler = () => {
     if (data?.isActive) {
       dispatch(removeOutageTab(data?.tabId));
-      console.log("🚀 ~ deleteHandler ~ data?.id:", data);
     }
   };
   return (
-    <button
-      type="button"
+    <div
       className={getClassNames("controllable-tabs-item", [
         [data?.isActive, "active"],
       ])}
@@ -53,6 +50,6 @@ export const ControllableTabItem = ({
       >
         <CloseSvg stroke={isActive ? "#344054" : undefined} />
       </button>
-    </button>
+    </div>
   );
 };

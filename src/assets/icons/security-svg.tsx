@@ -35,8 +35,8 @@ export const SecuritySvg = ({
         strokeLinejoin="round"
       />
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M28.3641 17.5524L27.7574 16.9457C27.2361 16.4244 26.3921 16.4244 25.8721 16.9457L17.5028 25.319C17.3774 25.4444 17.3081 25.6137 17.3081 25.7897V28.0017H19.5201C19.6974 28.0017 19.8668 27.931 19.9908 27.807L28.3641 19.4377C28.8854 18.9164 28.8854 18.0724 28.3641 17.5524Z"
         stroke="#323232"
         strokeWidth="1.5"
@@ -44,8 +44,8 @@ export const SecuritySvg = ({
         strokeLinejoin="round"
       />
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M9.33325 11.6013V8.66797H14.6666V11.6013L11.9999 13.7346L9.33325 11.6013Z"
         stroke="#323232"
         strokeWidth="1.5"

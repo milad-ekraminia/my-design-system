@@ -1,7 +1,8 @@
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import { tabSixColumn } from "@/helpers/data/outage";
+import { logTabColumn } from "@/helpers/data/outage";
 import { useOutageDetailLogs } from "@/hooks/outage/use-get-detail-drawer";
+import { useTableColumns } from "@/hooks/use-table-columns";
 import { useState } from "react";
 
 export const DetailLogs = ({ chosenRows }: { chosenRows: any }) => {
@@ -16,10 +17,14 @@ export const DetailLogs = ({ chosenRows }: { chosenRows: any }) => {
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "plannedOutageDetailLogs",
+    allColumns: logTabColumn,
+  });
   return (
     <Table
       data={data?.data?.items ?? []}
-      columns={tabSixColumn}
+      columns={effectiveColumns}
       isLoading={isLoading || isPending}
       renderLoading={() => <Loader />}
       maxHeight="400px"
@@ -27,6 +32,9 @@ export const DetailLogs = ({ chosenRows }: { chosenRows: any }) => {
       setCurrentPage={setPage}
       currentPage={page}
       pageChangeHanlder={handlePageChange}
+      columnOrder={columnOrder}
+      setColumnOrder={setColumnOrder}
+      totalCount={data?.data?.totalCount ?? 0}
     />
   );
 };

@@ -1,5 +1,7 @@
-import { ApexOptions } from "apexcharts";
-import Chart from "react-apexcharts";
+import type { ApexOptions } from "apexcharts";
+import React, { Suspense } from "react";
+import { Loader } from "../loader/loader";
+const Chart = React.lazy(() => import("react-apexcharts"));
 import "./charts.scss";
 
 interface TreeMapProps {
@@ -93,12 +95,14 @@ const TreeMap = ({ handleCityClick, seriesData }: TreeMapProps) => {
   return (
     <div className="fill-map-wrapper">
       {/* {selectedCity && <h3>Selected: {selectedCity}</h3>} */}
-      <Chart
-        options={chartOptions}
-        series={series}
-        type="treemap"
-        height={330}
-      />
+      <Suspense fallback={<Loader />}>
+        <Chart
+          options={chartOptions}
+          series={series}
+          type="treemap"
+          height={330}
+        />
+      </Suspense>
     </div>
   );
 };

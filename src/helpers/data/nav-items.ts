@@ -7,6 +7,12 @@ import { MapSvg } from "@/assets/icons/map-svg";
 import { GearSvg } from "@/assets/icons/gear-svg";
 import { RotateArrowSvg } from "@/assets/icons/rotate-arrow-svg";
 import { OgssSvg } from "@/assets/icons/ogss-svg";
+import { UnplannedOutageSvg } from "@/assets/icons/unplanned-outage-svg";
+import { PlannedOutageSvg } from "@/assets/icons/planned-outage-svg";
+import { OutageSvg } from "@/assets/icons/outage-svg";
+import { SimulationSvg } from "@/assets/icons/simulation-svg";
+import { NetworkHistorySvg } from "@/assets/icons/network-history-svg";
+import { EmbeddedBiSvg } from "@/assets/icons/embedded-bi-svg";
 
 export interface ItemsProps {
   title: string;
@@ -36,13 +42,13 @@ export const NAV_ITEMS = [
     children: [
       {
         title: "Plansız Kesintiler",
-        Icon: BellSvg,
+        Icon: UnplannedOutageSvg,
         route: "/plansiz-kesintiler",
         id: 31,
       },
       {
         title: "Planlı Kesintiler",
-        Icon: BellSvg,
+        Icon: PlannedOutageSvg,
         route: "/planli-kesintiler",
         id: 32,
       },
@@ -85,22 +91,29 @@ export const NAV_ITEMS = [
     children: [
       {
         title: "Kesintiler",
-        Icon: BellSvg,
+        Icon: OutageSvg,
         route: "/ogss/kesintiler",
         id: 81,
       },
       {
         title: "Simulasyon",
-        Icon: BellSvg,
+        Icon: SimulationSvg,
         route: "/ogss/simulasyon",
         id: 82,
       },
       {
         title: "Tarihsel Şebeke",
-        Icon: BellSvg,
+        Icon: NetworkHistorySvg,
         route: "/ogss/tarihsel-sebeke",
         id: 83,
       },
     ],
+  },
+  {
+    title: "Embedded BI",
+    Icon: EmbeddedBiSvg,
+    route: "http://10.34.200.2/",
+    id: 10,
+    external: true,
   },
 ] as const;

@@ -4,6 +4,7 @@ import { getClassNames } from "@/helpers/get-class-names";
 import { useEffect, useRef, useState } from "react";
 import "./select-input.scss";
 import SkeletonLoader from "../../skeleton/skeleton-loader";
+import { ChevronUpSvg } from "@/assets/icons/chevron-up-svg";
 interface DropDownOptionsType {
   displayName: string;
   value: number | string;
@@ -18,7 +19,7 @@ interface DropDownProps {
   disabled?: boolean;
   openDirection?: "up" | "down";
   selected?: number | string;
-  dummySet?: (e: number | string | undefined) => void;
+  dummySet?: (e: any) => void;
   error?: string;
   isLoading?: boolean;
 }
@@ -33,7 +34,7 @@ const SelectInput = ({
   selected = undefined,
   dummySet,
   error,
-  isLoading=false,
+  isLoading = false,
 }: DropDownProps) => {
   const selectRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -98,10 +99,10 @@ const SelectInput = ({
                 ?.displayName ||
               options?.find((option) => option?.id === selectedOption)?.label
             : placeholder}
-          <ChevronDownSvg />
+          {isOpen ? <ChevronUpSvg /> : <ChevronDownSvg />}
         </button>
       )}
-      {isOpen && (
+      {isOpen && options?.length ? (
         <ul
           className={`select-input__dropdown ${
             openDirection === "up" ? "dropdown-up" : "dropdown-down"
@@ -124,7 +125,7 @@ const SelectInput = ({
             </li>
           ))}
         </ul>
-      )}
+      ) : null}
       {error && <span className="select-input__error-message">{error}</span>}
     </div>
   );

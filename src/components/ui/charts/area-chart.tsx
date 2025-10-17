@@ -1,5 +1,7 @@
-import { ApexOptions } from "apexcharts";
-import Chart from "react-apexcharts";
+import React, { Suspense, useMemo } from "react";
+import type { ApexOptions } from "apexcharts";
+import { Loader } from "../loader/loader";
+const Chart = React.lazy(() => import("react-apexcharts"));
 interface AreaChartProps {
   data: number[];
   categories: string[] | number[];
@@ -10,7 +12,7 @@ interface AreaChartProps {
     | "linestep"
     | "monotoneCubic"
     | ("straight" | "smooth" | "stepline" | "linestep" | "monotoneCubic")[]
-  | undefined;
+    | undefined;
   type?: "numeric" | "category" | "datetime";
 }
 const AreaChart = ({
@@ -25,49 +27,54 @@ const AreaChart = ({
       data: data,
     },
   ];
-  const options: ApexOptions = {
-    chart: {
-      type: "area",
-      height: 320,
-      zoom: {
+  const options: ApexOptions = useMemo(
+    () => ({
+      chart: {
+        type: "area",
+        height: 320,
+        zoom: {
+          enabled: false,
+        },
+        toolbar: {
+          show: false,
+        },
+      },
+      dataLabels: {
         enabled: false,
       },
-      toolbar: {
-        show: false,
-      },
-    },
-    dataLabels: {
-      enabled: false,
-    },
 
-    stroke: {
-      curve: curveType,
-      width: 2,
-    },
-    xaxis: {
-      type: type,
-      categories: categories,
-      tickAmount: Math.min(12, categories.length),
-      labels: {
-        rotate: 0, // 👈 prevent rotation
+      stroke: {
+        curve: curveType,
+        width: 2,
       },
-    },
-    markers: {
-      size: 0,
-    },
-    tooltip: {
-      marker: {
-        show: false,
+      xaxis: {
+        type: type,
+        categories: categories,
+        tickAmount: Math.min(12, categories.length),
+        labels: {
+          rotate: 0, // 👈 prevent rotation
+        },
       },
-    },
-    legend: {
-      horizontalAlign: "left",
-    },
-  };
+      markers: {
+        size: 0,
+      },
+      tooltip: {
+        marker: {
+          show: false,
+        },
+      },
+      legend: {
+        horizontalAlign: "left",
+      },
+    }),
+    [curveType, type, categories]
+  );
 
   return (
     <div className="fill-map-wrapper ">
-      <Chart options={options} series={series} type="area" height="320" />
+      <Suspense fallback={<Loader />}>
+        <Chart options={options} series={series} type="area" height="320" />
+      </Suspense>
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import ReactDOM from "react-dom";
 import "./drawer.scss";
 import { Button } from "@/components/ui/button/button";
@@ -18,6 +18,8 @@ interface DrawerProps {
   submitBtnText?: string;
 }
 
+const ANIMATION_DURATION = 400;
+
 const Drawer: React.FC<DrawerProps> = ({
   isOpen,
   onClose,
@@ -30,57 +32,76 @@ const Drawer: React.FC<DrawerProps> = ({
   hasHeader = true,
   onSubmit = () => {},
 }) => {
+  const [render, setRender] = useState(isOpen);
+  const [closing, setClosing] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setRender(true);
+      setClosing(false);
+    } else if (render) {
+      setClosing(true);
+      const timer = setTimeout(() => {
+        setRender(false);
+      }, ANIMATION_DURATION);
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen, render]);
+
+  if (!render) return null;
+
   return ReactDOM.createPortal(
     <>
-      <div
-        className={getClassNames("sideBar-modal-overlay", [
-          [isOpen, "expanded"],
-          [isOpen && size == "full", "expanded-full"],
-          [isOpen && size == "lg", "expanded-lg"],
-        ])}
-      >
+      {children && (
         <div
-          className={getClassNames("sideBar-modal-content", [
-            [!hasHeader, "headerless"],
+          className={getClassNames("sideBar-modal-overlay", [
+            [!closing && isOpen, "expanded"],
+            [!closing && isOpen && size === "full", "expanded-full"],
+            [!closing && isOpen && size === "lg", "expanded-lg"],
+            [closing, "closing"],
           ])}
         >
-          {!hasHeader ? (
-            <button
-              className="sideBar-modal-content__close-btn"
-              onClick={onClose}
-            >
-              <CloseSvg />
-            </button>
-          ) : null}
-          {title ? (
-            <div className="sideBar-modal-content__header">
-              <span className="sideBar-modal-content-header__title">
-                {title}
-              </span>
+          <div
+            className={getClassNames("sideBar-modal-content", [
+              [!hasHeader, "headerless"],
+            ])}
+          >
+            {!hasHeader && (
               <button
-                className="sideBar-modal-content__header-close-btn"
+                className="sideBar-modal-content__close-btn"
                 onClick={onClose}
               >
                 <CloseSvg />
               </button>
-            </div>
-          ) : null}
-          <div className="sideBar-modal-content__body">{children}</div>
-          {hasFooter ? (
-            <div className="sideBar-modal-content__footer">
-              <Button variant="secondary" onClick={onClose}>
-                {closeBtnText}
-              </Button>
-              <Button variant="primary" onClick={onSubmit}>
-                {submitBtnText}
-              </Button>
-            </div>
-          ) : null}
+            )}
+            {title && hasHeader && (
+              <div className="sideBar-modal-content__header">
+                <span className="sideBar-modal-content-header__title">
+                  {title}
+                </span>
+                <button
+                  className="sideBar-modal-content__header-close-btn"
+                  onClick={onClose}
+                >
+                  <CloseSvg />
+                </button>
+              </div>
+            )}
+            <div className="sideBar-modal-content__body">{children}</div>
+            {hasFooter && (
+              <div className="sideBar-modal-content__footer">
+                <Button variant="secondary" onClick={onClose}>
+                  {closeBtnText}
+                </Button>
+                <Button variant="primary" onClick={onSubmit}>
+                  {submitBtnText}
+                </Button>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-      {isOpen && (
-        <button onClick={onClose} className="drawer-outside-click"></button>
       )}
+      {render && <button onClick={onClose} className="drawer-outside-click" />}
     </>,
     document.body
   );

@@ -1,0 +1,109 @@
+import { TableAlertSvg } from "@/assets/icons/table-alert-svg";
+import DateInput from "@/components/ui/input/date-input/date-input";
+import { Input } from "@/components/ui/input/Input";
+import SelectInput from "@/components/ui/input/select-input/select-input";
+import { TextArea } from "@/components/ui/input/textarea/textarea";
+import { PlannedReasonTypes } from "@/definitions/enum";
+import { enumToOptions } from "@/helpers/enum-converter";
+import { Controller } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+
+export const PlannedOutageOmp = ({
+  control,
+  errors,
+}: {
+  errors: any;
+  control: any;
+}) => {
+  const { t } = useTranslation();
+
+  return (
+    <div className="outage-drawer-forms-cotainer__content-omp">
+      <Controller
+        name="cbsId"
+        control={control}
+        render={({ field }) => (
+          <Input
+            {...field}
+            label="CBS ID"
+            placeholder="CBS ID giriniz"
+            value={field.value}
+            error={errors?.cbsId?.message}
+          />
+        )}
+      />
+      <div className="outage-drawer-forms-cotainer__content-adress-dates">
+        <Controller
+          name="startDateTime"
+          control={control}
+          render={({ field }) => (
+            <DateInput
+              {...field}
+              dateFormat="YYYY/MM/DD HH:mm:ss"
+              hasTime={true}
+              label="Planlanan Başlangıç Zamanı"
+              value={field.value}
+              onChange={(dateStr: string) => field.onChange(dateStr)}
+            />
+          )}
+        />
+        <Controller
+          name="endDateTime"
+          control={control}
+          render={({ field }) => (
+            <DateInput
+              {...field}
+              dateFormat="YYYY/MM/DD HH:mm:ss"
+              hasTime={true}
+              label="Planlanan Bitiş Zamanı"
+              value={field.value}
+              onChange={(dateStr: string) => field.onChange(dateStr)}
+            />
+          )}
+        />
+      </div>
+      <Controller
+        name="reason"
+        control={control}
+        render={({ field }) => (
+          <SelectInput
+            {...field}
+            placeholder="Kesinti nedenini seçiniz"
+            label="Planlı Kesinti Nedeni"
+            selected={field.value}
+            setValue={(val: any) => field.onChange(val)}
+            error={errors.reason?.message}
+            options={enumToOptions(PlannedReasonTypes).map((o) => ({
+              ...o,
+              displayName: t(`Enum.${o.displayName}`),
+            }))}
+          />
+        )}
+      />
+      <Controller
+        name="description"
+        control={control}
+        render={({ field }) => (
+          <TextArea
+            {...field}
+            label="Açıklama"
+            placeholder="Metin giriniz"
+            value={field.value}
+            textAreaHandler={field.onChange}
+            error={errors.description?.message}
+          />
+        )}
+      />{" "}
+      <div className="info">
+        <div className="info__icon">
+          <TableAlertSvg />
+        </div>
+        <div className="info__text">
+          <span>Şebekenin Son Versiyonuna Göre;</span>
+          <span>-‍Etkilenen Abone Sayısı: 490</span>
+          <span>-Etkilenen Kofre Sayısı:120</span>
+        </div>
+      </div>
+    </div>
+  );
+};

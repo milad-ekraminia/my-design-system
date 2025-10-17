@@ -1,7 +1,8 @@
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import { tabThreeColumn as tabThreeColumnConfig } from "@/helpers/data/outage";
+import { notificationTabColumn as notificationTabColumnConfig } from "@/helpers/data/outage";
 import { useOutageDetailNotifications } from "@/hooks/outage/use-get-detail-drawer";
+import { useTableColumns } from "@/hooks/use-table-columns";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -15,7 +16,7 @@ export const DetailNotifications = ({
   const [page, setPage] = useState<number>(0);
   const { t } = useTranslation();
   const pageSize = 10;
-  const tabThreeColumn = tabThreeColumnConfig(handleRowClick, t);
+  const notificationTabColumn = notificationTabColumnConfig(handleRowClick, t);
   const { data, isLoading, isPending } = useOutageDetailNotifications({
     page,
     pageSize,
@@ -24,10 +25,14 @@ export const DetailNotifications = ({
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "unPlannedOutageDetailNotificationCOlumns",
+    allColumns: notificationTabColumn,
+  });
   return (
     <Table
       data={data?.data?.items ?? []}
-      columns={tabThreeColumn}
+      columns={effectiveColumns}
       isLoading={isLoading || isPending}
       renderLoading={() => <Loader />}
       maxHeight="400px"
@@ -35,6 +40,9 @@ export const DetailNotifications = ({
       setCurrentPage={setPage}
       currentPage={page}
       pageChangeHanlder={handlePageChange}
+      columnOrder={columnOrder}
+      setColumnOrder={setColumnOrder}
+      totalCount={data?.data?.totalCount ?? 0}
     />
   );
 };

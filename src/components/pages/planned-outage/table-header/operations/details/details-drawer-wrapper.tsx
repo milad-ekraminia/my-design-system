@@ -1,6 +1,6 @@
 import Drawer from "@/components/ui/drawer/drawer";
 import DetailsDrawer from "../details-drawer";
-import { useOutageDetailWithOutage } from "@/hooks/outage/use-get-detail-drawer";
+import { usePlannedOutageDetail } from "@/hooks/planned-outage/use-get-detail-drawer";
 interface OperationsSectionProps {
   selectedRows: number[];
   isDrawerOpen: boolean;
@@ -11,8 +11,8 @@ export const DetailDrawerWrapper = ({
   isDrawerOpen,
   closeDrawer,
 }: OperationsSectionProps) => {
-  const { data, isLoading, isPending } = useOutageDetailWithOutage({
-    outageId: selectedRows[0],
+  const { data, isLoading, isPending } = usePlannedOutageDetail({
+    plannedOutageId: selectedRows[0],
   });
   return (
     <Drawer

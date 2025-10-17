@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import {
@@ -6,21 +6,25 @@ import {
   FilterItem,
   removeTableFilter,
   setTableFilter,
+  setTableFilters,
 } from "@/store/app/filter-slice";
-import { RootState } from "@/store/app/store";
 
-export const useTableFilters = (tableName: string) => {
+export const useTableFilters = (
+  tableName: string,
+  defaultFilters?: FilterItem[]
+) => {
   const dispatch = useDispatch();
   const refetchRef = useRef<() => void | undefined>(undefined);
   const setRefetchCallback = (cb: () => void) => {
     refetchRef.current = cb;
   };
+  const hasInitializedDefaults = useRef(false); // ✅ ensure we only apply once
 
   const filters: FilterItem[] =
-    useSelector((state: RootState) => state.tableFilters.filters[tableName]) ||
-    [];
+    useSelector((state: any) => state.tableFilters.filters[tableName]) || [];
 
-    const setFilter = (key: string, filterType: string, value: any) => {
+  const setFilter = useCallback(
+    (key: string, filterType: string, value: any) => {
       const isEmpty =
         value === "" ||
         value == null ||
@@ -40,24 +44,41 @@ export const useTableFilters = (tableName: string) => {
           })
         );
       }
+    },
+    [dispatch, tableName]
+  );
 
-    };
-
-  const clearFilters = () => {
+  const clearFilters = useCallback(() => {
     dispatch(clearTableFilters(tableName));
     refetchRef.current?.();
-  };
+  }, [dispatch, tableName]);
 
   const getFilterValue = (key: string) => {
     return filters.find((f) => f.key === key)?.value;
   };
 
-  const removeFilterByKey = (key: string) => {
-    console.log("🚀 ~ removeFilterByKey ~ key:", key)
-    dispatch(removeTableFilter({ table: tableName, key }));
-    refetchRef.current?.(); 
-  };
+  const removeFilterByKey = useCallback(
+    (key: string) => {
+      dispatch(removeTableFilter({ table: tableName, key }));
+      refetchRef.current?.();
+    },
+    [dispatch, tableName]
+  );
+  useEffect(() => {
+    if (hasInitializedDefaults.current) return;
 
+    if (defaultFilters && defaultFilters.length > 0 && filters.length === 0) {
+      // ✅ use plural reducer for multiple filters
+      dispatch(
+        setTableFilters({
+          table: tableName,
+          filters: defaultFilters,
+        })
+      );
+    }
+
+    hasInitializedDefaults.current = true;
+  }, [dispatch, tableName, defaultFilters, filters.length]);
   return {
     filters,
     setFilter,

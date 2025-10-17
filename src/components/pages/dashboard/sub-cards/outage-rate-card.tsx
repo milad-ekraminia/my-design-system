@@ -1,4 +1,5 @@
-import PieChart from "@/components/ui/charts/pie-chart";
+import React from "react";
+const PieChart = React.lazy(() => import("@/components/ui/charts/pie-chart"));
 import { Loader } from "@/components/ui/loader/loader";
 import { calculateChange, calculatePortion } from "@/helpers/calculateChange";
 import { getClassNames } from "@/helpers/get-class-names";

@@ -15,16 +15,17 @@ const DateInput = ({
   hasAllOption = true,
   hasMax = false,
   disableDayPicker = false,
-  hasTime = false,
+  hasTime = true,
   placeHolder = "Tarih seçiniz",
   onlyMonthPicker,
   onlyYearPicker,
   range = false,
   calendarPosition,
   error,
-  hideSeconds = true,
+  hideSeconds = false,
   minuteStep = 5,
   disabled = false,
+  hasClearBtn=false,
 }: {
   periodType?: string;
   dateFormat?: string;
@@ -46,6 +47,7 @@ const DateInput = ({
   error?: string;
   minuteStep?: number;
   disabled?: boolean;
+  hasClearBtn?: boolean;
 }) => {
   const periodTypeDataValue = hasAllOption
     ? parseInt(periodType)
@@ -101,6 +103,7 @@ const DateInput = ({
         format={effectiveFormat}
         range={range}
         calendarPosition={calendarPosition}
+        style={{ width: "100%" }}
         plugins={
           !onlyMonthPicker && !onlyYearPicker && (disableDayPicker || hasTime)
             ? [
@@ -109,6 +112,12 @@ const DateInput = ({
                   position="bottom"
                   hideSeconds={hideSeconds}
                   mStep={minuteStep}
+                  style={{
+                    width: "100px",
+                    display: "flex",
+                    justifyContent: "center",
+                    minWidth: "100%",
+                  }}
                 />,
               ]
             : []
@@ -119,9 +128,23 @@ const DateInput = ({
               <input
                 placeholder={placeHolder}
                 onClick={openCalendar}
+                onChange={() => {}}
                 value={value}
                 disabled={disabled}
+                style={{ width: "100%" }}
               />
+              {value && !disabled && hasClearBtn && (
+                <button
+                  type="button"
+                  className="date-clear-button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onChange(null);
+                  }}
+                >
+                  ✕
+                </button>
+              )}
               {disableDayPicker ? <ClockSvg /> : <CalendarSvg />}
             </div>
           );

@@ -2,7 +2,6 @@ import { AlertSvg } from "@/assets/icons/alert-svg";
 import { ShortArrowUpSvg } from "@/assets/icons/short-arrow-up-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
-import { DropdownWrapper } from "../dropdown/dropdown-wrapper/drop-down-wrapper";
 
 interface CardProps {
   title: string;
@@ -41,14 +40,12 @@ export const Card = ({
       <div className="information-cards__header">
         <span className="information-cards__header-title">{title}</span>
         {hasInfo ? (
-          <DropdownWrapper
-            toggleBtn={<AlertSvg stroke="#98A2B3" width="20" height="20" />}
-            closeButton={false}
-            size="medium"
-            
-          >
-            {detailComponent}
-          </DropdownWrapper>
+          <div className="information-cards__header-info-wrapper">
+            <AlertSvg stroke="#98A2B3" width="20" height="20" />
+            <div className="information-cards__header-info-content">
+              {detailComponent}
+            </div>
+          </div>
         ) : null}
       </div>
       <div className="information-cards__content">

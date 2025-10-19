@@ -26,10 +26,33 @@
     &-title {
       @include text-style(text-secondary-700, text-sm, 500, text-sm);
     }
-    .dropdown-content-medium {
-      max-width: unset;
-      min-width: unset;
-      width: fit-content;
+    &-info-content {
+      position: absolute;
+      top: 120%;
+      right: -50px;
+      background: #fff;
+      border: 1px solid #e4e7ec;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+      border-radius: 8px;
+      padding: 10px 12px;
+      width: max-content;
+      min-width: 200px;
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-5px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+    &-info-wrapper {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+
+      &:hover .information-cards__header-info-content {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
     }
   }
   &__content {
@@ -378,7 +401,7 @@
 }
 .cards-detail {
   display: flex;
-  padding: var(--spacing-md) ;
+  padding: var(--spacing-md);
   flex-direction: column;
   align-items: flex-start;
   gap: var(--spacing-xs);

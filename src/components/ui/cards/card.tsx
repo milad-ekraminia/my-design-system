@@ -52,7 +52,7 @@ export const Card = ({
         <div className="info-container">
           <div className="chart-container">
             <div className="value">
-              <h1 className="count">{count?.toString()}</h1>
+              <h1 className="count">{count?.toLocaleString()}</h1>
               {type == "normal" ? (
                 <span
                   className={getClassNames("percentage", [

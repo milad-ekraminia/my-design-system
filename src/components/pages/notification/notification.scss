@@ -169,6 +169,13 @@
     padding: var(--spacing-2xl) var(--spacing-3xl);
     border-bottom: 1px solid var(--border-secondary);
   }
+  .notification-detail-logs {
+    width: 100%;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    max-height: 450px;
+  }
 }
 .notification-cancelation {
   padding: 0 var(--spacing-4xl);
@@ -468,4 +475,3 @@
   height: 100%;
   display: flex;
 }
-

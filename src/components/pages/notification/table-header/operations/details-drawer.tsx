@@ -1,5 +1,6 @@
 import Drawer from "@/components/ui/drawer/drawer";
 import Details from "./details/details";
+import { NotificationItemType } from "@/types/components/pages/notification";
 interface DetailsDrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -7,11 +8,16 @@ interface DetailsDrawerProps {
     title: string;
     type: string;
   };
+  notificationId:number;
+    rowData: NotificationItemType;
+  
 }
 const DetailsDrawer = ({
   isOpen,
   onClose,
   drawerValues,
+  notificationId,
+  rowData,
 }: DetailsDrawerProps) => {
   return (
     <Drawer
@@ -22,7 +28,7 @@ const DetailsDrawer = ({
       size={"lg"}
     >
       <div className="outage-details-drawer">
-        <Details />
+        <Details notificationId={notificationId} rowData={rowData} />
       </div>
     </Drawer>
   );

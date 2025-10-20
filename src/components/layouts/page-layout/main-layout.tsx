@@ -34,8 +34,9 @@ const MainLayout = ({
     title: drawerTitle,
     type,
     id,
-  } = useSelector((state: any) => state.drawer);
-  const fullscreen = useSelector((state: any) => state.ogssLayout.fullscreen);
+    rowData,
+  } = useSelector((state: any) => state?.drawer);
+  const fullscreen = useSelector((state: any) => state?.ogssLayout?.fullscreen);
   return (
     <ToastProvider>
       <div className="layout">
@@ -69,7 +70,7 @@ const MainLayout = ({
         hasFooter={false}
       >
         <div className="outage-details-drawer">
-          <Details />
+          <Details notificationId={id} rowData={rowData} />
         </div>
       </Drawer>
       <DetailDrawerWrapper

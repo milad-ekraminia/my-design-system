@@ -41,32 +41,36 @@ export const ListSideBar = () => {
   const { startOfDay, endOfDay } = getTodayRange();
 
   const [activeTab, setActiveTab] = useState("active");
-  const [chosenValue, setChosenValue] = useState(selectOptions[3].value);
+  const [chosenValue, setChosenValue] = useState(selectOptions[0].value);
   const [inputValue, setInputValue] = useState("");
-  const [startDate, setStartDate] = useState(startOfDay);
-  const [endDate, setEndDate] = useState(endOfDay);
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
+  const [hasSearched, setHasSearched] = useState(false);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [hasSearched, setHasSearched] = useState(false);
   const defaultFilters = useMemo(
     () => [
       {
         key: "StartDateTime",
-        value: startDate,
+        value: startOfDay,
         filterType: "greaterthanorequals",
       },
-      { key: "EndDateTime", value: endDate, filterType: "lesserthanorequals" },
+      { key: "EndDateTime", value: endOfDay, filterType: "lesserthanorequals" },
     ],
     [activeTab]
   );
   useEffect(() => {
+      const noSearchFilters =
+        !inputValue && !startDate && !endDate && !hasSearched;
+          if (noSearchFilters) {
+
     applyFilter.mutate({
       appliedFilters: defaultFilters,
       page: 1,
       pageSize: 10,
       isActive: activeTab === "active",
       sorting:'id'
-    });
+    })}
   }, [activeTab]);
   const handleSelectChange = (value: string) => {
     const numericValue = Number(value);

@@ -87,6 +87,7 @@ const NotificationCancelation = ({
                 selected={field.value}
                 setValue={field.onChange}
                 error={errors.reason?.message}
+                required={true}
               />
             )}
           />

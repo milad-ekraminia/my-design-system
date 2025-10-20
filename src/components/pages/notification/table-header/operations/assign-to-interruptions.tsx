@@ -42,7 +42,8 @@ export const AssignToInterruption = ({
   const [showModal, setShowModal] = useState(false);
   const { handleAssign, mutation } = useAssignToInterruptionHandler(
     selectedRows,
-    onClose
+    onClose,
+    () => setShowModal(false)
   );
 
   const handleRowClick = (rowData: OutageItemType) =>

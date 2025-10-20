@@ -26,6 +26,7 @@ export const DrawerFormsOmp = ({
             value={field.value}
             onChange={(e: any) => field.onChange(e.target.value)}
             error={errors.cbsId?.message}
+            required={true}
           />
         )}
       />
@@ -42,6 +43,8 @@ export const DrawerFormsOmp = ({
             selected={field.value}
             setValue={(val: any) => field.onChange(val)}
             error={errors.complaint?.message}
+                        required={true}
+
           />
         )}
       />
@@ -57,6 +60,8 @@ export const DrawerFormsOmp = ({
             selected={field.value}
             setValue={(val: any) => field.onChange(val)}
             error={errors.importance?.message}
+                        required={true}
+
           />
         )}
       />

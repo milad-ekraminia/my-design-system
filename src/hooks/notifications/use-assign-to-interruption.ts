@@ -40,7 +40,8 @@ export const useAssignToInterruptionTableLogic = (tableName: string, isOpen?:boo
 
 export const useAssignToInterruptionHandler = (
   selectedRows: number[],
-  onClose: () => void
+  onClose: () => void,
+  closeModal?: () => void // add optional param
 ) => {
   const queryClient = useQueryClient();
   const { showToast } = useToast();
@@ -54,10 +55,12 @@ export const useAssignToInterruptionHandler = (
           showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
           queryClient.invalidateQueries({ queryKey: ["NotificationGrid"] });
           onClose();
+          closeModal?.(); // ✅ close modal
         },
         onError: () => {
           showToast("İşlem Başarısız", "error");
           onClose();
+          closeModal?.(); // ✅ close modal
         },
       }
     );

@@ -63,6 +63,7 @@ export const DrawerFormsAddress = ({
             setValue={field.onChange}
             error={errors.city?.message}
             isLoading={isCitiesLoading}
+            required={true}
           />
         )}
       />
@@ -88,6 +89,7 @@ export const DrawerFormsAddress = ({
             error={errors.district?.message}
             disabled={!city}
             isLoading={isDistrictsLoading}
+            required={true}
           />
         )}
       />
@@ -113,6 +115,7 @@ export const DrawerFormsAddress = ({
             error={errors.neighborhood?.message}
             disabled={!city || !district}
             isLoading={isneighbourhoodsLoading}
+            required={true}
           />
         )}
       />
@@ -136,6 +139,7 @@ export const DrawerFormsAddress = ({
             error={errors.stationId?.message}
             disabled={!city || !district || !neighborhood}
             isLoading={isFullAddressLoading}
+            required={true}
           />
         )}
       />
@@ -159,6 +163,7 @@ export const DrawerFormsAddress = ({
             disabled={ompData?.length < 1 || !chosenStationId}
             error={errors.cbsId?.message}
             isLoading={isOmpDataLoading}
+            required={true}
           />
         )}
       />
@@ -173,6 +178,7 @@ export const DrawerFormsAddress = ({
             placeholder="CBS ID giriniz"
             value={field.value}
             error={errors.cbsId?.message}
+            required={true}
           />
         )}
       />
@@ -188,6 +194,7 @@ export const DrawerFormsAddress = ({
             selected={field.value}
             setValue={(val: any) => field.onChange(val)}
             error={errors.complaint?.message}
+            required={true}
           />
         )}
       />
@@ -203,6 +210,7 @@ export const DrawerFormsAddress = ({
             selected={field.value}
             setValue={(val: any) => field.onChange(val)}
             error={errors.importance?.message}
+            required={true}
           />
         )}
       />

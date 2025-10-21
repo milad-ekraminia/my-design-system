@@ -139,7 +139,6 @@ const NotificationTable = () => {
       <div
         onContextMenu={(event) => openContextMenu(event)}
         onClick={closeContextMenu}
-        style={{ gridColumn: "span 12" }}
         className="notification-main-table"
         onKeyDown={(event) => {
           if (event.key === "Escape") closeContextMenu(event);

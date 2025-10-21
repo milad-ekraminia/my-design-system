@@ -21,14 +21,16 @@ export const DetailControlls = ({
       allColumns: detailColumn,
     });
   return (
-    <Table
-      data={[]}
-      columns={effectiveColumns}
-      isLoading={false}
-      renderLoading={() => <Loader />}
-      maxHeight="600px"
-      columnOrder={columnOrder}
-      setColumnOrder={setColumnOrder}
-    />
+    <div className="ogss-detail-controlls">
+      <Table
+        data={[]}
+        columns={effectiveColumns}
+        isLoading={false}
+        renderLoading={() => <Loader />}
+        maxHeight="600px"
+        columnOrder={columnOrder}
+        setColumnOrder={setColumnOrder}
+      />
+    </div>
   );
 };

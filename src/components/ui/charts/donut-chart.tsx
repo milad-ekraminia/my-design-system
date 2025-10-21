@@ -8,10 +8,9 @@ import DonutCustomLegend from "@/components/ui/charts/custom-legends/donut-custo
 interface DonutChartProps {
   series: number[];
   title: string;
-  stats?: number[];
 }
 
-const DonutChart = ({ series, title, stats }: DonutChartProps) => {
+const DonutChart = ({ series, title }: DonutChartProps) => {
   const options: ApexOptions = useMemo(
     () => ({
       chart: {

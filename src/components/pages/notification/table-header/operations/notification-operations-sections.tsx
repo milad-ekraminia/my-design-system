@@ -1,11 +1,13 @@
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
-import { useState } from "react";
 import DetailsDrawer from "./details-drawer";
 import { CreateUnplannedOutage } from "./craete-unplanned-outage";
-import { DrawerTable } from "./drawer-table";
 import ForwardNotification from "./forward-notification-drawer";
 import NotificationCancelation from "./notification-cancelation";
 import { SeperateInterruption } from "./seperate-interruption";
+import { AssignToInterruption } from "./assign-to-interruptions";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
 
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -26,12 +28,10 @@ interface OperationsSectionProps {
   setTableDrawer: (value: boolean) => void;
   setSeperateInterruptionShow: (value: boolean) => void;
   handleCloseModal: () => void;
-  handleConfirm: ({
-    chosenRows,
-    formValues,
-  }: {
+  handleConfirm: (args: {
     chosenRows: number[];
-    formValues: { reason: number; description: string };
+    formValues?: { reason: number; description?: string };
+    onSuccess?: any;
   }) => void;
   handleCancel: () => void;
   notifData: any;
@@ -56,11 +56,23 @@ const NotificationOperationsSections = ({
   setSeperateInterruptionShow,
   notifData,
 }: OperationsSectionProps) => {
-  const [formValues, setFormValues] = useState({
-    reason: -1,
-    description: "",
+  const schema = yup.object({
+    reason: yup.number().min(0, "İptal nedeni zorunludur"),
+    description: yup.string().optional(),
   });
 
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm({
+    resolver: yupResolver(schema),
+    defaultValues: {
+      reason: -1,
+      description: "",
+    },
+  });
   const outageRow = () => {
     let outageId;
     if (selectedRows.length == 1) {
@@ -77,9 +89,30 @@ const NotificationOperationsSections = ({
         isOpen={isModalOpen}
         onClose={handleCloseModal}
         title={"Bildirimi İptal Et"}
-        onConfirm={() => {
-          handleConfirm({ chosenRows: selectedRows, formValues });
-        }}
+        onConfirm={
+          cancelationStep === 0
+            ? () =>
+                handleConfirm({
+                  chosenRows: selectedRows,
+                  formValues: undefined,
+                }) // just move to step 1
+            : handleSubmit((values) => {
+                if (values.reason === undefined) return; // guard
+                handleConfirm({
+                  chosenRows: selectedRows,
+                  formValues: values as {
+                    reason: number;
+                    description?: string;
+                  },
+                    onSuccess: () => {
+                      reset({
+                        reason: -1,
+                        description: "",
+                      });
+                    },
+                });
+              })
+        }
         onCancel={handleCancel}
         submitButtonText="Onayla"
         cancelButtonText="Vazgeç"
@@ -90,7 +123,8 @@ const NotificationOperationsSections = ({
           selectedRows={selectedRows}
           cancelationStep={cancelationStep}
           handleCancel={handleCancel}
-          setFormValues={setFormValues}
+          control={control}
+          errors={errors}
         />
       </NotificationModal>
       {drawerValues?.type == "plansız" ? (
@@ -105,7 +139,7 @@ const NotificationOperationsSections = ({
         />
       ) : null}
       {tableDrawer ? (
-        <DrawerTable
+        <AssignToInterruption
           onClose={() => {
             setTableDrawer(false);
           }}

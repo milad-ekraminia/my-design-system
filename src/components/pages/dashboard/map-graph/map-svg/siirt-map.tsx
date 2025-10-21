@@ -3,59 +3,16 @@ import {
   GeneralTooltipDataType,
   CityOutage,
   DataProps,
-  DistrictOutage,
 } from "@/types/components/pages/dashboard";
 import { useMemo, useState } from "react";
 import GeneralMapTooltip from "../tooltip/general-map-tooltip";
+import { getColor, getValue, getTooltipInfo } from "@/helpers/map-get-value";
 
 export const SiirtSvg = ({ data }: { data?: DataProps | CityOutage }) => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
   const [tooltip, setTooltip] = useState<GeneralTooltipDataType | null>(null);
 
   const mapData: any = useMemo(() => data, [activeTab, data]);
-
-  const getOutageColor = (value: string): string => {
-    if (value === "0") return "#E4E7EC";
-    if (value === "0-1") return "#D1E9FF";
-    if (value === "1-2") return "#84CAFF";
-    if (value === "2-5") return "#FEC84B";
-    if (value === "5-10") return "#DC6803";
-    return "#B42318";
-  };
-
-  const getNotificationColor = (value: number): string => {
-    if (value === 0) return "#E4E7EC";
-    if (value > 0 && value <= 1000) return "#D1E9FF";
-    if (value > 1000 && value <= 2000) return "#84CAFF";
-    if (value > 2000 && value <= 3000) return "#2E90FA";
-    return "#1570EF";
-  };
-
-  const getColor = (value: number | string) => {
-    return activeTab === "outages"
-      ? getOutageColor(value as string)
-      : getNotificationColor(value as number);
-  };
-  const getValue = (cityName: string, type?: "group" | "total") => {
-    if (activeTab === "outages") {
-      const safeGaurdData = mapData as CityOutage;
-      const district: DistrictOutage | undefined =
-        safeGaurdData?.districts?.find((d) => d?.district == cityName);
-      const maxOutage = district?.outages?.reduce((max, curr) =>
-        curr?.totalOutages > max?.totalOutages ? curr : max
-      );
-      return type === "group"
-        ? maxOutage?.durationGroup ?? "0"
-        : maxOutage?.totalOutages ?? 0;
-    } else {
-      const safeGaurdData = mapData as DataProps;
-
-      const district = safeGaurdData?.districts?.find(
-        (d) => "totalNotifications" in d
-      );
-      return district?.totalNotifications ?? 0;
-    }
-  };
 
   return (
     <div className="map-graph">
@@ -72,12 +29,12 @@ export const SiirtSvg = ({ data }: { data?: DataProps | CityOutage }) => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(getValue("BAYKAN", "group"))}
+            fill={getColor(getValue("BAYKAN", activeTab, mapData), activeTab)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("BAYKAN"),
+                info: getTooltipInfo("BAYKAN", activeTab, mapData),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -91,12 +48,12 @@ export const SiirtSvg = ({ data }: { data?: DataProps | CityOutage }) => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(getValue("ŞİRVAN", "group"))}
+            fill={getColor(getValue("ŞİRVAN", activeTab, mapData), activeTab)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("ŞİRVAN"),
+                info: getTooltipInfo("ŞİRVAN", activeTab, mapData),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -110,12 +67,12 @@ export const SiirtSvg = ({ data }: { data?: DataProps | CityOutage }) => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(getValue("PERVARİ", "group"))}
+            fill={getColor(getValue("PERVARİ", activeTab, mapData), activeTab)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("PERVARİ"),
+                info: getTooltipInfo("PERVARİ", activeTab, mapData),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -129,12 +86,12 @@ export const SiirtSvg = ({ data }: { data?: DataProps | CityOutage }) => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(getValue("TİLLO", "group"))}
+            fill={getColor(getValue("TİLLO", activeTab, mapData), activeTab)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("TİLLO"),
+                info: getTooltipInfo("TİLLO", activeTab, mapData),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -148,12 +105,15 @@ export const SiirtSvg = ({ data }: { data?: DataProps | CityOutage }) => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(getValue("SİİRT MERKEZ", "group"))}
+            fill={getColor(
+              getValue("SİİRT MERKEZ", activeTab, mapData),
+              activeTab
+            )}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("SİİRT MERKEZ"),
+                info: getTooltipInfo("SİİRT MERKEZ", activeTab, mapData),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -167,12 +127,12 @@ export const SiirtSvg = ({ data }: { data?: DataProps | CityOutage }) => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(getValue("KURTALAN", "group"))}
+            fill={getColor(getValue("KURTALAN", activeTab, mapData), activeTab)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("KURTALAN"),
+                info: getTooltipInfo("KURTALAN", activeTab, mapData),
               })
             }
             onMouseLeave={() => setTooltip(null)}
@@ -186,12 +146,12 @@ export const SiirtSvg = ({ data }: { data?: DataProps | CityOutage }) => {
             stroke="white"
             strokeWidth="1.531"
             strokeMiterlimit="10"
-            fill={getColor(getValue("ERUH", "group"))}
+            fill={getColor(getValue("ERUH", activeTab, mapData), activeTab)}
             onMouseEnter={(e) =>
               setTooltip({
                 x: e.clientX,
                 y: e.clientY,
-                info: getValue("ERUH"),
+                info: getTooltipInfo("ERUH", activeTab, mapData),
               })
             }
             onMouseLeave={() => setTooltip(null)}

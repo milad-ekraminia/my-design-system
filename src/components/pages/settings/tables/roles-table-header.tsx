@@ -8,7 +8,8 @@ interface SettingsRolesTableProps {
   handlebackClick: (section: string) => void;
   handleEdit: () => void;
   handleDelete: () => void;
-  setIsDeleteModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  // TODO check this 
+  setIsDeleteModalOpen?: React.Dispatch<React.SetStateAction<boolean>>;
   selectedRows: number[];
 }
 const RolesTableHeader = ({

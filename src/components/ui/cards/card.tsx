@@ -2,6 +2,7 @@ import { AlertSvg } from "@/assets/icons/alert-svg";
 import { ShortArrowUpSvg } from "@/assets/icons/short-arrow-up-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
+import { DropdownWrapper } from "../dropdown/dropdown-wrapper/drop-down-wrapper";
 
 interface CardProps {
   title: string;
@@ -13,6 +14,7 @@ interface CardProps {
   hasInfo?: boolean;
   type?: "normal" | "plannedOutage";
   theme?: string;
+  detailComponent?: React.ReactNode;
 }
 export const Card = ({
   title,
@@ -24,6 +26,7 @@ export const Card = ({
   hasInfo = false,
   type = "normal",
   theme = "blue",
+  detailComponent,
 }: CardProps) => {
   const context = useTabContext();
   const cardText = [
@@ -37,7 +40,16 @@ export const Card = ({
     <div className={`information-cards ${theme}`}>
       <div className="information-cards__header">
         <span className="information-cards__header-title">{title}</span>
-        {hasInfo ? <AlertSvg stroke="#98A2B3" width="20" height="20" /> : null}
+        {hasInfo ? (
+          <DropdownWrapper
+            toggleBtn={<AlertSvg stroke="#98A2B3" width="20" height="20" />}
+            closeButton={false}
+            size="medium"
+            
+          >
+            {detailComponent}
+          </DropdownWrapper>
+        ) : null}
       </div>
       <div className="information-cards__content">
         <div className="info-container">

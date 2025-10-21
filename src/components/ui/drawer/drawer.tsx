@@ -16,6 +16,7 @@ interface DrawerProps {
   onSubmit?: () => void;
   closeBtnText?: string;
   submitBtnText?: string;
+  disableSubmitButton?: boolean;
 }
 
 const ANIMATION_DURATION = 400;
@@ -31,6 +32,7 @@ const Drawer: React.FC<DrawerProps> = ({
   submitBtnText = "Kaydet",
   hasHeader = true,
   onSubmit = () => {},
+  disableSubmitButton = false,
 }) => {
   const [render, setRender] = useState(isOpen);
   const [closing, setClosing] = useState(false);
@@ -93,7 +95,7 @@ const Drawer: React.FC<DrawerProps> = ({
                 <Button variant="secondary" onClick={onClose}>
                   {closeBtnText}
                 </Button>
-                <Button variant="primary" onClick={onSubmit}>
+                <Button variant="primary" onClick={onSubmit} disabled={disableSubmitButton}>
                   {submitBtnText}
                 </Button>
               </div>

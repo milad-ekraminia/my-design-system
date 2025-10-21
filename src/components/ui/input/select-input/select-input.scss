@@ -131,10 +131,14 @@
         span {
           display: inline-block; /* or block or inline-block */
           max-width: 200px; /* set a width or max-width */
-          white-space: nowrap; /* prevent text wrapping */
-          overflow: hidden; /* hide overflow */
-          text-overflow: ellipsis; /* show "..." */
-          vertical-align: middle; /* optional, for inline alignment */
+          // white-space: nowrap; /* prevent text wrapping */
+          // overflow: hidden; /* hide overflow */
+          // text-overflow: ellipsis; /* show "..." */
+          // vertical-align: middle; /* optional, for inline alignment */
+          white-space: normal; /* allow wrapping */
+          overflow: visible; /* don't hide overflow */
+          text-overflow: clip; /* disable ellipsis */
+          word-break: break-word; /* break long words if needed */
         }
         &-selected {
           background-color: var(--bg-active);

@@ -17,7 +17,7 @@ const outageLegendItems = [
 ];
 
 const OutagesContent = () => {
-  const [provinceValue, setProvinceValue] = useState<number>(-1);
+  const [provinceValue, setProvinceValue] = useState<number>(10);
   const [cityValue, setCityValue] = useState(-1);
 
   const { data, isLoading } = useGetOutageByCityWithHourGroup();
@@ -26,7 +26,7 @@ const OutagesContent = () => {
 
   let filteredList: CityOutage[] | DistrictOutage[] = [];
 
-  if (provinceValue > 0) {
+  if (provinceValue !== 10 && provinceValue > 0) {
     filteredList =
       data?.find((city) => city.city === province?.id)?.districts ?? [];
   } else {
@@ -47,7 +47,7 @@ const OutagesContent = () => {
       );
     }
   }
-  const isDistrictView = provinceValue > -1 || cityValue > -1;
+  const isDistrictView = provinceValue != 10 && provinceValue > 0;
 
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName: "dashboardOutageTable",
@@ -63,7 +63,7 @@ const OutagesContent = () => {
       />
       <Table
         data={
-          provinceValue === -1
+          provinceValue === 10
             ? filteredList?.map((elem: any, index: number) => ({
                 ...elem,
                 id: index + 1,
@@ -161,7 +161,7 @@ const OutagesContent = () => {
         isLoading={isLoading}
         hasPagination={false}
         renderLoading={() => <div>Loading...</div>}
-        maxHeight="290px"
+        maxHeight="320px"
         headerChildren={
           <DashboardTableHeader
             provinceValue={provinceValue}

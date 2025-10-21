@@ -25,7 +25,7 @@ const Table = <T,>({
   data,
   columns,
   renderLoading,
-  maxHeight,
+
   headerChildren,
   selectRowsHandler,
   hasRadio = false,
@@ -134,7 +134,8 @@ const Table = <T,>({
   };
 
   const ROW_HEIGHT = 40;
-  const LOADING_ROWS = 8;
+  const LOADING_ROWS = 10;
+  const no_data_Rows = 6;
   const memoizedColumns = useMemo(() => columns, [columns]);
 
   return (
@@ -147,11 +148,13 @@ const Table = <T,>({
       <div
         ref={tableContainerRef}
         className={`table-container`}
-        style={{
-          maxHeight: maxHeight,
-          // overflowY: "auto",
-          // overflowX: isLoading ? "hidden" : "auto",
-        }}
+        style={
+          {
+            // maxHeight: maxHeight,
+            // overflowY: "auto",
+            // overflowX: isLoading ? "hidden" : "auto",
+          }
+        }
       >
         {isLoading ? (
           <div
@@ -204,10 +207,11 @@ const Table = <T,>({
           <tbody
             className="table-body"
             style={{
-              height:
-                isLoading || data?.length === 0
-                  ? `${ROW_HEIGHT * LOADING_ROWS}px`
-                  : "auto",
+              height: isLoading
+                ? `${ROW_HEIGHT * LOADING_ROWS}px`
+                : data?.length === 0
+                ? `${ROW_HEIGHT * no_data_Rows}px`
+                : "auto",
             }}
           >
             {!isLoading &&
@@ -221,7 +225,6 @@ const Table = <T,>({
                       data-testid={`row-${rowIndex}`}
                       onClick={() => {}}
                       columns={memoizedColumns}
-              
                       row={row}
                       selectRowsHandler={selectRowsHandler}
                       hasCheckbox={hasCheckbox}

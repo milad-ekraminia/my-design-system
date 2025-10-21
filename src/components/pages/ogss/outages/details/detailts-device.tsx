@@ -39,6 +39,8 @@ export const DetailTreeDevices = ({
     allColumns: devicesTabColumn,
   });
   return (
+        <div className="ogss-detail-tables">
+
     <Table
       data={data?.data?.items ?? []}
       columns={effectiveColumns}
@@ -53,5 +55,6 @@ export const DetailTreeDevices = ({
       setColumnOrder={setColumnOrder}
       totalCount={data?.data?.totalCount ?? 0}
     />
+    </div>
   );
 };

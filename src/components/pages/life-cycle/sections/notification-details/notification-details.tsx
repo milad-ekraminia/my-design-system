@@ -30,6 +30,8 @@ const NotificationDetails = () => {
           onTabClick={setActiveTab}
         />
       </div>
+            <div className="stepper-data__body-table-parent">
+
       <Table
         data={data.data?.[activeTab === "VerifiedNotifications" ? 0 : 1] ?? []}
         columns={effectiveColumns}
@@ -40,6 +42,7 @@ const NotificationDetails = () => {
         maxHeight="400px"
         headerChildren={<></>}
       />
+      </div>
     </StepperDataWrapper>
   );
 };

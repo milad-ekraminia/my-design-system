@@ -1,7 +1,7 @@
 import MainLayout from "@/components/layouts/page-layout/main-layout";
-import PlannedOutageApprovedTable from "@/components/pages/planned-outage/planned-outage-approved-table";
-import PlannedOutageCards from "@/components/pages/planned-outage/planned-outage-cards";
-import PlannedOutageWaitingTable from "@/components/pages/planned-outage/planned-outage-waiting-table";
+import PlannedOutageApprovedTable from "@/components/pages/outages/planned/approved/planned-outage-approved-table";
+import PlannedOutageWaitingTable from "@/components/pages/outages/planned/awaiting/planned-outage-waiting-table";
+import PlannedOutageCards from "@/components/pages/outages/planned/shared/card/planned-outage-cards";
 
 const PlannedOutage = () => {
   return (

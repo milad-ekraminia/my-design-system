@@ -9,6 +9,12 @@
 
   // height: 100% !important;
   grid-column: span 12;
+  @include respond-to("xl") {
+    max-height: calc(100dvh - 88px);
+    &-expanded {
+      height: 100%;
+    }
+  }
   .action-rows {
     width: 100%;
     @include flex-center(flex-start, center);
@@ -16,6 +22,11 @@
     gap: 14px;
     margin-left: auto;
     height: 40px;
+    @include respond-to("xl") {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+    }
     .custom-button {
       @include text-style(button-secondary-fg, text-md, 600, text-md);
     }
@@ -26,8 +37,22 @@
     gap: 24px;
     transition: all 0.3s ease-in-out;
     height: 100%;
+    @include respond-to("xl") {
+      min-width: calc(900px + 390px);
+    }
+    &-expanded {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      .outage-tree-wrapper {
+        @include respond-to("xl") {
+          width: 100% !important;
+          max-width: unset !important;
+        }
+      }
+    }
     .list-sidebar {
-      width: 20%;
+      width: 390px;
       @include flex-center(flex-start, flex-start);
       flex-direction: column;
       padding: var(--spacing-xl);
@@ -37,6 +62,8 @@
       border: 1px solid var(--border-primary);
       background: #fff;
       box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+      height: 100%;
+      min-height: 0;
       .tab-container {
         width: 100%;
       }
@@ -62,8 +89,10 @@
         gap: 8px;
         align-self: stretch;
         overflow-y: auto;
-        height: 350px;
-        max-height: 100%;
+        // height: 350px;
+        // max-height: 100%;
+        flex: 1 1 0; // grow to fill remaining space
+        min-height: 0; // key for flexbox scroll
         &::-webkit-scrollbar {
           width: 16px;
         }
@@ -164,6 +193,9 @@
       flex: 1 0 0;
       align-self: stretch;
       width: 100%;
+      @include respond-to("xl") {
+        max-width: 860px;
+      }
       .tree-content {
         @include flex-center(flex-start, center);
         flex-direction: column;
@@ -187,6 +219,11 @@
           .input-wrapper {
             @include flex-center(flex-start, center);
             gap: var(--spacing-xl);
+            @include respond-to("xl") {
+              .main-input {
+                width: 251px !important;
+              }
+            }
             .custom-button-secondary {
               border: 1px solid var(--button-secondary-color-border);
               @include text-style(
@@ -211,6 +248,9 @@
             .title {
               @include text-style(fg-secondary-700, text-sm, 600, text-sm);
               margin-right: var(--spacing-2xl);
+              @include respond-to("xl") {
+                display: none;
+              }
             }
             .action {
               @include flex-center(flex-start, flex-start);
@@ -279,6 +319,10 @@
   // box-shadow: 0 20px 24px -4px var(--shadow-xl-01),
   //   0 8px 8px -4px var(--shadow-xl-02);
   width: 1343px;
+  @include respond-to("xl") {
+    width: 992px;
+    overflow: auto;
+  }
   &__header {
     @include flex-center(flex-start, flex-start);
     align-self: stretch;
@@ -349,7 +393,7 @@
             gap: var(--spacing-md);
             width: 100%;
 
-            .text {
+            .title {
               @include text-style(text-secondary-700, text-sm, 500, text-sm);
               width: 100%;
             }
@@ -378,5 +422,22 @@
       border: 1px solid var(--button-secondary-color-border);
       @include text-style(button-secondary-color-fg, text-md, 600, text-md);
     }
+  }
+}
+.ogss-outage-details-drawer {
+  @include flex-center(flex-start, flex-start);
+  flex-direction: column;
+  gap: var(--spacing-3xl);
+  // flex-shrink: 0;
+  width: 100%;
+  // height: 100%;
+  .tabs {
+    width: 100%;
+  }
+  .ogss-detail-controlls {
+    width: 100%;
+    min-height: 0;
+    height: 100%;
+    display: flex;
   }
 }

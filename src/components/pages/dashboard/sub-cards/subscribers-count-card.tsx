@@ -4,14 +4,14 @@ import { calculatePortion } from "@/helpers/calculateChange";
 import { useSubscriberWithoutEnergyCount } from "@/hooks/dashboard";
 
 const SubscribersCountCard = () => {
-  const response = useSubscriberWithoutEnergyCount();
+  const { data, isLoading } = useSubscriberWithoutEnergyCount();
 
   const percentage = calculatePortion(
-    Number(response?.data?.affectedByTheOutageCount ?? 0),
-    Number(response?.data?.totalSubscriberCount ?? 0)
+    Number(data?.affectedByTheOutageCount ?? 0),
+    Number(data?.totalSubscriberCount ?? 0)
   );
 
-  if (response?.isLoading) {
+  if (isLoading) {
     return <Loader />;
   }
 
@@ -50,17 +50,17 @@ const SubscribersCountCard = () => {
         <div>
           <p>Enerjisiz Abone Sayısı</p>
           <span>
-            {response?.data?.affectedByTheOutageCount > 1000
-              ? `${(response?.data?.affectedByTheOutageCount ?? 0) / 1000}`
-              : response?.data?.affectedByTheOutageCount}
+            {(data?.affectedByTheOutageCount ?? 0) > 1000
+              ? `${(data?.affectedByTheOutageCount ?? 0) / 1000}`
+              : data?.affectedByTheOutageCount ?? 0}
           </span>
         </div>
         <div>
           <p>Toplam Abone Sayısı</p>
           <span>
-            {response?.data?.totalSubscriberCount > 1000
-              ? `${(response?.data?.totalSubscriberCount ?? 0) / 1000}`
-              : response?.data?.totalSubscriberCount}
+            {data?.totalSubscriberCount ?? 0 > 1000
+              ? `${(data?.totalSubscriberCount ?? 0) / 1000}`
+              : data?.totalSubscriberCount ?? 0}
           </span>
         </div>
       </div>

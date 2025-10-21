@@ -17,7 +17,6 @@ const refreshSlice = createSlice({
       state,
       action: PayloadAction<{ page: string; interval: RefreshInterval }>
     ) => {
-      console.log('hi' , action.payload,action.payload.interval)
       state[action.payload.page] = action.payload.interval;
     },
   },

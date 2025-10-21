@@ -1,4 +1,5 @@
 import { SvgProps } from "@/types/icons/types";
+import { JSX } from "react";
 
 export interface Permission {
   id: string;

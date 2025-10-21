@@ -96,7 +96,6 @@ const OverviewAside = () => {
         ) : (
           <DonutChart
             series={donutChartSeries}
-            stats={donutChartSeries}
             title={legendTitle}
           />
         )}
@@ -123,6 +122,7 @@ const OverviewAside = () => {
             categories={outageByHour}
             curveType="smooth"
           />
+          
         )}
       </SideChartContainer>
     </>

@@ -15,12 +15,12 @@ const OutageRateCard = () => {
     "Geçen Yıl Aynı Zamanda",
   ];
 
-  const response = usePlannedAndUnplannedOutageRate({
+  const { data: outageData, isLoading } = usePlannedAndUnplannedOutageRate({
     referenceDate: context?.activeDate,
     dateType: context?.activePeriod ?? 1,
   });
 
-  if (response?.isLoading) {
+  if (isLoading) {
     return <Loader />;
   }
 
@@ -29,8 +29,6 @@ const OutageRateCard = () => {
 
   const formatChangeIsIncrease = (current: number, previous: number) =>
     calculateChange(Number(current), Number(previous))?.isIncrease;
-
-  const outageData = response?.data || {};
 
   const plannedOutagePercent = calculatePortion(
     Number(outageData?.plannedOutageCount),
@@ -62,7 +60,7 @@ const OutageRateCard = () => {
                       ></span>
                       <span className="legend-label">{labels[index]}</span>
                     </div>
-                    <p className="stat">{outageData[key]}</p>
+                    <p className="stat">{outageData?.[key] ?? 0}</p>
                   </div>
                   <div className="info">
                     <p>
@@ -70,7 +68,7 @@ const OutageRateCard = () => {
                         ? cardText[context?.activePeriod - 1]
                         : "Dün Aynı Zamanda"}{" "}
                       {
-                        outageData[
+                        outageData?.[
                           `previous${
                             key.charAt(0).toUpperCase() + key.slice(1)
                           }`
@@ -80,36 +78,36 @@ const OutageRateCard = () => {
                     <span
                       className={getClassNames("percent", [
                         [
-                          formatChangeIsIncrease(
-                            outageData[key],
-                            outageData[
+                          !!formatChangeIsIncrease(
+                            outageData?.[key] ?? 0,
+                            outageData?.[
                               `previous${
                                 key.charAt(0).toUpperCase() + key.slice(1)
                               }`
-                            ]
+                            ] ?? 0
                           ),
                           "inc",
                         ],
                         [
                           !formatChangeIsIncrease(
-                            outageData[key],
-                            outageData[
+                            outageData?.[key] ?? 0,
+                            outageData?.[
                               `previous${
                                 key.charAt(0).toUpperCase() + key.slice(1)
                               }`
-                            ]
-                          ),
+                            ] ?? 0
+                          ) as boolean,
                           "dec",
                         ],
                       ])}
                     >
                       {formatChange(
-                        outageData[key],
-                        outageData[
+                        outageData?.[key] ?? 0,
+                        outageData?.[
                           `previous${
                             key.charAt(0).toUpperCase() + key.slice(1)
                           }`
-                        ]
+                        ] ?? 0
                       )}
                       %
                     </span>

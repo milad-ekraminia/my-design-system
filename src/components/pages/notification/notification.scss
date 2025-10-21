@@ -62,6 +62,8 @@
   @include flex-center(flex-start, flex-start);
   flex-direction: column;
   gap: var(--spacing-xl);
+  max-height: 100%;
+  min-height: unset !important;
   &__header {
     @include flex-center(space-between, center);
     width: 100%;
@@ -69,6 +71,12 @@
     &-title {
       @include text-style(text-secondary-700, text-md, 500, text-md);
     }
+  }
+  &__body {
+    width: 100%;
+    min-height: 0;
+    height: 100%;
+    display: flex;
   }
 }
 .interuptions-notification {
@@ -96,6 +104,12 @@
     text-underline-offset: auto;
     text-underline-position: from-font;
     margin: 0 var(--spacing-xxs);
+  }
+  &__body {
+    width: 100%;
+    min-height: 0;
+    height: 100%;
+    display: flex;
   }
 }
 .data-details {
@@ -294,6 +308,11 @@
   }
 }
 .notification-main-table {
+  min-height: 0;
+  height: 100%;
+  display: flex;
+
+  grid-column: span 12;
   .operation-title {
     @include text-style(text-primary-900, text-lg, 600, text-lg);
     display: flex;
@@ -443,3 +462,10 @@
     }
   }
 }
+.notification-detail-table {
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+}
+

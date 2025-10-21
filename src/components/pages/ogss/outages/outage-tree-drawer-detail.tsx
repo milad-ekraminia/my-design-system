@@ -101,7 +101,7 @@ const OutageTreeDetailsDrawer = ({
     }
   };
   return (
-    <div className="outage-details-drawer">
+    <div className="ogss-outage-details-drawer">
       <Tabs
         tabs={effectiveTabs}
         activeTab={activeTab}

@@ -1,4 +1,4 @@
-export function isBefore2000(dateStr: string): boolean {
+export function isBefore2000(dateStr: string): boolean|string {
   const d = new Date(dateStr);
   if (isNaN(d.getTime())) {
     return '-';

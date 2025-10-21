@@ -2,7 +2,7 @@ import {  getFormDataPost } from "@/lib/api-method/api-method-functions";
 
 interface OutageParams {
   list: number[];
-  description: string;
+  description?: string;
   status: number;
 }
 export async function PostOutagesCancellation({list, description, status}: OutageParams) {

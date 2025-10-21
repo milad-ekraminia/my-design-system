@@ -25,9 +25,9 @@ const DashboardTableHeader = ({
   const cities = data?.find(
     (elem: any) => elem?.city === province?.id
   )?.districts;
-  const isDIsabled =  provinceValue < 0;
+  const isDIsabled =  provinceValue == 10;
   const onFilterClear = () => {
-    setProvinceValue(-1);
+    setProvinceValue(10);
     setCityValue(-1);
   };
   return (
@@ -39,7 +39,7 @@ const DashboardTableHeader = ({
           onClick={onFilterClear}
           leftIcon={<ClearSvg stroke={isDIsabled ? "#98A2B3" : undefined} />}
           disabled={isDIsabled}
-        ></Button>
+        />
         <SelectInput
           options={districts}
           selected={provinceValue > 0 ? provinceValue : undefined}
@@ -49,7 +49,7 @@ const DashboardTableHeader = ({
           }}
           placeholder="İl seçiniz"
         />
-        {provinceValue > 0 && (
+        {provinceValue !== 10 && provinceValue > 0 && (
           <SelectInput
             options={cities?.map((elem: any) => ({
               id: elem?.district,

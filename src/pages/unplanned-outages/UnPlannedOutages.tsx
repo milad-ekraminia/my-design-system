@@ -1,6 +1,6 @@
 import MainLayout from "@/components/layouts/page-layout/main-layout";
-import UnplannedOutageCards from "@/components/pages/unplanned-outage/unplanned-outage-cards";
-import UnplannedOutageTable from "@/components/pages/unplanned-outage/unplanned-outage-table";
+import UnplannedOutageCards from "@/components/pages/outages/unplanned/unplanned-outage-cards";
+import UnplannedOutageTable from "@/components/pages/outages/unplanned/unplanned-outage-table";
 
 const UnplannedOutage = () => {
   return (

@@ -8,7 +8,7 @@ const ReportsEffects = () => {
   const stepData = stepDataConfig(() => {});
   const data = stepData[3];
   const [activeTab, setActiveTab] = useState<string>(data.tabs[0].value);
- const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName: "lifeCycleReportsEffects",
     allColumns: data?.columns?.[0],
   });
@@ -21,16 +21,17 @@ const ReportsEffects = () => {
           onTabClick={setActiveTab}
         />
       </div>
-      <Table
-        data={data.data?.[0] ?? []}
-        columns={effectiveColumns?? []}
-        isLoading={false}
-        renderLoading={() => <div>Loading...</div>}
-        maxHeight="400px"
-        headerChildren={<></>}
+      <div className="stepper-data__body-table-parent">
+        <Table
+          data={data.data?.[0] ?? []}
+          columns={effectiveColumns ?? []}
+          isLoading={false}
+          renderLoading={() => <div>Loading...</div>}
+          maxHeight="400px"
           columnOrder={columnOrder}
           setColumnOrder={setColumnOrder}
-      />
+        />
+      </div>
     </StepperDataWrapper>
   );
 };

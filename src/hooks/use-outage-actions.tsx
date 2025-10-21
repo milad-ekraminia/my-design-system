@@ -32,7 +32,6 @@ export const useOutageActions = (
   const queryClient = useQueryClient();
   // State variables
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [tableDrawer, setTableDrawer] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [drawerValues, setDrawerValues] = useState<DrawerValues>({
     title: "",
@@ -90,7 +89,7 @@ export const useOutageActions = (
     onSuccess,
   }: {
     chosenRows: number[];
-    formValues: { reason: number; description: string };
+    formValues?: { reason: number; description?: string };
     onSuccess?: any;
   }) => {
     if (modalValues.type === "cancel-notif") {
@@ -98,11 +97,13 @@ export const useOutageActions = (
         setCancelationStep(1);
       } else {
         if (tableName == "awaiting" || tableName == "approved") {
+          if (!formValues) return; // guard for safety
+
           deletePlannedAwaitingOutageMutation.mutate(
             {
               list: chosenRows,
-              status: formValues.reason,
-              description: formValues.description,
+              status: formValues?.reason,
+              description: formValues?.description,
             },
             {
               onSuccess: () => {
@@ -123,11 +124,13 @@ export const useOutageActions = (
             }
           );
         } else {
+          if (!formValues) return; // guard for safety
+
           deleteOutageMutation.mutate(
             {
               list: chosenRows,
-              status: formValues.reason,
-              description: formValues.description,
+              status: formValues?.reason,
+              description: formValues?.description,
             },
             {
               onSuccess: () => {
@@ -249,22 +252,6 @@ export const useOutageActions = (
                   {` numaralı kesinti iptal edilecektir. Onaylıyor musunuz?`}
                 </>
               )}
-              {/* <button
-                type="button"
-                className="operation-notif-body__item-id"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  dispatch(openDrawer({ title: "TBC524", type: "outage" }));
-                  handleCloseModal();
-                }}
-              >
-                {
-                  selectedRows && selectedRows?.length > 1 ?
-                    selectedRows?.join(' , ') :
-                    selectedRows?.[0]}
-              </button>{" "} */}
-
-              {/* numaralı kesinti iptal edilecektir. Onaylıyor musunuz? */}
             </>
           ),
         });
@@ -274,36 +261,9 @@ export const useOutageActions = (
         setModalValues({
           title: "Kesintiyi Arşivle",
           description:
-            // selectedRows && selectedRows?.length > 1
-
             "Seçtiğiniz kesintiler arşivlenecektir. Onaylıyor musunuz?",
-          // : "",
           type: "archive-notif",
-          text: (
-            <>
-              Seçtiğiniz
-              <button
-                className="operation-notif-body__item-id"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  // TODO add rowdata after api setting
-
-                  dispatch(
-                    openDrawer({
-                      title: "TBC524",
-                      type: "outage",
-                      id: 12345,
-                      rowData: 123,
-                    })
-                  );
-                  handleCloseModal();
-                }}
-              >
-                12345
-              </button>
-              numaralı kesinti arşivlenecektir.Onaylıyor musunuz?
-            </>
-          ),
+          text: <></>,
         });
         break;
       case "tree":
@@ -322,14 +282,6 @@ export const useOutageActions = (
         setDrawerValues({
           title: "Kesintiye Enerji Ver",
           type: "energy",
-          formType: "",
-        });
-        break;
-      case "redirect-outage":
-        setIsDrawerOpen((prev) => !prev);
-        setDrawerValues({
-          title: "Kesintiyi Farklı Birime Yönlendir",
-          type: "redirect-outage",
           formType: "",
         });
         break;
@@ -440,7 +392,6 @@ export const useOutageActions = (
   return {
     // State values
     isModalOpen,
-    tableDrawer,
     isDrawerOpen,
     drawerValues,
     modalValues,
@@ -449,7 +400,6 @@ export const useOutageActions = (
     cancelationStep,
     // State setters (if needed)
     setIsModalOpen,
-    setTableDrawer,
     setIsDrawerOpen,
     setDrawerValues,
     setModalValues,

@@ -12,6 +12,7 @@ import {
 import { createUnplannedOutageSchema } from "@/validations/notifications/drawer-forms";
 import { useUnplannedOutageAutofill } from "./use-unplanned-outage-autofill";
 import { useAddressData } from "./use-address-data";
+import { InferType } from "yup";
 
 export const useDrawerFormLogic = ({
   selectedRows,
@@ -25,16 +26,13 @@ export const useDrawerFormLogic = ({
   const [activeTab, setActiveTab] = useState("Address");
   const [autoFill, setAutoFill] = useState(false);
   const [hasAutoFilled, setHasAutoFilled] = useState(false);
-  type DrawerFormValues = {
-    city: string;
-    district: string;
-    neighborhood: string;
-    stationId: string | number;
-    cbsId: string;
-    complaint: string;
-    importance: string;
-    description: string;
+  type DrawerFormValues = Omit<
+    InferType<typeof createUnplannedOutageSchema>,
+    "description"
+  > & {
+    description?: string;
   };
+
   const defaultValues: DrawerFormValues = {
     city: "",
     district: "",
@@ -55,7 +53,16 @@ export const useDrawerFormLogic = ({
     formState: { errors },
   } = useForm({
     resolver: yupResolver(createUnplannedOutageSchema),
-    defaultValues,
+    defaultValues: {
+      city: "",
+      district: "",
+      neighborhood: "",
+      stationId: "",
+      cbsId: "",
+      complaint: "",
+      importance: "",
+      description: "", // optional field, still fine
+    },
   });
 
   const city = watch("city");

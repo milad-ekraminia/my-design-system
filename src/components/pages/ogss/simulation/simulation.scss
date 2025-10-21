@@ -15,6 +15,11 @@
       flex-direction: row-reverse;
 
       gap: 14px;
+      @include respond-to("xl") {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+      }
     }
   }
   &__wrapper {
@@ -26,6 +31,11 @@
     .input-wrapper {
       @include flex-center(flex-start, center);
       gap: var(--spacing-xl);
+      @include respond-to("xl") {
+        .main-input {
+          width: 251px !important;
+        }
+      }
       .custom-button-secondary {
         border: 1px solid var(--button-secondary-color-border);
         @include text-style(button-secondary-color-fg, text-md, 600, text-md);
@@ -67,6 +77,9 @@
           .title {
             @include text-style(fg-secondary-700, text-sm, 600, text-sm);
             margin-right: var(--spacing-2xl);
+            @include respond-to("xl") {
+              display: none;
+            }
           }
           .action {
             @include flex-center(flex-start, flex-start);

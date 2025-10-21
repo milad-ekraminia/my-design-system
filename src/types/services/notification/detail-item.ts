@@ -25,3 +25,17 @@ export interface NotificationDetail {
   istasyonId: string;
   treeLevel: number;
 }
+export interface NotificationLog {
+  tarih: string; // ISO date string
+  aciklama: string;
+  kullanici: string;
+  olayTipi: number;
+}
+export interface NotificationDetailLog {
+  data: {
+    totalCount: number;
+    items: NotificationLog[];
+  };
+  totalPages: number;
+  currentPage: number;
+}

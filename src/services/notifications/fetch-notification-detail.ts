@@ -2,7 +2,10 @@ import {
   getData,
   getFormDataPost,
 } from "@/lib/api-method/api-method-functions";
-import { NotificationDetail } from "@/types/services/notification/detail-item";
+import {
+  NotificationDetail,
+  NotificationDetailLog,
+} from "@/types/services/notification/detail-item";
 import { TableFilter } from "@/types/table-filter";
 
 export async function fetchNotificationDetail({
@@ -26,7 +29,7 @@ export async function fetchNotificationDetailLogs({
   page: number;
   pageSize: number;
   appliedFilters?: TableFilter[] | [];
-}) {
+}): Promise<NotificationDetailLog> {
   const filters = appliedFilters.map((filter) => {
     let normalizedValue = filter.value;
 
@@ -48,7 +51,7 @@ export async function fetchNotificationDetailLogs({
       value: normalizedValue,
     };
   });
-  return await getFormDataPost({
+  return await getFormDataPost<NotificationDetailLog>({
     endPoint: `check-logs/${notificationId}?forOutage=false`,
     type: "post",
     formData: {

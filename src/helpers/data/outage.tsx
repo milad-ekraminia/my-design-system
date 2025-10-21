@@ -123,16 +123,24 @@ export const getOutageDetailsColumns = ({
   onDelete,
   onDownload,
   t,
+  appliedFilters = [],
+  onFilterChange,
 }: {
   onDelete: (id: number) => void;
   onDownload: (id: number) => void;
   t: TFunction;
+  appliedFilters: TableFilter[];
+  onFilterChange?: (
+    key: string,
+    filterType: string,
+    value: string | number | { start?: string; end?: string }
+  ) => void;
 }) => [
   {
     header: "Doküman Id",
     accessorKey: "id",
     flex: "unset",
-    size: 250,
+    size: 150,
     cell: ({ row }: any) => {
       const info = row?.original;
       const itemType = DocumentTypes[info?.documentTypeId];
@@ -151,14 +159,42 @@ export const getOutageDetailsColumns = ({
         </div>
       );
     },
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "id");
+      return (
+        <TextFilter
+          columnKey="id"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
-  { header: "Doküman Adı", accessorKey: "fileName", flex: "unset" },
+  {
+    header: "Doküman Adı",
+    accessorKey: "fileName",
+    flex: "unset",
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "fileName");
+      return (
+        <TextFilter
+          columnKey="fileName"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
   {
     header: "Doküman Tipi",
     accessorKey: "documentTypeId",
     flex: "unset",
     cell: ({ row }: any) => {
-      const documentTypeId = DocumentTypes[row.original.documentTypeId];
+      const documentTypeId = DocumentTypes[row?.original?.documentTypeId];
       return (
         <>
           {documentTypeId
@@ -167,8 +203,45 @@ export const getOutageDetailsColumns = ({
         </>
       );
     },
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "documentTypeId"
+      );
+
+      return (
+        <MultiSelectInput
+          options={enumToOptions(DocumentTypes).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
+          setValue={(value: any) =>
+            onFilterChange?.("documentTypeId", "equals", value)
+          }
+          selected={existingFilter?.value as any}
+        />
+      );
+    },
   },
-  { header: "Doküman Boyutu", accessorKey: "documentSize", flex: "unset" },
+  {
+    header: "Doküman Boyutu",
+    accessorKey: "documentSize",
+    flex: "unset",
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "documentSize"
+      );
+      return (
+        <TextFilter
+          columnKey="documentSize"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
   {
     header: "Oluşturulma Tarihi",
     accessorKey: "creationTime",
@@ -179,13 +252,46 @@ export const getOutageDetailsColumns = ({
 
       return dateFormater(raw);
     },
+    filterComponent: () => {
+      const filter = appliedFilters.find(
+        (f) => f.key === "creationTime" && f.filterType === "between"
+      );
+
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
+
+      return (
+        <DateRangeFilter
+          onFilterChange={onFilterChange ?? noop}
+          value={value}
+          type={"creationTime"}
+        />
+      );
+    },
   },
-  { header: "Dokümanı Oluşturan", accessorKey: "userId", flex: "unset" },
+  {
+    header: "Dokümanı Oluşturan",
+    accessorKey: "userId",
+    flex: "unset",
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "userId");
+      return (
+        <TextFilter
+          columnKey="userId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
   {
     header: "İşlemler",
     accessorKey: "actions",
     flex: "unset",
-    size: 150,
     cell: ({ row }: any) => (
       <div className="outage-document-column-action">
         <button className="submit" onClick={() => onDelete(row.original.id)}>

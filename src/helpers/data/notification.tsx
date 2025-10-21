@@ -537,6 +537,11 @@ export const notificationDetailsData = [
     value: "notificationId",
   },
   {
+    id: 5,
+    title: "Kesinti Numarası",
+    value: "outageId",
+  },
+  {
     id: 2,
     title: "İstasyon ID",
     value: "istasyonId",
@@ -552,11 +557,6 @@ export const notificationDetailsData = [
     value: "treeLevel",
   },
 
-  {
-    id: 5,
-    title: "Birleştiği Kesinti Numarası",
-    value: "treeLevel",
-  },
   {
     id: 7,
     title: "Bildirimin Kaynağı",

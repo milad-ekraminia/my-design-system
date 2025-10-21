@@ -193,17 +193,22 @@ export const useOutageDetailDevices = ({
 };
 export const useOutageDetailListDocuments = ({
   outageId,
+  appliedFilters = [],
 }: {
   outageId: number;
-  page?: number;
-  pageSize?: number;
+
+  appliedFilters?: TableFilter[];
+  page?:any;
+  pageSize?:any;
 }) => {
+
   return useQuery({
-    queryKey: ["CheckOutageDocumentList", outageId],
+    queryKey: ["CheckOutageDocumentList", outageId, appliedFilters],
 
     queryFn: () =>
       fetchOutageDetailListDocuments({
         outageId,
+        appliedFilters,
       }),
     staleTime: STALE_TIMES.MEDIUM, // 5 minutes
     enabled: !!outageId,

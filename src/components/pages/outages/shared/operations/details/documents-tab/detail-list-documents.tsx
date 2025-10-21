@@ -7,7 +7,7 @@ import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 import DownloadModal from "./download-modal";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { DangerSvg } from "@/assets/icons/danger-svg";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useFileDelete } from "@/hooks/use-file-delete";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
@@ -15,12 +15,15 @@ import { base64ToBlob, downloadBlob } from "@/helpers/base-to-blob";
 import { useTranslation } from "react-i18next";
 import { useTableColumns } from "@/hooks/use-table-columns";
 import DetailsUploadTableHeader from "./details-upload-table-header";
+import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
+import { useTableFilters } from "@/hooks/use-table-filters";
+import { useTableLogic } from "@/hooks/use-table-logic";
+import { useDispatch } from "react-redux";
 
-export const DetailListDocuments = ({
-  chosenRows,
-}: {
-  chosenRows: any;
-}) => {
+export const DetailListDocuments = ({ chosenRows }: { chosenRows: any }) => {
+  const tableName = "unPlannedOutageDetailListDocumentCOlumn";
+   const dispatch = useDispatch();
+
   const queryClient = useQueryClient();
   const { showToast } = useToast();
   const { t } = useTranslation();
@@ -71,32 +74,80 @@ export const DetailListDocuments = ({
       },
     });
   };
+  const {
+    filters: appliedFilters,
+    setFilter: onFilterChange,
+    removeFilterByKey,
+    clearFilters: onFilterClear,
+    setRefetchCallback,
+  } = useTableFilters(tableName);
+  function useFetchOutageDetailListDocuments(
+    page: number,
+    pageSize: number,
+    filters: FilterItem[]
+  ) {
+    return useOutageDetailListDocuments({
+      page,
+      pageSize,
+      appliedFilters: filters,
+      outageId: chosenRows,
+    });
+  }
+
+  const {
+    data,
+    isLoading,
+    isPending,
+    refetch,
+    tempFilters,
+    setFilter,
+    removeTempFilterByKey,
+  } = useTableLogic({
+    removeFilterByKey,
+    onFilterClear,
+    appliedFilters,
+    fetchHook: useFetchOutageDetailListDocuments,
+    getRowId: (item: any) => item.id,
+  });
   const columns = getOutageDetailsColumns({
     onDelete: handleDelete,
     onDownload: handleDownload,
     t: t,
-  });
-  const { data, isLoading, isPending } = useOutageDetailListDocuments({
-    outageId: chosenRows,
+    appliedFilters: tempFilters,
+    onFilterChange:setFilter,
   });
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
-    tableName: "unPlannedOutageDetailListDocumentCOlumn",
+    tableName,
     allColumns: columns,
   });
+
+  useEffect(() => {
+    setRefetchCallback(refetch);
+  }, [refetch]);
+
+  const onFilterSubmit = () => {
+    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
+  };
+
   return (
     <>
       <div className="detail-list-documents">
-      <Table
-        data={data?.responseList?.[0]?.data?.items ?? []}
-        columns={effectiveColumns}
-        isLoading={isLoading || isPending}
-        renderLoading={() => <Loader />}
-        maxHeight="400px"
-        hasPagination={false}
-        headerChildren={<DetailsUploadTableHeader setIsOpen={setIsOpen} />}
-        columnOrder={columnOrder}
-        setColumnOrder={setColumnOrder}
-      />
+        <Table
+          data={data?.items ?? []}
+          columns={effectiveColumns}
+          isLoading={isLoading || isPending}
+          renderLoading={() => <Loader />}
+          maxHeight="400px"
+          hasPagination={false}
+          headerChildren={<DetailsUploadTableHeader setIsOpen={setIsOpen} />}
+          columnOrder={columnOrder}
+          setColumnOrder={setColumnOrder}
+          appliedFilters={appliedFilters}
+          onFilterChange={onFilterChange}
+          onFilterSubmit={onFilterSubmit}
+          onFilterClear={onFilterClear}
+          removeFilterByKey={removeTempFilterByKey}
+        />
       </div>
       <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} modalSize="sm">
         <DownloadModal outageId={chosenRows} onClose={() => setIsOpen(false)} />

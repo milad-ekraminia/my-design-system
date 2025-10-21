@@ -3,8 +3,11 @@ import Table from "@/components/ui/Table/table";
 import { detailInteruptionColumn as detailInteruptionColumnConfig } from "@/helpers/data/outage-tree-detail";
 import { useOutageDetailCombinedDeductions } from "@/hooks/outage/use-get-detail-drawer";
 import { useTableColumns } from "@/hooks/use-table-columns";
-import { useState } from "react";
-import { useSelector } from "react-redux";
+import { useTableFilters } from "@/hooks/use-table-filters";
+import { useTableLogic } from "@/hooks/use-table-logic";
+import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 export const DetailInterruptions = ({
   handleRowClick,
@@ -19,31 +22,86 @@ export const DetailInterruptions = ({
   clickedNode?: boolean;
   activeOutageId: any;
 }) => {
-  const [page, setPage] = useState<number>(0);
-  const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
+  const dispatch = useDispatch();
 
-  const pageSize = 10;
+  const tableName = "ogssDetailInterruptionsTable";
+  const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
+  const {
+    filters: appliedFilters,
+    setFilter: onFilterChange,
+    removeFilterByKey,
+    clearFilters: onFilterClear,
+    setRefetchCallback,
+  } = useTableFilters(tableName);
+
+  // --- Table logic ---
+  function useFetchOutageDetailCombinedDeductions(
+    page: number,
+    pageSize: number,
+    filters: FilterItem[]
+  ) {
+    return useOutageDetailCombinedDeductions({
+      page,
+      pageSize,
+      appliedFilters: filters,
+      outageId: clickedNode ? activeOutageId : chosenRows,
+    });
+  }
+
+  const {
+    data,
+    isLoading,
+    isPending,
+    refetch,
+    page,
+    setPage,
+    pageSize,
+    setPageSize,
+    tempFilters,
+    setFilter,
+    removeTempFilterByKey,
+  } = useTableLogic({
+    removeFilterByKey,
+    onFilterClear,
+    appliedFilters,
+    fetchHook: useFetchOutageDetailCombinedDeductions,
+    getRowId: (item: any) => item.id,
+  });
   const detailInteruptionColumn = detailInteruptionColumnConfig(
     handleRowClick,
     NodeElementHandler,
-    highlightedNodes?.markedOutage
+    highlightedNodes?.markedOutage,
+    tempFilters,
+    setFilter
   );
-  const { data, isLoading, isPending } = useOutageDetailCombinedDeductions({
-    page,
-    pageSize,
-    outageId: clickedNode ? activeOutageId : chosenRows,
-  });
-  const handlePageChange = (newPage: number) => {
-    setPage(newPage);
-  };
+
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
-    tableName: "ogssDetailInterruptionsTable",
+    tableName,
     allColumns: detailInteruptionColumn,
   });
+
+  useEffect(() => {
+    setRefetchCallback(refetch);
+  }, [refetch]);
+
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+    refetch();
+  };
+
+  const handlePerPageChange = (newSize: any) => {
+    setPageSize(newSize);
+  };
+
+  const onFilterSubmit = () => {
+    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
+    setPage(0);
+  };
+
   return (
     <div className="ogss-detail-tables">
       <Table
-        data={data?.data?.items ?? []}
+        data={data?.items ?? []}
         columns={effectiveColumns}
         isLoading={isLoading || isPending}
         renderLoading={() => <Loader />}
@@ -51,10 +109,17 @@ export const DetailInterruptions = ({
         totalPagesProp={data?.totalPages}
         setCurrentPage={setPage}
         currentPage={page}
-        pageChangeHanlder={handlePageChange}
         columnOrder={columnOrder}
         setColumnOrder={setColumnOrder}
-        totalCount={data?.data?.totalCount ?? 0}
+        totalCount={data?.totalCount ?? 0}
+        appliedFilters={appliedFilters}
+        onFilterChange={onFilterChange}
+        onFilterSubmit={onFilterSubmit}
+        onFilterClear={onFilterClear}
+        removeFilterByKey={removeTempFilterByKey}
+        pageChangeHanlder={handlePageChange}
+        setPageSize={handlePerPageChange}
+        pageSize={pageSize}
       />
     </div>
   );

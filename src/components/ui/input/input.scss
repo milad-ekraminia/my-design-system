@@ -9,6 +9,11 @@
     @include text-style(text-secondary-700, text-sm, 500, text-sm);
     display: block;
   }
+  &__required {
+    color: var(--color-error, #e53935);
+    font-size: 14px;
+    line-height: 1;
+  }
 
   &__wrapper {
     position: relative;

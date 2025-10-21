@@ -14,6 +14,14 @@ import { XlsFileSvg } from "@/assets/icons/xls-file-svg";
 import { JpegFileSvg } from "@/assets/icons/jpeg-file-svg";
 import { DocxFileSvg } from "@/assets/icons/docx-file-svg";
 import { AlertSvg } from "@/assets/icons/alert-svg";
+import { TableFilter } from "@/types/table-filter";
+import {
+  DateRangeFilter,
+  TextFilter,
+} from "@/components/ui/Table/filter-items/filter-items";
+import MultiSelectInput from "@/components/ui/input/multi-select-input/multi-select-input";
+import { enumToOptions } from "../enum-converter";
+const noop = () => {};
 
 export const drawerFormsSelectOptions = [
   {
@@ -115,16 +123,24 @@ export const getOutageDetailsColumns = ({
   onDelete,
   onDownload,
   t,
+  appliedFilters = [],
+  onFilterChange,
 }: {
   onDelete: (id: number) => void;
   onDownload: (id: number) => void;
   t: TFunction;
+  appliedFilters: TableFilter[];
+  onFilterChange?: (
+    key: string,
+    filterType: string,
+    value: string | number | { start?: string; end?: string }
+  ) => void;
 }) => [
   {
     header: "Doküman Id",
     accessorKey: "id",
     flex: "unset",
-    size: 250,
+    size: 150,
     cell: ({ row }: any) => {
       const info = row?.original;
       const itemType = DocumentTypes[info?.documentTypeId];
@@ -143,14 +159,42 @@ export const getOutageDetailsColumns = ({
         </div>
       );
     },
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "id");
+      return (
+        <TextFilter
+          columnKey="id"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
-  { header: "Doküman Adı", accessorKey: "fileName", flex: "unset" },
+  {
+    header: "Doküman Adı",
+    accessorKey: "fileName",
+    flex: "unset",
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "fileName");
+      return (
+        <TextFilter
+          columnKey="fileName"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
   {
     header: "Doküman Tipi",
     accessorKey: "documentTypeId",
     flex: "unset",
     cell: ({ row }: any) => {
-      const documentTypeId = DocumentTypes[row.original.documentTypeId];
+      const documentTypeId = DocumentTypes[row?.original?.documentTypeId];
       return (
         <>
           {documentTypeId
@@ -159,8 +203,45 @@ export const getOutageDetailsColumns = ({
         </>
       );
     },
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "documentTypeId"
+      );
+
+      return (
+        <MultiSelectInput
+          options={enumToOptions(DocumentTypes).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
+          setValue={(value: any) =>
+            onFilterChange?.("documentTypeId", "equals", value)
+          }
+          selected={existingFilter?.value as any}
+        />
+      );
+    },
   },
-  { header: "Doküman Boyutu", accessorKey: "documentSize", flex: "unset" },
+  {
+    header: "Doküman Boyutu",
+    accessorKey: "documentSize",
+    flex: "unset",
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "documentSize"
+      );
+      return (
+        <TextFilter
+          columnKey="documentSize"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
   {
     header: "Oluşturulma Tarihi",
     accessorKey: "creationTime",
@@ -171,13 +252,46 @@ export const getOutageDetailsColumns = ({
 
       return dateFormater(raw);
     },
+    filterComponent: () => {
+      const filter = appliedFilters.find(
+        (f) => f.key === "creationTime" && f.filterType === "between"
+      );
+
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
+
+      return (
+        <DateRangeFilter
+          onFilterChange={onFilterChange ?? noop}
+          value={value}
+          type={"creationTime"}
+        />
+      );
+    },
   },
-  { header: "Dokümanı Oluşturan", accessorKey: "userId", flex: "unset" },
+  {
+    header: "Dokümanı Oluşturan",
+    accessorKey: "userId",
+    flex: "unset",
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "userId");
+      return (
+        <TextFilter
+          columnKey="userId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
   {
     header: "İşlemler",
     accessorKey: "actions",
     flex: "unset",
-    size: 150,
     cell: ({ row }: any) => (
       <div className="outage-document-column-action">
         <button className="submit" onClick={() => onDelete(row.original.id)}>
@@ -307,7 +421,13 @@ export const redirectOutage = [
 ];
 
 export const detailInteruptionTabColumn = (
-  handleRowClick: (rowData: number, type: string) => void
+  handleRowClick: (rowData: number, type: string) => void,
+  appliedFilters: TableFilter[] = [],
+  onFilterChange?: (
+    key: string,
+    filterType: string,
+    value: string | number | { start?: string; end?: string }
+  ) => void
 ) => [
   {
     header: "Kesinti Numarası",
@@ -322,6 +442,18 @@ export const detailInteruptionTabColumn = (
         <span>{getValue()}</span>
       </button>
     ),
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "outageId");
+      return (
+        <TextFilter
+          columnKey="outageId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
 
   {
@@ -329,6 +461,21 @@ export const detailInteruptionTabColumn = (
     accessorKey: "mergedOutageId",
     flex: "unset",
     size: 200,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "mergedOutageId"
+      );
+
+      return (
+        <TextFilter
+          columnKey="mergedOutageId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
 
   {
@@ -342,6 +489,24 @@ export const detailInteruptionTabColumn = (
 
       return dateFormater(raw);
     },
+    filterComponent: () => {
+      const filter = appliedFilters.find(
+        (f) => f.key === "startDateTime" && f.filterType === "between"
+      );
+
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
+
+      return (
+        <DateRangeFilter
+          onFilterChange={onFilterChange ?? noop}
+          value={value}
+          type={"startDateTime"}
+        />
+      );
+    },
   },
   {
     header: "Bitiş Tarihi",
@@ -354,36 +519,114 @@ export const detailInteruptionTabColumn = (
 
       return dateFormater(raw);
     },
+    filterComponent: () => {
+      const filter = appliedFilters.find(
+        (f) => f.key === "endDateTime" && f.filterType === "between"
+      );
+
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
+
+      return (
+        <DateRangeFilter
+          onFilterChange={onFilterChange ?? noop}
+          value={value}
+          type={"endDateTime"}
+        />
+      );
+    },
   },
   {
     header: "OMP Numarası",
     accessorKey: "ompId",
     flex: "unset",
-    size: 100,
+    size: 150,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "ompId");
+
+      return (
+        <TextFilter
+          columnKey="ompId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
   {
     header: "OMP Adı",
     accessorKey: "ompName",
     flex: "unset",
     size: 100,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "ompName");
+
+      return (
+        <TextFilter
+          columnKey="ompName"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
   {
     header: "Birleşme Tipi",
     accessorKey: "outageStatusType",
     flex: "unset",
-    size: 100,
+    size: 150,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "outageStatusType"
+      );
+
+      return (
+        <TextFilter
+          columnKey="outageStatusType"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
   {
     header: "CBS ID",
     accessorKey: "cbsId",
     flex: "unset",
     size: 150,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "cbsId");
+
+      return (
+        <TextFilter
+          columnKey="cbsId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
 ];
 
 export const notificationTabColumn = (
   handleRowClick: (id: any, rowData: any, type: string) => void,
-  t: TFunction
+  t: TFunction,
+  appliedFilters: TableFilter[] = [],
+  onFilterChange?: (
+    key: string,
+    filterType: string,
+    value: string | number | { start?: string; end?: string }
+  ) => void
 ) => [
   {
     header: "Bildirim Numarası",
@@ -401,6 +644,20 @@ export const notificationTabColumn = (
         >
           <span>{info?.notificationId}</span>
         </button>
+      );
+    },
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "notificationId"
+      );
+      return (
+        <TextFilter
+          columnKey="notificationId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
       );
     },
   },
@@ -421,6 +678,18 @@ export const notificationTabColumn = (
         </button>
       );
     },
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "outageId");
+      return (
+        <TextFilter
+          columnKey="outageId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
 
   {
@@ -433,6 +702,24 @@ export const notificationTabColumn = (
       if (!raw) return "-";
 
       return dateFormater(raw);
+    },
+    filterComponent: () => {
+      const filter = appliedFilters.find(
+        (f) => f.key === "startDateTime" && f.filterType === "between"
+      );
+
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
+
+      return (
+        <DateRangeFilter
+          onFilterChange={onFilterChange ?? noop}
+          value={value}
+          type={"startDateTime"}
+        />
+      );
     },
   },
   {
@@ -450,6 +737,25 @@ export const notificationTabColumn = (
         </>
       );
     },
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "sourceSystemId"
+      );
+
+      return (
+        <MultiSelectInput
+          options={enumToOptions(SourceSystems).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
+          setValue={(value: any) =>
+            onFilterChange?.("sourceSystemId", "equals", value)
+          }
+          selected={existingFilter?.value as any}
+        />
+      );
+    },
   },
 
   {
@@ -457,51 +763,169 @@ export const notificationTabColumn = (
     accessorKey: "ompName",
     flex: "unset",
     size: 200,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "ompName");
+
+      return (
+        <TextFilter
+          columnKey="ompName"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
   {
     header: "Tesisat Numarası",
     accessorKey: "installationId",
     flex: "unset",
     size: 200,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "installationId"
+      );
+
+      return (
+        <TextFilter
+          columnKey="installationId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
   {
     header: "Enerji Durumu",
     accessorKey: "energyState",
     flex: "unset",
-    size: 100,
+    size: 150,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "energyState"
+      );
+
+      return (
+        <TextFilter
+          columnKey="energyState"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
   {
     header: "CBS ID",
     accessorKey: "cbsId",
     flex: "unset",
     size: 250,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "cbsId");
+
+      return (
+        <TextFilter
+          columnKey="cbsId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
   {
     header: "İl",
     accessorKey: "city",
     flex: "unset",
     size: 150,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "city");
+
+      return (
+        <TextFilter
+          columnKey="city"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
   {
     header: "İlçe",
     accessorKey: "district",
     flex: "unset",
     size: 150,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "district");
+
+      return (
+        <TextFilter
+          columnKey="district"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
   {
     header: "Mahalle",
     accessorKey: "neighbourhood",
     flex: "unset",
     size: 150,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "neighbourhood"
+      );
+
+      return (
+        <TextFilter
+          columnKey="neighbourhood"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
 ];
 
-export const devicesTabColumn = [
+export const devicesTabColumn = (
+  appliedFilters: TableFilter[] = [],
+  onFilterChange?: (
+    key: string,
+    filterType: string,
+    value: string | number | { start?: string; end?: string }
+  ) => void
+) => [
   {
     header: "Cihaz Seri Numarası",
     accessorKey: "sourceSystemDeviceId",
     flex: "unset",
     size: 200,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "sourceSystemDeviceId"
+      );
+      return (
+        <TextFilter
+          columnKey="sourceSystemDeviceId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
 
   {
@@ -509,6 +933,18 @@ export const devicesTabColumn = [
     accessorKey: "ompId",
     flex: "unset",
     size: 200,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "ompId");
+      return (
+        <TextFilter
+          columnKey="ompId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
 
   {
@@ -516,36 +952,114 @@ export const devicesTabColumn = [
     accessorKey: "ompName",
     flex: "unset",
     size: 150,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "ompName");
+      return (
+        <TextFilter
+          columnKey="ompName"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
   {
     header: "CBS ID",
     accessorKey: "cbsId",
     flex: "unset",
     size: 150,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "cbsId");
+      return (
+        <TextFilter
+          columnKey="cbsId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
   {
     header: "Kaynak Sistem",
     accessorKey: "sourceSystemId",
     flex: "unset",
     size: 150,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "sourceSystemId"
+      );
+      return (
+        <TextFilter
+          columnKey="sourceSystemId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
   {
     header: "Enerji Gitti Bildirimi",
     accessorKey: "isIncomingFalse",
     flex: "unset",
     size: 150,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "isIncomingFalse"
+      );
+      return (
+        <TextFilter
+          columnKey="isIncomingFalse"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
   {
     header: "Enerji Geldi Bildirimi",
     accessorKey: "isIncomingTrue",
     flex: "unset",
     size: 150,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "isIncomingTrue"
+      );
+      return (
+        <TextFilter
+          columnKey="isIncomingTrue"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
   {
     header: "Periyodik Sorgu",
-    accessorKey: "isCesData",
+    accessorKey: "isCESData",
     flex: "unset",
     size: 150,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "isCESData");
+      return (
+        <TextFilter
+          columnKey="isCESData"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
 ];
 
@@ -624,12 +1138,31 @@ export const stepsTabColumn = (
   },
 ];
 
-export const logTabColumn = [
+export const logTabColumn = (
+  appliedFilters: TableFilter[] = [],
+  onFilterChange?: (
+    key: string,
+    filterType: string,
+    value: string | number | { start?: string; end?: string }
+  ) => void
+) => [
   {
     header: "Kullanıcı",
     accessorKey: "kullanici",
     flex: "unset",
     size: 430,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "kullanici");
+      return (
+        <TextFilter
+          columnKey="kullanici"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
   {
     header: "Tarih",
@@ -644,6 +1177,24 @@ export const logTabColumn = [
 
       return dateFormater(raw);
     },
+    filterComponent: () => {
+      const filter = appliedFilters.find(
+        (f) => f.key === "tarih" && f.filterType === "between"
+      );
+
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
+
+      return (
+        <DateRangeFilter
+          onFilterChange={onFilterChange ?? noop}
+          value={value}
+          type={"tarih"}
+        />
+      );
+    },
   },
   {
     header: "Açıklama",
@@ -651,6 +1202,18 @@ export const logTabColumn = [
     flex: "unset",
     size: 420,
     sortType: "numeric", // Sort behavior
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "aciklama");
+      return (
+        <TextFilter
+          columnKey="aciklama"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
 ];
 export const outageArchiveTableColumns = (

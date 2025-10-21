@@ -12,9 +12,10 @@ import { useSelector } from "react-redux";
 
 export const useOutages = (
   page: number = 0,
-  pageSize = 10,
+  pageSize = 20,
   appliedFilters: TableFilter[] = [],
-  sorting?: { field: string; direction: "Asc" | "Desc" } | null
+  sorting?: { field: string; direction: "Asc" | "Desc" } | null,
+  enabledFetch:boolean = true
 ) => {
   const refreshInterval = useSelector(
     (state: any) => state.refresh["unplannedOutage"] ?? false
@@ -40,6 +41,7 @@ export const useOutages = (
     },
     staleTime: STALE_TIMES.MEDIUM,
     refetchInterval: refreshInterval,
+    enabled: enabledFetch,
   });
 };
 

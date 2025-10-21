@@ -87,6 +87,7 @@ export const PlannedOutageAddress = ({
             error={errors?.city?.message}
             disabled={autoFill}
             isLoading={isCitiesLoading}
+            required={true}
           />
         )}
       />
@@ -116,6 +117,7 @@ export const PlannedOutageAddress = ({
             error={errors?.district?.message}
             disabled={!city || autoFill}
             isLoading={isDistrictsLoading}
+            required={true}
           />
         )}
       />
@@ -148,6 +150,7 @@ export const PlannedOutageAddress = ({
             error={errors?.neighborhood?.message}
             disabled={!city || !district || autoFill}
             isLoading={isNeighbourhoodsLoading}
+            required={true}
           />
         )}
       />
@@ -171,6 +174,7 @@ export const PlannedOutageAddress = ({
             error={errors?.stationId?.message}
             disabled={!city || !district || !neighborhood}
             isLoading={isFullAddressLoading}
+            required={true}
           />
         )}
       />
@@ -194,6 +198,7 @@ export const PlannedOutageAddress = ({
             disabled={ompData?.length < 1 || !chosenStationId}
             error={errors?.cbsId?.message}
             isLoading={isOmpDataLoading}
+            required={true}
           />
         )}
       />
@@ -208,6 +213,7 @@ export const PlannedOutageAddress = ({
             placeholder="CBS ID giriniz"
             value={field.value}
             error={errors?.cbsId?.message}
+            required={true}
           />
         )}
       />
@@ -226,6 +232,7 @@ export const PlannedOutageAddress = ({
                 field.onChange(dateStr?.format("YYYY-MM-DD HH:mm:ss"));
               }}
               error={errors?.startDateTime?.message}
+              required={true}
             />
           )}
         />
@@ -243,6 +250,7 @@ export const PlannedOutageAddress = ({
                 field.onChange(dateStr?.format("YYYY-MM-DD HH:mm:ss"));
               }}
               error={errors?.endDateTime?.message}
+              required={true}
             />
           )}
         />
@@ -262,6 +270,7 @@ export const PlannedOutageAddress = ({
               ...o,
               displayName: t(`Enum.${o.displayName}`),
             }))}
+            required={true}
           />
         )}
       />

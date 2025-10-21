@@ -16,6 +16,7 @@ export const CardsDetail = ({ type, data }: CardsDetailProps) => {
         <div key={key} className="cards-detail__item">
           <span className="cards-detail__item-title">
             {labels[key] || key}:
+            
           </span>
           <span className="cards-detail__item-value">{value}</span>
         </div>

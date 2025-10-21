@@ -134,6 +134,8 @@ export const EnergizeDrawer = ({
                 field.onChange(formatted);
               }}
               error={errors.energizeTime?.message}
+                          required={true}
+
             />
           )}
         />
@@ -185,6 +187,8 @@ export const EnergizeDrawer = ({
                       | "energizeTime"
                   ]?.message
                 }
+                            required={true}
+
               />
             )}
           />

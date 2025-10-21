@@ -10,16 +10,15 @@ export const SettingsSmsManagmentCards = ({
 }: SettingsSmsManagmentCardsProps) => {
   return (
     <div className="settings-cards">
-      <h2 className="settings-cards__title">SMS Yönetimi</h2>
+      <h2 className="settings-cards__title">
+        <span>SMS Yönetimi</span>
+      </h2>
       <CardsWrapper variant="settings-sms-cards">
         {settingsTopCards.map((item) => (
-          <div className="settings-top-cards" key={item.id}>
-            <div className="settings-top-cards__item">
-              <div className="settings-top-cards__item-info">
-                {item.icon}
-                <h2 className="card-title">{item.title}</h2>
-              </div>
-              <div className="settings-top-cards__item-actions">
+          <div className="cards-wrapper__item" key={item.id}>
+            <div className="cards-wrapper__item-info">
+              <h2 className="cards-wrapper__item-info-title">{item.title}</h2>
+              <div className="cards-wrapper__item-info-actions">
                 <Button
                   variant="secondary"
                   onClick={() => handleSectionClick(item.type, item?.title)}
@@ -28,6 +27,7 @@ export const SettingsSmsManagmentCards = ({
                 </Button>
               </div>
             </div>
+            <div className="cards-wrapper__item-icon"> {item.icon}</div>
           </div>
         ))}
       </CardsWrapper>

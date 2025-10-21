@@ -6,14 +6,19 @@ import { useSubscriberWithoutEnergyCount } from "@/hooks/dashboard";
 const SubscribersCountCard = () => {
   const { data, isLoading } = useSubscriberWithoutEnergyCount();
 
-  const percentage = calculatePortion(
+  const rawPercentage = calculatePortion(
     Number(data?.affectedByTheOutageCount ?? 0),
     Number(data?.totalSubscriberCount ?? 0)
   );
-
+  const percentage = rawPercentage * 10;
   if (isLoading) {
     return <Loader />;
   }
+  const formatNumber = (num: number | undefined) =>
+    (num ?? 0).toLocaleString("tr-TR");
+  const affected = data?.affectedByTheOutageCount ?? 0;
+  const total = data?.totalSubscriberCount ?? 0;
+  const safePercentage = Math.max(0, Math.min(percentage, 100));
 
   return (
     <div className="subscriber-count-card">
@@ -24,14 +29,10 @@ const SubscribersCountCard = () => {
         <div className="progress-bar">
           <span
             style={{
-              width: `${
-                Number(percentage.toFixed(1)) > 100
-                  ? 100
-                  : percentage.toFixed(1)
-              }%`,
+              width: `${safePercentage.toFixed(1)}%`,
             }}
           >
-            {percentage.toFixed(1)}%
+            {safePercentage.toFixed(1)}%
           </span>
         </div>
         <div className="color-indicator"></div>
@@ -49,19 +50,11 @@ const SubscribersCountCard = () => {
       <div className="extra-info">
         <div>
           <p>Enerjisiz Abone Sayısı</p>
-          <span>
-            {(data?.affectedByTheOutageCount ?? 0) > 1000
-              ? `${(data?.affectedByTheOutageCount ?? 0) / 1000}`
-              : data?.affectedByTheOutageCount ?? 0}
-          </span>
+          <span>{formatNumber(affected)}</span>
         </div>
         <div>
           <p>Toplam Abone Sayısı</p>
-          <span>
-            {data?.totalSubscriberCount ?? 0 > 1000
-              ? `${(data?.totalSubscriberCount ?? 0) / 1000}`
-              : data?.totalSubscriberCount ?? 0}
-          </span>
+          <span>{formatNumber(total)}</span>
         </div>
       </div>
     </div>

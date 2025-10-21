@@ -23,6 +23,7 @@ interface DropDownProps {
   dummySet?: (e: any) => void;
   error?: string;
   isLoading?: boolean;
+  required?: boolean;
 }
 
 const SelectInput = ({
@@ -36,6 +37,7 @@ const SelectInput = ({
   dummySet,
   error,
   isLoading = false,
+  required = false, // ✅ default false
 }: DropDownProps) => {
   const selectRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -87,6 +89,7 @@ const SelectInput = ({
       {label && (
         <label className="select-input__label" htmlFor="dropdown">
           {label}
+          {required && <span className="select-input__required">*</span>}
         </label>
       )}
       {isLoading ? (

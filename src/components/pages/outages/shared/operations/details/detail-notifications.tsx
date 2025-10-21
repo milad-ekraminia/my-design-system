@@ -3,8 +3,12 @@ import Table from "@/components/ui/Table/table";
 import { notificationTabColumn as notificationTabColumnConfig } from "@/helpers/data/outage";
 import { useOutageDetailNotifications } from "@/hooks/outage/use-get-detail-drawer";
 import { useTableColumns } from "@/hooks/use-table-columns";
-import { useState } from "react";
+import { useTableFilters } from "@/hooks/use-table-filters";
+import { useTableLogic } from "@/hooks/use-table-logic";
+import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { useDispatch } from "react-redux";
 
 export const DetailNotifications = ({
   handleRowClick,
@@ -13,29 +17,86 @@ export const DetailNotifications = ({
   handleRowClick: any;
   chosenRows: any;
 }) => {
-  const [page, setPage] = useState<number>(0);
+  const dispatch = useDispatch();
+
+  const tableName = "unPlannedOutageDetailNotificationCOlumnss";
   const { t } = useTranslation();
-  const [pageSize, setPageSize] = useState<number>(10);
-  const notificationTabColumn = notificationTabColumnConfig(handleRowClick, t);
-  const { data, isLoading, isPending } = useOutageDetailNotifications({
+
+  // --- Filters ---
+  const {
+    filters: appliedFilters,
+    setFilter: onFilterChange,
+    removeFilterByKey,
+    clearFilters: onFilterClear,
+    setRefetchCallback,
+  } = useTableFilters(tableName);
+
+  // --- Table logic ---
+  function useFetchOutageDetailCombinedDeductions(
+    page: number,
+    pageSize: number,
+    filters: FilterItem[]
+  ) {
+    return useOutageDetailNotifications({
+      page,
+      pageSize,
+      outageId: chosenRows,
+      appliedFilters: filters,
+    });
+  }
+
+  const {
+    data,
+    isLoading,
+    isPending,
+    refetch,
     page,
+    setPage,
     pageSize,
-    outageId: chosenRows,
+    setPageSize,
+    tempFilters,
+    setFilter,
+    removeTempFilterByKey,
+  } = useTableLogic({
+    removeFilterByKey,
+    onFilterClear,
+    appliedFilters,
+    fetchHook: useFetchOutageDetailCombinedDeductions,
+    getRowId: (item: any) => item.id,
   });
+  const notificationTabColumn = notificationTabColumnConfig(
+    handleRowClick,
+    t,
+    tempFilters,
+    setFilter
+  );
+
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName,
+    allColumns: notificationTabColumn,
+  });
+
+  useEffect(() => {
+    setRefetchCallback(refetch);
+  }, [refetch]);
+
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
+    refetch();
   };
+
   const handlePerPageChange = (newSize: any) => {
     setPageSize(newSize);
   };
-  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
-    tableName: "unPlannedOutageDetailNotificationCOlumnss",
-    allColumns: notificationTabColumn,
-  });
+
+  const onFilterSubmit = () => {
+    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
+    setPage(0);
+  };
   return (
     <div className="detail-notifications">
       <Table
-        data={data?.data?.items ?? []}
+        data={data?.items ?? []}
         columns={effectiveColumns}
         isLoading={isLoading || isPending}
         renderLoading={() => <Loader />}
@@ -46,9 +107,14 @@ export const DetailNotifications = ({
         pageChangeHanlder={handlePageChange}
         columnOrder={columnOrder}
         setColumnOrder={setColumnOrder}
-        totalCount={data?.data?.totalCount ?? 0}
+        totalCount={data?.totalCount ?? 0}
         setPageSize={handlePerPageChange}
         pageSize={pageSize}
+        appliedFilters={appliedFilters}
+        onFilterChange={onFilterChange}
+        onFilterSubmit={onFilterSubmit}
+        onFilterClear={onFilterClear}
+        removeFilterByKey={removeTempFilterByKey}
       />
     </div>
   );

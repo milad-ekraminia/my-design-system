@@ -537,6 +537,11 @@ export const notificationDetailsData = [
     value: "notificationId",
   },
   {
+    id: 5,
+    title: "Kesinti Numarası",
+    value: "outageId",
+  },
+  {
     id: 2,
     title: "İstasyon ID",
     value: "istasyonId",
@@ -552,11 +557,6 @@ export const notificationDetailsData = [
     value: "treeLevel",
   },
 
-  {
-    id: 5,
-    title: "Birleştiği Kesinti Numarası",
-    value: "treeLevel",
-  },
   {
     id: 7,
     title: "Bildirimin Kaynağı",
@@ -585,58 +585,85 @@ export const notificationDetailsLocationData = [
     value: "street",
   },
 ];
-export const notificationDetailsTableColumn = [
+export const notificationDetailsTableColumn = (
+  appliedFilters: TableFilter[] = [],
+  onFilterChange?: (
+    key: string,
+    filterType: string,
+    value: string | number | { start?: string; end?: string }
+  ) => void
+) => [
+  {
+    header: "Kullanıcı",
+    accessorKey: "kullanici",
+    flex: "unset",
+    size: 430,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "kullanici");
+      return (
+        <TextFilter
+          columnKey="kullanici"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
   {
     header: "Tarih",
-    accessorKey: "date",
+    accessorKey: "tarih",
     flex: "unset",
-    size: 500,
+    sortType: "numeric", // Sort behavior
+    size: 430,
+
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+
+      return dateFormater(raw);
+    },
+    filterComponent: () => {
+      const filter = appliedFilters.find(
+        (f) => f.key === "tarih" && f.filterType === "between"
+      );
+
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
+
+      return (
+        <DateRangeFilter
+          onFilterChange={onFilterChange ?? noop}
+          value={value}
+          type={"tarih"}
+        />
+      );
+    },
   },
   {
     header: "Açıklama",
-    accessorKey: "explanation",
+    accessorKey: "aciklama",
     flex: "unset",
-    size: 400,
-  },
-  {
-    header: "Kullanıcı",
-    accessorKey: "user",
-    flex: "unset",
-    size: 400,
+    size: 420,
+    sortType: "numeric", // Sort behavior
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "aciklama");
+      return (
+        <TextFilter
+          columnKey="aciklama"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
 ];
-export const notificationDetailsTableData = [
-  {
-    id: 1,
-    date: "2024-10-22 14:00:00",
-    explanation: "Kesinti oluşturuldu",
-    user: "Otomatik",
-  },
-  {
-    id: 2,
-    date: "2024-10-22 14:00:00",
-    explanation: "Kesinti oluşturuldu",
-    user: "Otomatik",
-  },
-  {
-    id: 3,
-    date: "2024-10-22 14:00:00",
-    explanation: "Kesinti oluşturuldu",
-    user: "CES",
-  },
-  {
-    id: 4,
-    date: "2024-10-22 14:00:00",
-    explanation: "WFM’e gönderildi",
-    user: "Otomatik",
-  },
-  {
-    id: 5,
-    date: "2024-10-22 14:00:00",
-    explanation: "Kesinti oluşturuldu",
-    user: "CES",
-  },
-];
+
 
 export const cancelationReasonsOptions = [
   {

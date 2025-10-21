@@ -18,10 +18,12 @@ export const useDrawerFormLogic = ({
   selectedRows,
   data,
   onClose,
+  isOpen,
 }: {
   selectedRows?: any;
   data?: any;
   onClose: () => void;
+  isOpen?: boolean;
 }) => {
   const [activeTab, setActiveTab] = useState("Address");
   const [autoFill, setAutoFill] = useState(false);
@@ -83,6 +85,7 @@ export const useDrawerFormLogic = ({
     neighborhood,
     stationId: chosenStationId,
     selectedRows,
+    enabled: isOpen,
   });
 
   const cbsIds = selectedRows?.map((selectedRow: any) => {
@@ -92,13 +95,16 @@ export const useDrawerFormLogic = ({
     return notifItem?.componentGisId;
   });
 
-  const stationIds = useStationIdFromCbsId({ cbsIds });
+  const stationIds = useStationIdFromCbsId({ cbsIds, enabled: isOpen });
   const autoFilledData = useUnplannedOutageAutofill({
     stationId: stationIds?.data,
+    enabled: isOpen,
   });
 
   // Auto-fill logic
   useEffect(() => {
+    if (!isOpen) return;
+
     const data = autoFilledData?.[0];
     const shouldAutofill =
       cbsIds?.length === selectedRows?.length && stationIds && data;
@@ -115,9 +121,11 @@ export const useDrawerFormLogic = ({
     autoFilledData,
     hasAutoFilled,
     setValue,
+    isOpen,
   ]);
 
   useEffect(() => {
+    if (!isOpen) return;
     const data = autoFilledData?.[0];
     if (!data || !districts?.length) return;
 
@@ -125,9 +133,11 @@ export const useDrawerFormLogic = ({
       (d: any) => d.districtCode === data.districtCode
     );
     if (exists) setValue("district", data.districtCode);
-  }, [districts, autoFilledData, setValue]);
+  }, [districts, autoFilledData, setValue, isOpen]);
 
   useEffect(() => {
+    if (!isOpen) return;
+
     const data = autoFilledData?.[0];
     if (!data || !neighbourhoods?.length) return;
 
@@ -135,9 +145,11 @@ export const useDrawerFormLogic = ({
       (n: any) => n.neighbourhoodCode === data.neighbourhoodCode
     );
     if (exists) setValue("neighborhood", data.neighbourhoodCode);
-  }, [neighbourhoods, autoFilledData, setValue]);
+  }, [neighbourhoods, autoFilledData, setValue, isOpen]);
 
   useEffect(() => {
+         if (!isOpen) return;
+
     const emptyForm = {
       city: "",
       district: "",
@@ -149,9 +161,11 @@ export const useDrawerFormLogic = ({
       stationId: "",
     };
     reset(emptyForm);
-  }, [activeTab]);
+  }, [activeTab,isOpen]);
 
   useEffect(() => {
+         if (!isOpen) return;
+
     if (autoFill) {
       setAutoFill(false);
       return;
@@ -166,7 +180,7 @@ export const useDrawerFormLogic = ({
       stationId: "",
     };
     reset((prev) => ({ ...prev, ...clearForm }));
-  }, [city]);
+  }, [city,isOpen]);
 
   const createUnplannedOutage = useCreateUnplannedOutage();
   const createUnplannedOutageFromExisting =
@@ -224,11 +238,13 @@ export const useDrawerFormLogic = ({
     );
   };
   useEffect(() => {
+    if (!isOpen) return;
+
     // Whenever selectedRows changes, reset the entire form to its default state
     reset(defaultValues);
     setHasAutoFilled(false); // allow auto-fill logic to run again for new selection
     setAutoFill(false);
-  }, [selectedRows, reset]);
+  }, [selectedRows, reset, isOpen]);
   return {
     control,
     handleSubmit,

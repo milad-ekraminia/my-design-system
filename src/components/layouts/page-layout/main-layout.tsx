@@ -34,9 +34,9 @@ const MainLayout = ({
     title: drawerTitle,
     type,
     id,
-  } = useSelector((state: any) => state.drawer);
-  const fullscreen = useSelector((state: any) => state.ogssLayout.fullscreen);
-
+    rowData,
+  } = useSelector((state: any) => state?.drawer);
+  const fullscreen = useSelector((state: any) => state?.ogssLayout?.fullscreen);
   return (
     <ToastProvider>
       <div className="layout">
@@ -62,37 +62,31 @@ const MainLayout = ({
           {!fullscreen ? <Footer /> : null}
         </div>
       </div>
-      {type == "notification" ? (
-        <Drawer
-          isOpen={isOpen}
-          onClose={() => dispatch(closeDrawer())}
-          title={drawerTitle}
-          size={"lg"}
-          hasFooter={false}
-        >
-          <div className="outage-details-drawer">
-            <Details />
-          </div>
-        </Drawer>
-      ) : null}
-      {type == "outage" ? (
-        <DetailDrawerWrapper
-          selectedRows={[id as number]}
-          isDrawerOpen={isOpen}
-          closeDrawer={() => {
-            dispatch(closeDrawer());
-          }}
-        />
-      ) : null}
-      {type == "plannedOutage" ? (
-        <PlannedDetailDrawer
-          selectedRows={[id as number]}
-          isDrawerOpen={isOpen}
-          closeDrawer={() => {
-            dispatch(closeDrawer());
-          }}
-        />
-      ) : null}
+      <Drawer
+        isOpen={type == "notification" && !!isOpen}
+        onClose={() => dispatch(closeDrawer())}
+        title={drawerTitle}
+        size={"lg"}
+        hasFooter={false}
+      >
+        <div className="outage-details-drawer">
+          <Details notificationId={id} rowData={rowData} />
+        </div>
+      </Drawer>
+      <DetailDrawerWrapper
+        selectedRows={[id as number]}
+        isDrawerOpen={type == "outage" && !!isOpen}
+        closeDrawer={() => {
+          dispatch(closeDrawer());
+        }}
+      />
+      <PlannedDetailDrawer
+        selectedRows={[id as number]}
+        isDrawerOpen={type == "plannedOutage" && isOpen}
+        closeDrawer={() => {
+          dispatch(closeDrawer());
+        }}
+      />
     </ToastProvider>
   );
 };

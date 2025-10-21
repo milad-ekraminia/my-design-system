@@ -126,7 +126,9 @@ export const CreatePlannedOutageForm = ({
     name: "stages",
   });
 
-  const { data: cities, isLoading: isCitiesLoading } = useCityAddressData();
+  const { data: cities, isLoading: isCitiesLoading } = useCityAddressData({
+    enabled: isOpen,
+  });
 
   const cbsIds = selectedRows?.map((selectedRow: any) => {
     const notifItem = data?.find((item: any) => {
@@ -134,9 +136,10 @@ export const CreatePlannedOutageForm = ({
     });
     return notifItem?.componentGisId;
   });
-  const getAddressFromIds = useStationIdFromCbsId({ cbsIds });
+  const getAddressFromIds = useStationIdFromCbsId({ cbsIds,enabled:isOpen });
   const autoFilledData = useDetailLocation({
     stationId: getAddressFromIds?.data,
+    enabled: isOpen,
   });
   const { showToast } = useToast();
   useEffect(() => {

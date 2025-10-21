@@ -82,6 +82,9 @@ const NotificationOperationsSections = ({
     }
     return outageId;
   };
+  const notificationRowData = notifData?.find(
+    (item: any) => item?.notificationId == selectedRows?.[0]
+  );
 
   return (
     <>
@@ -104,12 +107,12 @@ const NotificationOperationsSections = ({
                     reason: number;
                     description?: string;
                   },
-                    onSuccess: () => {
-                      reset({
-                        reason: -1,
-                        description: "",
-                      });
-                    },
+                  onSuccess: () => {
+                    reset({
+                      reason: -1,
+                      description: "",
+                    });
+                  },
                 });
               })
         }
@@ -127,36 +130,32 @@ const NotificationOperationsSections = ({
           errors={errors}
         />
       </NotificationModal>
-      {drawerValues?.type == "plansız" ? (
-        <CreateUnplannedOutage
-          drawerValues={drawerValues}
-          onClose={() => {
-            setIsDrawerOpen(false);
-          }}
-          isOpen={isDrawerOpen}
-          data={notifData}
-          selectedRows={selectedRows}
-        />
-      ) : null}
-      {tableDrawer ? (
-        <AssignToInterruption
-          onClose={() => {
-            setTableDrawer(false);
-          }}
-          isOpen={tableDrawer}
-          drawerValues={drawerValues}
-          selectedRows={selectedRows}
-        />
-      ) : null}
-      {isDetailsDrawerOpen ? (
-        <DetailsDrawer
-          isOpen={isDetailsDrawerOpen}
-          onClose={() => {
-            setIsDetailsDrawerOpen(false);
-          }}
-          drawerValues={drawerValues}
-        />
-      ) : null}
+      <CreateUnplannedOutage
+        drawerValues={drawerValues}
+        onClose={() => {
+          setIsDrawerOpen(false);
+        }}
+        isOpen={drawerValues?.type == "plansız" && isDrawerOpen}
+        data={notifData}
+        selectedRows={selectedRows}
+      />
+      <AssignToInterruption
+        onClose={() => {
+          setTableDrawer(false);
+        }}
+        isOpen={tableDrawer}
+        drawerValues={drawerValues}
+        selectedRows={selectedRows}
+      />
+      <DetailsDrawer
+        isOpen={isDetailsDrawerOpen}
+        onClose={() => {
+          setIsDetailsDrawerOpen(false);
+        }}
+        drawerValues={drawerValues}
+        notificationId={selectedRows[0]}
+        rowData={notificationRowData}
+      />
       <ForwardNotification
         isOpen={forwardDrawer}
         onClose={() => {

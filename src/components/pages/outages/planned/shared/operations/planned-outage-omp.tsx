@@ -29,6 +29,7 @@ export const PlannedOutageOmp = ({
             placeholder="CBS ID giriniz"
             value={field.value}
             error={errors?.cbsId?.message}
+            required={true}
           />
         )}
       />
@@ -45,6 +46,7 @@ export const PlannedOutageOmp = ({
               value={field.value}
               onChange={(dateStr: string) => field.onChange(dateStr)}
               error={errors?.startDateTime?.message}
+              required={true}
             />
           )}
         />
@@ -60,6 +62,7 @@ export const PlannedOutageOmp = ({
               value={field.value}
               onChange={(dateStr: string) => field.onChange(dateStr)}
               error={errors?.endDateTime?.message}
+              required={true}
             />
           )}
         />
@@ -79,6 +82,7 @@ export const PlannedOutageOmp = ({
               ...o,
               displayName: t(`Enum.${o.displayName}`),
             }))}
+            required={true}
           />
         )}
       />

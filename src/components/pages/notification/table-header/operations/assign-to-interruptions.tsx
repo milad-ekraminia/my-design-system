@@ -34,13 +34,16 @@ export const AssignToInterruption = ({
   const { t } = useTranslation();
   const tableName = "assignToInterruptionTableDrawer";
   const dispatch = useDispatch();
-  const { appliedFilters, ...table } =
-    useAssignToInterruptionTableLogic(tableName);
+  const { appliedFilters, ...table } = useAssignToInterruptionTableLogic(
+    tableName,
+    isOpen
+  );
   const [chosenValue, setChosenValue] = useState<number>();
   const [showModal, setShowModal] = useState(false);
   const { handleAssign, mutation } = useAssignToInterruptionHandler(
     selectedRows,
-    onClose
+    onClose,
+    () => setShowModal(false)
   );
 
   const handleRowClick = (rowData: OutageItemType) =>

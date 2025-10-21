@@ -3,8 +3,11 @@ import Table from "@/components/ui/Table/table";
 import { devicesTabColumn as devicesTabColumnConfig } from "@/helpers/data/outage-tree-detail";
 import { useOutageDetailDevices } from "@/hooks/outage/use-get-detail-drawer";
 import { useTableColumns } from "@/hooks/use-table-columns";
-import { useState } from "react";
-import { useSelector } from "react-redux";
+import { useTableFilters } from "@/hooks/use-table-filters";
+import { useTableLogic } from "@/hooks/use-table-logic";
+import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 export const DetailTreeDevices = ({
   chosenRows,
@@ -17,44 +20,103 @@ export const DetailTreeDevices = ({
   clickedNode?: boolean;
   activeOutageId: any;
 }) => {
-  const { rowData } = useSelector((state: any) => state.drawer);
-  const [page, setPage] = useState<number>(0);
-  const pageSize = 10;
-  const { data, isLoading, isPending } = useOutageDetailDevices({
+  const { rowData } = useSelector((state: any) => state?.drawer);
+  const dispatch = useDispatch();
+  const tableName = "ogssDetailTreeDevices";
+  const {
+    filters: appliedFilters,
+    setFilter: onFilterChange,
+    removeFilterByKey,
+    clearFilters: onFilterClear,
+    setRefetchCallback,
+  } = useTableFilters(tableName);
+
+  // --- Table logic ---
+  function useFetchOutageDetailCombinedDeductions(
+    page: number,
+    pageSize: number,
+    filters: FilterItem[]
+  ) {
+    return useOutageDetailDevices({
+      page,
+      pageSize,
+      outageId: clickedNode ? activeOutageId : chosenRows,
+      appliedFilters: filters,
+      OmpId: clickedNode ? chosenRows : rowData?.ompId,
+    });
+  }
+
+  const {
+    data,
+    isLoading,
+    isPending,
+    refetch,
     page,
+    setPage,
     pageSize,
-    outageId: clickedNode ? activeOutageId : chosenRows,
-    OmpId: clickedNode ? chosenRows : rowData?.ompId,
+    setPageSize,
+    tempFilters,
+    setFilter,
+    removeTempFilterByKey,
+  } = useTableLogic({
+    removeFilterByKey,
+    onFilterClear,
+    appliedFilters,
+    fetchHook: useFetchOutageDetailCombinedDeductions,
+    getRowId: (item: any) => item.id,
   });
-  const handlePageChange = (newPage: number) => {
-    setPage(newPage);
-  };
+
   const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
   const devicesTabColumn = devicesTabColumnConfig(
     NodeElementHandler,
-    highlightedNodes?.markedDevice
+    highlightedNodes?.markedDevice,
+    tempFilters,
+    setFilter
   );
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
-    tableName: "ogssDetailTreeDevices",
+    tableName,
     allColumns: devicesTabColumn,
   });
-  return (
-        <div className="ogss-detail-tables">
+  useEffect(() => {
+    setRefetchCallback(refetch);
+  }, [refetch]);
 
-    <Table
-      data={data?.data?.items ?? []}
-      columns={effectiveColumns}
-      isLoading={isLoading || isPending}
-      renderLoading={() => <Loader />}
-      maxHeight="600px"
-      totalPagesProp={data?.totalPages}
-      setCurrentPage={setPage}
-      currentPage={page}
-      pageChangeHanlder={handlePageChange}
-      columnOrder={columnOrder}
-      setColumnOrder={setColumnOrder}
-      totalCount={data?.data?.totalCount ?? 0}
-    />
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+    refetch();
+  };
+
+  const handlePerPageChange = (newSize: any) => {
+    setPageSize(newSize);
+  };
+
+  const onFilterSubmit = () => {
+    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
+    setPage(0);
+  };
+  return (
+    <div className="ogss-detail-tables">
+      <Table
+        data={data?.items ?? []}
+        columns={effectiveColumns}
+        isLoading={isLoading || isPending}
+        renderLoading={() => <Loader />}
+        maxHeight="600px"
+        totalPagesProp={data?.totalPages}
+        setCurrentPage={setPage}
+        currentPage={page}
+        pageChangeHanlder={handlePageChange}
+        columnOrder={columnOrder}
+        setColumnOrder={setColumnOrder}
+        totalCount={data?.totalCount ?? 0}
+        setPageSize={handlePerPageChange}
+        pageSize={pageSize}
+        appliedFilters={appliedFilters}
+        onFilterChange={onFilterChange}
+        onFilterSubmit={onFilterSubmit}
+        onFilterClear={onFilterClear}
+        removeFilterByKey={removeTempFilterByKey}
+      />
     </div>
   );
 };

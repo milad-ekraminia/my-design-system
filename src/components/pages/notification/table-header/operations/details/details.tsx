@@ -1,24 +1,20 @@
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import { PinSvg } from "@/assets/icons/pin-svg";
-import Table from "@/components/ui/Table/table";
 import { SourceSystems } from "@/definitions/enum";
 import {
   notificationDetailsData,
   notificationDetailsLocationData,
-  notificationDetailsTableColumn,
-  notificationDetailsTableData,
 } from "@/helpers/data/notification";
-import { useTableColumns } from "@/hooks/use-table-columns";
 import { useTranslation } from "react-i18next";
-import { useSelector } from "react-redux";
-
-const Details = () => {
+import { DetailTableLog } from "./detail-table-log";
+import { NotificationItemType } from "@/types/components/pages/notification";
+interface IDetails {
+  notificationId: number;
+  rowData: NotificationItemType;
+}
+const Details = ({ notificationId, rowData }: IDetails) => {
   const { t } = useTranslation();
-  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
-    tableName: "notificationDetailsTable",
-    allColumns: notificationDetailsTableColumn,
-  });
-  const { rowData } = useSelector((state: any) => state.drawer);
+
   return (
     <div className="data-details">
       <div className="data-details__item">
@@ -30,17 +26,21 @@ const Details = () => {
         </div>
         <div className="data-details__item-body">
           {notificationDetailsData?.map((item) => {
-            let returnedValue = rowData?.[item?.value];
+            const key = item?.value as keyof NotificationItemType | undefined;
+            let returnedValue = key ? rowData?.[key] : undefined;
             if (returnedValue) {
               if (item?.value === "sourceName") {
-                returnedValue = SourceSystems[returnedValue];
+                returnedValue =
+                  SourceSystems[
+                    returnedValue as unknown as keyof typeof SourceSystems
+                  ];
               }
             }
             return (
               <div className="item" key={item?.id}>
                 <span className="title">{item?.title}</span>
                 <span>
-                  {t(`Enum.${returnedValue}`, {
+                  {t(`Enum.${String(returnedValue)}`, {
                     defaultValue: returnedValue ?? "-",
                   })}
                 </span>
@@ -57,26 +57,20 @@ const Details = () => {
           <span className="title">Lokasyon Detaylar</span>
         </div>
         <div className="data-details__item-body">
-          {notificationDetailsLocationData?.map((item) => (
-            <div className="item" key={item?.id}>
-              <span className="title">{item?.title}</span>
-              <span className="value">{rowData?.[item?.value] ?? "-"}</span>
-            </div>
-          ))}
+          {notificationDetailsLocationData?.map((item) => {
+            const key = item?.value as keyof NotificationItemType | undefined;
+            const value = key ? rowData?.[key] : undefined;
+            return (
+              <div className="item" key={item?.id}>
+                <span className="title">{item?.title}</span>
+                <span className="value">{value ?? "-"}</span>
+              </div>
+            );
+          })}
         </div>
       </div>
       <div className="notification-detail-table">
-        <Table
-          data={notificationDetailsTableData}
-          columns={effectiveColumns}
-          headerChildren={
-            <div className="data-details__table-header">
-              <h2 className="title">Log</h2>
-            </div>
-          }
-          columnOrder={columnOrder}
-          setColumnOrder={setColumnOrder}
-        />
+        <DetailTableLog notificationId={notificationId} />
       </div>
     </div>
   );

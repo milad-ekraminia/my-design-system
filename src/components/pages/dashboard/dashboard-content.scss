@@ -6,27 +6,44 @@
   flex-direction: column;
   gap: var(--spacing-xl);
   order: 1;
+  height: 100%; // or 100vh if this is the top-level container
+  min-height: 0; // ensure flex children can shrink
+  .dashboard-cards {
+    flex-shrink: 0; // take needed space, don’t shrink
+  }
+
+  .table-wrapper {
+    flex: 0 0 auto; // do not grow, height = content height
+    flex-shrink: 0;
+    max-height: 387.5px;
+  }
   @include respond-to("xl") {
     grid-column: 1 / -1; // take full width
     order: 1;
+     min-height: unset; 
   }
   .dashboard-map-container {
     @include flex-center(space-between, center);
     flex-direction: column;
     gap: var(--spacing-md);
-
     padding: var(--spacing-xl);
-    flex-grow: 1;
-    max-height: 430px;
-
+    flex: 1 1 0; // <-- allow map to grow to fill leftover space
+    min-height: 0; // <-- important so children with overflow can scroll
+    max-height: none; // override any fixed max-height so it can expand
     @include border-style(var(--border-primary), var(--radius-xl));
     background-color: var(--bg-primary);
     box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    @include respond-to("xl") {
+      // max-height: 800px;
+      min-height: 500px;
+      // height: 800px
+    }
     &__main {
       @include flex-center(center, center);
       flex-direction: column;
       width: 100%;
       position: relative;
+      height: 90%;
     }
     &__header {
       @include flex-center(space-between, center);
@@ -53,8 +70,15 @@
   .map-graph {
     width: 100%;
     overflow: hidden;
+    height: 100%;
     &__svg {
       transform-origin: center;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      svg {
+        height: 95%;
+      }
     }
     &__zoom-controls {
       @include flex-center(flex-start, center);

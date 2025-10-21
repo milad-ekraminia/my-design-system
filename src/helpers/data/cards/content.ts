@@ -12,8 +12,8 @@ export const CARD_LABELS: Record<LabelGroup, LabelMap> = {
     scada: "SCADA",
     osos: "OSOS",
     crm: "CRM",
-    crM_TESISATLI: "CRM - Tesisatlı",
-    crM_TESISATSIZ: "CRM - Tesisatsız",
+    crm_tesisatli: "CRM - Tesisatlı",
+    crm_tesisatsiz: "CRM - Tesisatsız",
   },
   "unplanned-outage": {
     dagitimAG: "AG",

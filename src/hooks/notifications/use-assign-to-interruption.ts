@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { useAssignToInterruptionPost } from "@/hooks/notifications";
 import { useToast } from "@/providers/toast-provider";
 import { useQueryClient } from "@tanstack/react-query";
-export const useAssignToInterruptionTableLogic = (tableName: string) => {
+export const useAssignToInterruptionTableLogic = (tableName: string, isOpen?:boolean) => {
   const {
     filters: appliedFilters,
     setFilter: onFilterChange,
@@ -21,6 +21,7 @@ export const useAssignToInterruptionTableLogic = (tableName: string) => {
     appliedFilters,
     fetchHook: useOutages,
     getRowId: (item) => item.outageId,
+    enabledFetch: isOpen,
   });
 
   useEffect(() => {
@@ -39,7 +40,8 @@ export const useAssignToInterruptionTableLogic = (tableName: string) => {
 
 export const useAssignToInterruptionHandler = (
   selectedRows: number[],
-  onClose: () => void
+  onClose: () => void,
+  closeModal?: () => void // add optional param
 ) => {
   const queryClient = useQueryClient();
   const { showToast } = useToast();
@@ -53,10 +55,12 @@ export const useAssignToInterruptionHandler = (
           showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
           queryClient.invalidateQueries({ queryKey: ["NotificationGrid"] });
           onClose();
+          closeModal?.(); // ✅ close modal
         },
         onError: () => {
           showToast("İşlem Başarısız", "error");
           onClose();
+          closeModal?.(); // ✅ close modal
         },
       }
     );

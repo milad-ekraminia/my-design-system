@@ -20,9 +20,11 @@ type UseTableLogicProps<T> = {
     page: number,
     pageSize: number,
     filters: FilterItem[],
-    sort: SortType | null
+    sort?: SortType | null,
+    enabledFetch?:boolean
   ) => UseQueryResult<TableQueryResult<T>, Error>;
   getRowId: (item: T) => number;
+  enabledFetch?:boolean;
 };
 
 export const useTableLogic = <T>({
@@ -31,18 +33,20 @@ export const useTableLogic = <T>({
   appliedFilters,
   fetchHook,
   getRowId,
+  enabledFetch = true,
 }: UseTableLogicProps<T>) => {
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [tempFilters, setTempFilters] = useState<FilterItem[]>([]);
   const [sort, setSort] = useState<SortType | null>(null);
   const [page, setPage] = useState(0);
-  const [pageSize, setPageSize] = useState(10);
+  const [pageSize, setPageSize] = useState(20);
 
   const { data, isLoading, isPending, refetch } = fetchHook(
     page,
     pageSize,
     appliedFilters,
-    sort
+    sort,
+    enabledFetch
   );
 
   // --- Normalize API data ---

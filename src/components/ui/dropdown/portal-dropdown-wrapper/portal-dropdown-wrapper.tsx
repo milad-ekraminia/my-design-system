@@ -85,8 +85,9 @@ export const PortalDropdownWrapper: React.FC<PortalDropdownProps> = ({
       }
     };
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside, true);
+    return () =>
+      document.removeEventListener("mousedown", handleClickOutside, true);
   }, []);
   const clickHandler = () => {
     if (closeOnClick) {
@@ -116,7 +117,7 @@ export const PortalDropdownWrapper: React.FC<PortalDropdownProps> = ({
             position: "absolute",
             top: `${position.top}px`,
             left: `${position.left}px`,
-            zIndex: 9999,
+            zIndex: 99999,
           }}
         >
           {(title || closeButton) && (

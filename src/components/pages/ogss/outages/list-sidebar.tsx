@@ -47,7 +47,7 @@ export const ListSideBar = () => {
   const [endDate, setEndDate] = useState('');
   const [hasSearched, setHasSearched] = useState(false);
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const [pageSize, setPageSize] = useState(20);
   const defaultFilters = useMemo(
     () => [
       {
@@ -67,7 +67,7 @@ export const ListSideBar = () => {
     applyFilter.mutate({
       appliedFilters: defaultFilters,
       page: 1,
-      pageSize: 10,
+      pageSize: 20,
       isActive: activeTab === "active",
       sorting:'id'
     })}
@@ -125,11 +125,11 @@ export const ListSideBar = () => {
     setHasSearched(true);
     if (!isNewPage) {
       setPage(1);
-      setPageSize(10);
+      setPageSize(20);
       applyFilter.mutate({
         appliedFilters: filters,
         page: 1, // 👈 Always start at first page
-        pageSize: 10,
+        pageSize: 20,
         isActive: activeTab === "active",
         sorting,
       });

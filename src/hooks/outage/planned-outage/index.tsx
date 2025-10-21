@@ -69,7 +69,7 @@ export const usePlannedOutageCards = ({ status }: { status: number[] }) => {
 
 export const usePlannedAwaitingOutages = (
   page: number = 0,
-  pageSize = 10,
+  pageSize = 20,
   appliedFilters: TableFilter[] = [],
   sorting?: { field: string; direction: "Asc" | "Desc" } | null
 ) => {
@@ -98,7 +98,7 @@ export const usePlannedAwaitingOutages = (
 };
 export const usePlannedApprovedOutages = (
   page: number = 0,
-  pageSize = 10,
+  pageSize = 20,
   appliedFilters: TableFilter[] = [],
   sorting?: { field: string; direction: "Asc" | "Desc" } | null
 ) => {

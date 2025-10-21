@@ -39,7 +39,7 @@ export const useTableLogic = <T>({
   const [tempFilters, setTempFilters] = useState<FilterItem[]>([]);
   const [sort, setSort] = useState<SortType | null>(null);
   const [page, setPage] = useState(0);
-  const [pageSize, setPageSize] = useState(10);
+  const [pageSize, setPageSize] = useState(20);
 
   const { data, isLoading, isPending, refetch } = fetchHook(
     page,

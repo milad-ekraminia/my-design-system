@@ -83,7 +83,7 @@ export const useNotificationCards = (params: CardParams) => {
 
 export const useNotifcation = (
   page: number = 1,
-  pageSize: number = 10,
+  pageSize: number = 20,
   appliedFilters: TableFilter[] = [],
   sorting?: { field: string; direction: "Asc" | "Desc" } | null
 ) => {

@@ -72,7 +72,7 @@ export const useOutageDetailWithOutage = ({
 export const useOutageDetailCombinedDeductions = ({
   outageId,
   page = 1,
-  pageSize = 10,
+  pageSize = 20,
   appliedFilters = [],
 }: {
   outageId: number;
@@ -103,7 +103,7 @@ export const useOutageDetailCombinedDeductions = ({
 export const useOutageDetailNotifications = ({
   outageId,
   page = 1,
-  pageSize = 10,
+  pageSize = 20,
   appliedFilters = [],
 }: {
   outageId: number;
@@ -134,7 +134,7 @@ export const useOutageDetailNotifications = ({
 export const useOutageDetailLogs = ({
   outageId,
   page = 1,
-  pageSize = 10,
+  pageSize = 20,
   appliedFilters,
 }: {
   outageId: number;
@@ -160,7 +160,7 @@ export const useOutageDetailDevices = ({
   outageId,
   OmpId,
   page = 1,
-  pageSize = 10,
+  pageSize = 20,
   appliedFilters = [],
 }: {
   outageId: number;

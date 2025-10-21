@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 export const useNotificationDetailLogs = ({
   notificationId,
   page = 1,
-  pageSize = 10,
+  pageSize = 20,
   appliedFilters,
 }: {
   notificationId: number;

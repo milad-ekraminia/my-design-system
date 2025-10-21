@@ -12,7 +12,7 @@ import { useSelector } from "react-redux";
 
 export const useOutages = (
   page: number = 0,
-  pageSize = 10,
+  pageSize = 20,
   appliedFilters: TableFilter[] = [],
   sorting?: { field: string; direction: "Asc" | "Desc" } | null,
   enabledFetch:boolean = true

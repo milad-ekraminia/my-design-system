@@ -82,9 +82,7 @@ const NotificationOperationsSections = ({
     }
     return outageId;
   };
-  const notificationRowData = notifData?.find(
-    (item: any) => item?.notificationId == selectedRows?.[0]
-  );
+
 
   return (
     <>
@@ -154,7 +152,6 @@ const NotificationOperationsSections = ({
         }}
         drawerValues={drawerValues}
         notificationId={selectedRows[0]}
-        rowData={notificationRowData}
       />
       <ForwardNotification
         isOpen={forwardDrawer}

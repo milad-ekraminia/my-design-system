@@ -241,7 +241,9 @@ export async function fetchOutageDetailListDocuments({
     endPoint: `check-outage-document-list/${outageId}`,
     type: "post",
     formData: {
-      filters,
+      filtersAndSorting: {
+        filters,
+      },
     },
   });
 }

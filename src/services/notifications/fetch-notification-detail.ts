@@ -1,5 +1,20 @@
-import { getFormDataPost } from "@/lib/api-method/api-method-functions";
+import {
+  getData,
+  getFormDataPost,
+} from "@/lib/api-method/api-method-functions";
+import { NotificationDetail } from "@/types/services/notification/detail-item";
 import { TableFilter } from "@/types/table-filter";
+
+export async function fetchNotificationDetail({
+  notificationId,
+}: {
+  notificationId: number;
+}): Promise<NotificationDetail> {
+  return await getData<NotificationDetail>({
+    endPoint: `notification-detail-with-id/${notificationId}`,
+    type: "get",
+  });
+}
 
 export async function fetchNotificationDetailLogs({
   notificationId,

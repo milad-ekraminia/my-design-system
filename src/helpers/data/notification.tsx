@@ -597,7 +597,6 @@ export const notificationDetailsTableColumn = (
     header: "Kullanıcı",
     accessorKey: "kullanici",
     flex: "unset",
-    size: 430,
     filterComponent: () => {
       // Find existing filter for this column
       const existingFilter = appliedFilters.find((f) => f.key === "kullanici");
@@ -616,7 +615,6 @@ export const notificationDetailsTableColumn = (
     accessorKey: "tarih",
     flex: "unset",
     sortType: "numeric", // Sort behavior
-    size: 430,
 
     cell: (info: any) => {
       const raw = info.getValue();
@@ -647,7 +645,6 @@ export const notificationDetailsTableColumn = (
     header: "Açıklama",
     accessorKey: "aciklama",
     flex: "unset",
-    size: 420,
     sortType: "numeric", // Sort behavior
     filterComponent: () => {
       // Find existing filter for this column

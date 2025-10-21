@@ -8,86 +8,78 @@ import { useTableLogic } from "@/hooks/use-table-logic";
 import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
-// const { data, isLoading, isPending } = useOutageDetailLogs({
-//   page,
-//   pageSize,
-//   outageId: chosenRows,
-// });
-//   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
-//     tableName: "unPlannedOutageDetailLogsColumns",
-//     allColumns: logTabColumn,
-//   });
+
 export const DetailLogs = ({ chosenRows }: { chosenRows: any }) => {
-const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
-const tableName = "unPlannedOutageDetailLogsColumns";
+  const tableName = "unPlannedOutageDetailLogsColumns";
 
-// --- Filters ---
-const {
-  filters: appliedFilters,
-  setFilter: onFilterChange,
-  removeFilterByKey,
-  clearFilters: onFilterClear,
-  setRefetchCallback,
-} = useTableFilters(tableName);
+  // --- Filters ---
+  const {
+    filters: appliedFilters,
+    setFilter: onFilterChange,
+    removeFilterByKey,
+    clearFilters: onFilterClear,
+    setRefetchCallback,
+  } = useTableFilters(tableName);
 
-// --- Table logic ---
-function useFetchOutageDetailCombinedDeductions(
-  page: number,
-  pageSize: number,
-  filters: FilterItem[]
-) {
-  return useOutageDetailLogs({
+  // --- Table logic ---
+  function useFetchOutageDetailCombinedDeductions(
+    page: number,
+    pageSize: number,
+    filters: FilterItem[]
+  ) {
+    return useOutageDetailLogs({
       page,
       pageSize,
       outageId: chosenRows,
-    appliedFilters: filters,
+      appliedFilters: filters,
+    });
+  }
+
+  const {
+    data,
+    isLoading,
+    isPending,
+    refetch,
+    page,
+    setPage,
+    pageSize,
+    setPageSize,
+    tempFilters,
+    setFilter,
+    removeTempFilterByKey,
+  } = useTableLogic({
+    removeFilterByKey,
+    onFilterClear,
+    appliedFilters,
+    fetchHook: useFetchOutageDetailCombinedDeductions,
+    getRowId: (item: any) => item.id,
   });
-}
+  // --- Columns ---
+  const detailInteruptionColumn = logTabColumn(tempFilters, setFilter);
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName,
+    allColumns: detailInteruptionColumn,
+  });
 
-const {
-  data,
-  isLoading,
-  isPending,
-  refetch,
-  page,
-  setPage,
-  pageSize,
-  setPageSize,
-  tempFilters,
-  setFilter,
-  removeTempFilterByKey,
-} = useTableLogic({
-  removeFilterByKey,
-  onFilterClear,
-  appliedFilters,
-  fetchHook: useFetchOutageDetailCombinedDeductions,
-  getRowId: (item: any) => item.id,
-});
-// --- Columns ---
-const detailInteruptionColumn = logTabColumn(tempFilters, setFilter);
-const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
-  tableName,
-  allColumns: detailInteruptionColumn,
-});
+  useEffect(() => {
+    setRefetchCallback(refetch);
+  }, [refetch]);
 
-useEffect(() => {
-  setRefetchCallback(refetch);
-}, [refetch]);
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+    refetch();
+  };
 
-const handlePageChange = (newPage: number) => {
-  setPage(newPage);
-  refetch();
-};
+  const handlePerPageChange = (newSize: any) => {
+    setPageSize(newSize);
+  };
 
-const handlePerPageChange = (newSize: any) => {
-  setPageSize(newSize);
-};
-
-const onFilterSubmit = () => {
-  dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-  setPage(0);
-};
+  const onFilterSubmit = () => {
+    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
+    setPage(0);
+  };
 
   return (
     <div className="detail-logs">

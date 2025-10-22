@@ -56,7 +56,7 @@ const OutageTreeDetailsDrawer = ({
     ? [
         ...outageTreeDetailsTabs,
         {
-          title: "Periyodik Kontroller",
+          title: "PERİYODİK KONTROLLER",
           value: "controlls",
           id: 5,
         },

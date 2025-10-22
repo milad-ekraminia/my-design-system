@@ -8,6 +8,7 @@
   height: 40px;
   transition: background-color 0.3s;
   gap: var(--spacing-xs);
+  position: relative;
   &.button-full {
     border: 1px solid;
     border-image-source: linear-gradient(
@@ -27,9 +28,9 @@
     box-shadow: 0px 0px 0px 1px var(--shadow-skeumorphic-inner-border) inset,
       0px -2px 0px 0px var(--shadow-skeumorphic-inner) inset,
       0px 1px 2px 0px var(--shadow-x);
-    &.disabled {
-      pointer-events: none;
-    }
+    // &.disabled {
+    //   pointer-events: none;
+    // }
     &:hover {
       background-color: var(--gray-light-50);
     }
@@ -59,7 +60,7 @@
     &.disabled {
       background-color: var(--gray-light-100);
       color: var(--gray-light-400);
-      pointer-events: none;
+      // pointer-events: none;
     }
     &:hover {
       background-color: var(--brand-700);
@@ -126,6 +127,37 @@
   .icon {
     display: flex;
     @include flex-center(flex-start, center);
+  }
+  &__tooltip {
+    display: none;
+    position: absolute;
+    bottom: 140%;
+    right: 0;
+    width: 160px;
+    padding: var(--spacing-md);
+    background-color: var(--base-black);
+    border-radius: var(--radius-md);
+    @include text-style(base-white, text-xs, 400, text-xs);
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px;
+      border-style: solid;
+      border-color: var(--base-black) transparent transparent transparent;
+    }
+  }
+
+  &.disabled:hover {
+    .custom-button__tooltip {
+      display: block;
+    }
   }
 }
 .linked-button {

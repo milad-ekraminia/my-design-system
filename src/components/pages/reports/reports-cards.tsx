@@ -33,22 +33,21 @@ export const reportsCards = [
   {
     id: 4,
     title: "Uzun Süreli Kesinti Tazminat Raporları",
-    info: "Bu alan ilerleyen versiyonlarda aktif olacaktır.",
+    info: "Uzun Süreli Kesinti Tazminat Raporu enerji sektöründe EPDK düzenlemeleri kapsamında dağıtım şirketleri tarafından hazırlanan, tüketicilere ödenmesi gereken kesinti tazminatlarının hesaplandığı resmi rapordur.",
     Icon: ReportFileOutageSvg,
     disabled: true,
   },
   {
     id: 5,
     title: "Yıllık Kesinti Tazminat Raporları",
-    info: "Bu alan ilerleyen versiyonlarda aktif olacaktır.",
-
+    info: "Yıllık Kesinti Tazminat Raporu Elektrik Dağıtım ve Perakende Satış Hizmet Kalitesi Yönetmeliği kapsamında, bir dağıtım şirketinin, bir takvim yılı içinde gerçekleşen uzun süreli planlı ve plansız kesintiler nedeniyle müşterilere otomatik olarak ödediği veya faturalarına mahsup ettiği tazminatların tamamını resmi olarak belgelediği rapordur.",
     Icon: ReportFileOutageGlobeSvg,
     disabled: true,
   },
   {
     id: 6,
     title: "Mutabakatı Yapılan  Kesinti Raporları",
-    info: "Bu alan ilerleyen versiyonlarda aktif olacaktır.",
+    info: "Mutabakat raporu, iki farklı sistem, kurum veya taraf arasında bulunan kayıtların (ör. tüketim, fatura, ödeme, tazminat, sayaç verisi, tahakkuk vb.) karşılaştırılması ve tutarlılığının teyit edilmesi amacıyla hazırlanır.",
 
     Icon: ReportsHandInHandSvg,
     disabled: true,
@@ -56,7 +55,7 @@ export const reportsCards = [
   {
     id: 7,
     title: "CBS Bağlantısallık Raporları",
-    info: "Bu alan ilerleyen versiyonlarda aktif olacaktır.",
+    info: "CBS (Coğrafi Bilgi Sistemi) bağlantısallık raporları, şebekenin doğru ve güncel şekilde modellenip modellenmediğini kontrol eden, “şebeke elemanları arasındaki bağlantıların” doğru olup olmadığını gösteren rapordur.",
 
     Icon: ReportsWarningSvg,
     disabled: true,

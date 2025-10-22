@@ -1,16 +1,8 @@
 import { useEffect, useState, useMemo } from "react";
 import { FilterItem } from "@/store/app/filter-slice";
 import { UseQueryResult } from "@tanstack/react-query";
-import { TableQueryResult } from "@/types/hooks/table-hook";
+import { NormalizedTableData, SortType, TableQueryResult } from "@/types/hooks/table-hook";
 
-type SortType = { field: string; direction: "Asc" | "Desc" };
-
-type NormalizedTableData<T> = {
-  items: T[];
-  totalCount: number;
-  totalPages: number;
-  currentPage: number;
-};
 
 type UseTableLogicProps<T> = {
   removeFilterByKey: (key: string) => void;

@@ -513,7 +513,6 @@
   min-height: 0;
   height: 100%;
   display: flex;
-
   grid-column: span 12;
   .operation-title {
     @include text-style(text-primary-900, text-lg, 600, text-lg);
@@ -530,13 +529,18 @@
       text-align: center;
     }
   }
+  .dropdown-content {
+    .dropdown-body {
+      max-height: 480px !important;
+    }
+  }
   .menu-container {
     @include flex-center(flex-start, flex-start);
     flex-direction: column;
     gap: var(--spacing-xs);
     width: 100%;
     height: 100%;
-    overflow: auto;
+    overflow: visible;
     .menu-item {
       width: 100%;
       border: none;

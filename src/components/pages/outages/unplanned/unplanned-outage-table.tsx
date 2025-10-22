@@ -196,7 +196,7 @@ const UnplannedOutageTable = () => {
               padding: "8px",
               zIndex: 1000,
               borderRadius: "12px",
-              maxHeight: "420px",
+              maxHeight: "480px",
               overflowY: "auto",
               minWidth: "330px",
             }}
@@ -205,7 +205,6 @@ const UnplannedOutageTable = () => {
             <OutageOperationContent
               optionsHandler={optionsHandler}
               selectedRows={selectedRows}
-   
               setDrawerValues={setDrawerValues}
               setIsDrawerOpen={setIsDrawerOpen}
               isDrawerOpen={isDrawerOpen}

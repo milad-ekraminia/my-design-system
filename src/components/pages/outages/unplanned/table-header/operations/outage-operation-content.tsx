@@ -8,6 +8,8 @@ import AssignToInterruption from "./assign-to-interruption";
 import CreateLevel from "./create-level";
 import { OutageEnergySvg } from "@/assets/icons/outage-energy-svg";
 import { tooltipHandler } from "@/helpers/outage-tooltip-handler";
+import { OutageItemType } from "@/types/components/pages/outage";
+import { MergeOutageSvg } from "@/assets/icons/merge-outage-svg";
 
 interface OperationsProps {
   selectedRows: number[];
@@ -22,7 +24,7 @@ interface OperationsProps {
     }>
   >;
   isDrawerOpen: boolean;
-  outageData: any;
+  outageData: OutageItemType[] | undefined;
 }
 const OutageOperationContent = ({
   selectedRows,
@@ -30,18 +32,31 @@ const OutageOperationContent = ({
   setDrawerValues,
   setIsDrawerOpen,
   isDrawerOpen,
-
   outageData,
 }: OperationsProps) => {
   const chosenData = outageData?.find(
-    (item: any) => selectedRows[0] == item.outageId
+    (item: OutageItemType) => selectedRows[0] == item.outageId
   );
   const selectLength = selectedRows?.length;
   const canArchive = () => {
     let status = true;
     selectedRows?.map((row) => {
-      const outageItem = outageData?.find((item: any) => row == item.outageId);
+      const outageItem = outageData?.find(
+        (item: OutageItemType) => row == item.outageId
+      );
       if (outageItem?.status != 3) status = false;
+      else status = true;
+    });
+
+    return status;
+  };
+  const canMerge = () => {
+    let status = true;
+    selectedRows?.map((row) => {
+      const outageItem = outageData?.find(
+        (item: OutageItemType) => row == item?.outageId
+      );
+      if (outageItem?.status != 1) status = false;
       else status = true;
     });
 
@@ -185,6 +200,28 @@ const OutageOperationContent = ({
           <div className="menu-item-text-title">
             <FolderArchiveSvg />
             <span> Kesintiyi Arşivle</span>
+          </div>
+        </div>
+      </button>
+      <button
+        className={getClassNames("menu-item", [
+          [selectLength < 2 || !canMerge(), "disabled"],
+        ])}
+        disabled={selectLength < 2 || !canMerge()}
+        onClick={() => {
+          optionsHandler("merge-outage");
+        }}
+      >
+        <div className="menu-item__tooltip">
+          <span>
+            {tooltipHandler("two", selectLength) ??
+              "İlgili aksiyon yalnızca kapalı kesintiler için yapılabilir."}
+          </span>
+        </div>
+        <div className="menu-item-text">
+          <div className="menu-item-text-title">
+            <MergeOutageSvg />
+            <span> Kesintileri Birleştir</span>
           </div>
         </div>
       </button>

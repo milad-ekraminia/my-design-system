@@ -13,8 +13,10 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     | "tertiary"
     | "full"
     | "danger"
-    | "rounded"|'secondary-color';
-  className?:string;
+    | "rounded"
+    | "secondary-color";
+  className?: string;
+  tooltip?: string;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -24,7 +26,8 @@ export const Button: React.FC<ButtonProps> = ({
   onClick,
   disabled,
   variant = "primary",
-  className='',
+  className = "",
+  tooltip = "",
   ...props
 }) => {
   const hasText =
@@ -42,6 +45,9 @@ export const Button: React.FC<ButtonProps> = ({
       {leftIcon && <span className="icon">{leftIcon}</span>}
       {hasText && <span className="label">{children}</span>}
       {rightIcon && <span className="icon">{rightIcon}</span>}
+      {disabled && tooltip && (
+        <span className="custom-button__tooltip">{tooltip}</span>
+      )}
     </button>
   );
 };

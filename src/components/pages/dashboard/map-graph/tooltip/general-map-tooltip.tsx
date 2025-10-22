@@ -44,6 +44,43 @@ const GeneralMapTooltip = ({
         </ul>
       </div>
     );
+  } else if (activeTab === "notifications") {
+    return (
+      <div
+        className={getClassNames("general-map-tooltip", [
+          [isVisible, "visible"],
+        ])}
+        style={position}
+      >
+        <h5>{data?.info?.cityName}</h5>
+        <ul className="overview-map-tooltip__info">
+          <li className="overview-map-tooltip__rows">
+            <span className="title">Toplam Bildirim:</span>
+            <span className="value">
+              {data?.info?.district?.totalNotifications ?? 0}
+            </span>
+          </li>
+          <li className="overview-map-tooltip__rows">
+            <span className="title">OSOS:</span>
+            <span className="value">
+              {data?.info?.district?.ososNotifications ?? 0}
+            </span>
+          </li>
+          <li className="overview-map-tooltip__rows">
+            <span className="title">SCADA:</span>
+            <span className="value">
+              {data?.info?.district?.scadaNotifications ?? 0}
+            </span>
+          </li>
+          <li className="overview-map-tooltip__rows">
+            <span className="title">CRM:</span>
+            <span className="value">
+              {data?.info?.district?.crmNotifications ?? 0}
+            </span>
+          </li>
+        </ul>
+      </div>
+    );
   } else {
     return (
       <div

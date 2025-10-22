@@ -33,11 +33,9 @@ interface IHeaderProps {
     value: string | number
   ) => void;
   onFilterSubmit?: () => void;
-  onFilterClear?: () => void;
   removeFilterByKey?: (id: any) => void;
   currentSort?: { field: string; direction: "Asc" | "Desc" } | null;
   onSortChange?: (field: string, direction: "Asc" | "Desc") => void;
-  columnSizing: any;
   columnOrder: any;
   setColumnOrder: any;
 }
@@ -52,13 +50,11 @@ const TableHeaderMemo = ({
   appliedFilters = [],
   onFilterChange,
   onFilterSubmit,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  onFilterClear,
+
   removeFilterByKey,
   currentSort,
   onSortChange,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  columnSizing,
+
   columnOrder,
   setColumnOrder,
 }: IHeaderProps) => {

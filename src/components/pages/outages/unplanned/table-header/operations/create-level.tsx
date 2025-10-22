@@ -13,7 +13,7 @@ const CreateLevel = ({
   tooltipHandler,
 }: CreateLevelProps) => {
   const optionsHandler = () => {
-    console.log("first");
+    console.log("first", tooltipHandler("one", selectedRows?.length),);
   };
   return (
     <button

@@ -141,9 +141,10 @@ export const TestTable: React.FC<TableProps> = ({ data, columns }) => {
 
   //     return headers;
   //   };
-  const countLeafCols = (col: ColumnDef<DataRow>): number => {
+  // const countLeafCols = (col: ColumnDef<DataRow>): number => {
+  const countLeafCols = (col: any): number => {
     if (!col.columns || col.columns.length === 0) return 1;
-    return col.columns.reduce((sum, c) => sum + countLeafCols(c), 0);
+    return col.columns.reduce((sum:any, c:any) => sum + countLeafCols(c), 0);
   };
 
   // Build header rows (fixed so vertical parent rotates label but children render in next rows)

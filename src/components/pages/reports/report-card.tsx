@@ -16,7 +16,11 @@ export const ReportCard = ({
       <div className="content">
         <span className="title">{item.title}</span>
         <div className="actions">
-          <Button variant="secondary" onClick={() => setTableData(item)}>
+          <Button
+            variant="secondary"
+            onClick={() => setTableData(item)}
+            disabled={item?.disabled}
+          >
             Raporu Görüntüle
           </Button>
 

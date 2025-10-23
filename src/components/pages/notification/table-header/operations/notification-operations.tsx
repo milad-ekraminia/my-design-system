@@ -15,7 +15,6 @@ export const NotificationOperations = ({
   data,
 }: OperationsProps) => {
   const {
-    isDropdownOpen,
     isModalOpen,
     isDrawerOpen,
     isDetailsDrawerOpen,
@@ -24,7 +23,6 @@ export const NotificationOperations = ({
     drawerValues,
     cancelationStep,
     seperateInterruptionShow,
-    toggleDropdown,
     handleCancel,
     handleCloseModal,
     handleConfirm,
@@ -57,8 +55,6 @@ export const NotificationOperations = ({
         <NotificationOperationsContent
           optionsHandler={optionsHandler}
           selectedRows={selectedRows}
-          toggleDropdown={toggleDropdown}
-          isDropdownOpen={isDropdownOpen}
           data={data}
         />
       </DropdownWrapper>

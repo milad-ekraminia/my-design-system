@@ -10,7 +10,6 @@ interface DrawerValues {
 }
 
 interface UseNotificationOperationsReturn {
-  isDropdownOpen: boolean;
   isModalOpen: boolean;
   isDrawerOpen: boolean;
   isDetailsDrawerOpen: boolean;
@@ -19,7 +18,6 @@ interface UseNotificationOperationsReturn {
   seperateInterruptionShow: boolean;
   drawerValues: DrawerValues;
   cancelationStep: number;
-  toggleDropdown: () => void;
   handleCancel: () => void;
   handleCloseModal: () => void;
   handleConfirm: ({
@@ -39,7 +37,6 @@ interface UseNotificationOperationsReturn {
 
 export const useNotificationOperations =
   (): UseNotificationOperationsReturn => {
-    const [isDropdownOpen, setIsDropdownOpen] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
     const [isDetailsDrawerOpen, setIsDetailsDrawerOpen] = useState(false);
@@ -54,9 +51,6 @@ export const useNotificationOperations =
     const [cancelationStep, setCancelationStep] = useState(0);
     const [seperateInterruptionShow, setSeperateInterruptionShow] =
       useState(false);
-    const toggleDropdown = () => {
-      setIsDropdownOpen((prev) => !prev);
-    };
 
     const handleCancel = () => {
       setCancelationStep(0);
@@ -155,7 +149,6 @@ export const useNotificationOperations =
     };
 
     return {
-      isDropdownOpen,
       isModalOpen,
       isDrawerOpen,
       isDetailsDrawerOpen,
@@ -164,7 +157,6 @@ export const useNotificationOperations =
       drawerValues,
       cancelationStep,
       seperateInterruptionShow,
-      toggleDropdown,
       handleCancel,
       handleCloseModal,
       handleConfirm,

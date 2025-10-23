@@ -58,7 +58,6 @@ const NotificationTable = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const {
-    isDropdownOpen,
     isModalOpen,
     isDrawerOpen,
     isDetailsDrawerOpen,
@@ -67,7 +66,6 @@ const NotificationTable = () => {
     drawerValues,
     cancelationStep,
     seperateInterruptionShow,
-    toggleDropdown,
     handleCancel,
     handleCloseModal,
     handleConfirm,
@@ -205,8 +203,6 @@ const NotificationTable = () => {
             <NotificationOperationsContent
               optionsHandler={optionsHandler}
               selectedRows={selectedRows}
-              toggleDropdown={toggleDropdown}
-              isDropdownOpen={isDropdownOpen}
               data={data?.items ?? []}
             />
           </div>

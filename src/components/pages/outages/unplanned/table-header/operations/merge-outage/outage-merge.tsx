@@ -1,4 +1,3 @@
-import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import Table from "@/components/ui/Table/table";
 import { useMergeOutage } from "@/hooks/outage/unPlanned-outage/use-merge-outage";
 import { useTableColumns } from "@/hooks/use-table-columns";
@@ -8,7 +7,6 @@ import { JSX } from "react";
 import { outageMergeTableColumns as outageColumnsConfig } from "@/helpers/data/outage";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useDispatch } from "react-redux";
-import { useTranslation } from "react-i18next";
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 import { Button } from "@/components/ui/button/button";
 
@@ -37,10 +35,10 @@ export const OutageMerge = ({
   onCancel,
   invalidateKeys,
 }: OutageMergeProps) => {
+  console.log("🚀 ~ OutageMerge ~ modalValues:", modalValues, title);
   const { showToast } = useToast();
   const queryClient = useQueryClient();
   const dispatch = useDispatch();
-  const { t } = useTranslation();
 
   const tableName = "unplannedOutageMergeTable";
   const tableRows = selectedRows?.map((selectedRow) => {
@@ -86,9 +84,9 @@ export const OutageMerge = ({
         rowData,
       })
     );
-    onCancel();
+    // onCancel();
   };
-  const outageColumns = outageColumnsConfig(handleTableRowClick, t);
+  const outageColumns = outageColumnsConfig(handleTableRowClick);
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName,
     allColumns: outageColumns,
@@ -112,18 +110,24 @@ export const OutageMerge = ({
           <span>Birleştirilen Kesintiler</span>
         </div>
         <div className="merge-outages-modal__body">
-          <Table
-            data={tableRows ?? []}
-            columns={effectiveColumns ?? []}
-            isLoading={false}
-            hasPagination={false}
-            columnOrder={columnOrder}
-            setColumnOrder={setColumnOrder}
-          />
+          <div className="table-container">
+            <Table
+              data={tableRows ?? []}
+              columns={effectiveColumns ?? []}
+              isLoading={false}
+              hasPagination={false}
+              columnOrder={columnOrder}
+              setColumnOrder={setColumnOrder}
+            />
+          </div>
         </div>
         <div className="merge-outages-modal__footer">
-          <Button variant="secondary">Vazgeç</Button>
-          <Button variant="primary">Onayla</Button>
+          <Button variant="secondary" onClick={onCancel}>
+            Vazgeç
+          </Button>
+          <Button variant="primary" onClick={onConfirm}>
+            Onayla
+          </Button>
         </div>
       </div>
     </Modal>

@@ -1345,10 +1345,9 @@ export const outageArchiveTableColumns = (
 ];
 export const outageMergeTableColumns = (
   handleRowClick: (rowData: number) => void,
-  t: TFunction
 ) => [
   {
-    header: "Kesinti ID",
+    header: "Kesinti Numarası",
     accessorKey: "outageId",
     flex: "unset",
     size: 200,
@@ -1386,9 +1385,8 @@ export const outageMergeTableColumns = (
     size: 150,
   },
   {
-    header: "Başlangıç Zamanı",
-    accessorKey: "startTime", // (Datepicker)
-    flex: "unset",
+    header: "Başlangıç Tarihi",
+    accessorKey: "startTime",
     size: 250,
     cell: (info: any) => {
       const raw = info.getValue();
@@ -1397,76 +1395,33 @@ export const outageMergeTableColumns = (
     },
   },
   {
-    header: "Bitiş Zamanı",
-    accessorKey: "endTime", // (Datepicker)
-    flex: "unset",
-    size: 250,
-    cell: (info: any) => {
-      const raw = info.getValue(); // your ISO date string
-
-      // no value?
-      if (!raw) return "-";
-      // otherwise format as normal
-      return dateFormater(raw);
-    },
+    header: "Şehir",
+    accessorKey: "city",
+    size: 150,
   },
   {
-    header: "Kesinti Sebebi",
-    accessorKey: "cause", // (Dropdown)
-    flex: "unset",
+    header: "İlçe",
+    accessorKey: "district",
     size: 150,
-
-    cell: ({ row }: any) => {
-      const cause = OutageCauseTypes[row.original.cause];
-      return <>{cause ? t(`Enum.${cause}`, { defaultValue: cause }) : "-"}</>;
-    },
   },
   {
-    header: "Kesinti Kaynağı",
-    accessorKey: "outageSource", // (Dropdown)
-    flex: "unset",
+    header: "Mahalle",
+    accessorKey: "neighborhood",
     size: 150,
-    cell: ({ row }: any) => {
-      const raw = row.original; // your ISO date string
-      const outageSource = OutageSourceTypes[raw?.outageSource]; // e.g., "Planned"
-      const translated = outageSource
-        ? t(`Enum.${outageSource}`, {
-            defaultValue: outageSource,
-          })
-        : "-";
-
-      return <>{translated}</>;
-    },
   },
   {
-    header: "Kesinti Nedeni",
-    accessorKey: "reason", // (Dropdown)
-    flex: "unset",
-    size: 150,
-
-    cell: ({ row }: any) => {
-      const reason = OutageReasonTypes[row.original.reason];
-      return (
-        <>{reason ? t(`Enum.${reason}`, { defaultValue: reason }) : "-"}</>
-      );
-    },
+    header: "CBS Numarası",
+    accessorKey: "gisId",
+    size: 200,
   },
   {
-    header: "Durum",
-    accessorKey: "", // (Dropdown)
-    flex: "unset",
+    header: "İstasyon İsmi",
+    accessorKey: "stationName", // Dropdown-ish but unclear source
     size: 150,
     cell: ({ row }: any) => {
-      const raw = row.original;
-      let shownText = true;
-      if (!raw?.reason || !raw?.cause || !raw?.outageSource) {
-        shownText = false;
-      }
-      return (
-        <span style={{ color: shownText ? "#067647" : "#ce0000" }}>
-          {shownText ? "ARŞİVE UYGUN" : "EKSİK VERİ VAR"}
-        </span>
-      );
+      const stationName = row.original.stationName ?? "-";
+      const componentName = row.original.componentName ?? "-";
+      return `${stationName} / ${componentName}`;
     },
   },
 ];

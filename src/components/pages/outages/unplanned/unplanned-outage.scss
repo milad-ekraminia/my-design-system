@@ -867,10 +867,20 @@
     padding: var(--spacing-2xl) var(--spacing-3xl) 0 var(--spacing-3xl);
     align-self: stretch;
     margin-bottom: var(--spacing-2xl);
+    @include text-style(text-primary-900, text-lg, 600, text-lg);
   }
   &__body {
     width: 100%;
-    padding:  var(--spacing-lg);
+    padding: var(--spacing-lg);
+    // max-height: 400px;
+    // min-height: unset !important;
+    max-height: 300px;
+
+    .table-container {
+      width: 100%;
+      min-height: unset !important;
+      max-height: 270px;
+    }
   }
   &__footer {
     width: 100%;

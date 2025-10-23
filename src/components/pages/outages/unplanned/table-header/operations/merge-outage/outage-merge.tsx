@@ -104,7 +104,7 @@ export const OutageMerge = ({
     //   description={modalValues?.description}
     //   modalSize="md"
     // >
-    <Modal modalSize="md" onClose={onClose} isOpen={isOpen}>
+    <Modal modalSize="md" onClose={onClose} isOpen={isOpen} zIndex={999}>
       <div className="merge-outages-modal">
         <div className="merge-outages-modal__header">
           <span>Birleştirilen Kesintiler</span>

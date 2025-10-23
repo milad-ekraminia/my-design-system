@@ -12,6 +12,7 @@ import { useEnergizeInterruption } from "@/hooks/outage/use-energize-interruptio
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 import * as yup from "yup";
+import { OutageMerge } from "./merge-outage/outage-merge";
 
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -91,6 +92,11 @@ const OutageOperationSections = ({
   });
   const [chosenRows, setChosenRows] = useState<number[]>([]);
 
+      console.log(
+        "🚀 ~ OutageOperationSections ~ modalValues:",
+        modalValues,
+        isModalOpen
+      );
   return (
     <>
       {modalValues?.type == "cancel-notif" ||
@@ -210,6 +216,18 @@ const OutageOperationSections = ({
           />
         ) : null}
       </Drawer>
+      {modalValues?.type == "merge-outage" ? (
+        <OutageMerge
+          selectedRows={selectedRows}
+          modalValues={modalValues}
+          outageData={outageData}
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+          title={modalValues.title}
+          onCancel={handleCancel}
+          invalidateKeys={unPlannedOutageKeys}
+        />
+      ) : null}
     </>
   );
 };

@@ -551,6 +551,9 @@
       &__tooltip {
         display: none;
       }
+      &__tooltip-bottom {
+        display: none;
+      }
       &-disabled {
         &:hover {
           .menu-item__tooltip {
@@ -559,7 +562,7 @@
             padding: var(--spacing-md) var(--spacing-md);
             border-radius: var(--radius-md);
             position: absolute;
-            bottom: 130%;
+            bottom: 140%;
             left: 5%;
             width: 275px;
             @include text-style(base-white, text-xs, 400, text-xs);
@@ -572,6 +575,32 @@
             bottom: -12px;
             left: 50%;
             transform: translateX(-50%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: var(--base-black) transparent transparent transparent;
+          }
+          .menu-item__tooltip-bottom {
+            height: fit-content !important;
+            z-index: 50 !important;
+            display: initial;
+            background-color: var(--base-black);
+            padding: var(--spacing-md) var(--spacing-md);
+            border-radius: var(--radius-md);
+            position: absolute;
+            top: 140%;
+            left: 5%;
+            width: 90% !important;
+            @include text-style(base-white, text-xs, 400, text-xs);
+            text-align: center;
+          }
+
+          .menu-item__tooltip-bottom::after {
+            content: "";
+            position: absolute;
+            top: -12px !important;
+            left: 50%;
+            transform: translateX(-50%);
+            transform: rotate(180deg) !important;
             border-width: 6px;
             border-style: solid;
             border-color: var(--base-black) transparent transparent transparent;
@@ -828,5 +857,29 @@
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
+  }
+}
+.merge-outages-modal {
+  @include flex-center(flex-start, flex-start);
+  flex-direction: column;
+  &__header {
+    @include flex-center(flex-start, flex-start);
+    padding: var(--spacing-2xl) var(--spacing-3xl) 0 var(--spacing-3xl);
+    align-self: stretch;
+    margin-bottom: var(--spacing-2xl);
+  }
+  &__body {
+    width: 100%;
+    padding:  var(--spacing-lg);
+  }
+  &__footer {
+    width: 100%;
+    @include flex-center(space-between, center);
+    gap: var(--spacing-lg);
+    border-top: 1px solid var(--border-primary);
+    padding: var(--spacing-3xl);
+    .custom-button {
+      width: 100%;
+    }
   }
 }

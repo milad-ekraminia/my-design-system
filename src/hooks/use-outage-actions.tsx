@@ -384,6 +384,16 @@ export const useOutageActions = (
           ),
         });
         break;
+      case "merge-outages":
+        console.log('OutageOperationSections' )
+        setIsModalOpen((prev) => !prev);
+        setModalValues({
+          title: "Birleştirilen Kesintiler",
+          description: "",
+          type: "merge-outage",
+          text: <></>,
+        });
+        break;
       default:
         break;
     }

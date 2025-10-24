@@ -63,7 +63,7 @@ const outageTabsSlice = createSlice({
       return {};
     },
     replaceAllTabsWith: (
-      state,
+      _state,
       action: PayloadAction<{
         tabId: string;
         data: Omit<OutageItem, "isActive">;

@@ -56,10 +56,11 @@ const TableRowMemo = <T,>({
   const isChecked = selectedRows?.includes(Number(rowId));
 
   // const isChecked = selectedRows?.includes(Number(row?.original?.id));
+  const original = row.original as any;
   const hasChildren =
-    Array.isArray(row.original?.children) && row?.original?.children.length > 0;
+    Array.isArray(original?.children) && original?.children.length > 0;
   const isParentRow =
-    Array.isArray(row.original?.children) && row?.original?.children.length > 0;
+    Array.isArray(original?.children) && original?.children.length > 0;
 
   const isChildRow = row.depth > 0;
   const isStandalone = !hasChildren && !isChildRow;

@@ -19,6 +19,7 @@ const RolesTableHeader = ({
   handleDelete,
   selectedRows,
 }: SettingsRolesTableProps) => {
+  console.log("🚀 ~ RolesTableHeader ~ setIsDeleteModalOpen:", setIsDeleteModalOpen)
   return (
     <div className="table-wrapper__header">
       <div className="table-wrapper__header-title">

@@ -7,6 +7,7 @@ import {
   OutageCauseTypes,
   OutageReasonTypes,
   OutageStatusTypes,
+  PlannedOutageStatusTypes,
   SubjectTypes,
 } from "@/definitions/enum";
 import { useTranslation } from "react-i18next";
@@ -15,10 +16,11 @@ import { EditPenSvg } from "@/assets/icons/edit-pen-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import { DetailHoverTable } from "./detail-hover-table";
 import { EditDataDetail } from "./edit-data-details";
+import { useLocation } from "react-router-dom";
 
 const DataDetails = ({ data, isDetailLoading }: any) => {
   const [showModal, setShowModal] = useState(false);
-
+  const currentPage = useLocation();
   const { t } = useTranslation();
   const { data: addressData, isLoading } = useDetailLocation({
     stationId: data?.stationId,
@@ -40,7 +42,10 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
               let returnedValue = data?.[item?.value];
               if (returnedValue) {
                 if (item?.value === "outageStatusTypeId") {
-                  returnedValue = OutageStatusTypes[returnedValue];
+                  // !TODO: Refactor this later
+                  if (currentPage.pathname === "/planli-kesintiler")
+                    returnedValue = PlannedOutageStatusTypes[returnedValue];
+                  else returnedValue = OutageStatusTypes[returnedValue];
                 }
                 if (item?.value === "subjectTypeId") {
                   returnedValue = SubjectTypes[returnedValue];

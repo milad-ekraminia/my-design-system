@@ -44,7 +44,7 @@ export const CreateUnplannedOutage = ({
   const ompSelectOptions = createUnplannedOutageSelectOptions[1];
   const tabs = [
     { id: 0, title: "Adres", active: true, value: "Address" },
-    { id: 1, title: "CBS ID", active: false, value: "OMP" },
+    { id: 1, title: "CBS ID", active: false, value: "CBS" },
   ];
 
   return (

@@ -1,5 +1,5 @@
 // hooks/useDrawerFormLogic.ts
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useQueryClient } from "@tanstack/react-query";
@@ -9,10 +9,13 @@ import {
   useUnplannedOutageFromExistingNotifications,
   useStationIdFromCbsId,
 } from "@/hooks/notifications";
-import { createUnplannedOutageSchema } from "@/validations/notifications/drawer-forms";
+import {
+  cbsSchema,
+  createUnplannedOutageSchema,
+  DrawerFormValues,
+} from "@/validations/notifications/drawer-forms";
 import { useUnplannedOutageAutofill } from "./use-unplanned-outage-autofill";
 import { useAddressData } from "./use-address-data";
-import { InferType } from "yup";
 
 export const useDrawerFormLogic = ({
   selectedRows,
@@ -25,26 +28,36 @@ export const useDrawerFormLogic = ({
   onClose: () => void;
   isOpen?: boolean;
 }) => {
-  const [activeTab, setActiveTab] = useState("Address");
+const [activeTab, setActiveTab] = useState<"Address" | "CBS">("Address");
   const [autoFill, setAutoFill] = useState(false);
   const [hasAutoFilled, setHasAutoFilled] = useState(false);
-  type DrawerFormValues = Omit<
-    InferType<typeof createUnplannedOutageSchema>,
-    "description"
-  > & {
-    description?: string;
-  };
 
-  const defaultValues: DrawerFormValues = {
-    city: "",
-    district: "",
-    neighborhood: "",
-    stationId: "",
-    cbsId: "",
-    complaint: "",
-    importance: "",
-    description: "",
+  const schema = useMemo(
+    () => (activeTab === "Address" ? createUnplannedOutageSchema : cbsSchema),
+    [activeTab]
+  );
+
+
+
+  const defaultValuesByTab: Record<"Address" | "CBS", DrawerFormValues> = {
+    Address: {
+      city: "",
+      district: "",
+      neighborhood: "",
+      stationId: "",
+      cbsId: "",
+      complaint: "",
+      importance: "",
+      description: "",
+    },
+    CBS: {
+      cbsId: "",
+      complaint: "",
+      importance: "",
+      description: "",
+    },
   };
+const defaultValues = defaultValuesByTab[activeTab];
 
   const {
     control,
@@ -53,18 +66,10 @@ export const useDrawerFormLogic = ({
     reset,
     setValue,
     formState: { errors },
-  } = useForm({
-    resolver: yupResolver(createUnplannedOutageSchema),
-    defaultValues: {
-      city: "",
-      district: "",
-      neighborhood: "",
-      stationId: "",
-      cbsId: "",
-      complaint: "",
-      importance: "",
-      description: "", // optional field, still fine
-    },
+  } = useForm<DrawerFormValues>({
+    resolver: yupResolver(schema) as any,
+    defaultValues: defaultValuesByTab[activeTab],
+    mode: "onSubmit",
   });
 
   const city = watch("city");
@@ -148,7 +153,7 @@ export const useDrawerFormLogic = ({
   }, [neighbourhoods, autoFilledData, setValue, isOpen]);
 
   useEffect(() => {
-         if (!isOpen) return;
+    if (!isOpen) return;
 
     const emptyForm = {
       city: "",
@@ -161,10 +166,10 @@ export const useDrawerFormLogic = ({
       stationId: "",
     };
     reset(emptyForm);
-  }, [activeTab,isOpen]);
+  }, [activeTab, isOpen]);
 
   useEffect(() => {
-         if (!isOpen) return;
+    if (!isOpen) return;
 
     if (autoFill) {
       setAutoFill(false);
@@ -180,7 +185,7 @@ export const useDrawerFormLogic = ({
       stationId: "",
     };
     reset((prev) => ({ ...prev, ...clearForm }));
-  }, [city,isOpen]);
+  }, [city, isOpen]);
 
   const createUnplannedOutage = useCreateUnplannedOutage();
   const createUnplannedOutageFromExisting =
@@ -202,7 +207,6 @@ export const useDrawerFormLogic = ({
       priorityType: values.importance,
       description: values.description,
     };
-
     const mutation = selectedRows?.length
       ? createUnplannedOutageFromExisting
       : createUnplannedOutage;

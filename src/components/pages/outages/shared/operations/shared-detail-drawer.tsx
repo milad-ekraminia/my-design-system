@@ -98,7 +98,11 @@ const SharedDetailsDrawer = ({
       />
 
       {activeTab === "data" && (
-        <DataDetails data={detailData} isDetailLoading={isDetailLoading} />
+        <DataDetails
+          data={detailData}
+          isDetailLoading={isDetailLoading}
+          drawerType={drawerType}
+        />
       )}
       {activeTab === "interruptions" && (
         <DetailInterruptions
@@ -121,17 +125,17 @@ const SharedDetailsDrawer = ({
       {activeTab === "logs" && <DetailLogs chosenRows={chosenRows[0]} />}
       {activeTab === "levels" && (
         <div className="detail-levels">
-        <Table
-          data={tabContent[activeTab]?.data ?? []}
-          columns={effectiveColumns}
-          isLoading={false}
-          maxHeight="400px"
-          selectRowsHandler={selectRowsHandler}
-          hasCheckbox
-          selectedRows={selectedRows}
-          columnOrder={columnOrder}
-          setColumnOrder={setColumnOrder}
-        />
+          <Table
+            data={tabContent[activeTab]?.data ?? []}
+            columns={effectiveColumns}
+            isLoading={false}
+            maxHeight="400px"
+            selectRowsHandler={selectRowsHandler}
+            hasCheckbox
+            selectedRows={selectedRows}
+            columnOrder={columnOrder}
+            setColumnOrder={setColumnOrder}
+          />
         </div>
       )}
     </div>

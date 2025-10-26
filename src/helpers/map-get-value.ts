@@ -95,23 +95,48 @@ export const getTooltipInfo = (
 };
 
 export const getOutageColor = (value: string): string => {
+  console.log("🚀 ~ getOutageColor ~ value:", value)
   if (value === "0") return "#E4E7EC";
-  if (value === "0-1") return "#D1E9FF";
-  if (value === "1-2") return "#84CAFF";
-  if (value === "2-5") return "#FEC84B";
-  if (value === "5-10") return "#DC6803";
-  return "#B42318";
+  if (value === "0-1") return "#FEF0C7";
+  if (value === "1-2") return "#FEDF89";
+  if (value === "2-5") return "#FDB022";
+  if (value === "5-10") return "#F79009";
+  return "#F97066";
+};
+export const getOutageLabelColor = (value: string): string => {
+  console.log("🚀 ~ getOutageColor ~ value:", value)
+  if (value === "0") return "#101828";
+  if (value === "0-1") return "#101828";
+  if (value === "1-2") return "#101828";
+  if (value === "2-5") return "#101828";
+  if (value === "5-10") return "#101828";
+  return "#101828";
 };
 export const getNotificationColor = (value: number): string => {
-  if (value === 0) return "#E4E7EC";
-  if (value > 0 && value <= 1000) return "#D1E9FF";
-  if (value > 1000 && value <= 2000) return "#84CAFF";
-  if (value > 2000 && value <= 3000) return "#2E90FA";
-  return "#1570EF";
+  if (value === 0) return "#E4E7EC"; // Bildirim Yok
+  if (value > 0 && value <= 100) return "#FEF0C7"; // 0–100
+  if (value > 100 && value <= 1000) return "#FEDF89"; // 100–1K
+  if (value > 1000 && value <= 2000) return "#FDB022"; // 1K–2K
+  if (value > 2000 && value <= 5000) return "#F79009"; // 2K–5K
+  return "#F97066"; // 5K+
 };
+export const getNotificationLabelColor = (value: number): string => {
+  if (value === 0) return "#101828"; // Bildirim Yok
+  if (value > 0 && value <= 100) return "#101828"; // 0–100
+  if (value > 100 && value <= 1000) return "#101828"; // 100–1K
+  if (value > 1000 && value <= 2000) return "#101828"; // 1K–2K
+  if (value > 2000 && value <= 5000) return "#101828"; // 2K–5K
+  return "#101828"; // 5K+
+};
+
 
 export const getColor = (value: number | string, activeTab: string) => {
   return activeTab === "outages"
     ? getOutageColor(value as string)
     : getNotificationColor(value as number);
+};
+export const getLabelColor = (value: number | string, activeTab: string) => {
+  return activeTab === "outages"
+    ? getOutageLabelColor(value as string)
+    : getNotificationLabelColor(value as number);
 };

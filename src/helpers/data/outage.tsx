@@ -328,7 +328,7 @@ export const detailsOutageData = [
   },
   {
     id: 5,
-    title: "İzlenme Durumu",
+    title: "Kesinti Durumu",
     value: "outageStatusTypeId",
   },
   {

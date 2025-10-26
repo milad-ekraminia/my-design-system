@@ -8,11 +8,12 @@ import { useTableColumns } from "@/hooks/use-table-columns";
 import { DataProps, DistrictsProps } from "@/types/components/pages/dashboard";
 
 const outageLegendItems = [
-  { label: "0 Bildirim", color: "#E4E7EC" },
-  { label: "0-1k Bildirim", color: "#D1E9FF" },
-  { label: "1k-2k Bildirim", color: "#84CAFF" },
-  { label: "2k-3k Bildirim", color: "#2E90FA" },
-  { label: "+3k Bildirim", color: "#1570EF" },
+  { label: "Bildirim Yok", color: "#E4E7EC" },
+  { label: "0-100", color: "#FEF0C7" },
+  { label: "100 - 1K", color: "#FEDF89" },
+  { label: "1K - 2K", color: "#FDB022" },
+  { label: "2K - 5K", color: "#F79009" },
+  { label: "5K+", color: "#F97066" },
 ];
 
 const NotificationsContent = () => {
@@ -24,7 +25,7 @@ const NotificationsContent = () => {
   const province = districts.find((elem) => elem.value === provinceValue);
   let filteredList: DataProps[] | DistrictsProps[] | undefined;
 
-  if (provinceValue!=10 && provinceValue > 0) {
+  if (provinceValue != 10 && provinceValue > 0) {
     const selectedCity = data?.find((elem) => elem.city === province?.id);
     filteredList = selectedCity?.districts; // DistrictsProps[]
   } else {

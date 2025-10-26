@@ -7,6 +7,7 @@ import {
   OutageCauseTypes,
   OutageReasonTypes,
   OutageStatusTypes,
+  PlannedOutageStatusTypes,
   SubjectTypes,
 } from "@/definitions/enum";
 import { useTranslation } from "react-i18next";
@@ -16,7 +17,7 @@ import { getClassNames } from "@/helpers/get-class-names";
 import { DetailHoverTable } from "./detail-hover-table";
 import { EditDataDetail } from "./edit-data-details";
 
-const DataDetails = ({ data, isDetailLoading }: any) => {
+const DataDetails = ({ data, isDetailLoading, drawerType }: any) => {
   const [showModal, setShowModal] = useState(false);
 
   const { t } = useTranslation();
@@ -40,7 +41,11 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
               let returnedValue = data?.[item?.value];
               if (returnedValue) {
                 if (item?.value === "outageStatusTypeId") {
-                  returnedValue = OutageStatusTypes[returnedValue];
+                  if (drawerType == "plannedOutage") {
+                    returnedValue = PlannedOutageStatusTypes[returnedValue];
+                  } else {
+                    returnedValue = OutageStatusTypes[returnedValue];
+                  }
                 }
                 if (item?.value === "subjectTypeId") {
                   returnedValue = SubjectTypes[returnedValue];

@@ -8,12 +8,12 @@ import { useTableColumns } from "@/hooks/use-table-columns";
 import { CityOutage, DistrictOutage } from "@/types/components/pages/dashboard";
 
 const outageLegendItems = [
-  { label: "Sorunsuz", color: "#E4E7EC" },
-  { label: "0-1 saat", color: "#D1E9FF" },
-  { label: "1-2 saat", color: "#84CAFF" },
-  { label: "2-5 saat", color: "#FEC84B" },
-  { label: "5-10 saat", color: "#DC6803" },
-  { label: "+10 saat", color: "#B42318" },
+  { label: "Kesinti Yok", color: "#E4E7EC" },
+  { label: "0-1 saat", color: "#FEF0C7" },
+  { label: "1-2 saat", color: "#FEDF89" },
+  { label: "2-5 saat", color: "#FDB022" },
+  { label: "5-10 saat", color: "#F79009" },
+  { label: "+10 saat", color: "#F97066" },
 ];
 
 const OutagesContent = () => {
@@ -48,12 +48,13 @@ const OutagesContent = () => {
     }
   }
   const isDistrictView = provinceValue != 10 && provinceValue > 0;
-
+  
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName: "dashboardOutageTable",
     allColumns: outagesCountColumns({ isDistrict: isDistrictView }),
   });
-  return (
+
+ return (
     <>
       <DashboardMap
         legendItems={outageLegendItems}

@@ -6,6 +6,7 @@ import {
   fetchOutageDetailListDocuments,
   fetchOutageDetailLogs,
   fetchOutageDetailNotifications,
+  fetchOutageDetailTierLists,
   fetchOutageDetailWithOmp,
   fetchOutageDetailWithOutage,
 } from "@/services/outages/outageDetail";
@@ -208,6 +209,37 @@ export const useOutageDetailListDocuments = ({
     queryFn: () =>
       fetchOutageDetailListDocuments({
         outageId,
+        appliedFilters,
+      }),
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
+    enabled: !!outageId,
+  });
+};
+export const useOutageDetailTierLists = ({
+  outageId,
+  page = 1,
+  pageSize = 20,
+  appliedFilters = [],
+}: {
+  outageId: number;
+  page?: number;
+  pageSize?: number;
+  appliedFilters?: TableFilter[];
+}) => {
+  return useQuery({
+    queryKey: [
+      "GettierListsForAnOutage",
+      outageId,
+      page,
+      pageSize,
+      appliedFilters,
+    ],
+
+    queryFn: () =>
+      fetchOutageDetailTierLists({
+        outageId,
+        page: page + 1,
+        pageSize,
         appliedFilters,
       }),
     staleTime: STALE_TIMES.MEDIUM, // 5 minutes

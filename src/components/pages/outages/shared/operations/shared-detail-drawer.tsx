@@ -3,7 +3,6 @@ import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import Tabs from "@/components/ui/tabs/tabs";
 
-
 import DataDetails from "./details/detail-tab/data-details";
 import { DetailInterruptions } from "./details/detail-interruptions";
 import { DetailNotifications } from "./details/detail-notifications";
@@ -44,12 +43,11 @@ const SharedDetailsDrawer = ({
   const dispatch = useDispatch();
 
   // Shared row click handler
-  const handleRowClick = (id: any, rowData: any) => {
+  const handleIdClick = (id: any, rowData: any, type: any) => {
     setActiveTab("data");
     onClose();
-    dispatch(openDrawer({ title: "TBC524", type: drawerType, id, rowData }));
+    dispatch(openDrawer({ title: "TBC524", type, id, rowData }));
   };
-
 
   return (
     <div className="details-drawer">
@@ -69,13 +67,15 @@ const SharedDetailsDrawer = ({
       {activeTab === "interruptions" && (
         <DetailInterruptions
           chosenRows={chosenRows[0]}
-          handleRowClick={handleRowClick}
+          handleRowClick={handleIdClick}
+          drawerType={drawerType}
         />
       )}
       {activeTab === "notifications" && (
         <DetailNotifications
           chosenRows={chosenRows[0]}
-          handleRowClick={handleRowClick}
+          handleRowClick={handleIdClick}
+          drawerType={drawerType}
         />
       )}
       {activeTab === "devices" && (
@@ -86,7 +86,11 @@ const SharedDetailsDrawer = ({
       )}
       {activeTab === "logs" && <DetailLogs chosenRows={chosenRows[0]} />}
       {activeTab === "levels" && (
-        <TierLists chosenRows={chosenRows[0]} handleRowClick={handleRowClick} />
+        <TierLists
+          chosenRows={chosenRows[0]}
+          handleRowClick={handleIdClick}
+          drawerType={drawerType}
+        />
       )}
     </div>
   );

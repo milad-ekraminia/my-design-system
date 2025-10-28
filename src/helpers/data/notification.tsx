@@ -40,7 +40,6 @@ export const notificationColumns = (
     },
     cell: ({ row }: any) => {
       const info = row.original;
-
       return (
         <button
           className="outage-document-cell linked-button"

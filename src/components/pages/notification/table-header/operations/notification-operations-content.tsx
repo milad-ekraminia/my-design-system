@@ -38,10 +38,7 @@ const NotificationOperationsContent = ({
       const notificationItem = data?.find(
         (item: any) => item?.notificationId === row
       );
-      console.log(
-        "🚀 ~ createDeduxtionStatus ~ notificationItem:",
-        notificationItem
-      );
+   
       if (
         !!notificationItem?.outageId &&
         notificationItem?.outageStatus != "NotOutageRelated"

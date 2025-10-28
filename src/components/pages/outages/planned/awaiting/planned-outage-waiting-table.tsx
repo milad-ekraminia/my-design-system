@@ -72,7 +72,7 @@ const PlannedOutageWaitingTable = () => {
     setDrawerValues,
     setIsDrawerOpen,
   } = useOutageActions("awaiting", setSelectedRows);
-  const handleRowClick = (rowData: any) => {
+  const handleIdClick = (rowData: any) => {
     dispatch(
       openDrawer({
         title: "TBC524",
@@ -85,7 +85,7 @@ const PlannedOutageWaitingTable = () => {
   const { contextMenu, contextMenuRef, openContextMenu, closeContextMenu } =
     useContextMenu({ selectedRows, setSelectedRows });
   const allColumns = plannedOutageAwaitingColumns(
-    handleRowClick,
+    handleIdClick,
     t,
     tempFilters,
     setFilter,

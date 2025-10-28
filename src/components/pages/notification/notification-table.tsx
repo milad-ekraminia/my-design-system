@@ -23,6 +23,7 @@ import { ClearSvg } from "@/assets/icons/clear-svg";
 import { ColumnSelector } from "@/components/ui/Table/columns-selector/columns-selector";
 import { SettingSvg } from "@/assets/icons/setting-svg";
 import { DownloadSvg } from "@/assets/icons/download-svg";
+import { ListSvg } from "@/assets/icons/list-svg";
 
 const NotificationTable = () => {
   const tableName = "notification";
@@ -81,8 +82,7 @@ const NotificationTable = () => {
     setForwardDrawer,
     setSeperateInterruptionShow,
   } = useNotificationOperations();
-
-  const handleRowClick = (rowData: any) => {
+  const handleIdClick = (rowData: any) => {
     dispatch(
       openDrawer({
         title: "TBC524",
@@ -101,7 +101,7 @@ const NotificationTable = () => {
   } = useTableColumns({
     tableName: "notificationTable",
     allColumns: notificationColumnsConfig(
-      handleRowClick,
+      handleIdClick,
       t,
       tempFilters,
       setFilter
@@ -136,9 +136,9 @@ const NotificationTable = () => {
     dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
     setPage(0); // reset page
   };
-const TableColumns = [
-  ...notificationColumnsConfig(handleRowClick, t, tempFilters, setFilter),
-];
+  const TableColumns = [
+    ...notificationColumnsConfig(handleIdClick, t, tempFilters, setFilter),
+  ];
   return (
     <>
       <div
@@ -159,64 +159,86 @@ const TableColumns = [
           columnOrder={columnOrder}
           setColumnOrder={setColumnOrder}
           headerChildren={
-            // <NotificationTableHeader
-            //   selectedRows={selectedRows}
-            //   setSelectedColumnKeys={setSelectedColumnKeys}
-            //   selectedColumnKeys={selectedColumnKeys}
-            //   columnOrder={columnOrder}
-            //   setColumnOrder={setColumnOrder}
-            //   data={data?.items ?? []}
-            //   onFilterClear={tableWholeFilterClear}
-            //   appliedFilters={appliedFilters}
-            // />
-            <GlobalTableHeader
-              title="Bildirimler Listesi"
-              actions={[
-                {
-                  label: "Tüm Filtreleri Temizle",
-                  icon: (
-                    <ClearSvg
-                      stroke={
-                        appliedFilters?.length < 1 ? "#98A2B3" : undefined
-                      }
-                    />
-                  ),
-                  onClick: tableWholeFilterClear,
-                  variant: "secondary-color",
-                  disabled: appliedFilters?.length < 1,
-                  show: appliedFilters?.length > 0, // only show if filters exist
-                },
-                {
-                  // operations menu (if you want it as a button, keep it separate)
-                  label: "Aksiyonlar",
-                  onClick: () => {},
-                  show: selectedRows.length > 0, // show only if rows are selected
-                },
-                {
-                  // label: "Dışa Aktar",
-                  icon: <DownloadSvg stroke="#344054" />,
-                  onClick: () => {},
-                  show: true,
-                },
-              ]}
-              dropdowns={[
-                {
-                  title: "Listelenecek Sütunlar",
-                  icon: <SettingSvg />,
-                  content: (
-                    <ColumnSelector
-                      columns={TableColumns}
-                      selectedKeys={selectedColumnKeys}
-                      setSelectedKeys={setSelectedColumnKeys}
-                      columnOrder={columnOrder}
-                      setColumnOrder={setColumnOrder}
-                    />
-                  ),
-                  leftOffset: "-280px",
-                  show: true,
-                },
-              ]}
+            <NotificationTableHeader
+              selectedRows={selectedRows}
+              setSelectedColumnKeys={setSelectedColumnKeys}
+              selectedColumnKeys={selectedColumnKeys}
+              columnOrder={columnOrder}
+              setColumnOrder={setColumnOrder}
+              data={data?.items ?? []}
+              onFilterClear={tableWholeFilterClear}
+              appliedFilters={appliedFilters}
             />
+            // <GlobalTableHeader
+            //   title="Bildirimler Listesi"
+            //   actions={[
+            //     {
+            //       label: "Tüm Filtreleri Temizle",
+            //       icon: (
+            //         <ClearSvg
+            //           stroke={
+            //             appliedFilters?.length < 1 ? "#98A2B3" : undefined
+            //           }
+            //         />
+            //       ),
+            //       onClick: tableWholeFilterClear,
+            //       variant: "secondary-color",
+            //       disabled: appliedFilters?.length < 1,
+            //       show: appliedFilters?.length > 0, // only show if filters exist
+            //     },
+            //     {
+            //       // operations menu (if you want it as a button, keep it separate)
+            //       label: "Aksiyonlar",
+            //       onClick: () => {},
+            //       show: selectedRows.length > 0, // show only if rows are selected
+            //     },
+            //     {
+            //       // label: "Dışa Aktar",
+            //       icon: <DownloadSvg stroke="#344054" />,
+            //       onClick: () => {},
+            //       show: true,
+            //     },
+            //   ]}
+            //   dropdowns={[
+            //     {
+            //       title: "Listelenecek Sütunlar",
+            //       icon: <SettingSvg />,
+            //       content: (
+            //         <ColumnSelector
+            //           columns={TableColumns}
+            //           selectedKeys={selectedColumnKeys}
+            //           setSelectedKeys={setSelectedColumnKeys}
+            //           columnOrder={columnOrder}
+            //           setColumnOrder={setColumnOrder}
+            //         />
+            //       ),
+            //       leftOffset: "-280px",
+            //       show: true,
+            //     },
+            //     {
+            //       title: (
+            //         <div className="operation-title">
+            //           <span>Operasyonlar</span>
+            //           <div className="operation-title-amount">
+            //             {selectedRows?.length > 0 ? selectedRows?.length : ""}{" "}
+            //             Bildirim
+            //           </div>
+            //         </div>
+            //       ),
+            //       icon: <ListSvg />,
+            //       content: (
+            //         <NotificationOperationsContent
+            //           optionsHandler={optionsHandler}
+            //           selectedRows={selectedRows}
+            //           data={data?.items ?? []}
+            //         />
+            //       ),
+            //       leftOffset: "-100px",
+            //       show: true,
+            //       closeButton: true,
+            //     },
+            //   ]}
+            // />
           }
           selectRowsHandler={toggleSelectRow}
           hasCheckbox

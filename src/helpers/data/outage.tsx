@@ -421,27 +421,38 @@ export const redirectOutage = [
 ];
 
 export const detailInteruptionTabColumn = (
-  handleRowClick: (rowData: number, type: string) => void,
+  handleRowClick: (id: any, rowData: any, type: string) => void,
   appliedFilters: TableFilter[] = [],
   onFilterChange?: (
     key: string,
     filterType: string,
     value: string | number | { start?: string; end?: string }
-  ) => void
+  ) => void,
+  drawerType?: "outage" | "plannedOutage"
 ) => [
   {
     header: "Kesinti Numarası",
-    accessorKey: "outageId",
+    accessorKey: drawerType == "outage" ? "outageId" : "plannedOutageId",
     flex: "unset",
     size: 200,
-    cell: ({ getValue }: any) => (
-      <button
-        className="outage-document-cell linked-button"
-        onClick={() => handleRowClick(getValue(), "outage")}
-      >
-        <span>{getValue()}</span>
-      </button>
-    ),
+    cell: ({ row }: any) => {
+      const info = row.original;
+      const key = drawerType == "outage" ? "outageId" : "plannedOutageId";
+      return (
+        <button
+          className="outage-document-cell linked-button"
+          onClick={() =>
+            handleRowClick(
+              info?.[key],
+              info,
+              drawerType == "outage" ? "outage" : "plannedOutage"
+            )
+          }
+        >
+          <span>{info?.[key]}</span>
+        </button>
+      );
+    },
     filterComponent: () => {
       // Find existing filter for this column
       const existingFilter = appliedFilters.find((f) => f.key === "outageId");
@@ -626,7 +637,8 @@ export const notificationTabColumn = (
     key: string,
     filterType: string,
     value: string | number | { start?: string; end?: string }
-  ) => void
+  ) => void,
+  drawerType?: "outage" | "plannedOutage"
 ) => [
   {
     header: "Bildirim Numarası",
@@ -664,17 +676,23 @@ export const notificationTabColumn = (
 
   {
     header: "Kesinti Numarası",
-    accessorKey: "outageId",
+    accessorKey: drawerType == "outage" ? "outageId" : "plannedOutageId",
     flex: "unset",
     cell: ({ row }: any) => {
       const info = row.original;
-
+      const key = drawerType == "outage" ? "outageId" : "plannedOutageId";
       return (
         <button
           className="outage-document-cell linked-button"
-          onClick={() => handleRowClick(info?.outageId, info, "outage")}
+          onClick={() =>
+            handleRowClick(
+              info?.[key],
+              info,
+              drawerType == "outage" ? "outage" : "plannedOutage"
+            )
+          }
         >
-          <span>{info?.outageId}</span>
+          <span>{info?.[key]}</span>
         </button>
       );
     },
@@ -1432,7 +1450,8 @@ export const tierListsTabColumn = (
     key: string,
     filterType: string,
     value: string | number | { start?: string; end?: string }
-  ) => void
+  ) => void,
+  drawerType?: "outage" | "plannedOutage"
 ) => [
   {
     header: "Kademe Numarası",
@@ -1459,13 +1478,19 @@ export const tierListsTabColumn = (
     flex: "unset",
     cell: ({ row }: any) => {
       const info = row.original;
-
+      const key = drawerType == "outage" ? "outageId" : "plannedOutageId";
       return (
         <button
           className="outage-document-cell linked-button"
-          onClick={() => handleRowClick(info?.outageId, info, "outage")}
+          onClick={() =>
+            handleRowClick(
+              info?.[key],
+              info,
+              drawerType == "outage" ? "outage" : "plannedOutage"
+            )
+          }
         >
-          <span>{info?.outageId}</span>
+          <span>{info?.[key]}</span>
         </button>
       );
     },

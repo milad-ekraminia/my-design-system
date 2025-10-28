@@ -202,6 +202,8 @@ const Table = <T,>({
             onSortChange={onSortChange}
             columnOrder={columnOrder}
             setColumnOrder={setColumnOrder}
+            columnSizing={columnSizing}
+            onFilterClear={onFilterClear}
           />
           <tbody
             className="table-body"

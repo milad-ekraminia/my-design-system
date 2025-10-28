@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useRef } from "react";
 import { flexRender, HeaderGroup } from "@tanstack/react-table";
 import { FilterSvg } from "@/assets/icons/filter-svg";
@@ -37,7 +38,9 @@ interface IHeaderProps {
   currentSort?: { field: string; direction: "Asc" | "Desc" } | null;
   onSortChange?: (field: string, direction: "Asc" | "Desc") => void;
   columnOrder: any;
-  setColumnOrder: any;
+  setColumnOrder: any;  columnSizing: any;  onFilterClear?: () => void;
+
+
 }
 
 const TableHeaderMemo = ({
@@ -50,11 +53,11 @@ const TableHeaderMemo = ({
   appliedFilters = [],
   onFilterChange,
   onFilterSubmit,
-
+  onFilterClear,
   removeFilterByKey,
   currentSort,
   onSortChange,
-
+  columnSizing,
   columnOrder,
   setColumnOrder,
 }: IHeaderProps) => {

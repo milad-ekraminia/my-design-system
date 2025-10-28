@@ -62,7 +62,7 @@ const UnplannedOutageTable = () => {
     setRefetchCallback(refetch);
   }, [refetch]);
 
-  const handleRowClick = (rowData: OutageItemType) => {
+  const handleIdClick = (rowData: OutageItemType) => {
     dispatch(
       openDrawer({
         title: "TBC524",
@@ -84,7 +84,7 @@ const UnplannedOutageTable = () => {
     effectiveColumns,
   } = useTableColumns({
     tableName: "unplannedOutage",
-    allColumns: outageColumnsConfig(handleRowClick, t, tempFilters, setFilter),
+    allColumns: outageColumnsConfig(handleIdClick, t, tempFilters, setFilter),
   });
 
   useEffect(() => {

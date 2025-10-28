@@ -3,7 +3,16 @@ import DateInput from "../../input/date-input/date-input";
 import { Input } from "../../input/Input";
 import { useEffect, useState } from "react";
 import SelectInput from "../../input/select-input/select-input";
-
+interface TextFilterProps {
+  columnKey: string; // like "username", "email", etc.
+  value: string; // current filter value
+  filterType: string; // current filter type (e.g. "equals", "like")
+  onFilterChange: (
+    key: string,
+    filterType: string,
+    value: string | number | { start?: string; end?: string }
+  ) => void;
+}
 export const DateRangeFilter = ({
   value,
   onFilterChange,
@@ -54,16 +63,7 @@ export const DateRangeFilter = ({
   );
 };
 
-interface TextFilterProps {
-  columnKey: string; // like "username", "email", etc.
-  value: string; // current filter value
-  filterType: string; // current filter type (e.g. "equals", "like")
-  onFilterChange: (
-    key: string,
-    filterType: string,
-    value: string | number | { start?: string; end?: string }
-  ) => void;
-}
+
 
 export function TextFilter({
   columnKey,

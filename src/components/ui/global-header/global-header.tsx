@@ -39,7 +39,8 @@ export const GlobalTableHeader: React.FC<GlobalTableHeaderProps> = ({
   actions = [],
   dropdowns = [],
 }) => {
-  console.log("🚀 ~ GlobalTableHeader ~ dropdowns:", dropdowns)
+    console.log("🚀 ~ GlobalTableHeader ~ dropdowns:", dropdowns);
+
   return (
     <div className="table-wrapper__headeerr">
       <span className="table-wrapper__headeerr-title">{title}</span>
@@ -61,9 +62,9 @@ export const GlobalTableHeader: React.FC<GlobalTableHeaderProps> = ({
 
         {dropdowns
           .filter((d) => d?.show !== false)
-          .map((dropdown, i) => (
+          .map((dropdown) => (
             <DropdownWrapper
-              key={i}
+              key={dropdown?.title}
               title={dropdown?.title}
               toggleBtn={
                 <Button

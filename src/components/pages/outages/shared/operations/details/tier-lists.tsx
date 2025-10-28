@@ -13,9 +13,11 @@ import { useDispatch } from "react-redux";
 export const TierLists = ({
   handleRowClick,
   chosenRows,
+  drawerType,
 }: {
   handleRowClick: any;
   chosenRows: any;
+  drawerType: "outage" | "plannedOutage";
 }) => {
   const dispatch = useDispatch();
 
@@ -67,7 +69,8 @@ export const TierLists = ({
   const tierListsTabColumnConfig = tierListsTabColumn(
     handleRowClick,
     tempFilters,
-    setFilter
+    setFilter,
+    drawerType
   );
 
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({

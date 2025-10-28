@@ -15,9 +15,11 @@ import { useDispatch } from "react-redux";
 export const DetailNotifications = ({
   handleRowClick,
   chosenRows,
+  drawerType,
 }: {
   handleRowClick: any;
   chosenRows: any;
+  drawerType: "outage" | "plannedOutage";
 }) => {
   const dispatch = useDispatch();
 
@@ -71,7 +73,8 @@ export const DetailNotifications = ({
     handleRowClick,
     t,
     tempFilters,
-    setFilter
+    setFilter,
+    drawerType
   );
 
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({

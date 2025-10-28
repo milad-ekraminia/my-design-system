@@ -14,9 +14,11 @@ import { useDispatch } from "react-redux";
 export const DetailInterruptions = ({
   handleRowClick,
   chosenRows,
+  drawerType,
 }: {
   handleRowClick: any;
   chosenRows: any;
+  drawerType: "outage" | "plannedOutage";
 }) => {
   const dispatch = useDispatch();
 
@@ -69,7 +71,8 @@ export const DetailInterruptions = ({
   const detailInteruptionColumn = detailInteruptionTabColumnConfig(
     handleRowClick,
     tempFilters,
-    setFilter
+    setFilter,
+    drawerType
   );
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName,

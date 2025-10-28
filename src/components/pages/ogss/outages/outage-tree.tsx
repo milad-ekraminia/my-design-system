@@ -129,11 +129,12 @@ const OutageTreeChart = ({
       }
     }
   }, []);
+      console.log("🚀 ~ OutageTreeChart ~ data:", data)
   return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (
         <Loader />
-      ) : data.length > 0 && !!activeTab ? (
+      ) : data?.length > 0 && !!activeTab ? (
         (showUnWatched ? filterUntrackedItems(data) : data)?.length > 0 && (
           <Tree
             key={renderKey}

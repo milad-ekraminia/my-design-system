@@ -46,7 +46,7 @@ export const AssignToInterruption = ({
     () => setShowModal(false)
   );
 
-  const handleRowClick = (rowData: OutageItemType) =>
+  const handleIdClick = (rowData: OutageItemType) =>
     dispatch(
       openDrawer({
         title: "TBC524",
@@ -59,7 +59,7 @@ export const AssignToInterruption = ({
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName,
     allColumns: assignInterupttionColumns(
-      handleRowClick,
+      handleIdClick,
       t,
       table.tempFilters,
       table.setFilter

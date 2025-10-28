@@ -19,78 +19,81 @@ export const DetailDevices = ({
   ompId?: any;
 }) => {
   const { rowData } = useSelector((state: any) => state?.drawer);
-   const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
-   const tableName = "unPlannedOutageDetailDevicesTable";
+  const tableName = "unPlannedOutageDetailDevicesTable";
 
-   // --- Filters ---
-   const {
-     filters: appliedFilters,
-     setFilter: onFilterChange,
-     removeFilterByKey,
-     clearFilters: onFilterClear,
-     setRefetchCallback,
-   } = useTableFilters(tableName);
+  // --- Filters ---
+  const {
+    filters: appliedFilters,
+    setFilter: onFilterChange,
+    removeFilterByKey,
+    clearFilters: onFilterClear,
+    setRefetchCallback,
+  } = useTableFilters(tableName);
 
-   // --- Table logic ---
-   function useFetchOutageDetailCombinedDeductions(
-     page: number,
-     pageSize: number,
-     filters: FilterItem[]
-   ) {
-     return useOutageDetailDevices({
-       page,
-       pageSize,
-       outageId: chosenRows,
-       appliedFilters: filters,
-       OmpId: rowData ? rowData?.ompId : ompId,
-     });
-   }
+  // --- Table logic ---
+  function useFetchOutageDetailCombinedDeductions(
+    page: number,
+    pageSize: number,
+    filters: FilterItem[]
+  ) {
+    return useOutageDetailDevices({
+      page,
+      pageSize,
+      outageId: chosenRows,
+      appliedFilters: filters,
+      OmpId: rowData ? rowData?.ompId : ompId,
+    });
+  }
 
-   const {
-     data,
-     isLoading,
-     isPending,
-     refetch,
-     page,
-     setPage,
-     pageSize,
-     setPageSize,
-     tempFilters,
-     setFilter,
-     removeTempFilterByKey,
-     tableWholeFilterClear,
-   } = useTableLogic({
-     removeFilterByKey,
-     onFilterClear,
-     appliedFilters,
-     fetchHook: useFetchOutageDetailCombinedDeductions,
-     getRowId: (item: any) => item.id,
-   });
-   const devicesTableColumn = devicesTabColumn(tempFilters, setFilter);
+  const {
+    data,
+    isLoading,
+    isPending,
+    refetch,
+    page,
+    setPage,
+    pageSize,
+    setPageSize,
+    tempFilters,
+    setFilter,
+    removeTempFilterByKey,
+    tableWholeFilterClear,
+  } = useTableLogic({
+    removeFilterByKey,
+    onFilterClear,
+    appliedFilters,
+    fetchHook: useFetchOutageDetailCombinedDeductions,
+    getRowId: (item: any) => item.id,
+  });
+  const devicesTableColumn = devicesTabColumn(
+    tempFilters,
+    setFilter,
+  );
 
-   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
-     tableName,
-     allColumns: devicesTableColumn,
-   });
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName,
+    allColumns: devicesTableColumn,
+  });
 
-   useEffect(() => {
-     setRefetchCallback(refetch);
-   }, [refetch]);
+  useEffect(() => {
+    setRefetchCallback(refetch);
+  }, [refetch]);
 
-   const handlePageChange = (newPage: number) => {
-     setPage(newPage);
-     refetch();
-   };
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+    refetch();
+  };
 
-   const handlePerPageChange = (newSize: any) => {
-     setPageSize(newSize);
-   };
+  const handlePerPageChange = (newSize: any) => {
+    setPageSize(newSize);
+  };
 
-   const onFilterSubmit = () => {
-     dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-     setPage(0);
-   };
+  const onFilterSubmit = () => {
+    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
+    setPage(0);
+  };
   return (
     <div className="detail-devices">
       <Table

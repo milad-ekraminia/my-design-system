@@ -18,6 +18,11 @@ import { useNotifcation } from "@/hooks/notifications";
 import { useTableLogic } from "@/hooks/use-table-logic";
 import { NotificationItemType } from "@/types/components/pages/notification";
 import { useTableColumns } from "@/hooks/use-table-columns";
+import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
+import { ClearSvg } from "@/assets/icons/clear-svg";
+import { ColumnSelector } from "@/components/ui/Table/columns-selector/columns-selector";
+import { SettingSvg } from "@/assets/icons/setting-svg";
+import { DownloadSvg } from "@/assets/icons/download-svg";
 
 const NotificationTable = () => {
   const tableName = "notification";
@@ -131,7 +136,9 @@ const NotificationTable = () => {
     dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
     setPage(0); // reset page
   };
-
+const TableColumns = [
+  ...notificationColumnsConfig(handleRowClick, t, tempFilters, setFilter),
+];
   return (
     <>
       <div
@@ -152,15 +159,63 @@ const NotificationTable = () => {
           columnOrder={columnOrder}
           setColumnOrder={setColumnOrder}
           headerChildren={
-            <NotificationTableHeader
-              selectedRows={selectedRows}
-              setSelectedColumnKeys={setSelectedColumnKeys}
-              selectedColumnKeys={selectedColumnKeys}
-              columnOrder={columnOrder}
-              setColumnOrder={setColumnOrder}
-              data={data?.items ?? []}
-              onFilterClear={tableWholeFilterClear}
-              appliedFilters={appliedFilters}
+            // <NotificationTableHeader
+            //   selectedRows={selectedRows}
+            //   setSelectedColumnKeys={setSelectedColumnKeys}
+            //   selectedColumnKeys={selectedColumnKeys}
+            //   columnOrder={columnOrder}
+            //   setColumnOrder={setColumnOrder}
+            //   data={data?.items ?? []}
+            //   onFilterClear={tableWholeFilterClear}
+            //   appliedFilters={appliedFilters}
+            // />
+            <GlobalTableHeader
+              title="Bildirimler Listesi"
+              actions={[
+                {
+                  label: "Tüm Filtreleri Temizle",
+                  icon: (
+                    <ClearSvg
+                      stroke={
+                        appliedFilters?.length < 1 ? "#98A2B3" : undefined
+                      }
+                    />
+                  ),
+                  onClick: tableWholeFilterClear,
+                  variant: "secondary-color",
+                  disabled: appliedFilters?.length < 1,
+                  show: appliedFilters?.length > 0, // only show if filters exist
+                },
+                {
+                  // operations menu (if you want it as a button, keep it separate)
+                  label: "Aksiyonlar",
+                  onClick: () => {},
+                  show: selectedRows.length > 0, // show only if rows are selected
+                },
+                {
+                  // label: "Dışa Aktar",
+                  icon: <DownloadSvg stroke="#344054" />,
+                  onClick: () => {},
+                  show: true,
+                },
+              ]}
+              dropdowns={[
+                {
+                  title: "Listelenecek Sütunlar",
+                  icon: <SettingSvg />,
+                  content: (
+                    <ColumnSelector
+                      columns={TableColumns}
+                      selectedKeys={selectedColumnKeys}
+                      setSelectedKeys={setSelectedColumnKeys}
+                      columnOrder={columnOrder}
+                      setColumnOrder={setColumnOrder}
+                    />
+                  ),
+                  leftOffset: "-280px",
+                  show: true,
+                },
+              ]}
             />
           }
           selectRowsHandler={toggleSelectRow}

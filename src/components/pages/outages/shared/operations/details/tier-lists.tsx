@@ -1,3 +1,5 @@
+import { ClearSvg } from "@/assets/icons/clear-svg";
+import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
 import Table from "@/components/ui/Table/table";
 import { tierListsTabColumn } from "@/helpers/data/outage";
 import { useOutageDetailTierLists } from "@/hooks/outage/use-get-detail-drawer";
@@ -54,6 +56,7 @@ export const TierLists = ({
     tempFilters,
     setFilter,
     removeTempFilterByKey,
+    tableWholeFilterClear,
   } = useTableLogic({
     removeFilterByKey,
     onFilterClear,
@@ -110,6 +113,25 @@ export const TierLists = ({
         onFilterSubmit={onFilterSubmit}
         onFilterClear={onFilterClear}
         removeFilterByKey={removeTempFilterByKey}
+        headerChildren={
+          <GlobalTableHeader
+            title="KADEME LİSTESİ"
+            actions={[
+              {
+                label: "Tüm Filtreleri Temizle",
+                icon: (
+                  <ClearSvg
+                    stroke={appliedFilters?.length < 1 ? "#98A2B3" : undefined}
+                  />
+                ),
+                onClick: tableWholeFilterClear,
+                variant: "secondary-color",
+                disabled: appliedFilters?.length < 1,
+                show: appliedFilters?.length > 0, // only show if filters exist
+              },
+            ]}
+          />
+        }
       />
     </div>
   );

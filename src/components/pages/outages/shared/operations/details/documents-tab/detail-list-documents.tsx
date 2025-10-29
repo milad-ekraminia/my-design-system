@@ -14,15 +14,17 @@ import { useToast } from "@/providers/toast-provider";
 import { base64ToBlob, downloadBlob } from "@/helpers/base-to-blob";
 import { useTranslation } from "react-i18next";
 import { useTableColumns } from "@/hooks/use-table-columns";
-import DetailsUploadTableHeader from "./details-upload-table-header";
 import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
 import { useTableFilters } from "@/hooks/use-table-filters";
 import { useTableLogic } from "@/hooks/use-table-logic";
 import { useDispatch } from "react-redux";
+import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
+import { Button } from "@/components/ui/button/button";
+import { UploadSvgIcon } from "@/assets/icons/upload-svg-icon";
 
 export const DetailListDocuments = ({ chosenRows }: { chosenRows: any }) => {
   const tableName = "unPlannedOutageDetailListDocumentCOlumn";
-   const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
   const queryClient = useQueryClient();
   const { showToast } = useToast();
@@ -114,7 +116,7 @@ export const DetailListDocuments = ({ chosenRows }: { chosenRows: any }) => {
     onDownload: handleDownload,
     t: t,
     appliedFilters: tempFilters,
-    onFilterChange:setFilter,
+    onFilterChange: setFilter,
   });
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName,
@@ -139,7 +141,6 @@ export const DetailListDocuments = ({ chosenRows }: { chosenRows: any }) => {
           renderLoading={() => <Loader />}
           maxHeight="400px"
           hasPagination={false}
-          headerChildren={<DetailsUploadTableHeader setIsOpen={setIsOpen} />}
           columnOrder={columnOrder}
           setColumnOrder={setColumnOrder}
           appliedFilters={appliedFilters}
@@ -147,6 +148,20 @@ export const DetailListDocuments = ({ chosenRows }: { chosenRows: any }) => {
           onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
           removeFilterByKey={removeTempFilterByKey}
+          headerChildren={
+            <GlobalTableHeader
+              title="Dokümanlar Listesi"
+              actions={
+                <Button
+                  variant="primary"
+                  leftIcon={<UploadSvgIcon />}
+                  onClick={() => setIsOpen(true)}
+                >
+                  Yükle
+                </Button>
+              }
+            />
+          }
         />
       </div>
       <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} modalSize="sm">

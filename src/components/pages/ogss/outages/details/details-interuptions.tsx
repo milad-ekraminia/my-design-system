@@ -1,3 +1,6 @@
+import { ClearSvg } from "@/assets/icons/clear-svg";
+import { Button } from "@/components/ui/button/button";
+import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
 import { detailInteruptionColumn as detailInteruptionColumnConfig } from "@/helpers/data/outage-tree-detail";
@@ -60,6 +63,7 @@ export const DetailInterruptions = ({
     tempFilters,
     setFilter,
     removeTempFilterByKey,
+    tableWholeFilterClear,
   } = useTableLogic({
     removeFilterByKey,
     onFilterClear,
@@ -120,6 +124,31 @@ export const DetailInterruptions = ({
         pageChangeHanlder={handlePageChange}
         setPageSize={handlePerPageChange}
         pageSize={pageSize}
+           headerChildren={
+                  <GlobalTableHeader
+                    title="BİRLEŞTİRİLMİŞ KESİNTİLER"
+                    actions={
+                      <>
+                        {appliedFilters?.length > 0 ? (
+                          <Button
+                            variant="secondary-color"
+                            onClick={tableWholeFilterClear}
+                            leftIcon={
+                              <ClearSvg
+                                stroke={
+                                  appliedFilters?.length < 1 ? "#98A2B3" : undefined
+                                }
+                              />
+                            }
+                            disabled={appliedFilters?.length < 1}
+                          >
+                            {appliedFilters?.length < 1 ? "" : "Tüm Filtreleri Temizle"}
+                          </Button>
+                        ) : null}
+                      </>
+                    }
+                  />
+                }
       />
     </div>
   );

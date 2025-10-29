@@ -18,6 +18,7 @@ import { useContextMenu } from "@/hooks/use-context-menu";
 import { useTableLogic } from "@/hooks/use-table-logic";
 import { useTableColumns } from "@/hooks/use-table-columns";
 import { OutageItemType } from "@/types/components/pages/outage";
+import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
 
 const UnplannedOutageTable = () => {
   const dispatch = useDispatch();
@@ -152,15 +153,20 @@ const UnplannedOutageTable = () => {
           renderLoading={() => <Loader />}
           maxHeight="600px"
           headerChildren={
-            <OutageTableHeader
-              selectedRows={selectedRows}
-              setSelectedColumnKeys={setSelectedColumnKeys}
-              selectedColumnKeys={selectedColumnKeys}
-              columnOrder={columnOrder}
-              setColumnOrder={setColumnOrder}
-              outageData={data?.items ?? []}
-              onFilterClear={tableWholeFilterClear}
-              appliedFilters={appliedFilters}
+            <GlobalTableHeader
+              title="Kesintiler Listesi"
+              actions={
+                <OutageTableHeader
+                  selectedRows={selectedRows}
+                  setSelectedColumnKeys={setSelectedColumnKeys}
+                  selectedColumnKeys={selectedColumnKeys}
+                  columnOrder={columnOrder}
+                  setColumnOrder={setColumnOrder}
+                  outageData={data?.items ?? []}
+                  onFilterClear={tableWholeFilterClear}
+                  appliedFilters={appliedFilters}
+                />
+              }
             />
           }
           selectRowsHandler={toggleSelectRow}

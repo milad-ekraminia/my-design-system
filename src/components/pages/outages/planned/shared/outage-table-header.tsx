@@ -14,7 +14,6 @@ interface OutageTableHeaderProps {
   setColumnOrder: React.Dispatch<React.SetStateAction<string[]>>;
   outageData: any;
   onFilterClear: any;
-  title: string;
   direction: any;
   outageColumns: any;
   type: any;
@@ -28,17 +27,14 @@ const OutageTableHeader = ({
   setColumnOrder,
   outageData,
   onFilterClear,
-  title,
   direction,
   outageColumns,
   type,
   appliedFilters,
 }: OutageTableHeaderProps) => {
   return (
-    <div className="table-wrapper__header">
-      <span className="table-wrapper__header-title">{title}</span>
-
-      <div className="table-wrapper__header-actions">
+    <>
+      {appliedFilters?.length > 0 ? (
         <Button
           variant="secondary-color"
           onClick={onFilterClear}
@@ -51,37 +47,39 @@ const OutageTableHeader = ({
         >
           {appliedFilters?.length < 1 ? "" : "Tüm Filtreleri Temizle"}
         </Button>
-        {type == "awaiting" ? (
-          <AwaitingOutageOperations
-            selectedRows={selectedRows}
-            outageData={outageData}
-          />
-        ) : (
-          <ApprovedOutageOperations
-            selectedRows={selectedRows}
-            outageData={outageData}
-          />
-        )}
-        <Button onClick={() => {}} leftIcon={<DownloadSvg />}>
-          <span>Dışa Aktar</span>
-        </Button>
-        <DropdownWrapper
-          title="Listelenecek Sütunlar"
-          toggleBtn={<Button leftIcon={<SettingSvg />} variant="secondary" />}
-          closeButton={true}
-          leftOffset="-280px"
-          direction={direction}
-        >
-          <ColumnSelector
-            columns={outageColumns}
-            selectedKeys={selectedColumnKeys}
-            setSelectedKeys={setSelectedColumnKeys}
-            columnOrder={columnOrder}
-            setColumnOrder={setColumnOrder}
-          />
-        </DropdownWrapper>
-      </div>
-    </div>
+      ) : null}
+      {type == "awaiting" ? (
+        <AwaitingOutageOperations
+          selectedRows={selectedRows}
+          outageData={outageData}
+        />
+      ) : (
+        <ApprovedOutageOperations
+          selectedRows={selectedRows}
+          outageData={outageData}
+        />
+      )}
+      <Button
+        variant="secondary"
+        onClick={() => {}}
+        leftIcon={<DownloadSvg stroke="#344054" />}
+      />
+      <DropdownWrapper
+        title="Listelenecek Sütunlar"
+        toggleBtn={<Button leftIcon={<SettingSvg />} variant="secondary" />}
+        closeButton={true}
+        leftOffset="-280px"
+        direction={direction}
+      >
+        <ColumnSelector
+          columns={outageColumns}
+          selectedKeys={selectedColumnKeys}
+          setSelectedKeys={setSelectedColumnKeys}
+          columnOrder={columnOrder}
+          setColumnOrder={setColumnOrder}
+        />
+      </DropdownWrapper>
+    </>
   );
 };
 

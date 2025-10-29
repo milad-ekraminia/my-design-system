@@ -1,4 +1,5 @@
 import { ClearSvg } from "@/assets/icons/clear-svg";
+import { Button } from "@/components/ui/button/button";
 import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
@@ -122,20 +123,26 @@ export const DetailInterruptions = ({
         headerChildren={
           <GlobalTableHeader
             title="BİRLEŞTİRİLMİŞ KESİNTİLER"
-            actions={[
-              {
-                label: "Tüm Filtreleri Temizle",
-                icon: (
-                  <ClearSvg
-                    stroke={appliedFilters?.length < 1 ? "#98A2B3" : undefined}
-                  />
-                ),
-                onClick: tableWholeFilterClear,
-                variant: "secondary-color",
-                disabled: appliedFilters?.length < 1,
-                show: appliedFilters?.length > 0, // only show if filters exist
-              },
-            ]}
+            actions={
+              <>
+                {appliedFilters?.length > 0 ? (
+                  <Button
+                    variant="secondary-color"
+                    onClick={tableWholeFilterClear}
+                    leftIcon={
+                      <ClearSvg
+                        stroke={
+                          appliedFilters?.length < 1 ? "#98A2B3" : undefined
+                        }
+                      />
+                    }
+                    disabled={appliedFilters?.length < 1}
+                  >
+                    {appliedFilters?.length < 1 ? "" : "Tüm Filtreleri Temizle"}
+                  </Button>
+                ) : null}
+              </>
+            }
           />
         }
       />

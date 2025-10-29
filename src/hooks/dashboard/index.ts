@@ -13,14 +13,14 @@ import {
 import {
   fetchCountByHourWithCity,
   fetchNotificationSourceRate,
-} from "@/services/dashboard/notificationSourceRate";
-import { fetchNumberOfOutagesCityAndDistrict } from "@/services/dashboard/numberOfOutagesCityAndDistrict";
+} from "@/services/dashboard/fetch-notification-source-rate";
+import { fetchNumberOfOutagesCityAndDistrict } from "@/services/dashboard/fetch-number-of-outages-city-and-district";
 import {
   fetchNumberOfInterruptionsByDay,
   fetchOutageByCityWithHour,
 } from "@/services/dashboard/outages-tab";
-import { fetchPlannedAndUnplannedOutageRate } from "@/services/dashboard/plannedAndUnplannedOutageRate";
-import { fetchSubscriberWithoutEnergyCount } from "@/services/dashboard/subsciberWithoutEnergyCount";
+import { fetchPlannedAndUnplannedOutageRate } from "@/services/dashboard/fetch-planned-and-unplanned-outage-rate";
+import { fetchSubscriberWithoutEnergyCount } from "@/services/dashboard/fetch-subscriber-without-energy-count";
 import { CardParams } from "@/types/services/cards";
 import { numberOfInterruptionsByDayParams } from "@/types/services/chart.type";
 import { useQueries, useQuery } from "@tanstack/react-query";

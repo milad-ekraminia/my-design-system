@@ -4,10 +4,10 @@ import {
 } from "@/types/components/pages/dashboard";
 import { useState } from "react";
 import OverviewMapTooltip from "../tooltip/overview-map-tooltip";
-interface IProvinceMapProps {
+interface ProvinceMapProps {
   data: OutageSummary | undefined;
 }
-export const ProvinceMap = ({ data }: IProvinceMapProps) => {
+export const ProvinceMap = ({ data }: ProvinceMapProps) => {
   const [tooltip, setTooltip] = useState<OverviewTooltipDataType | null>(null);
 
   const getColorByOutageRate = (outageRate = 0): string => {

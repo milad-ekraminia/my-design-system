@@ -1,9 +1,9 @@
-import { PostFileDelete } from "@/services/file-delete";
+import { deleteFile } from "@/services/delete-file";
 import { useMutation } from "@tanstack/react-query";
 
 export const useFileDelete = () => {
 
   return useMutation({
-    mutationFn: ({ fileId }: { fileId: number }) => PostFileDelete(fileId),
+    mutationFn: ({ fileId }: { fileId: number }) => deleteFile(fileId),
   });
 };

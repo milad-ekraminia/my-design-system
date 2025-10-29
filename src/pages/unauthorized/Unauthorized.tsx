@@ -1,7 +1,7 @@
 import ErrorPageContent from "@/components/pages/error/content";
 import ErrorPageImage from "@/components/pages/error/error-image";
 
-export const Unauthorized = () => {
+const Unauthorized = () => {
   return (
     <div className="dv-error">
       <ErrorPageContent
@@ -11,4 +11,6 @@ export const Unauthorized = () => {
       <ErrorPageImage />
     </div>
   );
-}
+};
+
+export default Unauthorized;

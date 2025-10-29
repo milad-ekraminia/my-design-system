@@ -1011,10 +1011,26 @@ function NotificationsPage() {
 
 All API calls are organized in `src/services/` by feature:
 
-```typescript
-// Example: src/services/notifications/notificationGrid.ts
+### Service File Naming Convention
 
-import axios from "axios";
+- **GET operations**: `fetch-*.ts` (e.g., `fetch-notification-detail.ts`)
+- **POST operations**: `post-*.ts` (e.g., `post-create-rank.ts`)
+- **PUT operations**: `put-*.ts` (e.g., `put-update-notification.ts`)
+- **DELETE operations**: `delete-*.ts` (e.g., `delete-notification.ts`)
+- **Generic operations**: kebab-case with descriptive names (e.g., `notification-grid.ts`, `cards.ts`)
+
+### Service Function Naming Convention
+
+- Use verb + noun pattern: `fetchNotificationGrid`, `createNotification`, `updateOutage`
+- Use `fetch*` for GET operations
+- Use `create*` for POST operations
+- Use `update*` for PUT operations
+- Use `delete*` for DELETE operations
+
+```typescript
+// Example: src/services/notifications/notification-grid.ts
+
+import { getFormDataPost } from "@/lib/api-method/api-method-functions";
 
 export interface NotificationListParams {
   page?: number;
@@ -1034,13 +1050,13 @@ export interface Notification {
 }
 
 // GET list
-export const fetchNotifications = async (params: NotificationListParams) => {
-  const response = await axios.get<{
-    items: Notification[];
-    totalCount: number;
-  }>("/api/notifications", { params });
-  return response.data;
-};
+export async function fetchNotificationGrid(params: NotificationListParams) {
+  return await getFormDataPost<{ items: Notification[]; totalCount: number }>({
+    endPoint: "check-notification-grid",
+    type: "post",
+    formData: { filtersAndSorting: { ...params } },
+  });
+}
 
 // GET by ID
 export const fetchNotificationById = async (id: number) => {
@@ -1113,6 +1129,30 @@ const routes: RouteObject[] = [
   { path: "/bildirimler", element: <Bildirim /> },
   // ... more routes
 ];
+```
+
+### Export Patterns
+
+**Page Components**: All page components use **default exports** for consistency:
+
+```tsx
+// ✅ Correct
+const Dashboard = () => { ... };
+export default Dashboard;
+
+// ❌ Avoid named exports for pages
+export const Dashboard = () => { ... };
+```
+
+**UI Components**: Use **named exports** for reusable components:
+
+```tsx
+// ✅ Correct
+export const Button: React.FC<ButtonProps> = ({ ... }) => { ... };
+
+// ✅ Also acceptable
+const Button: React.FC<ButtonProps> = ({ ... }) => { ... };
+export default Button;
 ```
 
 ### Protected Routes
@@ -1439,10 +1479,14 @@ export const Button = ({ variant = "primary", disabled, children }) => {
 
 ### 1. **File Naming Conventions**
 
-- **Components**: PascalCase (`DashboardCards.tsx`)
-- **Utilities/Helpers**: kebab-case (`format-date.ts`)
-- **Styles**: kebab-case (`dashboard-cards.scss`)
-- **Types**: kebab-case (`notification-types.ts`)
+- **Page Components**: PascalCase (`Dashboard.tsx`, `UnPlannedOutages.tsx`) - use default exports
+- **UI Components**: lowercase (`button.tsx`, `table.tsx`, `card.tsx`) - some exceptions use PascalCase (`Input.tsx`, `Toggle.tsx`)
+- **Page-Specific Components**: PascalCase (`DashboardCards.tsx`, `NotificationTable.tsx`)
+- **Utilities/Helpers**: kebab-case (`format-date.ts`, `get-class-names.ts`)
+- **Services**: kebab-case (`notification-grid.ts`, `fetch-notification-detail.ts`, `post-create-rank.ts`)
+- **Hooks**: kebab-case (`use-notification-detail.ts`, `use-create-rank-logic.ts`)
+- **Styles**: kebab-case (`button.scss`, `dashboard-cards.scss`)
+- **Types**: kebab-case (`notification-types.ts`) - interface names use PascalCase without `I` prefix (`TableProps`, `ButtonProps`)
 
 ### 2. **Component Structure**
 

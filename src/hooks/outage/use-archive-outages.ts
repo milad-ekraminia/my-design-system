@@ -1,4 +1,4 @@
-import { postArchiveOutages } from "@/services/outages/archiveOutage";
+import { postArchiveOutages } from "@/services/outages/post-archive-outage";
 import { useMutation } from "@tanstack/react-query";
 
 export const useArchiveOutage = () => {

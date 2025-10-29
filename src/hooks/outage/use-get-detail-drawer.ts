@@ -9,7 +9,7 @@ import {
   fetchOutageDetailTierLists,
   fetchOutageDetailWithOmp,
   fetchOutageDetailWithOutage,
-} from "@/services/outages/outageDetail";
+} from "@/services/outages/fetch-outage-detail";
 import {
   OutageNodeDetail,
   StationInfoByType,
@@ -30,7 +30,7 @@ export const useOutageDetailWithOutage = ({
   ompId?: number;
   version?: any;
   nodeType?: "simulation" | "historical" | "outage";
-  forceEnabled?: boolean; 
+  forceEnabled?: boolean;
 }) => {
   return useQuery<StationInfoByType | OutageNodeDetail, Error>({
     queryKey: [
@@ -199,10 +199,9 @@ export const useOutageDetailListDocuments = ({
   outageId: number;
 
   appliedFilters?: TableFilter[];
-  page?:any;
-  pageSize?:any;
+  page?: any;
+  pageSize?: any;
 }) => {
-
   return useQuery({
     queryKey: ["CheckOutageDocumentList", outageId, appliedFilters],
 

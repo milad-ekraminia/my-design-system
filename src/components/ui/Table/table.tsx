@@ -5,7 +5,7 @@ import {
   getExpandedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { ExpandedState, ITableProps } from "@/types/components/ui/table";
+import { ExpandedState, TableProps } from "@/types/components/ui/table";
 import TableHeader from "./table-head/table-head";
 import TableRow from "./table-row/table-row";
 import "./table.scss";
@@ -13,7 +13,7 @@ import Pagination from "@/components/ui/Table/pagination/Pagination";
 import { getClassNames } from "@/helpers/get-class-names";
 import noData from "@/assets/images/no-table-data.svg";
 
-interface ITablePropsWithSorting<T> extends ITableProps<T> {
+interface TablePropsWithSorting<T> extends TableProps<T> {
   currentSort?: { field: string; direction: "Asc" | "Desc" } | null;
   onSortChange?: (field: string, direction: "Asc" | "Desc") => void;
   columnOrder: any;
@@ -53,8 +53,8 @@ const Table = <T,>({
   totalCount,
   setColumnOrder,
   columnOrder,
-}: ITablePropsWithSorting<T>) => {
-  console.log("🚀 ~ Table ~ onFilterClear:", onFilterClear)
+}: TablePropsWithSorting<T>) => {
+  console.log("🚀 ~ Table ~ onFilterClear:", onFilterClear);
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const [columnSizing, setColumnSizing] = useState({});
 

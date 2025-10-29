@@ -20,7 +20,7 @@ import {
   arrayMove,
 } from "@dnd-kit/sortable";
 import SortableHeaderCell from "../sortable-header-cell/sortable-header-cell";
-interface IHeaderProps {
+interface HeaderProps {
   headerGroups: HeaderGroup<any>[];
   data: any;
   selectRowsHandler?: (id: number, isAll?: boolean) => void;
@@ -60,7 +60,7 @@ const TableHeaderMemo = ({
   setColumnOrder,
   onFilterClear: _onFilterClear,
   columnSizing: _columnSizing,
-}: IHeaderProps) => {
+}: HeaderProps) => {
   const thRef = useRef<HTMLTableCellElement>(null);
   const sensors = useSensors(useSensor(PointerSensor));
 

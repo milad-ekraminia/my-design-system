@@ -3,9 +3,9 @@ import { Loader } from "@/components/ui/loader/loader";
 import { RouteObject } from "react-router-dom";
 
 // Inline small, lightweight pages
-import { Unauthorized } from "@/pages/unauthorized/Unauthorized";
-import { NotFound } from "@/pages/not-found/NotFound";
-import { ServerError } from "@/pages/server-error/ServerError";
+import Unauthorized from "@/pages/unauthorized/Unauthorized";
+import NotFound from "@/pages/not-found/NotFound";
+import ServerError from "@/pages/server-error/ServerError";
 import TestPage from "@/components/ui/dummy-table/test";
 
 // Lazy-load heavy or feature pages

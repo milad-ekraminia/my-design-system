@@ -1,12 +1,12 @@
 import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { ChevronRightSvg } from "@/assets/icons/chevron-right-svg";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
-import { ITableProps } from "@/types/components/ui/table";
+import { TableProps } from "@/types/components/ui/table";
 import { flexRender, Row } from "@tanstack/react-table";
 import React, { useEffect, useRef } from "react";
 
-interface ITableRowProps<T>
-  extends Pick<ITableProps<T>, "columns">,
+interface TableRowProps<T>
+  extends Pick<TableProps<T>, "columns">,
     React.HTMLProps<HTMLTableRowElement> {
   rowIndex: number;
   row: Row<T>;
@@ -35,7 +35,7 @@ const TableRowMemo = <T,>({
   selectedItem,
   handleContextMenu,
   idKey,
-}: ITableRowProps<T>) => {
+}: TableRowProps<T>) => {
   const isExpanded = row.getIsExpanded();
   const rowRef = useRef<HTMLTableRowElement>(null);
 

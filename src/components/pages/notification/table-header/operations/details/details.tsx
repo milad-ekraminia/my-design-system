@@ -10,10 +10,10 @@ import { DetailTableLog } from "./detail-table-log";
 import { NotificationItemType } from "@/types/components/pages/notification";
 import { useNotificationDetail } from "@/hooks/notifications/use-notification-detail";
 import { Loader } from "@/components/ui/loader/loader";
-interface IDetails {
+interface Details {
   notificationId: number;
 }
-const Details = ({ notificationId }: IDetails) => {
+const Details = ({ notificationId }: Details) => {
   const { t } = useTranslation();
   const { data, isLoading, isPending } = useNotificationDetail({
     notificationId,

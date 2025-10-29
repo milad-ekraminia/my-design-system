@@ -2,8 +2,8 @@ import Drawer from "@/components/ui/drawer/drawer";
 import Tabs from "@/components/ui/tabs/tabs";
 import { createUnplannedOutageSelectOptions } from "@/helpers/data/notification";
 
-import { DrawerFormsOmp } from "./create-unplanned-outage.tsx/drawer-forms-omp";
-import { DrawerFormsAddress } from "./create-unplanned-outage.tsx/drawer-forms-address";
+import { DrawerFormsOmp } from "./drawer-forms-omp";
+import { DrawerFormsAddress } from "./drawer-forms-address";
 import { useDrawerFormLogic } from "@/hooks/notifications/use-drawer-form-logic";
 interface DrawerProps {
   isOpen: boolean;

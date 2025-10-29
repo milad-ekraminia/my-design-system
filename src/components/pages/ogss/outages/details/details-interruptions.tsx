@@ -71,7 +71,7 @@ export const DetailInterruptions = ({
     fetchHook: useFetchOutageDetailCombinedDeductions,
     getRowId: (item: any) => item.id,
   });
-  const detailInteruptionColumn = detailInteruptionColumnConfig(
+  const detailInterruptionColumn = detailInteruptionColumnConfig(
     handleRowClick,
     NodeElementHandler,
     highlightedNodes?.markedOutage,
@@ -81,7 +81,7 @@ export const DetailInterruptions = ({
 
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName,
-    allColumns: detailInteruptionColumn,
+    allColumns: detailInterruptionColumn,
   });
 
   useEffect(() => {

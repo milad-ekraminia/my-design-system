@@ -1,6 +1,6 @@
-import { SettingsSmsManagmentCards } from "@/components/pages/settings/cards/settings-sms-managment-cards";
-import { SettingsUserManagmentCards } from "./cards/settings-user-managment-cards";
-import SettingsDataManagmentCards from "./cards/settings-data-managment-cards";
+import { SettingsSmsManagmentCards } from "@/components/pages/settings/cards/settings-sms-management-cards";
+import { SettingsUserManagmentCards } from "./cards/settings-user-management-cards";
+import SettingsDataManagmentCards from "./cards/settings-data-management-cards";
 interface SettingsCardsProps {
   handleSectionClick: (section: string, title?: string) => void;
 }

@@ -5,7 +5,7 @@ import TreeChart from "@/components/ui/tree-chart/tree-chart";
 import { JSX, useState } from "react";
 import CancelNotification from "../../../shared/operations/cancel-notification";
 import { DetailDrawerWrapper } from "./details/details-drawer-wrapper";
-import { CreateUnplannedOutage as NotificationCreateUnplannedOutageForm } from "@/components/pages/notification/table-header/operations/craete-unplanned-outage";
+import { CreateUnplannedOutage as NotificationCreateUnplannedOutageForm } from "@/components/pages/notification/table-header/operations/create-unplanned-outage.tsx/create-unplanned-outage";
 import ArchiveOutage from "../../../shared/operations/archive-outage";
 import { EnergizeDrawer } from "../../../shared/operations/energize-drawer";
 import { useEnergizeInterruption } from "@/hooks/outage/use-energize-interruption";

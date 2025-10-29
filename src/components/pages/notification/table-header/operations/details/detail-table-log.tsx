@@ -11,10 +11,10 @@ import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 
-interface IDetailTableLog {
+interface DetailTableLog {
   notificationId: number;
 }
-export const DetailTableLog = ({ notificationId }: IDetailTableLog) => {
+export const DetailTableLog = ({ notificationId }: DetailTableLog) => {
   const tableName = "notificationDetailsTableLog";
   const dispatch = useDispatch();
 

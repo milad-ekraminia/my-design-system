@@ -5,10 +5,10 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { outageTreeDetailsTabs } from "@/helpers/data/outage-tree-detail";
-import { DetailInterruptions } from "./details/details-interuptions";
+import { DetailInterruptions } from "./details/details-interruptions";
 import DataDetails from "./details/data-details";
 import { DetailTreeNotifications } from "./details/details-notification";
-import { DetailTreeDevices } from "./details/detailts-device";
+import { DetailTreeDevices } from "./details/details-device";
 import { DetailControlls } from "./details/detail-controlls";
 import { searchNodeInTree } from "@/helpers/get-matching-node-names";
 import {

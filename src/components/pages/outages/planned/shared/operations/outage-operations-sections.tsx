@@ -5,7 +5,7 @@ import TreeChart from "@/components/ui/tree-chart/tree-chart";
 import { JSX, useState } from "react";
 import { CreatePlannedOutageForm } from "./create-planned-outage";
 import { DetailDrawerWrapper } from "./details-drawer-wrapper";
-import { CreateUnplannedOutage as NotificationCreateUnplannedOutageForm } from "@/components/pages/notification/table-header/operations/craete-unplanned-outage";
+import { CreateUnplannedOutage as NotificationCreateUnplannedOutageForm } from "@/components/pages/notification/table-header/operations/create-unplanned-outage.tsx/create-unplanned-outage";
 import ArchiveOutage from "../../../shared/operations/archive-outage";
 import CancelNotification from "../../../shared/operations/cancel-notification";
 import { usePlannedEnergizeInterruption } from "@/hooks/outage/planned-outage/use-planned-energize-interruption";
@@ -149,49 +149,49 @@ const OutageOperationSections = ({
         />
       ) : null}
       {/* create planned outage */}
-        <NotificationCreateUnplannedOutageForm
-          drawerValues={drawerValues}
-          onClose={() => {
-            setIsDrawerOpen(false);
-          }}
-          isOpen={drawerValues?.formType == "plansiz"  && isDrawerOpen}
-        />
+      <NotificationCreateUnplannedOutageForm
+        drawerValues={drawerValues}
+        onClose={() => {
+          setIsDrawerOpen(false);
+        }}
+        isOpen={drawerValues?.formType == "plansiz" && isDrawerOpen}
+      />
       {/* energize drawer */}
-        <EnergizeDrawer
-          isDrawerOpen={drawerValues?.type == "energy"  && isDrawerOpen}
-          setIsDrawerOpen={setIsDrawerOpen}
-          drawerValues={drawerValues}
-          selectedRows={selectedRows}
-          outageData={outageData}
-          idKey="plannedOutageId"
-          useMutationHook={usePlannedEnergizeInterruption}
-          invalidateKeys={[
-            ["awaitingPlannedoutages"],
-            ["approvedPlannedoutages"],
-            ["GetPlannedStatusCountOne"],
-            ["GetPlannedStatusCountTwo"],
-            ["GetPlannedStatusCountThree"],
-          ]}
-        />
+      <EnergizeDrawer
+        isDrawerOpen={drawerValues?.type == "energy" && isDrawerOpen}
+        setIsDrawerOpen={setIsDrawerOpen}
+        drawerValues={drawerValues}
+        selectedRows={selectedRows}
+        outageData={outageData}
+        idKey="plannedOutageId"
+        useMutationHook={usePlannedEnergizeInterruption}
+        invalidateKeys={[
+          ["awaitingPlannedoutages"],
+          ["approvedPlannedoutages"],
+          ["GetPlannedStatusCountOne"],
+          ["GetPlannedStatusCountTwo"],
+          ["GetPlannedStatusCountThree"],
+        ]}
+      />
 
       {/* create unplanned outage form  */}
-        <CreatePlannedOutageForm
-          drawerValues={drawerValues}
-          onClose={() => {
-            setIsDrawerOpen(false);
-          }}
-          isOpen={drawerValues?.formType == "planlı" && isDrawerOpen}
-          data={outageData}
-          selectedRows={selectedRows}
-        />
+      <CreatePlannedOutageForm
+        drawerValues={drawerValues}
+        onClose={() => {
+          setIsDrawerOpen(false);
+        }}
+        isOpen={drawerValues?.formType == "planlı" && isDrawerOpen}
+        data={outageData}
+        selectedRows={selectedRows}
+      />
       {/* detail drawer */}
-        <DetailDrawerWrapper
-          selectedRows={selectedRows}
-          isDrawerOpen={drawerValues?.type == "data" && isDrawerOpen}
-          closeDrawer={() => {
-            setIsDrawerOpen(false);
-          }}
-        />
+      <DetailDrawerWrapper
+        selectedRows={selectedRows}
+        isDrawerOpen={drawerValues?.type == "data" && isDrawerOpen}
+        closeDrawer={() => {
+          setIsDrawerOpen(false);
+        }}
+      />
       {/* tree drawer */}
       <Drawer
         isOpen={treeChartModal}

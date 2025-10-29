@@ -53,13 +53,13 @@ const TableHeaderMemo = ({
   appliedFilters = [],
   onFilterChange,
   onFilterSubmit,
-  onFilterClear,
   removeFilterByKey,
   currentSort,
   onSortChange,
-  columnSizing,
   columnOrder,
   setColumnOrder,
+  onFilterClear: _onFilterClear,
+  columnSizing: _columnSizing,
 }: IHeaderProps) => {
   const thRef = useRef<HTMLTableCellElement>(null);
   const sensors = useSensors(useSensor(PointerSensor));
@@ -97,7 +97,6 @@ const TableHeaderMemo = ({
       onSortChange(columnId, "Desc");
     }
   };
-  
 
   return (
     <thead className="table-head" data-testid="header">

@@ -4,12 +4,12 @@ import { FolderArchiveSvg } from "@/assets/icons/folder-archive-svg";
 import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { NetworkSvg } from "@/assets/icons/network-svg";
 import { getClassNames } from "@/helpers/get-class-names";
-import CreateLevel from "./create-level";
 import { OutageEnergySvg } from "@/assets/icons/outage-energy-svg";
 import { tooltipHandler } from "@/helpers/outage-tooltip-handler";
 import { OutageItemType } from "@/types/components/pages/outage";
 import { MergeOutageSvg } from "@/assets/icons/merge-outage-svg";
 import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
+import { FolderCheckMarkSvg } from "@/assets/icons/folder-check-mark-svg";
 
 interface OperationsProps {
   selectedRows: number[];
@@ -37,14 +37,14 @@ const OutageOperationContent = ({
   const chosenData = outageData?.find(
     (item: OutageItemType) => selectedRows[0] == item.outageId
   );
-    const createOutageHandler = () => {
-      setIsDrawerOpen(!isDrawerOpen);
-      setDrawerValues({
-        title: "Plansız Kesinti Oluştur",
-        formType: "plansız",
-        type: "form",
-      });
-    };
+  const createOutageHandler = () => {
+    setIsDrawerOpen(!isDrawerOpen);
+    setDrawerValues({
+      title: "Plansız Kesinti Oluştur",
+      formType: "plansız",
+      type: "form",
+    });
+  };
   const selectLength = selectedRows?.length;
   const canArchive = () => {
     let status = true;
@@ -73,13 +73,6 @@ const OutageOperationContent = ({
 
   return (
     <div className="menu-container">
-      {/* <AssignToInterruption
-        setDrawerValues={setDrawerValues}
-        setIsDrawerOpen={setIsDrawerOpen}
-        isDrawerOpen={isDrawerOpen}
-        selectedRows={selectedRows}
-        tooltipHandler={tooltipHandler}
-      /> */}
       <button
         className={getClassNames("menu-item", [
           [selectLength != 0, "disabled"],
@@ -120,10 +113,28 @@ const OutageOperationContent = ({
           </div>
         </div>
       </button>
-      <CreateLevel
-        selectedRows={selectedRows}
-        tooltipHandler={tooltipHandler}
-      />
+      <button
+        className={getClassNames("menu-item", [
+          [selectedRows?.length != 1 || chosenData?.status != 1, "disabled"],
+        ])}
+        disabled={selectedRows?.length != 1 || chosenData?.status != 1}
+        onClick={() => {
+          optionsHandler("create-rank");
+        }}
+      >
+        <div className="menu-item__tooltip">
+          <span>
+            {tooltipHandler("one", selectedRows?.length) ??
+              "İlgili aksiyon sadece açık kesintiler için yapılabilir."}
+          </span>
+        </div>
+        <div className="menu-item-text">
+          <div className="menu-item-text-title">
+            <FolderCheckMarkSvg />
+            <span>Kademe Oluştur</span>
+          </div>
+        </div>
+      </button>
       <button
         className={getClassNames("menu-item", [
           [

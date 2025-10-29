@@ -20,7 +20,9 @@ export const cbsSchema = yup.object({
   importance: yup.string().required("Önem derecesi zorunludur"),
   description: yup.string().optional(),
 });
-export type AddressFormValues = yup.InferType<typeof createUnplannedOutageSchema>;
+export type AddressFormValues = yup.InferType<
+  typeof createUnplannedOutageSchema
+>;
 export type CBSFormValues = yup.InferType<typeof cbsSchema>;
 export type DrawerFormValues = AddressFormValues | CBSFormValues;
 export const plannedOutageSchema = yup.object().shape({

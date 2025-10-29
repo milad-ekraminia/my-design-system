@@ -188,6 +188,7 @@ export const useOutageActions = (
    * You can pass an optional `selectedRows` array if needed.
    */
   const optionsHandler = (option: string, selectedRows?: number[]) => {
+    console.log("🚀 ~ optionsHandler ~ option:", option)
     switch (option) {
       case "cancel-notif":
         setIsModalOpen((prev) => !prev);
@@ -385,13 +386,20 @@ export const useOutageActions = (
         });
         break;
       case "merge-outages":
-        console.log('OutageOperationSections' )
         setIsModalOpen((prev) => !prev);
         setModalValues({
           title: "Birleştirilen Kesintiler",
           description: "",
           type: "merge-outage",
           text: <></>,
+        });
+        break;
+      case "create-rank":
+        setIsDrawerOpen((prev) => !prev);
+        setDrawerValues({
+          title: "Kademe Oluştur",
+          type: "create-rank",
+          formType: "",
         });
         break;
       default:

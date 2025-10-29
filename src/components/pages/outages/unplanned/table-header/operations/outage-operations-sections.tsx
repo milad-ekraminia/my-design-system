@@ -13,6 +13,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 import * as yup from "yup";
 import { OutageMerge } from "./merge-outage/outage-merge";
+import { CreateRank } from "./create-rank/create-rank";
 
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -91,12 +92,13 @@ const OutageOperationSections = ({
     },
   });
   const [chosenRows, setChosenRows] = useState<number[]>([]);
+  console.log(
+    "🚀 ~ OutageOperatsfsefionSections ~ chosenRows:",
+    drawerValues?.type,
+    isDrawerOpen,
+    drawerValues?.formType == "create-rank"
+  );
 
-      console.log(
-        "🚀 ~ OutageOperationSections ~ modalValues:",
-        modalValues,
-        isModalOpen
-      );
   return (
     <>
       {modalValues?.type == "cancel-notif" ||
@@ -228,6 +230,14 @@ const OutageOperationSections = ({
           invalidateKeys={unPlannedOutageKeys}
         />
       ) : null}
+      <CreateRank
+        drawerValues={drawerValues}
+        onClose={() => {
+          setIsDrawerOpen(false);
+        }}
+        isOpen={drawerValues?.type == "create-rank" && isDrawerOpen}
+        selectedRows={selectedRows}
+      />
     </>
   );
 };

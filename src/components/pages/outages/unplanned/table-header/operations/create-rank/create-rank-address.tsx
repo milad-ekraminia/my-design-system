@@ -38,7 +38,7 @@ export const CreateRankAddress = ({
   isOmpDataLoading: any;
 }) => {
   return (
-    <div className="notification-drawer-forms-cotainer__content-adress">
+    <div className="outage-drawer-forms-cotainer__content-adress">
       {/* City */}
       <Controller
         name="city"

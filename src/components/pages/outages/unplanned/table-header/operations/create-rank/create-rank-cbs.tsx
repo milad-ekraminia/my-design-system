@@ -9,7 +9,7 @@ export const CreateRankCbs = ({
   control: any;
 }) => {
   return (
-    <div className="notification-drawer-forms-cotainer__content-omp">
+    <div className="outage-drawer-forms-cotainer__content-omp">
       <Controller
         name="cbsId"
         control={control}

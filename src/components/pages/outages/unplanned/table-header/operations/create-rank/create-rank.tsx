@@ -49,9 +49,17 @@ export const CreateRank = ({
       onSubmit={handleSubmit(onSubmit)}
       title={drawerValues?.title}
     >
-      <div className="notification-drawer-forms-cotainer">
+      <div className="outage-drawer-forms-cotainer">
         <Tabs tabs={tabs} activeTab={activeTab} onTabClick={setActiveTab} />
-        <div className="notification-drawer-forms-cotainer__content">
+        <div className="outage-drawer-forms-cotainer__content">
+          <div className="outage-drawer-forms-cotainer__content-id">
+            <span className="outage-drawer-forms-cotainer__content-id-title">
+              Kesinti Numarası:
+            </span>
+            <span className="outage-drawer-forms-cotainer__content-id-value">
+              {selectedRows?.[0]}
+            </span>
+          </div>
           {activeTab === "Address" ? (
             <CreateRankAddress
               errors={errors}
@@ -68,10 +76,7 @@ export const CreateRank = ({
               {...loadingStates}
             />
           ) : (
-            <CreateRankCbs
-              errors={errors}
-              control={control}
-            />
+            <CreateRankCbs errors={errors} control={control} />
           )}
           <button type="submit" style={{ display: "none" }} />
         </div>

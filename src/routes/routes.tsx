@@ -55,8 +55,6 @@ const routes: RouteObject[] = [
     element: withLoader(<OGSSHistoricalNetwork />),
   },
   { path: "/test", element: withLoader(<TestPage />) },
-
-  // Small pages inline (no lazy to avoid extra requests)
   { path: "/unauthorized", element: <Unauthorized /> },
   { path: "/not-found", element: <NotFound /> },
   { path: "/server-error", element: <ServerError /> },

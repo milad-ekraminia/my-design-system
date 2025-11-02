@@ -34,6 +34,18 @@ const ApprovedOutageOperationContent = ({
 
   //   return status;
   // };
+  const canDelete = () => {
+    let status = true;
+    selectedRows?.map((row) => {
+      const outageItem = outageData?.find(
+        (item: any) => row == item.plannedOutageId
+      );
+      if (outageItem?.statusCode != 1 || outageItem?.statusCode != 2) status = false;
+      else status = true;
+    });
+
+    return status;
+  };
   return (
     <div className="menu-container menu-container-approved ">
       <button
@@ -130,15 +142,18 @@ const ApprovedOutageOperationContent = ({
       </button>
       <button
         className={getClassNames("menu-item", [
-          [selectedRows?.length < 1, "disabled"],
+          [selectedRows?.length < 1 || !canDelete(), "disabled"],
         ])}
-        disabled={selectedRows?.length < 1}
+        disabled={selectedRows?.length < 1 || !canDelete()}
         onClick={() => {
           optionsHandler("cancel-notif", selectedRows);
         }}
       >
         <div className="menu-item__tooltip">
-          <span>{tooltipHandler("oneOrTwo", selectLength)}</span>
+          <span>
+            {tooltipHandler("oneOrTwo", selectLength) ??
+              "İlgili aksiyon sadece onay sürecinde gerçekleştirilebilir."}
+          </span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">

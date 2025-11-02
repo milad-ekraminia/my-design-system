@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.38] - 2025-10-24
+
+- Planlı Kesintiler - Kesinti Detay - 'İzlenme Durumu' bilgisi 'Kesinti Durumu' olarak değiştirildi. Enum olarak PlannedOutageType kullanıldı.
+- Dashboard - Bildirimler = Map tooltipine scada, osos ve crm detay bilgileri eklendi.
+- Raporlar sayfasında ilk 4 rapor aktif olacak şekilde düzenlendi. Diğerleri için butonlar disabled yapıldı ve 'Bu alan ilerleyen versiyonlarda aktif olacaktır' tooltipi eklendi.
+- Dokümanlar tabine filtre özelliği eklendi.
+- Kesintiye Enerji Ver operasyon koşulu statusCode 2 yerine 3 olarak güncellendi.
+- Bildirim detay api bağlantısı yapıldı. Öncesinde tablodan okuma yapılıyordu.
+- Default page size 20 olarak güncellendi.
+
 ## [1.0.37] - 2025-10-21
 
 - Dashboard - Enerjisiz Abone Sayısı - Toplam Abone Sayısı formatı düzeltildi.

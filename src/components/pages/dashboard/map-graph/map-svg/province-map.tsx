@@ -11,11 +11,11 @@ export const ProvinceMap = ({ data }: ProvinceMapProps) => {
   const [tooltip, setTooltip] = useState<OverviewTooltipDataType | null>(null);
 
   const getColorByOutageRate = (outageRate = 0): string => {
-    if (outageRate === 0) return "#E4E7EC"; // Bildirim Yok
-    if (outageRate > 0 && outageRate < 10) return "#FEF0C7";
-    if (outageRate >= 10 && outageRate < 50) return "#FEDF89";
-    if (outageRate >= 50 && outageRate < 100) return "#FDB022";
-    if (outageRate >= 100 && outageRate < 200) return "#F79009";
+    if (outageRate === 0) return "#EFF8FF"; // Bildirim Yok
+    if (outageRate > 0 && outageRate < 10) return "#D1E9FF";
+    if (outageRate >= 10 && outageRate < 50) return "#B2DDFF";
+    if (outageRate >= 50 && outageRate < 100) return "#FEDF89";
+    if (outageRate >= 100 && outageRate < 200) return "#FEC84B";
     return "#F97066";
   };
   const getColorByOutageLabelRate = (outageRate = 0): string => {

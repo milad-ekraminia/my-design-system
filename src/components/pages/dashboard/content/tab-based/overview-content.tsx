@@ -5,11 +5,11 @@ import { useNumberOfOutagesCityAndDistrict } from "@/hooks/dashboard";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 
 const overviewLegendItems = [
-  { label: "Kesinti Yok", color: "#E4E7EC" },
-  { label: "0-10", color: "#FEF0C7" },
-  { label: "10-50", color: "#FEDF89" },
-  { label: "50-100", color: "#FDB022" },
-  { label: "100-200", color: "#F79009" },
+  { label: "Kesinti Yok", color: "#EFF8FF" },
+  { label: "0-10", color: "#D1E9FF" },
+  { label: "10-50", color: "#B2DDFF" },
+  { label: "50-100", color: "#FEDF89" },
+  { label: "100-200", color: "#FEC84B" },
   { label: "200+", color: "#F97066" },
 ];
 

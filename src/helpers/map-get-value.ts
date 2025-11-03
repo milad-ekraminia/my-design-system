@@ -96,11 +96,11 @@ export const getTooltipInfo = (
 
 export const getOutageColor = (value: string): string => {
   console.log("🚀 ~ getOutageColor ~ value:", value)
-  if (value === "0") return "#E4E7EC";
-  if (value === "0-1") return "#FEF0C7";
-  if (value === "1-2") return "#FEDF89";
-  if (value === "2-5") return "#FDB022";
-  if (value === "5-10") return "#F79009";
+  if (value === "0") return "#EFF8FF";
+  if (value === "0-1") return "#D1E9FF";
+  if (value === "1-2") return "#B2DDFF";
+  if (value === "2-5") return "#FEDF89";
+  if (value === "5-10") return "#FEC84B";
   return "#F97066";
 };
 export const getOutageLabelColor = (value: string): string => {
@@ -113,11 +113,11 @@ export const getOutageLabelColor = (value: string): string => {
   return "#101828";
 };
 export const getNotificationColor = (value: number): string => {
-  if (value === 0) return "#E4E7EC"; // Bildirim Yok
-  if (value > 0 && value <= 100) return "#FEF0C7"; // 0–100
-  if (value > 100 && value <= 1000) return "#FEDF89"; // 100–1K
-  if (value > 1000 && value <= 2000) return "#FDB022"; // 1K–2K
-  if (value > 2000 && value <= 5000) return "#F79009"; // 2K–5K
+  if (value === 0) return "#EFF8FF"; // Bildirim Yok
+  if (value > 0 && value <= 100) return "#D1E9FF"; // 0–100
+  if (value > 100 && value <= 1000) return "#B2DDFF"; // 100–1K
+  if (value > 1000 && value <= 2000) return "#FEDF89"; // 1K–2K
+  if (value > 2000 && value <= 5000) return "#FEC84B"; // 2K–5K
   return "#F97066"; // 5K+
 };
 export const getNotificationLabelColor = (value: number): string => {

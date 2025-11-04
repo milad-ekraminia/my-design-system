@@ -28,7 +28,7 @@ export const useDrawerFormLogic = ({
   onClose: () => void;
   isOpen?: boolean;
 }) => {
-const [activeTab, setActiveTab] = useState<"Address" | "CBS">("Address");
+  const [activeTab, setActiveTab] = useState<"Address" | "CBS">("Address");
   const [autoFill, setAutoFill] = useState(false);
   const [hasAutoFilled, setHasAutoFilled] = useState(false);
 
@@ -36,8 +36,6 @@ const [activeTab, setActiveTab] = useState<"Address" | "CBS">("Address");
     () => (activeTab === "Address" ? createUnplannedOutageSchema : cbsSchema),
     [activeTab]
   );
-
-
 
   const defaultValuesByTab: Record<"Address" | "CBS", DrawerFormValues> = {
     Address: {
@@ -57,7 +55,7 @@ const [activeTab, setActiveTab] = useState<"Address" | "CBS">("Address");
       description: "",
     },
   };
-const defaultValues = defaultValuesByTab[activeTab];
+  const defaultValues = defaultValuesByTab[activeTab];
 
   const {
     control,
@@ -138,7 +136,7 @@ const defaultValues = defaultValuesByTab[activeTab];
       (d: any) => d.districtCode === data.districtCode
     );
     if (exists) setValue("district", data.districtCode);
-  }, [districts, autoFilledData, setValue, isOpen]);
+  }, [districts, autoFilledData, setValue, isOpen, selectedRows]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -150,8 +148,26 @@ const defaultValues = defaultValuesByTab[activeTab];
       (n: any) => n.neighbourhoodCode === data.neighbourhoodCode
     );
     if (exists) setValue("neighborhood", data.neighbourhoodCode);
-  }, [neighbourhoods, autoFilledData, setValue, isOpen]);
+  }, [neighbourhoods, autoFilledData, setValue, isOpen, selectedRows]);
+  useEffect(() => {
+    if (!isOpen) return;
 
+    const data = stationIds?.data;
+    if (!data || !fullAddressData?.length) return;
+
+    const exists = fullAddressData.some((n: any) => n.stationId === data);
+    if (exists) setValue("stationId", data);
+  }, [fullAddressData, data, setValue, isOpen, selectedRows]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const data = stationIds?.data;
+    if (!data || !ompData?.length) return;
+
+    const ompItem = ompData.find((n: any) => n.stationId === data);
+    if (ompItem) setValue("cbsId", ompItem.cbsid);
+  }, [stationIds, ompData, setValue, isOpen, selectedRows]);
   useEffect(() => {
     if (!isOpen) return;
 

@@ -55,7 +55,17 @@ export const AssignToInterruption = ({
         rowData,
       })
     );
-
+  const handleIdClickNotification = (type: string, id: number) => {
+    dispatch(
+      openDrawer({
+        title: "TBC524",
+        type,
+        id: id,
+        rowData: id,
+      })
+    );
+    setShowModal(false);
+  };
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName,
     allColumns: assignInterupttionColumns(
@@ -176,7 +186,7 @@ export const AssignToInterruption = ({
             <NotificationSummaryText
               selectedRows={selectedRows}
               chosenValue={chosenValue}
-              onIdClick={() => {}}
+              onIdClick={handleIdClickNotification}
               isAssignable
             />
           }

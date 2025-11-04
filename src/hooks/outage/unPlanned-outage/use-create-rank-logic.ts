@@ -1,4 +1,3 @@
-// hooks/useDrawerFormLogic.ts
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -118,7 +117,6 @@ export const useCreateRankLogic = ({
     ["archiveOutageCount"],
     ["outages"],
   ];
-  
 
   const onSubmit = (values: typeof defaultValues) => {
     const dataParams: any = {

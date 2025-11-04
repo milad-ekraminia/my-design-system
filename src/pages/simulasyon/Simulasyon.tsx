@@ -2,7 +2,7 @@ import { useState, useCallback } from "react";
 import MainLayout from "@/components/layouts/page-layout/main-layout";
 import { Input } from "@/components/ui/input/Input";
 import { Button } from "@/components/ui/button/button";
-import { fetchTreeNodes } from "@/services/tree/treeNodes";
+import { fetchTreeNodes } from "@/services/tree/fetch-tree-nodes";
 import "./simulasyon.scss";
 import SimulationTreeChart from "@/components/ui/tree-chart/simulation-tree-chart";
 

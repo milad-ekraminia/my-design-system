@@ -1,4 +1,4 @@
-import { PostFileUpload } from "@/services/file-upload";
+import { PostFileUpload } from "@/services/post-file-upload";
 import { useMutation } from "@tanstack/react-query";
 
 export const useFileUpload = () => {

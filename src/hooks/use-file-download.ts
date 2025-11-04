@@ -1,4 +1,4 @@
-import { PostFileDownload } from "@/services/file-download";
+import { PostFileDownload } from "@/services/post-file-download";
 import { useMutation } from "@tanstack/react-query";
 
 export const useFileDownload = () => {

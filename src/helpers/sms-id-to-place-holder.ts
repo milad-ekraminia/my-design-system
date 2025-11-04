@@ -35,8 +35,8 @@ const smsValues: Record<string, string> = {
   "Tesisat Numarası": "123456",
   "Abone Numarası": "654321",
   "Planlı Kesinti Nedeni": "Planlı bakım çalışması",
-  "Plansız Kesinti Başlangıç": "01.01.2030 14:00:00",
-  "Plansız Kesinti Bitiş": "01.01.2030 18:00:00",
+  "Plansız Başlangıç Tarihi": "01.01.2030 14:00:00",
+  "Plansız Bitiş Tarihi": "01.01.2030 18:00:00",
   "Plansız Kesinti Nedeni": "Müteahhit çalışması",
 };
 export function replacePlaceholders(template: string) {

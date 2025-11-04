@@ -1,5 +1,5 @@
 import { transformTreeData } from "@/helpers/tree-utils";
-import { fetchTreeNodes } from "@/services/tree/treeNodes";
+import { fetchTreeNodes } from "@/services/tree/fetch-tree-nodes";
 import { useQuery } from "@tanstack/react-query";
 
 export const useTreeData = ({

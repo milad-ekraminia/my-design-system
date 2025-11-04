@@ -1,7 +1,7 @@
 import { TableFilter } from "@/types/table-filter";
 import { JSX } from "react";
 
-export interface ITableProps<T> {
+export interface TableProps<T> {
   // todo will add type based on api
   columns: any[];
   data: T[];
@@ -50,6 +50,6 @@ export interface ITableProps<T> {
   onFilterSubmit?: () => void; // Called when user submits filter
   onFilterClear?: () => void; // Called when user clears filters
   removeFilterByKey?: (id: any) => void; // Called when user clears filters
-  noDataPlaceHolder?:string;
+  noDataPlaceHolder?: string;
 }
 export type ExpandedState = true | Record<string, boolean>;

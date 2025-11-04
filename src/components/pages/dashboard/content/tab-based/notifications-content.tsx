@@ -8,15 +8,17 @@ import { useTableColumns } from "@/hooks/use-table-columns";
 import { DataProps, DistrictsProps } from "@/types/components/pages/dashboard";
 
 const outageLegendItems = [
-  { label: "0 Bildirim", color: "#E4E7EC" },
-  { label: "0-1k Bildirim", color: "#D1E9FF" },
-  { label: "1k-2k Bildirim", color: "#84CAFF" },
-  { label: "2k-3k Bildirim", color: "#2E90FA" },
-  { label: "+3k Bildirim", color: "#1570EF" },
+  { label: "Bildirim Yok", color: "#EFF8FF" },
+  { label: "0-100", color: "#D1E9FF" },
+  { label: "100 - 1K", color: "#B2DDFF" },
+  { label: "1K - 2K", color: "#FEDF89" },
+  { label: "2K - 5K", color: "#FEC84B" },
+  { label: "5K+", color: "#F97066" },
 ];
 
+
 const NotificationsContent = () => {
-  const [provinceValue, setProvinceValue] = useState<number>(-1);
+  const [provinceValue, setProvinceValue] = useState<number>(10);
   const [cityValue, setCityValue] = useState<any>(-1);
 
   const { data, isLoading } = useNotificationSourceSystemCount();
@@ -24,7 +26,7 @@ const NotificationsContent = () => {
   const province = districts.find((elem) => elem.value === provinceValue);
   let filteredList: DataProps[] | DistrictsProps[] | undefined;
 
-  if (provinceValue > 0) {
+  if (provinceValue != 10 && provinceValue > 0) {
     const selectedCity = data?.find((elem) => elem.city === province?.id);
     filteredList = selectedCity?.districts; // DistrictsProps[]
   } else {
@@ -39,7 +41,7 @@ const NotificationsContent = () => {
       );
     }
   }
-  const isDistrictView = provinceValue > -1 || cityValue > -1;
+  const isDistrictView = provinceValue != 10 && provinceValue > 0;
 
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName: "dashboardNotificationTable",
@@ -55,7 +57,7 @@ const NotificationsContent = () => {
       />
       <Table
         data={
-          provinceValue === -1
+          provinceValue === 10
             ? filteredList?.map((elem: any, index: number) => ({
                 ...elem,
                 id: index + 1,
@@ -77,7 +79,7 @@ const NotificationsContent = () => {
         setColumnOrder={setColumnOrder}
         isLoading={isLoading}
         renderLoading={() => <div>Loading...</div>}
-        maxHeight="290px"
+        maxHeight="320px"
         hasPagination={false}
         headerChildren={
           <DashboardTableHeader

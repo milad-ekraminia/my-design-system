@@ -9,6 +9,7 @@ interface ModalProps {
   children: React.ReactNode;
   modalSize?: "sm" | "md" | "lg" | "full";
   styles?: any;
+  zIndex?: number;
 }
 
 const Modal: React.FC<ModalProps> = ({
@@ -17,14 +18,21 @@ const Modal: React.FC<ModalProps> = ({
   children,
   modalSize = "sm",
   styles,
+  zIndex = 1002,
 }) => {
   if (!isOpen) return null;
-
+  const contentStyle: React.CSSProperties = {
+    ...styles,
+    zIndex,
+  };
+  const backdropStyle: React.CSSProperties = {
+    zIndex: zIndex - 1,
+  };
   return ReactDOM.createPortal(
     <>
       <div
         className={`modal-content modal-content-${modalSize}`}
-        style={styles}
+        style={contentStyle}
       >
         <button className="modal-close" onClick={onClose}>
           <CloseSvg />
@@ -32,7 +40,11 @@ const Modal: React.FC<ModalProps> = ({
         {children}
       </div>
       {isOpen && (
-        <button onClick={onClose} className="modal-outside-click"></button>
+        <button
+          onClick={onClose}
+          className="modal-outside-click"
+          style={backdropStyle}
+        ></button>
       )}
     </>,
     document.body

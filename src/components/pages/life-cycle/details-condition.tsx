@@ -1,9 +1,9 @@
 import NotificationDetails from "./sections/notification-details/notification-details";
 import AffectedInstallationSummary from "./sections/installation-summary/affected-installation-summary";
-import OutageDetails from "./sections/outage-details/ooutage-details";
+import OutageDetails from "./sections/outage-details/outage-details";
 
 import Reconciliation from "./sections/reconciliation/reconciliation";
-import ReportsEffects from "./sections/reports-eeffects/reports-effects";
+import ReportsEffects from "./sections/reports-effects/reports-effects";
 
 export const renderDetails = (activeStep: number) => {
   switch (activeStep) {

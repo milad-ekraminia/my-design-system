@@ -96,7 +96,6 @@ const OverviewAside = () => {
         ) : (
           <DonutChart
             series={donutChartSeries}
-            stats={donutChartSeries}
             title={legendTitle}
           />
         )}
@@ -109,7 +108,7 @@ const OverviewAside = () => {
         options={
           <SelectInput
             selected={selectedCity}
-            options={districts}
+            options={districts?.filter((d) => d.value !== 10)}
             setValue={setSelectedCity}
             placeholder="Diyarbakır"
           />
@@ -123,6 +122,7 @@ const OverviewAside = () => {
             categories={outageByHour}
             curveType="smooth"
           />
+          
         )}
       </SideChartContainer>
     </>

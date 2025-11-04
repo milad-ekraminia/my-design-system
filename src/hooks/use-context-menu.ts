@@ -12,36 +12,39 @@ export const useContextMenu = ({
     y: number;
   } | null>(null);
   const contextMenuRef = useRef<HTMLDivElement | null>(null);
-const openContextMenu = (e: React.MouseEvent<HTMLElement>, rowId?: number) => {
-  e.preventDefault();
-  let x = e.clientX;
-  let y = e.clientY;
-  const width = 310;
-  const height = 380;
-  const margin = 50;
+  const openContextMenu = (
+    e: React.MouseEvent<HTMLElement>,
+    rowId?: number
+  ) => {
+    e.preventDefault();
+    let x = e.clientX;
+    let y = e.clientY;
+    const width = 310;
+    const height = 420;
+    const margin = 50;
 
-  // Right edge
-  if (x + width > window.innerWidth - margin) {
-    x = window.innerWidth - width - margin;
-  }
-  // Left edge
-  if (x < margin) {
-    x = margin;
-  }
-  // Bottom edge
-  if (y + height > window.innerHeight - margin) {
-    y = window.innerHeight - height - margin;
-  }
-  // Top edge
-  if (y < margin) {
-    y = margin;
-  }
+    // Right edge
+    if (x + width > window.innerWidth - margin) {
+      x = window.innerWidth - width - margin;
+    }
+    // Left edge
+    if (x < margin) {
+      x = margin;
+    }
+    // Bottom edge
+    if (y + height > window.innerHeight - margin) {
+      y = window.innerHeight - height - margin;
+    }
+    // Top edge
+    if (y < margin) {
+      y = margin;
+    }
 
-  if (selectedRows?.length === 0 && rowId !== undefined) {
-    setSelectedRows([rowId]);
-  }
-  setContextMenu({ x, y });
-};
+    if (selectedRows?.length === 0 && rowId !== undefined) {
+      setSelectedRows([rowId]);
+    }
+    setContextMenu({ x, y });
+  };
 
   const closeContextMenu = (e: any) => {
     if (

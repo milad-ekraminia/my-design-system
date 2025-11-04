@@ -23,11 +23,8 @@
 .life-cycle-info-wrapper {
   width: 100%;
   grid-column: span 9;
-
   @include border-style(var(--border-primary), var(--radius-2xl));
-
   background: var(--bg-secondary);
-
   box-shadow: 0px 1px 2px 0px var(--shadow-xs);
   display: flex;
   padding: var(--spacing-xl);
@@ -38,7 +35,7 @@
   align-self: stretch;
   @include respond-to("xl") {
     overflow: auto;
-    grid-column: span 7;
+    min-width: 878px;
     padding: var(--spacing-3xl);
     &::-webkit-scrollbar {
       width: 16px;
@@ -83,6 +80,13 @@
     .tabs-wrapper {
       padding: 0px var(--spacing-xl);
       width: 100%;
+    }
+    &-table-parent {
+      width: 100%;
+      min-height: 0;
+      height: 100%;
+      display: flex;
+      padding: 0px var(--spacing-xl) var(--spacing-xl) var(--spacing-xl);
     }
   }
 }

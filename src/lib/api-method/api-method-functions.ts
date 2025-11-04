@@ -57,6 +57,7 @@ export const getFormDataPost = async <T = any>({
   const shouldSendJson =
     (typeof formData === "object" && formData !== null) ||
     Array.isArray(formData);
+const isFormData = formData instanceof FormData;
 
   const res = await axiosInstance.request<T>({
     url: endPoint,
@@ -66,7 +67,7 @@ export const getFormDataPost = async <T = any>({
     hasTenant,
     hasExcel,
     default_token,
-    isHeaderJson: isHeaderJson ?? shouldSendJson,
+    isHeaderJson: isFormData ? false : isHeaderJson ?? shouldSendJson,
   } as CustomAxiosConfig);
   return res as unknown as T; // <- cast to T so TS is happy
 };

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ShownMessagesSection } from "../messages/shown-messages-section";
-import { ListMessages } from "./list-massages";
+import { ListMessages } from "./list-messages";
 import { convertIdsToPlaceholders } from "@/helpers/sms-id-to-place-holder";
 interface SmsSectionProps {
   handlebackClick: (section: string) => void;

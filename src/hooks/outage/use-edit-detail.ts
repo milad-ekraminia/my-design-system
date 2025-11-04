@@ -1,4 +1,3 @@
-// hooks/useDrawerFormLogic.ts
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -41,7 +40,6 @@ export const useEditDetailFormLogic = ({
     handleSubmit,
     watch,
     reset,
-
     formState: { errors },
   } = useForm({
     resolver: yupResolver(editDetailOutageSchema),

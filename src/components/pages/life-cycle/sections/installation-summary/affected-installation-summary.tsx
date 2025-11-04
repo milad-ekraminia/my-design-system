@@ -12,16 +12,17 @@ const AffectedInstallationSummary = () => {
   });
   return (
     <StepperDataWrapper title="Etkilenen Tesisatlar Özetleri">
-      <Table
-        data={data.data?.[0] ?? []}
-        columns={effectiveColumns}
-        columnOrder={columnOrder}
-        setColumnOrder={setColumnOrder}
-        isLoading={false}
-        renderLoading={() => <div>Loading...</div>}
-        maxHeight="400px"
-        headerChildren={<></>}
-      />
+      <div className="stepper-data__body-table-parent">
+        <Table
+          data={data.data?.[0] ?? []}
+          columns={effectiveColumns}
+          columnOrder={columnOrder}
+          setColumnOrder={setColumnOrder}
+          isLoading={false}
+          renderLoading={() => <div>Loading...</div>}
+          maxHeight="400px"
+        />
+      </div>
     </StepperDataWrapper>
   );
 };

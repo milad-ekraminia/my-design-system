@@ -9,6 +9,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   placeholder?: string;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   disabled?: boolean;
+  required?: boolean;
 }
 
 export const Input: React.FC<InputProps> = ({
@@ -19,11 +20,18 @@ export const Input: React.FC<InputProps> = ({
   placeholder,
   disabled = false,
   onChange = () => {},
+  required = false, // ✅ default false
+
   ...props
 }) => {
   return (
     <div className="main-input">
-      {label && <label htmlFor={props.id ?? props.name}>{label}</label>}
+      {label && (
+        <label htmlFor={props.id ?? props.name}>
+          {label}
+          {required && <span className="main-input__required">*</span>}
+        </label>
+      )}
       <div className="main-input__wrapper">
         {leftIcon && (
           <span className="input-icon input-icon-left">{leftIcon}</span>

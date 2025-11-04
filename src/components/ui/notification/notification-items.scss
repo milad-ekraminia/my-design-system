@@ -4,22 +4,23 @@
   position: relative;
   &__button {
     @include flex-center(flex-start, center);
-
     padding: 10px;
     gap: 10px;
     background-color: inherit;
   }
   &__list {
-    position: absolute;
+    position: fixed;
     right: 0%;
     display: flex;
-    flex-direction: column;
-    top: 100%;
+    flex-direction: column-reverse;
+    bottom: 5%;
     z-index: 999;
     width: 400px;
     background: none;
     gap: var(--spacing-md);
     border-radius: var(--radius-md);
+    max-height: 90dvh;
+    overflow: auto;
     button {
       background: none;
     }
@@ -27,15 +28,18 @@
 
   &__card {
     @include flex-center(flex-end, flex-start);
-    padding: var(--space-3);
-    background-color: var(--base-white);
-    border-radius: var(--radius-md);
+    padding: var(--spacing-xl);
+    background: var(--bg-primary-alt);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    border-left: var(--space-1) solid transparent;
     transition: border-color 0.2s;
     position: relative;
     overflow: hidden;
     height: 80px;
+    min-height: 80px;
+    max-height: 80px;
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-xl);
+
     &-content {
       display: flex;
       align-items: center;

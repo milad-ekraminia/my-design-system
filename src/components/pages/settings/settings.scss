@@ -5,11 +5,9 @@
   align-items: center;
   flex-direction: column;
   gap: var(--spacing-3xl);
-  padding: var(--spacing-xl);
   flex: 1 0 0;
   align-self: stretch;
   border-radius: var(--radius-2xl);
-  background: var(--bg-secondary);
   min-height: calc(100dvh - 152px);
   height: 100%;
   @include respond-to("xl") {
@@ -23,83 +21,67 @@
     .settings-cards {
       width: 100%;
       @include flex-center(flex-start, flex-start);
-      gap: var(--spacing-3xl);
       flex-direction: column;
-      padding-bottom: var(--spacing-3xl);
-      border-bottom: 1px solid var(--border-secondary);
-      &:last-of-type {
-        border: none;
-      }
+      padding: var(--spacing-3xl);
+      border-radius: var(--radius-2xl);
+      border: 1px solid var(--border-primary);
+      background: var(--bg-secondary);
+      align-self: stretch;
+      gap: var(--spacing-3xl);
+
       &__title {
         @include text-style(text-secondary-700, text-xl, 600, text-xl);
-      }
-    }
-  }
-  .settings-top-cards {
-    &__item {
-      @include border-style(var(--border-secondary), var(--radius-xl));
-      @include flex-center(center, flex-start);
-      background-color: var(--bg-primary);
-      box-shadow: 0px 1px 2px 0px var(--shadow-xs);
-      width: 100%;
-      white-space: nowrap;
-      &-info {
-        padding: var(--spacing-3xl) var(--spacing-3xl) var(--spacing-xl)
-          var(--spacing-3xl);
-        width: 100%;
-        @include flex-center(flex-start, flex-start);
-        gap: var(--spacing-md);
-
-        .card-title {
-          @include text-style(text-secondary-700, text-xl, 500, text-xl);
-        }
-      }
-      &-actions {
-        width: 60%;
-        padding: var(--spacing-xl) var(--spacing-3xl) var(--spacing-xl)
-          var(--spacing-xl);
-        @include flex-center(flex-end, flex-end);
-      }
-      .custom-button {
-        &-secondary {
-          align-self: end;
-        }
-      }
-    }
-  }
-  .settings-bot-cards {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--spacing-md);
-    &__item {
-      width: 100%;
-      @include flex-center(space-between, center);
-      @include border-style(var(--border-secondary), var(--radius-xl));
-      background: var(--bg-primary);
-      box-shadow: 0px 1px 2px 0px var(---shadow-xs);
-      padding: var(--spacing-3xl);
-      gap: var(--spacing-2xl);
-      align-self: stretch;
-      &-title {
         @include flex-center(flex-start, center);
-        @include text-style(text-secondary-700, text-xl, 500, text-xl);
-        gap: var(--spacing-md);
       }
-      &-actions {
-        @include flex-center(flex-end, center);
-        gap: var(--spacing-md);
-        width: 50%;
-        .custom-button-primary {
-          width: 150px;
-        }
-
-        .custom-button {
-          font-size: 14px;
+      .cards-wrapper {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-3xl);
+        align-self: stretch;
+        background: var(--bg-secondary);
+        border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
+        &__item {
+          @include flex-center(flex-start, center);
+          gap: var(--spacing-3xl);
+          @include border-style(var(--border-secondary), var(--radius-xl));
+          box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+          position: relative;
+          border: 1px solid var(--border-secondary);
+          background: var(--bg-primary);
+          padding: var(--spacing-2xl) var(--spacing-3xl);
+          &-info {
+            @include flex-center(flex-start, flex-start);
+            flex-direction: column;
+            gap: var(--spacing-3xl);
+            width: 100%;
+            &-title {
+              @include text-style(text-secondary-700, text-xl, 500, text-xl);
+            }
+            &-actions {
+              @include flex-center(flex-end, flex-end);
+            }
+          }
+          &-icon {
+            @include flex-center(flex-end, center);
+          }
+          .custom-button {
+            &-secondary {
+              height: 36px;
+              display: flex;
+              padding: var(--spacing-md) var(--spacing-lg);
+              justify-content: center;
+              align-items: center;
+              gap: var(--spacing-xs);
+              .label {
+                @include text-style(button-secondary-fg, text-sm, 600, text-sm);
+              }
+            }
+          }
         }
       }
     }
   }
+
   .sms-section {
     width: 100%;
     display: grid;
@@ -133,10 +115,10 @@
         .actions {
           width: 40%;
           @include flex-center(flex-end, flex-start);
+          gap: var(--spacing-2xl);
           @include respond-to("xl") {
             width: 70%;
           }
-          gap: var(--spacing-2xl);
           .custom-button {
             &-secondary {
               width: fit-content;

@@ -58,15 +58,17 @@ const InteruptionsNotification = ({
     <div className="interuptions-notification">
       <span className="interuptions-notification__title">{text}</span>
       {data?.inconsistentList?.length === 0 && (
-        <Table
-          data={mappedRows ?? []}
-          columns={effectiveColumns}
-          hasPagination={false}
-          isLoading={isLoading}
-          renderLoading={() => <Loader />}
-          columnOrder={columnOrder}
-          setColumnOrder={setColumnOrder}
-        />
+        <div className="interuptions-notification__body">
+          <Table
+            data={mappedRows ?? []}
+            columns={effectiveColumns}
+            hasPagination={false}
+            isLoading={isLoading}
+            renderLoading={() => <Loader />}
+            columnOrder={columnOrder}
+            setColumnOrder={setColumnOrder}
+          />
+        </div>
       )}
     </div>
   );

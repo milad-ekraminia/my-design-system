@@ -42,10 +42,8 @@ const NotificationTableHeader = ({
     []
   );
   return (
-    <div className="table-wrapper__header">
-      <span className="table-wrapper__header-title">Bildirimler Listesi</span>
-
-      <div className="table-wrapper__header-actions">
+    <>
+      {appliedFilters?.length > 0 ? (
         <Button
           variant="secondary-color"
           onClick={onFilterClear}
@@ -58,26 +56,28 @@ const NotificationTableHeader = ({
         >
           {appliedFilters?.length < 1 ? "" : "Tüm Filtreleri Temizle"}
         </Button>
-        <NotificationOperations selectedRows={selectedRows} data={data} />
-        <Button onClick={() => {}} leftIcon={<DownloadSvg />}>
-          <span>Dışa Aktar</span>
-        </Button>
-        <DropdownWrapper
-          title="Listelenecek Sütunlar"
-          toggleBtn={<Button leftIcon={<SettingSvg />} variant="secondary" />}
-          closeButton={true}
-          leftOffset="-280px"
-        >
-          <ColumnSelector
-            columns={columns}
-            selectedKeys={selectedColumnKeys}
-            setSelectedKeys={setSelectedColumnKeys}
-            columnOrder={columnOrder}
-            setColumnOrder={setColumnOrder}
-          />
-        </DropdownWrapper>
-      </div>
-    </div>
+      ) : null}
+      <NotificationOperations selectedRows={selectedRows} data={data} />
+      <Button
+        variant="secondary"
+        onClick={() => {}}
+        leftIcon={<DownloadSvg stroke="#344054" />}
+      />
+      <DropdownWrapper
+        title="Listelenecek Sütunlar"
+        toggleBtn={<Button leftIcon={<SettingSvg />} variant="secondary" />}
+        closeButton={true}
+        leftOffset="-280px"
+      >
+        <ColumnSelector
+          columns={columns}
+          selectedKeys={selectedColumnKeys}
+          setSelectedKeys={setSelectedColumnKeys}
+          columnOrder={columnOrder}
+          setColumnOrder={setColumnOrder}
+        />
+      </DropdownWrapper>
+    </>
   );
 };
 

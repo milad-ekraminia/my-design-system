@@ -1,0 +1,86 @@
+import Drawer from "@/components/ui/drawer/drawer";
+import Tabs from "@/components/ui/tabs/tabs";
+
+import { useCreateRankLogic } from "@/hooks/outage/unPlanned-outage/use-create-rank-logic";
+import { CreateRankAddress } from "./create-rank-address";
+import { CreateRankCbs } from "./create-rank-cbs";
+interface DrawerProps {
+  isOpen: boolean;
+  onClose: () => void;
+  drawerValues: {
+    title: string;
+    type: string;
+  };
+  selectedRows?: any;
+}
+export const CreateRank = ({
+  isOpen,
+  onClose,
+  drawerValues,
+  selectedRows,
+}: DrawerProps) => {
+  const {
+    control,
+    handleSubmit,
+    onSubmit,
+    errors,
+    activeTab,
+    setActiveTab,
+    city,
+    district,
+    neighborhood,
+    chosenStationId,
+    cities,
+    districts,
+    neighbourhoods,
+    fullAddressData,
+    ompData,
+    loadingStates,
+  } = useCreateRankLogic({ selectedRows, onClose, isOpen });
+  const tabs = [
+    { id: 0, title: "Adres", active: true, value: "Address" },
+    { id: 1, title: "CBS ID", active: false, value: "CBS" },
+  ];
+
+  return (
+    <Drawer
+      isOpen={isOpen}
+      onClose={onClose}
+      onSubmit={handleSubmit(onSubmit)}
+      title={drawerValues?.title}
+    >
+      <div className="outage-drawer-forms-cotainer">
+        <Tabs tabs={tabs} activeTab={activeTab} onTabClick={setActiveTab} />
+        <div className="outage-drawer-forms-cotainer__content">
+          <div className="outage-drawer-forms-cotainer__content-id">
+            <span className="outage-drawer-forms-cotainer__content-id-title">
+              Kesinti Numarası:
+            </span>
+            <span className="outage-drawer-forms-cotainer__content-id-value">
+              {selectedRows?.[0]}
+            </span>
+          </div>
+          {activeTab === "Address" ? (
+            <CreateRankAddress
+              errors={errors}
+              control={control}
+              cities={cities}
+              districts={districts}
+              neighbourhoods={neighbourhoods}
+              fullAddressData={fullAddressData}
+              ompData={ompData}
+              city={city}
+              district={district}
+              neighborhood={neighborhood}
+              chosenStationId={chosenStationId}
+              {...loadingStates}
+            />
+          ) : (
+            <CreateRankCbs errors={errors} control={control} />
+          )}
+          <button type="submit" style={{ display: "none" }} />
+        </div>
+      </div>
+    </Drawer>
+  );
+};

@@ -1,0 +1,39 @@
+.detail-key-value-list {
+  border: 1px solid #e4e7ec;
+  border-radius: 8px;
+  background: #fff;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    &-label {
+      color: #344054;
+      position: relative;
+      padding-right: 8px;
+      flex: 1;
+      &-slot {
+        display: flex;
+        align-items: center;
+      }
+      &::after {
+        content: "";
+        flex-grow: 1;
+        border-bottom: 1px dotted #d0d5dd;
+        margin-left: 8px;
+        height: 1px;
+        display: block;
+      }
+    }
+
+    &-value {
+      color: #101828;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+  }
+}

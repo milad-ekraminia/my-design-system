@@ -9,7 +9,7 @@ console.log(FRONTEND_URL);
 export const authConfig = {
   clientId: CLIENT_ID,
   scope:
-    "address, email, phone, profile, roles, AuthServer, IdentityService, AdministrationService, GisService, SampleNoLayerService, ControlCenterService, NotificationService, ConfigurationService, TopologyService, CessService, EmbeddedBiService, SaasService, AuditLoggingService, GdprService, FileManagementService, LanguageService, ChatService",
+    "address email phone profile roles AuthServer IdentityService AdministrationService CessService ConfigurationService ControlCenterService EmbeddedBiService GisService MessageService NotificationService SampleService TopologyService SaasService AuditLoggingService GdprService FileManagementService LanguageService ChatService",
   authorizationEndpoint: `${AUTH_URL}/connect/authorize`,
   tokenEndpoint: `${AUTH_URL}/connect/token`,
   redirectUri: `${FRONTEND_URL}/signin-oidc`,

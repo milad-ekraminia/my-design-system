@@ -106,6 +106,11 @@ export const AssignToInterruption = ({
     outageId: chosenValue,
   });
   const isOutageAssignable = !assignModalData?.inconsistentList?.length;
+  console.log(
+    "🚀 ~ AssignToInterruption ~ isOutageAssignable:",
+    isOutageAssignable,
+    assignModalData
+  );
   return (
     <>
       <Drawer
@@ -172,9 +177,10 @@ export const AssignToInterruption = ({
         onCancel={() => setShowModal(false)}
         title={drawerValues?.title ?? ""}
         footerType="confirmationNotif"
-        submitButtonText={isOutageAssignable ? "Onayla" : "Kapat"}
+        submitButtonText={"Onayla"}
         cancelButtonText="Vazgeç"
         disabled={
+          !isOutageAssignable ||
           !assignModalData ||
           assignModalLoading ||
           assignModalPending ||

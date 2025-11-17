@@ -1,39 +1,48 @@
-.detail-kv {
-  border: 1px solid #e4e7ec;
-  border-radius: 8px;
-  background: #fff;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  &__row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 14px;
-    &-label {
-      color: #344054;
-      position: relative;
-      padding-right: 8px;
-      flex: 1;
-      &-slot {
-        display: flex;
-        align-items: center;
-      }
-      &::after {
-        content: "";
-        flex-grow: 1;
-        border-bottom: 1px dotted #d0d5dd;
-        margin-left: 8px;
-        height: 1px;
-        display: block;
-      }
-    }
+@use "/src/assets/styles/mixins" as *;
 
-    &-value {
-      color: #101828;
-      font-weight: 600;
-      white-space: nowrap;
-    }
+.detail-box {
+  &__columns {
+    display: flex;
+    gap: var(--spacing-xl);
+    width: 100%;
+  }
+
+  &__column {
+    padding: var(--spacing-2xl);
+    align-items: flex-start;
+    gap: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-secondary);
+    background: var(--bg-primary);
+    min-width: 130px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  &__label {
+    @include text-style(text-tertiary-600, text-md, 400, text-md);
+    white-space: nowrap;
+  }
+
+  &__dots {
+    border-bottom: 1px dotted var(--border-primary);
+    height: 1px;
+    width: 100%;
+  }
+
+  &__value {
+    @include text-style(text-secondary-700, text-md, 500, text-md);
+    text-align: right;
+    white-space: nowrap;
   }
 }

@@ -196,7 +196,7 @@ export const AssignToInterruption = ({
               isAssignable
             />
           }
-          data={{}}
+          data={assignModalData}
           isLoading={
             mutation.isPending || assignModalLoading || assignModalPending
           }

@@ -16,6 +16,10 @@ import { EditPenSvg } from "@/assets/icons/edit-pen-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import { DetailHoverTable } from "./detail-hover-table";
 import { EditDataDetail } from "./edit-data-details";
+import {
+  DetailKeyValueList,
+  DetailItem,
+} from "@/components/ui/detail-key-value-list/detail-key-value-list";
 
 const DataDetails = ({ data, isDetailLoading, drawerType }: any) => {
   const [showModal, setShowModal] = useState(false);
@@ -39,40 +43,37 @@ const DataDetails = ({ data, isDetailLoading, drawerType }: any) => {
             <span className="title">Kesinti Detayları</span>
           </div>
           <div className="data-details__item-body">
-            {detailsOutageData?.map((item) => {
-              let returnedValue = data?.[item?.value];
-              if (returnedValue) {
-                if (item?.value === "outageStatusTypeId") {
-                  if (drawerType == "plannedOutage") {
-                    returnedValue = PlannedOutageStatusTypes[returnedValue];
-                  } else {
-                    returnedValue = OutageStatusTypes[returnedValue];
+            <DetailKeyValueList
+              columns={2}
+              items={detailsOutageData?.map((cfg): DetailItem => {
+                let returnedValue = data?.[cfg?.value];
+                if (returnedValue) {
+                  if (cfg?.value === "outageStatusTypeId") {
+                    if (drawerType == "plannedOutage") {
+                      returnedValue = PlannedOutageStatusTypes[returnedValue];
+                    } else {
+                      returnedValue = OutageStatusTypes[returnedValue];
+                    }
+                  }
+                  if (cfg?.value === "subjectTypeId") {
+                    returnedValue = SubjectTypes[returnedValue];
+                  }
+                  if (cfg?.value === "outageReasonTypeId") {
+                    returnedValue = OutageReasonTypes[returnedValue];
+                  }
+                  if (cfg?.value === "outageCauseTypeId") {
+                    returnedValue = OutageCauseTypes[returnedValue];
                   }
                 }
-                if (item?.value === "subjectTypeId") {
-                  returnedValue = SubjectTypes[returnedValue];
-                }
-                if (item?.value === "outageReasonTypeId") {
-                  returnedValue = OutageReasonTypes[returnedValue];
-                }
-                if (item?.value === "outageCauseTypeId") {
-                  returnedValue = OutageCauseTypes[returnedValue];
-                }
-              }
-              return (
-                <div className="item" key={item?.id}>
-                  <div className="title">
-                    <span>{item?.title}</span>
-                    <DetailHoverTable item={item} />
-                  </div>
-                  <span>
-                    {t(`Enum.${returnedValue}`, {
-                      defaultValue: returnedValue ?? "-",
-                    })}
-                  </span>
-                </div>
-              );
-            })}
+                return {
+                  label: cfg?.title ?? "",
+                  labelSlot: <DetailHoverTable item={cfg} />,
+                  value: t(`Enum.${returnedValue}`, {
+                    defaultValue: returnedValue ?? "-",
+                  }),
+                };
+              })}
+            />
           </div>
         </div>
 
@@ -108,16 +109,19 @@ const DataDetails = ({ data, isDetailLoading, drawerType }: any) => {
             </div>
           </div>
           <div className="data-details__item-body">
-            {detailsLocationData?.map((item) => {
-              const returnedValue =
-                addressData?.responseList?.[0]?.[item?.value];
-              return (
-                <div className="item" key={item?.id}>
-                  <span className="title">{item?.title}</span>
-                  <span className="value">{returnedValue ?? "-"}</span>
-                </div>
-              );
-            })}
+            <div style={{ width: "50%" }}>
+            <DetailKeyValueList
+              columns={1}
+              items={detailsLocationData?.map((cfg): DetailItem => {
+                const returnedValue =
+                  addressData?.responseList?.[0]?.[cfg?.value];
+                return {
+                  label: cfg?.title ?? "",
+                  value: returnedValue ?? "-",
+                  };
+                })}
+              />
+            </div>
           </div>
         </div>
       </div>

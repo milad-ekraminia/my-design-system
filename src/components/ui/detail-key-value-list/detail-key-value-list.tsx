@@ -3,32 +3,40 @@ import React from "react";
 export interface DetailItem {
   label: string;
   value: string | number | null | undefined;
-  labelSlot?: React.ReactNode; // optional icon (like DetailHoverTable)
+  labelSlot?: React.ReactNode;
 }
 
 interface DetailKeyValueListProps {
   items: DetailItem[];
-  className?: string;
+  columns?: number;
 }
 
 export const DetailKeyValueList: React.FC<DetailKeyValueListProps> = ({
   items,
-  className,
+  columns = 2,
 }) => {
+  // Split items into N column arrays
+  const itemsPerColumn = Math.ceil(items.length / columns);
+  const columnData = Array.from({ length: columns }, (_, i) =>
+    items.slice(i * itemsPerColumn, (i + 1) * itemsPerColumn)
+  );
+
   return (
-    <div className={`detail-kv ${className ?? ""}`}>
-      {items.map((item, idx) => (
-        <div key={idx} className="detail-kv__row">
-          <div className="detail-kv__label">
-            <span>{item.label}</span>
-            {item.labelSlot && (
-              <span className="detail-kv__label-slot">{item.labelSlot}</span>
-            )}
-          </div>
-
-          <div className="detail-kv__dots" />
-
-          <div className="detail-kv__value">{item.value ?? "-"}</div>
+    <div className="detail-box__columns">
+      {columnData.map((col, colIdx) => (
+        <div key={colIdx} className="detail-box__column">
+          {col.map((item, idx) => (
+            <div key={idx} className="detail-box__row">
+              <span className="detail-box__label">
+                {item.label}
+                {item.labelSlot && (
+                  <span className="detail-box__label-slot">{item.labelSlot}</span>
+                )}
+              </span>
+              <span className="detail-box__dots"></span>
+              <span className="detail-box__value">{item.value ?? "-"}</span>
+            </div>
+          ))}
         </div>
       ))}
     </div>

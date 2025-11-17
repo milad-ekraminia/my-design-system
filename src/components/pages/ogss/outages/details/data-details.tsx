@@ -6,6 +6,10 @@ import { Loader } from "@/components/ui/loader/loader";
 import { OutageStatusTypes, SubjectTypes } from "@/definitions/enum";
 import { useTranslation } from "react-i18next";
 import { useDetailLocation } from "@/hooks/outage/use-detail-location";
+import {
+  DetailKeyValueList,
+  DetailItem,
+} from "@/components/ui/detail-key-value-list/detail-key-value-list";
 
 const DataDetails = ({ data, isDetailLoading }: any) => {
   const { t } = useTranslation();
@@ -24,27 +28,26 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
           <span className="title">Kesinti Detayları</span>
         </div>
         <div className="data-details__item-body">
-          {detailsOutageData?.map((item) => {
-            let returnedValue = data?.[item?.value];
-            if (returnedValue) {
-              if (item?.value === "outageStatusTypeId") {
-                returnedValue = OutageStatusTypes[returnedValue];
+          <DetailKeyValueList
+            columns={2}
+            items={detailsOutageData?.map((cfg): DetailItem => {
+              let returnedValue = data?.[cfg?.value];
+              if (returnedValue) {
+                if (cfg?.value === "outageStatusTypeId") {
+                  returnedValue = OutageStatusTypes[returnedValue];
+                }
+                if (cfg?.value === "subjectTypeId") {
+                  returnedValue = SubjectTypes[returnedValue];
+                }
               }
-              if (item?.value === "subjectTypeId") {
-                returnedValue = SubjectTypes[returnedValue];
-              }
-            }
-            return (
-              <div className="item" key={item?.id}>
-                <span className="title">{item?.title}</span>
-                <span>
-                  {t(`Enum.${returnedValue}`, {
-                    defaultValue: returnedValue ?? "-",
-                  })}
-                </span>
-              </div>
-            );
-          })}
+              return {
+                label: cfg?.title ?? "",
+                value: t(`Enum.${returnedValue}`, {
+                  defaultValue: returnedValue ?? "-",
+                }),
+              };
+            })}
+          />
         </div>
       </div>
       <div className="data-details__item">
@@ -55,16 +58,19 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
           <span className="title">Lokasyon Detayları</span>
         </div>
         <div className="data-details__item-body">
-          {detailsLocationData?.map((item) => {
-            const returnedValue = addressData?.responseList?.[0]?.[item?.value];
-
-            return (
-              <div className="item" key={item?.id}>
-                <span className="title">{item?.title}</span>
-                <span className="value">{returnedValue ?? "-"}</span>
-              </div>
-            );
-          })}
+          <div style={{ width: "50%" }}>
+            <DetailKeyValueList
+              columns={1}
+              items={detailsLocationData?.map((cfg): DetailItem => {
+                const returnedValue =
+                  addressData?.responseList?.[0]?.[cfg?.value];
+                return {
+                  label: cfg?.title ?? "",
+                  value: returnedValue ?? "-",
+                };
+              })}
+            />
+          </div>
         </div>
       </div>
     </div>

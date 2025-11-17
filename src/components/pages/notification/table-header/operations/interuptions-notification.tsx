@@ -48,16 +48,18 @@ const InteruptionsNotification = ({
 
   const mappedRows =
     drawerValues?.type == "ayir" ? [extraRow, ...baseRows] : baseRows;
-      const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns(
-        {
-          tableName: "InteruptionsNotificationTable",
-          allColumns: interuptionsNotificationColumn,
-        }
-      );
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName: "InteruptionsNotificationTable",
+    allColumns: interuptionsNotificationColumn,
+  });
+  console.log(
+    "🚀 ~ InteruptionsNotification ~ data?.inconsistentList?.length:",
+    !data?.inconsistentList || data?.inconsistentList?.length < 1
+  );
   return (
     <div className="interuptions-notification">
       <span className="interuptions-notification__title">{text}</span>
-      {data?.inconsistentList?.length === 0 && (
+      {data?.inconsistentList || data?.inconsistentList.length < 1 && (
         <div className="interuptions-notification__body">
           <Table
             data={mappedRows ?? []}

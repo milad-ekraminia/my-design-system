@@ -5,7 +5,7 @@ import {
   getExpandedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { ExpandedState, ITableProps } from "@/types/components/ui/table";
+import { ExpandedState, TableProps } from "@/types/components/ui/table";
 import TableHeader from "./table-head/table-head";
 import TableRow from "./table-row/table-row";
 import "./table.scss";
@@ -13,7 +13,7 @@ import Pagination from "@/components/ui/Table/pagination/Pagination";
 import { getClassNames } from "@/helpers/get-class-names";
 import noData from "@/assets/images/no-table-data.svg";
 
-interface ITablePropsWithSorting<T> extends ITableProps<T> {
+interface TablePropsWithSorting<T> extends TableProps<T> {
   currentSort?: { field: string; direction: "Asc" | "Desc" } | null;
   onSortChange?: (field: string, direction: "Asc" | "Desc") => void;
   columnOrder: any;
@@ -25,7 +25,7 @@ const Table = <T,>({
   data,
   columns,
   renderLoading,
-  maxHeight,
+
   headerChildren,
   selectRowsHandler,
   hasRadio = false,
@@ -53,7 +53,8 @@ const Table = <T,>({
   totalCount,
   setColumnOrder,
   columnOrder,
-}: ITablePropsWithSorting<T>) => {
+}: TablePropsWithSorting<T>) => {
+  console.log("🚀 ~ Table ~ onFilterClear:", onFilterClear);
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const [columnSizing, setColumnSizing] = useState({});
 
@@ -134,7 +135,8 @@ const Table = <T,>({
   };
 
   const ROW_HEIGHT = 40;
-  const LOADING_ROWS = 8;
+  const LOADING_ROWS = 10;
+  const no_data_Rows = 6;
   const memoizedColumns = useMemo(() => columns, [columns]);
 
   return (
@@ -147,11 +149,13 @@ const Table = <T,>({
       <div
         ref={tableContainerRef}
         className={`table-container`}
-        style={{
-          maxHeight: maxHeight,
-          // overflowY: "auto",
-          // overflowX: isLoading ? "hidden" : "auto",
-        }}
+        style={
+          {
+            // maxHeight: maxHeight,
+            // overflowY: "auto",
+            // overflowX: isLoading ? "hidden" : "auto",
+          }
+        }
       >
         {isLoading ? (
           <div
@@ -193,21 +197,22 @@ const Table = <T,>({
             appliedFilters={appliedFilters}
             onFilterChange={onFilterChange}
             onFilterSubmit={onFilterSubmit}
-            onFilterClear={onFilterClear}
             removeFilterByKey={removeFilterByKey}
             currentSort={currentSort}
             onSortChange={onSortChange}
-            columnSizing={columnSizing}
             columnOrder={columnOrder}
             setColumnOrder={setColumnOrder}
+            columnSizing={columnSizing}
+            onFilterClear={onFilterClear}
           />
           <tbody
             className="table-body"
             style={{
-              height:
-                isLoading || data?.length === 0
-                  ? `${ROW_HEIGHT * LOADING_ROWS}px`
-                  : "auto",
+              height: isLoading
+                ? `${ROW_HEIGHT * LOADING_ROWS}px`
+                : data?.length === 0
+                ? `${ROW_HEIGHT * no_data_Rows}px`
+                : "auto",
             }}
           >
             {!isLoading &&
@@ -221,7 +226,6 @@ const Table = <T,>({
                       data-testid={`row-${rowIndex}`}
                       onClick={() => {}}
                       columns={memoizedColumns}
-              
                       row={row}
                       selectRowsHandler={selectRowsHandler}
                       hasCheckbox={hasCheckbox}

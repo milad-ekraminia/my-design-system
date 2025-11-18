@@ -1,7 +1,7 @@
 import ErrorPageContent from "@/components/pages/error/content";
 import ErrorPageImage from "@/components/pages/error/error-image";
 
-export const ServerError = () => {
+const ServerError = () => {
   return (
     <div className="dv-error">
       <ErrorPageContent
@@ -12,3 +12,5 @@ export const ServerError = () => {
     </div>
   );
 };
+
+export default ServerError;

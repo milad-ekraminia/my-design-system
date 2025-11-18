@@ -7,11 +7,13 @@ interface DetailsDrawerProps {
     title: string;
     type: string;
   };
+  notificationId: number;
 }
 const DetailsDrawer = ({
   isOpen,
   onClose,
   drawerValues,
+  notificationId,
 }: DetailsDrawerProps) => {
   return (
     <Drawer
@@ -22,7 +24,7 @@ const DetailsDrawer = ({
       size={"lg"}
     >
       <div className="outage-details-drawer">
-        <Details />
+        <Details notificationId={notificationId} />
       </div>
     </Drawer>
   );

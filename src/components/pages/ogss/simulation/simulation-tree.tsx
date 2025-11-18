@@ -2,8 +2,8 @@ import Tree, { Orientation } from "react-d3-tree";
 import { useEffect, useRef, useState } from "react";
 
 import { getDynamicPathClass, transformTreeData } from "@/helpers/tree-utils";
-import { createNotificationFromTree } from "@/services/tree/notificationFromTree";
-import { fetchTreeNodes } from "@/services/tree/treeNodes";
+import { createNotificationFromTree } from "@/services/tree/fetch-notification-from-tree";
+import { fetchTreeNodes } from "@/services/tree/fetch-tree-nodes";
 import { renderSimulationNode } from "./simulation-tree-node";
 import { useDispatch, useSelector } from "react-redux";
 import { Loader } from "@/components/ui/loader/loader";

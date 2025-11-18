@@ -10,6 +10,11 @@
     font-size: var(--font-size-text-sm);
     color: var(--text-primary-900);
   }
+  &__required {
+    color: var(--color-error, #e53935);
+    font-size: 14px;
+    line-height: 1;
+  }
   .custom-date-input {
     position: relative;
     width: 100%;

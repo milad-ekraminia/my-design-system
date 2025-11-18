@@ -22,6 +22,7 @@ import { closeDrawer } from "@/store/app/drawer-slice";
 import { setFullscreen } from "@/store/app/ogss-layout-slice";
 import { transformTreeData } from "@/helpers/tree-utils";
 import { applyCheckedSystems } from "@/helpers/ogss-apply-checked-systems";
+import { getClassNames } from "@/helpers/get-class-names";
 export const TreeOutagesWrapper = () => {
   const dispatch = useDispatch();
   const fullscreen = useSelector((state: any) => state.ogssLayout.fullscreen);
@@ -125,7 +126,11 @@ export const TreeOutagesWrapper = () => {
   }, [data, checkedSystems, dispatch]);
   return (
     <>
-      <div className="tree-outages">
+      <div
+        className={getClassNames("tree-outages", [
+          [!!fullscreen, "expanded"],
+        ])}
+      >
         <ActionRows
           showFull={showFull}
           setShhowFull={setShowFull}
@@ -137,7 +142,11 @@ export const TreeOutagesWrapper = () => {
           setShowInformation={setShowInformation}
           rotate={rotate}
         />
-        <div className={"tree-outages__content"}>
+        <div
+          className={getClassNames("tree-outages__content", [
+            [!!fullscreen, "expanded"],
+          ])}
+        >
           {!fullscreen ? <ListSideBar /> : null}
           <div className="outage-tree-wrapper">
             <ControllableTabs refreshHandler={handleRefetch} />

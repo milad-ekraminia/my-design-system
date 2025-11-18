@@ -1,16 +1,8 @@
 import { useEffect, useState, useMemo } from "react";
 import { FilterItem } from "@/store/app/filter-slice";
 import { UseQueryResult } from "@tanstack/react-query";
-import { TableQueryResult } from "@/types/hooks/table-hook";
+import { NormalizedTableData, SortType, TableQueryResult } from "@/types/hooks/table-hook";
 
-type SortType = { field: string; direction: "Asc" | "Desc" };
-
-type NormalizedTableData<T> = {
-  items: T[];
-  totalCount: number;
-  totalPages: number;
-  currentPage: number;
-};
 
 type UseTableLogicProps<T> = {
   removeFilterByKey: (key: string) => void;
@@ -20,9 +12,11 @@ type UseTableLogicProps<T> = {
     page: number,
     pageSize: number,
     filters: FilterItem[],
-    sort: SortType | null
+    sort?: SortType | null,
+    enabledFetch?:boolean
   ) => UseQueryResult<TableQueryResult<T>, Error>;
   getRowId: (item: T) => number;
+  enabledFetch?:boolean;
 };
 
 export const useTableLogic = <T>({
@@ -31,18 +25,20 @@ export const useTableLogic = <T>({
   appliedFilters,
   fetchHook,
   getRowId,
+  enabledFetch = true,
 }: UseTableLogicProps<T>) => {
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [tempFilters, setTempFilters] = useState<FilterItem[]>([]);
   const [sort, setSort] = useState<SortType | null>(null);
   const [page, setPage] = useState(0);
-  const [pageSize, setPageSize] = useState(10);
+  const [pageSize, setPageSize] = useState(20);
 
   const { data, isLoading, isPending, refetch } = fetchHook(
     page,
     pageSize,
     appliedFilters,
-    sort
+    sort,
+    enabledFetch
   );
 
   // --- Normalize API data ---

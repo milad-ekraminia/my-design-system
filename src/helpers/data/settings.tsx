@@ -6,33 +6,35 @@ import { RotateArrowSvg } from "@/assets/icons/rotate-arrow-svg";
 import { TrashSvg } from "@/assets/icons/trash-svg";
 import { EditSvg } from "@/assets/icons/edit-svg";
 import { SettingsUserDataType } from "@/types/components/pages/settings";
-import { MailsSvg } from "@/assets/icons/mails-svg";
-import { EmailsSvg } from "@/assets/icons/emails-svg";
-import { OpenMailSvg } from "@/assets/icons/open-mail-svg";
+
 import { InterfaceSvg } from "@/assets/icons/interface-svg";
 import { ChartAnalyticsSvg } from "@/assets/icons/chart-analytics-svg";
 import { GearSvg } from "@/assets/icons/gear-svg";
+import { UsersSettingSvg } from "@/assets/icons/users-settings-svg";
+import { RolesSettingSvg } from "@/assets/icons/roles-setting-svg";
+import { UnplannedOutageSvg } from "@/assets/icons/unplanned-outage-svg";
+import { PlannedOutageSvg } from "@/assets/icons/planned-outage-svg";
 export const settingsTopCards = [
   {
     title: "Planlı SMS Ayarları",
     btnText: "Ayarları Görüntüle",
     id: 0,
     type: "planned",
-    icon: <MailsSvg />,
+    icon: <PlannedOutageSvg width="48" height="48" stroke="#D1E9FF" />,
   },
   {
     title: "Plansız SMS Ayarları",
     btnText: "Ayarları Görüntüle",
     id: 1,
     type: "unPlanned",
-    icon: <EmailsSvg />,
+    icon: <UnplannedOutageSvg width="48" height="48" stroke="#D1E9FF" />,
   },
   {
     title: "Genel SMS Ayarları",
     btnText: "Ayarları Görüntüle",
     id: 2,
     type: "general",
-    icon: <OpenMailSvg />,
+    icon: <GearSvg width="48" height="48" stroke="#D1E9FF" />,
   },
 ];
 export const settingsBotCards = [
@@ -41,11 +43,13 @@ export const settingsBotCards = [
     primaryBtnText: "Yönetim",
     secondaryBtnText: "Ayarları Görüntüle",
     id: 0,
+    icon: <UsersSettingSvg width="48" height="48" stroke="#D1E9FF"  />,
   },
   {
     title: "Rol ve Yetki Ayarları ",
     secondaryBtnText: "Rol ve Yetkileri Görüntüle",
     id: 1,
+    icon: <RolesSettingSvg width="48" height="48" stroke="#D1E9FF"  />,
   },
 ];
 export const plannedSmsTabs = [
@@ -472,7 +476,6 @@ export const userTableColumn = (
     accessorKey: "name",
     flex: "unset",
     size: 150,
-  
   },
 
   {
@@ -480,42 +483,36 @@ export const userTableColumn = (
     accessorKey: "lastName",
     flex: "unset",
     size: 150,
-   
   },
   {
     header: "Kullanıcı Adı",
     accessorKey: "userName",
     flex: "unset",
     size: 150,
-  
   },
   {
     header: "E-Posta",
     accessorKey: "email",
     flex: "unset",
     size: 150,
- 
   },
   {
     header: "İletişim Numarası",
     accessorKey: "phoneNumber",
     flex: "unset",
     size: 150,
-  
   },
   {
     header: "Birim ",
     accessorKey: "unit",
     flex: "unset",
     size: 150,
-
   },
   {
     header: "Roller",
     accessorKey: "roles",
     flex: "unset",
     size: 150,
- 
   },
   {
     header: "Statü",

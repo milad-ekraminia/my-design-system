@@ -25,7 +25,8 @@ const DateInput = ({
   hideSeconds = false,
   minuteStep = 5,
   disabled = false,
-  hasClearBtn=false,
+  hasClearBtn = false,
+  required = false,
 }: {
   periodType?: string;
   dateFormat?: string;
@@ -48,6 +49,7 @@ const DateInput = ({
   minuteStep?: number;
   disabled?: boolean;
   hasClearBtn?: boolean;
+  required?: boolean;
 }) => {
   const periodTypeDataValue = hasAllOption
     ? parseInt(periodType)
@@ -87,6 +89,7 @@ const DateInput = ({
       {label && (
         <label htmlFor={name} className="date-input__label">
           {label}
+          {required && <span className="date-input__required">*</span>}
         </label>
       )}
       <DatePicker

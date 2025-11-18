@@ -1,12 +1,16 @@
 @use "/src/assets/styles/mixins" as *;
 .table-wrapper {
-  @include flex-center(center, flex-start);
+  @include flex-center(flex-start, flex-start);
   flex-direction: column;
   max-width: 100%;
   width: 100%;
   @include border-style(var(--border-primary), var(--radius-xl));
   background: var(--bg-primary);
   box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: fit-content;
+  // height: 100%;
 
   &__header {
     width: 100%;
@@ -23,11 +27,30 @@
       justify-content: flex-end;
     }
   }
+  &__headeerr {
+    width: 100%;
+    @include flex-center(space-between, center);
+    padding: var(--spacing-lg) var(--spacing-2xl);
+    height: 64px;
+    min-height: 64px;
+    max-height: 64px;
+    border-bottom: 1px solid var(--border-secondary);
+    &-title {
+      @include text-style(text-primary-900, text-lg, 600, text-lg);
+    }
+    &-actions {
+      display: flex;
+      gap: var(--space-4);
+      justify-content: flex-end;
+    }
+  }
   .table-container {
     width: 100%;
     overflow: auto !important;
     position: relative !important;
     border-radius: var(--radius-xl);
+    // flex: 1 1 0;
+    min-height: 0;
     &::-webkit-scrollbar-track {
       background-color: transparent !important;
     }
@@ -45,6 +68,7 @@
       border: none;
       outline: none;
     }
+
     .table-x {
       position: relative;
       white-space: nowrap;
@@ -119,7 +143,7 @@
           &:nth-child(even) {
             background-color: var(--bg-primary);
           }
-       
+
           .table-row__container {
             height: 100%;
             display: table-cell;
@@ -188,8 +212,8 @@
     // background-color: var(--bg-primary);
     @include flex-center(center, center);
     border-radius: var(--radius-md);
-    padding: var(--spacing-xl);
-    gap: var(--spacing-3xl);
+    padding: 0;
+    gap: var(--spacing-md);
     &__image {
       padding: var(--spacing-lg);
 

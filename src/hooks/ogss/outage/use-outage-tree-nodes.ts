@@ -1,4 +1,4 @@
-import { fetchTreeNodes, TreeParams } from "@/services/tree/treeNodes";
+import { fetchTreeNodes, TreeParams } from "@/services/tree/fetch-tree-nodes";
 import { useQuery } from "@tanstack/react-query";
 
 export const useOutageTreeNodes = (params: TreeParams) => {

@@ -40,6 +40,30 @@ const OverviewMapTooltip = ({
           <span className="title">Toplam Bildirim:</span>
           <span className="value">{data?.info?.totalNotifications ?? 0}</span>
         </li>
+        <li className="overview-map-tooltip__rows">
+          <span className="title">OSOS:</span>
+          <span className="value">{data?.info?.breakdown?.osos ?? 0}</span>
+        </li>
+        <li className="overview-map-tooltip__rows">
+          <span className="title">SCADA:</span>
+          <span className="value">{data?.info?.breakdown?.scada ?? 0}</span>
+        </li>
+        <li className="overview-map-tooltip__rows">
+          <span className="title">CRM:</span>
+          <span className="value">{data?.info?.breakdown?.crm ?? 0}</span>
+        </li>
+        <li className="overview-map-tooltip__rows">
+          <span className="title">AG:</span>
+          <span className="value">{data?.info?.breakdown?.dagitimAG ?? 0}</span>
+        </li>
+        <li className="overview-map-tooltip__rows">
+          <span className="title">OG:</span>
+          <span className="value">{data?.info?.breakdown?.dagitimOG ?? 0}</span>
+        </li>
+        <li className="overview-map-tooltip__rows">
+          <span className="title">İletim:</span>
+          <span className="value">{data?.info?.breakdown?.iletim ?? 0}</span>
+        </li>
       </ul>
     </div>
   );

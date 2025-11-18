@@ -4,11 +4,12 @@ import { Button } from "@/components/ui/button/button";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import Tabs from "@/components/ui/tabs/tabs";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ListItem } from "./list-item";
 import Pagination from "@/components/ui/Table/pagination/Pagination";
 import { useOutageByFilter } from "@/hooks/ogss/outage/use-outage-by-filter";
 import DateInput from "@/components/ui/input/date-input/date-input";
+import { getTodayRange } from "@/helpers/get-today-range";
 
 const tabs = [
   { id: 0, title: "Aktif Kesintiler", active: true, value: "active" },
@@ -37,15 +38,40 @@ const selectOptions = [
   },
 ];
 export const ListSideBar = () => {
+  const { startOfDay, endOfDay } = getTodayRange();
+
   const [activeTab, setActiveTab] = useState("active");
   const [chosenValue, setChosenValue] = useState(selectOptions[0].value);
   const [inputValue, setInputValue] = useState("");
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
   const [hasSearched, setHasSearched] = useState(false);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const defaultFilters = useMemo(
+    () => [
+      {
+        key: "StartDateTime",
+        value: startOfDay,
+        filterType: "greaterthanorequals",
+      },
+      { key: "EndDateTime", value: endOfDay, filterType: "lesserthanorequals" },
+    ],
+    [activeTab]
+  );
+  useEffect(() => {
+      const noSearchFilters =
+        !inputValue && !startDate && !endDate && !hasSearched;
+          if (noSearchFilters) {
 
+    applyFilter.mutate({
+      appliedFilters: defaultFilters,
+      page: 1,
+      pageSize: 20,
+      isActive: activeTab === "active",
+      sorting:'id'
+    })}
+  }, [activeTab]);
   const handleSelectChange = (value: string) => {
     const numericValue = Number(value);
     setChosenValue(numericValue);
@@ -99,11 +125,11 @@ export const ListSideBar = () => {
     setHasSearched(true);
     if (!isNewPage) {
       setPage(1);
-      setPageSize(10);
+      setPageSize(20);
       applyFilter.mutate({
         appliedFilters: filters,
         page: 1, // 👈 Always start at first page
-        pageSize: 10,
+        pageSize: 20,
         isActive: activeTab === "active",
         sorting,
       });

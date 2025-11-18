@@ -7,7 +7,7 @@ import RotateSvg from "@/assets/icons/rotate-svg";
 import CircledArrowTopSvg from "@/assets/icons/circled-arrow-top-svg";
 import { getDynamicPathClass, transformTreeData } from "@/helpers/tree-utils";
 import { renderOutageNode } from "./node";
-import { fetchTreeNodes } from "@/services/tree/treeNodes";
+import { fetchTreeNodes } from "@/services/tree/fetch-tree-nodes";
 import { useTreeData } from "@/hooks/outage/use-tree-data";
 import { Loader } from "../loader/loader";
 
@@ -97,7 +97,7 @@ const TreeChart = ({
           </Button>
         </div>
       </div>
-      {isLoading ? (
+      {!isLoading ? (
         <Loader />
       ) : data.length > 0 ? (
         <Tree

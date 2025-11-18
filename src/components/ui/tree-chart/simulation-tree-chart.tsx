@@ -7,8 +7,8 @@ import RotateSvg from "@/assets/icons/rotate-svg";
 import CircledArrowTopSvg from "@/assets/icons/circled-arrow-top-svg";
 import { getDynamicPathClass, transformTreeData } from "@/helpers/tree-utils";
 import { renderSimulationNode } from "./node";
-import { createNotificationFromTree } from "@/services/tree/notificationFromTree";
-import { fetchTreeNodes } from "@/services/tree/treeNodes";
+import { createNotificationFromTree } from "@/services/tree/fetch-notification-from-tree";
+import { fetchTreeNodes } from "@/services/tree/fetch-tree-nodes";
 
 interface TreeChartProps {
   treeData?: any;

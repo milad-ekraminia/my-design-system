@@ -1,6 +1,6 @@
 @use "/src/assets/styles/mixins" as *;
-.simulation.history{
-    grid-column: span 12;
+.simulation.history {
+  grid-column: span 12;
   gap: var(--spacing-xl);
   @include flex-center();
   flex-direction: column;
@@ -33,8 +33,10 @@
       & > .main-input,
       .custom-date-input {
         width: 180px !important;
+        @include respond-to("xl") {
+          width: 148px !important;
+        }
       }
     }
   }
 }
-

@@ -13,6 +13,7 @@ interface CardProps {
   hasInfo?: boolean;
   type?: "normal" | "plannedOutage";
   theme?: string;
+  detailComponent?: React.ReactNode;
 }
 export const Card = ({
   title,
@@ -24,6 +25,7 @@ export const Card = ({
   hasInfo = false,
   type = "normal",
   theme = "blue",
+  detailComponent,
 }: CardProps) => {
   const context = useTabContext();
   const cardText = [
@@ -37,13 +39,20 @@ export const Card = ({
     <div className={`information-cards ${theme}`}>
       <div className="information-cards__header">
         <span className="information-cards__header-title">{title}</span>
-        {hasInfo ? <AlertSvg stroke="#98A2B3" width="20" height="20" /> : null}
+        {hasInfo ? (
+          <div className="information-cards__header-info-wrapper">
+            <AlertSvg stroke="#98A2B3" width="20" height="20" />
+            <div className="information-cards__header-info-content">
+              {detailComponent}
+            </div>
+          </div>
+        ) : null}
       </div>
       <div className="information-cards__content">
         <div className="info-container">
           <div className="chart-container">
             <div className="value">
-              <h1 className="count">{count?.toString()}</h1>
+              <h1 className="count">{count?.toLocaleString()}</h1>
               {type == "normal" ? (
                 <span
                   className={getClassNames("percentage", [

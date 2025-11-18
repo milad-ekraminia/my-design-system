@@ -40,12 +40,10 @@ export const notificationColumns = (
     },
     cell: ({ row }: any) => {
       const info = row.original;
-
       return (
         <button
           className="outage-document-cell linked-button"
           onClick={() => handleRowClick(info)}
- 
         >
           <span>{info?.notificationId}</span>
         </button>
@@ -535,128 +533,133 @@ export const notificationDetailsData = [
   {
     id: 1,
     title: "Bildirim Numarası",
-    value: "24215852",
+    value: "notificationId",
+  },
+  {
+    id: 5,
+    title: "Kesinti Numarası",
+    value: "outageId",
   },
   {
     id: 2,
     title: "İstasyon ID",
-    value: "TCA423",
+    value: "istasyonId",
   },
   {
     id: 3,
     title: "Hücre ID",
-    value: "H3",
+    value: "hucreId",
   },
   {
     id: 4,
     title: "Seviye",
-    value: "57",
+    value: "treeLevel",
   },
-  {
-    id: 5,
-    title: "Birleştiği Kesinti Numarası",
-    value: "112345",
-  },
-  {
-    id: 6,
-    title: "Kesintinin Kaynağı",
-    value: "Dağıtım",
-  },
+
   {
     id: 7,
     title: "Bildirimin Kaynağı",
-    value: "SCADA",
+    value: "sourceName",
   },
 ];
 export const notificationDetailsLocationData = [
   {
     id: 1,
     title: "İl",
-    value: "Diyarbakır",
+    value: "city",
   },
   {
     id: 2,
     title: "İlçe",
-    value: "Kayapınar",
+    value: "district",
   },
   {
     id: 3,
     title: "Mahalle",
-    value: "Peyas",
+    value: "neighborhood",
   },
   {
     id: 4,
-    title: "Cadde",
-    value: "Kayapınar",
-  },
-  {
-    id: 5,
-    title: "Sokak",
-    value: "470",
-  },
-  {
-    id: 6,
-    title: "Bina No",
-    value: "10",
-  },
-  {
-    id: 7,
-    title: "Açık Adres",
-    value: "Peyas Mah. 470. Sk. XX Market yanı Kayapınar/Diyarbakır",
+    title: "Cadde/Sokak",
+    value: "street",
   },
 ];
-export const notificationDetailsTableColumn = [
+export const notificationDetailsTableColumn = (
+  appliedFilters: TableFilter[] = [],
+  onFilterChange?: (
+    key: string,
+    filterType: string,
+    value: string | number | { start?: string; end?: string }
+  ) => void
+) => [
+  {
+    header: "Kullanıcı",
+    accessorKey: "kullanici",
+    flex: "unset",
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "kullanici");
+      return (
+        <TextFilter
+          columnKey="kullanici"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
   {
     header: "Tarih",
-    accessorKey: "date",
+    accessorKey: "tarih",
     flex: "unset",
-    size: 500,
+    sortType: "numeric", // Sort behavior
+
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+
+      return dateFormater(raw);
+    },
+    filterComponent: () => {
+      const filter = appliedFilters.find(
+        (f) => f.key === "tarih" && f.filterType === "between"
+      );
+
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
+
+      return (
+        <DateRangeFilter
+          onFilterChange={onFilterChange ?? noop}
+          value={value}
+          type={"tarih"}
+        />
+      );
+    },
   },
   {
     header: "Açıklama",
-    accessorKey: "explanation",
+    accessorKey: "aciklama",
     flex: "unset",
-    size: 400,
-  },
-  {
-    header: "Kullanıcı",
-    accessorKey: "user",
-    flex: "unset",
-    size: 400,
+    sortType: "numeric", // Sort behavior
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "aciklama");
+      return (
+        <TextFilter
+          columnKey="aciklama"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
   },
 ];
-export const notificationDetailsTableData = [
-  {
-    id: 1,
-    date: "2024-10-22 14:00:00",
-    explanation: "Kesinti oluşturuldu",
-    user: "Otomatik",
-  },
-  {
-    id: 2,
-    date: "2024-10-22 14:00:00",
-    explanation: "Kesinti oluşturuldu",
-    user: "Otomatik",
-  },
-  {
-    id: 3,
-    date: "2024-10-22 14:00:00",
-    explanation: "Kesinti oluşturuldu",
-    user: "CES",
-  },
-  {
-    id: 4,
-    date: "2024-10-22 14:00:00",
-    explanation: "WFM’e gönderildi",
-    user: "Otomatik",
-  },
-  {
-    id: 5,
-    date: "2024-10-22 14:00:00",
-    explanation: "Kesinti oluşturuldu",
-    user: "CES",
-  },
-];
+
 
 export const cancelationReasonsOptions = [
   {

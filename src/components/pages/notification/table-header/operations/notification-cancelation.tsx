@@ -3,22 +3,24 @@ import { TextArea } from "@/components/ui/input/textarea/textarea";
 import { cancelationReasonsOptions } from "@/helpers/data/notification";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { Fragment } from "react";
+import { Controller } from "react-hook-form";
 import { useDispatch } from "react-redux";
 
 interface NotificationCancelationProps {
   selectedRows: number[];
   cancelationStep: number;
   handleCancel: () => void;
-  setFormValues: React.Dispatch<
-    React.SetStateAction<{ reason: number; description: string }>
-  >;
+
+  control: any;
+  errors: any;
 }
 
 const NotificationCancelation = ({
   selectedRows,
   cancelationStep,
   handleCancel,
-  setFormValues,
+  control,
+  errors,
 }: NotificationCancelationProps) => {
   const dispatch = useDispatch();
 
@@ -27,10 +29,6 @@ const NotificationCancelation = ({
       openDrawer({ title: "TBC524", type: "notification", id, rowData: id })
     );
     handleCancel();
-  };
-
-  const handleChange = (key: "reason" | "description", value: string) => {
-    setFormValues((prev) => ({ ...prev, [key]: value }));
   };
 
   const renderNotificationList = () => {
@@ -77,16 +75,33 @@ const NotificationCancelation = ({
         </p>
       ) : (
         <div className="notification-cancelation__reason">
-          <SelectInput
-            placeholder="İptal Nedeni seçiniz"
-            label="İptal Nedeni"
-            options={cancelationReasonsOptions ?? []}
-            setValue={(value: string) => handleChange("reason", value)}
+          <Controller
+            name="reason"
+            control={control}
+            render={({ field }) => (
+              <SelectInput
+                {...field}
+                placeholder="İptal Nedeni seçiniz"
+                label="İptal Nedeni"
+                options={cancelationReasonsOptions ?? []}
+                selected={field.value}
+                setValue={field.onChange}
+                error={errors.reason?.message}
+                required={true}
+              />
+            )}
           />
-          <TextArea
-            label="Açıklama"
-            placeholder="Metin giriniz."
-            textAreaHandler={(e) => handleChange("description", e.target.value)}
+          <Controller
+            name="description"
+            control={control}
+            render={({ field }) => (
+              <TextArea
+                {...field}
+                label="Açıklama"
+                placeholder="Metin giriniz."
+                error={errors.description?.message}
+              />
+            )}
           />
         </div>
       )}

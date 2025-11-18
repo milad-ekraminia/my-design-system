@@ -33,7 +33,12 @@ const SiirtSvg = React.lazy(() =>
 const SirnakSvg = React.lazy(() =>
   import("./map-svg/sirnak-map").then((m) => ({ default: m.SirnakSvg }))
 );
-type MapKey = 1 | 2 | 3 | 4 | 5 | 6;
+const AllDistrictsSvg = React.lazy(() =>
+  import("./map-svg/all-districts-map").then((m) => ({
+    default: m.AllDistrictsSvg,
+  }))
+);
+type MapKey = 10 | 1 | 2 | 3 | 4 | 5 | 6;
 
 const DashboardMap = ({
   title,
@@ -43,8 +48,9 @@ const DashboardMap = ({
 }: DashboardMapProps) => {
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
 
-  const [selectedMap, setSelectedMap] = useState<MapKey>(1);
+  const [selectedMap, setSelectedMap] = useState<MapKey>(10);
   const cityNames: Record<MapKey, string> = {
+    10: "TÜMÜ",
     1: "ŞANLIURFA",
     2: "DİYARBAKIR",
     3: "MARDİN",
@@ -54,8 +60,9 @@ const DashboardMap = ({
   };
   const mapComponents: Record<
     MapKey,
-    React.FC<{ data: DataProps | CityOutage | undefined }>
+    React.FC<{ data: DataProps | CityOutage | any | undefined }>
   > = {
+    10: AllDistrictsSvg,
     1: SanliurfaSvg,
     2: DiyarbakirSvg,
     3: MardinSvg,
@@ -71,34 +78,30 @@ const DashboardMap = ({
           <div className="dashboard-map-container__subject">
             <h1>{title}</h1>
           </div>
-          {isLoading ? (
-            <Loader />
-          ) : (
-            activeTab !== "overview" && (
-              <div className="dashboard-map-container__select">
-                <SelectInput
-                  selected={1}
-                  dummySet={setSelectedMap}
-                  options={districts}
-                />
-              </div>
-            )
-          )}
+          {isLoading
+            ? null
+            : activeTab !== "overview" && (
+                <div className="dashboard-map-container__select">
+                  <SelectInput
+                    selected={10}
+                    dummySet={setSelectedMap}
+                    options={districts}
+                  />
+                </div>
+              )}
         </div>
-        {isLoading ? (
-          <Loader />
-        ) : (
+        {isLoading ? null : (
           <Suspense fallback={<Loader />}>
             {activeTab === "overview" ? (
               <ProvinceMap data={data as OutageSummary} />
             ) : (
               <SelectedMapComponent
                 data={
-                  data?.find(
-                    // TODO: Fix type error
-                    // TODO : Fix maps types
-                    (elem: any) => elem?.city === cityNames[selectedMap ?? 1]
-                  ) as DataProps | CityOutage
+                  selectedMap === 10
+                    ? (data as any) // all cities data
+                    : (data?.find(
+                        (elem: any) => elem?.city === cityNames[selectedMap]
+                      ) as DataProps | CityOutage)
                 }
               />
             )}

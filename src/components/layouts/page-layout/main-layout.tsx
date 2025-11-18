@@ -7,8 +7,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { closeDrawer } from "@/store/app/drawer-slice";
 import Details from "@/components/pages/notification/table-header/operations/details/details";
 import { ToastProvider } from "@/providers/toast-provider";
-import { DetailDrawerWrapper } from "@/components/pages/unplanned-outage/table-header/operations/details/details-drawer-wrapper";
-import { DetailDrawerWrapper as PlannedDetailDrawer } from "@/components/pages/planned-outage/table-header/operations/details/details-drawer-wrapper";
+import { DetailDrawerWrapper } from "@/components/pages/outages/unplanned/table-header/operations/details/details-drawer-wrapper";
+import { DetailDrawerWrapper as PlannedDetailDrawer } from "@/components/pages/outages/planned/shared/operations/details-drawer-wrapper";
+import { getClassNames } from "@/helpers/get-class-names";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -33,14 +34,17 @@ const MainLayout = ({
     title: drawerTitle,
     type,
     id,
-  } = useSelector((state: any) => state.drawer);
-  const fullscreen = useSelector((state: any) => state.ogssLayout.fullscreen);
-
+  } = useSelector((state: any) => state?.drawer);
+  const fullscreen = useSelector((state: any) => state?.ogssLayout?.fullscreen);
   return (
     <ToastProvider>
       <div className="layout">
         {!fullscreen ? <Sidebar /> : null}
-        <div className="layout__content">
+        <div
+          className={getClassNames("layout__content", [
+            [fullscreen, "expanded"],
+          ])}
+        >
           <main className={`layout__main ${className}`}>
             {!fullscreen ? (
               <PagesHeader
@@ -57,37 +61,31 @@ const MainLayout = ({
           {!fullscreen ? <Footer /> : null}
         </div>
       </div>
-      {type == "notification" ? (
-        <Drawer
-          isOpen={isOpen}
-          onClose={() => dispatch(closeDrawer())}
-          title={drawerTitle}
-          size={"lg"}
-          hasFooter={false}
-        >
-          <div className="outage-details-drawer">
-            <Details />
-          </div>
-        </Drawer>
-      ) : null}
-      {type == "outage" ? (
-        <DetailDrawerWrapper
-          selectedRows={[id as number]}
-          isDrawerOpen={isOpen}
-          closeDrawer={() => {
-            dispatch(closeDrawer());
-          }}
-        />
-      ) : null}
-      {type == "plannedOutage" ? (
-        <PlannedDetailDrawer
-          selectedRows={[id as number]}
-          isDrawerOpen={isOpen}
-          closeDrawer={() => {
-            dispatch(closeDrawer());
-          }}
-        />
-      ) : null}
+      <Drawer
+        isOpen={type == "notification" && !!isOpen}
+        onClose={() => dispatch(closeDrawer())}
+        title={drawerTitle}
+        size={"lg"}
+        hasFooter={false}
+      >
+        <div className="outage-details-drawer">
+          <Details notificationId={id}  />
+        </div>
+      </Drawer>
+      <DetailDrawerWrapper
+        selectedRows={[id as number]}
+        isDrawerOpen={type == "outage" && !!isOpen}
+        closeDrawer={() => {
+          dispatch(closeDrawer());
+        }}
+      />
+      <PlannedDetailDrawer
+        selectedRows={[id as number]}
+        isDrawerOpen={type == "plannedOutage" && isOpen}
+        closeDrawer={() => {
+          dispatch(closeDrawer());
+        }}
+      />
     </ToastProvider>
   );
 };

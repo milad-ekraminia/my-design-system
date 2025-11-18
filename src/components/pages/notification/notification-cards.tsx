@@ -8,6 +8,7 @@ import { calculateChange } from "@/helpers/calculateChange";
 import { getTodayDate } from "@/helpers/get-today-date";
 import { useNotificationCards } from "@/hooks/notifications";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
+import { CardsDetail } from "@/components/ui/cards/cards-detail";
 
 const NotificationCards = () => {
   const context = useTabContext();
@@ -30,6 +31,13 @@ const NotificationCards = () => {
       theme: "blue",
       // icon: <ActiveNotificationCardSvg  />,
       hasInfo: true,
+
+      detailComponent: (
+        <CardsDetail
+          type="notification"
+          data={{ ...response?.activeNotificationCount?.data?.breakdown }}
+        />
+      ),
     },
     {
       key: "activePlannedOutage",
@@ -39,6 +47,14 @@ const NotificationCards = () => {
       previous: response?.cancelNotificationCount?.data?.previousCount,
       icon: <NoPowerSvg width="48" height="48" stroke="#FDB022" />,
       theme: "yellow",
+      hasInfo: true,
+
+      detailComponent: (
+        <CardsDetail
+          type="notification"
+          data={{ ...response?.cancelNotificationCount?.data?.breakdown }}
+        />
+      ),
       // icon: <CancelledNotificationSvg />,
     },
     {
@@ -53,6 +69,16 @@ const NotificationCards = () => {
         <CancelledNotificationSvg width="48" height="48" stroke="#9B8AFB" />
       ),
       theme: "purple",
+      hasInfo: true,
+
+      detailComponent: (
+        <CardsDetail
+          type="notification"
+          data={{
+            ...response?.outagesAssignedNotificationCount?.data?.breakdown,
+          }}
+        />
+      ),
       // icon: <AssignedNotificationSvg  />,
     },
   ];
@@ -60,7 +86,17 @@ const NotificationCards = () => {
   return (
     <CardsWrapper variant="notification-outage">
       {cardConfigs.map(
-        ({ key, title, current, previous, icon, loader, hasInfo, theme }) => {
+        ({
+          key,
+          title,
+          current,
+          previous,
+          icon,
+          loader,
+          hasInfo,
+          theme,
+          detailComponent,
+        }) => {
           if (loader) return <CardWithLoader key={key} />;
           if (current == null || previous == null) return null;
 
@@ -80,6 +116,7 @@ const NotificationCards = () => {
               svgIcon={icon}
               hasInfo={hasInfo ?? false}
               theme={theme}
+              detailComponent={detailComponent}
             />
           );
         }

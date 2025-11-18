@@ -32,8 +32,10 @@ export interface NotificationGridResponse {
 export interface CancelNotificationCounts {
   cancelNotificationCount: number;
   previousCount: number;
+  breakdown?: any;
 }
 export type OutagesAssignedNotificationResponse = {
   outagesAssignedNotificationCount: number;
   previousCount: number;
+  breakdown?: any;
 };

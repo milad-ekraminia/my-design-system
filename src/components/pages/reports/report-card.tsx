@@ -1,6 +1,7 @@
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import { Button } from "@/components/ui/button/button";
 import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
+import { getClassNames } from "@/helpers/get-class-names";
 import { useState } from "react";
 
 export const ReportCard = ({
@@ -16,7 +17,19 @@ export const ReportCard = ({
       <div className="content">
         <span className="title">{item.title}</span>
         <div className="actions">
-          <Button variant="secondary" onClick={() => setTableData(item)}>
+          <Button
+            variant="secondary"
+            onClick={() => setTableData(item)}
+            disabled={item?.disabled}
+            className={getClassNames("report-button", [
+              [item?.disabled, "disabled"],
+            ])}
+            tooltip={
+              item?.disabled
+                ? "Bu alan ilerleyen versiyonlarda aktif olacaktır."
+                : ""
+            }
+          >
             Raporu Görüntüle
           </Button>
 

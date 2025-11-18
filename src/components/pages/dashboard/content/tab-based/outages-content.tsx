@@ -8,16 +8,16 @@ import { useTableColumns } from "@/hooks/use-table-columns";
 import { CityOutage, DistrictOutage } from "@/types/components/pages/dashboard";
 
 const outageLegendItems = [
-  { label: "Sorunsuz", color: "#E4E7EC" },
+  { label: "Kesinti Yok", color: "#EFF8FF" },
   { label: "0-1 saat", color: "#D1E9FF" },
-  { label: "1-2 saat", color: "#84CAFF" },
-  { label: "2-5 saat", color: "#FEC84B" },
-  { label: "5-10 saat", color: "#DC6803" },
-  { label: "+10 saat", color: "#B42318" },
+  { label: "1-2 saat", color: "#B2DDFF" },
+  { label: "2-5 saat", color: "#FEDF89" },
+  { label: "5-10 saat", color: "#FEC84B" },
+  { label: "+10 saat", color: "#F97066" },
 ];
 
 const OutagesContent = () => {
-  const [provinceValue, setProvinceValue] = useState<number>(-1);
+  const [provinceValue, setProvinceValue] = useState<number>(10);
   const [cityValue, setCityValue] = useState(-1);
 
   const { data, isLoading } = useGetOutageByCityWithHourGroup();
@@ -26,7 +26,7 @@ const OutagesContent = () => {
 
   let filteredList: CityOutage[] | DistrictOutage[] = [];
 
-  if (provinceValue > 0) {
+  if (provinceValue !== 10 && provinceValue > 0) {
     filteredList =
       data?.find((city) => city.city === province?.id)?.districts ?? [];
   } else {
@@ -47,13 +47,14 @@ const OutagesContent = () => {
       );
     }
   }
-  const isDistrictView = provinceValue > -1 || cityValue > -1;
-
+  const isDistrictView = provinceValue != 10 && provinceValue > 0;
+  
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName: "dashboardOutageTable",
     allColumns: outagesCountColumns({ isDistrict: isDistrictView }),
   });
-  return (
+
+ return (
     <>
       <DashboardMap
         legendItems={outageLegendItems}
@@ -63,7 +64,7 @@ const OutagesContent = () => {
       />
       <Table
         data={
-          provinceValue === -1
+          provinceValue === 10
             ? filteredList?.map((elem: any, index: number) => ({
                 ...elem,
                 id: index + 1,
@@ -161,7 +162,7 @@ const OutagesContent = () => {
         isLoading={isLoading}
         hasPagination={false}
         renderLoading={() => <div>Loading...</div>}
-        maxHeight="290px"
+        maxHeight="320px"
         headerChildren={
           <DashboardTableHeader
             provinceValue={provinceValue}

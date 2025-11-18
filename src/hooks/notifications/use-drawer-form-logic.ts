@@ -1,5 +1,5 @@
 // hooks/useDrawerFormLogic.ts
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useQueryClient } from "@tanstack/react-query";
@@ -9,7 +9,11 @@ import {
   useUnplannedOutageFromExistingNotifications,
   useStationIdFromCbsId,
 } from "@/hooks/notifications";
-import { createUnplannedOutageSchema } from "@/validations/notifications/drawer-forms";
+import {
+  cbsSchema,
+  createUnplannedOutageSchema,
+  DrawerFormValues,
+} from "@/validations/notifications/drawer-forms";
 import { useUnplannedOutageAutofill } from "./use-unplanned-outage-autofill";
 import { useAddressData } from "./use-address-data";
 
@@ -17,34 +21,41 @@ export const useDrawerFormLogic = ({
   selectedRows,
   data,
   onClose,
+  isOpen,
 }: {
   selectedRows?: any;
   data?: any;
   onClose: () => void;
+  isOpen?: boolean;
 }) => {
-  const [activeTab, setActiveTab] = useState("Address");
+  const [activeTab, setActiveTab] = useState<"Address" | "CBS">("Address");
   const [autoFill, setAutoFill] = useState(false);
   const [hasAutoFilled, setHasAutoFilled] = useState(false);
-  type DrawerFormValues = {
-    city: string;
-    district: string;
-    neighborhood: string;
-    stationId: string | number;
-    cbsId: string;
-    complaint: string;
-    importance: string;
-    description: string;
+
+  const schema = useMemo(
+    () => (activeTab === "Address" ? createUnplannedOutageSchema : cbsSchema),
+    [activeTab]
+  );
+
+  const defaultValuesByTab: Record<"Address" | "CBS", DrawerFormValues> = {
+    Address: {
+      city: "",
+      district: "",
+      neighborhood: "",
+      stationId: "",
+      cbsId: "",
+      complaint: "",
+      importance: "",
+      description: "",
+    },
+    CBS: {
+      cbsId: "",
+      complaint: "",
+      importance: "",
+      description: "",
+    },
   };
-  const defaultValues: DrawerFormValues = {
-    city: "",
-    district: "",
-    neighborhood: "",
-    stationId: "",
-    cbsId: "",
-    complaint: "",
-    importance: "",
-    description: "",
-  };
+  const defaultValues = defaultValuesByTab[activeTab];
 
   const {
     control,
@@ -53,9 +64,10 @@ export const useDrawerFormLogic = ({
     reset,
     setValue,
     formState: { errors },
-  } = useForm({
-    resolver: yupResolver(createUnplannedOutageSchema),
-    defaultValues,
+  } = useForm<DrawerFormValues>({
+    resolver: yupResolver(schema) as any,
+    defaultValues: defaultValuesByTab[activeTab],
+    mode: "onSubmit",
   });
 
   const city = watch("city");
@@ -76,6 +88,7 @@ export const useDrawerFormLogic = ({
     neighborhood,
     stationId: chosenStationId,
     selectedRows,
+    enabled: isOpen,
   });
 
   const cbsIds = selectedRows?.map((selectedRow: any) => {
@@ -85,13 +98,16 @@ export const useDrawerFormLogic = ({
     return notifItem?.componentGisId;
   });
 
-  const stationIds = useStationIdFromCbsId({ cbsIds });
+  const stationIds = useStationIdFromCbsId({ cbsIds, enabled: isOpen });
   const autoFilledData = useUnplannedOutageAutofill({
     stationId: stationIds?.data,
+    enabled: isOpen,
   });
 
   // Auto-fill logic
   useEffect(() => {
+    if (!isOpen) return;
+
     const data = autoFilledData?.[0];
     const shouldAutofill =
       cbsIds?.length === selectedRows?.length && stationIds && data;
@@ -108,9 +124,11 @@ export const useDrawerFormLogic = ({
     autoFilledData,
     hasAutoFilled,
     setValue,
+    isOpen,
   ]);
 
   useEffect(() => {
+    if (!isOpen) return;
     const data = autoFilledData?.[0];
     if (!data || !districts?.length) return;
 
@@ -118,9 +136,11 @@ export const useDrawerFormLogic = ({
       (d: any) => d.districtCode === data.districtCode
     );
     if (exists) setValue("district", data.districtCode);
-  }, [districts, autoFilledData, setValue]);
+  }, [districts, autoFilledData, setValue, isOpen, selectedRows]);
 
   useEffect(() => {
+    if (!isOpen) return;
+
     const data = autoFilledData?.[0];
     if (!data || !neighbourhoods?.length) return;
 
@@ -128,9 +148,29 @@ export const useDrawerFormLogic = ({
       (n: any) => n.neighbourhoodCode === data.neighbourhoodCode
     );
     if (exists) setValue("neighborhood", data.neighbourhoodCode);
-  }, [neighbourhoods, autoFilledData, setValue]);
+  }, [neighbourhoods, autoFilledData, setValue, isOpen, selectedRows]);
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const data = stationIds?.data;
+    if (!data || !fullAddressData?.length) return;
+
+    const exists = fullAddressData.some((n: any) => n.stationId === data);
+    if (exists) setValue("stationId", data);
+  }, [fullAddressData, data, setValue, isOpen, selectedRows]);
 
   useEffect(() => {
+    if (!isOpen) return;
+
+    const data = stationIds?.data;
+    if (!data || !ompData?.length) return;
+
+    const ompItem = ompData.find((n: any) => n.stationId === data);
+    if (ompItem) setValue("cbsId", ompItem.cbsid);
+  }, [stationIds, ompData, setValue, isOpen, selectedRows]);
+  useEffect(() => {
+    if (!isOpen) return;
+
     const emptyForm = {
       city: "",
       district: "",
@@ -142,9 +182,11 @@ export const useDrawerFormLogic = ({
       stationId: "",
     };
     reset(emptyForm);
-  }, [activeTab]);
+  }, [activeTab, isOpen]);
 
   useEffect(() => {
+    if (!isOpen) return;
+
     if (autoFill) {
       setAutoFill(false);
       return;
@@ -159,7 +201,7 @@ export const useDrawerFormLogic = ({
       stationId: "",
     };
     reset((prev) => ({ ...prev, ...clearForm }));
-  }, [city]);
+  }, [city, isOpen]);
 
   const createUnplannedOutage = useCreateUnplannedOutage();
   const createUnplannedOutageFromExisting =
@@ -181,7 +223,6 @@ export const useDrawerFormLogic = ({
       priorityType: values.importance,
       description: values.description,
     };
-
     const mutation = selectedRows?.length
       ? createUnplannedOutageFromExisting
       : createUnplannedOutage;
@@ -217,11 +258,13 @@ export const useDrawerFormLogic = ({
     );
   };
   useEffect(() => {
+    if (!isOpen) return;
+
     // Whenever selectedRows changes, reset the entire form to its default state
     reset(defaultValues);
     setHasAutoFilled(false); // allow auto-fill logic to run again for new selection
     setAutoFill(false);
-  }, [selectedRows, reset]);
+  }, [selectedRows, reset, isOpen]);
   return {
     control,
     handleSubmit,

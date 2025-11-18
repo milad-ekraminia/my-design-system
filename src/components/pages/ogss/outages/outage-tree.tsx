@@ -129,7 +129,6 @@ const OutageTreeChart = ({
       }
     }
   }, []);
-  console.log("🚀 ~ OutageTreeChart ~ data:", data);
   return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (

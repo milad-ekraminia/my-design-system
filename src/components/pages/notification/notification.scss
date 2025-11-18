@@ -94,6 +94,15 @@
       @include flex-center(flex-start, center);
     }
   }
+  &__disabled {
+    max-width: 650px;
+    @include text-style(text-tertiary-600, text-md, 400, text-md);
+    @include flex-center(flex-start, center);
+    gap: var(--spacing-xxs);
+    flex-wrap: wrap;
+
+    
+  }
   .item-id {
     @include text-style(text-brand-secondary-700, text-md, 400, text-md);
     background: none;
@@ -110,6 +119,19 @@
     min-height: 0;
     height: 100%;
     display: flex;
+  }
+  &__error {
+    @include flex-center(flex-start, center);
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    background-color: var(--bg-error-secondary);
+    border: 1px solid var(--border-error);
+    border-radius: var(--radius-md);
+    width: 100%;
+    &-message {
+      @include text-style(text-error-primary-600, text-sm, 400, text-sm);
+      flex: 1;
+    }
   }
 }
 .data-details {

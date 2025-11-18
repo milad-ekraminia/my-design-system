@@ -25,7 +25,6 @@ const NotificationCancelation = ({
   const dispatch = useDispatch();
 
   const handleIdClick = (id: number) => {
-    console.log("🚀 ~ handleIdClick ~ id:", id)
     dispatch(
       openDrawer({ title: "TBC524", type: "notification", id, rowData: id })
     );

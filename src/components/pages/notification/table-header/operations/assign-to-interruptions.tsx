@@ -106,11 +106,11 @@ export const AssignToInterruption = ({
     outageId: chosenValue,
   });
   const isOutageAssignable = !assignModalData?.inconsistentList?.length;
-  console.log(
-    "🚀 ~ AssignToInterruption ~ isOutageAssignable:",
-    isOutageAssignable,
-    assignModalData
-  );
+
+  const hasInconsistentList = Array.isArray(assignModalData?.inconsistentList);
+
+  const inconsistentListHasItems =
+    hasInconsistentList && assignModalData.inconsistentList.length > 0;
   return (
     <>
       <Drawer
@@ -180,8 +180,7 @@ export const AssignToInterruption = ({
         submitButtonText={"Onayla"}
         cancelButtonText="Vazgeç"
         disabled={
-          !isOutageAssignable ||
-          !assignModalData ||
+          inconsistentListHasItems ||
           assignModalLoading ||
           assignModalPending ||
           mutation.isPending
@@ -200,6 +199,9 @@ export const AssignToInterruption = ({
           isLoading={
             mutation.isPending || assignModalLoading || assignModalPending
           }
+          selectedRows={selectedRows}
+          chosenValue={chosenValue}
+          onIdClick={handleIdClickNotification}
         />
       </NotificationModal>
     </>

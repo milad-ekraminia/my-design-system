@@ -40,7 +40,7 @@ export const OutageMerge = ({
   const queryClient = useQueryClient();
   const dispatch = useDispatch();
 
-  const tableName = "unplannedOutageMergeTable";
+  const tableName = "OutageMergeTable";
   const tableRows = selectedRows?.map((selectedRow) => {
     return outageData?.find((item: any) => item?.outageId == selectedRow);
   });
@@ -91,6 +91,7 @@ export const OutageMerge = ({
     tableName,
     allColumns: outageColumns,
   });
+              console.log("🚀 ~ OutageMerge ~ effectiveColumns:", effectiveColumns)
   return (
     // <NotificationModal
     //   isOpen={isOpen}

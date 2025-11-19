@@ -6,6 +6,9 @@ export const UnplannedOutageOperationTooltipText = {
   multi: {
     noSelection: "İşlem yapabilmek için en az bir kesinti seçiniz.",
   },
+  moreThanTwo: {
+    moreThanTwo: "İşlem yapabilmek için en az iki kesinti seçiniz.",
+  },
   singleOrMulti: {
     noSelection: "İşlem yapabilmek için bir kesinti seçiniz.",
   },

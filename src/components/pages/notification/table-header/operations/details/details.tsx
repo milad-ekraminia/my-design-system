@@ -94,7 +94,7 @@ const Details = ({ notificationId }: DetailsProps) => {
           <div className="icon">
             <PinSvg stroke="#1570EF" />
           </div>
-          <span className="title">Lokasyon Detaylar</span>
+          <span className="title">Log Detayları</span>
         </div>
         <div className="data-details__item-body">
           <div className="notification-detail-table">

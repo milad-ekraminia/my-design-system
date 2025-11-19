@@ -1412,21 +1412,7 @@ export const outageMergeTableColumns = (
       return dateFormater(raw);
     },
   },
-  {
-    header: "Şehir",
-    accessorKey: "city",
-    size: 150,
-  },
-  {
-    header: "İlçe",
-    accessorKey: "district",
-    size: 150,
-  },
-  {
-    header: "Mahalle",
-    accessorKey: "neighborhood",
-    size: 150,
-  },
+
   {
     header: "CBS Numarası",
     accessorKey: "gisId",

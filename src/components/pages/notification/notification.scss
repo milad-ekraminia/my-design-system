@@ -153,6 +153,7 @@
       border-bottom: 1px solid var(--border-secondary);
       @include text-style(text-brand-primary-900, text-lg, 500, text-lg);
       background: var(--bg-brand-primary-alt);
+      border-radius: var(--radius-md);
       .icon {
         background-color: var(--bg-brand-secondary);
         border-radius: 100%;

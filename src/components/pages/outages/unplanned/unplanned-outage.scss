@@ -894,6 +894,11 @@
       min-height: unset !important;
       max-height: 270px;
     }
+    .error-message {
+      max-width: 650px;
+      @include text-style(text-tertiary-600, text-md, 400, text-md);
+      @include flex-center(flex-start, center);
+    }
   }
   &__footer {
     width: 100%;

@@ -1361,28 +1361,16 @@ export const outageArchiveTableColumns = (
     },
   },
 ];
-export const outageMergeTableColumns = (
-  handleRowClick: (rowData: number) => void
-) => [
+export const outageMergeTableColumns = [
   {
-    header: "Kesinti Numarası",
-    accessorKey: "outageId",
-    flex: "unset",
+    header: "CBS Numarası",
+    accessorKey: "gisId",
     size: 200,
-    sortType: "numeric",
-
-    cell: ({ row }: any) => {
-      const info = row.original;
-
-      return (
-        <button
-          className="outage-document-cell linked-button"
-          onClick={() => handleRowClick(info)}
-        >
-          <span>{info?.outageId}</span>
-        </button>
-      );
-    },
+  },
+  {
+    header: "İstasyon Adı",
+    accessorKey: "ompName", // Dropdown-ish but unclear source
+    size: 250,
   },
   {
     header: "İl",
@@ -1398,34 +1386,18 @@ export const outageMergeTableColumns = (
   },
   {
     header: "Mahalle",
-    accessorKey: "neighborhood", // (Input)
+    accessorKey: "neighbourhood", // (Input)
     flex: "unset",
     size: 150,
   },
   {
     header: "Başlangıç Tarihi",
-    accessorKey: "startTime",
+    accessorKey: "notificationTime",
     size: 250,
     cell: (info: any) => {
       const raw = info.getValue();
       if (!raw) return "-";
       return dateFormater(raw);
-    },
-  },
-
-  {
-    header: "CBS Numarası",
-    accessorKey: "gisId",
-    size: 200,
-  },
-  {
-    header: "İstasyon İsmi",
-    accessorKey: "stationName", // Dropdown-ish but unclear source
-    size: 150,
-    cell: ({ row }: any) => {
-      const stationName = row.original.stationName ?? "-";
-      const componentName = row.original.componentName ?? "-";
-      return `${stationName} / ${componentName}`;
     },
   },
 ];

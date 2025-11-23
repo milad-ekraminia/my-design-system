@@ -1,4 +1,3 @@
-
 import * as yup from "yup";
 
 export const createRankAddressSchema = yup.object().shape({
@@ -10,12 +9,22 @@ export const createRankAddressSchema = yup.object().shape({
     .transform((value) => (value === "" ? undefined : value))
     .required("İstasyon zorunludur"),
   cbsId: yup.string().required("CBS ID zorunludur"),
-
 });
 
 export const createRankCbsSchema = yup.object({
   cbsId: yup.string().required("CBS ID zorunludur"),
+  city: yup.string().optional(),
+  district: yup.string().optional(),
+  neighborhood: yup.string().optional(),
+  stationId: yup
+    .mixed<string | number>()
+    .transform((value) => (value === "" ? undefined : value))
+    .optional(),
 });
-export type CreateRankAddressFormValues = yup.InferType<typeof createRankAddressSchema>;
+export type CreateRankAddressFormValues = yup.InferType<
+  typeof createRankAddressSchema
+>;
 export type CreateRankCBSFormValues = yup.InferType<typeof createRankCbsSchema>;
-export type CreateRankDrawerFormValues = CreateRankAddressFormValues | CreateRankCBSFormValues;
+export type CreateRankDrawerFormValues =
+  | CreateRankAddressFormValues
+  | CreateRankCBSFormValues;

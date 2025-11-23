@@ -1,5 +1,6 @@
 import React from "react";
 import "./input.scss";
+import SkeletonLoader from "../skeleton/skeleton-loader";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -10,6 +11,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   disabled?: boolean;
   required?: boolean;
+  isLoading?: boolean;
 }
 
 export const Input: React.FC<InputProps> = ({
@@ -21,6 +23,7 @@ export const Input: React.FC<InputProps> = ({
   disabled = false,
   onChange = () => {},
   required = false, // ✅ default false
+  isLoading = false,
 
   ...props
 }) => {
@@ -33,6 +36,9 @@ export const Input: React.FC<InputProps> = ({
         </label>
       )}
       <div className="main-input__wrapper">
+        {isLoading ? (
+          <SkeletonLoader label="yükleniyor" />
+        ) : (<>
         {leftIcon && (
           <span className="input-icon input-icon-left">{leftIcon}</span>
         )}
@@ -49,6 +55,8 @@ export const Input: React.FC<InputProps> = ({
         />
         {rightIcon && (
           <span className="input-icon input-icon-right">{rightIcon}</span>
+        )}
+        </>
         )}
       </div>
       {error && <span className="main-input__error-message">{error}</span>}

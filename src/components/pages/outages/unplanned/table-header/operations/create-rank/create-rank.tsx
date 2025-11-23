@@ -12,12 +12,14 @@ interface DrawerProps {
     type: string;
   };
   selectedRows?: any;
+  outageData?: any;
 }
 export const CreateRank = ({
   isOpen,
   onClose,
   drawerValues,
   selectedRows,
+  outageData,
 }: DrawerProps) => {
   const {
     control,
@@ -36,7 +38,7 @@ export const CreateRank = ({
     fullAddressData,
     ompData,
     loadingStates,
-  } = useCreateRankLogic({ selectedRows, onClose, isOpen });
+  } = useCreateRankLogic({ selectedRows, onClose, isOpen, outageData });
   const tabs = [
     { id: 0, title: "Adres", active: true, value: "Address" },
     { id: 1, title: "CBS ID", active: false, value: "CBS" },
@@ -76,7 +78,11 @@ export const CreateRank = ({
               {...loadingStates}
             />
           ) : (
-            <CreateRankCbs errors={errors} control={control} />
+            <CreateRankCbs
+              errors={errors}
+              control={control}
+              isLoading={loadingStates.isCbsAddressLoading}
+            />
           )}
           <button type="submit" style={{ display: "none" }} />
         </div>

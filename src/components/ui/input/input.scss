@@ -19,7 +19,10 @@
     position: relative;
     @include flex-center(flex-start, center);
     width: 100%;
-
+    .skeleton {
+      height: 40px;
+    }
+  
     .input {
       background-color: var(--base-white);
       height: 40px;

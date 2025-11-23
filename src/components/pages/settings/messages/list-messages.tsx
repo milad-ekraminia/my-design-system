@@ -116,7 +116,6 @@ export const ListMessages = ({
     );
     setShowDelete(null);
   };
-              console.log("🚀 ~ ListMessages ~ isBtnDisabled:", isBtnDisabled())
   return (
     <>
       <div className="sms-section__list-messages">

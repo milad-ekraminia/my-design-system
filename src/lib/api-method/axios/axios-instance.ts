@@ -48,7 +48,6 @@ axiosInstance.interceptors.request.use(
 
     // token priority: custom.default_token -> getTokenFromStorage()
     const token = custom.default_token ?? getTokenFromStorage();
-    console.log("🚀 ~ token:", token)
     if (token) {
       // headers typing can be awkward — cast to any for assignment
       (custom.headers as any).Authorization = `Bearer ${token}`;

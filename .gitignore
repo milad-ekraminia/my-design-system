@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 # Ignore stats.html
 stats.html
+
+package-lock.json

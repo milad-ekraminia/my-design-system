@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { type Layer } from "./types";
 
-const WMS_BASE_URL = import.meta.env.VITE_GEOSERVER_URL + "wms";
+const WMS_BASE_URL = import.meta.env.VITE_GEOSERVER_URL + "/wms";
 
 export function useLayerTree(layers: string[], layerLabels: string[]) {
   const [state, setState] = useState<Layer[]>(

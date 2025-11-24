@@ -1,11 +1,11 @@
 import { STALE_TIMES } from "@/helpers/data/query";
 
-import { fetchOutageGrid } from "@/services/outages/outageGrid";
+import { fetchOutageGrid } from "@/services/outages/outage-grid";
 import {
   PostOutagesCancellation,
   PostPlannedAwaitingOutagesCancellation,
-} from "@/services/outages/outagesCancellation";
-import { PostPlannedOutageConfirm } from "@/services/outages/planned-outage";
+} from "@/services/outages/post-outage-cancellation";
+import { PostPlannedOutageConfirm } from "@/services/outages/planned-outage-grid";
 import { TableFilter } from "@/types/table-filter";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSelector } from "react-redux";

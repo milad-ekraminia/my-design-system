@@ -4,10 +4,12 @@ import { FolderArchiveSvg } from "@/assets/icons/folder-archive-svg";
 import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { NetworkSvg } from "@/assets/icons/network-svg";
 import { getClassNames } from "@/helpers/get-class-names";
-import AssignToInterruption from "./assign-to-interruption";
-import CreateLevel from "./create-level";
 import { OutageEnergySvg } from "@/assets/icons/outage-energy-svg";
 import { tooltipHandler } from "@/helpers/outage-tooltip-handler";
+import { OutageItemType } from "@/types/components/pages/outage";
+import { MergeOutageSvg } from "@/assets/icons/merge-outage-svg";
+import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
+import { FolderCheckMarkSvg } from "@/assets/icons/folder-check-mark-svg";
 
 interface OperationsProps {
   selectedRows: number[];
@@ -22,7 +24,7 @@ interface OperationsProps {
     }>
   >;
   isDrawerOpen: boolean;
-  outageData: any;
+  outageData: OutageItemType[] | undefined;
 }
 const OutageOperationContent = ({
   selectedRows,
@@ -30,18 +32,39 @@ const OutageOperationContent = ({
   setDrawerValues,
   setIsDrawerOpen,
   isDrawerOpen,
-
   outageData,
 }: OperationsProps) => {
   const chosenData = outageData?.find(
-    (item: any) => selectedRows[0] == item.outageId
+    (item: OutageItemType) => selectedRows[0] == item.outageId
   );
+  const createOutageHandler = () => {
+    setIsDrawerOpen(!isDrawerOpen);
+    setDrawerValues({
+      title: "Plansız Kesinti Oluştur",
+      formType: "plansız",
+      type: "form",
+    });
+  };
   const selectLength = selectedRows?.length;
   const canArchive = () => {
     let status = true;
     selectedRows?.map((row) => {
-      const outageItem = outageData?.find((item: any) => row == item.outageId);
+      const outageItem = outageData?.find(
+        (item: OutageItemType) => row == item.outageId
+      );
       if (outageItem?.status != 3) status = false;
+      else status = true;
+    });
+
+    return status;
+  };
+  const canMerge = () => {
+    let status = true;
+    selectedRows?.map((row) => {
+      const outageItem = outageData?.find(
+        (item: OutageItemType) => row == item?.outageId
+      );
+      if (outageItem?.status != 1) status = false;
       else status = true;
     });
 
@@ -50,23 +73,37 @@ const OutageOperationContent = ({
 
   return (
     <div className="menu-container">
-      <AssignToInterruption
-        setDrawerValues={setDrawerValues}
-        setIsDrawerOpen={setIsDrawerOpen}
-        isDrawerOpen={isDrawerOpen}
-        selectedRows={selectedRows}
-        tooltipHandler={tooltipHandler}
-      />
+      <button
+        className={getClassNames("menu-item", [
+          [selectLength != 0, "disabled"],
+          [selectLength != 0, "bottom-disabled"],
+        ])}
+        disabled={selectLength != 0}
+        onClick={() => {
+          createOutageHandler();
+        }}
+      >
+        <div className="menu-item__tooltip-bottom">
+          <span>{tooltipHandler("zero", selectLength)}</span>
+        </div>
+        <div className="menu-item-text">
+          <div className="menu-item-text-title">
+            <MinusCalenderSvg />
+            <span>Plansız Kesinti Oluştur</span>
+          </div>
+        </div>
+      </button>
       <button
         className={getClassNames("menu-item", [
           [selectLength != 1, "disabled"],
+          [selectLength != 1, "bottom-disabled"],
         ])}
         disabled={selectLength != 1}
         onClick={() => {
           optionsHandler("tree");
         }}
       >
-        <div className="menu-item__tooltip">
+        <div className="menu-item__tooltip-bottom">
           <span>{tooltipHandler("one", selectLength)}</span>
         </div>
         <div className="menu-item-text">
@@ -76,10 +113,28 @@ const OutageOperationContent = ({
           </div>
         </div>
       </button>
-      <CreateLevel
-        selectedRows={selectedRows}
-        tooltipHandler={tooltipHandler}
-      />
+      <button
+        className={getClassNames("menu-item", [
+          [selectedRows?.length != 1 || chosenData?.status != 1, "disabled"],
+        ])}
+        disabled={selectedRows?.length != 1 || chosenData?.status != 1}
+        onClick={() => {
+          optionsHandler("create-rank");
+        }}
+      >
+        <div className="menu-item__tooltip">
+          <span>
+            {tooltipHandler("one", selectedRows?.length) ??
+              "İlgili aksiyon sadece açık kesintiler için yapılabilir."}
+          </span>
+        </div>
+        <div className="menu-item-text">
+          <div className="menu-item-text-title">
+            <FolderCheckMarkSvg />
+            <span>Kademe Oluştur</span>
+          </div>
+        </div>
+      </button>
       <button
         className={getClassNames("menu-item", [
           [
@@ -185,6 +240,28 @@ const OutageOperationContent = ({
           <div className="menu-item-text-title">
             <FolderArchiveSvg />
             <span> Kesintiyi Arşivle</span>
+          </div>
+        </div>
+      </button>
+      <button
+        className={getClassNames("menu-item", [
+          [selectLength < 2 || !canMerge(), "disabled"],
+        ])}
+        disabled={selectLength < 2 || !canMerge()}
+        onClick={() => {
+          optionsHandler("merge-outages");
+        }}
+      >
+        <div className="menu-item__tooltip">
+          <span>
+            {tooltipHandler("two", selectLength) ??
+              "İlgili aksiyon yalnızca kapalı kesintiler için yapılabilir."}
+          </span>
+        </div>
+        <div className="menu-item-text">
+          <div className="menu-item-text-title">
+            <MergeOutageSvg />
+            <span> Kesintileri Birleştir</span>
           </div>
         </div>
       </button>

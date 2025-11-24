@@ -116,6 +116,7 @@ export const ListMessages = ({
     );
     setShowDelete(null);
   };
+              console.log("🚀 ~ ListMessages ~ isBtnDisabled:", isBtnDisabled())
   return (
     <>
       <div className="sms-section__list-messages">
@@ -140,7 +141,7 @@ export const ListMessages = ({
               variant="secondary"
               leftIcon={<SaveSvg />}
               onClick={submit}
-              disabled={isBtnDisabled()}
+              disabled={isBtnDisabled() || data?.responseList?.length === 0}
             >
               Kaydet
             </Button>

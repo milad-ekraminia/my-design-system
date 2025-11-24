@@ -1,6 +1,8 @@
 import { ColumnDef } from "@tanstack/react-table";
 
 export type KesintiRow = {
+  id: number;
+  key: string;
   kesintiKodu: string;
   kademe: string;
   il: string;
@@ -115,21 +117,59 @@ export const kesintiColumns: ColumnDef<KesintiRow>[] = [
     // two groups OG and AG, each with 4 categories
     columns: [
       {
-        header: "OG", meta: { vertical: true },
+        header: "Mesken",
+        meta: { vertical: true },
         columns: [
-          { header: "Mesken", accessorKey: "users_og_mesken" , meta: { vertical: true }},
-          { header: "Tarımsal Sulama", accessorKey: "users_og_tarim", meta: { vertical: true } },
-          { header: "Ticarethane", accessorKey: "users_og_ticaret", meta: { vertical: true } },
-          { header: "Sanayi", accessorKey: "users_og_sanayi" , meta: { vertical: true }},
+          {
+            header: "OG",
+            accessorKey: "OG",
+          },
+          {
+            header: "AG",
+            accessorKey: "AG",
+          },
         ],
       },
       {
-        header: "AG", meta: { vertical: true },
+        header: "Tarımsal Sulama",
+        meta: { vertical: true },
         columns: [
-          { header: "Mesken", accessorKey: "users_ag_mesken", meta: { vertical: true } },
-          { header: "Tarımsal Sulama", accessorKey: "users_ag_tarim", meta: { vertical: true } },
-          { header: "Ticarethane", accessorKey: "users_ag_ticaret", meta: { vertical: true } },
-          { header: "Sanayi", accessorKey: "users_ag_sanayi", meta: { vertical: true } },
+          {
+            header: "OG",
+            accessorKey: "OG",
+          },
+          {
+            header: "AG",
+            accessorKey: "AG",
+          },
+        ],
+      },
+      {
+        header: "Ticarethane",
+        meta: { vertical: true },
+        columns: [
+          {
+            header: "OG",
+            accessorKey: "OG",
+          },
+          {
+            header: "AG",
+            accessorKey: "AG",
+          },
+        ],
+      },
+      {
+        header: "Sanayi ",
+        meta: { vertical: true },
+        columns: [
+          {
+            header: "OG",
+            accessorKey: "OG",
+          },
+          {
+            header: "AG",
+            accessorKey: "AG",
+          },
         ],
       },
     ],
@@ -139,21 +179,59 @@ export const kesintiColumns: ColumnDef<KesintiRow>[] = [
     header: "Dağıtılmayan Enerji (kWh) (10)",
     columns: [
       {
-        header: "OG",
+        header: "Mesken",
+        meta: { vertical: true },
         columns: [
-          { header: "Mesken", accessorKey: "energy_og_mesken", meta: { vertical: true } },
-          { header: "Tarımsal Sulama", accessorKey: "energy_og_tarim", meta: { vertical: true } },
-          { header: "Ticarethane", accessorKey: "energy_og_ticaret", meta: { vertical: true } },
-          { header: "Sanayi", accessorKey: "energy_og_sanayi", meta: { vertical: true } },
+          {
+            header: "OG",
+            accessorKey: "OG",
+          },
+          {
+            header: "AG",
+            accessorKey: "AG",
+          },
         ],
       },
       {
-        header: "AG",
+        header: "Tarımsal Sulama",
+        meta: { vertical: true },
         columns: [
-          { header: "Mesken", accessorKey: "energy_ag_mesken", meta: { vertical: true } },
-          { header: "Tarımsal Sulama", accessorKey: "energy_ag_tarim" , meta: { vertical: true }},
-          { header: "Ticarethane", accessorKey: "energy_ag_ticaret", meta: { vertical: true } },
-          { header: "Sanayi", accessorKey: "energy_ag_sanayi", meta: { vertical: true } },
+          {
+            header: "OG",
+            accessorKey: "OG",
+          },
+          {
+            header: "AG",
+            accessorKey: "AG",
+          },
+        ],
+      },
+      {
+        header: "Ticarethane",
+        meta: { vertical: true },
+        columns: [
+          {
+            header: "OG",
+            accessorKey: "OG",
+          },
+          {
+            header: "AG",
+            accessorKey: "AG",
+          },
+        ],
+      },
+      {
+        header: "Sanayi ",
+        meta: { vertical: true },
+        columns: [
+          {
+            header: "OG",
+            accessorKey: "OG",
+          },
+          {
+            header: "AG",
+            accessorKey: "AG",
+          },
         ],
       },
     ],
@@ -161,189 +239,117 @@ export const kesintiColumns: ColumnDef<KesintiRow>[] = [
 
   {
     header: "Toplam Dağıtılmayan Enerji (kWh) (11)",
-    accessorKey: "total_not_delivered_kwh", meta: { vertical: true }
+    accessorKey: "total_not_delivered_kwh",
+    meta: { vertical: true },
   },
 ];
 
-export const kesintiData: KesintiRow[] = [
-  {
-    kesintiKodu: "K-0001",
-    kademe: "1",
-    il: "İstanbul",
-    ilce: "Kadıköy",
-    sebekeTipi: "OG",
-    sebekeKodu: "OG-123",
-    kesintiKokNedeni: "Hava Koşulları",
-    sinif_kaynağa: "Kaynak-A",
-    sinif_süreye: "Kısa",
-    sinif_sebebe: "Ağaç Teması",
-    sinif_bildirime: "Abone",
-    baslama: "2025-10-18T08:20:00",
-    sonaErme: "2025-10-18T12:30:00",
-    kesintiSuresiSaat: 4.17,
+export const kesintiData: KesintiRow[] = Array.from({ length: 200 }, (_, i) => {
+  const id = i + 1;
+  const pad = (n: number) => n.toString().padStart(4, "0");
+  const cities = [
+    { il: "İstanbul", ilce: "Kadıköy" },
+    { il: "Ankara", ilce: "Çankaya" },
+    { il: "İzmir", ilce: "Konak" },
+    { il: "Bursa", ilce: "Osmangazi" },
+    { il: "Antalya", ilce: "Muratpaşa" },
+    { il: "Diyarbakır", ilce: "Bağlar" },
+    { il: "Mardin", ilce: "Artuklu" },
+    { il: "Şanlıurfa", ilce: "Haliliye" },
+    { il: "Siirt", ilce: "Merkez" },
+    { il: "Şırnak", ilce: "Cizre" },
+  ];
+  const { il, ilce } = cities[i % cities.length];
 
-    users_og_mesken: 120,
-    users_ag_mesken: 200,
-    users_og_tarim: 5,
-    users_ag_tarim: 8,
-    users_og_ticaret: 12,
-    users_ag_ticaret: 15,
-    users_og_sanayi: 2,
-    users_ag_sanayi: 3,
+  const ogOrAg = i % 2 === 0 ? "OG" : "AG";
+  const kademe = String((i % 4) + 1);
 
-    energy_og_mesken: 150.5,
-    energy_ag_mesken: 220.0,
-    energy_og_tarim: 12.3,
-    energy_ag_tarim: 18.0,
-    energy_og_ticaret: 45.0,
-    energy_ag_ticaret: 60.0,
-    energy_og_sanayi: 300.0,
-    energy_ag_sanayi: 400.0,
+  const start = new Date(2025, 9, 18, 8 + (i % 8), (i * 7) % 60, 0);
+  const durationHours = (i % 6) + 1 + (i % 3) * 0.5; // 1.0h - 7.0h in 0.5 steps
+  const end = new Date(start.getTime() + durationHours * 60 * 60 * 1000);
 
-    total_not_delivered_kwh: 1206.8,
-  },
-  {
-    kesintiKodu: "K-0002",
-    kademe: "2",
-    il: "Ankara",
-    ilce: "Çankaya",
-    sebekeTipi: "AG",
-    sebekeKodu: "AG-987",
-    kesintiKokNedeni: "Ekip Çalışması",
-    sinif_kaynağa: "Kaynak-B",
-    sinif_süreye: "Orta",
-    sinif_sebebe: "Arıza",
-    sinif_bildirime: "Kurumsal",
-    baslama: "2025-10-18T09:10:00",
-    sonaErme: "2025-10-18T14:40:00",
-    kesintiSuresiSaat: 5.5,
+  const baseUsers = 20 + (i % 10) * 10;
+  const users_og_mesken =
+    ogOrAg === "OG" ? baseUsers + 100 : Math.floor(baseUsers * 0.6);
+  const users_ag_mesken =
+    ogOrAg === "AG" ? baseUsers + 150 : Math.floor(baseUsers * 0.9);
+  const users_og_tarim = Math.floor((i % 5) * 3);
+  const users_ag_tarim = Math.floor((i % 7) * 2 + (ogOrAg === "AG" ? 5 : 0));
+  const users_og_ticaret = Math.floor((i % 8) + 5);
+  const users_ag_ticaret = Math.floor((i % 9) + 10);
+  const users_og_sanayi = Math.floor((i % 3) + 1);
+  const users_ag_sanayi = Math.floor((i % 4) + 2);
 
-    users_og_mesken: 80,
-    users_ag_mesken: 320,
-    users_og_tarim: 0,
-    users_ag_tarim: 10,
-    users_og_ticaret: 6,
-    users_ag_ticaret: 25,
-    users_og_sanayi: 1,
-    users_ag_sanayi: 5,
+  const energyFactor = 3.5 + (i % 5) * 0.8;
+  const energy_og_mesken = +(users_og_mesken * energyFactor * 0.1).toFixed(1);
+  const energy_ag_mesken = +(users_ag_mesken * energyFactor * 0.12).toFixed(1);
+  const energy_og_tarim = +(users_og_tarim * energyFactor * 0.2).toFixed(1);
+  const energy_ag_tarim = +(users_ag_tarim * energyFactor * 0.22).toFixed(1);
+  const energy_og_ticaret = +(users_og_ticaret * energyFactor * 0.5).toFixed(1);
+  const energy_ag_ticaret = +(users_ag_ticaret * energyFactor * 0.55).toFixed(
+    1
+  );
+  const energy_og_sanayi = +(users_og_sanayi * energyFactor * 10).toFixed(1);
+  const energy_ag_sanayi = +(users_ag_sanayi * energyFactor * 12).toFixed(1);
 
-    energy_og_mesken: 110.0,
-    energy_ag_mesken: 330.0,
-    energy_og_tarim: 0,
-    energy_ag_tarim: 25.0,
-    energy_og_ticaret: 20.0,
-    energy_ag_ticaret: 80.0,
-    energy_og_sanayi: 50.0,
-    energy_ag_sanayi: 200.0,
+  const total_not_delivered_kwh = +(
+    energy_og_mesken +
+    energy_ag_mesken +
+    energy_og_tarim +
+    energy_ag_tarim +
+    energy_og_ticaret +
+    energy_ag_ticaret +
+    energy_og_sanayi +
+    energy_ag_sanayi
+  ).toFixed(1);
 
-    total_not_delivered_kwh: 915.0,
-  },
-  {
-    kesintiKodu: "K-0002",
-    kademe: "2",
-    il: "Ankara",
-    ilce: "Çankaya",
-    sebekeTipi: "AG",
-    sebekeKodu: "AG-987",
-    kesintiKokNedeni: "Ekip Çalışması",
-    sinif_kaynağa: "Kaynak-B",
-    sinif_süreye: "Orta",
-    sinif_sebebe: "Arıza",
-    sinif_bildirime: "Kurumsal",
-    baslama: "2025-10-18T09:10:00",
-    sonaErme: "2025-10-18T14:40:00",
-    kesintiSuresiSaat: 5.5,
+  const kokNedenleri = [
+    "Hava Koşulları",
+    "Ekip Çalışması",
+    "Arıza",
+    "Planlı Bakım",
+  ];
+  const sinifKaynak = ["Kaynak-A", "Kaynak-B", "Kaynak-C"];
+  const sinifSure = ["Kısa", "Orta", "Uzun"];
+  const sinifSebep = ["Ağaç Teması", "Cihaz Arızası", "Harici Müdahale"];
+  const sinifBildirime = ["Abone", "Kurumsal", "Otomatik"];
 
-    users_og_mesken: 80,
-    users_ag_mesken: 320,
-    users_og_tarim: 0,
-    users_ag_tarim: 10,
-    users_og_ticaret: 6,
-    users_ag_ticaret: 25,
-    users_og_sanayi: 1,
-    users_ag_sanayi: 5,
+  return {
+    id,
+    key: `row-${id}`,
+    kesintiKodu: `K-${pad(id)}`,
+    kademe,
+    il,
+    ilce,
+    sebekeTipi: ogOrAg,
+    sebekeKodu: `${ogOrAg}-${100 + (i % 900)}`,
+    kesintiKokNedeni: kokNedenleri[i % kokNedenleri.length],
+    sinif_kaynağa: sinifKaynak[i % sinifKaynak.length],
+    sinif_süreye: sinifSure[i % sinifSure.length],
+    sinif_sebebe: sinifSebep[i % sinifSebep.length],
+    sinif_bildirime: sinifBildirime[i % sinifBildirime.length],
+    baslama: start.toISOString().slice(0, 19),
+    sonaErme: end.toISOString().slice(0, 19),
+    kesintiSuresiSaat: +durationHours.toFixed(2),
 
-    energy_og_mesken: 110.0,
-    energy_ag_mesken: 330.0,
-    energy_og_tarim: 0,
-    energy_ag_tarim: 25.0,
-    energy_og_ticaret: 20.0,
-    energy_ag_ticaret: 80.0,
-    energy_og_sanayi: 50.0,
-    energy_ag_sanayi: 200.0,
+    users_og_mesken,
+    users_ag_mesken,
+    users_og_tarim,
+    users_ag_tarim,
+    users_og_ticaret,
+    users_ag_ticaret,
+    users_og_sanayi,
+    users_ag_sanayi,
 
-    total_not_delivered_kwh: 915.0,
-  },
-  {
-    kesintiKodu: "K-0002",
-    kademe: "2",
-    il: "Ankara",
-    ilce: "Çankaya",
-    sebekeTipi: "AG",
-    sebekeKodu: "AG-987",
-    kesintiKokNedeni: "Ekip Çalışması",
-    sinif_kaynağa: "Kaynak-B",
-    sinif_süreye: "Orta",
-    sinif_sebebe: "Arıza",
-    sinif_bildirime: "Kurumsal",
-    baslama: "2025-10-18T09:10:00",
-    sonaErme: "2025-10-18T14:40:00",
-    kesintiSuresiSaat: 5.5,
+    energy_og_mesken,
+    energy_ag_mesken,
+    energy_og_tarim,
+    energy_ag_tarim,
+    energy_og_ticaret,
+    energy_ag_ticaret,
+    energy_og_sanayi,
+    energy_ag_sanayi,
 
-    users_og_mesken: 80,
-    users_ag_mesken: 320,
-    users_og_tarim: 0,
-    users_ag_tarim: 10,
-    users_og_ticaret: 6,
-    users_ag_ticaret: 25,
-    users_og_sanayi: 1,
-    users_ag_sanayi: 5,
-
-    energy_og_mesken: 110.0,
-    energy_ag_mesken: 330.0,
-    energy_og_tarim: 0,
-    energy_ag_tarim: 25.0,
-    energy_og_ticaret: 20.0,
-    energy_ag_ticaret: 80.0,
-    energy_og_sanayi: 50.0,
-    energy_ag_sanayi: 200.0,
-
-    total_not_delivered_kwh: 915.0,
-  },
-  {
-    kesintiKodu: "K-0002",
-    kademe: "2",
-    il: "Ankara",
-    ilce: "Çankaya",
-    sebekeTipi: "AG",
-    sebekeKodu: "AG-987",
-    kesintiKokNedeni: "Ekip Çalışması",
-    sinif_kaynağa: "Kaynak-B",
-    sinif_süreye: "Orta",
-    sinif_sebebe: "Arıza",
-    sinif_bildirime: "Kurumsal",
-    baslama: "2025-10-18T09:10:00",
-    sonaErme: "2025-10-18T14:40:00",
-    kesintiSuresiSaat: 5.5,
-
-    users_og_mesken: 80,
-    users_ag_mesken: 320,
-    users_og_tarim: 0,
-    users_ag_tarim: 10,
-    users_og_ticaret: 6,
-    users_ag_ticaret: 25,
-    users_og_sanayi: 1,
-    users_ag_sanayi: 5,
-
-    energy_og_mesken: 110.0,
-    energy_ag_mesken: 330.0,
-    energy_og_tarim: 0,
-    energy_ag_tarim: 25.0,
-    energy_og_ticaret: 20.0,
-    energy_ag_ticaret: 80.0,
-    energy_og_sanayi: 50.0,
-    energy_ag_sanayi: 200.0,
-
-    total_not_delivered_kwh: 915.0,
-  },
-];
+    total_not_delivered_kwh,
+  } as KesintiRow;
+});

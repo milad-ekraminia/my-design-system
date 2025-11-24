@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useRef } from "react";
 import { flexRender, HeaderGroup } from "@tanstack/react-table";
 import { FilterSvg } from "@/assets/icons/filter-svg";
@@ -19,7 +20,7 @@ import {
   arrayMove,
 } from "@dnd-kit/sortable";
 import SortableHeaderCell from "../sortable-header-cell/sortable-header-cell";
-interface IHeaderProps {
+interface HeaderProps {
   headerGroups: HeaderGroup<any>[];
   data: any;
   selectRowsHandler?: (id: number, isAll?: boolean) => void;
@@ -37,7 +38,9 @@ interface IHeaderProps {
   currentSort?: { field: string; direction: "Asc" | "Desc" } | null;
   onSortChange?: (field: string, direction: "Asc" | "Desc") => void;
   columnOrder: any;
-  setColumnOrder: any;
+  setColumnOrder: any;  columnSizing: any;  onFilterClear?: () => void;
+
+
 }
 
 const TableHeaderMemo = ({
@@ -50,14 +53,14 @@ const TableHeaderMemo = ({
   appliedFilters = [],
   onFilterChange,
   onFilterSubmit,
-
   removeFilterByKey,
   currentSort,
   onSortChange,
-
   columnOrder,
   setColumnOrder,
-}: IHeaderProps) => {
+  onFilterClear: _onFilterClear,
+  columnSizing: _columnSizing,
+}: HeaderProps) => {
   const thRef = useRef<HTMLTableCellElement>(null);
   const sensors = useSensors(useSensor(PointerSensor));
 
@@ -94,7 +97,6 @@ const TableHeaderMemo = ({
       onSortChange(columnId, "Desc");
     }
   };
-  
 
   return (
     <thead className="table-head" data-testid="header">

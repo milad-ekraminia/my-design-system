@@ -167,7 +167,7 @@
           padding: var(--spacing-md) var(--spacing-md);
           border-radius: var(--radius-md);
           position: absolute;
-          top: 110%;
+          top: 140%;
           left: 5%;
           width: 90% !important;
           @include text-style(base-white, text-xs, 400, text-xs);
@@ -200,6 +200,7 @@
   }
   &__body {
     width: 100%;
+    padding: var(--spacing-lg);
   }
   &__footer {
     width: 100%;
@@ -234,7 +235,7 @@
   .hover-table {
     position: absolute;
     top: 120%; // slightly below the icon
-    left: 0;
+    left: -750%;
     background: white;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);

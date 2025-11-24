@@ -1,4 +1,4 @@
-import { postEnergizeInterruption } from "@/services/outages/energizeInterruption";
+import { postEnergizeInterruption } from "@/services/outages/post-energize-interruption";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 export const useEnergizeInterruption = () => {

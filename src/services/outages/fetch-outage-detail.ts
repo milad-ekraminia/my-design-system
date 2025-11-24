@@ -258,3 +258,48 @@ export async function fetchOutageDetailAddress({
     dataParams: {},
   });
 }
+export async function fetchOutageDetailTierLists({
+  outageId,
+  page,
+  pageSize,
+  appliedFilters,
+}: {
+  outageId: number;
+  page: number;
+  pageSize: number;
+  appliedFilters: TableFilter[] | [];
+}) {
+  const filters = appliedFilters.map((filter) => {
+    let normalizedValue = filter.value;
+
+    if (Array.isArray(filter.value)) {
+      normalizedValue = filter.value.join(",");
+    } else if (
+      filter.filterType === "between" &&
+      typeof filter.value === "object" &&
+      filter.value !== null &&
+      ("start" in filter.value || "end" in filter.value)
+    ) {
+      const start = filter.value.start || "";
+      const end = filter.value.end || "";
+      normalizedValue = `${start},${end}`;
+    }
+
+    return {
+      ...filter,
+      value: normalizedValue,
+    };
+  });
+  return await getFormDataPost({
+    endPoint: `get-outage-step-list/${outageId}`,
+    type: "post",
+    formData: {
+      filtersAndSorting: {
+        filters,
+        pageNumber: page,
+        pageSize: pageSize,
+        sorting: "",
+      },
+    },
+  });
+}

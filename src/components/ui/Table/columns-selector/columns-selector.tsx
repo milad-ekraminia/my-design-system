@@ -21,8 +21,9 @@ import { DotsGridSvg } from "@/assets/icons/dots-grid-svg";
 
 interface Column {
   accessorKey: string;
-  header: string;
+  [key: string]: any;
 }
+
 
 interface Props {
   columns: Column[];

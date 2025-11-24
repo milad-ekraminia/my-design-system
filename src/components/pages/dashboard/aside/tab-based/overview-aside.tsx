@@ -108,7 +108,7 @@ const OverviewAside = () => {
         options={
           <SelectInput
             selected={selectedCity}
-            options={districts}
+            options={districts?.filter((d) => d.value !== 10)}
             setValue={setSelectedCity}
             placeholder="Diyarbakır"
           />

@@ -14,6 +14,17 @@ export const createUnplannedOutageSchema = yup.object().shape({
   description: yup.string().optional(),
 });
 
+export const cbsSchema = yup.object({
+  cbsId: yup.string().required("CBS ID zorunludur"),
+  complaint: yup.string().required("Şikayet türü zorunludur"),
+  importance: yup.string().required("Önem derecesi zorunludur"),
+  description: yup.string().optional(),
+});
+export type AddressFormValues = yup.InferType<
+  typeof createUnplannedOutageSchema
+>;
+export type CBSFormValues = yup.InferType<typeof cbsSchema>;
+export type DrawerFormValues = AddressFormValues | CBSFormValues;
 export const plannedOutageSchema = yup.object().shape({
   city: yup.string().optional(),
   district: yup.string().optional(),

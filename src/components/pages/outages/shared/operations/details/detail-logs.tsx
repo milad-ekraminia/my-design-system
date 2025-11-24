@@ -1,3 +1,6 @@
+import { ClearSvg } from "@/assets/icons/clear-svg";
+import { Button } from "@/components/ui/button/button";
+import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
 import { logTabColumn } from "@/helpers/data/outage";
@@ -49,6 +52,7 @@ export const DetailLogs = ({ chosenRows }: { chosenRows: any }) => {
     tempFilters,
     setFilter,
     removeTempFilterByKey,
+    tableWholeFilterClear,
   } = useTableLogic({
     removeFilterByKey,
     onFilterClear,
@@ -103,6 +107,31 @@ export const DetailLogs = ({ chosenRows }: { chosenRows: any }) => {
         onFilterSubmit={onFilterSubmit}
         onFilterClear={onFilterClear}
         removeFilterByKey={removeTempFilterByKey}
+        headerChildren={
+          <GlobalTableHeader
+            title="LOG DETAYI"
+       actions={
+                    <>
+                      {appliedFilters?.length > 0 ? (
+                        <Button
+                          variant="secondary-color"
+                          onClick={tableWholeFilterClear}
+                          leftIcon={
+                            <ClearSvg
+                              stroke={
+                                appliedFilters?.length < 1 ? "#98A2B3" : undefined
+                              }
+                            />
+                          }
+                          disabled={appliedFilters?.length < 1}
+                        >
+                          {appliedFilters?.length < 1 ? "" : "Tüm Filtreleri Temizle"}
+                        </Button>
+                      ) : null}
+                    </>
+                  }
+          />
+        }
       />
     </div>
   );

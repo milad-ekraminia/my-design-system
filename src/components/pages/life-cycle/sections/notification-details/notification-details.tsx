@@ -9,12 +9,12 @@ import { useTableColumns } from "@/hooks/use-table-columns";
 const NotificationDetails = () => {
   const dispatch = useDispatch();
   // TODO add rowdata after api setting
-  const handleRowClick = (rowData: number, type: string) => {
+  const handleIdClick = (rowData: number, type: string) => {
     dispatch(
       openDrawer({ title: "TBC524", type, id: rowData, rowData: rowData })
     );
   };
-  const stepData = stepDataConfig(handleRowClick);
+  const stepData = stepDataConfig(handleIdClick);
   const data = stepData[0];
   const [activeTab, setActiveTab] = useState<string>(data.tabs[0].value);
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({

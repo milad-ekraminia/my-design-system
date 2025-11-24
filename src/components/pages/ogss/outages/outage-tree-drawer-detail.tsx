@@ -5,10 +5,10 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { outageTreeDetailsTabs } from "@/helpers/data/outage-tree-detail";
-import { DetailInterruptions } from "./details/details-interuptions";
+import { DetailInterruptions } from "./details/details-interruptions";
 import DataDetails from "./details/data-details";
 import { DetailTreeNotifications } from "./details/details-notification";
-import { DetailTreeDevices } from "./details/detailts-device";
+import { DetailTreeDevices } from "./details/details-device";
 import { DetailControlls } from "./details/detail-controlls";
 import { searchNodeInTree } from "@/helpers/get-matching-node-names";
 import {
@@ -47,7 +47,7 @@ const OutageTreeDetailsDrawer = ({
   const dispatch = useDispatch();
   const tabs = useSelector((state: any) => state.outageTabs);
 
-  const handleRowClick = (id: any, rowData: any, type: string) => {
+  const handleIdClick = (id: any, rowData: any, type: string) => {
     setActiveTab("data");
     onClose();
     dispatch(openDrawer({ title: "TBC524", type, id, rowData }));
@@ -116,7 +116,7 @@ const OutageTreeDetailsDrawer = ({
       {activeTab == "interruptions" ? (
         <DetailInterruptions
           chosenRows={chosenRows[0]}
-          handleRowClick={handleRowClick}
+          handleRowClick={handleIdClick}
           NodeElementHandler={NodeElementHandler}
           clickedNode={clickedNode}
           activeOutageId={activeOutageId}
@@ -125,7 +125,7 @@ const OutageTreeDetailsDrawer = ({
       {activeTab == "notifications" ? (
         <DetailTreeNotifications
           chosenRows={chosenRows[0]}
-          handleRowClick={handleRowClick}
+          handleRowClick={handleIdClick}
           NodeElementHandler={NodeElementHandler}
           clickedNode={clickedNode}
           activeOutageId={activeOutageId}
@@ -141,7 +141,7 @@ const OutageTreeDetailsDrawer = ({
       ) : null}
       {activeTab == "controlls" ? (
         <DetailControlls
-          handleRowClick={handleRowClick}
+          handleRowClick={handleIdClick}
           NodeElementHandler={NodeElementHandler}
         />
       ) : null}

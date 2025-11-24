@@ -18,6 +18,7 @@ import { useContextMenu } from "@/hooks/use-context-menu";
 import { useTableLogic } from "@/hooks/use-table-logic";
 import { useTableColumns } from "@/hooks/use-table-columns";
 import { OutageItemType } from "@/types/components/pages/outage";
+import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
 
 const UnplannedOutageTable = () => {
   const dispatch = useDispatch();
@@ -62,7 +63,7 @@ const UnplannedOutageTable = () => {
     setRefetchCallback(refetch);
   }, [refetch]);
 
-  const handleRowClick = (rowData: OutageItemType) => {
+  const handleIdClick = (rowData: OutageItemType) => {
     dispatch(
       openDrawer({
         title: "TBC524",
@@ -84,7 +85,7 @@ const UnplannedOutageTable = () => {
     effectiveColumns,
   } = useTableColumns({
     tableName: "unplannedOutage",
-    allColumns: outageColumnsConfig(handleRowClick, t, tempFilters, setFilter),
+    allColumns: outageColumnsConfig(handleIdClick, t, tempFilters, setFilter),
   });
 
   useEffect(() => {
@@ -152,15 +153,20 @@ const UnplannedOutageTable = () => {
           renderLoading={() => <Loader />}
           maxHeight="600px"
           headerChildren={
-            <OutageTableHeader
-              selectedRows={selectedRows}
-              setSelectedColumnKeys={setSelectedColumnKeys}
-              selectedColumnKeys={selectedColumnKeys}
-              columnOrder={columnOrder}
-              setColumnOrder={setColumnOrder}
-              outageData={data?.items ?? []}
-              onFilterClear={tableWholeFilterClear}
-              appliedFilters={appliedFilters}
+            <GlobalTableHeader
+              title="Kesintiler Listesi"
+              actions={
+                <OutageTableHeader
+                  selectedRows={selectedRows}
+                  setSelectedColumnKeys={setSelectedColumnKeys}
+                  selectedColumnKeys={selectedColumnKeys}
+                  columnOrder={columnOrder}
+                  setColumnOrder={setColumnOrder}
+                  outageData={data?.items ?? []}
+                  onFilterClear={tableWholeFilterClear}
+                  appliedFilters={appliedFilters}
+                />
+              }
             />
           }
           selectRowsHandler={toggleSelectRow}
@@ -196,7 +202,7 @@ const UnplannedOutageTable = () => {
               padding: "8px",
               zIndex: 1000,
               borderRadius: "12px",
-              maxHeight: "420px",
+              maxHeight: "480px",
               overflowY: "auto",
               minWidth: "330px",
             }}
@@ -205,7 +211,6 @@ const UnplannedOutageTable = () => {
             <OutageOperationContent
               optionsHandler={optionsHandler}
               selectedRows={selectedRows}
-   
               setDrawerValues={setDrawerValues}
               setIsDrawerOpen={setIsDrawerOpen}
               isDrawerOpen={isDrawerOpen}

@@ -27,6 +27,23 @@
       justify-content: flex-end;
     }
   }
+  &__headeerr {
+    width: 100%;
+    @include flex-center(space-between, center);
+    padding: var(--spacing-lg) var(--spacing-2xl);
+    height: 64px;
+    min-height: 64px;
+    max-height: 64px;
+    border-bottom: 1px solid var(--border-secondary);
+    &-title {
+      @include text-style(text-primary-900, text-lg, 600, text-lg);
+    }
+    &-actions {
+      display: flex;
+      gap: var(--space-4);
+      justify-content: flex-end;
+    }
+  }
   .table-container {
     width: 100%;
     overflow: auto !important;
@@ -51,7 +68,7 @@
       border: none;
       outline: none;
     }
-    
+
     .table-x {
       position: relative;
       white-space: nowrap;

@@ -2,7 +2,7 @@ import Tree, { Orientation } from "react-d3-tree";
 import { useEffect, useRef, useState } from "react";
 
 import { getDynamicPathClass, transformTreeData } from "@/helpers/tree-utils";
-import { fetchTreeNodes } from "@/services/tree/treeNodes";
+import { fetchTreeNodes } from "@/services/tree/fetch-tree-nodes";
 import { Loader } from "@/components/ui/loader/loader";
 import { useDispatch, useSelector } from "react-redux";
 import { renderOutageNode } from "./historical-tree-nodes";

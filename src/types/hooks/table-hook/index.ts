@@ -12,3 +12,11 @@ export type TableQueryResult<T> =
         currentPage?: number;
       }[];
     };
+export type SortType = { field: string; direction: "Asc" | "Desc" };
+
+export type NormalizedTableData<T> = {
+  items: T[];
+  totalCount: number;
+  totalPages: number;
+  currentPage: number;
+};

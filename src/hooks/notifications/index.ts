@@ -3,7 +3,7 @@ import { fetchActiveNotificationCount } from "@/services/dashboard/cards";
 import {
   fetchAssignToInterruption,
   PostAssignToInterruptiopn,
-} from "@/services/notifications/assignToInterruption";
+} from "@/services/notifications/post-assign-to-interruption";
 import {
   fetchCancelNotificationCount,
   fetchOutagesAssignedNotificationCount,
@@ -11,16 +11,16 @@ import {
 import {
   PostCreatePlannedOutage,
   PostCreateUnplannedOutage,
-  PostUnplannedOutageFromExistingNotifications,
-} from "@/services/notifications/createUnplannedOutage";
-import { PostNotificationCancellation } from "@/services/notifications/notificationCancellation";
-import { fetchNotificationGrid } from "@/services/notifications/notificationGrid";
+  createUnplannedOutage,
+} from "@/services/notifications/post-create-unplanned-outage.ts";
+import { PostNotificationCancellation } from "@/services/notifications/post-notification-cancellation";
+import { fetchNotificationGrid } from "@/services/notifications/notification-grid";
 import {
   fetchSeperateInterruption,
   PostSeperateInterruption,
-} from "@/services/notifications/seperateInterruption";
-import { fetchStationIdFromCbsId } from "@/services/notifications/stationIdFromCbsId";
-import { fetchStationWithAddress } from "@/services/notifications/stationWithAddres";
+} from "@/services/notifications/post-separate-interruption";
+import { fetchStationIdFromCbsId } from "@/services/notifications/fetch-station-id-from-cbs-id.ts";
+import { fetchStationWithAddress } from "@/services/notifications/fetch-station-with-address";
 import { CardParams } from "@/types/services/cards";
 import { TableFilter } from "@/types/table-filter";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -128,7 +128,7 @@ export const useDeleteNotification = () => {
 };
 export const useUnplannedOutageFromExistingNotifications = () => {
   return useMutation({
-    mutationFn: PostUnplannedOutageFromExistingNotifications,
+    mutationFn: createUnplannedOutage,
   });
 };
 export const useCreateUnplannedOutage = () => {

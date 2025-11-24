@@ -7,8 +7,9 @@
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: var(--spacing-lg);
-  padding: var(--spacing-lg) var(--spacing-3xl) var(--spacing-lg)
-    var(--spacing-3xl);
+  // padding: var(--spacing-lg) var(--spacing-3xl) var(--spacing-lg)
+  //   var(--spacing-3xl);
+    padding: var(--spacing-lg) var(--spacing-2xl);
   align-items: center;
   align-self: stretch;
 

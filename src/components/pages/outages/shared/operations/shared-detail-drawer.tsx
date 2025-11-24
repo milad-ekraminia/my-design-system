@@ -1,9 +1,7 @@
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useState } from "react";
 import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import Tabs from "@/components/ui/tabs/tabs";
-import Table from "@/components/ui/Table/table";
-import { useTableColumns } from "@/hooks/use-table-columns";
 
 import DataDetails from "./details/detail-tab/data-details";
 import { DetailInterruptions } from "./details/detail-interruptions";
@@ -11,6 +9,7 @@ import { DetailNotifications } from "./details/detail-notifications";
 import { DetailDevices } from "./details/detail-devices";
 import { DetailListDocuments } from "./details/documents-tab/detail-list-documents";
 import { DetailLogs } from "./details/detail-logs";
+import { TierLists } from "./details/tier-lists";
 
 interface TabsType {
   title: string | number;
@@ -28,8 +27,6 @@ interface DetailsDrawerProps {
   // 🔑 Shared customization
   drawerType: "outage" | "plannedOutage";
   tabs: TabsType[];
-  tableName: string;
-  stepsTabColumnConfig?: (handleRowClick: any) => any[];
   disableTabSwitch?: boolean;
 }
 
@@ -40,54 +37,17 @@ const SharedDetailsDrawer = ({
   isDetailLoading,
   drawerType,
   tabs,
-  tableName,
-  stepsTabColumnConfig,
   disableTabSwitch = false,
 }: DetailsDrawerProps) => {
   const [activeTab, setActiveTab] = useState("data");
-  const [selectedRows, setSelectedRows] = useState<number[]>([]);
-  const [activeTableData, setActiveTableData] = useState<any>([]);
   const dispatch = useDispatch();
 
   // Shared row click handler
-  const handleRowClick = (id: any, rowData: any) => {
+  const handleIdClick = (id: any, rowData: any, type: any) => {
     setActiveTab("data");
     onClose();
-    dispatch(openDrawer({ title: "TBC524", type: drawerType, id, rowData }));
+    dispatch(openDrawer({ title: "TBC524", type, id, rowData }));
   };
-
-  // Tab-specific column setup
-  const stepsTabColumn = stepsTabColumnConfig?.(handleRowClick) ?? [];
-
-  const tabContent: Record<string, { data: any[]; column: any[] }> = {
-    levels: { data: [], column: stepsTabColumn },
-  };
-
-  useEffect(() => {
-    setActiveTableData(tabContent[activeTab]?.data ?? []);
-    setSelectedRows([]); // reset selection on tab change
-  }, [activeTab]);
-
-  const selectRowsHandler = (id: number, isAll = false) => {
-    if (isAll) {
-      if (selectedRows.length === activeTableData.length) {
-        setSelectedRows([]);
-      } else {
-        setSelectedRows(activeTableData.map((row: any) => row.id));
-      }
-    } else {
-      if (selectedRows.includes(id)) {
-        setSelectedRows(selectedRows.filter((rowId) => rowId !== id));
-      } else {
-        setSelectedRows([...selectedRows, id]);
-      }
-    }
-  };
-
-  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
-    tableName,
-    allColumns: tabContent[activeTab]?.column ?? [],
-  });
 
   return (
     <div className="details-drawer">
@@ -98,18 +58,24 @@ const SharedDetailsDrawer = ({
       />
 
       {activeTab === "data" && (
-        <DataDetails data={detailData} isDetailLoading={isDetailLoading} />
+        <DataDetails
+          data={detailData}
+          isDetailLoading={isDetailLoading}
+          drawerType={drawerType}
+        />
       )}
       {activeTab === "interruptions" && (
         <DetailInterruptions
           chosenRows={chosenRows[0]}
-          handleRowClick={handleRowClick}
+          handleRowClick={handleIdClick}
+          drawerType={drawerType}
         />
       )}
       {activeTab === "notifications" && (
         <DetailNotifications
           chosenRows={chosenRows[0]}
-          handleRowClick={handleRowClick}
+          handleRowClick={handleIdClick}
+          drawerType={drawerType}
         />
       )}
       {activeTab === "devices" && (
@@ -120,19 +86,11 @@ const SharedDetailsDrawer = ({
       )}
       {activeTab === "logs" && <DetailLogs chosenRows={chosenRows[0]} />}
       {activeTab === "levels" && (
-        <div className="detail-levels">
-        <Table
-          data={tabContent[activeTab]?.data ?? []}
-          columns={effectiveColumns}
-          isLoading={false}
-          maxHeight="400px"
-          selectRowsHandler={selectRowsHandler}
-          hasCheckbox
-          selectedRows={selectedRows}
-          columnOrder={columnOrder}
-          setColumnOrder={setColumnOrder}
+        <TierLists
+          chosenRows={chosenRows[0]}
+          handleRowClick={handleIdClick}
+          drawerType={drawerType}
         />
-        </div>
       )}
     </div>
   );

@@ -35,15 +35,15 @@ const GeneralMapTooltip = ({
 
   const tooltipConfigs: Record<string, TooltipRow[]> = {
     outages: [
-      { title: "Planlı Kesinti Aktif:", value: district.activePlanned },
-      { title: "Plansız Kesinti Aktif:", value: district.activeUnplanned },
-      { title: "Toplam Kesinti:", value: district.totalCount },
+      { title: "Planlı Kesinti Aktif:", value: district?.activePlanned },
+      { title: "Plansız Kesinti Aktif:", value: district?.activeUnplanned },
+      { title: "Toplam Kesinti:", value: district?.totalCount },
     ],
     notifications: [
-      { title: "Toplam Bildirim:", value: district.totalNotifications },
-      { title: "OSOS:", value: district.ososNotifications },
-      { title: "SCADA:", value: district.scadaNotifications },
-      { title: "CRM:", value: district.crmNotifications },
+      { title: "Toplam Bildirim:", value: district?.totalNotifications },
+      { title: "OSOS:", value: district?.ososNotifications },
+      { title: "SCADA:", value: district?.scadaNotifications },
+      { title: "CRM:", value: district?.crmNotifications },
     ],
     overview: [
       { title: "Toplam Bildirim:", value: district.totalNotifications },

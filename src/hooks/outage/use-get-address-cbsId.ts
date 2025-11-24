@@ -1,4 +1,4 @@
-import { fetchAddressCbsId } from "@/services/outages/address-cbsId";
+import { fetchAddressCbsId } from "@/services/outages/fetch-address-from-cbs-id";
 import { useQuery } from "@tanstack/react-query";
 
 export const useGetAddressCbsId = ({

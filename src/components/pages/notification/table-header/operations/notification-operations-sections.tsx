@@ -1,6 +1,6 @@
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import DetailsDrawer from "./details-drawer";
-import { CreateUnplannedOutage } from "./craete-unplanned-outage";
+import { CreateUnplannedOutage } from "./create-unplanned-outage.tsx/create-unplanned-outage";
 import ForwardNotification from "./forward-notification-drawer";
 import NotificationCancelation from "./notification-cancelation";
 import { SeperateInterruption } from "./seperate-interruption";
@@ -82,7 +82,6 @@ const NotificationOperationsSections = ({
     }
     return outageId;
   };
-
 
   return (
     <>

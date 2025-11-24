@@ -1,7 +1,10 @@
+import { ClearSvg } from "@/assets/icons/clear-svg";
+import { Button } from "@/components/ui/button/button";
+import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
 import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
-import { devicesTabColumn as devicesTabColumnConfig } from "@/helpers/data/outage-tree-detail";
-import { useOutageDetailDevices } from "@/hooks/outage/use-get-detail-drawer";
+import { detailInteruptionColumn as detailInteruptionColumnConfig } from "@/helpers/data/outage-tree-detail";
+import { useOutageDetailCombinedDeductions } from "@/hooks/outage/use-get-detail-drawer";
 import { useTableColumns } from "@/hooks/use-table-columns";
 import { useTableFilters } from "@/hooks/use-table-filters";
 import { useTableLogic } from "@/hooks/use-table-logic";
@@ -9,20 +12,23 @@ import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-export const DetailTreeDevices = ({
+export const DetailInterruptions = ({
+  handleRowClick,
   chosenRows,
   NodeElementHandler,
   clickedNode,
   activeOutageId,
 }: {
+  handleRowClick: any;
   chosenRows: any;
   NodeElementHandler: any;
   clickedNode?: boolean;
   activeOutageId: any;
 }) => {
-  const { rowData } = useSelector((state: any) => state?.drawer);
   const dispatch = useDispatch();
-  const tableName = "ogssDetailTreeDevices";
+
+  const tableName = "ogssDetailInterruptionsTable";
+  const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
   const {
     filters: appliedFilters,
     setFilter: onFilterChange,
@@ -37,12 +43,11 @@ export const DetailTreeDevices = ({
     pageSize: number,
     filters: FilterItem[]
   ) {
-    return useOutageDetailDevices({
+    return useOutageDetailCombinedDeductions({
       page,
       pageSize,
-      outageId: clickedNode ? activeOutageId : chosenRows,
       appliedFilters: filters,
-      OmpId: clickedNode ? chosenRows : rowData?.ompId,
+      outageId: clickedNode ? activeOutageId : chosenRows,
     });
   }
 
@@ -58,6 +63,7 @@ export const DetailTreeDevices = ({
     tempFilters,
     setFilter,
     removeTempFilterByKey,
+    tableWholeFilterClear,
   } = useTableLogic({
     removeFilterByKey,
     onFilterClear,
@@ -65,18 +71,19 @@ export const DetailTreeDevices = ({
     fetchHook: useFetchOutageDetailCombinedDeductions,
     getRowId: (item: any) => item.id,
   });
-
-  const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
-  const devicesTabColumn = devicesTabColumnConfig(
+  const detailInterruptionColumn = detailInteruptionColumnConfig(
+    handleRowClick,
     NodeElementHandler,
-    highlightedNodes?.markedDevice,
+    highlightedNodes?.markedOutage,
     tempFilters,
     setFilter
   );
+
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName,
-    allColumns: devicesTabColumn,
+    allColumns: detailInterruptionColumn,
   });
+
   useEffect(() => {
     setRefetchCallback(refetch);
   }, [refetch]);
@@ -94,6 +101,7 @@ export const DetailTreeDevices = ({
     dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
     setPage(0);
   };
+
   return (
     <div className="ogss-detail-tables">
       <Table
@@ -105,17 +113,42 @@ export const DetailTreeDevices = ({
         totalPagesProp={data?.totalPages}
         setCurrentPage={setPage}
         currentPage={page}
-        pageChangeHanlder={handlePageChange}
         columnOrder={columnOrder}
         setColumnOrder={setColumnOrder}
         totalCount={data?.totalCount ?? 0}
-        setPageSize={handlePerPageChange}
-        pageSize={pageSize}
         appliedFilters={appliedFilters}
         onFilterChange={onFilterChange}
         onFilterSubmit={onFilterSubmit}
         onFilterClear={onFilterClear}
         removeFilterByKey={removeTempFilterByKey}
+        pageChangeHanlder={handlePageChange}
+        setPageSize={handlePerPageChange}
+        pageSize={pageSize}
+           headerChildren={
+                  <GlobalTableHeader
+                    title="BİRLEŞTİRİLMİŞ KESİNTİLER"
+                    actions={
+                      <>
+                        {appliedFilters?.length > 0 ? (
+                          <Button
+                            variant="secondary-color"
+                            onClick={tableWholeFilterClear}
+                            leftIcon={
+                              <ClearSvg
+                                stroke={
+                                  appliedFilters?.length < 1 ? "#98A2B3" : undefined
+                                }
+                              />
+                            }
+                            disabled={appliedFilters?.length < 1}
+                          >
+                            {appliedFilters?.length < 1 ? "" : "Tüm Filtreleri Temizle"}
+                          </Button>
+                        ) : null}
+                      </>
+                    }
+                  />
+                }
       />
     </div>
   );

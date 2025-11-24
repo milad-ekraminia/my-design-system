@@ -1,4 +1,4 @@
-import { fetchSimsTreeNodes } from "@/services/tree/treeNodes";
+import { fetchSimsTreeNodes } from "@/services/tree/fetch-tree-nodes";
 import { useQuery } from "@tanstack/react-query";
 
 export const useSimulatiorTreeNodes = (params: any) => {

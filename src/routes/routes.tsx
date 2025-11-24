@@ -3,9 +3,9 @@ import { Loader } from "@/components/ui/loader/loader";
 import { RouteObject } from "react-router-dom";
 
 // Inline small, lightweight pages
-import { Unauthorized } from "@/pages/unauthorized/Unauthorized";
-import { NotFound } from "@/pages/not-found/NotFound";
-import { ServerError } from "@/pages/server-error/ServerError";
+import Unauthorized from "@/pages/unauthorized/Unauthorized";
+import NotFound from "@/pages/not-found/NotFound";
+import ServerError from "@/pages/server-error/ServerError";
 import TestPage from "@/components/ui/dummy-table/test";
 
 // Lazy-load heavy or feature pages
@@ -55,8 +55,6 @@ const routes: RouteObject[] = [
     element: withLoader(<OGSSHistoricalNetwork />),
   },
   { path: "/test", element: withLoader(<TestPage />) },
-
-  // Small pages inline (no lazy to avoid extra requests)
   { path: "/unauthorized", element: <Unauthorized /> },
   { path: "/not-found", element: <NotFound /> },
   { path: "/server-error", element: <ServerError /> },

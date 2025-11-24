@@ -18,6 +18,7 @@ import { useNotifcation } from "@/hooks/notifications";
 import { useTableLogic } from "@/hooks/use-table-logic";
 import { NotificationItemType } from "@/types/components/pages/notification";
 import { useTableColumns } from "@/hooks/use-table-columns";
+import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
 
 const NotificationTable = () => {
   const tableName = "notification";
@@ -58,7 +59,6 @@ const NotificationTable = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const {
-    isDropdownOpen,
     isModalOpen,
     isDrawerOpen,
     isDetailsDrawerOpen,
@@ -67,7 +67,6 @@ const NotificationTable = () => {
     drawerValues,
     cancelationStep,
     seperateInterruptionShow,
-    toggleDropdown,
     handleCancel,
     handleCloseModal,
     handleConfirm,
@@ -78,8 +77,7 @@ const NotificationTable = () => {
     setForwardDrawer,
     setSeperateInterruptionShow,
   } = useNotificationOperations();
-
-  const handleRowClick = (rowData: any) => {
+  const handleIdClick = (rowData: any) => {
     dispatch(
       openDrawer({
         title: "TBC524",
@@ -98,7 +96,7 @@ const NotificationTable = () => {
   } = useTableColumns({
     tableName: "notificationTable",
     allColumns: notificationColumnsConfig(
-      handleRowClick,
+      handleIdClick,
       t,
       tempFilters,
       setFilter
@@ -154,15 +152,20 @@ const NotificationTable = () => {
           columnOrder={columnOrder}
           setColumnOrder={setColumnOrder}
           headerChildren={
-            <NotificationTableHeader
-              selectedRows={selectedRows}
-              setSelectedColumnKeys={setSelectedColumnKeys}
-              selectedColumnKeys={selectedColumnKeys}
-              columnOrder={columnOrder}
-              setColumnOrder={setColumnOrder}
-              data={data?.items ?? []}
-              onFilterClear={tableWholeFilterClear}
-              appliedFilters={appliedFilters}
+            <GlobalTableHeader
+              title="Bildirimler Listesi"
+              actions={
+                <NotificationTableHeader
+                  selectedRows={selectedRows}
+                  setSelectedColumnKeys={setSelectedColumnKeys}
+                  selectedColumnKeys={selectedColumnKeys}
+                  columnOrder={columnOrder}
+                  setColumnOrder={setColumnOrder}
+                  data={data?.items ?? []}
+                  onFilterClear={tableWholeFilterClear}
+                  appliedFilters={appliedFilters}
+                />
+              }
             />
           }
           selectRowsHandler={toggleSelectRow}
@@ -205,8 +208,6 @@ const NotificationTable = () => {
             <NotificationOperationsContent
               optionsHandler={optionsHandler}
               selectedRows={selectedRows}
-              toggleDropdown={toggleDropdown}
-              isDropdownOpen={isDropdownOpen}
               data={data?.items ?? []}
             />
           </div>

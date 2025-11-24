@@ -13,7 +13,7 @@ interface OutageParams {
   };
 }
 
-export async function PostUnplannedOutageFromExistingNotifications({
+export async function createUnplannedOutage({
   dataParams,
 }: OutageParams) {
   const {

@@ -18,6 +18,7 @@ import { useTableLogic } from "@/hooks/use-table-logic";
 import OutageTableHeader from "../shared/outage-table-header";
 import ApprovedOutageOperationContent from "./operations/approved-outage-operation-content";
 import OutageOperationSections from "../shared/operations/outage-operations-sections";
+import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
 
 const PlannedOutageApprovedTable = () => {
   const dispatch = useDispatch();
@@ -152,19 +153,23 @@ const PlannedOutageApprovedTable = () => {
           maxHeight={"600px"}
           isLoading={isLoading || isPending}
           headerChildren={
-            <OutageTableHeader
-              selectedRows={selectedRows}
-              setSelectedColumnKeys={setSelectedColumnKeys}
-              selectedColumnKeys={selectedColumnKeys}
-              columnOrder={columnOrder}
-              setColumnOrder={setColumnOrder}
-              outageData={data?.items ?? []}
-              onFilterClear={tableWholeFilterClear}
+            <GlobalTableHeader
               title="Planlı Kesintiler"
-              direction={"up"}
-              outageColumns={allColumns}
-              type={"approved"}
-              appliedFilters={appliedFilters}
+              actions={
+                <OutageTableHeader
+                  selectedRows={selectedRows}
+                  setSelectedColumnKeys={setSelectedColumnKeys}
+                  selectedColumnKeys={selectedColumnKeys}
+                  columnOrder={columnOrder}
+                  setColumnOrder={setColumnOrder}
+                  outageData={data?.items ?? []}
+                  onFilterClear={tableWholeFilterClear}
+                  direction={"up"}
+                  outageColumns={allColumns}
+                  type={"approved"}
+                  appliedFilters={appliedFilters}
+                />
+              }
             />
           }
           selectRowsHandler={toggleSelectRow}

@@ -35,7 +35,6 @@ export const DetailDrawerWrapper = ({
         selectedRows={selectedRows}
         drawerType="plannedOutage"
         tabs={outageDetailsTabs}
-        tableName="plannedOutageDetailsDrawerLevels"
       />
     </Drawer>
   );

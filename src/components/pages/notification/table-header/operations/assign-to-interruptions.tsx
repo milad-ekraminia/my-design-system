@@ -46,7 +46,7 @@ export const AssignToInterruption = ({
     () => setShowModal(false)
   );
 
-  const handleRowClick = (rowData: OutageItemType) =>
+  const handleIdClick = (rowData: OutageItemType) =>
     dispatch(
       openDrawer({
         title: "TBC524",
@@ -55,11 +55,21 @@ export const AssignToInterruption = ({
         rowData,
       })
     );
-
+  const handleIdClickNotification = (type: string, id: number) => {
+    dispatch(
+      openDrawer({
+        title: "TBC524",
+        type,
+        id: id,
+        rowData: id,
+      })
+    );
+    setShowModal(false);
+  };
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName,
     allColumns: assignInterupttionColumns(
-      handleRowClick,
+      handleIdClick,
       t,
       table.tempFilters,
       table.setFilter
@@ -96,6 +106,11 @@ export const AssignToInterruption = ({
     outageId: chosenValue,
   });
   const isOutageAssignable = !assignModalData?.inconsistentList?.length;
+
+  const hasInconsistentList = Array.isArray(assignModalData?.inconsistentList);
+
+  const inconsistentListHasItems =
+    hasInconsistentList && assignModalData.inconsistentList.length > 0;
   return (
     <>
       <Drawer
@@ -162,10 +177,10 @@ export const AssignToInterruption = ({
         onCancel={() => setShowModal(false)}
         title={drawerValues?.title ?? ""}
         footerType="confirmationNotif"
-        submitButtonText={isOutageAssignable ? "Onayla" : "Kapat"}
+        submitButtonText={"Onayla"}
         cancelButtonText="Vazgeç"
         disabled={
-          !assignModalData ||
+          inconsistentListHasItems ||
           assignModalLoading ||
           assignModalPending ||
           mutation.isPending
@@ -176,14 +191,17 @@ export const AssignToInterruption = ({
             <NotificationSummaryText
               selectedRows={selectedRows}
               chosenValue={chosenValue}
-              onIdClick={() => {}}
+              onIdClick={handleIdClickNotification}
               isAssignable
             />
           }
-          data={{}}
+          data={assignModalData}
           isLoading={
             mutation.isPending || assignModalLoading || assignModalPending
           }
+          selectedRows={selectedRows}
+          chosenValue={chosenValue}
+          onIdClick={handleIdClickNotification}
         />
       </NotificationModal>
     </>

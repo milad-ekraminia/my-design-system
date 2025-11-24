@@ -13,7 +13,7 @@ import { OutageItemType } from "@/types/components/pages/outage";
 const noop = () => {};
 
 export const assignInterupttionColumns = (
-  handleRowClick: (rowData: OutageItemType) => void,
+  handleIdClick: (rowData: OutageItemType) => void,
   t: TFunction,
   appliedFilters: TableFilter[] = [],
   onFilterChange?: (
@@ -46,7 +46,7 @@ export const assignInterupttionColumns = (
       return (
         <button
           className="outage-document-cell linked-button"
-          onClick={() => handleRowClick(info)}
+          onClick={() => handleIdClick(info)}
         >
           <span>{info?.outageId}</span>
         </button>

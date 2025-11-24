@@ -1,28 +1,22 @@
 import { ArrowUpRight } from "@/assets/icons/arrow-up-right-svg";
-import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { CursurSwipeLeftSvg } from "@/assets/icons/cursur-swipe-left-svg";
 import { CursurSwipeRightSvg } from "@/assets/icons/cursur-swipe-right-svg";
 import { DocumentSvg } from "@/assets/icons/document-svg";
 import { EarthLocationSvg } from "@/assets/icons/earth-location-svg";
 import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
-import { NoPowerSvg } from "@/assets/icons/no-power-svg";
 import { notificationOperationTooltipText as tooltipText } from "@/helpers/data/notification-tooltips";
 import { getClassNames } from "@/helpers/get-class-names";
 interface OperationsProps {
   selectedRows: number[];
-  isDropdownOpen: boolean;
   optionsHandler: (type: string) => void;
-  toggleDropdown: () => void;
   data: any;
 }
 type ConditionTypes = "one" | "oneOrTwo" | "two";
 
 const NotificationOperationsContent = ({
   selectedRows,
-  isDropdownOpen,
   optionsHandler,
-  toggleDropdown,
   data,
 }: OperationsProps) => {
   const selectLength = selectedRows?.length;
@@ -42,11 +36,12 @@ const NotificationOperationsContent = ({
     let status = true;
     selectedRows?.map((row) => {
       const notificationItem = data?.find(
-        (item: any) => item.notificationId === row
+        (item: any) => item?.notificationId === row
       );
+   
       if (
         !!notificationItem?.outageId &&
-        notificationItem?.outageStatus == "NotOutageRelated"
+        notificationItem?.outageStatus != "NotOutageRelated"
       )
         status = false;
       else status = true;
@@ -77,8 +72,8 @@ const NotificationOperationsContent = ({
 
   return (
     <div className="menu-container">
-      <div className="menu-item">
-        <div
+      {/* <div className="menu-item"> */}
+      {/* <div
           className={`menu-item-text ${isDropdownOpen ? "active" : ""}`}
           onClick={toggleDropdown}
         >
@@ -89,32 +84,35 @@ const NotificationOperationsContent = ({
           <span className={`icon ${isDropdownOpen ? "open" : ""}`}>
             <ChevronDownSvg />
           </span>
+        </div> */}
+      {/* {isDropdownOpen && ( */}
+      {/* <div className="dropdown"> */}
+      <button
+        className={getClassNames("menu-item", [
+          [selectLength < 1 || !createDeduxtionStatus(), "disabled"],
+          [selectLength < 1 || !createDeduxtionStatus(), "bottom-disabled"],
+        ])}
+        onClick={() => {
+          optionsHandler("Plansız");
+        }}
+        disabled={selectLength < 1 || !createDeduxtionStatus()}
+      >
+        <div className="menu-item__tooltip-bottom">
+          <span>
+            {tooltipHandler("oneOrTwo") ??
+              "Lütfen listeden bir kesintiye Bağlı olmayan bir bildirim seçiniz."}
+          </span>
         </div>
-        {isDropdownOpen && (
-          <div className="dropdown">
-            <button
-              className={getClassNames("dropdown-item", [
-                [selectLength < 1 || !createDeduxtionStatus(), "disabled"],
-              ])}
-              onClick={() => {
-                optionsHandler("Plansız");
-              }}
-              disabled={selectLength < 1 || !createDeduxtionStatus()}
-            >
-              <div className="menu-item__tooltip">
-                <span>
-                  {tooltipHandler("oneOrTwo") ??
-                    "Lütfen listeden bir kesintiye Bağlı olmayan bir bildirim seçiniz."}
-                </span>
-              </div>
-              <div className="menu-item-text-title">
-                <MinusCalenderSvg />
-                <span>Plansız Kesinti Oluştur</span>
-              </div>
-            </button>
+        <div className="menu-item-text">
+          <div className="menu-item-text-title">
+            <MinusCalenderSvg />
+            <span>Plansız Kesinti Oluştur</span>
           </div>
-        )}
-      </div>
+        </div>
+      </button>
+      {/* </div> */}
+
+      {/* </div> */}
       <button
         className={getClassNames("menu-item", [
           [
@@ -122,6 +120,13 @@ const NotificationOperationsContent = ({
               !!outageId() ||
               singleNotificationItem?.outageStatus != "NotOutageRelated",
             "disabled",
+          ],
+          [
+            selectLength != 1 ||
+              !!outageId() ||
+              singleNotificationItem?.outageStatus != "NotOutageRelated",
+
+            "bottom-disabled",
           ],
         ])}
         disabled={
@@ -133,7 +138,7 @@ const NotificationOperationsContent = ({
           optionsHandler("ata");
         }}
       >
-        <div className="menu-item__tooltip">
+        <div className="menu-item__tooltip-bottom">
           <span>
             {tooltipHandler("one") ??
               "İlgili aksiyon sadece Bağlı değil statüsünde olan bildirimler için yapılabilir."}

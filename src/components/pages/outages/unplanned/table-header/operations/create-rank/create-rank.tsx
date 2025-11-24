@@ -1,10 +1,9 @@
 import Drawer from "@/components/ui/drawer/drawer";
 import Tabs from "@/components/ui/tabs/tabs";
-import { createUnplannedOutageSelectOptions } from "@/helpers/data/notification";
 
-import { DrawerFormsOmp } from "./create-unplanned-outage.tsx/drawer-forms-omp";
-import { DrawerFormsAddress } from "./create-unplanned-outage.tsx/drawer-forms-address";
-import { useDrawerFormLogic } from "@/hooks/notifications/use-drawer-form-logic";
+import { useCreateRankLogic } from "@/hooks/outage/unPlanned-outage/use-create-rank-logic";
+import { CreateRankAddress } from "./create-rank-address";
+import { CreateRankCbs } from "./create-rank-cbs";
 interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -12,14 +11,12 @@ interface DrawerProps {
     title: string;
     type: string;
   };
-  data?: any;
   selectedRows?: any;
 }
-export const CreateUnplannedOutage = ({
+export const CreateRank = ({
   isOpen,
   onClose,
   drawerValues,
-  data,
   selectedRows,
 }: DrawerProps) => {
   const {
@@ -39,12 +36,10 @@ export const CreateUnplannedOutage = ({
     fullAddressData,
     ompData,
     loadingStates,
-  } = useDrawerFormLogic({ selectedRows, data, onClose, isOpen });
-  const addressSelectOptions = createUnplannedOutageSelectOptions[0];
-  const ompSelectOptions = createUnplannedOutageSelectOptions[1];
+  } = useCreateRankLogic({ selectedRows, onClose, isOpen });
   const tabs = [
     { id: 0, title: "Adres", active: true, value: "Address" },
-    { id: 1, title: "CBS ID", active: false, value: "OMP" },
+    { id: 1, title: "CBS ID", active: false, value: "CBS" },
   ];
 
   return (
@@ -54,14 +49,19 @@ export const CreateUnplannedOutage = ({
       onSubmit={handleSubmit(onSubmit)}
       title={drawerValues?.title}
     >
-      <div className="notification-drawer-forms-cotainer">
+      <div className="outage-drawer-forms-cotainer">
         <Tabs tabs={tabs} activeTab={activeTab} onTabClick={setActiveTab} />
-        <div
-          className="notification-drawer-forms-cotainer__content"
-          // onSubmit={onSubmit}
-        >
+        <div className="outage-drawer-forms-cotainer__content">
+          <div className="outage-drawer-forms-cotainer__content-id">
+            <span className="outage-drawer-forms-cotainer__content-id-title">
+              Kesinti Numarası:
+            </span>
+            <span className="outage-drawer-forms-cotainer__content-id-value">
+              {selectedRows?.[0]}
+            </span>
+          </div>
           {activeTab === "Address" ? (
-            <DrawerFormsAddress
+            <CreateRankAddress
               errors={errors}
               control={control}
               cities={cities}
@@ -69,7 +69,6 @@ export const CreateUnplannedOutage = ({
               neighbourhoods={neighbourhoods}
               fullAddressData={fullAddressData}
               ompData={ompData}
-              addressSelectOptions={addressSelectOptions}
               city={city}
               district={district}
               neighborhood={neighborhood}
@@ -77,11 +76,7 @@ export const CreateUnplannedOutage = ({
               {...loadingStates}
             />
           ) : (
-            <DrawerFormsOmp
-              errors={errors}
-              control={control}
-              ompSelectOptions={ompSelectOptions}
-            />
+            <CreateRankCbs errors={errors} control={control} />
           )}
           <button type="submit" style={{ display: "none" }} />
         </div>

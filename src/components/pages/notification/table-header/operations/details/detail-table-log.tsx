@@ -1,3 +1,6 @@
+import { ClearSvg } from "@/assets/icons/clear-svg";
+import { Button } from "@/components/ui/button/button";
+import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
 import Table from "@/components/ui/Table/table";
 import { notificationDetailsTableColumn } from "@/helpers/data/notification";
 import { useNotificationDetailLogs } from "@/hooks/notifications/use-notification-detail-log";
@@ -8,10 +11,10 @@ import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 
-interface IDetailTableLog {
+interface DetailTableLog {
   notificationId: number;
 }
-export const DetailTableLog = ({ notificationId }: IDetailTableLog) => {
+export const DetailTableLog = ({ notificationId }: DetailTableLog) => {
   const tableName = "notificationDetailsTableLog";
   const dispatch = useDispatch();
 
@@ -50,6 +53,7 @@ export const DetailTableLog = ({ notificationId }: IDetailTableLog) => {
     tempFilters,
     setFilter,
     removeTempFilterByKey,
+    tableWholeFilterClear,
   } = useTableLogic({
     removeFilterByKey,
     onFilterClear,
@@ -92,9 +96,29 @@ export const DetailTableLog = ({ notificationId }: IDetailTableLog) => {
         columns={effectiveColumns}
         isLoading={isLoading || isPending}
         headerChildren={
-          <div className="data-details__table-header">
-            <h2 className="title">Log</h2>
-          </div>
+          <GlobalTableHeader
+            title="Log"
+            actions={
+              <>
+                {appliedFilters?.length > 0 ? (
+                  <Button
+                    variant="secondary-color"
+                    onClick={tableWholeFilterClear}
+                    leftIcon={
+                      <ClearSvg
+                        stroke={
+                          appliedFilters?.length < 1 ? "#98A2B3" : undefined
+                        }
+                      />
+                    }
+                    disabled={appliedFilters?.length < 1}
+                  >
+                    {appliedFilters?.length < 1 ? "" : "Tüm Filtreleri Temizle"}
+                  </Button>
+                ) : null}
+              </>
+            }
+          />
         }
         totalPagesProp={data?.totalPages}
         setCurrentPage={setPage}

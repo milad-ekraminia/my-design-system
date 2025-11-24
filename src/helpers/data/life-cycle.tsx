@@ -1,8 +1,6 @@
 import { OutageTableMockDataType } from "@/types/components/pages/life-cycle";
 
-export const stepData = (
-  handleRowClick: (rowData: number, type: string) => void
-) => [
+export const stepData = (handleRowClick: (rowData: number, type: string) => void) => [
   {
     title: "Bildirim Detayları",
     tabs: [
@@ -170,6 +168,7 @@ export const stepData = (
             <button
               className="outage-document-cell linked-button"
               onClick={() => handleRowClick(getValue(), "outage")}
+         
             >
               <span>{getValue()}</span>
             </button>

@@ -1,10 +1,7 @@
 import Drawer from "@/components/ui/drawer/drawer";
 import { useOutageDetailWithOutage } from "@/hooks/outage/use-get-detail-drawer";
 import SharedDetailsDrawer from "@/components/pages/outages/shared/operations/shared-detail-drawer";
-import {
-  outageDetailsTabs,
-  stepsTabColumn as stepsTabColumnConfig,
-} from "@/helpers/data/outage";
+import { outageDetailsTabs } from "@/helpers/data/outage";
 interface OperationsSectionProps {
   selectedRows: number[];
   isDrawerOpen: boolean;
@@ -38,8 +35,6 @@ export const DetailDrawerWrapper = ({
         selectedRows={selectedRows}
         drawerType="outage"
         tabs={outageDetailsTabs}
-        tableName="unPlannedOutageDetailDrawer"
-        stepsTabColumnConfig={stepsTabColumnConfig}
       />
     </Drawer>
   );

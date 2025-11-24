@@ -18,6 +18,7 @@ import { useTableColumns } from "@/hooks/use-table-columns";
 import OutageTableHeader from "../shared/outage-table-header";
 import AwaitingOutageOperationContent from "./operations/awaiting-outage-operation-content";
 import OutageOperationSections from "../shared/operations/outage-operations-sections";
+import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
 
 const PlannedOutageWaitingTable = () => {
   const dispatch = useDispatch();
@@ -72,7 +73,7 @@ const PlannedOutageWaitingTable = () => {
     setDrawerValues,
     setIsDrawerOpen,
   } = useOutageActions("awaiting", setSelectedRows);
-  const handleRowClick = (rowData: any) => {
+  const handleIdClick = (rowData: any) => {
     dispatch(
       openDrawer({
         title: "TBC524",
@@ -85,7 +86,7 @@ const PlannedOutageWaitingTable = () => {
   const { contextMenu, contextMenuRef, openContextMenu, closeContextMenu } =
     useContextMenu({ selectedRows, setSelectedRows });
   const allColumns = plannedOutageAwaitingColumns(
-    handleRowClick,
+    handleIdClick,
     t,
     tempFilters,
     setFilter,
@@ -152,19 +153,23 @@ const PlannedOutageWaitingTable = () => {
           maxHeight="350px"
           isLoading={isLoading || isPending}
           headerChildren={
-            <OutageTableHeader
-              selectedRows={selectedRows}
-              setSelectedColumnKeys={setSelectedColumnKeys}
-              selectedColumnKeys={selectedColumnKeys}
-              columnOrder={columnOrder}
-              setColumnOrder={setColumnOrder}
-              outageData={data?.items ?? []}
-              onFilterClear={tableWholeFilterClear}
-              title={"Onay Bekleyen Planlı Kesintiler"}
-              direction={"down"}
-              outageColumns={allColumns}
-              type={"awaiting"}
-              appliedFilters={appliedFilters}
+            <GlobalTableHeader
+              title="Onay Bekleyen Planlı Kesintiler"
+              actions={
+                <OutageTableHeader
+                  selectedRows={selectedRows}
+                  setSelectedColumnKeys={setSelectedColumnKeys}
+                  selectedColumnKeys={selectedColumnKeys}
+                  columnOrder={columnOrder}
+                  setColumnOrder={setColumnOrder}
+                  outageData={data?.items ?? []}
+                  onFilterClear={tableWholeFilterClear}
+                  direction={"down"}
+                  outageColumns={allColumns}
+                  type={"awaiting"}
+                  appliedFilters={appliedFilters}
+                />
+              }
             />
           }
           selectRowsHandler={toggleSelectRow}

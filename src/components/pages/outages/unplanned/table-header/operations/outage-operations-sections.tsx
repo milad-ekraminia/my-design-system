@@ -5,13 +5,15 @@ import TreeChart from "@/components/ui/tree-chart/tree-chart";
 import { JSX, useState } from "react";
 import CancelNotification from "../../../shared/operations/cancel-notification";
 import { DetailDrawerWrapper } from "./details/details-drawer-wrapper";
-import { CreateUnplannedOutage as NotificationCreateUnplannedOutageForm } from "@/components/pages/notification/table-header/operations/craete-unplanned-outage";
+import { CreateUnplannedOutage as NotificationCreateUnplannedOutageForm } from "@/components/pages/notification/table-header/operations/create-unplanned-outage.tsx/create-unplanned-outage";
 import ArchiveOutage from "../../../shared/operations/archive-outage";
 import { EnergizeDrawer } from "../../../shared/operations/energize-drawer";
 import { useEnergizeInterruption } from "@/hooks/outage/use-energize-interruption";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 import * as yup from "yup";
+import { OutageMerge } from "./merge-outage/outage-merge";
+import { CreateRank } from "./create-rank/create-rank";
 
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -90,6 +92,12 @@ const OutageOperationSections = ({
     },
   });
   const [chosenRows, setChosenRows] = useState<number[]>([]);
+  console.log(
+    "🚀 ~ OutageOperatsfsefionSections ~ chosenRows:",
+    drawerValues?.type,
+    isDrawerOpen,
+    drawerValues?.formType == "create-rank"
+  );
 
   return (
     <>
@@ -210,6 +218,26 @@ const OutageOperationSections = ({
           />
         ) : null}
       </Drawer>
+      {modalValues?.type == "merge-outage" ? (
+        <OutageMerge
+          selectedRows={selectedRows}
+          modalValues={modalValues}
+          outageData={outageData}
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+          title={modalValues.title}
+          onCancel={handleCancel}
+          invalidateKeys={unPlannedOutageKeys}
+        />
+      ) : null}
+      <CreateRank
+        drawerValues={drawerValues}
+        onClose={() => {
+          setIsDrawerOpen(false);
+        }}
+        isOpen={drawerValues?.type == "create-rank" && isDrawerOpen}
+        selectedRows={selectedRows}
+      />
     </>
   );
 };

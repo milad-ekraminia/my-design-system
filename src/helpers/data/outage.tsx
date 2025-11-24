@@ -421,27 +421,38 @@ export const redirectOutage = [
 ];
 
 export const detailInteruptionTabColumn = (
-  handleRowClick: (rowData: number, type: string) => void,
+  handleRowClick: (id: any, rowData: any, type: string) => void,
   appliedFilters: TableFilter[] = [],
   onFilterChange?: (
     key: string,
     filterType: string,
     value: string | number | { start?: string; end?: string }
-  ) => void
+  ) => void,
+  drawerType?: "outage" | "plannedOutage"
 ) => [
   {
     header: "Kesinti Numarası",
-    accessorKey: "outageId",
+    accessorKey: drawerType == "outage" ? "outageId" : "plannedOutageId",
     flex: "unset",
     size: 200,
-    cell: ({ getValue }: any) => (
-      <button
-        className="outage-document-cell linked-button"
-        onClick={() => handleRowClick(getValue(), "outage")}
-      >
-        <span>{getValue()}</span>
-      </button>
-    ),
+    cell: ({ row }: any) => {
+      const info = row.original;
+      const key = drawerType == "outage" ? "outageId" : "plannedOutageId";
+      return (
+        <button
+          className="outage-document-cell linked-button"
+          onClick={() =>
+            handleRowClick(
+              info?.[key],
+              info,
+              drawerType == "outage" ? "outage" : "plannedOutage"
+            )
+          }
+        >
+          <span>{info?.[key]}</span>
+        </button>
+      );
+    },
     filterComponent: () => {
       // Find existing filter for this column
       const existingFilter = appliedFilters.find((f) => f.key === "outageId");
@@ -626,7 +637,8 @@ export const notificationTabColumn = (
     key: string,
     filterType: string,
     value: string | number | { start?: string; end?: string }
-  ) => void
+  ) => void,
+  drawerType?: "outage" | "plannedOutage"
 ) => [
   {
     header: "Bildirim Numarası",
@@ -664,17 +676,23 @@ export const notificationTabColumn = (
 
   {
     header: "Kesinti Numarası",
-    accessorKey: "outageId",
+    accessorKey: drawerType == "outage" ? "outageId" : "plannedOutageId",
     flex: "unset",
     cell: ({ row }: any) => {
       const info = row.original;
-
+      const key = drawerType == "outage" ? "outageId" : "plannedOutageId";
       return (
         <button
           className="outage-document-cell linked-button"
-          onClick={() => handleRowClick(info?.outageId, info, "outage")}
+          onClick={() =>
+            handleRowClick(
+              info?.[key],
+              info,
+              drawerType == "outage" ? "outage" : "plannedOutage"
+            )
+          }
         >
-          <span>{info?.outageId}</span>
+          <span>{info?.[key]}</span>
         </button>
       );
     },
@@ -1339,6 +1357,328 @@ export const outageArchiveTableColumns = (
         <span style={{ color: shownText ? "#067647" : "#ce0000" }}>
           {shownText ? "ARŞİVE UYGUN" : "EKSİK VERİ VAR"}
         </span>
+      );
+    },
+  },
+];
+export const outageMergeTableColumns = (
+  handleRowClick: (rowData: number) => void
+) => [
+  {
+    header: "Kesinti Numarası",
+    accessorKey: "outageId",
+    flex: "unset",
+    size: 200,
+    sortType: "numeric",
+
+    cell: ({ row }: any) => {
+      const info = row.original;
+
+      return (
+        <button
+          className="outage-document-cell linked-button"
+          onClick={() => handleRowClick(info)}
+        >
+          <span>{info?.outageId}</span>
+        </button>
+      );
+    },
+  },
+  {
+    header: "İl",
+    accessorKey: "city", // (Dropdown)
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "İlçe",
+    accessorKey: "district", // (Dropdown)
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Mahalle",
+    accessorKey: "neighborhood", // (Input)
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Başlangıç Tarihi",
+    accessorKey: "startTime",
+    size: 250,
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+      return dateFormater(raw);
+    },
+  },
+  {
+    header: "Şehir",
+    accessorKey: "city",
+    size: 150,
+  },
+  {
+    header: "İlçe",
+    accessorKey: "district",
+    size: 150,
+  },
+  {
+    header: "Mahalle",
+    accessorKey: "neighborhood",
+    size: 150,
+  },
+  {
+    header: "CBS Numarası",
+    accessorKey: "gisId",
+    size: 200,
+  },
+  {
+    header: "İstasyon İsmi",
+    accessorKey: "stationName", // Dropdown-ish but unclear source
+    size: 150,
+    cell: ({ row }: any) => {
+      const stationName = row.original.stationName ?? "-";
+      const componentName = row.original.componentName ?? "-";
+      return `${stationName} / ${componentName}`;
+    },
+  },
+];
+export const tierListsTabColumn = (
+  handleRowClick: (id: any, rowData: any, type: string) => void,
+  appliedFilters: TableFilter[] = [],
+  onFilterChange?: (
+    key: string,
+    filterType: string,
+    value: string | number | { start?: string; end?: string }
+  ) => void,
+  drawerType?: "outage" | "plannedOutage"
+) => [
+  {
+    header: "Kademe Numarası",
+    accessorKey: "stepNumber",
+    flex: "unset",
+
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "stepNumber");
+      return (
+        <TextFilter
+          columnKey="stepNumber"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+
+  {
+    header: "Kesinti Numarası",
+    accessorKey: "outageId",
+    flex: "unset",
+    cell: ({ row }: any) => {
+      const info = row.original;
+      const key = drawerType == "outage" ? "outageId" : "plannedOutageId";
+      return (
+        <button
+          className="outage-document-cell linked-button"
+          onClick={() =>
+            handleRowClick(
+              info?.[key],
+              info,
+              drawerType == "outage" ? "outage" : "plannedOutage"
+            )
+          }
+        >
+          <span>{info?.[key]}</span>
+        </button>
+      );
+    },
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "outageId");
+      return (
+        <TextFilter
+          columnKey="outageId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+
+  {
+    header: "Başlangıç Tarihi",
+    accessorKey: "startDateTime",
+    flex: "unset",
+    size: 150,
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+
+      return dateFormater(raw);
+    },
+    filterComponent: () => {
+      const filter = appliedFilters.find(
+        (f) => f.key === "startDateTime" && f.filterType === "between"
+      );
+
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
+
+      return (
+        <DateRangeFilter
+          onFilterChange={onFilterChange ?? noop}
+          value={value}
+          type={"startDateTime"}
+        />
+      );
+    },
+  },
+  {
+    header: "Bitiş Tarihi",
+    accessorKey: "endDateTime",
+    flex: "unset",
+    size: 150,
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+
+      return dateFormater(raw);
+    },
+    filterComponent: () => {
+      const filter = appliedFilters.find(
+        (f) => f.key === "endDateTime" && f.filterType === "between"
+      );
+
+      const value = (filter?.value ?? { start: "", end: "" }) as {
+        start?: string;
+        end?: string;
+      };
+
+      return (
+        <DateRangeFilter
+          onFilterChange={onFilterChange ?? noop}
+          value={value}
+          type={"endDateTime"}
+        />
+      );
+    },
+  },
+  {
+    header: "İl",
+    accessorKey: "city",
+    flex: "unset",
+    size: 150,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "city");
+      return (
+        <TextFilter
+          columnKey="city"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+  {
+    header: "İlçe",
+    accessorKey: "district",
+    flex: "unset",
+    size: 150,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "district");
+      return (
+        <TextFilter
+          columnKey="district"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+  {
+    header: "Mahalle",
+    accessorKey: "neighbourhood",
+    flex: "unset",
+    size: 150,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "neighbourhood"
+      );
+      return (
+        <TextFilter
+          columnKey="neighbourhood"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+  {
+    header: "CBS Numarası",
+    accessorKey: "gisId",
+    flex: "unset",
+    size: 250,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "gisId");
+
+      return (
+        <TextFilter
+          columnKey="gisId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+  {
+    header: "Omp Numarası",
+    accessorKey: "ompId",
+    flex: "unset",
+    size: 250,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "ompId");
+
+      return (
+        <TextFilter
+          columnKey="ompId"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+
+  {
+    header: "OMP Adı",
+    accessorKey: "ompName",
+    flex: "unset",
+    size: 200,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "ompName");
+
+      return (
+        <TextFilter
+          columnKey="ompName"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
       );
     },
   },

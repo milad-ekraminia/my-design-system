@@ -1,8 +1,5 @@
 // axios-instance.ts
-import axios, {
-  AxiosError,
-  InternalAxiosRequestConfig,
-} from "axios";
+import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { handleResponse, handleError } from "./axios-responce-handler";
 import { BaseUrlKey, CustomAxiosConfig } from "@/types/api-method";
 
@@ -10,6 +7,14 @@ const MAIN_URL = import.meta.env.VITE_API_MAIN_URL;
 const AUTH_URL = import.meta.env.VITE_API_AUTHENTICATION_URL;
 const SMS_URL = import.meta.env.VITE_API_SMS_URL;
 const NOTIFICATIONS_URL = import.meta.env.VITE_API_NOTIFICATIONS_URL;
+
+const getTokenFromStorage = () => {
+  let token = localStorage.getItem("ROCP_token") ?? undefined;
+  if (token) {
+    token = token.replace(/^"+/, "").replace(/"+$/, "");
+  }
+  return token;
+};
 
 const baseUrls: Record<BaseUrlKey, string> = {
   main: MAIN_URL,
@@ -41,8 +46,8 @@ axiosInstance.interceptors.request.use(
     custom.headers =
       custom.headers ?? ({} as InternalAxiosRequestConfig["headers"]);
 
-    // token priority: custom.default_token -> localStorage
-    const token = custom.default_token ?? localStorage.getItem("token");
+    // token priority: custom.default_token -> getTokenFromStorage()
+    const token = custom.default_token ?? getTokenFromStorage();
     if (token) {
       // headers typing can be awkward — cast to any for assignment
       (custom.headers as any).Authorization = `Bearer ${token}`;
@@ -71,6 +76,6 @@ axiosInstance.interceptors.request.use(
 );
 
 axiosInstance.interceptors.response.use(
-  (response) => handleResponse(response) ,
+  (response) => handleResponse(response),
   (error: AxiosError) => handleError(error)
 );

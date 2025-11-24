@@ -12,7 +12,7 @@ export const handleResponse = (response: AxiosResponse): any => {
     case 401:
       // Maybe trigger a logout flow or refresh token logic
       console.warn("Unauthorized - redirecting to login...");
-      window.location.href = "/login";
+      window.location.href = "/signout-callback-oidc";
       break;
     case 403:
       console.warn("Forbidden - redirecting to /unauthorized");

@@ -11,11 +11,13 @@ import "../sidebar.scss";
 import ProfileModal from "./profile-modal";
 import Drawer from "@/components/ui/drawer/drawer";
 import { Button } from "@/components/ui/button/button";
+import { useNavigate } from "react-router-dom";
 interface SibdeBarDropdownProps {
   isExpanded: boolean;
 }
 export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const navigate = useNavigate();
 
   const [showModal, setShowModal] = useState(false);
   const tabs = [
@@ -29,6 +31,11 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
       title: "Profili görüntüle",
     },
   ];
+
+  const logout = () => {
+    navigate("/signout-callback-oidc");
+  };
+
   useEffect(() => {
     document.documentElement.classList.toggle("dark-theme", theme === "dark");
   }, [theme]);
@@ -69,7 +76,7 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
         </div>
       </div>
       <div className="profile-info__dropdown-bottom">
-        <div>
+        <div onClick={logout}>
           <SignOutSvg />
           <span>Çıkış yap</span>
         </div>

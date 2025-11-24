@@ -71,6 +71,9 @@ importers:
       react-multi-date-picker:
         specifier: ^4.5.2
         version: 4.5.2(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      react-oauth2-code-pkce:
+        specifier: ^1.23.1
+        version: 1.23.2(react@19.1.0)
       react-redux:
         specifier: ^9.2.0
         version: 9.2.0(@types/react@19.1.4)(react@19.1.0)(redux@5.0.1)
@@ -2406,6 +2409,11 @@ packages:
     peerDependencies:
       react: '>=16.8.0'
       react-dom: '>=16.8.0'
+
+  react-oauth2-code-pkce@1.23.2:
+    resolution: {integrity: sha512-IOsKPTC6kBeKXLQF8PKEdpzRvT4ElL/lCSKfvD+hGZEW4NNtPSFfyNtOn/n/ToUcIQ9M7luR6svuOvMGUMvASg==}
+    peerDependencies:
+      react: '>=16.8.0'
 
   react-redux@9.2.0:
     resolution: {integrity: sha512-ROY9fvHhwOD9ySfrF0wmvu//bKCQ6AeZZq1nJNtbDC+kk5DuSuNX/n6YWYF/SYy7bSba4D4FSz8DJeKY/S/r+g==}
@@ -5237,6 +5245,10 @@ snapshots:
       react-date-object: 2.1.9
       react-dom: 19.1.0(react@19.1.0)
       react-element-popper: 2.1.7(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+
+  react-oauth2-code-pkce@1.23.2(react@19.1.0):
+    dependencies:
+      react: 19.1.0
 
   react-redux@9.2.0(@types/react@19.1.4)(react@19.1.0)(redux@5.0.1):
     dependencies:

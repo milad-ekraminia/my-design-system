@@ -1,3 +1,5 @@
+import SigninOIDC from "@/pages/auth/SigninOIDC";
+import SignoutOIDC from "@/pages/auth/SignoutOIDC";
 import { JSX, lazy, Suspense } from "react";
 import { Loader } from "@/components/ui/loader/loader";
 import { RouteObject } from "react-router-dom";
@@ -54,6 +56,16 @@ const routes: RouteObject[] = [
     path: "/ogss/tarihsel-sebeke",
     element: withLoader(<OGSSHistoricalNetwork />),
   },
+  {
+    path: "/signin-oidc",
+    element: <SigninOIDC />,
+  },
+  {
+    path: "/signout-callback-oidc",
+    element: <SignoutOIDC />,
+  },
+
+  // Small pages inline (no lazy to avoid extra requests)
   { path: "/test", element: withLoader(<TestPage />) },
   { path: "/unauthorized", element: <Unauthorized /> },
   { path: "/not-found", element: <NotFound /> },

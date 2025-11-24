@@ -12,17 +12,20 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import i18n from "./i18n"; // ✅ Import i18n configuration
 import { PersistGate } from "redux-persist/integration/react";
 import { persistor } from "./store/app/store.ts";
+import { AuthProvider } from "react-oauth2-code-pkce";
+import { authConfig } from "./definitions/auth.ts";
 
 const router = createBrowserRouter(routes);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    {" "}
     <QueryClientProvider client={queryClient}>
       <ReduxStoreProvider>
         <PersistGate loading={null} persistor={persistor}>
           <I18nextProvider i18n={i18n}>
-            <RouterProvider router={router} />
+            <AuthProvider authConfig={authConfig}>
+              <RouterProvider router={router} />
+            </AuthProvider>
           </I18nextProvider>
         </PersistGate>
       </ReduxStoreProvider>

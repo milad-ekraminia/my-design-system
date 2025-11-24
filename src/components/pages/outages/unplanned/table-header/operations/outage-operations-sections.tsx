@@ -221,11 +221,8 @@ const OutageOperationSections = ({
       {modalValues?.type == "merge-outage" ? (
         <OutageMerge
           selectedRows={selectedRows}
-          modalValues={modalValues}
-          outageData={outageData}
           isOpen={isModalOpen}
           onClose={handleCloseModal}
-          title={modalValues.title}
           onCancel={handleCancel}
           invalidateKeys={unPlannedOutageKeys}
         />

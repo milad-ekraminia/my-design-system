@@ -1,5 +1,5 @@
 import { UnplannedOutageOperationTooltipText as tooltipText } from "@/helpers/data/outage-tooltips";
-export type ConditionTypes = "one" | "oneOrTwo" | "two" | "zero";
+export type ConditionTypes = "one" | "oneOrTwo" | "two" | "zero"|'moreThanTwo';
 
 export const tooltipHandler = (
   condition: ConditionTypes,
@@ -20,6 +20,11 @@ export const tooltipHandler = (
   if (condition == "two") {
     if (selectLength < 2) {
       return tooltipText.multi.noSelection;
+    }
+  }
+  if (condition == "moreThanTwo") {
+    if (selectLength < 2) {
+      return tooltipText.moreThanTwo.moreThanTwo;
     }
   }
   if (condition == "zero") {

@@ -254,8 +254,8 @@ const OutageOperationContent = ({
       >
         <div className="menu-item__tooltip">
           <span>
-            {tooltipHandler("two", selectLength) ??
-              "İlgili aksiyon yalnızca kapalı kesintiler için yapılabilir."}
+            {tooltipHandler("moreThanTwo", selectLength) ??
+              "İlgili aksiyon yalnızca açık kesintiler için yapılabilir."}
           </span>
         </div>
         <div className="menu-item-text">

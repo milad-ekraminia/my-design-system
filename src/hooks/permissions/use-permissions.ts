@@ -5,10 +5,11 @@ import { RootState } from "@/store/app/store";
  * Hook to access user permissions from Redux store
  */
 export const usePermissions = () => {
-  const { permissions, permissionsMap, isLoading, error, oiTknId } =
-    useSelector((state: RootState) => state.permissions);
+  const { permissions, permissionsMap, isLoading, error, userId } = useSelector(
+    (state: RootState) => state.permissions
+  );
   console.log(
-    "🚀 ~ usePermissionssss ~ permissions:",
+    "🚀 ~ usePermissionssss ~ permissions:",permissions,
     permissionsMap
   );
 
@@ -43,6 +44,6 @@ export const usePermissions = () => {
     hasAllPermissions,
     isLoading,
     error,
-    oiTknId,
+    userId,
   };
 };

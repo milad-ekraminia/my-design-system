@@ -31,6 +31,7 @@ const Sidebar = () => {
   const filteredNavItems = useMemo(() => {
     return NAV_ITEMS.filter((item: any) => {
       // Items without children - check their own permission
+      console.log("🚀 ~ Sidebar ~ hasPermission(item.permission):",item, hasPermission(item.permission))
       if (item.permission) {
         // Show if no permission field or user has permission
         return hasPermission(item.permission);

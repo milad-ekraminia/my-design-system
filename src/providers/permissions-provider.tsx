@@ -17,7 +17,8 @@ export const PermissionsProvider = ({
   children: React.ReactNode;
 }) => {
   const dispatch = useDispatch<AppDispatch>();
-  const { permissions, isLoading, error, oiTknId } = useFetchPermissions();
+  const { permissions, isLoading, error, userId } = useFetchPermissions();
+  console.log("🚀 ~ PermissionsProvider ~ permissions:", permissions)
 
   // Sync React Query data to Redux
   useEffect(() => {
@@ -35,15 +36,15 @@ export const PermissionsProvider = ({
       return;
     }
 
-    if (permissions.length > 0 && oiTknId) {
+    if (permissions.length > 0 && userId) {
       dispatch(
         setPermissions({
           permissions,
-          oiTknId,
+          userId,
         })
       );
     }
-  }, [permissions, isLoading, error, oiTknId, dispatch]);
+  }, [permissions, isLoading, error, userId, dispatch]);
 
   return <>{children}</>;
 };

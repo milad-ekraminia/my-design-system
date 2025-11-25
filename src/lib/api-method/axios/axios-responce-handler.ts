@@ -20,11 +20,11 @@ export const handleResponse = (response: AxiosResponse): any => {
       break;
     case 404:
       console.warn("Not Found - you could navigate to a 404 page");
-      // window.location.href = "/not-found";
+      window.location.href = "/not-found";
       break;
     case 500:
       console.error("Server Error - redirecting to /server-error");
-      // window.location.href = "/server-error";
+      window.location.href = "/server-error";
       break;
     default:
       console.error("Unhandled response status:", status);

@@ -15,6 +15,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
 import { convertIdsToPlaceholders } from "@/helpers/sms-id-to-place-holder";
 import { usePostDeleteSms } from "@/hooks/settings/use-post-delete-sms";
+import { usePermissions } from "@/hooks/permissions/use-permissions";
 interface ListMessagesProps {
   handleChosenSms: (sms: string) => void;
   chosenSms: any;
@@ -27,6 +28,8 @@ export const ListMessages = ({
   setChosenSms,
   type,
 }: ListMessagesProps) => {
+    const { hasPermission } = usePermissions();
+
   const queryClient = useQueryClient();
   const { showToast } = useToast();
   const [activeTab, setActiveTab] = useState(smsTabs[type][0].value);
@@ -129,13 +132,15 @@ export const ListMessages = ({
             <span className="description">Şablonları</span>
           </div>
           <div className={getClassNames("actions", [[false, "active"]])}>
-            <Button
-              variant="secondary-color"
-              leftIcon={<AddPlusSvg stroke="#175CD3" />}
-              onClick={() => setShowAddNewMsg(true)}
-            >
-              Yeni Şablon
-            </Button>
+            {hasPermission("MessageModule.MessageTemplates.Create") && (
+              <Button
+                variant="secondary-color"
+                leftIcon={<AddPlusSvg stroke="#175CD3" />}
+                onClick={() => setShowAddNewMsg(true)}
+              >
+                Yeni Şablon
+              </Button>
+            )}
             <Button
               variant="secondary"
               leftIcon={<SaveSvg />}

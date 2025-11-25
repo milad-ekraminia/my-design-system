@@ -6,7 +6,7 @@ interface PermissionsState {
   permissionsMap: Record<string, boolean>;
   isLoading: boolean;
   error: string | null;
-  oiTknId: string | null;
+  userId: string | null;
   lastFetched: number | null;
 }
 
@@ -15,7 +15,7 @@ const initialState: PermissionsState = {
   permissionsMap: {},
   isLoading: false,
   error: null,
-  oiTknId: null,
+  userId: null,
   lastFetched: null,
 };
 
@@ -30,11 +30,11 @@ const permissionsSlice = createSlice({
       state,
       action: PayloadAction<{
         permissions: Permission[];
-        oiTknId: string;
+        userId: string;
       }>
     ) => {
       state.permissions = action.payload.permissions;
-      state.oiTknId = action.payload.oiTknId;
+      state.userId = action.payload.userId;
       state.isLoading = false;
       state.error = null;
       state.lastFetched = Date.now();
@@ -53,7 +53,7 @@ const permissionsSlice = createSlice({
     clearPermissions: (state) => {
       state.permissions = [];
       state.permissionsMap = {};
-      state.oiTknId = null;
+      state.userId = null;
       state.error = null;
       state.lastFetched = null;
     },

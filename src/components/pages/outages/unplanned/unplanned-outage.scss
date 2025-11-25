@@ -875,6 +875,8 @@
 .merge-outages-modal {
   @include flex-center(flex-start, flex-start);
   flex-direction: column;
+        min-width: 300px;
+
   &__header {
     @include flex-center(flex-start, flex-start);
     padding: var(--spacing-2xl) var(--spacing-3xl) 0 var(--spacing-3xl);

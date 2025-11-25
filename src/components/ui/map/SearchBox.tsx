@@ -3,7 +3,7 @@ import { useMap } from "react-leaflet";
 import L from "leaflet";
 import "./SearchBox.scss";
 
-const WFS_BASE_URL = import.meta.env.VITE_GEOSERVER_URL + "wfs";
+const WFS_BASE_URL = import.meta.env.VITE_GEOSERVER_URL + "/wfs";
 const LAYER_NAMES = [
   "soms_dicle_gis_ws:city",
   "soms_dicle_gis_ws:station",

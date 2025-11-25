@@ -18,6 +18,8 @@ interface OutageTableHeaderProps {
   outageColumns: any;
   type: any;
   appliedFilters: any;
+  awaitingShowOperations?: boolean;
+  approvedShowOperations?: boolean;
 }
 const OutageTableHeader = ({
   selectedRows,
@@ -31,6 +33,8 @@ const OutageTableHeader = ({
   outageColumns,
   type,
   appliedFilters,
+  awaitingShowOperations=true,
+  approvedShowOperations=true,
 }: OutageTableHeaderProps) => {
   return (
     <>
@@ -48,17 +52,19 @@ const OutageTableHeader = ({
           {appliedFilters?.length < 1 ? "" : "Tüm Filtreleri Temizle"}
         </Button>
       ) : null}
-      {type == "awaiting" ? (
-        <AwaitingOutageOperations
-          selectedRows={selectedRows}
-          outageData={outageData}
-        />
-      ) : (
-        <ApprovedOutageOperations
-          selectedRows={selectedRows}
-          outageData={outageData}
-        />
-      )}
+      {type == "awaiting"
+        ? awaitingShowOperations && (
+            <AwaitingOutageOperations
+              selectedRows={selectedRows}
+              outageData={outageData}
+            />
+          )
+        : approvedShowOperations && (
+            <ApprovedOutageOperations
+              selectedRows={selectedRows}
+              outageData={outageData}
+            />
+          )}
       <Button
         variant="secondary"
         onClick={() => {}}

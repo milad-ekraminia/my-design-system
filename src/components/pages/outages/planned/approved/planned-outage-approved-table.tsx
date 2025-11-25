@@ -2,7 +2,7 @@ import { Loader } from "@/components/ui/loader/loader";
 import Table from "@/components/ui/Table/table";
 import { useOutageActions } from "@/hooks/use-outage-actions";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useDispatch } from "react-redux";
 import "../planned-outage.scss";
 
@@ -19,8 +19,11 @@ import OutageTableHeader from "../shared/outage-table-header";
 import ApprovedOutageOperationContent from "./operations/approved-outage-operation-content";
 import OutageOperationSections from "../shared/operations/outage-operations-sections";
 import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
+import { usePermissions } from "@/hooks/permissions/use-permissions";
+import { PLANNED_APPROVED_OUTAGES_OPERATIONS_PERMISSIONS_ARRAY } from "@/helpers/permissions/outages/planned";
 
 const PlannedOutageApprovedTable = () => {
+  const { hasAnyPermission } = usePermissions();
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const tableName = "plannedOutageApproved";
@@ -134,6 +137,12 @@ const PlannedOutageApprovedTable = () => {
     setPage(0); // reset page
   };
 
+  const hasOperationsPermission = useMemo(() => {
+    // Return false if none of the permissions are granted
+    return hasAnyPermission(
+      PLANNED_APPROVED_OUTAGES_OPERATIONS_PERMISSIONS_ARRAY
+    );
+  }, [hasAnyPermission]);
   return (
     <>
       <div
@@ -168,6 +177,7 @@ const PlannedOutageApprovedTable = () => {
                   outageColumns={allColumns}
                   type={"approved"}
                   appliedFilters={appliedFilters}
+                  approvedShowOperations={hasOperationsPermission}
                 />
               }
             />

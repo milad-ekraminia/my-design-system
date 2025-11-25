@@ -18,7 +18,6 @@ export const PermissionsProvider = ({
 }) => {
   const dispatch = useDispatch<AppDispatch>();
   const { permissions, isLoading, error, userId } = useFetchPermissions();
-  console.log("🚀 ~ PermissionsProvider ~ permissions:", permissions)
 
   // Sync React Query data to Redux
   useEffect(() => {

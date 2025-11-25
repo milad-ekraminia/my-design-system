@@ -8,17 +8,13 @@ export const usePermissions = () => {
   const { permissions, permissionsMap, isLoading, error, userId } = useSelector(
     (state: RootState) => state.permissions
   );
-  console.log(
-    "🚀 ~ usePermissionssss ~ permissions:",permissions,
-    permissionsMap
-  );
+
 
   /**
    * Check if user has a specific permission
    */
   const hasPermission = (permissionName: string): boolean => {
     if (!permissionName) return true; // If no permission specified, allow access
-    console.log("🚀 ~ hasPermission ~ permissionName:", permissionName, permissionsMap[permissionName])
     return permissionsMap[permissionName] ?? false;
   };
 

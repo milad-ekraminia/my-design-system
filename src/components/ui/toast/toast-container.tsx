@@ -3,7 +3,7 @@ import "./toast.scss";
 
 interface ToastItem {
   id: number;
-  type: "success" | "error";
+  type: "success" | "error" | "warning" | "info";
   message: string;
 }
 

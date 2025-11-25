@@ -17,6 +17,7 @@ interface DrawerProps {
   closeBtnText?: string;
   submitBtnText?: string;
   disableSubmitButton?: boolean;
+  style?:any;
 }
 
 const Drawer: React.FC<DrawerProps> = ({
@@ -31,81 +32,82 @@ const Drawer: React.FC<DrawerProps> = ({
   hasHeader = true,
   onSubmit = () => {},
   disableSubmitButton = false,
+  style='',
 }) => {
-    const [renderChildren, setRenderChildren] = useState(isOpen);
+  const [renderChildren, setRenderChildren] = useState(isOpen);
 
-    useEffect(() => {
-      if (isOpen) {
-        // Immediately render children when drawer opens
-        setRenderChildren(true);
-      } else {
-        // Wait 1 second before removing children (allows slide-out)
-        const timer = setTimeout(() => {
-          setRenderChildren(false);
-        }, 1000); // 1000ms = 1 second
-        return () => clearTimeout(timer);
-      }
-    }, [isOpen]);
+  useEffect(() => {
+    if (isOpen) {
+      // Immediately render children when drawer opens
+      setRenderChildren(true);
+    } else {
+      // Wait 1 second before removing children (allows slide-out)
+      const timer = setTimeout(() => {
+        setRenderChildren(false);
+      }, 1000); // 1000ms = 1 second
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen]);
   return ReactDOM.createPortal(
+    <div
+      className={getClassNames("sideBar-modal-overlay", [
+        [true, `size-${size}`],
+        [isOpen, "expanded"],
+      ])}
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div
-        className={getClassNames("sideBar-modal-overlay", [
-          [true, `size-${size}`],
-          [isOpen, "expanded"],
+        className={getClassNames("sideBar-modal-content", [
+          [!hasHeader, "headerless"],
         ])}
-        onMouseDown={(e) => {
-          if (e.target === e.currentTarget) onClose();
-        }}
+        onMouseDown={(e) => e.stopPropagation()}
       >
-        <div
-          className={getClassNames("sideBar-modal-content", [
-            [!hasHeader, "headerless"],
-          ])}
-          onMouseDown={(e) => e.stopPropagation()}
-        >
-          {!hasHeader && (
+        {!hasHeader && (
+          <button
+            className="sideBar-modal-content__close-btn"
+            onClick={onClose}
+          >
+            <CloseSvg />
+          </button>
+        )}
+
+        {title && hasHeader && (
+          <div className="sideBar-modal-content__header">
+            <span className="sideBar-modal-content-header__title">{title}</span>
             <button
-              className="sideBar-modal-content__close-btn"
+              className="sideBar-modal-content__header-close-btn"
               onClick={onClose}
             >
               <CloseSvg />
             </button>
-          )}
+          </div>
+        )}
 
-          {title && hasHeader && (
-            <div className="sideBar-modal-content__header">
-              <span className="sideBar-modal-content-header__title">
-                {title}
-              </span>
-              <button
-                className="sideBar-modal-content__header-close-btn"
-                onClick={onClose}
-              >
-                <CloseSvg />
-              </button>
-            </div>
-          )}
+        {/* Only render children when drawer is open */}
+        {renderChildren && (
+          <div className="sideBar-modal-content__body" style={style}>
+            {children}
+          </div>
+        )}
 
-          {/* Only render children when drawer is open */}
-          {renderChildren && (
-            <div className="sideBar-modal-content__body">{children}</div>
-          )}
-
-          {hasFooter && (
-            <div className="sideBar-modal-content__footer">
-              <Button variant="secondary" onClick={onClose}>
-                {closeBtnText}
-              </Button>
-              <Button
-                variant="primary"
-                onClick={onSubmit}
-                disabled={disableSubmitButton}
-              >
-                {submitBtnText}
-              </Button>
-            </div>
-          )}
-        </div>
-      </div>,
+        {hasFooter && (
+          <div className="sideBar-modal-content__footer">
+            <Button variant="secondary" onClick={onClose}>
+              {closeBtnText}
+            </Button>
+            <Button
+              variant="primary"
+              onClick={onSubmit}
+              disabled={disableSubmitButton}
+            >
+              {submitBtnText}
+            </Button>
+          </div>
+        )}
+      </div>
+    </div>,
 
     document.body
   );

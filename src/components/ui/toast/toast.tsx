@@ -6,7 +6,7 @@ import { CloseSvg } from "@/assets/icons/close-svg";
 
 interface ToastProps {
   id: number;
-  type: "success" | "error";
+  type: "success" | "error" | "warning" | "info";
   message: string;
   onClose: (id: number) => void;
 }
@@ -21,6 +21,16 @@ const Toast: React.FC<ToastProps> = ({ id, type, message, onClose }) => {
       )}
       {type === "error" && (
         <span className="toast-icon error">
+          <WardInfoSvg stroke="#FFFFFF" />
+        </span>
+      )}
+      {type === "warning" && (
+        <span className="toast-icon warning">
+          <WardInfoSvg stroke="#FFFFFF" />
+        </span>
+      )}
+      {type === "info" && (
+        <span className="toast-icon info">
           <WardInfoSvg stroke="#FFFFFF" />
         </span>
       )}

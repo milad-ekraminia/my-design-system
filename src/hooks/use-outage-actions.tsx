@@ -402,6 +402,14 @@ export const useOutageActions = (
           formType: "",
         });
         break;
+      case "unplanned-sms":
+        setIsDrawerOpen((prev) => !prev);
+        setDrawerValues({
+          title: "Manuel SMS Gönderimi",
+          type: "unplanned-sms",
+          formType: "",
+        });
+        break;
       default:
         break;
     }

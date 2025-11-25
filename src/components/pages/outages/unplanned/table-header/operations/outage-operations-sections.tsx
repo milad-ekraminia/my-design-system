@@ -14,6 +14,7 @@ import { useForm } from "react-hook-form";
 import * as yup from "yup";
 import { OutageMerge } from "./merge-outage/outage-merge";
 import { CreateRank } from "./create-rank/create-rank";
+import { ManualSmsDrawer } from "./send-manual-sms/manual-sms-drawer";
 
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -228,6 +229,15 @@ const OutageOperationSections = ({
           setIsDrawerOpen(false);
         }}
         isOpen={drawerValues?.type == "create-rank" && isDrawerOpen}
+        selectedRows={selectedRows}
+        outageData={outageData}
+      />
+      <ManualSmsDrawer
+        drawerValues={drawerValues}
+        onClose={() => {
+          setIsDrawerOpen(false);
+        }}
+        isOpen={drawerValues?.type == "unplanned-sms" && isDrawerOpen}
         selectedRows={selectedRows}
         outageData={outageData}
       />

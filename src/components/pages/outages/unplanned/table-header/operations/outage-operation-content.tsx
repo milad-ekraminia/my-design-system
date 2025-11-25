@@ -10,6 +10,7 @@ import { OutageItemType } from "@/types/components/pages/outage";
 import { MergeOutageSvg } from "@/assets/icons/merge-outage-svg";
 import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
 import { FolderCheckMarkSvg } from "@/assets/icons/folder-check-mark-svg";
+import { EmailSvg } from "@/assets/icons/email-svg";
 
 interface OperationsProps {
   selectedRows: number[];
@@ -262,6 +263,25 @@ const OutageOperationContent = ({
           <div className="menu-item-text-title">
             <MergeOutageSvg />
             <span> Kesintileri Birleştir</span>
+          </div>
+        </div>
+      </button>
+      <button
+        className={getClassNames("menu-item", [
+          [selectedRows?.length != 1, "disabled"],
+        ])}
+        disabled={selectedRows?.length != 1}
+        onClick={() => {
+          optionsHandler("unplanned-sms");
+        }}
+      >
+        <div className="menu-item__tooltip">
+          <span>{tooltipHandler("one", selectLength)}</span>
+        </div>
+        <div className="menu-item-text">
+          <div className="menu-item-text-title">
+            <EmailSvg />
+            <span> Manuel SMS Gönder</span>
           </div>
         </div>
       </button>

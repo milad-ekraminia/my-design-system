@@ -4,7 +4,7 @@ import { outageColumns as outageColumnsConfig } from "@/helpers/data/outage-tabl
 import { useOutages } from "@/hooks/outage";
 import { useOutageActions } from "@/hooks/use-outage-actions";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useDispatch } from "react-redux";
 import "./unplanned-outage.scss";
 import OutageOperationContent from "./table-header/operations/outage-operation-content";
@@ -19,8 +19,12 @@ import { useTableLogic } from "@/hooks/use-table-logic";
 import { useTableColumns } from "@/hooks/use-table-columns";
 import { OutageItemType } from "@/types/components/pages/outage";
 import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
+import { OUTAGESIFICATION_OPERATIONS_PERMISSIONS_ARRAY } from "@/helpers/permissions/outages/unplanned";
+import { usePermissions } from "@/hooks/permissions/use-permissions";
 
 const UnplannedOutageTable = () => {
+    const { hasAnyPermission } = usePermissions();
+
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const tableName = "unplannedOutage";
@@ -133,7 +137,10 @@ const UnplannedOutageTable = () => {
     setDrawerValues,
     setIsDrawerOpen,
   } = useOutageActions();
-
+  const hasOperationsPermission = useMemo(() => {
+    // Return false if none of the permissions are granted
+    return hasAnyPermission(OUTAGESIFICATION_OPERATIONS_PERMISSIONS_ARRAY);
+  }, [hasAnyPermission]);
   return (
     <>
       <div
@@ -165,6 +172,7 @@ const UnplannedOutageTable = () => {
                   outageData={data?.items ?? []}
                   onFilterClear={tableWholeFilterClear}
                   appliedFilters={appliedFilters}
+                  showOperations={hasOperationsPermission}
                 />
               }
             />

@@ -16,7 +16,7 @@ export const authConfig = {
   onRefreshTokenExpire: (event: any) => {
     event.logIn(undefined, undefined, "redirect");
   },
-  logoutEndpoint: `${AUTH_URL}/connect/logout`,
+  logoutEndpoint: `${AUTH_URL}/connect/endsession`,
   logoutRedirect: `${FRONTEND_URL}/signout-callback-oidc`,
 };
 

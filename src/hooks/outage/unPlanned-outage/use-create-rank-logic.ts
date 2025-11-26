@@ -246,14 +246,13 @@ export const useCreateRankLogic = ({
     if (activeTab !== "CBS") return;
 
     const a = cbsAddressData?.responseList?.[0];
-    if (!a) return;
 
     reset((prev) => ({
       ...prev,
-      city: a.cityCode ?? prev.city,
-      district: a.districtCode ?? prev.district,
-      neighborhood: a.neighbourhoodCode ?? prev.neighborhood,
-      stationId: a.stationId ?? prev.stationId,
+      city: a?.cityCode ?? null,
+      district: a?.districtCode ?? null,
+      neighborhood: a?.neighbourhoodCode ?? null,
+      stationId: a?.stationId ?? null,
     }));
   }, [cbsAddressData, activeTab, reset]);
 

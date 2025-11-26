@@ -158,34 +158,59 @@ export const useOutageActions = (
         setIsModalOpen(false);
       }
     }
-    if (modalValues.type === "planned-outage") {
-      plannedOutageConfirm.mutate(
-        {
-          list: chosenRows,
-        },
-        {
-          onSuccess: () => {
-            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-            plannedOutagePageKeys.forEach((key) =>
-              queryClient.invalidateQueries({ queryKey: key })
-            );
-            if (modalValues.type === "planned-outage") {
-              setSelectedRows([...chosenRows]);
-              setIsModalOpen(false);
-              optionsHandler("planned-outage-sms", [...chosenRows]);
-            }
-            if (modalValues.type !== "planned-outage" && setSelectedRows)
-              setSelectedRows([]);
-            onSuccess?.();
-          },
-        }
-      );
+    // if (modalValues.type === "planned-outage") {
+    //   plannedOutageConfirm.mutate(
+    //     {
+    //       list: chosenRows,
+    //     },
+    //     {
+    //       onSuccess: () => {
+    //         showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+    //         plannedOutagePageKeys.forEach((key) =>
+    //           queryClient.invalidateQueries({ queryKey: key })
+    //         );
+    //         if (modalValues.type === "planned-outage") {
+    //           setSelectedRows([...chosenRows]);
+    //           setIsModalOpen(false);
+    //           optionsHandler("planned-outage-sms", [...chosenRows]);
+    //         }
+    //         if (modalValues.type !== "planned-outage" && setSelectedRows)
+    //           setSelectedRows([]);
+    //         onSuccess?.();
+    //       },
+    //     }
+    //   );
 
-      if (modalValues.type !== "planned-outage") {
-        setCancelationStep(0);
-        setIsModalOpen(false);
+    //   if (modalValues.type !== "planned-outage") {
+    //     setCancelationStep(0);
+    //     setIsModalOpen(false);
+    //   }
+    // }
+      if (modalValues.type === "planned-outage") {
+        plannedOutageConfirm.mutate(
+          {
+            list: chosenRows,
+          },
+          {
+            onSuccess: () => {
+              showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+              plannedOutagePageKeys.forEach((key) =>
+                queryClient.invalidateQueries({ queryKey: key })
+              );
+              if (modalValues.type === "planned-outage") {
+                setIsModalOpen(false);
+              }
+              if (setSelectedRows) setSelectedRows([]);
+              onSuccess?.();
+            },
+          }
+        );
+
+        if (modalValues.type !== "planned-outage") {
+          setCancelationStep(0);
+          setIsModalOpen(false);
+        }
       }
-    }
   };
 
   /**

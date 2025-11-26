@@ -84,7 +84,6 @@ const OutageOperationSections = ({
     },
   });
   const [chosenRows, setChosenRows] = useState<number[]>([]);
-  console.log("🚀 ~ OutageOperationSections ~ chosenRows:", modalValues?.type);
 
   return (
     <>

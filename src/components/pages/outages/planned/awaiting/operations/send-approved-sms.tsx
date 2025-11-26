@@ -55,7 +55,6 @@ export const SendApprovedSms = ({
       }
     );
   };
-      console.log("🚀 ~ SendApprovedSms ~ isOpen:", modalValues);
   return (
     <NotificationModal
       isOpen={isOpen}

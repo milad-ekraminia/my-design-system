@@ -75,10 +75,6 @@ const OutageOperationContent = ({
 
     return status;
   };
-  console.log(
-    "🚀 ~ canMerge ~ status:",
-    hasPermission(OUTAGES_OPERATIONS_PERMISSIONS.CREAT_UNPLANNED_OUTAGE_STEP)
-  );
 
   return (
     <div className="menu-container">
@@ -130,7 +126,7 @@ const OutageOperationContent = ({
           </div>
         </button>
       )}
-      {!hasPermission(
+      {hasPermission(
         OUTAGES_OPERATIONS_PERMISSIONS.CREAT_UNPLANNED_OUTAGE_STEP
       ) && (
         <button

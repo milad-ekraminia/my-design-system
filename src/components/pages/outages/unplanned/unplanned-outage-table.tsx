@@ -211,7 +211,7 @@ const UnplannedOutageTable = () => {
               zIndex: 1000,
               borderRadius: "12px",
               maxHeight: "480px",
-              overflowY: "auto",
+              overflowY: "visible",
               minWidth: "330px",
             }}
             ref={contextMenuRef}

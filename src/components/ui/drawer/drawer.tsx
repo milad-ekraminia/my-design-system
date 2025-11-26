@@ -32,7 +32,7 @@ const Drawer: React.FC<DrawerProps> = ({
   hasHeader = true,
   onSubmit = () => {},
   disableSubmitButton = false,
-  style='',
+  style={},
 }) => {
   const [renderChildren, setRenderChildren] = useState(isOpen);
 
@@ -87,7 +87,7 @@ const Drawer: React.FC<DrawerProps> = ({
 
         {/* Only render children when drawer is open */}
         {renderChildren && (
-          <div className="sideBar-modal-content__body" style={style}>
+          <div className="sideBar-modal-content__body" style={{...style}}>
             {children}
           </div>
         )}

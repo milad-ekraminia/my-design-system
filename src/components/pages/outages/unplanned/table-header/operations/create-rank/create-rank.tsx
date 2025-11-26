@@ -82,6 +82,9 @@ export const CreateRank = ({
               errors={errors}
               control={control}
               isLoading={loadingStates.isCbsAddressLoading}
+              cities={cities}
+              districts={districts}
+              neighbourhoods={neighbourhoods}
             />
           )}
           <button type="submit" style={{ display: "none" }} />

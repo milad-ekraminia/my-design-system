@@ -5,10 +5,16 @@ export const CreateRankCbs = ({
   errors,
   control,
   isLoading = false,
+  cities,
+  districts,
+  neighbourhoods,
 }: {
   errors: any;
   control: any;
   isLoading: boolean;
+  cities: any;
+  districts: any;
+  neighbourhoods: any;
 }) => {
   return (
     <div className="outage-drawer-forms-cotainer__content-omp">
@@ -38,7 +44,10 @@ export const CreateRankCbs = ({
             {...field}
             label="İl"
             placeholder="İl seçiniz"
-            value={field.value}
+            value={
+              cities?.find((item: any) => field.value == item?.cityCode)
+                ?.cityName
+            }
             onChange={(e: any) => field.onChange(e.target.value)}
             error={errors.city?.message}
             disabled={true}
@@ -57,7 +66,10 @@ export const CreateRankCbs = ({
             {...field}
             label="İlçe"
             placeholder="İlçe seçiniz"
-            value={field.value}
+            value={
+              districts?.find((item: any) => field.value == item?.districtCode)
+                ?.districtName
+            }
             onChange={(e: any) => field.onChange(e.target.value)}
             error={errors.district?.message}
             disabled={true}
@@ -76,7 +88,11 @@ export const CreateRankCbs = ({
             {...field}
             label="Mahalle"
             placeholder="Mahalle seçiniz"
-            value={field.value}
+            value={
+              neighbourhoods?.find(
+                (item: any) => field.value == item?.neighbourhoodCode
+              )?.neighbourhoodName
+            }
             onChange={(e: any) => field.onChange(e.target.value)}
             error={errors.neighborhood?.message}
             disabled={true}

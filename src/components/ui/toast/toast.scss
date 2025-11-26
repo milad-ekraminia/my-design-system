@@ -41,6 +41,12 @@
     &.error {
       background-color: var(--text-error-primary-600);
     }
+    &.warning {
+      background-color: #dc6803;
+    }
+    &.info {
+      background-color: #1570ef;
+    }
   }
 
   /* The success variant */
@@ -57,6 +63,23 @@
 
     color: var(--text-error-primary-600); /* dark red text */
   }
+  /* The error variant */
+  .toast.info {
+    border: 1px solid #b2ddff;
+    background: var(--bg-brand-secondary);
+
+    /* Shadows/shadow-xs */
+    box-shadow: 0 1px 2px 0 var(--shadow-xs);
+    color: var(--text-error-secondary-700); /* dark red text */
+  }
+  .toast.warning {
+    border: 1px solid #fedf89;
+    background: #fef0c7;
+    color: #dc6803;
+
+    /* Shadows/shadow-xs */
+    box-shadow: 0 1px 2px 0 var(--shadow-xs);
+  }
   .toast-message {
     flex: 1;
   }
@@ -67,7 +90,7 @@
     line-height: 1;
     cursor: pointer;
     margin-left: 0.5rem;
-    color: inherit; 
+    color: inherit;
   }
   @keyframes slideIn {
     from {

@@ -3,6 +3,7 @@ import "./toast.scss";
 import { CheckIconSvg } from "@/assets/icons/check-svg";
 import { WardInfoSvg } from "@/assets/icons/warn-info-svg";
 import { CloseSvg } from "@/assets/icons/close-svg";
+import { InfoCircleSvg } from "@/assets/icons/info-circle-svg";
 
 interface ToastProps {
   id: number;
@@ -26,12 +27,12 @@ const Toast: React.FC<ToastProps> = ({ id, type, message, onClose }) => {
       )}
       {type === "warning" && (
         <span className="toast-icon warning">
-          <WardInfoSvg stroke="#FFFFFF" />
+          <InfoCircleSvg  />
         </span>
       )}
       {type === "info" && (
         <span className="toast-icon info">
-          <WardInfoSvg stroke="#FFFFFF" />
+          <InfoCircleSvg  />
         </span>
       )}
 

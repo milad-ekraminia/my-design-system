@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button/button";
 import Drawer from "@/components/ui/drawer/drawer";
 import { useGetMessageList } from "@/hooks/settings/use-get-message-list";
 import { OutageItemType } from "@/types/components/pages/outage";
-import { useState } from "react";
+import {  useState } from "react";
 import { ManualSmsDrawerList } from "./manual-sms-drawer-list";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { DangerSvg } from "@/assets/icons/danger-svg";
@@ -45,6 +45,7 @@ export const ManualSmsDrawer = ({
     (item) => item?.outageId == selectedRows[0]
   );
   const { data, isLoading } = useGetMessageList(8);
+
   const submitHandler = () => {
     postActiveSms?.mutate(
       { templateId: chosenSms?.id, outageId: outageItem?.outageId as number },

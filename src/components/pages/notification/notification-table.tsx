@@ -3,7 +3,7 @@ import Table from "@/components/ui/Table/table";
 import { notificationColumns as notificationColumnsConfig } from "@/helpers/data/notification";
 import { useNotificationOperations } from "@/hooks/use-notification-action";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useDispatch } from "react-redux";
 import "./notification.scss";
 import NotificationTableHeader from "./table-header/notification-table-header";
@@ -19,8 +19,12 @@ import { useTableLogic } from "@/hooks/use-table-logic";
 import { NotificationItemType } from "@/types/components/pages/notification";
 import { useTableColumns } from "@/hooks/use-table-columns";
 import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
+import { usePermissions } from "@/hooks/permissions/use-permissions";
+import { NOTIFICATION_OPERATIONS_PERMISSIONS_ARRAY } from "@/helpers/permissions/notification";
 
 const NotificationTable = () => {
+  const { hasAnyPermission } = usePermissions();
+
   const tableName = "notification";
   const {
     filters: appliedFilters,
@@ -132,6 +136,10 @@ const NotificationTable = () => {
     setPage(0); // reset page
   };
 
+  const hasOperationsPermission = useMemo(() => {
+    // Return false if none of the permissions are granted
+    return hasAnyPermission(NOTIFICATION_OPERATIONS_PERMISSIONS_ARRAY);
+  }, [hasAnyPermission]);
   return (
     <>
       <div
@@ -164,6 +172,7 @@ const NotificationTable = () => {
                   data={data?.items ?? []}
                   onFilterClear={tableWholeFilterClear}
                   appliedFilters={appliedFilters}
+                  showOperations={hasOperationsPermission}
                 />
               }
             />

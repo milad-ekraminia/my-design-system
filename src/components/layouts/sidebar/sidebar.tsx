@@ -3,13 +3,16 @@ import logo from "@/assets/images/logo.svg";
 import { Link, useLocation } from "react-router-dom";
 import { SibdeBarDropdown } from "./sidebar-dropdown/sidebar-dropdown";
 import { ExpandSvg } from "@/assets/icons/finder-browser-svg";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { NAV_ITEMS } from "@/helpers/data/nav-items";
 import { getClassNames } from "@/helpers/get-class-names";
 import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
 import ItemAccordion from "./sidebar-dropdown/item-accordion";
+import { usePermissions } from "@/hooks/permissions/use-permissions";
 
 const Sidebar = () => {
+  const { hasPermission } = usePermissions();
+
   const [isExpanded, setIsExpanded] = useState<boolean>(() => {
     const stored = localStorage.getItem("sidebarExpanded");
     return stored ? JSON.parse(stored) : false;
@@ -24,6 +27,17 @@ const Sidebar = () => {
     localStorage.setItem("sidebarExpanded", JSON.stringify(isExpanded));
   }, [isExpanded]);
 
+  // Filter navigation items based on permissions (only parent permissions are checked)
+  const filteredNavItems = useMemo(() => {
+    return NAV_ITEMS.filter((item: any) => {
+      if (item.permission) {
+        return hasPermission(item.permission);
+      }
+
+      return true;
+    });
+  }, [hasPermission]);
+
   return (
     <>
       <nav className={getClassNames("sidebar", [[isExpanded, "expanded"]])}>
@@ -36,14 +50,14 @@ const Sidebar = () => {
               [isExpanded, "expanded"],
             ])}
           >
-            {NAV_ITEMS.map(
+            {filteredNavItems.map(
               ({ Icon, id, route, title, children, external }: any) => {
                 let isActive = false;
 
                 if (pathname === route) {
                   isActive = true;
                 } else if (children?.length > 0) {
-                  isActive = !!children.find(
+                  isActive = children.some(
                     (item: any) => item?.route === pathname
                   );
                 }

@@ -7,6 +7,8 @@ import { NetworkSvg } from "@/assets/icons/network-svg";
 import { OutageEnergySvg } from "@/assets/icons/outage-energy-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import { tooltipHandler } from "@/helpers/outage-tooltip-handler";
+import { PLANNED_APPROVED_OUTAGES_OPERATIONS_PERMISSIONS } from "@/helpers/permissions/outages/planned";
+import { usePermissions } from "@/hooks/permissions/use-permissions";
 
 interface OperationsProps {
   selectedRows: number[];
@@ -18,6 +20,8 @@ const ApprovedOutageOperationContent = ({
   optionsHandler,
   outageData,
 }: OperationsProps) => {
+  const { hasPermission } = usePermissions();
+
   const chosenData = outageData?.find(
     (item: any) => selectedRows[0] == item.plannedOutageId
   );
@@ -40,7 +44,8 @@ const ApprovedOutageOperationContent = ({
       const outageItem = outageData?.find(
         (item: any) => row == item.plannedOutageId
       );
-      if (outageItem?.statusCode != 1 || outageItem?.statusCode != 2) status = false;
+      if (outageItem?.statusCode != 1 || outageItem?.statusCode != 2)
+        status = false;
       else status = true;
     });
 
@@ -48,32 +53,37 @@ const ApprovedOutageOperationContent = ({
   };
   return (
     <div className="menu-container menu-container-approved ">
-      <button
-        className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "bottom-disabled"],
-          // [selectedRows?.length != 1, "disabled"],
-          [true, "bottom-disabled"],
-          [true, "disabled"],
-        ])}
-        // disabled={selectedRows?.length != 1}
-        disabled={true}
-        onClick={() => {
-          optionsHandler("tree");
-        }}
-      >
-        <div className="menu-item__tooltip-bottom">
-          {/* <span>{tooltipHandler("one", selectLength)}</span> */}
-          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <NetworkSvg stroke="#475467" />
-            <span>Kesintiyi Ağaçta Göster</span>
+      {hasPermission(
+        PLANNED_APPROVED_OUTAGES_OPERATIONS_PERMISSIONS.GET_NON_RECURRING_TREE_NODES_PARALLEL
+      ) && (
+        <button
+          className={getClassNames("menu-item", [
+            [selectedRows?.length != 1, "bottom-disabled"],
+            // [selectedRows?.length != 1, "disabled"],
+            [true, "bottom-disabled"],
+            [true, "disabled"],
+          ])}
+          // disabled={selectedRows?.length != 1}
+          disabled={true}
+          onClick={() => {
+            optionsHandler("tree");
+          }}
+        >
+          <div className="menu-item__tooltip-bottom">
+            {/* <span>{tooltipHandler("one", selectLength)}</span> */}
+            <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
           </div>
-        </div>
-      </button>
-
-      <button
+          <div className="menu-item-text">
+            <div className="menu-item-text-title">
+              <NetworkSvg stroke="#475467" />
+              <span>Kesintiyi Ağaçta Göster</span>
+            </div>
+          </div>
+        </button>
+      )}
+      {hasPermission(
+        PLANNED_APPROVED_OUTAGES_OPERATIONS_PERMISSIONS.ENERGIZE_THE_INTERRUPTION
+      ) && ( <button
         className={getClassNames("menu-item", [
           [
             selectedRows?.length != 1 || chosenData?.statusCode != 3,
@@ -102,7 +112,10 @@ const ApprovedOutageOperationContent = ({
           </div>
         </div>
       </button>
-      <button
+      )}
+      {hasPermission(
+        PLANNED_APPROVED_OUTAGES_OPERATIONS_PERMISSIONS.GET_OUTAGE_DETAIL_WITH_PLANNED
+      ) && ( <button
         className={getClassNames("menu-item", [
           [selectedRows?.length != 1, "disabled"],
         ])}
@@ -119,8 +132,9 @@ const ApprovedOutageOperationContent = ({
             <DocumentSvg />
             <span>Kesintinin Detayına Git</span>
           </div>
-        </div>
-      </button>
+          </div>
+        </button>
+      )}
       <button
         className={getClassNames("menu-item", [
           // [selectedRows?.length != 1, "disabled"],
@@ -140,7 +154,9 @@ const ApprovedOutageOperationContent = ({
           </div>
         </div>
       </button>
-      <button
+      {hasPermission(
+        PLANNED_APPROVED_OUTAGES_OPERATIONS_PERMISSIONS.CANCEL_PLANNED_OUTAGE
+      ) && ( <button
         className={getClassNames("menu-item", [
           [selectedRows?.length < 1 || !canDelete(), "disabled"],
         ])}
@@ -162,7 +178,10 @@ const ApprovedOutageOperationContent = ({
           </div>
         </div>
       </button>
-      <button
+      )}
+      {hasPermission(
+        PLANNED_APPROVED_OUTAGES_OPERATIONS_PERMISSIONS.MANUAL_SMS_SEND
+      ) && ( <button
         className={getClassNames("menu-item", [
           // [selectedRows?.length != 1, "disabled"],
           [true, "disabled"],
@@ -184,7 +203,10 @@ const ApprovedOutageOperationContent = ({
           </div>
         </div>
       </button>
-      <button
+      )}
+      {hasPermission(
+        PLANNED_APPROVED_OUTAGES_OPERATIONS_PERMISSIONS.ARCHIVE_PLANNED_OUTAGE
+      ) && ( <button
         className={getClassNames("menu-item", [
           // [selectedRows?.length < 1 || !canArchive(), "disabled"],
           [true, "disabled"],
@@ -209,6 +231,7 @@ const ApprovedOutageOperationContent = ({
           </div>
         </div>
       </button>
+      )}
     </div>
   );
 };

@@ -20,25 +20,30 @@ export interface ItemsProps {
   route?: string;
   id: number;
   children?: ItemsProps[];
+  permission?: string; // Parent permission check
+  external?: boolean; // External link flag
 }
 
-export const NAV_ITEMS = [
+export const NAV_ITEMS: ItemsProps[] = [
   {
     title: "Ana Sayfa",
     Icon: InterfaceSvg,
     route: "/",
     id: 1,
+    permission: "ControlCenterModule.UICustomPermissions.Dashboard",
   },
   {
     title: "Bildirim",
     Icon: BellSvg,
     route: "/bildirimler",
     id: 2,
+    permission: "ControlCenterModule.UICustomPermissions.Notifications",
   },
   {
     title: "Kesinti",
     Icon: NetworkSvg,
     id: 3,
+    permission: "ControlCenterModule.UICustomPermissions.Outages",
     children: [
       {
         title: "Plansız Kesintiler",
@@ -58,18 +63,21 @@ export const NAV_ITEMS = [
     title: "Harita",
     Icon: MapSvg,
     route: "/harita",
+    permission: "ControlCenterModule.UICustomPermissions.Map",
     id: 4,
   },
   {
     title: "Raporlar",
     Icon: FilesSvg,
     route: "/raporlar",
+    permission: "ControlCenterModule.UICustomPermissions.Report",
     id: 5,
   },
   {
     title: "Yaşam Döngüsü",
     Icon: RotateArrowSvg,
     route: "/yasam-dongusu",
+    permission: "ControlCenterModule.UICustomPermissions.Lifecycle",
     id: 6,
   },
   /*  {
@@ -82,12 +90,14 @@ export const NAV_ITEMS = [
     title: "Ayarlar",
     Icon: GearSvg,
     route: "/ayarlar",
+    permission: "ControlCenterModule.UICustomPermissions.Settings",
     id: 7,
   },
   {
     title: "OGSS",
     Icon: OgssSvg,
     id: 8,
+    permission: "ControlCenterModule.UICustomPermissions.OGSS",
     children: [
       {
         title: "Kesintiler",
@@ -113,7 +123,8 @@ export const NAV_ITEMS = [
     title: "Embedded BI",
     Icon: EmbeddedBiSvg,
     route: "http://10.34.200.2/",
+    permission: "ControlCenterModule.UICustomPermissions.EmbeddedBI",
     id: 10,
     external: true,
   },
-] as const;
+];

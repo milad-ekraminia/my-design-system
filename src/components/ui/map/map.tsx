@@ -12,7 +12,7 @@ import L from "leaflet";
 import { RefreshToggle } from "./RefreshToggle";
 
 const VECTOR_TILES_BASE_URL =
-  import.meta.env.VITE_GEOSERVER_URL + "gwc/service/tms/1.0.0";
+  import.meta.env.VITE_GEOSERVER_URL + "/gwc/service/tms/1.0.0";
 
 const LAYER_NAMES = [
   "soms_dicle_gis_ws:lv_breaker",

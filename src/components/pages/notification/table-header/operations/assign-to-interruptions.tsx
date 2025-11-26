@@ -105,7 +105,6 @@ export const AssignToInterruption = ({
     notificationsId: selectedRows,
     outageId: chosenValue,
   });
-  const isOutageAssignable = !assignModalData?.inconsistentList?.length;
 
   const hasInconsistentList = Array.isArray(assignModalData?.inconsistentList);
 

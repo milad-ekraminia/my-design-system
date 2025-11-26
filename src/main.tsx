@@ -14,6 +14,7 @@ import { PersistGate } from "redux-persist/integration/react";
 import { persistor } from "./store/app/store.ts";
 import { AuthProvider } from "react-oauth2-code-pkce";
 import { authConfig } from "./definitions/auth.ts";
+import { PermissionsProvider } from "./providers/permissions-provider.tsx";
 
 const router = createBrowserRouter(routes);
 
@@ -24,7 +25,9 @@ createRoot(document.getElementById("root")!).render(
         <PersistGate loading={null} persistor={persistor}>
           <I18nextProvider i18n={i18n}>
             <AuthProvider authConfig={authConfig}>
-              <RouterProvider router={router} />
+              <PermissionsProvider>
+                <RouterProvider router={router} />
+              </PermissionsProvider>
             </AuthProvider>
           </I18nextProvider>
         </PersistGate>

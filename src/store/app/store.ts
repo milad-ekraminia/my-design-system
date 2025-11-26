@@ -10,6 +10,7 @@ import outageTabsReducer from "./outage-tabs-slice";
 import highlightedNodesReducer from "./highlighted-nodes-slice";
 import refreshReducer from "./refresh-slice";
 import ogssLayoutReducer from "./ogss-layout-slice";
+import permissionsReducer from "./permissions-slice";
 
 const rootReducer = combineReducers({
   drawer: drawerReducer,
@@ -19,12 +20,19 @@ const rootReducer = combineReducers({
   highlightedNodes: highlightedNodesReducer,
   refresh: refreshReducer,
   ogssLayout: ogssLayoutReducer,
+  permissions: permissionsReducer,
 });
 
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["columns", "tableFilters", "outageTabs", "refresh"],
+  whitelist: [
+    "columns",
+    "tableFilters",
+    "outageTabs",
+    "refresh",
+    "permissions",
+  ],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
@@ -47,3 +55,7 @@ export const store = configureStore({
 });
 
 export const persistor = persistStore(store);
+
+// Infer the `RootState` and `AppDispatch` types from the store itself
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;

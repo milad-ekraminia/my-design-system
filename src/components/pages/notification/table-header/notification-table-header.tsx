@@ -18,6 +18,7 @@ interface NotificationTableHeaderProps {
   data: any;
   onFilterClear: any;
   appliedFilters: any;
+  showOperations?: boolean;
 }
 const NotificationTableHeader = ({
   selectedRows,
@@ -28,6 +29,7 @@ const NotificationTableHeader = ({
   data,
   onFilterClear,
   appliedFilters,
+  showOperations=true,
 }: NotificationTableHeaderProps) => {
   const { t } = useTranslation();
 
@@ -57,7 +59,9 @@ const NotificationTableHeader = ({
           {appliedFilters?.length < 1 ? "" : "Tüm Filtreleri Temizle"}
         </Button>
       ) : null}
+     { showOperations && (
       <NotificationOperations selectedRows={selectedRows} data={data} />
+     )}
       <Button
         variant="secondary"
         onClick={() => {}}

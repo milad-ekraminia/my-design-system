@@ -8,7 +8,7 @@ import { getClassNames } from "@/helpers/get-class-names";
 import { tooltipHandler } from "@/helpers/outage-tooltip-handler";
 import AssignToInterruption from "../../shared/operations/assign-to-interruption";
 import { usePermissions } from "@/hooks/permissions/use-permissions";
-import { PLANNED_Waiting_OUTAGES_OPERATIONS_PERMISSIONS } from "@/helpers/permissions/outages/planned";
+import { PLANNED_WAITING_OUTAGES_OPERATIONS_PERMISSIONS } from "@/helpers/permissions/outages/planned";
 
 interface OperationsProps {
   selectedRows: number[];
@@ -37,7 +37,7 @@ const AwaitingOutageOperationContent = ({
   return (
     <div className="menu-container menu-container-approved">
       {hasPermission(
-        PLANNED_Waiting_OUTAGES_OPERATIONS_PERMISSIONS.CREATE_PLANNED_OUTAGE
+        PLANNED_WAITING_OUTAGES_OPERATIONS_PERMISSIONS.CREATE_PLANNED_OUTAGE
       ) && (
         <AssignToInterruption
           setDrawerValues={setDrawerValues}
@@ -49,7 +49,7 @@ const AwaitingOutageOperationContent = ({
       )}
 
       {hasPermission(
-        PLANNED_Waiting_OUTAGES_OPERATIONS_PERMISSIONS.GET_NON_RECURRING_TREE_NODES_PARALLEL
+        PLANNED_WAITING_OUTAGES_OPERATIONS_PERMISSIONS.GET_NON_RECURRING_TREE_NODES_PARALLEL
       ) && (
         <button
           className={getClassNames("menu-item", [
@@ -77,7 +77,7 @@ const AwaitingOutageOperationContent = ({
         </button>
       )}
       {hasPermission(
-        PLANNED_Waiting_OUTAGES_OPERATIONS_PERMISSIONS.GET_OUTAGE_DETAIL_WITH_PLANNED
+        PLANNED_WAITING_OUTAGES_OPERATIONS_PERMISSIONS.GET_OUTAGE_DETAIL_WITH_PLANNED
       ) && (
         <button
           className={getClassNames("menu-item", [
@@ -120,7 +120,7 @@ const AwaitingOutageOperationContent = ({
         </div>
       </button>
       {hasPermission(
-        PLANNED_Waiting_OUTAGES_OPERATIONS_PERMISSIONS.CANCEL_PLANNED_OUTAGE
+        PLANNED_WAITING_OUTAGES_OPERATIONS_PERMISSIONS.CANCEL_PLANNED_OUTAGE
       ) && (
         <button
           className={getClassNames("menu-item", [
@@ -144,7 +144,7 @@ const AwaitingOutageOperationContent = ({
       )}
 
       {hasPermission(
-        PLANNED_Waiting_OUTAGES_OPERATIONS_PERMISSIONS.APPROVE_PLANNED_OUTAGE
+        PLANNED_WAITING_OUTAGES_OPERATIONS_PERMISSIONS.APPROVE_PLANNED_OUTAGE
       ) && (
         <button
           className={getClassNames("menu-item", [

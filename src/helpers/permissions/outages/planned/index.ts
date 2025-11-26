@@ -1,6 +1,5 @@
-export const PLANNED_Waiting_OUTAGES_OPERATIONS_PERMISSIONS = {
-  CREATE_PLANNED_OUTAGE:
-    "ControlCenterModule.Board.CreatePlannedOutage",
+export const PLANNED_WAITING_OUTAGES_OPERATIONS_PERMISSIONS = {
+  CREATE_PLANNED_OUTAGE: "ControlCenterModule.Board.CreatePlannedOutage",
   GET_NON_RECURRING_TREE_NODES_PARALLEL:
     "ControlCenterModule.Board.GetNonRecurringTreeNodesParallel",
   CREAT_UNPLANNED_OUTAGE_STEP:
@@ -14,7 +13,7 @@ export const PLANNED_Waiting_OUTAGES_OPERATIONS_PERMISSIONS = {
 
 // Array of all permission values for easy checking
 export const PLANNED_Waiting_OUTAGES_OPERATIONS_PERMISSIONS_ARRAY = Object.values(
-  PLANNED_Waiting_OUTAGES_OPERATIONS_PERMISSIONS
+  PLANNED_WAITING_OUTAGES_OPERATIONS_PERMISSIONS
 );
 export const PLANNED_APPROVED_OUTAGES_OPERATIONS_PERMISSIONS = {
     GET_NON_RECURRING_TREE_NODES_PARALLEL:

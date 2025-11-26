@@ -2,17 +2,23 @@ import ToastContainer from "@/components/ui/toast/toast-container";
 import { createContext, useContext, useState, ReactNode, useMemo } from "react";
 
 interface ToastContextType {
-  showToast: (message: string, type: "success" | "error") => void;
+  showToast: (
+    message: string,
+    type: "success" | "error" | "warning" | "info"
+  ) => void;
 }
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
 export const ToastProvider = ({ children }: { children: ReactNode }) => {
   const [toasts, setToasts] = useState<
-    { id: number; type: "success" | "error"; message: string }[]
+    { id: number; type: "success" | "error" | 'warning' | 'info'; message: string }[]
   >([]);
 
-  const showToast = (message: string, type: "success" | "error") => {
+  const showToast = (
+    message: string,
+    type: "success" | "error" | "warning" | "info"
+  ) => {
     const id = Date.now();
     setToasts((prev) => [...prev, { id, message, type }]);
 

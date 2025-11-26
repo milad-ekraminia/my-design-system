@@ -294,3 +294,24 @@
     transform: translateY(0);
   }
 }
+.operation-send-approved-sms-body {
+  padding: 0 var(--spacing-4xl);
+  display: inline-flex;
+  &__item-id {
+    @include text-style(text-brand-secondary-700, text-md, 400, text-md);
+    background: none;
+
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-skip-ink: none;
+    text-decoration-thickness: auto;
+    text-underline-offset: auto;
+    text-underline-position: from-font;
+    margin: 0 var(--spacing-xxs);
+  }
+  &__button-list {
+    span {
+      cursor: pointer;
+    }
+  }
+}

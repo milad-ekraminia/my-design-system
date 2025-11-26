@@ -12,6 +12,7 @@ import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
 import { FolderCheckMarkSvg } from "@/assets/icons/folder-check-mark-svg";
 import { OUTAGES_OPERATIONS_PERMISSIONS } from "@/helpers/permissions/outages/unplanned";
 import { usePermissions } from "@/hooks/permissions/use-permissions";
+import { EmailSvg } from "@/assets/icons/email-svg";
 
 interface OperationsProps {
   selectedRows: number[];
@@ -36,7 +37,7 @@ const OutageOperationContent = ({
   isDrawerOpen,
   outageData,
 }: OperationsProps) => {
-    const { hasPermission } = usePermissions();
+  const { hasPermission } = usePermissions();
 
   const chosenData = outageData?.find(
     (item: OutageItemType) => selectedRows[0] == item.outageId
@@ -297,6 +298,27 @@ const OutageOperationContent = ({
             <div className="menu-item-text-title">
               <MergeOutageSvg />
               <span> Kesintileri Birleştir</span>
+            </div>
+          </div>
+        </button>
+      )}
+      {hasPermission(OUTAGES_OPERATIONS_PERMISSIONS.SEND_MANUAL_SMS) && (
+        <button
+          className={getClassNames("menu-item", [
+            [selectedRows?.length != 1, "disabled"],
+          ])}
+          disabled={selectedRows?.length != 1}
+          onClick={() => {
+            optionsHandler("unplanned-sms");
+          }}
+        >
+          <div className="menu-item__tooltip">
+            <span>{tooltipHandler("one", selectLength)}</span>
+          </div>
+          <div className="menu-item-text">
+            <div className="menu-item-text-title">
+              <EmailSvg />
+              <span> Manuel SMS Gönder</span>
             </div>
           </div>
         </button>

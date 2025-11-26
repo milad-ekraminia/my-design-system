@@ -18,6 +18,7 @@ export const useGetAddressCbsId = ({
         cbsId: cbsId!,
       }),
     enabled:
-      cbsId !== initialCbsId && (activeTab === "omp" || activeTab === "CBS"),
+      !!cbsId && cbsId !== initialCbsId &&
+      (activeTab === "omp" || activeTab === "CBS"),
   });
 };

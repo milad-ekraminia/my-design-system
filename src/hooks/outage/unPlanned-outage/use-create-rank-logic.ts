@@ -27,9 +27,8 @@ export const useCreateRankLogic = ({
   outageData?: any;
 }) => {
   const [activeTab, setActiveTab] = useState<"Address" | "CBS">("Address");
-
-  // Autofill state ONLY for Address tab
   const [hasAutoFilled, setHasAutoFilled] = useState(false);
+  const [autoFill, setAutoFill] = useState(false);
 
   // ---------------------- FORM ---------------------- //
   const schema = useMemo(
@@ -38,29 +37,16 @@ export const useCreateRankLogic = ({
     [activeTab]
   );
 
-  const defaultValuesByTab: Record<
-    "Address" | "CBS",
-    CreateRankDrawerFormValues
-  > = useMemo(
+  const defaultValues: CreateRankDrawerFormValues = useMemo(
     () => ({
-      Address: {
-        city: "",
-        district: "",
-        neighborhood: "",
-        stationId: "",
-        cbsId: "",
-      },
-      CBS: {
-        cbsId: "",
-        city: "",
-        district: "",
-        neighborhood: "",
-        stationId: "",
-      },
+      city: "",
+      district: "",
+      neighborhood: "",
+      stationId: "",
+      cbsId: "",
     }),
     []
   );
-
   const {
     control,
     handleSubmit,
@@ -70,7 +56,7 @@ export const useCreateRankLogic = ({
     formState: { errors },
   } = useForm<CreateRankDrawerFormValues>({
     resolver: yupResolver(schema) as any,
-    defaultValues: defaultValuesByTab[activeTab],
+    defaultValues,
   });
 
   const city = watch("city");
@@ -78,7 +64,7 @@ export const useCreateRankLogic = ({
   const neighborhood = watch("neighborhood");
   const chosenStationId = watch("stationId");
   const cbsId = watch("cbsId");
-  const debouncedCbsId = useDebounce(cbsId, 400);
+  const debouncedCbsId = useDebounce(cbsId, 500);
 
   // ---------------------- Data Sources ---------------------- //
 
@@ -108,112 +94,150 @@ export const useCreateRankLogic = ({
   }, [selectedRows, outageData]);
 
   const stationIds = useStationIdFromCbsId({ cbsIds, enabled: isOpen });
+  const stationIdValue = stationIds?.data; // primitive
 
   const autoFilledData = useUnplannedOutageAutofill({
     stationId: stationIds?.data,
     enabled: isOpen,
   });
 
-  const { data: cbsAddressData, isLoading: isCbsAddressLoading } = useGetAddressCbsId({
-    cbsId: debouncedCbsId,
-    activeTab,
-    initialCbsId: "",
-  });
+  const { data: cbsAddressData, isLoading: isCbsAddressLoading } =
+    useGetAddressCbsId({
+      cbsId: debouncedCbsId ?? cbsIds[0],
+      activeTab,
+      initialCbsId: "",
+    });
 
-  // ---------------------- Tab Switch Reset ---------------------- //
-  useEffect(() => {
-    if (!isOpen) return;
-    reset(defaultValuesByTab[activeTab]);
-    setHasAutoFilled(false);
-  }, [activeTab, isOpen, reset, defaultValuesByTab]);
-
-  // =============================================================
-  //                🔥🔥🔥  ADDRESS TAB AUTOFILL  🔥🔥🔥
-  // =============================================================
-
-  // 1) When we know station address → seed first field
+  // Auto-fill logic
   useEffect(() => {
     if (!isOpen) return;
     if (activeTab !== "Address") return;
 
-    const a = autoFilledData?.[0];
-    if (!a) return;
-    if (hasAutoFilled) return;
+    const data = autoFilledData?.[0];
+    const shouldAutofill =
+      cbsIds?.length === selectedRows?.length && stationIds && data;
 
-    // Don't set if already set to prevent unnecessary updates
-    if (city === a.cityCode) return;
-
-    setValue("city", a.cityCode);
-    setHasAutoFilled(true);
-  }, [activeTab, isOpen, autoFilledData, hasAutoFilled, setValue, city]);
-
-  // 2) Next: fill district when districts loaded
-  useEffect(() => {
-    if (activeTab !== "Address") return;
-    if (!hasAutoFilled) return;
-
-    const a = autoFilledData?.[0];
-    if (!a || !districts?.length) return;
-
-    // Don't set if already set to prevent unnecessary updates
-    if (district === a.districtCode) return;
-
-    const ok = districts.some((d: any) => d.districtCode === a.districtCode);
-    if (ok) setValue("district", a.districtCode);
-  }, [districts, activeTab, hasAutoFilled, autoFilledData, district, setValue]);
-
-  // 3) Next: neighborhood
-  useEffect(() => {
-    if (activeTab !== "Address") return;
-    if (!hasAutoFilled) return;
-
-    const a = autoFilledData?.[0];
-    if (!a || !neighbourhoods?.length) return;
-
-    // Don't set if already set to prevent unnecessary updates
-    if (neighborhood === a.neighbourhoodCode) return;
-
-    const ok = neighbourhoods.some(
-      (n: any) => n.neighbourhoodCode === a.neighbourhoodCode
-    );
-    if (ok) setValue("neighborhood", a.neighbourhoodCode);
+    if (shouldAutofill && !hasAutoFilled) {
+      setValue("city", data.cityCode);
+      setValue("district", "");
+      setValue("neighborhood", "");
+      setValue("stationId", "");
+      setValue("cbsId", "");
+      setAutoFill(true);
+      setHasAutoFilled(true);
+    }
   }, [
-    neighbourhoods,
-    activeTab,
-    hasAutoFilled,
+    cbsIds,
+    stationIds,
+    selectedRows,
     autoFilledData,
-    neighborhood,
+    hasAutoFilled,
     setValue,
+    isOpen,
+    activeTab,
   ]);
 
-  // 4) Finally: stationId
   useEffect(() => {
+    if (!isOpen) return;
     if (activeTab !== "Address") return;
-    if (!hasAutoFilled) return;
 
-    const sid = stationIds?.data;
-    if (!sid || !fullAddressData?.length) return;
+    const data = autoFilledData?.[0];
+    if (!data || !districts?.length) return;
 
-    // Don't set if already set to prevent infinite loop
- 
-    if (chosenStationId === sid) return;
-
-    const ok = fullAddressData.some((s: any) => s.stationId === sid);
-    if (ok) setValue("stationId", sid);
-  }, [fullAddressData, outageData, setValue, isOpen, selectedRows]);
-   useEffect(() => {
-     if (!isOpen || activeTab == "CBS") return;
-
-     const data = stationIds?.data;
-     if (!data || !ompData?.length) return;
-
-     const ompItem = ompData.find((n: any) => n.stationId === data);
-     if (ompItem){
-       setValue("cbsId", ompItem.cbsid);
-     }else{
+    const exists = districts.some(
+      (d: any) => d.districtCode === data.districtCode
+    );
+    if (exists) {
+      setValue("neighborhood", "");
+      setValue("stationId", "");
       setValue("cbsId", "");
-     }
-   }, [chosenStationId, ompData, setValue, isOpen, selectedRows]);
+      setValue("district", data.districtCode);
+    }
+  }, [districts, autoFilledData, setValue, isOpen, selectedRows, activeTab]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    if (activeTab !== "Address") return;
+
+    const data = autoFilledData?.[0];
+    if (!data || !neighbourhoods?.length) return;
+
+    const exists = neighbourhoods.some(
+      (n: any) => n.neighbourhoodCode === data.neighbourhoodCode
+    );
+    if (exists) {
+      setValue("stationId", "");
+      setValue("cbsId", "");
+      setValue("neighborhood", data.neighbourhoodCode);
+    }
+  }, [
+    neighbourhoods,
+    autoFilledData,
+    setValue,
+    isOpen,
+    selectedRows,
+    activeTab,
+  ]);
+  useEffect(() => {
+    if (!isOpen) return;
+    if (activeTab !== "Address") return;
+    const data = stationIds?.data;
+    if (!data || !fullAddressData?.length) return;
+
+    const exists = fullAddressData.find((n: any) => n.stationId === data);
+    if (exists) {
+      setValue("cbsId", "");
+      setValue("stationId", data);
+
+    }
+  }, [fullAddressData, outageData, setValue, isOpen, selectedRows, activeTab]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    if (activeTab !== "Address") return;
+
+    const data = stationIds?.data;
+    if (!data || !ompData?.length) return;
+
+    const ompItem = ompData.find((n: any) => n.stationId === chosenStationId);
+    if (ompItem) setValue("cbsId", ompItem.cbsid);
+  }, [
+    stationIdValue,
+    ompData,
+    setValue,
+    isOpen,
+    selectedRows,
+    chosenStationId,
+    activeTab,
+  ]);
+  useEffect(() => {
+    if (!isOpen) return;
+  if (activeTab !== "Address") return;
+
+    if (autoFill) {
+      setAutoFill(false);
+      return;
+    }
+    const clearForm = {
+      district: "",
+      neighborhood: "",
+      stationId: "",
+      cbsId: "",
+    };
+    reset((prev) => ({ ...prev, ...clearForm }));
+  }, [city, isOpen]);
+  useEffect(() => {
+    if (!isOpen) return;
+
+    reset(defaultValues);
+    setHasAutoFilled(false);
+    setAutoFill(false);
+  }, [selectedRows, reset, isOpen]);
+
+  useEffect(() => {
+    if (activeTab == "CBS") return;
+    setValue("cbsId", "");
+  }, [chosenStationId, setValue, city, district, neighborhood]);
 
   // =============================================================
   //                    💡 CBS TAB Autofill (Keep as-is)
@@ -222,21 +246,15 @@ export const useCreateRankLogic = ({
     if (activeTab !== "CBS") return;
 
     const a = cbsAddressData?.responseList?.[0];
-    if (!a) return;
 
     reset((prev) => ({
       ...prev,
-      city: a.cityCode ?? prev.city,
-      district: a.districtCode ?? prev.district,
-      neighborhood: a.neighbourhoodCode ?? prev.neighborhood,
-      stationId: a.stationId ?? prev.stationId,
+      city: a?.cityCode ?? null,
+      district: a?.districtCode ?? null,
+      neighborhood: a?.neighbourhoodCode ?? null,
+      stationId: a?.stationId ?? null,
     }));
-  }, [cbsAddressData]);
-  useEffect(() => {
-    if (activeTab !== "CBS") return;
-    reset(defaultValuesByTab[activeTab]);
-
-  }, [activeTab]);
+  }, [cbsAddressData, activeTab, reset]);
 
   // ---------------------- Submit ---------------------- //
 
@@ -252,9 +270,9 @@ export const useCreateRankLogic = ({
     createRank.mutate(
       { dataParams },
       {
-        onSuccess: () => {
-          showToast("İşlem başarıyla.", "success");
-          reset(defaultValuesByTab[activeTab]);
+        onSuccess: (data) => {
+          showToast(data?.message, "success");
+          reset(defaultValues);
           onClose();
         },
         onError: () => showToast("İşlem başarısız.", "error"),

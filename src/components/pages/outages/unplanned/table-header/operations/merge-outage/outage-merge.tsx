@@ -6,7 +6,7 @@ import {
 import { useTableColumns } from "@/hooks/use-table-columns";
 import { useToast } from "@/providers/toast-provider";
 import { useQueryClient } from "@tanstack/react-query";
-import {  useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { outageMergeTableColumns as outageColumnsConfig } from "@/helpers/data/outage";
 import Modal from "@/components/ui/modal-wrapper/modal-wrapper";
 import { Button } from "@/components/ui/button/button";
@@ -46,16 +46,17 @@ export const OutageMerge = ({
         },
         {
           onSuccess: (data) => {
-            const { responseStatusCode } = data ?? {};
-            if (responseStatusCode === 200) {
-              const items = data?.responseList ?? [];
-              setTableData(Array.isArray(items) ? items : []);
-              setShowTable(true);
-            } else {
-              const responseMessage =
-                data?.responseMessage ?? "Bir hata oluştu";
+          
+             if (data?.data) {
+               const items = [{...data?.data}] ;
+               setTableData(Array.isArray(items) ? items : []);
+               setShowTable(true);
+             } 
+            if (data?.error) {
+              const responseMessage = data?.error?.message ?? "Bir hata oluştu";
               setErrorMessage(responseMessage);
             }
+           
           },
           onError: (error: any) => {
             const responseMessage =
@@ -91,7 +92,7 @@ export const OutageMerge = ({
             error?.response?.data?.responseMessage ?? "İşlem Başarısız"; // Fallback message
 
           showToast(responseMessage, "error");
-          onClose();
+          // onClose();
         },
       }
     );

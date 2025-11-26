@@ -21,6 +21,7 @@ interface ModalValues {
   description: string;
   type: string;
   text: JSX.Element | null;
+  values?: any;
 }
 
 export const useOutageActions = (
@@ -43,6 +44,7 @@ export const useOutageActions = (
     description: "",
     type: "",
     text: null,
+    values: null,
   });
   const [treeChartModal, setTreeChartModal] = useState(false);
   const [modalSize, setModalSize] = useState<"lg" | "full">("lg");
@@ -156,31 +158,59 @@ export const useOutageActions = (
         setIsModalOpen(false);
       }
     }
-    if (modalValues.type === "planned-outage") {
-      plannedOutageConfirm.mutate(
-        {
-          list: chosenRows,
-        },
-        {
-          onSuccess: () => {
-            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-            plannedOutagePageKeys.forEach((key) =>
-              queryClient.invalidateQueries({ queryKey: key })
-            );
-            if (modalValues.type === "planned-outage") {
-              setIsModalOpen(false);
-            }
-            if (setSelectedRows) setSelectedRows([]);
-            onSuccess?.();
-          },
-        }
-      );
+    // if (modalValues.type === "planned-outage") {
+    //   plannedOutageConfirm.mutate(
+    //     {
+    //       list: chosenRows,
+    //     },
+    //     {
+    //       onSuccess: () => {
+    //         showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+    //         plannedOutagePageKeys.forEach((key) =>
+    //           queryClient.invalidateQueries({ queryKey: key })
+    //         );
+    //         if (modalValues.type === "planned-outage") {
+    //           setSelectedRows([...chosenRows]);
+    //           setIsModalOpen(false);
+    //           optionsHandler("planned-outage-sms", [...chosenRows]);
+    //         }
+    //         if (modalValues.type !== "planned-outage" && setSelectedRows)
+    //           setSelectedRows([]);
+    //         onSuccess?.();
+    //       },
+    //     }
+    //   );
 
-      if (modalValues.type !== "planned-outage") {
-        setCancelationStep(0);
-        setIsModalOpen(false);
+    //   if (modalValues.type !== "planned-outage") {
+    //     setCancelationStep(0);
+    //     setIsModalOpen(false);
+    //   }
+    // }
+      if (modalValues.type === "planned-outage") {
+        plannedOutageConfirm.mutate(
+          {
+            list: chosenRows,
+          },
+          {
+            onSuccess: () => {
+              showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+              plannedOutagePageKeys.forEach((key) =>
+                queryClient.invalidateQueries({ queryKey: key })
+              );
+              if (modalValues.type === "planned-outage") {
+                setIsModalOpen(false);
+              }
+              if (setSelectedRows) setSelectedRows([]);
+              onSuccess?.();
+            },
+          }
+        );
+
+        if (modalValues.type !== "planned-outage") {
+          setCancelationStep(0);
+          setIsModalOpen(false);
+        }
       }
-    }
   };
 
   /**
@@ -352,6 +382,43 @@ export const useOutageActions = (
           ),
         });
         break;
+      case "planned-outage-sms":
+        console.log("hello", selectedRows);
+        setIsModalOpen((prev) => !prev);
+        setModalValues({
+          title: "SMS Gönderimini Onayla",
+          description: "",
+          type: "planned-outage-sms",
+          values:selectedRows,
+          text: (
+            <>
+              {selectedRows?.map((row, index) => (
+                <Fragment key={row}>
+                  <span
+                    className="operation-notif-body__item-id"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      dispatch(
+                        openDrawer({
+                          title: "TBC524",
+                          type: "plannedOutage",
+                          id: row,
+                          rowData: row,
+                        })
+                      );
+                      handleCloseModal();
+                    }}
+                  >
+                    {row}
+                  </span>
+                  {index !== selectedRows?.length - 1 && <>, </>}
+                </Fragment>
+              ))}
+              {` numaralı planlı kesintiyi onayladınız.SMS gönderilsin mi?`}
+            </>
+          ),
+        });
+        break;
       case "sms":
         setIsModalOpen((prev) => !prev);
         setModalValues({
@@ -398,6 +465,14 @@ export const useOutageActions = (
         setDrawerValues({
           title: "Kademe Oluştur",
           type: "create-rank",
+          formType: "",
+        });
+        break;
+      case "unplanned-sms":
+        setIsDrawerOpen((prev) => !prev);
+        setDrawerValues({
+          title: "Manuel SMS Gönderimi",
+          type: "unplanned-sms",
           formType: "",
         });
         break;

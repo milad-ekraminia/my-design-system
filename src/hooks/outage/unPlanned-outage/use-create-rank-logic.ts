@@ -186,7 +186,9 @@ export const useCreateRankLogic = ({
 
     const exists = fullAddressData.find((n: any) => n.stationId === data);
     if (exists) {
+      setValue("cbsId", "");
       setValue("stationId", data);
+
     }
   }, [fullAddressData, outageData, setValue, isOpen, selectedRows, activeTab]);
 
@@ -235,7 +237,7 @@ export const useCreateRankLogic = ({
   useEffect(() => {
     if (activeTab == "CBS") return;
     setValue("cbsId", "");
-  }, [chosenStationId, setValue, city, district, neighborhood, activeTab]);
+  }, [chosenStationId, setValue, city, district, neighborhood]);
 
   // =============================================================
   //                    💡 CBS TAB Autofill (Keep as-is)

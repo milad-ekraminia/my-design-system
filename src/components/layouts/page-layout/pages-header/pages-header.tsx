@@ -7,6 +7,8 @@ import Tabs from "@/components/ui/tabs/tabs";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import YearDateInput from "@/components/ui/input/date-input/year-date-input/year-date-input";
 import { Refresh } from "./refresh";
+import { usePermissions } from "@/hooks/permissions/use-permissions";
+import { useMemo, useEffect } from "react";
 
 interface PagesHeaderProps {
   title: string;
@@ -21,6 +23,28 @@ const PagesHeader = ({
   pageKey,
 }: PagesHeaderProps) => {
   const context = useTabContext();
+  const { hasPermission } = usePermissions();
+
+  // Filter dashboard tabs based on permissions - only show tabs user has permission for
+  const filteredDashboardTabs = useMemo(() => {
+    return dashboardTabs.filter((tab) => {
+      // If tab has no permission field, show it
+      if (!tab.permission) return true;
+      // Check if user has the required permission
+      return hasPermission(tab.permission);
+    });
+  }, [hasPermission]);
+
+  // Ensure activeTab is valid after filtering
+  useEffect(() => {
+    if (context && filteredDashboardTabs.length > 0) {
+      const validTabValues = filteredDashboardTabs.map((tab) => tab.value);
+      // If current activeTab is not in the filtered list, switch to first available tab
+      if (!validTabValues.includes(context.activeTab)) {
+        context.setActiveTab(filteredDashboardTabs[0].value);
+      }
+    }
+  }, [filteredDashboardTabs, context]);
   return (
     <div
       className={getClassNames("pages-header", [
@@ -35,7 +59,7 @@ const PagesHeader = ({
       {context && (
         <div className="dashboard-header">
           <Tabs
-            tabs={dashboardTabs}
+            tabs={filteredDashboardTabs}
             activeTab={context.activeTab}
             onTabClick={context.setActiveTab}
           />

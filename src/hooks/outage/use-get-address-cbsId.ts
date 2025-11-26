@@ -10,12 +10,14 @@ export const useGetAddressCbsId = ({
   activeTab: string;
   initialCbsId: any;
 }) => {
+
   return useQuery({
     queryKey: ["GetAddressWithCbsId", cbsId],
     queryFn: () =>
       fetchAddressCbsId({
-        cbsId,
+        cbsId: cbsId!,
       }),
-    enabled: !!cbsId && cbsId !== initialCbsId && activeTab === "omp",
+    enabled:
+      cbsId !== initialCbsId && (activeTab === "omp" || activeTab === "CBS"),
   });
 };

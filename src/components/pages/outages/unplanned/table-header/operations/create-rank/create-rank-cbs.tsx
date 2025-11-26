@@ -4,9 +4,11 @@ import { Controller } from "react-hook-form";
 export const CreateRankCbs = ({
   errors,
   control,
+  isLoading = false,
 }: {
   errors: any;
   control: any;
+  isLoading: boolean;
 }) => {
   return (
     <div className="outage-drawer-forms-cotainer__content-omp">
@@ -22,6 +24,84 @@ export const CreateRankCbs = ({
             onChange={(e: any) => field.onChange(e.target.value)}
             error={errors.cbsId?.message}
             required={true}
+            isLoading={isLoading}
+          />
+        )}
+      />
+
+      {/* City */}
+      <Controller
+        name="city"
+        control={control}
+        render={({ field }) => (
+          <Input
+            {...field}
+            label="İl"
+            placeholder="İl seçiniz"
+            value={field.value}
+            onChange={(e: any) => field.onChange(e.target.value)}
+            error={errors.city?.message}
+            disabled={true}
+            required={true}
+            isLoading={isLoading}
+          />
+        )}
+      />
+
+      {/* District */}
+      <Controller
+        name="district"
+        control={control}
+        render={({ field }) => (
+          <Input
+            {...field}
+            label="İlçe"
+            placeholder="İlçe seçiniz"
+            value={field.value}
+            onChange={(e: any) => field.onChange(e.target.value)}
+            error={errors.district?.message}
+            disabled={true}
+            required={true}
+            isLoading={isLoading}
+          />
+        )}
+      />
+
+      {/* Neighborhood */}
+      <Controller
+        name="neighborhood"
+        control={control}
+        render={({ field }) => (
+          <Input
+            {...field}
+            label="Mahalle"
+            placeholder="Mahalle seçiniz"
+            value={field.value}
+            onChange={(e: any) => field.onChange(e.target.value)}
+            error={errors.neighborhood?.message}
+            disabled={true}
+            required={true}
+            isLoading={isLoading}
+          />
+        )}
+      />
+
+      {/* Station */}
+      <Controller
+        name="stationId"
+        control={control}
+        render={({ field }) => (
+          <Input
+            {...field}
+            readOnly
+            label="İstasyon"
+            placeholder="İstasyon giriniz"
+            value={field.value}
+            onChange={(e: any) => field.onChange(e.target.value)}
+            error={errors.stationId?.message}
+            disabled={true}
+            required={true}
+            isLoading={isLoading}
           />
         )}
       />

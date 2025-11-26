@@ -92,12 +92,7 @@ const OutageOperationSections = ({
     },
   });
   const [chosenRows, setChosenRows] = useState<number[]>([]);
-  console.log(
-    "🚀 ~ OutageOperatsfsefionSections ~ chosenRows:",
-    drawerValues?.type,
-    isDrawerOpen,
-    drawerValues?.formType == "create-rank"
-  );
+
 
   return (
     <>
@@ -234,6 +229,7 @@ const OutageOperationSections = ({
         }}
         isOpen={drawerValues?.type == "create-rank" && isDrawerOpen}
         selectedRows={selectedRows}
+        outageData={outageData}
       />
     </>
   );

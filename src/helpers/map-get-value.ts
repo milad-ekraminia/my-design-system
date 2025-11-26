@@ -95,7 +95,6 @@ export const getTooltipInfo = (
 };
 
 export const getOutageColor = (value: string): string => {
-  console.log("🚀 ~ getOutageColor ~ value:", value)
   if (value === "0") return "#EFF8FF";
   if (value === "0-1") return "#D1E9FF";
   if (value === "1-2") return "#B2DDFF";
@@ -104,7 +103,6 @@ export const getOutageColor = (value: string): string => {
   return "#F97066";
 };
 export const getOutageLabelColor = (value: string): string => {
-  console.log("🚀 ~ getOutageColor ~ value:", value)
   if (value === "0") return "#101828";
   if (value === "0-1") return "#101828";
   if (value === "1-2") return "#101828";

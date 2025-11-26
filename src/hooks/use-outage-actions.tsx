@@ -188,7 +188,6 @@ export const useOutageActions = (
    * You can pass an optional `selectedRows` array if needed.
    */
   const optionsHandler = (option: string, selectedRows?: number[]) => {
-    console.log("🚀 ~ optionsHandler ~ option:", option)
     switch (option) {
       case "cancel-notif":
         setIsModalOpen((prev) => !prev);

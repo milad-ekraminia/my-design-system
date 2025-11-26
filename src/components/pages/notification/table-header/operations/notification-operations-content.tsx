@@ -7,6 +7,8 @@ import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
 import { notificationOperationTooltipText as tooltipText } from "@/helpers/data/notification-tooltips";
 import { getClassNames } from "@/helpers/get-class-names";
+import { NOTIFICATION_OPERATIONS_PERMISSIONS } from "@/helpers/permissions/notification";
+import { usePermissions } from "@/hooks/permissions/use-permissions";
 interface OperationsProps {
   selectedRows: number[];
   optionsHandler: (type: string) => void;
@@ -19,8 +21,9 @@ const NotificationOperationsContent = ({
   optionsHandler,
   data,
 }: OperationsProps) => {
+  const { hasPermission } = usePermissions();
   const selectLength = selectedRows?.length;
-  const IsMultiple = selectLength > 1;
+  // const IsMultiple = selectLength > 1;
   const singleNotificationItem = data?.find(
     (item: any) => item.notificationId === selectedRows[0]
   );
@@ -38,7 +41,7 @@ const NotificationOperationsContent = ({
       const notificationItem = data?.find(
         (item: any) => item?.notificationId === row
       );
-   
+
       if (
         !!notificationItem?.outageId &&
         notificationItem?.outageStatus != "NotOutageRelated"
@@ -72,127 +75,125 @@ const NotificationOperationsContent = ({
 
   return (
     <div className="menu-container">
-      {/* <div className="menu-item"> */}
-      {/* <div
-          className={`menu-item-text ${isDropdownOpen ? "active" : ""}`}
-          onClick={toggleDropdown}
+      {hasPermission(
+        NOTIFICATION_OPERATIONS_PERMISSIONS.CREATE_OUTAGE_FROM_EXISTING_NOTIFICATIONS
+      ) && (
+        <button
+          className={getClassNames("menu-item", [
+            [selectLength < 1 || !createDeduxtionStatus(), "disabled"],
+            [selectLength < 1 || !createDeduxtionStatus(), "bottom-disabled"],
+          ])}
+          onClick={() => {
+            optionsHandler("Plansız");
+          }}
+          disabled={selectLength < 1 || !createDeduxtionStatus()}
         >
-          <div className="menu-item-text-title">
-            <NoPowerSvg />
-            <span>Kesinti Oluştur</span>
+          <div className="menu-item__tooltip-bottom">
+            <span>
+              {tooltipHandler("oneOrTwo") ??
+                "Lütfen listeden bir kesintiye Bağlı olmayan bir bildirim seçiniz."}
+            </span>
           </div>
-          <span className={`icon ${isDropdownOpen ? "open" : ""}`}>
-            <ChevronDownSvg />
-          </span>
-        </div> */}
-      {/* {isDropdownOpen && ( */}
-      {/* <div className="dropdown"> */}
-      <button
-        className={getClassNames("menu-item", [
-          [selectLength < 1 || !createDeduxtionStatus(), "disabled"],
-          [selectLength < 1 || !createDeduxtionStatus(), "bottom-disabled"],
-        ])}
-        onClick={() => {
-          optionsHandler("Plansız");
-        }}
-        disabled={selectLength < 1 || !createDeduxtionStatus()}
-      >
-        <div className="menu-item__tooltip-bottom">
-          <span>
-            {tooltipHandler("oneOrTwo") ??
-              "Lütfen listeden bir kesintiye Bağlı olmayan bir bildirim seçiniz."}
-          </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <MinusCalenderSvg />
-            <span>Plansız Kesinti Oluştur</span>
+          <div className="menu-item-text">
+            <div className="menu-item-text-title">
+              <MinusCalenderSvg />
+              <span>Plansız Kesinti Oluştur</span>
+            </div>
           </div>
-        </div>
-      </button>
-      {/* </div> */}
+        </button>
+      )}
 
-      {/* </div> */}
-      <button
-        className={getClassNames("menu-item", [
-          [
-            selectLength != 1 ||
-              !!outageId() ||
-              singleNotificationItem?.outageStatus != "NotOutageRelated",
-            "disabled",
-          ],
-          [
-            selectLength != 1 ||
-              !!outageId() ||
-              singleNotificationItem?.outageStatus != "NotOutageRelated",
+      {hasPermission(
+        NOTIFICATION_OPERATIONS_PERMISSIONS.CONNECT_NOTIFICATIONS_TO_MANUAL_OUTAGE
+      ) && (
+        <button
+          className={getClassNames("menu-item", [
+            [
+              selectLength != 1 ||
+                !!outageId() ||
+                singleNotificationItem?.outageStatus != "NotOutageRelated",
+              "disabled",
+            ],
+            [
+              selectLength != 1 ||
+                !!outageId() ||
+                singleNotificationItem?.outageStatus != "NotOutageRelated",
 
-            "bottom-disabled",
-          ],
-        ])}
-        disabled={
-          selectLength != 1 ||
-          !!outageId() ||
-          singleNotificationItem?.outageStatus != "NotOutageRelated"
-        }
-        onClick={() => {
-          optionsHandler("ata");
-        }}
-      >
-        <div className="menu-item__tooltip-bottom">
-          <span>
-            {tooltipHandler("one") ??
-              "İlgili aksiyon sadece Bağlı değil statüsünde olan bildirimler için yapılabilir."}
-          </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <CursurSwipeRightSvg />
-            <span>Kesintiye Ata</span>
-          </div>
-        </div>
-      </button>
-      <button
-        className={getClassNames("menu-item", [
-          [
+              "bottom-disabled",
+            ],
+          ])}
+          disabled={
             selectLength != 1 ||
-              !outageId() ||
-              singleNotificationItem?.outageStatus != "OutageRelated",
-            "disabled",
-          ],
-        ])}
-        disabled={
-          selectLength != 1 ||
-          !outageId() ||
-          singleNotificationItem?.outageStatus != "OutageRelated"
-        }
-        onClick={() => {
-          optionsHandler("ayir");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>
-            {tooltipHandler("one") ??
-              "İlgili aksiyon sadece Bağlı durumda olan bildirimler için yapılabilir."}
-          </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <CursurSwipeLeftSvg />
-            <span>Kesintiden Ayır</span>
+            !!outageId() ||
+            singleNotificationItem?.outageStatus != "NotOutageRelated"
+          }
+          onClick={() => {
+            optionsHandler("ata");
+          }}
+        >
+          <div className="menu-item__tooltip-bottom">
+            <span>
+              {tooltipHandler("one") ??
+                "İlgili aksiyon sadece Bağlı değil statüsünde olan bildirimler için yapılabilir."}
+            </span>
           </div>
-        </div>
-      </button>
+          <div className="menu-item-text">
+            <div className="menu-item-text-title">
+              <CursurSwipeRightSvg />
+              <span>Kesintiye Ata</span>
+            </div>
+          </div>
+        </button>
+      )}
+      {hasPermission(
+        NOTIFICATION_OPERATIONS_PERMISSIONS.DISCONNECT_NOTIFICATIONS_FROM_OUTAGE
+      ) && (
+        <button
+          className={getClassNames("menu-item", [
+            [
+              selectLength != 1 ||
+                !outageId() ||
+                singleNotificationItem?.outageStatus != "OutageRelated",
+              "disabled",
+            ],
+          ])}
+          disabled={
+            selectLength != 1 ||
+            !outageId() ||
+            singleNotificationItem?.outageStatus != "OutageRelated"
+          }
+          onClick={() => {
+            optionsHandler("ayir");
+          }}
+        >
+          <div className="menu-item__tooltip">
+            <span>
+              {tooltipHandler("one") ??
+                "İlgili aksiyon sadece Bağlı durumda olan bildirimler için yapılabilir."}
+            </span>
+          </div>
+          <div className="menu-item-text">
+            <div className="menu-item-text-title">
+              <CursurSwipeLeftSvg />
+              <span>Kesintiden Ayır</span>
+            </div>
+          </div>
+        </button>
+      )}
       <button
         className={getClassNames("menu-item", [
-          [selectLength == 0, "disabled"],
+          // [selectLength == 0, "disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectLength == 0}
+        // disabled={selectLength == 0}
+        disabled={true}
         onClick={() => {
           optionsHandler("map");
         }}
       >
         <div className="menu-item__tooltip">
-          <span>{tooltipHandler("one")} </span>
+          {/* <span>{tooltipHandler("one")} </span> */}
+          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır. </span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -201,54 +202,67 @@ const NotificationOperationsContent = ({
           </div>
         </div>
       </button>
+      {hasPermission(
+        NOTIFICATION_OPERATIONS_PERMISSIONS.GET_OUTAGE_DETAIL_WITH_OUTAGE_ID
+      ) && (
+        <button
+          className={getClassNames("menu-item", [
+            [selectLength != 1, "disabled"],
+          ])}
+          disabled={selectLength != 1}
+          onClick={() => {
+            optionsHandler("data");
+          }}
+        >
+          <div className="menu-item__tooltip">
+            <span>{tooltipHandler("one")} </span>
+          </div>
+          <div className="menu-item-text">
+            <div className="menu-item-text-title">
+              <DocumentSvg />
+              <span>Bildirimi Detayına Git</span>
+            </div>
+          </div>
+        </button>
+      )}
+      {hasPermission(
+        NOTIFICATION_OPERATIONS_PERMISSIONS.CANCEL_NOTIFICATIONS
+      ) && (
+        <button
+          className={getClassNames("menu-item", [
+            [selectLength < 1, "disabled"],
+          ])}
+          disabled={selectLength < 1}
+          onClick={() => {
+            optionsHandler("notif");
+          }}
+        >
+          <div className="menu-item__tooltip">
+            <span>{tooltipHandler("oneOrTwo")} </span>
+          </div>
+          <div className="menu-item-text">
+            <div className="menu-item-text-title">
+              <FolderCloseSvg />
+              <span> Bildirimi İptal Et</span>
+            </div>
+          </div>
+        </button>
+      )}
       <button
         className={getClassNames("menu-item", [
-          [selectLength != 1, "disabled"],
+          // [selectLength != 1, "disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectLength != 1}
-        onClick={() => {
-          optionsHandler("data");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>{tooltipHandler("one")} </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <DocumentSvg />
-            <span>Bildirimi Detayına Git</span>
-          </div>
-        </div>
-      </button>
-      <button
-        className={getClassNames("menu-item", [[selectLength < 1, "disabled"]])}
-        disabled={selectLength < 1}
-        onClick={() => {
-          optionsHandler("notif");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>{tooltipHandler("oneOrTwo")} </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <FolderCloseSvg />
-            <span> Bildirimi İptal Et</span>
-          </div>
-        </div>
-      </button>
-      <button
-        className={getClassNames("menu-item", [
-          [selectLength != 1, "disabled"],
-        ])}
-        disabled={IsMultiple}
+        // disabled={IsMultiple}
+        disabled={true}
         onClick={() => {
           optionsHandler("forward");
         }}
       >
         {" "}
         <div className="menu-item__tooltip">
-          <span>{tooltipHandler("one")} </span>
+          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
+          {/* <span>{tooltipHandler("one")} </span> */}
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">

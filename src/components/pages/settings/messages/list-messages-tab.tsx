@@ -4,6 +4,7 @@ import { getClassNames } from "@/helpers/get-class-names";
 import { NoSmsData } from "./no-sms-data";
 import { EditSvg } from "@/assets/icons/edit-svg";
 import { convertIdsToPlaceholders } from "@/helpers/sms-id-to-place-holder";
+import { usePermissions } from "@/hooks/permissions/use-permissions";
 interface MessagesTabSectionProps {
   handleChosenSms: (sms: string) => void;
   listTab: any;
@@ -22,6 +23,8 @@ export const ListMessagesTab = ({
   setShowAddNewMsg,
   chosenSms,
 }: MessagesTabSectionProps) => {
+    const { hasPermission } = usePermissions();
+
   return (
     <>
       <h3 className="title">Hazır Şablonlar</h3>
@@ -40,20 +43,24 @@ export const ListMessagesTab = ({
                 {convertIdsToPlaceholders(item.content ?? "")}
               </p>
               <div className="actions">
-                <button
-                  onClick={() => {
-                    setShowEdit(item);
-                  }}
-                >
-                  <EditSvg stroke="#1570EF" />
-                </button>
-                <button
-                  onClick={() => {
-                    setShowDelete(item?.id);
-                  }}
-                >
-                  <TrashSvg stroke="#D92D20" />
-                </button>
+                {hasPermission("MessageModule.MessageTemplates.Edit") && (
+                  <button
+                    onClick={() => {
+                      setShowEdit(item);
+                    }}
+                  >
+                    <EditSvg stroke="#1570EF" />
+                  </button>
+                )}
+                {hasPermission("MessageModule.MessageTemplates.Delete") && (
+                  <button
+                    onClick={() => {
+                      setShowDelete(item?.id);
+                    }}
+                  >
+                    <TrashSvg stroke="#D92D20" />
+                  </button>
+                )}
               </div>
             </span>
           ))

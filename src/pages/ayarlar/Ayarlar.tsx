@@ -3,8 +3,7 @@ import { SmsSection } from "@/components/pages/settings/messages/sms-wrapper";
 import GeneralModalSms from "@/components/pages/settings/modals/general-sms-modal";
 import KvkkDrawer from "@/components/pages/settings/modals/kvkk-drawer";
 import { SettingsCards } from "@/components/pages/settings/settings-cards";
-import { SettingsRolesTable } from "@/components/pages/settings/settings-roles-table";
-import { SettingsUsersTable } from "@/components/pages/settings/settings-users-table";
+
 import Drawer from "@/components/ui/drawer/drawer";
 import { useState } from "react";
 
@@ -46,12 +45,7 @@ const Ayarlar = () => {
         {activeSection == "planned" && (
           <SmsSection type={"planned"} handlebackClick={handleSectionClick} />
         )}
-        {activeSection == "users-table" && (
-          <SettingsUsersTable handlebackClick={handleSectionClick} />
-        )}
-        {activeSection == "roles-table" && (
-          <SettingsRolesTable handlebackClick={handleSectionClick} />
-        )}
+ 
       </div>
       <Drawer
         isOpen={showModal}

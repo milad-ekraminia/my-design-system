@@ -17,6 +17,7 @@ interface OutageTableHeaderProps {
   outageData: any;
   onFilterClear: any;
   appliedFilters: any;
+  showOperations?: boolean;
 }
 const OutageTableHeader = ({
   selectedRows,
@@ -27,6 +28,7 @@ const OutageTableHeader = ({
   outageData,
   onFilterClear,
   appliedFilters,
+  showOperations=true,
 }: OutageTableHeaderProps) => {
   const { t } = useTranslation();
 
@@ -49,7 +51,7 @@ const OutageTableHeader = ({
         </Button>
       ) : null}
 
-      <OutageOperations selectedRows={selectedRows} outageData={outageData} />
+      {showOperations && <OutageOperations selectedRows={selectedRows} outageData={outageData} />}
       <Button
         variant="secondary"
         onClick={() => {}}

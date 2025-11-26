@@ -10,6 +10,8 @@ import { OutageItemType } from "@/types/components/pages/outage";
 import { MergeOutageSvg } from "@/assets/icons/merge-outage-svg";
 import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
 import { FolderCheckMarkSvg } from "@/assets/icons/folder-check-mark-svg";
+import { OUTAGES_OPERATIONS_PERMISSIONS } from "@/helpers/permissions/outages/unplanned";
+import { usePermissions } from "@/hooks/permissions/use-permissions";
 
 interface OperationsProps {
   selectedRows: number[];
@@ -34,6 +36,8 @@ const OutageOperationContent = ({
   isDrawerOpen,
   outageData,
 }: OperationsProps) => {
+    const { hasPermission } = usePermissions();
+
   const chosenData = outageData?.find(
     (item: OutageItemType) => selectedRows[0] == item.outageId
   );
@@ -73,124 +77,149 @@ const OutageOperationContent = ({
 
   return (
     <div className="menu-container">
-      <button
-        className={getClassNames("menu-item", [
-          [selectLength != 0, "disabled"],
-          [selectLength != 0, "bottom-disabled"],
-        ])}
-        disabled={selectLength != 0}
-        onClick={() => {
-          createOutageHandler();
-        }}
-      >
-        <div className="menu-item__tooltip-bottom">
-          <span>{tooltipHandler("zero", selectLength)}</span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <MinusCalenderSvg />
-            <span>Plansız Kesinti Oluştur</span>
+      {hasPermission(
+        OUTAGES_OPERATIONS_PERMISSIONS.CREATE_MANUAL_NOTIFICATION
+      ) && (
+        <button
+          className={getClassNames("menu-item", [
+            [selectLength != 0, "disabled"],
+            [selectLength != 0, "bottom-disabled"],
+          ])}
+          disabled={selectLength != 0}
+          onClick={() => {
+            createOutageHandler();
+          }}
+        >
+          <div className="menu-item__tooltip-bottom">
+            <span>{tooltipHandler("zero", selectLength)}</span>
           </div>
-        </div>
-      </button>
-      <button
-        className={getClassNames("menu-item", [
-          [selectLength != 1, "disabled"],
-          [selectLength != 1, "bottom-disabled"],
-        ])}
-        disabled={selectLength != 1}
-        onClick={() => {
-          optionsHandler("tree");
-        }}
-      >
-        <div className="menu-item__tooltip-bottom">
-          <span>{tooltipHandler("one", selectLength)}</span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <NetworkSvg stroke="#475467" />
-            <span>Kesintiyi Ağaçta Göster</span>
+          <div className="menu-item-text">
+            <div className="menu-item-text-title">
+              <MinusCalenderSvg />
+              <span>Plansız Kesinti Oluştur</span>
+            </div>
           </div>
-        </div>
-      </button>
-      <button
-        className={getClassNames("menu-item", [
-          [selectedRows?.length != 1 || chosenData?.status != 1, "disabled"],
-        ])}
-        disabled={selectedRows?.length != 1 || chosenData?.status != 1}
-        onClick={() => {
-          optionsHandler("create-rank");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>
-            {tooltipHandler("one", selectedRows?.length) ??
-              "İlgili aksiyon sadece açık kesintiler için yapılabilir."}
-          </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <FolderCheckMarkSvg />
-            <span>Kademe Oluştur</span>
+        </button>
+      )}
+      {hasPermission(
+        OUTAGES_OPERATIONS_PERMISSIONS.GET_NON_RECURRING_TREE_NODES_PARALLEL
+      ) && (
+        <button
+          className={getClassNames("menu-item", [
+            [selectLength != 1, "disabled"],
+            [selectLength != 1, "bottom-disabled"],
+          ])}
+          disabled={selectLength != 1}
+          onClick={() => {
+            optionsHandler("tree");
+          }}
+        >
+          <div className="menu-item__tooltip-bottom">
+            <span>{tooltipHandler("one", selectLength)}</span>
           </div>
-        </div>
-      </button>
-      <button
-        className={getClassNames("menu-item", [
-          [
+          <div className="menu-item-text">
+            <div className="menu-item-text-title">
+              <NetworkSvg stroke="#475467" />
+              <span>Kesintiyi Ağaçta Göster</span>
+            </div>
+          </div>
+        </button>
+      )}
+      {hasPermission(
+        OUTAGES_OPERATIONS_PERMISSIONS.CREAT_UNPLANNED_OUTAGE_STEP
+      ) && (
+        <button
+          className={getClassNames("menu-item", [
+            [selectedRows?.length != 1 || chosenData?.status != 1, "disabled"],
+          ])}
+          disabled={selectedRows?.length != 1 || chosenData?.status != 1}
+          onClick={() => {
+            optionsHandler("create-rank");
+          }}
+        >
+          <div className="menu-item__tooltip">
+            <span>
+              {tooltipHandler("one", selectedRows?.length) ??
+                "İlgili aksiyon sadece açık kesintiler için yapılabilir."}
+            </span>
+          </div>
+          <div className="menu-item-text">
+            <div className="menu-item-text-title">
+              <FolderCheckMarkSvg />
+              <span>Kademe Oluştur</span>
+            </div>
+          </div>
+        </button>
+      )}
+      {hasPermission(
+        OUTAGES_OPERATIONS_PERMISSIONS.ENERGIZE_THE_INTERRUPTION
+      ) && (
+        <button
+          className={getClassNames("menu-item", [
+            [
+              selectLength != 1 ||
+                !chosenData?.outageId ||
+                chosenData?.status != 1,
+              "disabled",
+            ],
+          ])}
+          disabled={
             selectLength != 1 ||
-              !chosenData?.outageId ||
-              chosenData?.status != 1,
-            "disabled",
-          ],
-        ])}
-        disabled={
-          selectLength != 1 || !chosenData?.outageId || chosenData?.status != 1
-        }
-        onClick={() => {
-          optionsHandler("energy");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>
-            {tooltipHandler("one", selectLength) ??
-              "İlgili aksiyon sadece açık kesintiler için yapılabilir."}
-          </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <OutageEnergySvg />
-            <span> Kesintiye Enerji Ver</span>
+            !chosenData?.outageId ||
+            chosenData?.status != 1
+          }
+          onClick={() => {
+            optionsHandler("energy");
+          }}
+        >
+          <div className="menu-item__tooltip">
+            <span>
+              {tooltipHandler("one", selectLength) ??
+                "İlgili aksiyon sadece açık kesintiler için yapılabilir."}
+            </span>
           </div>
-        </div>
-      </button>
+          <div className="menu-item-text">
+            <div className="menu-item-text-title">
+              <OutageEnergySvg />
+              <span> Kesintiye Enerji Ver</span>
+            </div>
+          </div>
+        </button>
+      )}
+      {hasPermission(
+        OUTAGES_OPERATIONS_PERMISSIONS.GET_OUTAGE_DETAIL_WITH_OUTAGE_ID
+      ) && (
+        <button
+          className={getClassNames("menu-item", [
+            [selectLength != 1, "disabled"],
+          ])}
+          disabled={selectLength != 1}
+          onClick={() => {
+            optionsHandler("data");
+          }}
+        >
+          <div className="menu-item__tooltip">
+            <span> {tooltipHandler("one", selectLength)} </span>
+          </div>
+          <div className="menu-item-text">
+            <div className="menu-item-text-title">
+              <DocumentSvg />
+              <span>Kesintinin Detayına Git</span>
+            </div>
+          </div>
+        </button>
+      )}
       <button
         className={getClassNames("menu-item", [
-          [selectLength != 1, "disabled"],
+          // [selectLength != 1, "disabled"],
+          [true, "disabled"],
         ])}
-        disabled={selectLength != 1}
-        onClick={() => {
-          optionsHandler("data");
-        }}
+        // disabled={selectLength != 1}
+        disabled={true}
       >
         <div className="menu-item__tooltip">
-          <span> {tooltipHandler("one", selectLength)} </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <DocumentSvg />
-            <span>Kesintinin Detayına Git</span>
-          </div>
-        </div>
-      </button>
-      <button
-        className={getClassNames("menu-item", [
-          [selectLength != 1, "disabled"],
-        ])}
-        disabled={selectLength != 1}
-      >
-        <div className="menu-item__tooltip">
-          <span> {tooltipHandler("one", selectLength)} </span>{" "}
+          <span> Bu operasyon ilerleyen versiyonlarda aktif olacaktır. </span>
+          {/* <span> {tooltipHandler("one", selectLength)} </span>{" "} */}
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">
@@ -199,72 +228,79 @@ const OutageOperationContent = ({
           </div>
         </div>
       </button>
-      <button
-        className={getClassNames("menu-item", [
-          [selectLength < 1 || chosenData?.status == 8, "disabled"],
-        ])}
-        disabled={selectLength < 1 || chosenData?.status == 8}
-        onClick={() => {
-          optionsHandler("cancel-notif", selectedRows);
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>
-            {tooltipHandler("oneOrTwo", selectLength) ??
-              "İptal edildi durumu dışındaki kesintiler için işlem yapılabilir."}
-          </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <FolderCloseSvg />
-            <span> Kesintiyi İptal Et</span>
+
+      {hasPermission(OUTAGES_OPERATIONS_PERMISSIONS.CANCEL_OUTAGE) && (
+        <button
+          className={getClassNames("menu-item", [
+            [selectLength < 1 || chosenData?.status == 8, "disabled"],
+          ])}
+          disabled={selectLength < 1 || chosenData?.status == 8}
+          onClick={() => {
+            optionsHandler("cancel-notif", selectedRows);
+          }}
+        >
+          <div className="menu-item__tooltip">
+            <span>
+              {tooltipHandler("oneOrTwo", selectLength) ??
+                "İptal edildi durumu dışındaki kesintiler için işlem yapılabilir."}
+            </span>
           </div>
-        </div>
-      </button>
-      <button
-        className={getClassNames("menu-item", [
-          [selectLength < 1 || !canArchive(), "disabled"],
-        ])}
-        disabled={selectLength < 1 || !canArchive()}
-        onClick={() => {
-          optionsHandler("archive-notif");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>
-            {tooltipHandler("oneOrTwo", selectLength) ??
-              "İlgili aksiyon yalnızca kapalı kesintiler için yapılabilir."}
-          </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <FolderArchiveSvg />
-            <span> Kesintiyi Arşivle</span>
+          <div className="menu-item-text">
+            <div className="menu-item-text-title">
+              <FolderCloseSvg />
+              <span> Kesintiyi İptal Et</span>
+            </div>
           </div>
-        </div>
-      </button>
-      <button
-        className={getClassNames("menu-item", [
-          [selectLength < 2 || !canMerge(), "disabled"],
-        ])}
-        disabled={selectLength < 2 || !canMerge()}
-        onClick={() => {
-          optionsHandler("merge-outages");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>
-            {tooltipHandler("moreThanTwo", selectLength) ??
-              "İlgili aksiyon yalnızca açık kesintiler için yapılabilir."}
-          </span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <MergeOutageSvg />
-            <span> Kesintileri Birleştir</span>
+        </button>
+      )}
+      {hasPermission(OUTAGES_OPERATIONS_PERMISSIONS.ARCHIVE_OUTAGE) && (
+        <button
+          className={getClassNames("menu-item", [
+            [selectLength < 1 || !canArchive(), "disabled"],
+          ])}
+          disabled={selectLength < 1 || !canArchive()}
+          onClick={() => {
+            optionsHandler("archive-notif");
+          }}
+        >
+          <div className="menu-item__tooltip">
+            <span>
+              {tooltipHandler("oneOrTwo", selectLength) ??
+                "İlgili aksiyon yalnızca kapalı kesintiler için yapılabilir."}
+            </span>
           </div>
-        </div>
-      </button>
+          <div className="menu-item-text">
+            <div className="menu-item-text-title">
+              <FolderArchiveSvg />
+              <span> Kesintiyi Arşivle</span>
+            </div>
+          </div>
+        </button>
+      )}
+      {hasPermission(OUTAGES_OPERATIONS_PERMISSIONS.MERGE_OUTAGE) && (
+        <button
+          className={getClassNames("menu-item", [
+            [selectLength < 2 || !canMerge(), "disabled"],
+          ])}
+          disabled={selectLength < 2 || !canMerge()}
+          onClick={() => {
+            optionsHandler("merge-outages");
+          }}
+        >
+          <div className="menu-item__tooltip">
+            <span>
+              {tooltipHandler("moreThanTwo", selectLength) ??
+                "İlgili aksiyon yalnızca açık kesintiler için yapılabilir."}
+            </span>
+          </div>
+          <div className="menu-item-text">
+            <div className="menu-item-text-title">
+              <MergeOutageSvg />
+              <span> Kesintileri Birleştir</span>
+            </div>
+          </div>
+        </button>
+      )}
     </div>
   );
 };

@@ -3,16 +3,19 @@ export const dashboardTabs = [
     title: "Genel Bakış",
     value: "overview",
     id: 1,
+    permission: "ControlCenterModule.UICustomPermissions.Dashboard.DashboardOverview",
   },
   {
     title: "Kesintiler",
     value: "outages",
     id: 2,
+    permission: "ControlCenterModule.UICustomPermissions.Dashboard.DashboardOutages",
   },
   {
     title: "Bildirimler",
     value: "notifications",
     id: 3,
+    permission: "ControlCenterModule.UICustomPermissions.Dashboard.DashboardNotifications",
   },
 ];
 

@@ -16,7 +16,7 @@ export const handleResponse = (response: AxiosResponse): any => {
       break;
     case 403:
       console.warn("Forbidden - redirecting to /unauthorized");
-      window.location.href = "/unauthorized";
+      // window.location.href = "/unauthorized";
       break;
     case 404:
       console.warn("Not Found - you could navigate to a 404 page");

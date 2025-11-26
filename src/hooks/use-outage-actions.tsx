@@ -21,6 +21,7 @@ interface ModalValues {
   description: string;
   type: string;
   text: JSX.Element | null;
+  values?: any;
 }
 
 export const useOutageActions = (
@@ -43,6 +44,7 @@ export const useOutageActions = (
     description: "",
     type: "",
     text: null,
+    values: null,
   });
   const [treeChartModal, setTreeChartModal] = useState(false);
   const [modalSize, setModalSize] = useState<"lg" | "full">("lg");
@@ -168,9 +170,12 @@ export const useOutageActions = (
               queryClient.invalidateQueries({ queryKey: key })
             );
             if (modalValues.type === "planned-outage") {
+              setSelectedRows([...chosenRows]);
               setIsModalOpen(false);
+              optionsHandler("planned-outage-sms", [...chosenRows]);
             }
-            if (setSelectedRows) setSelectedRows([]);
+            if (modalValues.type !== "planned-outage" && setSelectedRows)
+              setSelectedRows([]);
             onSuccess?.();
           },
         }
@@ -348,6 +353,43 @@ export const useOutageActions = (
                   {` numaralı planlı kesinti onaylanacaktır.Onaylıyor musunuz?`}
                 </>
               )}
+            </>
+          ),
+        });
+        break;
+      case "planned-outage-sms":
+        console.log("hello", selectedRows);
+        setIsModalOpen((prev) => !prev);
+        setModalValues({
+          title: "SMS Gönderimini Onayla",
+          description: "",
+          type: "planned-outage-sms",
+          values:selectedRows,
+          text: (
+            <>
+              {selectedRows?.map((row, index) => (
+                <Fragment key={row}>
+                  <span
+                    className="operation-notif-body__item-id"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      dispatch(
+                        openDrawer({
+                          title: "TBC524",
+                          type: "plannedOutage",
+                          id: row,
+                          rowData: row,
+                        })
+                      );
+                      handleCloseModal();
+                    }}
+                  >
+                    {row}
+                  </span>
+                  {index !== selectedRows?.length - 1 && <>, </>}
+                </Fragment>
+              ))}
+              {` numaralı planlı kesintiyi onayladınız.SMS gönderilsin mi?`}
             </>
           ),
         });

@@ -13,6 +13,7 @@ import { EnergizeDrawer } from "../../../shared/operations/energize-drawer";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 import * as yup from "yup";
+import { SendApprovedSms } from "../../awaiting/operations/send-approved-sms";
 interface OperationsSectionProps {
   selectedRows: number[];
   isModalOpen: boolean;
@@ -28,6 +29,7 @@ interface OperationsSectionProps {
     type: string;
     text: JSX.Element | null;
     description: string;
+    value?:any
   };
   modalSize: "lg" | "full";
   cancelationStep: number;
@@ -82,6 +84,7 @@ const OutageOperationSections = ({
     },
   });
   const [chosenRows, setChosenRows] = useState<number[]>([]);
+  console.log("🚀 ~ OutageOperationSections ~ chosenRows:", modalValues?.type);
 
   return (
     <>
@@ -148,6 +151,7 @@ const OutageOperationSections = ({
           tableName="plannedOutageArchive"
         />
       ) : null}
+
       {/* create planned outage */}
       <NotificationCreateUnplannedOutageForm
         drawerValues={drawerValues}
@@ -209,6 +213,15 @@ const OutageOperationSections = ({
           />
         ) : null}
       </Drawer>
+      {modalValues?.type == "planned-outage-sms" ? (
+        <SendApprovedSms
+          modalValues={modalValues}
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+          title={modalValues.title}
+          onCancel={handleCancel}
+        />
+      ) : null}
     </>
   );
 };

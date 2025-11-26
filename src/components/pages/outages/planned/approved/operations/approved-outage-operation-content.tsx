@@ -44,7 +44,6 @@ const ApprovedOutageOperationContent = ({
       const outageItem = outageData?.find(
         (item: any) => row == item.plannedOutageId
       );
-      console.log("🚀 ~ canDelete ~ outageItem:", outageItem)
       if (outageItem?.statusCode != 1 && outageItem?.statusCode != 2)
         status = false;
       else status = true;

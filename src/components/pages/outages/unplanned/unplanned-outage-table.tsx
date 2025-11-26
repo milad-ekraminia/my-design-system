@@ -19,7 +19,7 @@ import { useTableLogic } from "@/hooks/use-table-logic";
 import { useTableColumns } from "@/hooks/use-table-columns";
 import { OutageItemType } from "@/types/components/pages/outage";
 import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
-import { OUTAGESIFICATION_OPERATIONS_PERMISSIONS_ARRAY } from "@/helpers/permissions/outages/unplanned";
+import { OUTAGE_OPERATIONS_PERMISSIONS_ARRAY } from "@/helpers/permissions/outages/unplanned";
 import { usePermissions } from "@/hooks/permissions/use-permissions";
 
 const UnplannedOutageTable = () => {
@@ -139,7 +139,7 @@ const UnplannedOutageTable = () => {
   } = useOutageActions();
   const hasOperationsPermission = useMemo(() => {
     // Return false if none of the permissions are granted
-    return hasAnyPermission(OUTAGESIFICATION_OPERATIONS_PERMISSIONS_ARRAY);
+    return hasAnyPermission(OUTAGE_OPERATIONS_PERMISSIONS_ARRAY);
   }, [hasAnyPermission]);
   return (
     <>

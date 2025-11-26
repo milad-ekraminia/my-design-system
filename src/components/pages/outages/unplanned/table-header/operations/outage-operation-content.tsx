@@ -37,7 +37,7 @@ const OutageOperationContent = ({
   isDrawerOpen,
   outageData,
 }: OperationsProps) => {
-    const { hasPermission } = usePermissions();
+  const { hasPermission } = usePermissions();
 
   const chosenData = outageData?.find(
     (item: OutageItemType) => selectedRows[0] == item.outageId
@@ -302,25 +302,27 @@ const OutageOperationContent = ({
           </div>
         </button>
       )}
-      <button
-        className={getClassNames("menu-item", [
-          [selectedRows?.length != 1, "disabled"],
-        ])}
-        disabled={selectedRows?.length != 1}
-        onClick={() => {
-          optionsHandler("unplanned-sms");
-        }}
-      >
-        <div className="menu-item__tooltip">
-          <span>{tooltipHandler("one", selectLength)}</span>
-        </div>
-        <div className="menu-item-text">
-          <div className="menu-item-text-title">
-            <EmailSvg />
-            <span> Manuel SMS Gönder</span>
+      {hasPermission(OUTAGES_OPERATIONS_PERMISSIONS.SEND_MANUAL_SMS) && (
+        <button
+          className={getClassNames("menu-item", [
+            [selectedRows?.length != 1, "disabled"],
+          ])}
+          disabled={selectedRows?.length != 1}
+          onClick={() => {
+            optionsHandler("unplanned-sms");
+          }}
+        >
+          <div className="menu-item__tooltip">
+            <span>{tooltipHandler("one", selectLength)}</span>
           </div>
-        </div>
-      </button>
+          <div className="menu-item-text">
+            <div className="menu-item-text-title">
+              <EmailSvg />
+              <span> Manuel SMS Gönder</span>
+            </div>
+          </div>
+        </button>
+      )}
     </div>
   );
 };

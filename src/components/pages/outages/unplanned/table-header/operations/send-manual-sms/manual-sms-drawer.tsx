@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button/button";
 import Drawer from "@/components/ui/drawer/drawer";
 import { useGetMessageList } from "@/hooks/settings/use-get-message-list";
 import { OutageItemType } from "@/types/components/pages/outage";
-import {  useState } from "react";
+import { useState } from "react";
 import { ManualSmsDrawerList } from "./manual-sms-drawer-list";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { DangerSvg } from "@/assets/icons/danger-svg";
@@ -50,8 +50,14 @@ export const ManualSmsDrawer = ({
     postActiveSms?.mutate(
       { templateId: chosenSms?.id, outageId: outageItem?.outageId as number },
       {
-        onSuccess: () => {
-          showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+        onSuccess: (data) => {
+          const toastMessage =
+            data?.error?.message ?? "İşleminiz başarıyla gerçekleştirilmiştir.";
+
+          showToast(
+            toastMessage,
+            (String(data?.error?.type).toLowerCase() as any) ?? "success"
+          );
           onClose();
         },
         onError: (error: any) => {

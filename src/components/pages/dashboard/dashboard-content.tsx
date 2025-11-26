@@ -32,7 +32,7 @@ const DashboardContent = () => {
   if (!hasActiveTabPermission) {
     return (
       <div className="dashboard-content">
-        You don't have permission to view this tab.
+        Bu sekmeyi görüntüleme izniniz yok.
       </div>
     );
   }

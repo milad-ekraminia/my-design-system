@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.7.0] - 2025-11-27
+
+- Manuel SMS Gönder operasyonu eklendi.
+- Message permissionları güncellendi.
+
+## [1.6.0] - 2025-11-26
+
+- https://test.web.soms.internal/ deki giriş sayfasında abp ile ilgili alanlar kaldırıldı. Renkler bizim platforma göre uyarlandı.
+- Logout problemi düzeltildi.
+- Plansız Kesinti - Kademe Oluşturma eklendi. (Known issue olarak cbs id tabinde adres değiştirildiğinde diğer tabde 2 dropdown boş kalıyor düzeltilecek. Ama tekil tab'ler olarak sorun yok kullanılabilir durumda.)
+- Kesinti Birleştir operasyonu eklendi. Operasyonu hata mesajları modal içine gösterimi sağlandı.
+- Planlı Kesintiler listesindeki Kesinti İptal Et operasyonu disabled koşulu düzeltildi.
+- Permissionlar eklendi.
+  - [713](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/713/) Menu Permissions
+  - [714](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/714/) Bildirimler Permissions
+  - [715](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/715/) Kesintiler Permissions
+  - [716](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/716/) Ayarlar Permissions
+  - [721](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/721/) SMS Permissions
+
 ## [1.0.38] - 2025-10-24
 
 - Planlı Kesintiler - Kesinti Detay - 'İzlenme Durumu' bilgisi 'Kesinti Durumu' olarak değiştirildi. Enum olarak PlannedOutageType kullanıldı.

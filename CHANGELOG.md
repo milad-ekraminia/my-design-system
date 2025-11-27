@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 - Message permissionları güncellendi.
 - Embedded BI linki guncellendi.
 - Kesinti Birleştir operasyonundaki gelen hatalar UI'a yansıtıldı.
+- Tek hat gösterimi sorunu düzeltildi.
 
 ## [1.6.0] - 2025-11-26
 

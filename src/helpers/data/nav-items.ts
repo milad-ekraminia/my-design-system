@@ -122,7 +122,7 @@ export const NAV_ITEMS: ItemsProps[] = [
   {
     title: "Embedded BI",
     Icon: EmbeddedBiSvg,
-    route: "http://10.34.200.2/",
+    route: import.meta.env.VITE_EMBEDDED_BI_URL,
     permission: "ControlCenterModule.UICustomPermissions.EmbeddedBI",
     id: 10,
     external: true,

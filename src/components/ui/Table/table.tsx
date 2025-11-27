@@ -54,7 +54,6 @@ const Table = <T,>({
   setColumnOrder,
   columnOrder,
 }: TablePropsWithSorting<T>) => {
-  console.log("🚀 ~ Table ~ onFilterClear:", onFilterClear);
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const [columnSizing, setColumnSizing] = useState({});
 

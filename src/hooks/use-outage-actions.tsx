@@ -186,31 +186,31 @@ export const useOutageActions = (
     //     setIsModalOpen(false);
     //   }
     // }
-      if (modalValues.type === "planned-outage") {
-        plannedOutageConfirm.mutate(
-          {
-            list: chosenRows,
+    if (modalValues.type === "planned-outage") {
+      plannedOutageConfirm.mutate(
+        {
+          list: chosenRows,
+        },
+        {
+          onSuccess: () => {
+            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+            plannedOutagePageKeys.forEach((key) =>
+              queryClient.invalidateQueries({ queryKey: key })
+            );
+            if (modalValues.type === "planned-outage") {
+              setIsModalOpen(false);
+            }
+            if (setSelectedRows) setSelectedRows([]);
+            onSuccess?.();
           },
-          {
-            onSuccess: () => {
-              showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-              plannedOutagePageKeys.forEach((key) =>
-                queryClient.invalidateQueries({ queryKey: key })
-              );
-              if (modalValues.type === "planned-outage") {
-                setIsModalOpen(false);
-              }
-              if (setSelectedRows) setSelectedRows([]);
-              onSuccess?.();
-            },
-          }
-        );
-
-        if (modalValues.type !== "planned-outage") {
-          setCancelationStep(0);
-          setIsModalOpen(false);
         }
+      );
+
+      if (modalValues.type !== "planned-outage") {
+        setCancelationStep(0);
+        setIsModalOpen(false);
       }
+    }
   };
 
   /**
@@ -383,13 +383,12 @@ export const useOutageActions = (
         });
         break;
       case "planned-outage-sms":
-        console.log("hello", selectedRows);
         setIsModalOpen((prev) => !prev);
         setModalValues({
           title: "SMS Gönderimini Onayla",
           description: "",
           type: "planned-outage-sms",
-          values:selectedRows,
+          values: selectedRows,
           text: (
             <>
               {selectedRows?.map((row, index) => (

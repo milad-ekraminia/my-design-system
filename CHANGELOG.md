@@ -6,6 +6,8 @@ All notable changes to this project will be documented in this file.
 
 - Manuel SMS Gönder operasyonu eklendi.
 - Message permissionları güncellendi.
+- Embedded BI linki guncellendi.
+- Kesinti Birleştir operasyonundaki gelen hatalar UI'a yansıtıldı.
 
 ## [1.6.0] - 2025-11-26
 

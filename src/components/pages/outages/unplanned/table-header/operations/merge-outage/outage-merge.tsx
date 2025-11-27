@@ -46,21 +46,19 @@ export const OutageMerge = ({
         },
         {
           onSuccess: (data) => {
-          
-             if (data?.data) {
-               const items = [{...data?.data}] ;
-               setTableData(Array.isArray(items) ? items : []);
-               setShowTable(true);
-             } 
+            if (data?.data) {
+              const items = [{ ...data?.data }];
+              setTableData(Array.isArray(items) ? items : []);
+              setShowTable(true);
+            }
             if (data?.error) {
               const responseMessage = data?.error?.message ?? "Bir hata oluştu";
               setErrorMessage(responseMessage);
             }
-           
           },
           onError: (error: any) => {
             const responseMessage =
-              error?.response?.data?.responseMessage ?? "İşlem Başarısız";
+              error?.data?.error?.message ?? "İşlem Başarısız";
             setErrorMessage(responseMessage);
           },
         }

@@ -97,7 +97,7 @@ const TreeChart = ({
           </Button>
         </div>
       </div>
-      {!isLoading ? (
+      {isLoading ? (
         <Loader />
       ) : data.length > 0 ? (
         <Tree

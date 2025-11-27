@@ -23,7 +23,7 @@ export const ListMessagesTab = ({
   setShowAddNewMsg,
   chosenSms,
 }: MessagesTabSectionProps) => {
-    const { hasPermission } = usePermissions();
+  const { hasPermission } = usePermissions();
 
   return (
     <>
@@ -43,7 +43,7 @@ export const ListMessagesTab = ({
                 {convertIdsToPlaceholders(item.content ?? "")}
               </p>
               <div className="actions">
-                {hasPermission("MessageModule.MessageTemplates.Edit") && (
+                {hasPermission("MessageModule.Board.UpdateMessageTemplate") && (
                   <button
                     onClick={() => {
                       setShowEdit(item);
@@ -52,7 +52,7 @@ export const ListMessagesTab = ({
                     <EditSvg stroke="#1570EF" />
                   </button>
                 )}
-                {hasPermission("MessageModule.MessageTemplates.Delete") && (
+                {hasPermission("MessageModule.Board.DeleteTemplate") && (
                   <button
                     onClick={() => {
                       setShowDelete(item?.id);

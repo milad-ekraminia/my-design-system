@@ -28,7 +28,7 @@ export const ListMessages = ({
   setChosenSms,
   type,
 }: ListMessagesProps) => {
-    const { hasPermission } = usePermissions();
+  const { hasPermission } = usePermissions();
 
   const queryClient = useQueryClient();
   const { showToast } = useToast();
@@ -132,7 +132,7 @@ export const ListMessages = ({
             <span className="description">Şablonları</span>
           </div>
           <div className={getClassNames("actions", [[false, "active"]])}>
-            {hasPermission("MessageModule.MessageTemplates.Create") && (
+            {hasPermission("MessageModule.Board.CreateMessageTemplate") && (
               <Button
                 variant="secondary-color"
                 leftIcon={<AddPlusSvg stroke="#175CD3" />}

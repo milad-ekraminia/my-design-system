@@ -8,7 +8,7 @@ export const SettingsCards = ({ handleSectionClick }: SettingsCardsProps) => {
   const { hasPermission } = usePermissions();
   return (
     <div className="settings-cards-wrapper">
-      {hasPermission("MessageModule.MessageTemplates") && (
+      {hasPermission("MessageModule.Board.GetMessageTemplate") && (
         <SettingsSmsManagmentCards handleSectionClick={handleSectionClick} />
       )}
       <SettingsDataManagmentCards handleSectionClick={handleSectionClick} />

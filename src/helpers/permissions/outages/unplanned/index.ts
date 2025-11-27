@@ -12,7 +12,7 @@ export const OUTAGES_OPERATIONS_PERMISSIONS = {
   CANCEL_OUTAGE: "ControlCenterModule.Board.CancelOutages",
   ARCHIVE_OUTAGE: "ControlCenterModule.Board.ArchiveOutages",
   MERGE_OUTAGE: "ControlCenterModule.Board.ManuallyMergeOutages",
-  SEND_MANUAL_SMS: "ControlCenterModule.Board.SendManualSmsForOutage ",
+  SEND_MANUAL_SMS: "ControlCenterModule.Board.SendManualSmsForOutage",
 } as const;
 
 // Array of all permission values for easy checking

@@ -3,7 +3,12 @@ import { PinSvg } from "@/assets/icons/pin-svg";
 import { detailsLocationData, detailsOutageData } from "@/helpers/data/outage";
 
 import { Loader } from "@/components/ui/loader/loader";
-import { OutageStatusTypes, SubjectTypes } from "@/definitions/enum";
+import {
+  OutageCauseTypes,
+  OutageReasonTypes,
+  OutageStatusTypes,
+  SubjectTypes,
+} from "@/definitions/enum";
 import { useTranslation } from "react-i18next";
 import { useDetailLocation } from "@/hooks/outage/use-detail-location";
 import {
@@ -38,6 +43,12 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
                 }
                 if (cfg?.value === "subjectTypeId") {
                   returnedValue = SubjectTypes[returnedValue];
+                }
+                if (cfg?.value === "outageReasonTypeId") {
+                  returnedValue = OutageReasonTypes[returnedValue];
+                }
+                if (cfg?.value === "outageCauseTypeId") {
+                  returnedValue = OutageCauseTypes[returnedValue];
                 }
               }
               return {

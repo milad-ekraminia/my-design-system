@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.7.1] - 2025-11-28
+
+- OGSS Detay sayfasındaki enum gösterimleri düzeltildi.
+
 ## [1.7.0] - 2025-11-27
 
 - Manuel SMS Gönder operasyonu eklendi.

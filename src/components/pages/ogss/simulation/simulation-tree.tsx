@@ -148,12 +148,12 @@ const SimulationTree = ({
   const safeData = Array.isArray(filteredData) ? filteredData : [];
 
   useEffect(() => {
-    if (showUnWatched && safeData.length == 0) {
+    if (showUnWatched && safeData.length === 0) {
       if (!!data && data.length > 0) {
         setShowUnWatched(false);
       }
     }
-  }, []);
+  }, [safeData]);
   return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (

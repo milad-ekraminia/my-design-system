@@ -109,13 +109,19 @@ export const renderSimulationNode = ({
           <div className="node-button__container">
             <div
               className="node-button node-button__left"
-              onClick={() => sendCutNotification(nodeDatum?.id)}
+              onClick={(e) => {
+                e.stopPropagation();
+                sendCutNotification(nodeDatum?.id);
+              }}
             >
               Enerji Gitti
             </div>
             <div
               className="node-button node-button__right"
-              onClick={() => sendGiveNotification(nodeDatum?.id)}
+              onClick={(e) => {
+                e.stopPropagation();
+                sendGiveNotification(nodeDatum?.id);
+              }}
             >
               Enerji Geldi
             </div>

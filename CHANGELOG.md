@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.7.2] - 2025-11-29
+
+- OGSS Simulasyon ağaç çizdirme hatası düzeltildi. Enerji gitti geldi aksiyonlarından dönen hata mesajlarının ekranda gösterimi sağlandı.
+
 ## [1.7.1] - 2025-11-28
 
 - OGSS Detay sayfasındaki enum gösterimleri düzeltildi.

@@ -41,11 +41,13 @@ export const Refresh = ({ pageKey }: { pageKey: string }) => {
     }
     return selectedValue?.label;
   };
-  useEffect(() => {
-    if (!isFetching) {
-      setLastRefresh(new Date());
-    }
-  }, [isFetching]);
+
+
+useEffect(() => {
+  if (!isFetching) {
+    setLastRefresh(new Date());
+  }
+}, [isFetching, refreshInterval]);
   return (
     <div className="refresh-wrapper">
       <DropdownWrapper

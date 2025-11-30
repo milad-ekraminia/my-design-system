@@ -8,7 +8,7 @@ const UnplannedOutage = () => {
       title="Plansız Kesintiler"
       hasRefresh={true}
       className="layout__page__outage"
-      pageKey={"unplannedOutage"}
+      pageKey={"outages"}
     >
       <UnplannedOutageCards />
       <UnplannedOutageTable />

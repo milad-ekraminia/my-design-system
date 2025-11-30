@@ -18,7 +18,7 @@ export const useOutages = (
   enabledFetch:boolean = true
 ) => {
   const refreshInterval = useSelector(
-    (state: any) => state.refresh["unplannedOutage"] ?? false
+    (state: any) => state.refresh["outages"] ?? false
   );
 
   return useQuery({

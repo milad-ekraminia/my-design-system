@@ -38,6 +38,9 @@ export const CreateRank = ({
     fullAddressData,
     ompData,
     loadingStates,
+    watch,
+    getValues,
+    setError,
   } = useCreateRankLogic({ selectedRows, onClose, isOpen, outageData });
   const tabs = [
     { id: 0, title: "Adres", active: true, value: "Address" },
@@ -48,7 +51,27 @@ export const CreateRank = ({
     <Drawer
       isOpen={isOpen}
       onClose={onClose}
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={() => {
+        if (activeTab === "Address") {
+          return handleSubmit(onSubmit)();
+        }
+
+        // Manual CBS tab validation
+        const cbsValue = getValues("cbsId");
+
+        if (!cbsValue) {
+          setError("cbsId", { type: "manual", message: "CBS ID zorunlu" });
+          return;
+        }
+
+        onSubmit({
+          cbsId: watch("cbsId"),
+          city: watch("city"),
+          district: watch("district"),
+          neighborhood: watch("neighborhood"),
+          stationId: watch("stationId"),
+        });
+      }}
       title={drawerValues?.title}
     >
       <div className="outage-drawer-forms-cotainer">

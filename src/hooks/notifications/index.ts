@@ -27,37 +27,41 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSelector } from "react-redux";
 export const useActiveNotificationCount = (params: CardParams) => {
   const refreshInterval = useSelector(
-    (state: any) => state.refresh["notification"] ?? false
+    (state: any) => state.refresh["NotificationGrid"] ?? false
   );
-    console.log("🚀 ~ useActiveNotificationCount ~ refreshInterval:", refreshInterval)
   return useQuery({
-    queryKey: ["ActiveNotificationCount", "notification", params], // cache will vary by param
+    queryKey: [
+      "ActiveNotificationCount",
+      "notification",
+      params.referenceDate,
+      params.dateType,
+    ], // cache will vary by param
     queryFn: () => fetchActiveNotificationCount(params),
-    staleTime: STALE_TIMES.SHORT, // 15 seconds
+    staleTime: refreshInterval ?? STALE_TIMES.SHORT, // 15 seconds
     refetchInterval: refreshInterval,
   });
 };
 
 export const useFetchCancelNotificationCount = () => {
   const refreshInterval = useSelector(
-    (state: any) => state.refresh["notification"] ?? false
+    (state: any) => state.refresh["NotificationGrid"] ?? false
   );
   return useQuery({
     queryKey: ["CancelNotificationCount", "notification"], // cache will vary by param
     queryFn: fetchCancelNotificationCount,
-    staleTime: STALE_TIMES.SHORT, // 15 seconds
+    staleTime: refreshInterval ?? STALE_TIMES.SHORT, // 15 seconds
     refetchInterval: refreshInterval,
   });
 };
 
 export const useFetchOutagesAssignedNotificationCount = () => {
   const refreshInterval = useSelector(
-    (state: any) => state.refresh["notification"] ?? false
+    (state: any) => state.refresh["NotificationGrid"] ?? false
   );
   return useQuery({
     queryKey: ["OutagesAssignedNotificationCount", "notification"], // cache will vary by param
     queryFn: fetchOutagesAssignedNotificationCount,
-    staleTime: STALE_TIMES.SHORT, // 15 seconds
+    staleTime: refreshInterval ?? STALE_TIMES.SHORT, // 15 seconds
     refetchInterval: refreshInterval,
   });
 };
@@ -74,7 +78,6 @@ export const useNotificationCards = (params: CardParams) => {
   };
 };
 
-
 export const useNotifcation = (
   page: number = 1,
   pageSize: number = 20,
@@ -82,8 +85,7 @@ export const useNotifcation = (
   sorting?: { field: string; direction: "Asc" | "Desc" } | null
 ) => {
   const refreshInterval = useSelector(
-    (state: { refresh: Record<string, number | false> }) =>
-      state.refresh["notification"] ?? false
+    (state: any) => state.refresh["NotificationGrid"] ?? false
   );
 
   return useQuery({
@@ -98,7 +100,7 @@ export const useNotifcation = (
 
       return response;
     },
-    staleTime: STALE_TIMES.MEDIUM,
+    staleTime: refreshInterval ?? STALE_TIMES.MEDIUM,
     refetchInterval: refreshInterval || undefined,
   });
 };

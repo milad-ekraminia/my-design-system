@@ -10,7 +10,7 @@ import { useSelector } from "react-redux";
 
 export const useActiveUnplannedOutage = (params: CardParams) => {
   const refreshInterval = useSelector(
-    (state: any) => state.refresh["unplannedOutage"] ?? false
+    (state: any) => state.refresh["outages"] ?? false
   );
   return useQuery({
     queryKey: ["activeUnplannedOutage", params], // cache will vary by param
@@ -22,7 +22,7 @@ export const useActiveUnplannedOutage = (params: CardParams) => {
 
 export const useFetchEnergizedOutage = (params: CardParams) => {
   const refreshInterval = useSelector(
-    (state: any) => state.refresh["unplannedOutage"] ?? false
+    (state: any) => state.refresh["outages"] ?? false
   );
   return useQuery({
     queryKey: ["energizedOutage", params], // cache will vary by param
@@ -33,7 +33,7 @@ export const useFetchEnergizedOutage = (params: CardParams) => {
 };
 export const useFetchArchiveOutageCount = (params: CardParams) => {
   const refreshInterval = useSelector(
-    (state: any) => state.refresh["unplannedOutage"] ?? false
+    (state: any) => state.refresh["outages"] ?? false
   );
   return useQuery({
     queryKey: ["archiveOutageCount", params], // cache will vary by param

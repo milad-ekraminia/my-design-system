@@ -8,6 +8,7 @@ import {
   createRankAddressSchema,
   createRankCbsSchema,
   CreateRankDrawerFormValues,
+  RankDrawerFormValues,
 } from "@/validations/outage/unplanned-outage/drawer-forms";
 import { usePostCreateRank } from "./use-post-create-rank";
 import { useGetAddressCbsId } from "@/hooks/outage/use-get-address-cbsId";
@@ -36,27 +37,35 @@ export const useCreateRankLogic = ({
       activeTab === "Address" ? createRankAddressSchema : createRankCbsSchema,
     [activeTab]
   );
-
-  const defaultValues: CreateRankDrawerFormValues = useMemo(
-    () => ({
+  const defaultValuesByTab: Record<"Address" | "CBS", RankDrawerFormValues> = {
+    Address: {
       city: "",
       district: "",
       neighborhood: "",
       stationId: "",
       cbsId: "",
-    }),
-    []
-  );
+    },
+    CBS: {
+      city: "",
+      district: "",
+      neighborhood: "",
+      stationId: "",
+      cbsId: "",
+    },
+  };
+  const defaultValues = defaultValuesByTab[activeTab];
+
   const {
     control,
     handleSubmit,
     watch,
     reset,
-    setValue,
+    setValue,getValues,setError,
     formState: { errors },
   } = useForm<CreateRankDrawerFormValues>({
     resolver: yupResolver(schema) as any,
-    defaultValues,
+    defaultValues: defaultValuesByTab[activeTab],
+    mode: "onSubmit",
   });
 
   const city = watch("city");
@@ -188,7 +197,6 @@ export const useCreateRankLogic = ({
     if (exists) {
       setValue("cbsId", "");
       setValue("stationId", data);
-
     }
   }, [fullAddressData, outageData, setValue, isOpen, selectedRows, activeTab]);
 
@@ -212,7 +220,7 @@ export const useCreateRankLogic = ({
   ]);
   useEffect(() => {
     if (!isOpen) return;
-  if (activeTab !== "Address") return;
+    if (activeTab !== "Address") return;
 
     if (autoFill) {
       setAutoFill(false);
@@ -237,7 +245,7 @@ export const useCreateRankLogic = ({
   useEffect(() => {
     if (activeTab == "CBS") return;
     setValue("cbsId", "");
-  }, [chosenStationId, setValue, city, district, neighborhood]);
+  }, [chosenStationId, setValue, city, district, neighborhood, activeTab]);
 
   // =============================================================
   //                    💡 CBS TAB Autofill (Keep as-is)
@@ -295,7 +303,7 @@ export const useCreateRankLogic = ({
     districts,
     neighbourhoods,
     fullAddressData,
-    ompData,
+    ompData,watch,getValues,setError,
     loadingStates: {
       ...loadingStates,
       isCbsAddressLoading,

@@ -28,3 +28,6 @@ export type CreateRankCBSFormValues = yup.InferType<typeof createRankCbsSchema>;
 export type CreateRankDrawerFormValues =
   | CreateRankAddressFormValues
   | CreateRankCBSFormValues;
+export type RankDrawerFormValues =
+  | CreateRankCBSFormValues
+  | CreateRankAddressFormValues;

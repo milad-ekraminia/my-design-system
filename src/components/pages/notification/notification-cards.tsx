@@ -9,13 +9,19 @@ import { getTodayDate } from "@/helpers/get-today-date";
 import { useNotificationCards } from "@/hooks/notifications";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import { CardsDetail } from "@/components/ui/cards/cards-detail";
+import { useMemo } from "react";
 
 const NotificationCards = () => {
   const context = useTabContext();
-  const response = useNotificationCards({
-    referenceDate: getTodayDate("-"),
-    dateType: context?.activePeriod ?? 1,
-  });
+  const params = useMemo(
+    () => ({
+      referenceDate: getTodayDate("-"),
+      dateType: context?.activePeriod ?? 1,
+    }),
+    [context?.activePeriod]
+  );
+const response = useNotificationCards(params);
+
 
   const cardConfigs = [
     {

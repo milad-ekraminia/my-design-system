@@ -343,12 +343,29 @@
             width: 100%;
             @include flex-center(flex-start, flex-start);
             gap: var(--spacing-md);
+
+            &__avatar {
+              width: 40px;
+              height: 40px;
+              min-width: 40px;
+              border: none;
+              background-color: var(--bg-brand-primary);
+              @include flex-center(center, center);
+              border-radius: 100%;
+              @include text-style(fg-brand-primary-600, text-lg, 600, text-lg);
+            }
           }
         }
         &-details {
           display: flex;
           flex-direction: column;
           align-items: flex-start;
+          .workspace-email {
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
         }
         &:hover {
           background-color: #e8e8e8;
@@ -415,7 +432,7 @@
 }
 .profile-modal {
   display: flex;
-  padding: var(--spacing-xl) var(--spacing-3xl);
+  padding: var(--spacing-xl) 0;
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-lg);

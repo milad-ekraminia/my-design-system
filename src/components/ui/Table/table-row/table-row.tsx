@@ -130,7 +130,13 @@ const TableRowMemo = <T,>({
                   spanRefs.current[cellIndex] = el;
                 }}
                 className="cell-content"
-                title={String(cell.getValue())}
+                title={
+                  cell.getValue() !== undefined &&
+                  cell.getValue() !== null &&
+                  typeof cell.getValue() !== "object"
+                    ? String(cell.getValue())
+                    : undefined
+                }
               >
                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
               </div>

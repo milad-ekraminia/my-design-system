@@ -9,7 +9,7 @@ import { useSelector } from "react-redux";
 
 export const usePlannedStatusCountOne = ({ status }: { status: number }) => {
   const refreshInterval = useSelector(
-    (state: any) => state.refresh["plannedOutage"] ?? false
+    (state: any) => state.refresh["approvedPlannedoutages"] ?? false
   );
   return useQuery({
     queryKey: ["GetPlannedStatusCountOne", status], // cache will vary by param
@@ -21,7 +21,7 @@ export const usePlannedStatusCountOne = ({ status }: { status: number }) => {
 
 export const usePlannedStatusCountTwo = ({ status }: { status: number }) => {
   const refreshInterval = useSelector(
-    (state: any) => state.refresh["plannedOutage"] ?? false
+    (state: any) => state.refresh["approvedPlannedoutages"] ?? false
   );
   return useQuery({
     queryKey: ["GetPlannedStatusCountTwo", status], // cache will vary by param
@@ -37,7 +37,7 @@ export const usePlannedStatusCountOneThree = ({
   status: number;
 }) => {
   const refreshInterval = useSelector(
-    (state: any) => state.refresh["plannedOutage"] ?? false
+    (state: any) => state.refresh["approvedPlannedoutages"] ?? false
   );
   return useQuery({
     queryKey: ["GetPlannedStatusCountThree", status], // cache will vary by param
@@ -74,7 +74,7 @@ export const usePlannedAwaitingOutages = (
   sorting?: { field: string; direction: "Asc" | "Desc" } | null
 ) => {
   const refreshInterval = useSelector(
-    (state: any) => state.refresh["plannedOutage"] ?? false
+    (state: any) => state.refresh["approvedPlannedoutages"] ?? false
   );
   return useQuery({
     queryKey: [
@@ -103,7 +103,7 @@ export const usePlannedApprovedOutages = (
   sorting?: { field: string; direction: "Asc" | "Desc" } | null
 ) => {
   const refreshInterval = useSelector(
-    (state: any) => state.refresh["plannedOutage"] ?? false
+    (state: any) => state.refresh["approvedPlannedoutages"] ?? false
   );
   return useQuery({
     queryKey: [

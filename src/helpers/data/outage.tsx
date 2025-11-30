@@ -294,10 +294,18 @@ export const getOutageDetailsColumns = ({
     flex: "unset",
     cell: ({ row }: any) => (
       <div className="outage-document-column-action">
-        <button className="submit" onClick={() => onDelete(row.original.id)}>
+        <button
+          title="Sil"
+          className="submit"
+          onClick={() => onDelete(row.original.id)}
+        >
           <TrashSvg stroke="#D92D20" />
         </button>
-        <button className="submit" onClick={() => onDownload(row.original.id)}>
+        <button
+          title="İndir"
+          className="submit"
+          onClick={() => onDownload(row.original.id)}
+        >
           <DownloadSvgIcon stroke="#1570EF" />
         </button>
       </div>

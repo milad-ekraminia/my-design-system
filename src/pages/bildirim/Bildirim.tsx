@@ -9,7 +9,7 @@ const Bildirim = () => {
       hasNotification={true}
       hasRefresh={true}
       className="layout__page__notification"
-      pageKey={"notification"}
+      pageKey={"NotificationGrid"}
     >
       <NotificationCards />
       <NotificationTable />

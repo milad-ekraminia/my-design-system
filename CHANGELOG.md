@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.7.3] - 2025-11-30
+
+- [728](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/728/) Kullanıcı avatarı ad soyad baş harfi şeklinde güncellendi.
+- [725](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/725/) Profili görüntüleme sayfa verileri bağlandı.
+- [720](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/720/) Kesinti ve bildirim sayfalarına son güncelleme tarihi eklendi.
+- [731](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/731/) Doküman tabindeki iconların hover durumundaki undefined hataları düzeltildi.
+- [739](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/739/) Dashboard - Kesintiler - Tümü - Renklendirme hatası düzeltildi.
+- [734](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/734/) OGSS Tarihsel Şebekedeki value hatası düzeltildi.
+- [735](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/735/) Harita sayfasındaki operasyonlar açılır menü stili düzeltildi.
+
 ## [1.7.2] - 2025-11-29
 
 - OGSS Simulasyon ağaç çizdirme hatası düzeltildi. Enerji gitti geldi aksiyonlarından dönen hata mesajlarının ekranda gösterimi sağlandı.

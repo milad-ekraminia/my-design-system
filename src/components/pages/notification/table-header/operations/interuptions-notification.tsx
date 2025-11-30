@@ -79,7 +79,11 @@ const InteruptionsNotification = ({
 
   return (
     <div className="interuptions-notification">
-      {inconsistentListHasItems ? (
+      {isLoading ? (
+        <div className="interuptions-notification__loading">
+          <Loader />
+        </div>
+      ) : inconsistentListHasItems ? (
         <div className="interuptions-notification__disabled">
           <span className="interuptions-disabled-message">
             <span>Seçtiğiniz</span>

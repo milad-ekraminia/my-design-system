@@ -9,6 +9,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Loader } from "@/components/ui/loader/loader";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { OgssStationItemArray } from "@/types/components/pages/ogss/simulation";
+import { useToast } from "@/providers/toast-provider";
 
 interface TreeChartProps {
   rotate: "horizontal" | "vertical";
@@ -46,6 +47,7 @@ const SimulationTree = ({
   const [cutNotificationList, setCutNotificationList] = useState<any>([]);
   const [giveNotificationList, setGiveNotificationList] = useState<any>([]);
   const [isParentLoading, setIsParentLoading] = useState(false);
+  const { showToast } = useToast();
 
   const sendCutNotification = async (id: number) => {
     try {
@@ -54,20 +56,27 @@ const SimulationTree = ({
         energyState: false,
       });
       setCutNotificationList((oldarray: any) => [...oldarray, id]);
-    } catch (error) {
+    } catch (error: any) {
+      showToast(
+        error?.data?.error?.message,
+        (String(error?.data?.error?.type).toLowerCase() as any) ?? "success"
+      );
       console.log(error);
     }
   };
 
   const sendGiveNotification = async (id: number) => {
     try {
-      const res = await createNotificationFromTree({
+      await createNotificationFromTree({
         id,
         energyState: true,
       });
-      console.log(res);
       setGiveNotificationList((oldarray: any) => [...oldarray, id]);
-    } catch (error) {
+    } catch (error: any) {
+      showToast(
+        error?.data?.error?.message,
+        (String(error?.data?.error?.type).toLowerCase() as any) ?? "success"
+      );
       console.log(error);
     }
   };
@@ -148,12 +157,12 @@ const SimulationTree = ({
   const safeData = Array.isArray(filteredData) ? filteredData : [];
 
   useEffect(() => {
-    if (showUnWatched && safeData.length == 0) {
+    if (showUnWatched && safeData.length === 0) {
       if (!!data && data.length > 0) {
         setShowUnWatched(false);
       }
     }
-  }, []);
+  }, [safeData]);
   return (
     <div className="tree" ref={containerRef}>
       {isLoading || isParentLoading ? (

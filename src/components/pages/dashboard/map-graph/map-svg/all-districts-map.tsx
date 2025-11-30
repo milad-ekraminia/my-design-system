@@ -16,17 +16,17 @@ const getValue = (
 ) => {
   if (activeTab === "outages") {
     const city = (mapData as any)?.find((c: any) =>
-      c.districts?.some((d: any) => d.district === cityName)
+      c.districts?.some((d: any) => d.district == cityName)
     );
 
     const district = city?.districts?.find((d: any) => d.district === cityName);
     if (!district) return "0";
 
-    const maxOutage = district.outages.reduce((max: any, curr: any) =>
-      curr.totalOutages > max.totalOutages ? curr : max
-    );
+    const maxOutage = district.outages.reduce((max: any, curr: any) => {
+      return curr.totalOutages > max.totalOutages ? curr : max;
+    });
 
-    return maxOutage?.totalOutages ?? 0;
+    return maxOutage?.durationGroup ?? 0;
   } else {
     // Notifications logic (assuming similar structure)
     const safeGaurdData = mapData as any;

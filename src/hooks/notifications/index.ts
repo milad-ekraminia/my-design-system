@@ -29,6 +29,7 @@ export const useActiveNotificationCount = (params: CardParams) => {
   const refreshInterval = useSelector(
     (state: any) => state.refresh["notification"] ?? false
   );
+    console.log("🚀 ~ useActiveNotificationCount ~ refreshInterval:", refreshInterval)
   return useQuery({
     queryKey: ["ActiveNotificationCount", "notification", params], // cache will vary by param
     queryFn: () => fetchActiveNotificationCount(params),
@@ -62,24 +63,17 @@ export const useFetchOutagesAssignedNotificationCount = () => {
 };
 
 export const useNotificationCards = (params: CardParams) => {
+  const active = useActiveNotificationCount(params);
+  const cancel = useFetchCancelNotificationCount();
+  const outages = useFetchOutagesAssignedNotificationCount();
+
   return {
-    activeNotificationCount: {
-      data: useActiveNotificationCount(params).data,
-      isLoading: useActiveNotificationCount(params).isLoading,
-      error: useActiveNotificationCount(params).error,
-    },
-    cancelNotificationCount: {
-      data: useFetchCancelNotificationCount().data,
-      isLoading: useFetchCancelNotificationCount().isLoading,
-      error: useFetchCancelNotificationCount().error,
-    },
-    outagesAssignedNotificationCount: {
-      data: useFetchOutagesAssignedNotificationCount().data,
-      isLoading: useFetchOutagesAssignedNotificationCount().isLoading,
-      error: useFetchOutagesAssignedNotificationCount().error,
-    },
+    activeNotificationCount: active,
+    cancelNotificationCount: cancel,
+    outagesAssignedNotificationCount: outages,
   };
 };
+
 
 export const useNotifcation = (
   page: number = 1,

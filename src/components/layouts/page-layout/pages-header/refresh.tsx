@@ -101,7 +101,7 @@ export const Refresh = ({ pageKey }: { pageKey: string }) => {
           ))}
         </ul>
       </DropdownWrapper>
-      {lastRefresh && activeOption() != "Kapalı" && (
+      {lastRefresh && (
         <span className="refresh-last-time">
           Son Güncelleme: {formatFullDateTime(lastRefresh)}
         </span>

@@ -359,6 +359,12 @@
           display: flex;
           flex-direction: column;
           align-items: flex-start;
+          .workspace-email {
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
         }
         &:hover {
           background-color: #e8e8e8;

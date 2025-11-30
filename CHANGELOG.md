@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.7.4] - 2025-11-30
+
+- Kesintiye ata kontrol api response için loader eklendi.
+
 ## [1.7.3] - 2025-11-30
 
 - [728](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/728/) Kullanıcı avatarı ad soyad baş harfi şeklinde güncellendi.

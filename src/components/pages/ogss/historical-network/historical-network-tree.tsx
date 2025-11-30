@@ -127,26 +127,28 @@ const HistoricalTreeChart = ({
       {isLoading || isParentLoading ? (
         <Loader />
       ) : !!data && data.length > 0 ? (
-        <Tree
-          key={renderKey}
-          zoom={1}
-          zoomable={true}
-          data={safeData}
-          translate={translate}
-          nodeSize={nodeSize}
-          renderCustomNodeElement={(rd3tProps) =>
-            renderOutageNode({
-              ...rd3tProps,
-              foreignObjectProps,
-              orientation,
-              highlightedNodes,
-              showDetailHandler,
-            })
-          }
-          orientation={orientation}
-          pathFunc={"diagonal"}
-          pathClassFunc={getDynamicPathClass}
-        />
+        (showUnWatched ? filterUntrackedItems(data) : data)?.length > 0 && (
+          <Tree
+            key={renderKey}
+            zoom={1}
+            zoomable={true}
+            data={safeData}
+            translate={translate}
+            nodeSize={nodeSize}
+            renderCustomNodeElement={(rd3tProps) =>
+              renderOutageNode({
+                ...rd3tProps,
+                foreignObjectProps,
+                orientation,
+                highlightedNodes,
+                showDetailHandler,
+              })
+            }
+            orientation={orientation}
+            pathFunc={"diagonal"}
+            pathClassFunc={getDynamicPathClass}
+          />
+        )
       ) : (
         <div className="tree__message"> Veri bulunamadı.</div>
       )}

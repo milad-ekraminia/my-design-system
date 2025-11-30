@@ -10,9 +10,11 @@
   &__avatar {
     width: 48px;
     height: 48px;
-    background: url("../../../assets/images/Avatar.png") white 50% / cover
-      no-repeat;
     border: none;
+    background-color: var(--bg-brand-primary);
+    @include flex-center(center, center);
+    border-radius: 100%;
+    @include text-style(fg-brand-primary-600, text-lg, 600, text-lg);
   }
 
   &__details {

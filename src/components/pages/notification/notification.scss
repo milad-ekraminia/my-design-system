@@ -100,8 +100,14 @@
     @include flex-center(flex-start, center);
     gap: var(--spacing-xxs);
     flex-wrap: wrap;
-
-    
+  }
+  &__loading{
+    min-width: 550px;
+      max-width: 650px;
+    @include text-style(text-tertiary-600, text-md, 400, text-md);
+    @include flex-center(flex-start, center);
+    gap: var(--spacing-xxs);
+    flex-wrap: wrap;
   }
   .item-id {
     @include text-style(text-brand-secondary-700, text-md, 400, text-md);

@@ -65,6 +65,24 @@
         }
       }
     }
+    .refresh-wrapper {
+      @include flex-center(flex-start, center);
+      flex-direction: row-reverse;
+      gap: var(--spacing-lg);
+      .refresh-last-time {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 10px;
+        background: #f2f4f7;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #344054;
+        white-space: nowrap;
+        border: 1px solid var(--border-secondary);
+      }
+    }
     .dropdown-content {
       padding: 0 !important;
       border: 1px solid var(--border-secondary);

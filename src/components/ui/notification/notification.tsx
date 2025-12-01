@@ -33,7 +33,7 @@ export const Notification = () => {
     (msg: NotificationData) => {
       msg.timeoutId = setTimeout(() => {
         removeMessage(msg.id);
-      }, 5000);
+      }, 10000);
     },
     [removeMessage]
   );

@@ -95,7 +95,6 @@ export const Notification = () => {
     }
   };
 
-
   return (
     <div className="notification-container">
       <button
@@ -113,36 +112,38 @@ export const Notification = () => {
       </button>
 
       <div className="notification-container__list">
-        {messages.map((msg) => (
-          <div
-            className="notification-container__card fade-out"
-            key={msg.id}
-            // STOP timer on hover
-            onMouseEnter={() => {
-              if (msg.timeoutId) clearTimeout(msg.timeoutId);
-            }}
-            // START again on leave
-            onMouseLeave={() => startTimer(msg)}
-          >
-            <div className="notification-container__card-content primary">
-              {iconFor(msg.type)}
-              <p>{msg.summary}</p>
-            </div>
+        {!paused
+          ? messages.map((msg) => (
+              <div
+                className="notification-container__card fade-out"
+                key={msg.id}
+                // STOP timer on hover
+                onMouseEnter={() => {
+                  if (msg.timeoutId) clearTimeout(msg.timeoutId);
+                }}
+                // START again on leave
+                onMouseLeave={() => startTimer(msg)}
+              >
+                <div className="notification-container__card-content primary">
+                  {iconFor(msg.type)}
+                  <p>{msg.summary}</p>
+                </div>
 
-            {msg.details && (
-              <div className="notification-container__card-content secondary">
-                {msg.details}
+                {msg.details && (
+                  <div className="notification-container__card-content secondary">
+                    {msg.details}
+                  </div>
+                )}
+
+                <button
+                  className="notification-card-delete"
+                  onClick={() => removeMessage(msg.id)}
+                >
+                  <CloseSvg />
+                </button>
               </div>
-            )}
-
-            <button
-              className="notification-card-delete"
-              onClick={() => removeMessage(msg.id)}
-            >
-              <CloseSvg />
-            </button>
-          </div>
-        ))}
+            ))
+          : null}
       </div>
     </div>
   );

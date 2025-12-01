@@ -5,88 +5,84 @@ import { NotifFailSvg } from "@/assets/icons/notif-fail-svg";
 import { NotifSuccessSvg } from "@/assets/icons/notif-success-svg";
 import { NotifWarningSvg } from "@/assets/icons/notif-warning-svg";
 import { DisabledBellSvg } from "@/assets/icons/disabled-bell-svg";
+
 import { useEffect, useState, useRef, useCallback } from "react";
 import * as signalR from "@microsoft/signalr";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 
 interface NotificationData {
-  id?: string;
+  id: string;
   summary: string;
   details?: string;
   type: "success" | "warning" | "error";
+  timeoutId?: NodeJS.Timeout;
 }
 
 export const Notification = () => {
   const [paused, setPaused] = useState(false);
   const [messages, setMessages] = useState<NotificationData[]>([]);
-  const messagesRef = useRef<NotificationData[]>([]);
-  const timeoutsRef = useRef<NodeJS.Timeout[]>([]);
   const connectionRef = useRef<signalR.HubConnection | null>(null);
 
-  // Keep messagesRef in sync
-  useEffect(() => {
-    messagesRef.current = messages;
-  }, [messages]);
-
-  // Stable handler
-  const handleMessage = useCallback((data: NotificationData) => {
-    const msg = { ...data, id: data.id || crypto.randomUUID() };
-
-    // Add message
-    messagesRef.current = [...messagesRef.current, msg];
-    setMessages([...messagesRef.current]);
-
-    // Remove after 5s
-    const timeout = setTimeout(() => {
-      messagesRef.current = messagesRef.current.filter((m) => m.id !== msg.id);
-      setMessages([...messagesRef.current]);
-    }, 5000);
-
-    timeoutsRef.current.push(timeout);
+  // ---------------- HELPERS ----------------
+  const removeMessage = useCallback((id: string) => {
+    setMessages((prev) => prev.filter((m) => m.id !== id));
   }, []);
 
-  // Initialize SignalR connection once
+  const startTimer = useCallback(
+    (msg: NotificationData) => {
+      msg.timeoutId = setTimeout(() => {
+        removeMessage(msg.id);
+      }, 10000);
+    },
+    [removeMessage]
+  );
+
+  const handleMessage = useCallback(
+    (data: Omit<NotificationData, "id">) => {
+      const msg: NotificationData = {
+        ...data,
+        id: crypto.randomUUID(),
+      };
+
+      setMessages((prev) => [...prev, msg]);
+      startTimer(msg);
+    },
+    [startTimer]
+  );
+
+  // ---------------- SignalR INIT ----------------
   useEffect(() => {
-    const connect = new signalR.HubConnectionBuilder()
+    const conn = new signalR.HubConnectionBuilder()
       .withUrl(`${BASE_URL}/api/controlcenter/RealtimeNotification`)
       .withAutomaticReconnect()
       .configureLogging(signalR.LogLevel.Information)
       .build();
 
-    connectionRef.current = connect;
+    connectionRef.current = conn;
 
-    connect
-      .start()
-      .then(() => console.log("SignalR connected"))
-      .catch(console.error);
+    conn.start().catch((err) => console.error("SignalR Error:", err));
 
     return () => {
-      connect.stop().catch(console.error);
-
-      // Clear all pending timeouts
-      timeoutsRef.current.forEach(clearTimeout);
-      timeoutsRef.current = [];
+      conn.stop();
+      // clear timers
+      messages.forEach((m) => m.timeoutId && clearTimeout(m.timeoutId));
     };
   }, []);
 
-  // Subscribe/unsubscribe when paused changes
+  // ---------------- SignalR SUBSCRIPTION ----------------
   useEffect(() => {
     const conn = connectionRef.current;
     if (!conn) return;
 
-    if (!paused) {
-      conn.on("ReceiveOutage", handleMessage);
-    } else {
-      conn.off("ReceiveOutage", handleMessage);
-    }
+    if (!paused) conn.on("ReceiveOutage", handleMessage);
+    else conn.off("ReceiveOutage", handleMessage);
 
-    return () => {
-      conn.off("ReceiveOutage", handleMessage);
-    };
+    return () => conn.off("ReceiveOutage", handleMessage);
   }, [paused, handleMessage]);
 
-  const getIcon = (type: string) => {
+  // ---------------- Helpers ----------------
+  const iconFor = (type: NotificationData["type"]) => {
     switch (type) {
       case "success":
         return <NotifSuccessSvg width="40" height="40" />;
@@ -103,8 +99,10 @@ export const Notification = () => {
     <div className="notification-container">
       <button
         className="notification-container__button"
-        onClick={() => setPaused((prev) => !prev)}
-        title={paused ? "Resume feed" : "Pause feed"}
+        onClick={() => setPaused((p) => !p)}
+        title={
+          paused ? "Bildirim akışını devam ettir" : "Bildirim akışını durdur"
+        }
       >
         {paused ? (
           <DisabledBellSvg stroke="#F04438" />
@@ -114,30 +112,38 @@ export const Notification = () => {
       </button>
 
       <div className="notification-container__list">
-        {messages.map((msg) => (
-          <div className="notification-container__card fade-out" key={msg?.id}>
-            <div className="notification-container__card-content primary">
-              {getIcon(msg?.type)}
-              <p>{msg?.summary}</p>
-            </div>
-            {msg.details && (
-              <div className="notification-container__card-content secondary">
-                {msg?.details}
+        {!paused
+          ? messages.map((msg) => (
+              <div
+                className="notification-container__card fade-out"
+                key={msg.id}
+                // STOP timer on hover
+                onMouseEnter={() => {
+                  if (msg.timeoutId) clearTimeout(msg.timeoutId);
+                }}
+                // START again on leave
+                onMouseLeave={() => startTimer(msg)}
+              >
+                <div className="notification-container__card-content primary">
+                  {iconFor(msg.type)}
+                  <p>{msg.summary}</p>
+                </div>
+
+                {msg.details && (
+                  <div className="notification-container__card-content secondary">
+                    {msg.details}
+                  </div>
+                )}
+
+                <button
+                  className="notification-card-delete"
+                  onClick={() => removeMessage(msg.id)}
+                >
+                  <CloseSvg />
+                </button>
               </div>
-            )}
-            <button
-              className="notification-card-delete"
-              onClick={() => {
-                messagesRef.current = messagesRef.current.filter(
-                  (m) => m?.id !== msg?.id
-                );
-                setMessages([...messagesRef.current]);
-              }}
-            >
-              <CloseSvg />
-            </button>
-          </div>
-        ))}
+            ))
+          : null}
       </div>
     </div>
   );

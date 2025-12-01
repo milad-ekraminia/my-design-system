@@ -9,11 +9,17 @@ const MemoCustomErrorButtons = ({
   isSubmitDisabled = false,
   children,
   confirmButtonText = "Save",
+  canDashboard,
+  onDashboard,
+  onFallback,
 }: {
   isPending: boolean;
   isSubmitDisabled?: boolean;
   children?: ReactNode;
   confirmButtonText?: string;
+  canDashboard: boolean;
+  onDashboard: () => void;
+  onFallback: () => void;
 }) => {
   const navigate = useNavigate();
   return (
@@ -21,11 +27,8 @@ const MemoCustomErrorButtons = ({
       {children}
       <Button
         onClick={() => {
-          if (window.history.length > 2) {
-            navigate(-1);
-          } else {
-            navigate("/");
-          }
+          if (window.history.length > 2) navigate(-1);
+          else onFallback();
         }}
         type="button"
         variant="secondary"
@@ -35,13 +38,13 @@ const MemoCustomErrorButtons = ({
           Geri dön
         </div>
       </Button>
+
+      {/* MAIN ACTION (Dashboard OR fallback) */}
       <Button
         disabled={isSubmitDisabled || isPending}
-        type="submit"
+        type="button"
         variant="primary"
-        onClick={() => {
-          navigate("/");
-        }}
+        onClick={() => (canDashboard ? onDashboard() : onFallback())}
       >
         {confirmButtonText}
       </Button>

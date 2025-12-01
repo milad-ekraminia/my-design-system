@@ -22,7 +22,11 @@ export const DetailDrawerWrapper = ({
       onClose={() => {
         closeDrawer();
       }}
-      title={isLoading ? "yükleniyor..." : data?.stationName ?? "-"}
+      title={
+        isLoading
+          ? "yükleniyor..."
+          : data?.stationName ?? data?.data?.stationName ?? "-"
+      }
       hasFooter={false}
       size={"lg"}
       closeBtnText={undefined}

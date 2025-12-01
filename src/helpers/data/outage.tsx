@@ -376,6 +376,93 @@ export const detailsOutageData = [
     Icon: <AlertSvg width="16" height="16" stroke="#344054" />,
   },
 ];
+export const plannedDetailsOutageData = [
+  {
+    id: 1,
+    title: "Planlı Kesinti Numarası",
+    value: "plannedOutageId",
+  },
+  {
+    id: 2,
+    title: "Planlanan Başlangıç Zamanı",
+    value: "plannedStartDateTime",
+  },
+  {
+    id: 3,
+    title: "Planlanan Bitiş Zamanı",
+    value: "plannedEndDateTime",
+  },
+  {
+    id: 4,
+    title: "Etkilenen Abone Sayısı",
+    value: "affectedCustomerCount",
+  },
+  {
+    id: 5,
+    title: "İstasyon Adı",
+    value: "stationName",
+  },
+  {
+    id: 6,
+    title: "Kesinti Noktası",
+    value: "ompName",
+  },
+  {
+    id: 11,
+    title: "Planlı Kesinti Durumu",
+    value: "plannedOutageStatusTypeId",
+  },
+  {
+    id: 12,
+    title: "CBS ID",
+    value: "cbsId",
+  },
+];
+export const detailsOutageDataSimplified = [
+  {
+    id: 1,
+    title: "Kesinti Numarası",
+    value: "outageId",
+  },
+  {
+    id: 5,
+    title: "Kesinti Durumu",
+    value: "outageStatusTypeId",
+  },
+  {
+    id: 2,
+    title: "Kesinti Başlangıç Zamanı",
+    value: "startDateTime",
+  },
+  {
+    id: 3,
+    title: "Kesinti Bitiş Zamanı",
+    value: "endDateTime",
+  },
+
+
+  {
+    id: 6,
+    title: "Kesinti Kaynağı",
+    value: "parentStationName",
+  },
+  {
+    id: 11,
+    title: "Kesinti Nedeni",
+    value: "outageReasonTypeId",
+  },
+  {
+    id: 12,
+    title: "Kesinti Sebebi",
+    value: "outageCauseTypeId",
+  },
+
+  {
+    id: 9,
+    title: "Şikayet Türü",
+    value: "subjectTypeId",
+  },
+];
 export const detailsLocationData = [
   {
     id: 1,

@@ -3,6 +3,7 @@ import { PinSvg } from "@/assets/icons/pin-svg";
 import {
   detailsLocationData,
   detailsOutageData,
+  detailsOutageDataSimplified,
   plannedDetailsOutageData,
 } from "@/helpers/data/outage";
 import { useState } from "react";
@@ -94,34 +95,42 @@ const DataDetails = ({ data, isDetailLoading, drawerType }: any) => {
                 <div className="data-details__item-body">
                   <DetailKeyValueList
                     columns={2}
-                    items={detailsOutageData?.map((cfg): DetailItem => {
-                      const key = cfg.value as keyof typeof outageData;
-                      let returnedValue = outageData?.[key];
-                      if (returnedValue) {
-                        if (cfg?.value === "outageStatusTypeId") {
-                          returnedValue =
-                            OutageStatusTypes[Number(returnedValue)];
+                    items={detailsOutageDataSimplified?.map(
+                      (cfg): DetailItem => {
+                        const key = cfg.value as keyof typeof outageData;
+                        let returnedValue = outageData?.[key];
+                        if (returnedValue) {
+                          if (cfg?.value === "outageStatusTypeId") {
+                            returnedValue =
+                              OutageStatusTypes[Number(returnedValue)];
+                          }
+                          if (cfg?.value === "subjectTypeId") {
+                            returnedValue = SubjectTypes[Number(returnedValue)];
+                          }
+                          if (cfg?.value === "outageReasonTypeId") {
+                            returnedValue =
+                              OutageReasonTypes[Number(returnedValue)];
+                          }
+                          if (cfg?.value === "outageCauseTypeId") {
+                            returnedValue =
+                              OutageCauseTypes[Number(returnedValue)];
+                          }
+                             if (
+                               cfg?.value === "startDateTime" ||
+                               cfg?.value === "endDateTime"
+                             ) {
+                               returnedValue = dateFormater(returnedValue as string);
+                             }
                         }
-                        if (cfg?.value === "subjectTypeId") {
-                          returnedValue = SubjectTypes[Number(returnedValue)];
-                        }
-                        if (cfg?.value === "outageReasonTypeId") {
-                          returnedValue =
-                            OutageReasonTypes[Number(returnedValue)];
-                        }
-                        if (cfg?.value === "outageCauseTypeId") {
-                          returnedValue =
-                            OutageCauseTypes[Number(returnedValue)];
-                        }
+                        return {
+                          label: cfg?.title ?? "",
+                          labelSlot: <DetailHoverTable item={cfg} />,
+                          value: t(`Enum.${returnedValue}`, {
+                            defaultValue: returnedValue ?? "-",
+                          }),
+                        };
                       }
-                      return {
-                        label: cfg?.title ?? "",
-                        labelSlot: <DetailHoverTable item={cfg} />,
-                        value: t(`Enum.${returnedValue}`, {
-                          defaultValue: returnedValue ?? "-",
-                        }),
-                      };
-                    })}
+                    )}
                   />
                 </div>
               </div>

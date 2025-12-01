@@ -15,7 +15,7 @@ const MwmoErrorPageContent = ({
   onFallback: () => void;
 }) => {
   const canDashboardText = canDashboard
-    ? "Dashboard'a geri dön"
+    ? "Dashboard'a Dön"
     : " Uygun bir sayfaya git";
   return (
     <div className="dv-error__content-section">

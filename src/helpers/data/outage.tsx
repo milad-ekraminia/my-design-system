@@ -418,6 +418,51 @@ export const plannedDetailsOutageData = [
     value: "cbsId",
   },
 ];
+export const detailsOutageDataSimplified = [
+  {
+    id: 1,
+    title: "Kesinti Numarası",
+    value: "outageId",
+  },
+  {
+    id: 5,
+    title: "Kesinti Durumu",
+    value: "outageStatusTypeId",
+  },
+  {
+    id: 2,
+    title: "Kesinti Başlangıç Zamanı",
+    value: "startDateTime",
+  },
+  {
+    id: 3,
+    title: "Kesinti Bitiş Zamanı",
+    value: "endDateTime",
+  },
+
+
+  {
+    id: 6,
+    title: "Kesinti Kaynağı",
+    value: "parentStationName",
+  },
+  {
+    id: 11,
+    title: "Kesinti Nedeni",
+    value: "outageReasonTypeId",
+  },
+  {
+    id: 12,
+    title: "Kesinti Sebebi",
+    value: "outageCauseTypeId",
+  },
+
+  {
+    id: 9,
+    title: "Şikayet Türü",
+    value: "subjectTypeId",
+  },
+];
 export const detailsLocationData = [
   {
     id: 1,

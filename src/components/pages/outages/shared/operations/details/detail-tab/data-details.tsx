@@ -1,6 +1,10 @@
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import { PinSvg } from "@/assets/icons/pin-svg";
-import { detailsLocationData, detailsOutageData } from "@/helpers/data/outage";
+import {
+  detailsLocationData,
+  detailsOutageData,
+  plannedDetailsOutageData,
+} from "@/helpers/data/outage";
 import { useState } from "react";
 import { Loader } from "@/components/ui/loader/loader";
 import {
@@ -20,62 +24,149 @@ import {
   DetailKeyValueList,
   DetailItem,
 } from "@/components/ui/detail-key-value-list/detail-key-value-list";
+import { dateFormater } from "@/helpers/format-data";
+import { useOutageDetailWithOutage } from "@/hooks/outage/use-get-detail-drawer";
 
 const DataDetails = ({ data, isDetailLoading, drawerType }: any) => {
   const [showModal, setShowModal] = useState(false);
   const { t } = useTranslation();
 
   const { data: addressData, isLoading } = useDetailLocation({
-    stationId: data?.stationId,
+    stationId:
+      drawerType == "plannedOutage" ? data?.data?.stationId : data?.stationId,
   });
-
-  if (isDetailLoading || isLoading) return <Loader />;
+  const { data: outageData, isLoading: outageLoading } =
+    useOutageDetailWithOutage({
+      outageId: data?.data?.outageId,
+      forceEnabled: !!data?.data?.outageId && drawerType == "plannedOutage",
+    });
+  if (isDetailLoading || outageLoading || isLoading) return <Loader />;
 
   return (
     <>
       <div className="data-details">
-        {/* Kesinti Detayları */}
-        <div className="data-details__item">
-          <div className="data-details__item-header">
-            <div className="icon">
-              <AlertSvg stroke="#1570EF" />
+        {drawerType == "plannedOutage" ? (
+          <>
+            <div className="data-details__item">
+              <div className="data-details__item-header">
+                <div className="icon">
+                  <AlertSvg stroke="#1570EF" />
+                </div>
+                <span className="title">Plan Detayları</span>
+              </div>
+              <div className="data-details__item-body">
+                <DetailKeyValueList
+                  columns={2}
+                  items={plannedDetailsOutageData?.map((cfg): DetailItem => {
+                    let returnedValue = data?.data?.[cfg?.value];
+                    if (returnedValue) {
+                      if (
+                        cfg?.value === "plannedEndDateTime" ||
+                        cfg?.value === "plannedStartDateTime"
+                      ) {
+                        returnedValue = dateFormater(returnedValue);
+                      }
+                      if (cfg?.value === "plannedOutageStatusTypeId") {
+                        returnedValue =
+                          PlannedOutageStatusTypes[Number(returnedValue)];
+                      }
+                    }
+
+                    return {
+                      label: cfg?.title ?? "",
+                      labelSlot: <DetailHoverTable item={cfg} />,
+                      value: t(`Enum.${returnedValue}`, {
+                        defaultValue: returnedValue ?? "-",
+                      }),
+                    };
+                  })}
+                />
+              </div>
             </div>
-            <span className="title">Kesinti Detayları</span>
-          </div>
-          <div className="data-details__item-body">
-            <DetailKeyValueList
-              columns={2}
-              items={detailsOutageData?.map((cfg): DetailItem => {
-                let returnedValue = data?.[cfg?.value];
-                if (returnedValue) {
-                  if (cfg?.value === "outageStatusTypeId") {
-                    if (drawerType == "plannedOutage") {
-                      returnedValue = PlannedOutageStatusTypes[returnedValue];
-                    } else {
+            {outageData ? (
+              <div className="data-details__item">
+                <div className="data-details__item-header">
+                  <div className="icon">
+                    <AlertSvg stroke="#1570EF" />
+                  </div>
+                  <span className="title">Kesinti Detayları</span>
+                </div>
+                <div className="data-details__item-body">
+                  <DetailKeyValueList
+                    columns={2}
+                    items={detailsOutageData?.map((cfg): DetailItem => {
+                      const key = cfg.value as keyof typeof outageData;
+                      let returnedValue = outageData?.[key];
+                      if (returnedValue) {
+                        if (cfg?.value === "outageStatusTypeId") {
+                          returnedValue =
+                            OutageStatusTypes[Number(returnedValue)];
+                        }
+                        if (cfg?.value === "subjectTypeId") {
+                          returnedValue = SubjectTypes[Number(returnedValue)];
+                        }
+                        if (cfg?.value === "outageReasonTypeId") {
+                          returnedValue =
+                            OutageReasonTypes[Number(returnedValue)];
+                        }
+                        if (cfg?.value === "outageCauseTypeId") {
+                          returnedValue =
+                            OutageCauseTypes[Number(returnedValue)];
+                        }
+                      }
+                      return {
+                        label: cfg?.title ?? "",
+                        labelSlot: <DetailHoverTable item={cfg} />,
+                        value: t(`Enum.${returnedValue}`, {
+                          defaultValue: returnedValue ?? "-",
+                        }),
+                      };
+                    })}
+                  />
+                </div>
+              </div>
+            ) : null}
+          </>
+        ) : null}
+        {drawerType == "outage" ? (
+          <div className="data-details__item">
+            <div className="data-details__item-header">
+              <div className="icon">
+                <AlertSvg stroke="#1570EF" />
+              </div>
+              <span className="title">Kesinti Detayları</span>
+            </div>
+            <div className="data-details__item-body">
+              <DetailKeyValueList
+                columns={2}
+                items={detailsOutageData?.map((cfg): DetailItem => {
+                  let returnedValue = data?.[cfg?.value];
+                  if (returnedValue) {
+                    if (cfg?.value === "outageStatusTypeId") {
                       returnedValue = OutageStatusTypes[returnedValue];
                     }
+                    if (cfg?.value === "subjectTypeId") {
+                      returnedValue = SubjectTypes[returnedValue];
+                    }
+                    if (cfg?.value === "outageReasonTypeId") {
+                      returnedValue = OutageReasonTypes[returnedValue];
+                    }
+                    if (cfg?.value === "outageCauseTypeId") {
+                      returnedValue = OutageCauseTypes[returnedValue];
+                    }
                   }
-                  if (cfg?.value === "subjectTypeId") {
-                    returnedValue = SubjectTypes[returnedValue];
-                  }
-                  if (cfg?.value === "outageReasonTypeId") {
-                    returnedValue = OutageReasonTypes[returnedValue];
-                  }
-                  if (cfg?.value === "outageCauseTypeId") {
-                    returnedValue = OutageCauseTypes[returnedValue];
-                  }
-                }
-                return {
-                  label: cfg?.title ?? "",
-                  labelSlot: <DetailHoverTable item={cfg} />,
-                  value: t(`Enum.${returnedValue}`, {
-                    defaultValue: returnedValue ?? "-",
-                  }),
-                };
-              })}
-            />
+                  return {
+                    label: cfg?.title ?? "",
+                    labelSlot: <DetailHoverTable item={cfg} />,
+                    value: t(`Enum.${returnedValue}`, {
+                      defaultValue: returnedValue ?? "-",
+                    }),
+                  };
+                })}
+              />
+            </div>
           </div>
-        </div>
+        ) : null}
 
         <div className="data-details__item">
           <div className="data-details__item-header">
@@ -110,14 +201,14 @@ const DataDetails = ({ data, isDetailLoading, drawerType }: any) => {
           </div>
           <div className="data-details__item-body">
             <div style={{ width: "50%" }}>
-            <DetailKeyValueList
-              columns={1}
-              items={detailsLocationData?.map((cfg): DetailItem => {
-                const returnedValue =
-                  addressData?.responseList?.[0]?.[cfg?.value];
-                return {
-                  label: cfg?.title ?? "",
-                  value: returnedValue ?? "-",
+              <DetailKeyValueList
+                columns={1}
+                items={detailsLocationData?.map((cfg): DetailItem => {
+                  const returnedValue =
+                    addressData?.responseList?.[0]?.[cfg?.value];
+                  return {
+                    label: cfg?.title ?? "",
+                    value: returnedValue ?? "-",
                   };
                 })}
               />

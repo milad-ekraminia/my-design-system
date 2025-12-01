@@ -4,10 +4,19 @@ import CustomErrorButtons from "./error-group-buttons/error-group-buttons";
 const MwmoErrorPageContent = ({
   status,
   text,
+  canDashboard,
+  onDashboard,
+  onFallback,
 }: {
   status: number;
   text: string;
+  canDashboard: boolean;
+  onDashboard: () => void;
+  onFallback: () => void;
 }) => {
+  const canDashboardText = canDashboard
+    ? "Dashboard'a geri dön"
+    : " Uygun bir sayfaya git";
   return (
     <div className="dv-error__content-section">
       <div className="dv-error__content-section__content">
@@ -19,7 +28,10 @@ const MwmoErrorPageContent = ({
           </div>
           <CustomErrorButtons
             isPending={false}
-            confirmButtonText={"Dashboard'a geri dön"}
+            confirmButtonText={canDashboardText}
+            onDashboard={onDashboard}
+            onFallback={onFallback}
+            canDashboard={canDashboard}
           />
         </div>
       </div>

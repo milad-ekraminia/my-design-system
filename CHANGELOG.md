@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.8.0] - 2025-12-01
+
+- Planlı Kesinti - Kesinti Detay - Detay bilgileri Plan Detayları ve Kesinti Detayları olarak ayrıldı.
+- Realtime notification
+  - Ekranda kalma süresi 5 ten 10'a çıkarıldı.
+  - Bildirim durdurulduğunda, ekrandakilerin kaldırılması sağlandı.
+  - Hover durumunda bildirimin kaybolmaması sağlandı.
+- Görüntüleme izinleri olmayan sayfalara url üzerinden erişim sağlanmaması için koşul eklendi. 403 sayfa yönlendirmesi sağlandı.
+
 ## [1.7.4] - 2025-11-30
 
 - Kesintiye ata kontrol api response için loader eklendi.

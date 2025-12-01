@@ -6,7 +6,7 @@ const Footer = () => {
       <h4 className="footer__info">
         SOMS <span>- Kesinti Yönetim Sistemi</span>
       </h4>
-      <h5 className="footer__year">versiyon 1.7.4</h5>
+      <h5 className="footer__year">versiyon 1.8.0</h5>
     </footer>
   );
 };

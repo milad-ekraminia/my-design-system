@@ -1,5 +1,4 @@
 import {
-  getData,
   getFormDataPost,
 } from "@/lib/api-method/api-method-functions";
 import { TableFilter } from "@/types/table-filter";
@@ -85,21 +84,3 @@ export async function PostDateChange({ dataParams, outageId }: Params) {
     },
   });
 }
-// "filtersAndSorting": {
-// "filtersAndSorting": {
-// "filters": [
-// {
-// "key": "string",
-// "value": "string",
-// "filterType": "string"
-// }
-// ],
-// "pageNumber": 0,
-// "pageSize": 0,
-// "sorting": "string"
-// }
-// },
-// "outageId": 152593,
-// "startDateTime": "2025-11-09 01:14",
-// "endDateTime": "2025-11-09 01:15"
-// }}

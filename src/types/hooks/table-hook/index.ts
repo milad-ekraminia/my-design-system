@@ -1,7 +1,7 @@
 
 export type TableQueryResult<T> =
   | {
-      data: { items: T[]; totalCount: number };
+      data: { items: T[]; totalCount: number; extraProperties?: any };
       totalPages: number;
       currentPage?: number;
     }

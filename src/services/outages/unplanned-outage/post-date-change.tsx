@@ -29,10 +29,7 @@ export async function PostDateChangeNotificationImpact({
   appliedFilters,
   sorting,
 }: NotificationImpact) {
-    console.log(
-      "🚀 ~ PostDateChangeNotificationImpact ~ dataParams:",
-      dataParams
-    );
+
   const normalizedFilters = appliedFilters.map((filter) => {
     let normalizedValue = filter.value;
 
@@ -63,7 +60,7 @@ export async function PostDateChangeNotificationImpact({
 
 
   return await getFormDataPost({
-    endPoint: `outage-dates-change-notification-impact/${outageId}?startDateTime=${dataParams.startDateTime}&endDateTime=${dataParams.endDateTime}`,
+    endPoint: `outage-dates-change-notification-impact`,
     type: "post",
     formData: {
       filtersAndSorting: {
@@ -72,13 +69,37 @@ export async function PostDateChangeNotificationImpact({
         pageSize,
         sorting: sortingString,
       },
+      outageId,
+      startDateTime:dataParams?.startDateTime,
+      endDateTime:dataParams?.endDateTime,
     },
   });
 }
 export async function PostDateChange({ dataParams, outageId }: Params) {
-  return await getData({
-    endPoint: `outage-dates-change/${outageId}`,
+  return await getFormDataPost({
+    endPoint: `outage-dates-change`,
     type: "post",
-    dataParams: dataParams,
+    formData: {
+      outageId,
+      ...dataParams,
+    },
   });
 }
+// "filtersAndSorting": {
+// "filtersAndSorting": {
+// "filters": [
+// {
+// "key": "string",
+// "value": "string",
+// "filterType": "string"
+// }
+// ],
+// "pageNumber": 0,
+// "pageSize": 0,
+// "sorting": "string"
+// }
+// },
+// "outageId": 152593,
+// "startDateTime": "2025-11-09 01:14",
+// "endDateTime": "2025-11-09 01:15"
+// }}

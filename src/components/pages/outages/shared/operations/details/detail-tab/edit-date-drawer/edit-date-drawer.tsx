@@ -24,6 +24,7 @@ import { ClearSvg } from "@/assets/icons/clear-svg";
 import { dateChangeTabColumn } from "@/helpers/data/outage";
 import { useTranslation } from "react-i18next";
 import { openDrawer } from "@/store/app/drawer-slice";
+import { useToast } from "@/providers/toast-provider";
 
 interface EditDateDrawerProps {
   data: any;
@@ -37,6 +38,7 @@ export const EditDateDrawer = ({
 }: EditDateDrawerProps) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
+  const { showToast } = useToast();
 
   const tableName = "unPlannedOutageChangeDatess";
   const [formValues, setFormValues] = useState({
@@ -92,11 +94,11 @@ export const EditDateDrawer = ({
       pageSize,
       outageId: data?.outageId,
       appliedFilters: filters,
-      dataParams: formValues,
-      // dataParams: {
-      //   startDateTime: "2025-11-05 01:14",
-      //   endDateTime: "2025-11-06 01:15",
-      // },
+      // dataParams: formValues,
+      dataParams: {
+        startDateTime: "2025-11-09 01:14",
+        endDateTime: "2025-11-09 01:15",
+      },
       enabledFetch:
         !!isOpen && !!formValues?.startDateTime && !!formValues?.endDateTime,
       sorting: sort,
@@ -168,14 +170,35 @@ export const EditDateDrawer = ({
     setPage(0);
   };
   const submitChanges = () => {
-    postDateChange.mutate({
-      outageId: data?.outageId,
-      dataParams: {
-        ...formValues,
+    postDateChange.mutate(
+      {
+        outageId: data?.outageId,
+        dataParams: {
+          ...formValues,
+        },
       },
-    });
+      {
+        onSuccess: (data) => {
+          console.log("🚀 ~ submitChanges ~ data:", data)
+          const { responseMessage, responseStatusCode } = data ?? {};
+          if (responseStatusCode === 600) {
+            showToast(responseMessage, "success");
+          } else {
+            showToast(responseMessage ?? "İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+          }
+          onClose();
+        },
+        onError: (error: any) => {
+          const responseMessage =
+            error?.response?.data?.responseMessage ?? "İşlem Başarısız"; // Fallback message
+
+          showToast(responseMessage, "error");
+          onClose();
+        },
+      }
+    );
   };
-  console.log("🚀 ~ EditDateDrawer ~ data:", tableData);
+
   return (
     <Drawer
       isOpen={isOpen}

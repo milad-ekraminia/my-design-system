@@ -1831,7 +1831,7 @@ export const dateChangeTabColumn = (
   {
     header: "Mahalle",
     accessorKey: "neighbourhood",
-    size: 120,
+    size: 100,
 
     filterComponent: () => {
       const existingFilter = appliedFilters.find(

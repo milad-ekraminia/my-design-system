@@ -1,6 +1,7 @@
 import { AlertSvg } from "@/assets/icons/alert-svg";
 import { PinSvg } from "@/assets/icons/pin-svg";
 import {
+  detailsDateData,
   detailsLocationData,
   detailsOutageData,
   detailsOutageDataSimplified,
@@ -27,9 +28,12 @@ import {
 } from "@/components/ui/detail-key-value-list/detail-key-value-list";
 import { dateFormater } from "@/helpers/format-data";
 import { useOutageDetailWithOutage } from "@/hooks/outage/use-get-detail-drawer";
+import { ClockSvg } from "@/assets/icons/clock-svg";
+import { EditDateDrawer } from "./edit-date-drawer/edit-date-drawer";
 
 const DataDetails = ({ data, isDetailLoading, drawerType }: any) => {
   const [showModal, setShowModal] = useState(false);
+  const [openDrawer, setOpenDrawer] = useState(false);
   const { t } = useTranslation();
 
   const { data: addressData, isLoading } = useDetailLocation({
@@ -115,12 +119,14 @@ const DataDetails = ({ data, isDetailLoading, drawerType }: any) => {
                             returnedValue =
                               OutageCauseTypes[Number(returnedValue)];
                           }
-                             if (
-                               cfg?.value === "startDateTime" ||
-                               cfg?.value === "endDateTime"
-                             ) {
-                               returnedValue = dateFormater(returnedValue as string);
-                             }
+                          if (
+                            cfg?.value === "startDateTime" ||
+                            cfg?.value === "endDateTime"
+                          ) {
+                            returnedValue = dateFormater(
+                              returnedValue as string
+                            );
+                          }
                         }
                         return {
                           label: cfg?.title ?? "",
@@ -224,6 +230,59 @@ const DataDetails = ({ data, isDetailLoading, drawerType }: any) => {
             </div>
           </div>
         </div>
+        {drawerType == "outage" ? (
+          <div className="data-details__item">
+            <div className="data-details__item-header">
+              <div className="data-details__item-header-with-action">
+                <div className="header-title">
+                  <div className="icon">
+                    <ClockSvg stroke="#1570EF" />
+                  </div>
+                  <span className="title">Zaman Detayları </span>
+                </div>
+                <button
+                  // className="header-action"
+                  className={getClassNames("header-action", [])}
+                  onClick={() => {
+                    setOpenDrawer(true);
+                  }}
+                >
+                  <EditPenSvg
+                  // stroke={
+                  //   data?.outageStatusTypeId != 1 ? "#98A2B3" : undefined
+                  // }
+                  />
+                  <span>Düzenle</span>
+                  <div className="header-action-tooltip">
+                    <span className="text">
+                      {/* Sadece aktif kesintilerin adres bilgisi düzenlenebilir. */}
+                    </span>
+                  </div>
+                </button>
+              </div>
+            </div>
+            <div className="data-details__item-body">
+              <div style={{ width: "50%" }}>
+                <DetailKeyValueList
+                  columns={1}
+                  items={detailsDateData?.map((cfg): DetailItem => {
+                    let returnedValue = data?.[cfg?.value];
+                    if (
+                      cfg?.value === "startDateTime" ||
+                      cfg?.value === "endDateTime"
+                    ) {
+                      returnedValue = dateFormater(returnedValue);
+                    }
+                    return {
+                      label: cfg?.title ?? "",
+                      value: returnedValue ?? "-",
+                    };
+                  })}
+                />
+              </div>
+            </div>
+          </div>
+        ) : null}
       </div>
 
       <EditDataDetail
@@ -232,6 +291,7 @@ const DataDetails = ({ data, isDetailLoading, drawerType }: any) => {
         data={data}
         addressData={addressData}
       />
+      <EditDateDrawer isOpen={openDrawer} onClose={()=>{setOpenDrawer(false)}} data={data} />
     </>
   );
 };

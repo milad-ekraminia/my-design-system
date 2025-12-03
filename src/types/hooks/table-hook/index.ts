@@ -15,6 +15,7 @@ export type TableQueryResult<T> =
 export type SortType = { field: string; direction: "Asc" | "Desc" };
 
 export type NormalizedTableData<T> = {
+  extraProperties?: any;
   items: T[];
   totalCount: number;
   totalPages: number;

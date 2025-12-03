@@ -440,7 +440,6 @@ export const detailsOutageDataSimplified = [
     value: "endDateTime",
   },
 
-
   {
     id: 6,
     title: "Kesinti Kaynağı",
@@ -478,6 +477,23 @@ export const detailsLocationData = [
     id: 3,
     title: "Mahalle",
     value: "neighbourhood",
+  },
+];
+export const detailsDateData = [
+  {
+    id: 1,
+    title: "Başlangıç Zamanı",
+    value: "startDateTime",
+  },
+  {
+    id: 2,
+    title: "Bitiş Zamanı",
+    value: "endDateTime",
+  },
+  {
+    id: 3,
+    title: "Kesinti Süresi",
+    value: "durationInHours",
   },
 ];
 export const detailsCompletionData = [
@@ -1731,6 +1747,141 @@ export const tierListsTabColumn = (
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
           onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+];
+export const dateChangeTabColumn = (
+  handleRowClick: (rowData: number) => void,
+  t: any,
+  onFilterChange: (
+    key: string,
+    filterType: string,
+    value: string | number | { start?: string; end?: string }
+  ) => void,
+  appliedFilters: TableFilter[] = []
+) => [
+  {
+    header: "Bildirim ID'si",
+    accessorKey: "id",
+    size: 120,
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find((f) => f.key === "id");
+
+      return (
+        <TextFilter
+          columnKey="id"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+    cell: ({ row }: any) => {
+      const info = row.original;
+      return (
+        <button
+          className="outage-document-cell linked-button"
+          onClick={() => handleRowClick(info)}
+        >
+          <span>{info?.id}</span>
+        </button>
+      );
+    },
+  },
+  {
+    header: "Şehir",
+    accessorKey: "city",
+    size: 120,
+
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find((f) => f.key === "city");
+
+      return (
+        <TextFilter
+          columnKey="city"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+  // 1. İlçe - Dropdown
+  {
+    header: "İlçe",
+    accessorKey: "district",
+    size: 120,
+
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find((f) => f.key === "district");
+
+      return (
+        <TextFilter
+          columnKey="district"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+  // 2. Mahalle/Semt - Input
+  {
+    header: "Mahalle",
+    accessorKey: "neighbourhood",
+    size: 120,
+
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "neighbourhood"
+      );
+
+      return (
+        <TextFilter
+          columnKey="neighbourhood"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+  {
+    header: "Kaynak Kodu",
+    accessorKey: "sourceSystemName",
+    size: 120,
+
+    cell: ({ row }: any) => {
+      const raw = row.original; // your ISO date string
+      const sourceKey = SourceSystems[raw?.sourceSystemName]; // e.g., "WFM"
+      const translated = sourceKey
+        ? t(`Enum.${sourceKey}`, { defaultValue: sourceKey })
+        : "-";
+      console.log(
+        "🚀 ~ dateChangeTabColumn ~ translated:",
+        translated,
+        sourceKey
+      );
+      return <>{translated}</>;
+    },
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "sourceSystemName"
+      );
+
+      return (
+        <MultiSelectInput
+          options={enumToOptions(SourceSystems).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
+          setValue={(value: any) =>
+            onFilterChange("sourceSystemName", "equals", value)
+          }
+          selected={existingFilter?.value as any}
         />
       );
     },

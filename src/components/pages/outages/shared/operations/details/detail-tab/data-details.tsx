@@ -79,7 +79,12 @@ const DataDetails = ({ data, isDetailLoading, drawerType }: any) => {
 
                     return {
                       label: cfg?.title ?? "",
-                      labelSlot: <DetailHoverTable item={cfg} />,
+                      labelSlot: (
+                        <DetailHoverTable
+                          item={cfg}
+                          data={plannedDetailsOutageData}
+                        />
+                      ),
                       value: t(`Enum.${returnedValue}`, {
                         defaultValue: returnedValue ?? "-",
                       }),
@@ -130,7 +135,9 @@ const DataDetails = ({ data, isDetailLoading, drawerType }: any) => {
                         }
                         return {
                           label: cfg?.title ?? "",
-                          labelSlot: <DetailHoverTable item={cfg} />,
+                          labelSlot: (
+                            <DetailHoverTable item={cfg} data={outageData} />
+                          ),
                           value: t(`Enum.${returnedValue}`, {
                             defaultValue: returnedValue ?? "-",
                           }),
@@ -172,7 +179,7 @@ const DataDetails = ({ data, isDetailLoading, drawerType }: any) => {
                   }
                   return {
                     label: cfg?.title ?? "",
-                    labelSlot: <DetailHoverTable item={cfg} />,
+                    labelSlot: <DetailHoverTable item={cfg} data={data} />,
                     value: t(`Enum.${returnedValue}`, {
                       defaultValue: returnedValue ?? "-",
                     }),

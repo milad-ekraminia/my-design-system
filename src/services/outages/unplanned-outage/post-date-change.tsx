@@ -1,6 +1,4 @@
-import {
-  getFormDataPost,
-} from "@/lib/api-method/api-method-functions";
+import { getFormDataPost } from "@/lib/api-method/api-method-functions";
 import { TableFilter } from "@/types/table-filter";
 interface DataParams {
   startDateTime: string;
@@ -28,7 +26,6 @@ export async function PostDateChangeNotificationImpact({
   appliedFilters,
   sorting,
 }: NotificationImpact) {
-
   const normalizedFilters = appliedFilters.map((filter) => {
     let normalizedValue = filter.value;
 
@@ -53,24 +50,23 @@ export async function PostDateChangeNotificationImpact({
 
   const filters = [...normalizedFilters];
 
-  const sortingString = sorting
-    ? `${sorting.field} ${sorting.direction}`
-    : "outageId Desc";
-
+  const sortingString = sorting ? `${sorting.field} ${sorting.direction}` : "";
 
   return await getFormDataPost({
     endPoint: `outage-dates-change-notification-impact`,
     type: "post",
     formData: {
       filtersAndSorting: {
-        filters,
-        pageNumber: page,
-        pageSize,
-        sorting: sortingString,
+        filtersAndSorting: {
+          filters,
+          pageNumber: page,
+          pageSize,
+          sorting: sortingString,
+        },
       },
       outageId,
-      startDateTime:dataParams?.startDateTime,
-      endDateTime:dataParams?.endDateTime,
+      startDateTime: dataParams?.startDateTime,
+      endDateTime: dataParams?.endDateTime,
     },
   });
 }

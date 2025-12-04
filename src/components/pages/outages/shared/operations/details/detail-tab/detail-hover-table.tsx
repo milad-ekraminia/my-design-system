@@ -1,35 +1,35 @@
-const tableData = [
-  {
-    type: "Kentsel",
-    rows: [
-      { gerilim: "OG", sayi: 195 },
-      { gerilim: "AG", sayi: 363 },
-    ],
-  },
-  {
-    type: "Kentaltı",
-    rows: [
-      { gerilim: "OG", sayi: 0 },
-      { gerilim: "AG", sayi: 0 },
-    ],
-  },
-  {
-    type: "Kırsal",
-    rows: [
-      { gerilim: "OG", sayi: 3 },
-      { gerilim: "AG", sayi: 0 },
-    ],
-  },
-  {
-    type: "Toplam",
-    rows: [
-      { gerilim: "OG", sayi: 198 },
-      { gerilim: "AG", sayi: 363 },
-    ],
-    isTotal: true,
-  },
-];
-export const DetailHoverTable = ({ item }: { item: any }) => {
+export const DetailHoverTable = ({ item, data }: { item: any; data: any }) => {
+  const tableData = [
+    {
+      type: "Kentsel",
+      rows: [
+        { gerilim: "OG", sayi: data?.kentselOgCount ?? 0 },
+        { gerilim: "AG", sayi: data?.kentselAgCount ?? 0 },
+      ],
+    },
+    {
+      type: "Kentaltı",
+      rows: [
+        { gerilim: "OG", sayi: data?.kentaltiOgCount ?? 0 },
+        { gerilim: "AG", sayi: data?.kentaltiAgCount ?? 0 },
+      ],
+    },
+    {
+      type: "Kırsal",
+      rows: [
+        { gerilim: "OG", sayi: data?.kirsalOgCount ?? 0 },
+        { gerilim: "AG", sayi: data?.kirsalAgCount ?? 0 },
+      ],
+    },
+    {
+      type: "Toplam",
+      rows: [
+        { gerilim: "OG", sayi: data?.toplamOgCount ?? 0 },
+        { gerilim: "AG", sayi: data?.toplamAgCount ?? 0 },
+      ],
+      isTotal: true,
+    },
+  ];
   return (
     <div className="hover-table-wrapper">
       <span className="hover-trigger">{item?.Icon}</span>

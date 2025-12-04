@@ -94,11 +94,11 @@ export const EditDateDrawer = ({
       pageSize,
       outageId: data?.outageId,
       appliedFilters: filters,
-      // dataParams: formValues,
-      dataParams: {
-        startDateTime: "2025-11-09 01:14",
-        endDateTime: "2025-11-09 01:15",
-      },
+      dataParams: formValues,
+      // dataParams: {
+      //   startDateTime: "2025-11-09 01:14",
+      //   endDateTime: "2025-11-09 01:15",
+      // },
       enabledFetch:
         !!isOpen && !!formValues?.startDateTime && !!formValues?.endDateTime,
       sorting: sort,
@@ -179,12 +179,14 @@ export const EditDateDrawer = ({
       },
       {
         onSuccess: (data) => {
-          console.log("🚀 ~ submitChanges ~ data:", data)
           const { responseMessage, responseStatusCode } = data ?? {};
           if (responseStatusCode === 600) {
             showToast(responseMessage, "success");
           } else {
-            showToast(responseMessage ?? "İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+            showToast(
+              responseMessage ?? "İşleminiz başarıyla gerçekleştirilmiştir.",
+              "success"
+            );
           }
           onClose();
         },

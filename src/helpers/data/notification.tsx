@@ -673,10 +673,3 @@ export const cancelationReasonsOptions = [
     id: 2,
   },
 ];
-export const notificationForward = [
-  {
-    title: "İl",
-    value: "Diyarbakır",
-  },
-  { title: "İlçe", value: "Sur" },
-];

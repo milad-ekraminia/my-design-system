@@ -254,7 +254,7 @@ const NotificationOperationsContent = ({
           [true, "disabled"],
         ])}
         // disabled={IsMultiple}
-        // disabled={true}
+        disabled={true}
         onClick={() => {
           optionsHandler("forward");
         }}

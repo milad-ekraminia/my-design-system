@@ -1,7 +1,13 @@
 import Drawer from "@/components/ui/drawer/drawer";
 import SelectInput from "@/components/ui/input/select-input/select-input";
-import { useFetchForwardNotificationOptions } from "@/hooks/notifications/use-forward-notification";
+import {
+  useFetchForwardNotificationOptions,
+  usePostForwardNotification,
+} from "@/hooks/notifications/use-forward-notification";
+import { useToast } from "@/providers/toast-provider";
 import { openDrawer } from "@/store/app/drawer-slice";
+import { useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { useDispatch } from "react-redux";
 interface ForwardNotificationProps {
   isOpen: boolean;
@@ -11,20 +17,43 @@ interface ForwardNotificationProps {
     type: string;
   };
   notificationId: number;
+  notifData: any;
 }
 const ForwardNotification = ({
   isOpen,
   onClose,
   drawerValues,
   notificationId,
+  notifData,
 }: ForwardNotificationProps) => {
-  const submitHandler = () => {
-    onClose();
-  };
+  const { showToast } = useToast();
+  const submitForwardNotification = usePostForwardNotification();
   const dispatch = useDispatch();
+  const queryClient = useQueryClient();
+
+  const [value, setValue] = useState('');
+
   const { data, isLoading } = useFetchForwardNotificationOptions({
     enabledFetching: isOpen,
   });
+  const submitHandler = () => {
+    submitForwardNotification.mutate(
+      {
+        notificationId,
+        newOperationCenterId: value as any,
+      },
+      {
+        onSuccess() {
+          queryClient.invalidateQueries({
+            queryKey: ["NotificationGrid"],
+          });
+          showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+          setValue('');
+          onClose();
+        },
+      }
+    );
+  };
   const idClickHandler = (value: any) => {
     dispatch(
       openDrawer({
@@ -35,6 +64,9 @@ const ForwardNotification = ({
       })
     );
   };
+  const item = notifData?.find(
+    (item: any) => item.notificationId == notificationId
+  );
   return (
     <Drawer
       isOpen={isOpen}
@@ -42,6 +74,7 @@ const ForwardNotification = ({
       onSubmit={submitHandler}
       title={drawerValues?.title}
       closeBtnText="Vazgeç"
+      disableSubmitButton={!value}
     >
       <div className="forward-notification">
         <div className="forward-notification__content">
@@ -49,7 +82,7 @@ const ForwardNotification = ({
             Kayıtlı Operasyon Birimi:{" "}
           </span>
           <span className="forward-notification__content-id-value">
-            Diyarbakır Genel Merkezi{" "}
+            {item?.operationCenterName ?? "-"}
           </span>
         </div>
         <div className="forward-notification__forwarding">
@@ -66,8 +99,9 @@ const ForwardNotification = ({
             <SelectInput
               placeholder="Operasyon Merkezi seçiniz."
               label="Operasyon Merkezi"
-              setValue={() => {}}
+              setValue={setValue}
               isLoading={isLoading}
+              selected={value}
               options={
                 data?.data?.items?.map((item: any) => ({
                   displayName: item?.operationCenterName,

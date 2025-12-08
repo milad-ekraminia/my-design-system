@@ -250,19 +250,15 @@ const NotificationOperationsContent = ({
       )}
       <button
         className={getClassNames("menu-item", [
-          // [selectLength != 1, "disabled"],
-          [true, "disabled"],
+          [selectLength != 1, "disabled"],
         ])}
-        // disabled={IsMultiple}
-        disabled={true}
+        disabled={selectLength != 1}
         onClick={() => {
           optionsHandler("forward");
         }}
       >
-        {" "}
         <div className="menu-item__tooltip">
-          <span>Bu operasyon ilerleyen versiyonlarda aktif olacaktır.</span>
-          {/* <span>{tooltipHandler("one")} </span> */}
+          <span>{tooltipHandler("one")} </span>
         </div>
         <div className="menu-item-text">
           <div className="menu-item-text-title">

@@ -32,6 +32,11 @@
   &__label {
     @include text-style(text-tertiary-600, text-md, 400, text-md);
     white-space: nowrap;
+    @include flex-center(flex-start, center);
+    gap: var(--spacing-xxs);
+    .hover-table-wrapper {
+      @include flex-center(flex-start, center);
+    }
   }
 
   &__dots {

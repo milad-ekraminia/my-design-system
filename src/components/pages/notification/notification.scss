@@ -101,9 +101,9 @@
     gap: var(--spacing-xxs);
     flex-wrap: wrap;
   }
-  &__loading{
+  &__loading {
     min-width: 550px;
-      max-width: 650px;
+    max-width: 650px;
     @include text-style(text-tertiary-600, text-md, 400, text-md);
     @include flex-center(flex-start, center);
     gap: var(--spacing-xxs);
@@ -261,48 +261,25 @@
   gap: var(--spacing-2xl);
   padding: var(--spacing-xl);
   height: 100%;
-  &__unit {
-    @include flex-center(flex-start, center);
-    @include border-style(var(--border-secondary), var(--radius-md));
-    flex-direction: column;
-    width: 100%;
-    &-header {
+  &__content {
+    @include flex-center(space-between, flex-start);
+    padding: var(--spacing-xl) var(--spacing-lg);
+
+    align-self: stretch;
+    border-radius: var(--radius-md);
+background: var(--bg-brand-primary);
+    &-id {
       @include flex-center(flex-start, center);
+      padding: var(--spacing-xl) var(--spacing-lg);
       gap: var(--spacing-md);
-      width: 100%;
-      padding: var(--spacing-lg) var(--spacing-xl);
-      border-bottom: 1px solid var(--border-secondary);
-      @include text-style(text-secondary-700, text-lg, 500, text-lg);
-      .icon {
-        background-color: var(--bg-brand-secondary);
-        border-radius: 100%;
-        width: 40px;
-        height: 40px;
-        @include flex-center(center, center);
+      align-self: stretch;
+      border-radius: var(--radius-md);
+      background: var(--bg-brand-primary);
+      &-title {
+        @include text-style(text-brand-secondary-700, text-md, 400, text-md);
       }
-    }
-    &-body {
-      width: 100%;
-      background-color: var(--bg-secondary-alt);
-      padding: var(--spacing-xl);
-      @include flex-center(flex-start, center);
-      gap: var(--spacing-xl);
-      flex-wrap: wrap;
-      border-radius: 0 0 var(--radius-md) var(--radius-md);
-      .item {
-        @include border-style(var(--border-secondary), var(--radius-xs));
-        @include flex-center(flex-start, flex-start);
-        flex-direction: column;
-        background: var(--bg-primary);
-        padding: var(--spacing-lg) var(--spacing-xl);
-        gap: var(--spacing-sm);
-        min-width: 130px;
-        .title {
-          @include text-style(text-secondary-700, text-sm, 500, text-sm);
-        }
-        .value {
-          @include text-style(text-secondary-700, text-md, 400, text-md);
-        }
+      &-value {
+        @include text-style(text-brand-secondary-700, text-md, 600, text-md);
       }
     }
   }
@@ -320,10 +297,10 @@
       gap: var(--radius-md);
       width: 100%;
       .title {
-        @include text-style(text-primary-900, text-lg, 600, text-lg);
+        @include text-style(text-secondary-700, text-lg, 500, text-lg);
       }
       .description {
-        @include text-style(text-tertiary-600, text-md, 400, text-md);
+        @include text-style(text-brand-600, text-md, 400, text-md);
       }
     }
     &-body {

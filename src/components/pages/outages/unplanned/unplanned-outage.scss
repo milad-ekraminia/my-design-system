@@ -958,7 +958,7 @@
     }
     .message-item {
       @include flex-center(flex-start, flex-start);
-      padding: var(--spacing-xl) ;
+      padding: var(--spacing-xl);
       gap: var(--spacing-md);
       align-self: stretch;
       @include border-style(var(--border-tertiary), var(--radius-xl));
@@ -1003,5 +1003,81 @@
         height: fit-content;
       }
     }
+  }
+}
+.date-drawer {
+  @include flex-center(flex-start, flex-start);
+  flex-direction: column;
+  gap: var(--spacing-3xl);
+  &__info {
+    @include flex-center(flex-start, flex-start);
+    flex-direction: column;
+    align-self: stretch;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    background: var(--bg-brand-primary);
+    .header {
+      @include flex-center(flex-start, center);
+      gap: var(--spacing-md);
+      @include text-style(text-brand-tertiary-600, text-md, 600, text-md);
+    }
+    .body {
+      @include text-style(text-brand-secondary-700, text-md, 400, text-md);
+    }
+  }
+  &__form {
+    width: 100%;
+    @include flex-center(flex-start, flex-start);
+    flex-direction: column;
+    gap: var(--spacing-3xl);
+    .dates-inputs {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      align-self: stretch;
+      width: 100%;
+    }
+  }
+  &__detail {
+    width: 100%;
+    padding-top: var(--spacing-3xl);
+    border-top: 1px dashed var(--border-primary);
+    @include flex-center(flex-start, flex-start);
+    flex-direction: column;
+    gap: var(--spacing-3xl);
+    .time-difference {
+      @include flex-center(flex-start, flex-start);
+      gap: var(--spacing-md);
+      padding: var(--spacing-xl);
+      align-self: stretch;
+      border-radius: var(--radius-md);
+      background: #ecfdf3;
+      .data {
+        @include flex-center(flex-start, flex-start);
+        gap: var(--spacing-lg);
+        .title {
+          @include text-style(text-success-primary-600, text-md, 500, text-md);
+        }
+        .value {
+          @include text-style(text-success-primary-600, text-md, 600, text-md);
+        }
+      }
+    }
+  }
+  &__table {
+    width: 100%;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+  }
+  .table-detail {
+    @include flex-center(flex-start, flex-start);
+    padding: var(--spacing-xl) var(--spacing-lg);
+    gap: var(--spacing-md);
+    align-self: stretch;
+    border-radius: var(--radius-md);
+    background: #fffaeb;
+    @include text-style(text-warning-primary-600, text-md, 600, text-md);
   }
 }

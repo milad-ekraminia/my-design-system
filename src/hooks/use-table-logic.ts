@@ -1,8 +1,11 @@
 import { useEffect, useState, useMemo } from "react";
 import { FilterItem } from "@/store/app/filter-slice";
 import { UseQueryResult } from "@tanstack/react-query";
-import { NormalizedTableData, SortType, TableQueryResult } from "@/types/hooks/table-hook";
-
+import {
+  NormalizedTableData,
+  SortType,
+  TableQueryResult,
+} from "@/types/hooks/table-hook";
 
 type UseTableLogicProps<T> = {
   removeFilterByKey: (key: string) => void;
@@ -13,10 +16,10 @@ type UseTableLogicProps<T> = {
     pageSize: number,
     filters: FilterItem[],
     sort?: SortType | null,
-    enabledFetch?:boolean
+    enabledFetch?: boolean
   ) => UseQueryResult<TableQueryResult<T>, Error>;
   getRowId: (item: T) => number;
-  enabledFetch?:boolean;
+  enabledFetch?: boolean;
 };
 
 export const useTableLogic = <T>({
@@ -45,13 +48,13 @@ export const useTableLogic = <T>({
   const normalizedData: NormalizedTableData<T> = useMemo(() => {
     if (!data)
       return { items: [], totalCount: 0, totalPages: 0, currentPage: 0 };
-
     if ("data" in data) {
       return {
         items: data.data.items,
         totalCount: data.data.totalCount,
         totalPages: data.totalPages,
         currentPage: data.currentPage ?? 0,
+        extraProperties: { ...data?.data?.extraProperties },
       };
     }
 

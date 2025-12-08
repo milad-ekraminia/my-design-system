@@ -158,6 +158,7 @@ const NotificationOperationsSections = ({
           setForwardDrawer(false);
         }}
         drawerValues={drawerValues}
+        notificationId={selectedRows[0]}
       />
       <SeperateInterruption
         onClose={() => {

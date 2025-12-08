@@ -40,6 +40,9 @@
         background: var(--bg-brand-secondary);
         border-radius: var(--radius-full);
       }
+      &-hidden{
+        display: none;
+      }
     }
     &-content {
       flex-grow: 1;

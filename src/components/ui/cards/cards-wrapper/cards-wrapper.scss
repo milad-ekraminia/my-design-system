@@ -10,6 +10,9 @@
   &-notification-outage {
     @include grid-layout(3);
   }
+  &-unplanned-outage {
+    @include grid-layout(4);
+  }
   &-dashboard {
     @include grid-layout(4);
     @include respond-to("xl") {

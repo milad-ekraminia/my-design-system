@@ -15,7 +15,7 @@ export const useOutages = (
   pageSize = 20,
   appliedFilters: TableFilter[] = [],
   sorting?: { field: string; direction: "Asc" | "Desc" } | null,
-  enabledFetch:boolean = true
+  enabledFetch: boolean = true
 ) => {
   const refreshInterval = useSelector(
     (state: any) => state.refresh["outages"] ?? false

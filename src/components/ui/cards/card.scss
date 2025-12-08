@@ -9,14 +9,15 @@
   border-radius: var(--radius-xl);
   border: 1px solid var(--border-secondary);
   background: linear-gradient(96deg, #eff4ff 0%, #fff 100%);
-
-  /* Shadows/shadow-xs */
   box-shadow: 0 1px 2px 0 var(--shadow-xs);
   @include respond-to("xl") {
     position: relative;
     .card-icon-wrapper {
       display: none;
     }
+  }
+  &.hasBorder {
+    border: solid 1px var(--text-error-primary-600);
   }
   &__header {
     @include flex-center(flex-start, center);
@@ -112,6 +113,15 @@
           }
           .text {
             @include text-style(text-quaternary-500, text-sm, 400, text-sm);
+          }
+          &.isActive {
+            .text {
+              color: var(--text-error-primary-600) !important;
+            }
+          }
+          &.interruptions-sms {
+            @include flex-center(flex-start, center);
+            gap: var(--spacing-sm);
           }
         }
       }

@@ -372,3 +372,6 @@ export enum OutageLogDetailType {
   Cancelled = 7,
   Archived = 8,
 }
+export enum ApprovalTriggerRuleType {
+  CUSTOMERLIMIT = 1,
+}

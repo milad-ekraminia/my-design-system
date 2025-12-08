@@ -22,7 +22,8 @@ interface ModalProps {
     | "confirmationError"
     | "fullNotif"
     | "addNotif"
-    | "noFooter";
+    | "noFooter"
+    | "noIcon";
   icon?: React.ReactNode;
   disabled?: boolean;
   styles?: any;
@@ -77,6 +78,16 @@ export const NotificationModal: React.FC<ModalProps> = ({
             {cancelButtonText}
           </Button>
         )}
+        {footerType == "noIcon" && (
+          <>
+            <Button variant="secondary" onClick={onClose}>
+              {cancelButtonText}
+            </Button>
+            <Button variant="primary" onClick={onConfirm} disabled={disabled}>
+              {submitButtonText}
+            </Button>
+          </>
+        )}
       </div>
     ) : (
       <></>
@@ -91,7 +102,6 @@ export const NotificationModal: React.FC<ModalProps> = ({
     >
       <div className="notification-modal">
         <div className="notification-modal__header">
-         
           <div
             className={getClassNames("notification-modal__header-icon", [
               [
@@ -99,6 +109,7 @@ export const NotificationModal: React.FC<ModalProps> = ({
                 "danger",
               ],
               [footerType == "addNotif" || footerType == "noFooter", "add"],
+              [footerType == "noIcon", "hidden"],
             ])}
           >
             {icon}

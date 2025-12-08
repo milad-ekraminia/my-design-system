@@ -25,7 +25,6 @@ const ForwardNotification = ({
   const { data, isLoading } = useFetchForwardNotificationOptions({
     enabledFetching: isOpen,
   });
-  console.log("🚀 ~ ForwardNotification ~ data:", data)
   const idClickHandler = (value: any) => {
     dispatch(
       openDrawer({

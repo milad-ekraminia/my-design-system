@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.9.0] - 2025-12-08
+
+- [541](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/541/) Kesintiler - Kesinti Detayına Git - Etkilenen Abone Sayısı
+- [738](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/738/) Plansız Kesintiler - Kesinti Detay - Zaman Detayları
+
 ## [1.8.0] - 2025-12-01
 
 - Planlı Kesinti - Kesinti Detay - Detay bilgileri Plan Detayları ve Kesinti Detayları olarak ayrıldı.

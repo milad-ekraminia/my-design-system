@@ -5,8 +5,8 @@ import {
 import { TableFilter } from "@/types/table-filter";
 import { useMutation, useQuery } from "@tanstack/react-query";
 interface DataParams {
-  startDateTime: string;
-  endDateTime: string;
+  startDateTime?: string;
+  endDateTime?: string;
   description?: string;
 }
 

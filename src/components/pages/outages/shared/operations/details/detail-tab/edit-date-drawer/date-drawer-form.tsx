@@ -26,7 +26,6 @@ export const DateDrawerForm = ({ onClick, control, errors }: Props) => {
                 field.onChange(dateStr?.format("YYYY-MM-DD HH:mm:ss"));
               }}
               error={errors?.startDateTime?.message}
-              required={true}
             />
           )}
         />
@@ -44,7 +43,6 @@ export const DateDrawerForm = ({ onClick, control, errors }: Props) => {
                 field.onChange(dateStr?.format("YYYY-MM-DD HH:mm:ss"));
               }}
               error={errors?.endDateTime?.message}
-              required={true}
             />
           )}
         />

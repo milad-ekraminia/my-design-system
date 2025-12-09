@@ -3,8 +3,10 @@ import {
   fetchActiveUnplannedOutage,
   fetchArchiveOutageCount,
   fetchEnergizedOutage,
+  fetchSmsInterruptions,
 } from "@/services/outages/unplanned-outage/cards";
 import { CardParams } from "@/types/services/cards";
+import { TableFilter } from "@/types/table-filter";
 import { useQuery } from "@tanstack/react-query";
 import { useSelector } from "react-redux";
 
@@ -38,6 +40,28 @@ export const useFetchArchiveOutageCount = (params: CardParams) => {
   return useQuery({
     queryKey: ["archiveOutageCount", params], // cache will vary by param
     queryFn: () => fetchArchiveOutageCount(params),
+    staleTime: STALE_TIMES.SHORT, // 15 seconds // 15 seconds
+    refetchInterval: refreshInterval,
+  });
+};
+export const useFetchSmsInterruptioons = (
+  page: number = 0,
+  pageSize = 20,
+  appliedFilters: TableFilter[] = [],
+  sorting?: { field: string; direction: "Asc" | "Desc" } | null,
+) => {
+  const refreshInterval = useSelector(
+    (state: any) => state.refresh["outages"] ?? false
+  );
+  return useQuery({
+    queryKey: ["smsInterruptions", page, pageSize, appliedFilters, sorting], // cache will vary by param
+    queryFn: () =>
+      fetchSmsInterruptions({
+        page: page + 1,
+        pageSize,
+        appliedFilters,
+        sorting,
+      }),
     staleTime: STALE_TIMES.SHORT, // 15 seconds // 15 seconds
     refetchInterval: refreshInterval,
   });

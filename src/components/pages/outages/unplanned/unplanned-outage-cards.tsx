@@ -6,9 +6,13 @@ import CardsWrapper from "@/components/ui/cards/cards-wrapper/cards-wrapper";
 import { Card } from "@/components/ui/cards/card";
 import { calculateChange } from "@/helpers/calculateChange";
 import { getTodayDate } from "@/helpers/get-today-date";
-import { useUnplannedOutageCards } from "@/hooks/outage/unPlanned-outage";
+import {
+  useFetchSmsInterruptioons,
+  useUnplannedOutageCards,
+} from "@/hooks/outage/unPlanned-outage";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import { CardsDetail } from "@/components/ui/cards/cards-detail";
+import { SmsInterruptionCard } from "./sms-interruption/sms-interruptions-card";
 
 const UnplannedOutageCards = () => {
   const context = useTabContext();
@@ -16,7 +20,7 @@ const UnplannedOutageCards = () => {
     referenceDate: getTodayDate("-"),
     dateType: context?.activePeriod ?? 1,
   });
-
+  const { data, isLoading } = useFetchSmsInterruptioons();
   const cardConfigs = [
     {
       key: "activeUnplannedOutage",
@@ -68,7 +72,7 @@ const UnplannedOutageCards = () => {
   ];
 
   return (
-    <CardsWrapper variant="notification-outage">
+    <CardsWrapper variant="unplanned-outage">
       {cardConfigs.map(
         ({
           key,
@@ -79,7 +83,7 @@ const UnplannedOutageCards = () => {
           icon,
           theme,
           detailComponent,
-          hasInfo
+          hasInfo,
         }) => {
           if (loader) return <CardWithLoader key={key} />;
 
@@ -103,6 +107,15 @@ const UnplannedOutageCards = () => {
             />
           );
         }
+      )}
+      {isLoading ? (
+        <CardWithLoader />
+      ) : (
+        <SmsInterruptionCard
+          title={"Plansız SMS Onay Bekleyen"}
+          count={data?.data?.totalCount}
+          theme={"justpurple"}
+        />
       )}
     </CardsWrapper>
   );

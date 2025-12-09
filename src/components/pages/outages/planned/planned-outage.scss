@@ -297,6 +297,7 @@
 .operation-send-approved-sms-body {
   padding: 0 var(--spacing-4xl);
   display: inline-flex;
+  max-width: 700px;
   &__item-id {
     @include text-style(text-brand-secondary-700, text-md, 400, text-md);
     background: none;

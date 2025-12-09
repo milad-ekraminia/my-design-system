@@ -422,6 +422,32 @@ export const notificationColumns = (
       );
     },
   },
+  {
+    header: "Operasyon Merkezi",
+    accessorKey: "operationCenterName",
+    size: 200,
+
+    cell: ({ row }: any) => {
+      const raw = row.original?.operationCenterName; // your ISO date string
+
+      return <>{raw ?? "-"}</>;
+    },
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "operationCenterName"
+      );
+
+      return (
+        <TextFilter
+          columnKey="operationCenterName"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
 ];
 export const createUnplannedOutageSelectOptions = [
   {
@@ -659,7 +685,6 @@ export const notificationDetailsTableColumn = (
     },
   },
 ];
-
 
 export const cancelationReasonsOptions = [
   {

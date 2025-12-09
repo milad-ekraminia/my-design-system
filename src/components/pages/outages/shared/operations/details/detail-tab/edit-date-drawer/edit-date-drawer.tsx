@@ -41,10 +41,11 @@ export const EditDateDrawer = ({
   const { showToast } = useToast();
 
   const tableName = "unPlannedOutageChangeDatess";
-  const [formValues, setFormValues] = useState({
-    startDateTime: "",
-    endDateTime: "",
-  });
+const [formValues, setFormValues] = useState<{
+  startDateTime?: string;
+  endDateTime?: string;
+  description?: string;
+}>({});
   const postDateChange = usePostDateChange();
   const {
     control,
@@ -209,11 +210,6 @@ export const EditDateDrawer = ({
       onSubmit={submitChanges}
       submitBtnText="Değişiklikleri Onayla"
       closeBtnText="İptal"
-      disableSubmitButton={
-        !formValues?.startDateTime ||
-        !formValues?.endDateTime ||
-        tableData?.items?.length < 1
-      }
     >
       <div className="date-drawer">
         <div className="date-drawer__info">

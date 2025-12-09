@@ -1763,9 +1763,9 @@ export const dateChangeTabColumn = (
   appliedFilters: TableFilter[] = []
 ) => [
   {
-    header: "Bildirim ID'si",
+    header: "Bildirim Numarası",
     accessorKey: "id",
-    size: 120,
+    size: 200,
     filterComponent: () => {
       const existingFilter = appliedFilters.find((f) => f.key === "id");
 
@@ -1793,7 +1793,7 @@ export const dateChangeTabColumn = (
   {
     header: "Şehir",
     accessorKey: "city",
-    size: 120,
+    size: 100,
 
     filterComponent: () => {
       const existingFilter = appliedFilters.find((f) => f.key === "city");
@@ -1812,7 +1812,7 @@ export const dateChangeTabColumn = (
   {
     header: "İlçe",
     accessorKey: "district",
-    size: 120,
+    size: 100,
 
     filterComponent: () => {
       const existingFilter = appliedFilters.find((f) => f.key === "district");

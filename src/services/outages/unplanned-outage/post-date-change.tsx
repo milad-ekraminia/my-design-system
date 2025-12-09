@@ -1,8 +1,8 @@
 import { getFormDataPost } from "@/lib/api-method/api-method-functions";
 import { TableFilter } from "@/types/table-filter";
 interface DataParams {
-  startDateTime: string;
-  endDateTime: string;
+  startDateTime?: string;
+  endDateTime?: string;
   description?: string;
 }
 interface Params {

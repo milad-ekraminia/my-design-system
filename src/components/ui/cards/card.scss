@@ -132,79 +132,79 @@
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
     .percentage {
       &-asc {
-        border: 1px solid #fecdca;
-        background: #fef3f2;
+        border: 1px solid var(--utility-error-200);
+        background: var(--utility-error-50);
         span {
-          color: #b42318;
+          color: var(--utility-error-700);
         }
         .icon {
-          color: #f04438;
+          color: var(--utility-error-500);
         }
       }
       &-desc {
-        border: 1px solid #abefc6;
-        background: #ecfdf3;
+        border: 1px solid var(--utility-success-200);
+        background: var(--utility-success-50);
 
         span {
-          color: #067647;
+          color: var(--utility-success-700);
         }
         .icon {
-          color: #17b26a;
+          color: var(--utility-success-500);
         }
       }
     }
   }
 
   &.purple {
-    background: linear-gradient(96deg, #f4f3ff 0%, #fff 100%);
+    background: linear-gradient(96deg, var(--utility-purple-50) 0%, #fff 100%);
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
     .percentage {
       &-desc {
-        border: 1px solid #fecdca;
-        background: #fef3f2;
+        border: 1px solid var(--utility-error-200);
+        background: var(--utility-error-50);
         span {
-          color: #b42318;
+          color: var(--utility-error-700);
         }
         .icon {
-          color: #f04438;
+          color: var(--utility-error-500);
         }
       }
       &-asc {
-        border: 1px solid #abefc6;
-        background: #ecfdf3;
+        border: 1px solid var(--utility-success-200);
+        background: var(--utility-success-50);
 
         span {
-          color: #067647;
+          color: var(--utility-success-700);
         }
         .icon {
-          color: #17b26a;
+          color: var(--utility-success-500);
         }
       }
     }
   }
   &.yellow {
-    background: linear-gradient(96deg, #fffaeb 0%, #fff 100%);
+    background: linear-gradient(96deg, var(--utility-warning-50) 0%, #fff 100%);
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
     .percentage {
       &-asc {
-        border: 1px solid #fecdca;
-        background: #fef3f2;
+        border: 1px solid var(--utility-error-200);
+        background: var(--utility-error-50);
         span {
-          color: #b42318;
+          color: var(--utility-error-700);
         }
         .icon {
-          color: #f04438;
+          color: var(--utility-error-500);
         }
       }
       &-desc {
-        border: 1px solid #abefc6;
-        background: #ecfdf3;
+        border: 1px solid var(--utility-success-200);
+        background: var(--utility-success-50);
 
         span {
-          color: #067647;
+          color: var(--utility-success-700);
         }
         .icon {
-          color: #17b26a !important;
+          color: var(--utility-success-500) !important;
         }
       }
     }
@@ -214,24 +214,24 @@
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
     .percentage {
       &-asc {
-        border: 1px solid #fecdca;
-        background: #fef3f2;
+        border: 1px solid var(--utility-error-200);
+        background: var(--utility-error-50);
         span {
-          color: #b42318;
+          color: var(--utility-error-700);
         }
         .icon {
-          color: #f04438;
+          color: var(--utility-error-500);
         }
       }
       &-desc {
-        border: 1px solid #abefc6;
-        background: #ecfdf3;
+        border: 1px solid var(--utility-success-200);
+        background: var(--utility-success-50);
 
         span {
-          color: #067647;
+          color: var(--utility-success-700);
         }
         .icon {
-          color: #17b26a !important;
+          color: var(--utility-success-500) !important;
         }
       }
     }
@@ -241,50 +241,50 @@
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
     .percentage {
       &-asc {
-        border: 1px solid #fedf89;
-        background: #fffaeb;
+        border: 1px solid var(--utility-warning-200);
+        background: var(--utility-warning-50);
         span {
-          color: #b54708;
+          color: var(--utility-warning-700);
         }
         .icon {
-          color: #f79009;
+          color: var(--utility-warning-500);
         }
       }
       &-desc {
-        border: 1px solid #abefc6;
-        background: #ecfdf3;
+        border: 1px solid var(--utility-success-200);
+        background: var(--utility-success-50);
 
         span {
-          color: #067647;
+          color: var(--utility-success-700);
         }
         .icon {
-          color: #17b26a !important;
+          color: var(--utility-success-500) !important;
         }
       }
     }
   }
   &.yellowwithred {
-    background: linear-gradient(96deg, #fffaeb 0%, #fff 100%);
+    background: linear-gradient(96deg, var(--utility-warning-50) 0%, #fff 100%);
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
     .percentage {
       &-asc {
-        border: 1px solid #fedf89;
-        background: #fffaeb;
+        border: 1px solid var(--utility-warning-200);
+        background: var(--utility-warning-50);
         span {
-          color: #b54708;
+          color: var(--utility-warning-700);
         }
         .icon {
-          color: #f79009;
+          color: var(--utility-warning-500);
         }
       }
       &-desc {
-        border: 1px solid #fecdca;
-        background: #fef3f2;
+        border: 1px solid var(--utility-error-200);
+        background: var(--utility-error-50);
         span {
-          color: #b42318;
+          color: var(--utility-error-700);
         }
         .icon {
-          color: #f04438;
+          color: var(--utility-error-500);
         }
       }
     }
@@ -294,23 +294,23 @@
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
     .percentage {
       &-asc {
-        border: 1px solid #fecdca;
-        background: #fef3f2;
+        border: 1px solid var(--utility-error-200);
+        background: var(--utility-error-50);
         span {
-          color: #b42318;
+          color: var(--utility-error-700);
         }
         .icon {
-          color: #f04438;
+          color: var(--utility-error-500);
         }
       }
       &-desc {
-        border: 1px solid #fecdca;
-        background: #fef3f2;
+        border: 1px solid var(--utility-error-200);
+        background: var(--utility-error-50);
         span {
-          color: #b42318;
+          color: var(--utility-error-700);
         }
         .icon {
-          color: #f04438;
+          color: var(--utility-error-500);
         }
       }
     }
@@ -320,23 +320,23 @@
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
     .percentage {
       &-asc {
-        border: 1px solid #d9d6fe;
-        background: #f4f3ff;
+        border: 1px solid var(--utility-purple-200);
+        background: var(--utility-purple-50);
         span {
-          color: #5925dc;
+          color: var(--utility-purple-700);
         }
         .icon {
-          color: #7a5af8;
+          color: var(--utility-purple-500);
         }
       }
       &-desc {
-        border: 1px solid #d9d6fe;
-        background: #f4f3ff;
+        border: 1px solid var(--utility-purple-200);
+        background: var(--utility-purple-50);
         span {
-          color: #5925dc;
+          color: var(--utility-purple-700);
         }
         .icon {
-          color: #7a5af8;
+          color: var(--utility-purple-500);
         }
       }
     }

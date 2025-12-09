@@ -158,6 +158,37 @@ export const useOutageActions = (
         setIsModalOpen(false);
       }
     }
+    if (modalValues.type === "planned-outage") {
+      plannedOutageConfirm.mutate(
+        {
+          list: chosenRows,
+        },
+        {
+          onSuccess: (data) => {
+            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+            plannedOutagePageKeys.forEach((key) =>
+              queryClient.invalidateQueries({ queryKey: key })
+            );
+            if (modalValues.type === "planned-outage") {
+              setSelectedRows([...chosenRows]);
+              setIsModalOpen(false);
+              optionsHandler("planned-outage-sms", [
+                data?.data,
+                [...chosenRows],
+              ]);
+            }
+            if (modalValues.type !== "planned-outage" && setSelectedRows)
+              setSelectedRows([]);
+            onSuccess?.();
+          },
+        }
+      );
+
+      if (modalValues.type !== "planned-outage") {
+        setCancelationStep(0);
+        setIsModalOpen(false);
+      }
+    }
     // if (modalValues.type === "planned-outage") {
     //   plannedOutageConfirm.mutate(
     //     {
@@ -170,12 +201,9 @@ export const useOutageActions = (
     //           queryClient.invalidateQueries({ queryKey: key })
     //         );
     //         if (modalValues.type === "planned-outage") {
-    //           setSelectedRows([...chosenRows]);
     //           setIsModalOpen(false);
-    //           optionsHandler("planned-outage-sms", [...chosenRows]);
     //         }
-    //         if (modalValues.type !== "planned-outage" && setSelectedRows)
-    //           setSelectedRows([]);
+    //         if (setSelectedRows) setSelectedRows([]);
     //         onSuccess?.();
     //       },
     //     }
@@ -186,31 +214,6 @@ export const useOutageActions = (
     //     setIsModalOpen(false);
     //   }
     // }
-    if (modalValues.type === "planned-outage") {
-      plannedOutageConfirm.mutate(
-        {
-          list: chosenRows,
-        },
-        {
-          onSuccess: () => {
-            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-            plannedOutagePageKeys.forEach((key) =>
-              queryClient.invalidateQueries({ queryKey: key })
-            );
-            if (modalValues.type === "planned-outage") {
-              setIsModalOpen(false);
-            }
-            if (setSelectedRows) setSelectedRows([]);
-            onSuccess?.();
-          },
-        }
-      );
-
-      if (modalValues.type !== "planned-outage") {
-        setCancelationStep(0);
-        setIsModalOpen(false);
-      }
-    }
   };
 
   /**
@@ -382,8 +385,17 @@ export const useOutageActions = (
           ),
         });
         break;
-      case "planned-outage-sms":
+      case "planned-outage-sms": {
+        const ids = selectedRows as any;
+        const rows = ids?.[0]?.items ?? [];
+
+        const installationCount = rows.reduce(
+          (total: any, item: any) => total + (item.installationCount || 0),
+          0
+        );
+
         setIsModalOpen((prev) => !prev);
+
         setModalValues({
           title: "SMS Gönderimini Onayla",
           description: "",
@@ -391,8 +403,8 @@ export const useOutageActions = (
           values: selectedRows,
           text: (
             <>
-              {selectedRows?.map((row, index) => (
-                <Fragment key={row}>
+              {rows.map((row: any, index: any) => (
+                <Fragment key={row.id}>
                   <span
                     className="operation-notif-body__item-id"
                     onClick={(e) => {
@@ -401,23 +413,26 @@ export const useOutageActions = (
                         openDrawer({
                           title: "TBC524",
                           type: "plannedOutage",
-                          id: row,
+                          id: row.id,
                           rowData: row,
                         })
                       );
                       handleCloseModal();
                     }}
                   >
-                    {row}
+                    {row.id}
                   </span>
-                  {index !== selectedRows?.length - 1 && <>, </>}
+                  {index !== rows.length - 1 && <>, </>}
                 </Fragment>
               ))}
-              {` numaralı planlı kesintiyi onayladınız.SMS gönderilsin mi?`}
+
+              {` numaralı planlı kesintiyi onayladınız. Bu kesintiden ${installationCount} abone etkilenecektir. SMS gönderilsin mi?`}
             </>
           ),
         });
+
         break;
+      }
       case "sms":
         setIsModalOpen((prev) => !prev);
         setModalValues({

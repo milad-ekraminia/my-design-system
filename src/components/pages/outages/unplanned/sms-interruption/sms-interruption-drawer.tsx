@@ -121,6 +121,8 @@ export const SmsInterruptionDrawer = ({ isOpen, onClose }: DrawerProps) => {
         onSuccess() {
           showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
           setShowModal(false);
+          setValue(null);
+          setStatus(null);
         },
       }
     );

@@ -1,9 +1,7 @@
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { useSendApprovedSms } from "@/hooks/outage/planned-outage/use-send-approved-sms";
 import { useToast } from "@/providers/toast-provider";
-import { openDrawer } from "@/store/app/drawer-slice";
-import { Fragment, JSX } from "react";
-import { useDispatch } from "react-redux";
+import {  JSX } from "react";
 
 interface SendApprovedSmsProps {
   modalValues?: {
@@ -19,7 +17,6 @@ interface SendApprovedSmsProps {
   onCancel: () => void;
 }
 export const SendApprovedSms = ({
-  
   modalValues,
   isOpen,
   onClose,
@@ -28,12 +25,11 @@ export const SendApprovedSms = ({
 }: SendApprovedSmsProps) => {
   const { showToast } = useToast();
   const sendSmsMutation = useSendApprovedSms();
-  const dispatch = useDispatch();
 
   const onConfirm = () => {
     sendSmsMutation.mutate(
       {
-        list: modalValues?.values,
+        list: modalValues?.values?.[1],
       },
       {
         onSuccess: (data) => {
@@ -66,12 +62,12 @@ export const SendApprovedSms = ({
       cancelButtonText="Vazgeç"
       footerType="confirmationNotif"
       description={modalValues?.description}
-      disabled={modalValues?.values?.length < 1}
+      disabled={modalValues?.values?.[1]?.length < 1}
       modalSize="md"
     >
       <div className="operation-send-approved-sms-body">
         <div className="operation-send-approved-sms-body__button-list">
-          {modalValues?.values?.map((row: any, index: any) => (
+          {/* {modalValues?.values?.[1]?.map((row: any, index: any) => (
             <Fragment key={row}>
               <span
                 className="operation-send-approved-sms-body__item-id"
@@ -90,10 +86,11 @@ export const SendApprovedSms = ({
               >
                 {row}
               </span>
-              {index !== modalValues?.values?.length - 1 && <>, </>}
+              {index !== modalValues?.values?.[1]?.length - 1 && <>, </>}
             </Fragment>
           ))}
-          {` numaralı planlı kesintiyi onayladınız.SMS gönderilsin mi?`}
+          {` numaralı planlı kesintiyi onayladınız.SMS gönderilsin mi?`} */}
+          {modalValues?.text}
         </div>
       </div>
     </NotificationModal>

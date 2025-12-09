@@ -59,7 +59,6 @@
     .page-numbers {
       @include flex-center(flex-end, center);
       gap: 12px;
-      background-color: var(--base-white);
       grid-column: span 9;
       @include respond-to("xl") {
         grid-column: span 9;

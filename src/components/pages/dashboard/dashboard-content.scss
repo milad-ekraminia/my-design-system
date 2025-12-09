@@ -190,7 +190,7 @@
     align-self: stretch;
     height: 12rem;
     @include border-style(var(--border-primary), var(--radius-xl));
-    background-color: var(--base-white);
+    background-color: var(--bg-primary);
     box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
     @include respond-to("xl") {
       .chart {
@@ -302,7 +302,7 @@
     height: 12rem;
 
     @include border-style(var(--border-primary), var(--radius-xl));
-    background-color: var(--base-white);
+    background-color: var(--bg-primary);
     box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
     .header {
       display: flex;
@@ -330,7 +330,7 @@
           min-width: 40px;
           display: flex;
           padding: 3px 5px;
-          background-color: #84caff;
+          background-color: var(--utility-brand-300-alt);
           height: 19px;
           border-radius: var(--radius-sm);
           align-items: center;

@@ -34,7 +34,7 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps | CityOutage }) => {
           </mask>
           <path
             d="M313.844 527.73L315.391 525.33L315.257 523.703L314.377 520.103L314.911 517.516L317.177 514.823L320.937 512.956L324.324 512.823L326.324 513.703L328.298 511.756L329.338 509.809L331.551 508.076L334.565 507.356L336.885 508.103L338.352 507.676L342.378 505.702L345.445 502.556L349.179 499.756L350.992 499.809L353.179 500.022L358.459 498.049L359.553 495.542L359.793 493.462L361.873 492.315L363.473 492.395L367.073 493.515L372.486 493.915L376.38 493.782L378.193 492.395L382.994 487.835L383.527 487.462L383.127 486.902L379.527 484.128L375.58 481.248L371.9 478.821L369.606 477.168L367.553 475.168L366.406 473.274L364.833 470.154L364.299 468.207L364.219 465.754L363.873 460.66L363.499 458.607L363.366 456.18L363.473 453.327V448.633L363.019 446.233L362.193 442.633V441.646L362.406 440.98L364.139 438.553L366.566 435.539L367.82 432.873L368.62 430.686L368.886 427.192L369.02 424.205L369.473 423.379L370.78 421.512L373.58 418.312L377.633 414.712L380.06 414.178L385.18 413.965L387.18 413.378L389.581 411.858L391.714 410.045L393.527 407.511L394.861 404.898L397.154 400.764L398.194 398.364L400.168 395.324L402.008 393.351L403.341 392.471L404.755 392.071L406.835 392.124L410.515 392.684H414.248L416.462 391.751L418.035 390.471L419.369 388.204L420.169 386.257L421.182 384.657L420.462 382.47L418.329 378.977L417.368 377.91L416.515 377.83L413.795 378.63L412.302 379.377L410.755 379.857L409.048 380.257L407.155 380.39L406.301 380.177L405.288 379.457L402.568 376.71L399.288 373.216L398.061 370.496L397.421 368.683L397.021 366.629L396.354 365.403L394.941 365.003L393.554 364.816L392.541 364.869L390.594 364.496L389.207 363.963L388.407 362.629L387.66 360.736L387.474 358.336L387.18 356.149L387.207 352.736V347.402L386.94 345.189L386.46 342.575L385.98 341.242L383.767 339.295L381.714 341.722L380.833 342.388L379.98 342.655L377.287 342.175L375.633 341.642H373.953L372.033 341.508L370.22 341.908L369.1 343.108L368.566 344.708L368.353 346.069L368.62 348.735L369.5 350.602L369.9 351.936L371.366 355.482L371.58 356.656L371.713 358.336L371.446 361.216L370.833 363.429L369.9 364.736L369.366 365.136L366.806 365.536L363.606 365.403L362.939 364.629L362.193 362.336L361.553 356.549L361.419 354.202L360.673 352.602L360.059 352.042L357.926 351.589L356.006 351.322L353.579 351.455L348.405 352.602L347.365 353.589L345.499 356.202L344.032 358.522L342.778 361.163L342.298 363.029L342.192 364.603L341.258 368.016L340.245 369.563L337.098 371.563L334.111 372.496L329.685 372.63L327.231 372.176L324.938 371.91H323.338L321.151 372.283L315.871 372.15L313.257 372.363L311.364 372.816L308.697 373.083L305.257 372.763L298.696 372.55L294.883 371.696L286.483 368.283L284.669 367.75L283.256 367.136L282.189 366.95L280.802 367.216L278.322 368.176L277.175 369.616L276.402 370.15L275.655 371.643L274.962 373.75L274.189 375.51L271.229 380.31L270.162 382.337L268.642 384.524L268.322 385.377L266.775 387.057L265.815 387.804L264.508 389.111L263.281 392.151L264.082 394.337L263.975 397.484L262.908 401.138L260.801 411.378L260.401 417.432L261.681 422.659L265.442 428.019L269.042 429.939L270.642 430.659L272.029 431.806L274.509 433.539L276.535 434.473L278.989 434.873L281.736 434.953L283.789 434.419L285.923 433.139L289.123 429.272L290.429 428.259L291.549 427.672L294.163 427.326L295.683 427.672L296.696 428.206L297.443 429.219L298.11 430.526L298.563 431.992L298.51 434.606L298.11 435.966L297.016 436.819L296.216 439.753L296.163 440.953L295.603 443.246L294.696 444.766L294.136 446.233L293.23 447.967L292.296 450.633L292.029 454.793L292.403 455.994L293.283 457.727L294.536 459.807L295.816 461.674L297.203 462.794L298.35 464.474L299.016 465.194L300.297 466.341L301.497 467.861L303.817 468.741L305.31 469.674L306.457 471.274L307.657 472.154L307.577 474.634L307.39 475.834L306.243 479.248L305.39 483.728L304.91 485.702L304.857 487.168L305.657 488.662L306.963 491.729L308.03 492.609L308.697 492.982L310.644 492.609L311.524 493.009L312.91 495.115L313.657 498.129L313.79 501.942L314.244 502.742L316.857 505.222L317.071 506.769V508.209L316.644 510.956L316.271 512.423L315.257 513.836L314.51 514.316L313.71 515.383L313.044 516.556L312.537 517.703L312.59 520.05L312.11 522.797V523.703L312.59 525.303L313.844 527.73Z"
-            stroke="white"
+            stroke={"var(--border-primary)"}
             strokeWidth="2.46"
             mask="url(#path-1-inside-1_9159_12811)"
             fill={getColor(getValue("BİRECİK", activeTab, mapData), activeTab)}
@@ -61,7 +61,7 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps | CityOutage }) => {
               })
             }
             onMouseLeave={() => setTooltip(null)}
-            stroke="white"
+            stroke={"var(--border-primary)"}
             strokeWidth="2.46"
             mask="url(#path-2-inside-2_9159_12811)"
           />
@@ -79,7 +79,7 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps | CityOutage }) => {
               })
             }
             onMouseLeave={() => setTooltip(null)}
-            stroke="white"
+            stroke={"var(--border-primary)"}
             strokeWidth="2.46"
             mask="url(#path-3-inside-3_9159_12811)"
           />
@@ -97,7 +97,7 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps | CityOutage }) => {
               })
             }
             onMouseLeave={() => setTooltip(null)}
-            stroke="white"
+            stroke={"var(--border-primary)"}
             strokeWidth="2.46"
             mask="url(#path-4-inside-4_9159_12811)"
           />
@@ -118,7 +118,7 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps | CityOutage }) => {
               })
             }
             onMouseLeave={() => setTooltip(null)}
-            stroke="white"
+            stroke={"var(--border-primary)"}
             strokeWidth="2.46"
             mask="url(#path-5-inside-5_9159_12811)"
           />
@@ -136,7 +136,7 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps | CityOutage }) => {
               })
             }
             onMouseLeave={() => setTooltip(null)}
-            stroke="white"
+            stroke={"var(--border-primary)"}
             strokeWidth="2.46"
             mask="url(#path-6-inside-6_9159_12811)"
           />
@@ -154,7 +154,7 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps | CityOutage }) => {
               })
             }
             onMouseLeave={() => setTooltip(null)}
-            stroke="white"
+            stroke={"var(--border-primary)"}
             strokeWidth="2.46"
             mask="url(#path-7-inside-7_9159_12811)"
           />
@@ -172,7 +172,7 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps | CityOutage }) => {
               })
             }
             onMouseLeave={() => setTooltip(null)}
-            stroke="white"
+            stroke={"var(--border-primary)"}
             strokeWidth="2.46"
             mask="url(#path-8-inside-8_9159_12811)"
           />
@@ -190,7 +190,7 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps | CityOutage }) => {
               })
             }
             onMouseLeave={() => setTooltip(null)}
-            stroke="white"
+            stroke={"var(--border-primary)"}
             strokeWidth="2.46"
             mask="url(#path-9-inside-9_9159_12811)"
           />
@@ -208,7 +208,7 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps | CityOutage }) => {
               })
             }
             onMouseLeave={() => setTooltip(null)}
-            stroke="white"
+            stroke={"var(--border-primary)"}
             strokeWidth="2.46"
             mask="url(#path-10-inside-10_9159_12811)"
           />
@@ -226,7 +226,7 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps | CityOutage }) => {
               })
             }
             onMouseLeave={() => setTooltip(null)}
-            stroke="white"
+            stroke={"var(--border-primary)"}
             strokeWidth="2.46"
             mask="url(#path-11-inside-11_9159_12811)"
           />
@@ -247,7 +247,7 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps | CityOutage }) => {
               })
             }
             onMouseLeave={() => setTooltip(null)}
-            stroke="white"
+            stroke={"var(--border-primary)"}
             strokeWidth="2.46"
             mask="url(#path-12-inside-12_9159_12811)"
           />
@@ -268,7 +268,7 @@ export const SanliurfaSvg = ({ data }: { data?: DataProps | CityOutage }) => {
               })
             }
             onMouseLeave={() => setTooltip(null)}
-            stroke="white"
+            stroke={"var(--border-primary)"}
             strokeWidth="2.46"
             mask="url(#path-13-inside-13_9159_12811)"
           />

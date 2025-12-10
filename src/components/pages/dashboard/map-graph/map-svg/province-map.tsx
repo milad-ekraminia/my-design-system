@@ -11,21 +11,22 @@ export const ProvinceMap = ({ data }: ProvinceMapProps) => {
   const [tooltip, setTooltip] = useState<OverviewTooltipDataType | null>(null);
 
   const getColorByOutageRate = (outageRate = 0): string => {
-    if (outageRate === 0) return "#EFF8FF"; // Bildirim Yok
-    if (outageRate > 0 && outageRate < 10) return "#D1E9FF";
-    if (outageRate >= 10 && outageRate < 50) return "#B2DDFF";
-    if (outageRate >= 50 && outageRate < 100) return "#FEDF89";
-    if (outageRate >= 100 && outageRate < 200) return "#FEC84B";
-    return "#F97066";
+    if (outageRate === 0) return "var(--utility-gray-100)";
+    if (outageRate > 0 && outageRate < 10) return "var(--utility-brand-100)";
+    if (outageRate >= 10 && outageRate < 50) return "var(--utility-brand-200)";
+    if (outageRate >= 50 && outageRate < 100) return "var(--utility-warning-200)";
+    if (outageRate >= 100 && outageRate < 200) return "var(--utility-warning-400)";
+    return "var(--utility-error-400)";
   };
   const getColorByOutageLabelRate = (outageRate = 0): string => {
-    if (outageRate === 0) return "#101828"; // Bildirim Yok
-    if (outageRate > 0 && outageRate < 10) return "#101828";
-    if (outageRate >= 10 && outageRate < 50) return "#101828";
-    if (outageRate >= 50 && outageRate < 100) return "#101828";
-    if (outageRate >= 100 && outageRate < 200) return "#101828";
-    return "#101828";
+    if (outageRate === 0) return "var(--text-primary-900)"; // Bildirim Yok
+    if (outageRate > 0 && outageRate < 10) return "var(--text-primary-900)";
+    if (outageRate >= 10 && outageRate < 50) return "var(--text-primary-900)";
+    if (outageRate >= 50 && outageRate < 100) return "var(--text-primary-900)";
+    if (outageRate >= 100 && outageRate < 200) return "var(--text-primary-900)";
+    return "var(--text-primary-900)";
   };
+
 
   return (
     <div className="map-graph">

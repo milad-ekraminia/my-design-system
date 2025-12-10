@@ -8,12 +8,12 @@ import { useTableColumns } from "@/hooks/use-table-columns";
 import { DataProps, DistrictsProps } from "@/types/components/pages/dashboard";
 
 const outageLegendItems = [
-  { label: "Bildirim Yok", color: "#EFF8FF" },
-  { label: "0-100", color: "#D1E9FF" },
-  { label: "100 - 1K", color: "#B2DDFF" },
-  { label: "1K - 2K", color: "#FEDF89" },
-  { label: "2K - 5K", color: "#FEC84B" },
-  { label: "5K+", color: "#F97066" },
+  { label: "Bildirim Yok", color: "var(--utility-gray-100)" },
+  { label: "0-100", color: "var(--utility-brand-100)" },
+  { label: "100 - 1K", color: "var(--utility-brand-200)" },
+  { label: "1K - 2K", color: "var(--utility-warning-200)" },
+  { label: "2K - 5K", color: "var(--utility-warning-400)" },
+  { label: "5K+", color: "var(--utility-error-400)" },
 ];
 
 

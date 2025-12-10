@@ -17,7 +17,12 @@ const DonutChart = ({ series, title }: DonutChartProps) => {
         type: "donut",
       },
       labels: ["CRM", "OSOS", "SCADA"],
-      colors: ["#175CD3", "#FEC84B", "#2E90FA"],
+      // colors: ["#175CD3", "#FEC84B", "#2E90FA"],
+      colors: [
+        "var(--utility-brand-700)",
+        "var(--utility-warning-300)",
+        "var(--utility-brand-500)",
+      ],
       plotOptions: {
         pie: {
           donut: {

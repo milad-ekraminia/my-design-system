@@ -96,7 +96,7 @@
     padding: var(--spacing-lg);
     gap: var(--spacing-lg);
 
-    background-color: var(--base-white);
+    background-color: var(--bg-primary-hover);
     @include border-style(var(--border-primary), 8px);
     box-shadow: 0px 0px 0px 1px rgba(16, 24, 40, 0.18) inset,
       0px -2px 0px 0px rgba(16, 24, 40, 0.05) inset,
@@ -402,7 +402,7 @@
     align-self: stretch;
     border-bottom: solid 1px var(--border-primary);
     & > h3 {
-      @include text-style(text-secondary-70, text-md, 600, text-md);
+      @include text-style(text-secondary-700, text-md, 600, text-md);
     }
     .options-wrapper {
       display: flex;

@@ -316,3 +316,9 @@
     }
   }
 }
+.archive-outage-wrapper {
+  width: 100%;
+  min-height: 0;
+  max-height: 350px;
+  display: flex;
+}

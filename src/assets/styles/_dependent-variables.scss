@@ -87,7 +87,7 @@
   --bg-secondary-subtle: var(--gray-light-25);
   --bg-secondary-solid: var(--gray-light-600);
   --bg-tertiary: var(--gray-light-100);
-  --bg-quaternary: var(--gray-light-200);
+  --bg-quaternary: var(--gray-atolla-100);
   --bg-active: var(--gray-light-50);
   --bg-disabled: var(--gray-light-100);
   --bg-disabled-subtle: var(--gray-light-50);
@@ -97,6 +97,7 @@
   --bg-brand-secondary: var(--brand-100);
   --bg-brand-solid: var(--brand-600);
   --bg-brand-solid-hover: var(--brand-700);
+  --bg-sidebar-active: var(--brand-50);
   --bg-brand-section: var(--brand-800);
   --bg-brand-section-subtle: var(--brand-700);
   --bg-error-primary: var(--error-50);
@@ -342,7 +343,7 @@
     --text-tertiary-on-brand: var(--gray-dark-400);
     --text-quaternary-500: var(--gray-dark-400);
     --text-quaternary-on-brand: var(--gray-dark-400);
-    --text-white: var(--base-white);
+    --text-white: var(--base-black);
     --text-disabled: var(--gray-dark-500);
     --text-placeholder: var(--gray-dark-500);
     --text-placeholder-subtle: var(--gray-dark-700);
@@ -389,11 +390,12 @@
     --fg-success-secondary: var(--success-400);
 
     --bg-primary: var(--gray-dark-950);
-    --bg-primary-alt: var(--gray-dark-900);
     --bg-primary-hover: var(--gray-dark-800);
-    --bg-primary-solid: var(--gray-dark-900);
+    --bg-primary-solid: var(--gray-dark-100);
+    // --bg-primary-solid: var(--gray-dark-900);
     --bg-secondary: var(--gray-dark-900);
-    --bg-secondary-alt: var(--gray-dark-950);
+    --bg-primary-alt: var(--bg-secondary);
+    --bg-secondary-alt: var(--gray-dark-900);
     --bg-secondary-hover: var(--gray-dark-800);
     --bg-secondary-subtle: var(--gray-dark-900);
     --bg-secondary-solid: var(--gray-dark-600);
@@ -404,12 +406,13 @@
     --bg-disabled-subtle: var(--gray-dark-900);
     --bg-overlay: var(--gray-dark-800);
     --bg-brand-primary: var(--brand-500);
-    --bg-brand-primary-alt: var(--gray-dark-900);
+    --bg-brand-primary-alt: var(--bg-secondary);
     --bg-brand-secondary: var(--brand-600);
+    --bg-sidebar-active: var(--gray-dark-900);
     --bg-brand-solid: var(--brand-600);
     --bg-brand-solid-hover: var(--brand-500);
-    --bg-brand-section: var(--gray-dark-900);
-    --bg-brand-section-subtle: var(--gray-dark-950);
+    --bg-brand-section: var(--bg-secondary);
+    --bg-brand-section-subtle: var(--bg-primary);
     --bg-error-primary: var(--error-500);
     --bg-error-secondary: var(--error-600);
     --bg-error-solid: var(--error-600);

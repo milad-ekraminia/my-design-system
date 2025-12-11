@@ -84,8 +84,10 @@ const Sidebar = () => {
                           <span>
                             <Icon
                               {...(isActive
-                                ? { stroke: "var(--brand-600)" }
-                                : {})}
+                                ? { stroke: "var(--fg-brand-primary-600)" }
+                                : {
+                                    stroke: "var(--fg-quinary-400)",
+                                  })}
                             />
                           </span>
                           {isExpanded && (

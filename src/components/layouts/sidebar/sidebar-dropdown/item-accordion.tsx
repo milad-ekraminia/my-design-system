@@ -40,7 +40,7 @@ const ItemAccordion = ({
           </h3>
         </div>
         <span className={getClassNames("icon", [[isExpanded, "expanded"]])}>
-          <ChevronDownSvg />
+          <ChevronDownSvg stroke="var(--fg-quaternary-500)" />
         </span>
       </div>
       <ul
@@ -59,7 +59,11 @@ const ItemAccordion = ({
                 ])}
               >
                 <Icon
-                  {...(route == pathname ? { stroke: "var(--brand-600)" } : {})}
+                  {...(route == pathname
+                    ? { stroke: "var(--fg-brand-primary-600)" }
+                    : {
+                        stroke: "var(--fg-quinary-400)",
+                      })}
                 />
                 <span>{title}</span>
               </Link>

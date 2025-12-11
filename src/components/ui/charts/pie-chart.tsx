@@ -18,7 +18,11 @@ const PieChart = ({ series, labels, height }: PieChartProps) => {
       legend: {
         show: false,
       },
-      colors: ["#2E90FA", "#B2DDFF"],
+      colors: ["var(--utility-brand-500)", "var(--utility-brand-200)"],
+      stroke: {
+        width: 0, // border size
+        colors: ["transparent"], // border color (one or array)
+      },
       dataLabels: {
         enabled: false,
       },

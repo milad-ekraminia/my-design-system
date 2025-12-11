@@ -23,6 +23,11 @@ const DonutChart = ({ series, title }: DonutChartProps) => {
         "var(--utility-warning-300)",
         "var(--utility-brand-500)",
       ],
+      stroke: {
+        width: 4, // thickness of "gap" between segments
+        colors: ["var(--bg-primary)"], // same as card/bg color
+        lineCap: "round", // rounded ends like your screenshot
+      },
       plotOptions: {
         pie: {
           donut: {

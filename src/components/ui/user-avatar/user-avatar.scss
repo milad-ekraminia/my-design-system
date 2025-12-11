@@ -1,20 +1,18 @@
 @use "/src/assets/styles/mixins" as *;
 
 .user-profile {
-  // background-color: red;
   @include flex-center(flex-start, center);
   gap: var(--spacing-xl);
-  // background-color: var(--base-white);
   transition: width 1s;
 
   &__avatar {
     width: 48px;
     height: 48px;
     border: none;
-    background-color: var(--bg-brand-primary);
+    background-color: var(--utility-brand-100);
     @include flex-center(center, center);
     border-radius: 100%;
-    @include text-style(fg-brand-primary-600, text-lg, 600, text-lg);
+    @include text-style(text-brand-tertiary-alt, text-lg, 600, text-lg);
   }
 
   &__details {

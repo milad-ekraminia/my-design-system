@@ -211,7 +211,7 @@ const PlannedOutageWaitingTable = () => {
               position: "absolute",
               top: contextMenu.y,
               left: contextMenu.x,
-              background: "white",
+              background: "var(--bg-primary)",
               boxShadow: "0px 4px 6px rgba(0,0,0,0.1)",
               padding: "8px",
               zIndex: 1000,

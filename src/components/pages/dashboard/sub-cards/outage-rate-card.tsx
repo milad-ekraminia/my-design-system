@@ -38,6 +38,7 @@ const OutageRateCard = () => {
     Number(outageData?.unplannedOutageCount),
     Number(outageData?.totalOutage)
   );
+      // colors: ["var(--utility-brand-500)", "var(--utility-brand-200)"],
 
   return (
     <div className="outage-rate-card">
@@ -55,7 +56,7 @@ const OutageRateCard = () => {
                       <span
                         className="legend-point"
                         style={{
-                          backgroundColor: index === 0 ? "#2E90FA" : "#B2DDFF",
+                          backgroundColor: index === 0 ? "var(--utility-brand-500)" : "var(--utility-brand-200)",
                         }}
                       ></span>
                       <span className="legend-label">{labels[index]}</span>

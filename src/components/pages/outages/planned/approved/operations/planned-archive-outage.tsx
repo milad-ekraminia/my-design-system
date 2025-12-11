@@ -1,4 +1,4 @@
-import { JSX, useState } from "react";
+import { JSX, useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
@@ -153,6 +153,12 @@ export const PlannedArchiveOutage = ({
     tableName,
     allColumns: outageColumns,
   });
+  useEffect(() => {
+    if (!isOpen) return; // only when modal is open (optional)
+    if (!tableRows?.length) return; // nothing loaded yet
+    if (selectedArchiveRows?.length) return; // don't override user selections
+selectAllRows()
+  }, [tableRows, isOpen, selectedArchiveRows.length]);
 
   return (
     <NotificationModal

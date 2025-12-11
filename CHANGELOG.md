@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.11.0] - 2025-12-11
+
+- [755](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/745/) Planlı Kesintiler - Kesintiyi Arşivle
+- Kart backgroundları kaldırıldı.
+- Sayfa dark mode düzenlemeleri yapıldı. Drawerlara da uygulanacak.
+
 ## [1.10.0] - 2025-12-09
 
 - [745](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/745/) Bildirimler - Operations - Kesinti Farklı Birime Yönlendir

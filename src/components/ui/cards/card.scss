@@ -8,7 +8,7 @@
   align-self: stretch;
   border-radius: var(--radius-xl);
   border: 1px solid var(--border-secondary);
-  background: linear-gradient(96deg, #eff4ff 0%, #fff 100%);
+  background: var(--bg-primary);
   box-shadow: 0 1px 2px 0 var(--shadow-xs);
   @include respond-to("xl") {
     position: relative;
@@ -128,7 +128,7 @@
     }
   }
   &.blue {
-    background: linear-gradient(96deg, #eff4ff 0%, #fff 100%);
+    background: var(--bg-primary);
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
     .percentage {
       &-asc {
@@ -156,7 +156,7 @@
   }
 
   &.purple {
-    background: linear-gradient(96deg, var(--utility-purple-50) 0%, #fff 100%);
+    background: var(--bg-primary);
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
     .percentage {
       &-desc {
@@ -183,7 +183,7 @@
     }
   }
   &.yellow {
-    background: linear-gradient(96deg, var(--utility-warning-50) 0%, #fff 100%);
+    background: var(--bg-primary);
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
     .percentage {
       &-asc {
@@ -210,7 +210,7 @@
     }
   }
   &.redGreen {
-    background: linear-gradient(96deg, #fdeae8 0%, #fff 100%);
+    background: var(--bg-primary);
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
     .percentage {
       &-asc {
@@ -237,7 +237,7 @@
     }
   }
   &.redwithyellow {
-    background: linear-gradient(96deg, #fdeae8 0%, #fff 100%);
+    background: var(--bg-primary);
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
     .percentage {
       &-asc {
@@ -264,7 +264,7 @@
     }
   }
   &.yellowwithred {
-    background: linear-gradient(96deg, var(--utility-warning-50) 0%, #fff 100%);
+    background: var(--bg-primary);
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
     .percentage {
       &-asc {
@@ -290,7 +290,7 @@
     }
   }
   &.purplewithred {
-    background: linear-gradient(96deg, #eff4ff 0%, #fff 100%);
+    background: var(--bg-primary);
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
     .percentage {
       &-asc {
@@ -316,7 +316,7 @@
     }
   }
   &.justpurple {
-    background: linear-gradient(96deg, #eff4ff 0%, #fff 100%);
+    background: var(--bg-primary);
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
     .percentage {
       &-asc {
@@ -342,11 +342,11 @@
     }
   }
   &.justred {
-    background: linear-gradient(96deg, #fdeae8 0%, #fff 100%);
+    background: var(--bg-primary);
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
   }
   &.justgreen {
-    background: linear-gradient(96deg, #dcfae6 0%, #fff 100%);
+    background: var(--bg-primary);
     box-shadow: 0 1px 2px 0 var(--shadow-xs);
   }
 

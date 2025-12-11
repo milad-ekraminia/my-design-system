@@ -95,36 +95,36 @@ export const getTooltipInfo = (
 };
 
 export const getOutageColor = (value: string): string => {
-  if (value === "0") return "#EFF8FF";
-  if (value === "0-1") return "#D1E9FF";
-  if (value === "1-2") return "#B2DDFF";
-  if (value === "2-5") return "#FEDF89";
-  if (value === "5-10") return "#FEC84B";
-  return "#F97066";
+  if (value === "0") return "var(--utility-gray-100)";
+  if (value === "0-1") return "var(--utility-brand-100)";
+  if (value === "1-2") return "var(--utility-brand-200)";
+  if (value === "2-5") return "var(--utility-warning-200)";
+  if (value === "5-10") return "var(--utility-warning-400)";
+  return "var(--utility-error-400)";
 };
 export const getOutageLabelColor = (value: string): string => {
-  if (value === "0") return "#101828";
-  if (value === "0-1") return "#101828";
-  if (value === "1-2") return "#101828";
-  if (value === "2-5") return "#101828";
-  if (value === "5-10") return "#101828";
-  return "#101828";
+  if (value === "0") return "var(--text-primary-900)";
+  if (value === "0-1") return "var(--text-primary-900)";
+  if (value === "1-2") return "var(--text-primary-900)";
+  if (value === "2-5") return "var(--text-primary-900)";
+  if (value === "5-10") return "var(--text-primary-900)";
+  return "var(--text-primary-900)";
 };
 export const getNotificationColor = (value: number): string => {
-  if (value === 0) return "#EFF8FF"; // Bildirim Yok
-  if (value > 0 && value <= 100) return "#D1E9FF"; // 0–100
-  if (value > 100 && value <= 1000) return "#B2DDFF"; // 100–1K
-  if (value > 1000 && value <= 2000) return "#FEDF89"; // 1K–2K
-  if (value > 2000 && value <= 5000) return "#FEC84B"; // 2K–5K
-  return "#F97066"; // 5K+
+  if (value === 0) return "var(--utility-gray-100)"; // Bildirim Yok
+  if (value > 0 && value <= 100) return "var(--utility-brand-100)"; // 0–100
+  if (value > 100 && value <= 1000) return "var(--utility-brand-200)"; // 100–1K
+  if (value > 1000 && value <= 2000) return "var(--utility-warning-200)"; // 1K–2K
+  if (value > 2000 && value <= 5000) return "var(--utility-warning-400)"; // 2K–5K
+  return "var(--utility-error-400)"; // 5K+
 };
 export const getNotificationLabelColor = (value: number): string => {
-  if (value === 0) return "#101828"; // Bildirim Yok
-  if (value > 0 && value <= 100) return "#101828"; // 0–100
-  if (value > 100 && value <= 1000) return "#101828"; // 100–1K
-  if (value > 1000 && value <= 2000) return "#101828"; // 1K–2K
-  if (value > 2000 && value <= 5000) return "#101828"; // 2K–5K
-  return "#101828"; // 5K+
+  if (value === 0) return "var(--text-primary-900)"; // Bildirim Yok
+  if (value > 0 && value <= 100) return "var(--text-primary-900)"; // 0–100
+  if (value > 100 && value <= 1000) return "var(--text-primary-900)"; // 100–1K
+  if (value > 1000 && value <= 2000) return "var(--text-primary-900)"; // 1K–2K
+  if (value > 2000 && value <= 5000) return "var(--text-primary-900)"; // 2K–5K
+  return "var(--text-primary-900)"; // 5K+
 };
 
 

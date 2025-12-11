@@ -11,6 +11,7 @@ import highlightedNodesReducer from "./highlighted-nodes-slice";
 import refreshReducer from "./refresh-slice";
 import ogssLayoutReducer from "./ogss-layout-slice";
 import permissionsReducer from "./permissions-slice";
+import themeReducer from "./theme-slice";
 
 const rootReducer = combineReducers({
   drawer: drawerReducer,
@@ -21,6 +22,7 @@ const rootReducer = combineReducers({
   refresh: refreshReducer,
   ogssLayout: ogssLayoutReducer,
   permissions: permissionsReducer,
+  theme: themeReducer,
 });
 
 const persistConfig = {

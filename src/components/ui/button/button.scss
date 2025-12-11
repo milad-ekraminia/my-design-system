@@ -31,11 +31,15 @@
       color: var(--button-secondary-fg);
 
     &:hover {
-      background-color: var(--gray-light-50);
+      background-color: var(--button-secondary-bg-hover);
+      color: var(--button-secondary-fg-hover);
     }
-
+    
     &:disabled {
-      color: var(--gray-light-400);
+      background-color: var(--bg-primary);
+      color: var(--fg-disabled);
+      border: 1px solid var(--border-disabled-subtle);
+
     }
     .label {
       font-size: var(--space-4);

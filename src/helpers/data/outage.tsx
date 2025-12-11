@@ -1350,7 +1350,7 @@ export const outageArchiveTableColumns = (
   t: TFunction
 ) => [
   {
-    header: "Kesinti ID",
+    header: "Kesinti Numarası ",
     accessorKey: "outageId",
     flex: "unset",
     size: 200,

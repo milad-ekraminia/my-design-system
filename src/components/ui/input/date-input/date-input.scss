@@ -26,6 +26,8 @@
       border: 1px solid var(--border-primary);
       color: var(--text-tertiary-600);
       @include text-style(text-secondary-700, text-md, 400, text-md);
+      background: var(--bg-primary);
+
       &::placeholder {
         @include text-style(text-placeholder, text-md, 400, text-md);
       }

@@ -26,8 +26,8 @@
       @include text-style(text-quaternary-500, text-sm, 600, text-sm);
       height: 100%;
       width: 100%;
-      padding: var(--spacing-sm) var(--spacing-md);
-      background-color: var(--bg-secondary-alt);
+      padding: var(--spacing-md) var(--spacing-lg);
+      background-color: transparent;
       white-space: nowrap;
       border: none;
       transition: background-color 0.2s, color 0.2s;

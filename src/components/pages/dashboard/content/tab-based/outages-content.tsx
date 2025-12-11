@@ -8,12 +8,12 @@ import { useTableColumns } from "@/hooks/use-table-columns";
 import { CityOutage, DistrictOutage } from "@/types/components/pages/dashboard";
 
 const outageLegendItems = [
-  { label: "Kesinti Yok", color: "#EFF8FF" },
-  { label: "0-1 saat", color: "#D1E9FF" },
-  { label: "1-2 saat", color: "#B2DDFF" },
-  { label: "2-5 saat", color: "#FEDF89" },
-  { label: "5-10 saat", color: "#FEC84B" },
-  { label: "+10 saat", color: "#F97066" },
+  { label: "Kesinti Yok", color: "var(--utility-gray-100)" },
+  { label: "0-1 saat", color: "var(--utility-brand-100)" },
+  { label: "1-2 saat", color: "var(--utility-brand-200)" },
+  { label: "2-5 saat", color: "var(--utility-warning-200)" },
+  { label: "5-10 saat", color: "var(--utility-warning-400)" },
+  { label: "+10 saat", color: "var(--utility-error-400)" },
 ];
 
 const OutagesContent = () => {

@@ -6,7 +6,6 @@ import { JSX, useState } from "react";
 import { CreatePlannedOutageForm } from "./create-planned-outage";
 import { DetailDrawerWrapper } from "./details-drawer-wrapper";
 import { CreateUnplannedOutage as NotificationCreateUnplannedOutageForm } from "@/components/pages/notification/table-header/operations/create-unplanned-outage.tsx/create-unplanned-outage";
-import ArchiveOutage from "../../../shared/operations/archive-outage";
 import CancelNotification from "../../../shared/operations/cancel-notification";
 import { usePlannedEnergizeInterruption } from "@/hooks/outage/planned-outage/use-planned-energize-interruption";
 import { EnergizeDrawer } from "../../../shared/operations/energize-drawer";
@@ -14,6 +13,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 import * as yup from "yup";
 import { SendApprovedSms } from "../../awaiting/operations/send-approved-sms";
+import { PlannedArchiveOutage } from "../../approved/operations/planned-archive-outage";
 interface OperationsSectionProps {
   selectedRows: number[];
   isModalOpen: boolean;
@@ -137,15 +137,13 @@ const OutageOperationSections = ({
       ) : null}
       {/* archive outage */}
       {modalValues?.type == "archive-notif" ? (
-        <ArchiveOutage
+        <PlannedArchiveOutage
           selectedRows={selectedRows}
           modalValues={modalValues}
-          outageData={outageData}
           isOpen={isModalOpen}
           onClose={handleCloseModal}
           title={modalValues.title}
           onCancel={handleCancel}
-          idKey="plannedOutageId"
           invalidateKeys={[["plannedOutages"], ["allOutages"]]}
           tableName="plannedOutageArchive"
         />

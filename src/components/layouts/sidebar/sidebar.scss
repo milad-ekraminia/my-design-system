@@ -62,7 +62,7 @@
       }
 
       &-active {
-        background-color: var(--bg-brand-primary);
+        background-color: var(--bg-sidebar-active);
       }
       .nav-wrapper-icon {
         position: relative;
@@ -71,7 +71,7 @@
         @include flex-center(flex-start, center);
         gap: var(--spacing-lg);
         width: 100%;
-        padding: var(--spacing-md) var(--spacing-lg);
+        padding: var(--spacing-md);
       }
       .icon-nav-link {
         .side-bar__tooltip {
@@ -123,15 +123,20 @@
                   width: 100%;
                   @include flex-center(flex-start, center);
                   gap: var(--spacing-lg);
-                  @include text-style(text-tertiary-600, text-md, 600, text-md);
+                  @include text-style(
+                    text-secondary-700,
+                    text-md,
+                    600,
+                    text-md
+                  );
                   white-space: nowrap;
                   &-active {
-                    color: var(--fg-brand-primary-600);
+                    color: var(--text-primary-900);
                   }
                 }
               }
               &-active {
-                background-color: var(--bg-brand-primary);
+                background-color: var(--bg-sidebar-active);
               }
             }
             .accordion__details {
@@ -176,7 +181,7 @@
                       500,
                       text-sm
                     );
-                    background: var(--bg-brand-primary);
+                    background-color: var(--bg-sidebar-active);
                   }
                   span {
                     width: 100%;
@@ -224,10 +229,10 @@
       }
 
       .title {
-        @include text-style(text-tertiary-600, text-md, 600, text-md);
+        @include text-style(text-secondary-700, text-md, 600, text-md);
         white-space: nowrap;
         &-active {
-          color: var(--fg-brand-primary-600);
+          color: var(--text-primary-900);
         }
       }
     }
@@ -243,6 +248,8 @@
     .expand-button {
       background-color: inherit;
       width: 100%;
+      padding-top: var(--spacing-3xl);
+      border-top: 1px solid var(--border-secondary);
     }
     &-expanded {
       align-items: start;
@@ -273,7 +280,7 @@
 }
 .profile-info__dropdown {
   width: 100%;
-  background-color: #ffffff;
+  background-color: var(--bg-primary);
   border-radius: var(--spacing-md);
 
   &-upperside {
@@ -307,8 +314,8 @@
   }
 
   &-lowerside {
-    border-top: 1px solid #e0e0e0;
-    border-bottom: 1px solid #e0e0e0;
+    border-top: 1px solid var(--border-primary);
+    border-bottom: 1px solid var(--border-primary);
     border-radius: 0 0 var(--radius-md) var(--radius-md);
     padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-md);
     display: flex;
@@ -349,10 +356,15 @@
               height: 40px;
               min-width: 40px;
               border: none;
-              background-color: var(--bg-brand-primary);
+              background-color: var(--utility-brand-100);
               @include flex-center(center, center);
               border-radius: 100%;
-              @include text-style(fg-brand-primary-600, text-lg, 600, text-lg);
+              @include text-style(
+                text-brand-tertiary-alt,
+                text-lg,
+                600,
+                text-lg
+              );
             }
           }
         }
@@ -360,11 +372,15 @@
           display: flex;
           flex-direction: column;
           align-items: flex-start;
+          .workspace-name {
+            @include text-style(text-primary-900, text-sm, 600, text-sm);
+          }
           .workspace-email {
             max-width: 150px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+            @include text-style(text-tertiary-600, text-sm, 400, text-sm);
           }
         }
         &:hover {
@@ -402,15 +418,14 @@
   }
 
   &-bottom {
-    padding: var(--spacing-md);
+    padding: var(--spacing-lg);
     display: flex;
     width: 100%;
-    font-weight: 600;
     text-decoration: none;
-    color: #414651;
-    font-size: 14px;
     height: fit-content;
     cursor: pointer;
+    @include text-style(text-primary-900, text-sm, 600, text-sm);
+
     div {
       display: flex;
       align-items: center;

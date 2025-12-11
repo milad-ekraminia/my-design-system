@@ -17,7 +17,7 @@
 }
 .portal-dropdown-content {
   position: absolute;
-  background-color: var(--base-white);
+  background-color:var(--bg-primary);
   @include border-style(var(--border-secondary), var(--radius-md));
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
   padding: var(--space-2);

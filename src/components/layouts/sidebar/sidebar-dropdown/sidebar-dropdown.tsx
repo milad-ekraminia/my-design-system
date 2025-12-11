@@ -13,13 +13,17 @@ import { Button } from "@/components/ui/button/button";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "react-oauth2-code-pkce";
 import { getInitials } from "@/helpers/get-initialls";
+import { useDispatch, useSelector } from "react-redux";
+import { setTheme, ThemeMode } from "@/store/app/theme-slice";
+
 interface SibdeBarDropdownProps {
   isExpanded: boolean;
 }
 export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
   const { tokenData } = useContext(AuthContext);
+  const dispatch = useDispatch();
 
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const theme = useSelector((state: any) => state.theme.mode);
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
   const tabs = [
@@ -62,7 +66,10 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
             active: tab.value === theme, // ✅ mark active tab based on state
           }))}
           activeTab={theme}
-          onTabClick={setTheme}
+          onTabClick={(value:any) => {
+            // value is "light" | "dark" in your Tabs component
+            dispatch(setTheme(value as ThemeMode));
+          }}
         />
       </div>
       <div className="profile-info__dropdown-lowerside">

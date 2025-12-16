@@ -41,7 +41,12 @@ export const NotificationModal: React.FC<ModalProps> = ({
   cancelButtonText = "Cancel",
   footerType = "confirmationNotif",
   modalSize = "sm",
-  icon = <AlertSvg fill="#FEF0C7" />,
+  icon = (
+    <AlertSvg
+      fill="var(--utility-warning-100)"
+      stroke="var(--border-warning)"
+    />
+  ),
   disabled = false,
   styles,
 }) => {

@@ -62,7 +62,7 @@
         &__icon {
           width: 40px;
           height: 40px;
-          background-color: var(--bg-brand-secondary);
+          background-color: var(--utility-brand-100);
           display: flex;
           justify-content: center;
           align-items: center;
@@ -236,7 +236,8 @@
     position: absolute;
     top: 120%; // slightly below the icon
     left: -750%;
-    background: white;
+    background: var(--bg-primary-hover);
+
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     overflow: hidden;

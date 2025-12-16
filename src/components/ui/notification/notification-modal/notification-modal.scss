@@ -1,6 +1,6 @@
 @use "/src/assets/styles/mixins" as *;
 .notification-modal {
-  background-color: var(--base-white);
+  background-color: var(--bg-primary);
   border-radius: var(--radius-xl);
   width: 100%;
   padding: var(--space-4) 0;
@@ -16,7 +16,7 @@
     z-index: 1;
     padding: var(--spacing-lg) var(--spacing-3xl) var(--spacing-lg)
       var(--spacing-3xl);
-    border-bottom: 1px solid var(--gray-light-200);
+    border-bottom: 1px solid var(--border-secondary);
     width: 100%;
     gap: var(--spacing-xl);
     &-pattern {
@@ -28,13 +28,14 @@
     }
     &-icon {
       flex-shrink: 0;
-      background-color: var(--warning-100);
+      background-color: var(--utility-warning-100);
       padding: var(--space-3);
       @include flex-center(center, center);
       border-radius: var(--radius-xl);
       &-danger {
-        background: var(--bg-error-secondary);
+        background: var(--utility-error-100);
         border-radius: 100%;
+       
       }
       &-add {
         background: var(--bg-brand-secondary);
@@ -47,11 +48,11 @@
     &-content {
       flex-grow: 1;
       &-title {
-        @include text-style(gray-light-700, text-lg, 600, text-lg);
+        @include text-style(text-secondary-700, text-lg, 600, text-lg);
         margin: 0;
       }
       &-description {
-        @include text-style(gray-light-600, text-sm, 400, text-sm);
+        @include text-style(text-tertiary-600, text-sm, 400, text-sm);
       }
     }
     &-close {
@@ -71,7 +72,7 @@
   &__footer {
     @include flex-center(space-between, center);
     padding: var(--space-3) var(--space-6) var(--space-1-5) var(--space-6);
-    border-top: 1px solid var(--gray-light-200);
+    border-top: 1px solid var(--border-secondary);
     width: 100%;
     label {
       @include flex-center(flex-start, center);

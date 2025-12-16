@@ -3,8 +3,8 @@ interface RefreshSvgProps extends SvgProps {
   className?: string; 
 }
 export const RefreshSvg = ({
-  width = "20",
-  height = "20",
+  width = "24",
+  height = "24",
   fill = "none",
   stroke = "#717680",
   className, // receive it

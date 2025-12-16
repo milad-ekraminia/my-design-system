@@ -54,7 +54,7 @@
         &__icon {
           width: 40px;
           height: 40px;
-          background-color: var(--bg-brand-secondary);
+          background-color: var(--utility-brand-100);
           display: flex;
           justify-content: center;
           align-items: center;
@@ -209,14 +209,14 @@
               &:hover {
                 .header-action-tooltip {
                   display: initial;
-                  background-color: var(--base-black);
+                  background-color: var(--bg-primary-solid);
                   padding: var(--spacing-md) var(--spacing-md);
                   border-radius: var(--radius-md);
                   position: absolute;
                   bottom: 150%;
                   right: 0%;
                   width: 150px;
-                  @include text-style(base-white, text-xs, 400, text-xs);
+                  @include text-style(text-white, text-xs, 400, text-xs);
                   text-align: center;
                 }
 
@@ -228,7 +228,7 @@
                   transform: translateX(-50%);
                   border-width: 6px;
                   border-style: solid;
-                  border-color: var(--base-black) transparent transparent
+                  border-color: var(--bg-primary-solid) transparent transparent
                     transparent;
                 }
               }
@@ -236,7 +236,7 @@
           }
         }
         .icon {
-          background-color: var(--bg-brand-secondary);
+          background-color: var(--utility-brand-100);
           border-radius: 100%;
           width: 40px;
           height: 40px;
@@ -451,7 +451,7 @@
       border-bottom: 1px solid var(--border-secondary);
       @include text-style(text-secondary-700, text-lg, 500, text-lg);
       .icon {
-        background-color: var(--bg-brand-secondary);
+        background-color: var(--utility-brand-100);
         border-radius: 100%;
         width: 40px;
         height: 40px;
@@ -528,7 +528,7 @@
   height: 100%;
   display: flex;
   grid-column: span 12;
- .operation-title {
+  .operation-title {
     @include text-style(text-secondary-700, text-lg, 600, text-lg);
     display: flex;
     gap: var(--spacing-xs);
@@ -591,7 +591,8 @@
             transform: translateX(-50%);
             border-width: 6px;
             border-style: solid;
-            border-color: var(--bg-primary-solid) transparent transparent transparent;
+            border-color: var(--bg-primary-solid) transparent transparent
+              transparent;
           }
           .menu-item__tooltip-bottom {
             height: fit-content !important;
@@ -617,7 +618,8 @@
             transform: rotate(180deg) !important;
             border-width: 6px;
             border-style: solid;
-            border-color: var(--bg-primary-solid) transparent transparent transparent;
+            border-color: var(--bg-primary-solid) transparent transparent
+              transparent;
           }
         }
         .menu-item-text {
@@ -814,7 +816,7 @@
     position: absolute;
     top: 120%; // slightly below the icon
     left: -750%;
-    background: white;
+    background: var(--bg-primary-hover);
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     overflow: hidden;
@@ -1019,7 +1021,7 @@
     .header {
       @include flex-center(flex-start, center);
       gap: var(--spacing-md);
-      @include text-style(text-brand-tertiary-600, text-md, 600, text-md);
+      @include text-style(text-brand-secondary-700, text-md, 600, text-md);
     }
     .body {
       @include text-style(text-brand-secondary-700, text-md, 400, text-md);
@@ -1109,28 +1111,28 @@
         border-radius: var(--radius-md);
         border: 1px solid var(--border-primary);
         background: var(--bg-primary-hover);
-        @include text-style(text-text-tertiary-600, text-md, 600, text-md);
+        @include text-style(text-tertiary-600, text-md, 600, text-md);
         &-active-success {
           border: 1px solid var(--fg-success-secondary);
           background: var(--bg-success-primary);
-          color: var(--text-success-primary-600);
+          color: var(--base-white);
         }
         &-active-error {
           border: 1px solid var(--border-error-subtle);
           background: var(--bg-error-primary);
-          color: var(--text-error-primary-600);
+          color: var(--base-white);
         }
         .icon-circle {
           @include flex-center(center, center);
           width: 26px;
           height: 26px;
-          border: solid 2px #475467;
+          border: solid 2px var(--fg-tertiary-600);
           border-radius: 100%;
           &-active-true {
-            border-color: #079455;
+            border-color: var(--fg-white);
           }
           &-active-error {
-            border-color: #f04438;
+            border-color: var(--fg-white);
           }
         }
       }

@@ -14,6 +14,7 @@ import {
   DetailKeyValueList,
   DetailItem,
 } from "@/components/ui/detail-key-value-list/detail-key-value-list";
+import { DocumentSvg } from "@/assets/icons/document-svg";
 interface DetailsProps {
   notificationId: number;
 }
@@ -32,7 +33,7 @@ const Details = ({ notificationId }: DetailsProps) => {
           <div className="data-details__item">
             <div className="data-details__item-header">
               <div className="icon">
-                <AlertSvg stroke="#1570EF" />
+                <AlertSvg stroke="var(--border-brand)" />
               </div>
               <span className="title">Detay bilgisi</span>
             </div>
@@ -63,7 +64,7 @@ const Details = ({ notificationId }: DetailsProps) => {
           <div className="data-details__item">
             <div className="data-details__item-header">
               <div className="icon">
-                <PinSvg stroke="#1570EF" />
+                <PinSvg stroke="var(--border-brand)" />
               </div>
               <span className="title">Lokasyon Detaylar</span>
             </div>
@@ -92,7 +93,7 @@ const Details = ({ notificationId }: DetailsProps) => {
       <div className="data-details__item">
         <div className="data-details__item-header">
           <div className="icon">
-            <PinSvg stroke="#1570EF" />
+            <DocumentSvg stroke="var(--border-brand)" />
           </div>
           <span className="title">Log Detayları</span>
         </div>

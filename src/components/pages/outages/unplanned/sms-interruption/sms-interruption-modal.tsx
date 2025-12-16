@@ -45,7 +45,11 @@ export const SmsInterruptionModal = ({
               <CheckIconSvg
                 height="20"
                 width="20"
-                stroke={status == "true" ? "#079455" : "#475467"}
+                stroke={
+                  status == "true"
+                    ? "var(--fg-white)"
+                    : "var(--fg-tertiary-600)"
+                }
               />
             </span>
             <span>Onayla</span>
@@ -66,7 +70,11 @@ export const SmsInterruptionModal = ({
               <CloseSvg
                 height="20"
                 width="20"
-                stroke={status == "false" ? "#F04438" : "#475467"}
+                stroke={
+                  status == "false"
+                    ? "var(--fg-white)"
+                    : "var(--fg-tertiary-600)"
+                }
               />
             </span>
             <span>Reddet</span>

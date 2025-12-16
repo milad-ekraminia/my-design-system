@@ -4,6 +4,7 @@ import { Checkbox } from "@/components/ui/input/check-box/check-box";
 import { TableProps } from "@/types/components/ui/table";
 import { flexRender, Row } from "@tanstack/react-table";
 import React, { useEffect, useRef } from "react";
+import { RadioInput } from "../../input/radio/radio-input";
 
 interface TableRowProps<T>
   extends Pick<TableProps<T>, "columns">,
@@ -117,12 +118,9 @@ const TableRowMemo = <T,>({
                 </button>
               ) : null}
               {hasRadio && cellIndex === 0 ? (
-                <input
-                  type="radio"
+                <RadioInput
                   checked={selectedItem === rowId}
-                  onChange={() => {
-                    setRadioSelect(rowId);
-                  }}
+                  onChange={() => setRadioSelect(rowId)}
                 />
               ) : null}
               <div

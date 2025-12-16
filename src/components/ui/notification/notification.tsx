@@ -105,9 +105,9 @@ export const Notification = () => {
         }
       >
         {paused ? (
-          <DisabledBellSvg stroke="#F04438" />
+          <DisabledBellSvg width="24" height="26" stroke="var(--border-error)" />
         ) : (
-          <BellSvg stroke="#344054" />
+          <BellSvg width="24" height="26" stroke="var(--fg-quaternary-500)" />
         )}
       </button>
 

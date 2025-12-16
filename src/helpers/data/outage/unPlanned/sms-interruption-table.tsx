@@ -139,7 +139,6 @@ export const smsInterupttionColumns = (
       return (
         <MultiSelectInput
           options={enumToOptions(ApprovalTriggerRuleType).map((o) => {
-            console.log("🚀 ~ smsInterupttionColumns ~ o:", o);
 
             return {
               ...o,

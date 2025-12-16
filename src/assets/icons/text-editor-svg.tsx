@@ -19,28 +19,28 @@ export const TextEditorSvg = ({
         width="21"
         height="21"
         rx="5"
-        stroke="#1570EF"
+        stroke="var(--border-brand)"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
         d="M14 18.0833H8.75"
-        stroke="#1570EF"
+        stroke="var(--border-brand)"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
         d="M8.75 9.91634H14"
-        stroke="#1570EF"
+        stroke="var(--border-brand)"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
         d="M19.25 14.0003H8.75"
-        stroke="#1570EF"
+        stroke="var(--border-brand)"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"

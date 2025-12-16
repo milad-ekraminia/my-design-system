@@ -1,3 +1,4 @@
+import { NoRefreshSvg } from "@/assets/icons/no-refresh-svg";
 import { RefreshSvg } from "@/assets/icons/refresh-svg";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
 import { getClassNames } from "@/helpers/get-class-names";
@@ -31,7 +32,7 @@ export const Refresh = ({ pageKey }: { pageKey: string }) => {
   const refreshInterval = useSelector(
     (state: any) => state.refresh[pageKey] ?? false
   );
-  const isFetching = useIsFetching() > 0; 
+  const isFetching = useIsFetching() > 0;
   const activeOption = () => {
     const selectedValue: any = REFRESH_OPTIONS.find(
       (opt) => opt.value === refreshInterval
@@ -42,12 +43,11 @@ export const Refresh = ({ pageKey }: { pageKey: string }) => {
     return selectedValue?.label;
   };
 
-
-useEffect(() => {
-  if (!isFetching) {
-    setLastRefresh(new Date());
-  }
-}, [isFetching, refreshInterval]);
+  useEffect(() => {
+    if (!isFetching) {
+      setLastRefresh(new Date());
+    }
+  }, [isFetching, refreshInterval]);
   return (
     <div className="refresh-wrapper">
       <DropdownWrapper
@@ -57,16 +57,18 @@ useEffect(() => {
             className="pages-header__actions-refresher"
           >
             <span className="refresh-icon">
-              <RefreshSvg
-                className={`${isFetching ? "rotate" : ""} `}
-                stroke={
-                  activeOption() == "Kapalı"
-                    ? "#D0D5DD"
-                    : isFetching
-                    ? "#1570ef"
-                    : "#344054"
-                }
-              />
+              {activeOption() == "Kapalı" ? (
+                <NoRefreshSvg />
+              ) : (
+                <RefreshSvg
+                  className={`${isFetching ? "rotate" : ""} `}
+                  stroke={
+                    isFetching
+                      ? "var(--fg-brand-primary-600)"
+                      : "var(--fg-quaternary-500)"
+                  }
+                />
+              )}
             </span>
             <span className="refresh-time">
               <span className="title">Otomatik Yenileme:</span>

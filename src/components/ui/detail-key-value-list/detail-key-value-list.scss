@@ -30,7 +30,7 @@
   }
 
   &__label {
-    @include text-style(text-tertiary-600, text-md, 400, text-md);
+    @include text-style(text-secondary-700, text-md, 400, text-md);
     white-space: nowrap;
     @include flex-center(flex-start, center);
     gap: var(--spacing-xxs);
@@ -40,7 +40,7 @@
   }
 
   &__dots {
-    border-bottom: 1px dotted var(--border-primary);
+    border-bottom: 1px dashed var(--border-primary);
     height: 1px;
     width: 100%;
   }

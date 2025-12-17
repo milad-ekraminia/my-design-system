@@ -13,6 +13,7 @@ import {
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import { CardsDetail } from "@/components/ui/cards/cards-detail";
 import { SmsInterruptionCard } from "./sms-interruption/sms-interruptions-card";
+import { SmsCheckedSvg } from "@/assets/icons/sms-checked-svg";
 
 const UnplannedOutageCards = () => {
   const context = useTabContext();
@@ -114,7 +115,8 @@ const UnplannedOutageCards = () => {
         <SmsInterruptionCard
           title={"Plansız SMS Onay Bekleyen"}
           count={data?.data?.totalCount}
-          theme={"justpurple"}
+          theme={"danger"}
+          svgIcon={<SmsCheckedSvg stroke="var(--utility-error-400)" />}
         />
       )}
     </CardsWrapper>

@@ -29,7 +29,9 @@ export const SmsInterruptionCard = ({
           <div className="info-container">
             <div className="chart-container">
               <div className="value">
-                <h1 className="count">{count?.toLocaleString()}</h1>
+                <h1 className={`count ${count > 0 ? "danger" : null}`}>
+                  {count?.toLocaleString()}
+                </h1>
               </div>
               <div className="card-icon-wrapper">{svgIcon}</div>
             </div>
@@ -48,7 +50,9 @@ export const SmsInterruptionCard = ({
                 <ArrowRightSvg
                   height="20"
                   width="20"
-                  stroke={count > 0 ? "#D92D20" : undefined}
+                  stroke={
+                    count > 0 ? "var(--text-error-primary-600)" : undefined
+                  }
                 />
               </button>
             </div>

@@ -1,6 +1,4 @@
-import SelectInput from "@/components/ui/input/select-input/select-input";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
-import { cancelationReasonsOptions } from "@/helpers/data/notification";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { Fragment } from "react";
 import { Controller } from "react-hook-form";
@@ -10,7 +8,6 @@ interface NotificationCancelationProps {
   selectedRows: number[];
   cancelationStep: number;
   handleCancel: () => void;
-
   control: any;
   errors: any;
 }
@@ -75,22 +72,6 @@ const NotificationCancelation = ({
         </p>
       ) : (
         <div className="notification-cancelation__reason">
-          <Controller
-            name="reason"
-            control={control}
-            render={({ field }) => (
-              <SelectInput
-                {...field}
-                placeholder="İptal Nedeni seçiniz"
-                label="İptal Nedeni"
-                options={cancelationReasonsOptions ?? []}
-                selected={field.value}
-                setValue={field.onChange}
-                error={errors.reason?.message}
-                required={true}
-              />
-            )}
-          />
           <Controller
             name="description"
             control={control}

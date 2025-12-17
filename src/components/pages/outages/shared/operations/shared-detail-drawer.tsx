@@ -3,7 +3,7 @@ import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import Tabs from "@/components/ui/tabs/tabs";
 
-import DataDetails from "./details/detail-tab/data-details";
+import DataDetails from "./details/detail-tab/data-details/data-details";
 import { DetailInterruptions } from "./details/detail-interruptions";
 import { DetailNotifications } from "./details/detail-notifications";
 import { DetailDevices } from "./details/detail-devices";

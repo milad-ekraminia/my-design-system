@@ -50,4 +50,11 @@
     text-align: right;
     white-space: nowrap;
   }
+  &__full-rows {
+    margin-top: 12px;
+  }
+
+  &__full-row {
+    padding: 12px 0;
+  }
 }

@@ -142,7 +142,7 @@ export const smsInterupttionColumns = (
 
             return {
               ...o,
-              displayName: t(`${o.displayName}`),
+              displayName: t(`Enum.${o.displayName}`),
             };
           })}
           placeholder="Seçiniz"

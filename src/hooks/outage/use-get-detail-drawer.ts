@@ -10,6 +10,7 @@ import {
   fetchOutageDetailWithOmp,
   fetchOutageDetailWithOutage,
 } from "@/services/outages/fetch-outage-detail";
+import { fetchOutageDetailLHoverData } from "@/services/outages/unplanned-outage/fetch-hover-data";
 import {
   OutageNodeDetail,
   StationInfoByType,
@@ -240,6 +241,22 @@ export const useOutageDetailTierLists = ({
         page: page + 1,
         pageSize,
         appliedFilters,
+      }),
+    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
+    enabled: !!outageId,
+  });
+};
+export const useOutageDetailLHoverData = ({
+  outageId,
+}: {
+  outageId: number;
+}) => {
+  return useQuery({
+    queryKey: ["detailHoverData", outageId],
+
+    queryFn: () =>
+      fetchOutageDetailLHoverData({
+        outageId,
       }),
     staleTime: STALE_TIMES.MEDIUM, // 5 minutes
     enabled: !!outageId,

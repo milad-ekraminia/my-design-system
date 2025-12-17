@@ -50,8 +50,9 @@
     position: relative !important;
     border-radius: var(--radius-xl);
     min-height: 0;
+    // to prevent corners from being cut
     &::-webkit-scrollbar-track {
-      background-color: var(--bg-primary) !important;
+      background-color: transparent !important;
     }
     &::-webkit-scrollbar-thumb {
       background-color: var(--bg-quaternary);

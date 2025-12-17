@@ -271,9 +271,11 @@ export enum NotificationStatus {
   NotFoundInCommLayer = 5,
   Cancel = 6,
   SeperateByUser = 7,
+  SeparatedByTimeUpdate = 8,
 }
 
 export enum OutageActivityTypes {
+  Open = 0,
   WaitingApprovement = 1,
   Approved = 2,
   MütabakatBaşladı = 3,

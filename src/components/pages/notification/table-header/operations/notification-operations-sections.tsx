@@ -30,7 +30,7 @@ interface OperationsSectionProps {
   handleCloseModal: () => void;
   handleConfirm: (args: {
     chosenRows: number[];
-    formValues?: { reason: number; description?: string };
+    formValues?: { description?: string };
     onSuccess?: any;
   }) => void;
   handleCancel: () => void;
@@ -57,7 +57,6 @@ const NotificationOperationsSections = ({
   notifData,
 }: OperationsSectionProps) => {
   const schema = yup.object({
-    reason: yup.number().min(0, "İptal nedeni zorunludur"),
     description: yup.string().optional(),
   });
 
@@ -69,7 +68,6 @@ const NotificationOperationsSections = ({
   } = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      reason: -1,
       description: "",
     },
   });
@@ -97,16 +95,13 @@ const NotificationOperationsSections = ({
                   formValues: undefined,
                 }) // just move to step 1
             : handleSubmit((values) => {
-                if (values.reason === undefined) return; // guard
                 handleConfirm({
                   chosenRows: selectedRows,
                   formValues: values as {
-                    reason: number;
                     description?: string;
                   },
                   onSuccess: () => {
                     reset({
-                      reason: -1,
                       description: "",
                     });
                   },

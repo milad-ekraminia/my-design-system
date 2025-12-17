@@ -1,5 +1,5 @@
 import { dateFormater } from "../format-data";
-import { PriorityTypes, SourceSystems, SubjectTypes } from "@/definitions/enum";
+import { NotificationStatus, PriorityTypes, SourceSystems, SubjectTypes } from "@/definitions/enum";
 import { TableFilter } from "@/types/table-filter";
 import {
   DateRangeFilter,
@@ -154,6 +154,35 @@ export const notificationColumns = (
           placeholder="Seçiniz"
           setValue={(value: any) =>
             onFilterChange("outageStatus", "equals", value)
+          }
+          selected={existingFilter?.value as any}
+        />
+      );
+    },
+  },
+  {
+    header: "Durum Kodu",
+    accessorKey: "statusCode",
+    cell: ({ row }: any) => {
+      const raw = row.original; // your ISO date string
+      const statusCode = NotificationStatus[raw?.statusCode]; // e.g., "WFM"
+      const translated = statusCode
+        ? t(`Enum.${statusCode}`, { defaultValue: statusCode })
+        : "-";
+      return <>{translated}</>;
+    },
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find((f) => f.key === "statusCode");
+
+      return (
+        <MultiSelectInput
+          options={enumToOptions(NotificationStatus).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
+          setValue={(value: any) =>
+            onFilterChange("statusCode", "equals", value)
           }
           selected={existingFilter?.value as any}
         />

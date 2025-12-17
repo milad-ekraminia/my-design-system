@@ -52,6 +52,7 @@ export type OutageNodeDetail = {
   startDateTime: string; // ISO string
   endDateTime: string; // ISO string
   outageStatusTypeId: number;
+  workForceStatusTypeId?: number;
 };
 export interface StationInfoByType {
   stationName: string | null;
@@ -63,4 +64,5 @@ export interface StationInfoByType {
   parentStationName: string;
   parentCellName: string | null;
   installationCount: number;
+  workForceStatusTypeId?: number;
 }

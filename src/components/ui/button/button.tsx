@@ -1,5 +1,6 @@
 import React from "react";
 import "./button.scss";
+import { Spinner } from "../loader/spinner/spinner";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children?: string | React.ReactNode;
@@ -17,6 +18,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     | "secondary-color";
   className?: string;
   tooltip?: string;
+  isPending?: boolean;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -28,6 +30,7 @@ export const Button: React.FC<ButtonProps> = ({
   variant = "primary",
   className = "",
   tooltip = "",
+  isPending = false,
   ...props
 }) => {
   const hasText =
@@ -39,11 +42,15 @@ export const Button: React.FC<ButtonProps> = ({
         disabled ? "disabled" : ""
       } ${className}`}
       onClick={onClick}
-      disabled={disabled}
+      disabled={disabled || isPending}
       {...props}
     >
       {leftIcon && <span className="icon">{leftIcon}</span>}
-      {hasText && <span className="label">{children}</span>}
+      {hasText && (
+        <span className="label">
+          {isPending ? <Spinner variant="primary" /> : children}
+        </span>
+      )}
       {rightIcon && <span className="icon">{rightIcon}</span>}
       {disabled && tooltip && (
         <span className="custom-button__tooltip">{tooltip}</span>

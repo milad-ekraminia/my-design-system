@@ -530,7 +530,23 @@ export const redirectOutage = [
   },
   { title: "İlçe", value: "Sur" },
 ];
-
+export const detailsWorkOrdersData = [
+  {
+    id: 1,
+    title: "İş Emri Numarası",
+    value: "wfmExternalId",
+  },
+  {
+    id: 2,
+    title: "Durumu",
+    value: "workForceStatusTypeId",
+  },
+  {
+    id: 3,
+    title: "Tahmini Enerjilendirilme Zamanı",
+    value: "estimatedEnergizationDateTime",
+  },
+];
 export const detailInteruptionTabColumn = (
   handleRowClick: (id: any, rowData: any, type: string) => void,
   appliedFilters: TableFilter[] = [],

@@ -38,27 +38,29 @@ const Details = ({ notificationId }: DetailsProps) => {
               <span className="title">Detay bilgisi</span>
             </div>
             <div className="data-details__item-body">
-              <DetailKeyValueList
-                items={notificationDetailsData?.map((cfg): DetailItem => {
-                  const key = cfg?.value as
-                    | keyof NotificationItemType
-                    | undefined;
-                  let returnedValue = key ? data?.[key] : undefined;
-                  if (returnedValue && cfg?.value === "sourceName") {
-                    returnedValue =
-                      SourceSystems[
-                        returnedValue as unknown as keyof typeof SourceSystems
-                      ];
-                  }
-                  return {
-                    label: cfg?.title ?? "",
-                    value: t(`Enum.${String(returnedValue)}`, {
-                      defaultValue: String(returnedValue ?? "-"),
-                    }),
-                  };
-                })}
-                columns={2}
-              />
+              <div style={{ width: "100%" }}>
+                <DetailKeyValueList
+                  items={notificationDetailsData?.map((cfg): DetailItem => {
+                    const key = cfg?.value as
+                      | keyof NotificationItemType
+                      | undefined;
+                    let returnedValue = key ? data?.[key] : undefined;
+                    if (returnedValue && cfg?.value === "sourceName") {
+                      returnedValue =
+                        SourceSystems[
+                          returnedValue as unknown as keyof typeof SourceSystems
+                        ];
+                    }
+                    return {
+                      label: cfg?.title ?? "",
+                      value: t(`Enum.${String(returnedValue)}`, {
+                        defaultValue: String(returnedValue ?? "-"),
+                      }),
+                    };
+                  })}
+                  columns={2}
+                />
+              </div>
             </div>
           </div>
           <div className="data-details__item">

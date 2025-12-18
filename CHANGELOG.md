@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.11.0] - 2025-12-11
+
+- [755](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/745/) Planlı Kesintiler - Kesintiyi Arşivle
+- Kart backgroundları kaldırıldı.
+- Sayfa dark mode düzenlemeleri yapıldı. Drawerlara da uygulanacak.
+
+## [1.10.0] - 2025-12-09
+
+- [745](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/745/) Bildirimler - Operations - Kesinti Farklı Birime Yönlendir
+- [757](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/757/) Plansız Kesinti - Kesinti Zamanının Güncellenmesi - Edits
+- [719](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/719/) Onay Bekleyen Planlı Kesintiler - Planlı Kesintiyi Onayla - SMS Onay
+- [717](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/717/) Plansız Kesintiler - SMS Onayı Bekleyen Kesinti Sayısı
+- [754](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/754/) Bildirim gridine 'Operasyon Merkezi' kolonu eklendi
+
 ## [1.9.0] - 2025-12-08
 
 - [541](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/541/) Kesintiler - Kesinti Detayına Git - Etkilenen Abone Sayısı

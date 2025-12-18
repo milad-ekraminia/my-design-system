@@ -23,7 +23,6 @@ const NotificationOperationsContent = ({
 }: OperationsProps) => {
   const { hasPermission } = usePermissions();
   const selectLength = selectedRows?.length;
-  // const IsMultiple = selectLength > 1;
   const singleNotificationItem = data?.find(
     (item: any) => item.notificationId === selectedRows[0]
   );
@@ -47,6 +46,19 @@ const NotificationOperationsContent = ({
         notificationItem?.outageStatus != "NotOutageRelated"
       )
         status = false;
+      else status = true;
+    });
+
+    return status;
+  };
+  const canCancelNotifications = () => {
+    let status = true;
+    selectedRows?.map((row) => {
+      const notificationItem = data?.find(
+        (item: any) => item?.notificationId === row
+      );
+
+      if (notificationItem?.statusCode == 6) status = false;
       else status = true;
     });
 
@@ -230,15 +242,18 @@ const NotificationOperationsContent = ({
       ) && (
         <button
           className={getClassNames("menu-item", [
-            [selectLength < 1, "disabled"],
+            [selectLength < 1 || !canCancelNotifications(), "disabled"],
           ])}
-          disabled={selectLength < 1}
+          disabled={selectLength < 1 || !canCancelNotifications()}
           onClick={() => {
             optionsHandler("notif");
           }}
         >
           <div className="menu-item__tooltip">
-            <span>{tooltipHandler("oneOrTwo")} </span>
+            <span>
+              {tooltipHandler("oneOrTwo") ??
+                "Yalnızca iptal durumunda olmayan bildirimler iptal edilebilir."}{" "}
+            </span>
           </div>
           <div className="menu-item-text">
             <div className="menu-item-text-title">

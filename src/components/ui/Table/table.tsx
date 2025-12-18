@@ -11,7 +11,8 @@ import TableRow from "./table-row/table-row";
 import "./table.scss";
 import Pagination from "@/components/ui/Table/pagination/Pagination";
 import { getClassNames } from "@/helpers/get-class-names";
-import noData from "@/assets/images/no-table-data.svg";
+import { TableBodySkeleton } from "./row-skleton/row-skleton";
+import { NoTableDataSvg } from "@/assets/icons/no-table-data-svg";
 
 interface TablePropsWithSorting<T> extends TableProps<T> {
   currentSort?: { field: string; direction: "Asc" | "Desc" } | null;
@@ -24,8 +25,6 @@ const Table = <T,>({
   isLoading,
   data,
   columns,
-  renderLoading,
-
   headerChildren,
   selectRowsHandler,
   hasRadio = false,
@@ -103,11 +102,7 @@ const Table = <T,>({
         ) : (
           <>
             {" "}
-            <img
-              src={noData}
-              alt={"NoDataAvailable"}
-              className="not-exists-table__image"
-            />
+            <NoTableDataSvg />
             <p className="not-exists">Henüz gösterilecek bir veri yok. </p>{" "}
           </>
         )}
@@ -137,6 +132,7 @@ const Table = <T,>({
   const LOADING_ROWS = 10;
   const no_data_Rows = 6;
   const memoizedColumns = useMemo(() => columns, [columns]);
+  const visibleColumns = table.getVisibleLeafColumns();
 
   return (
     <div
@@ -156,20 +152,6 @@ const Table = <T,>({
           }
         }
       >
-        {isLoading ? (
-          <div
-            className="loading-overlay"
-            style={{
-              position: "absolute",
-              top: "50%",
-              left: "50%",
-              transform: "translate(-50%,-50%) ",
-              zIndex: "100",
-            }}
-          >
-            {renderLoading?.()}
-          </div>
-        ) : null}
         {!isLoading && data?.length === 0 ? (
           <div
             style={{
@@ -214,8 +196,12 @@ const Table = <T,>({
                 : "auto",
             }}
           >
-            {!isLoading &&
-              data?.length !== 0 &&
+            {isLoading ? (
+              <TableBodySkeleton
+                visibleColumns={visibleColumns}
+                rowsCount={LOADING_ROWS}
+              />
+            ) : data?.length === 0 ? null : (
               rows.map((row, rowIndex) => {
                 return (
                   <React.Fragment key={row.id ?? rowIndex}>
@@ -237,7 +223,8 @@ const Table = <T,>({
                     />
                   </React.Fragment>
                 );
-              })}
+              })
+            )}
           </tbody>
         </table>
       </div>

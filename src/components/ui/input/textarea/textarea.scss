@@ -19,6 +19,8 @@
     resize: none;
     @include border-style(var(--border-primary), var(--radius-md));
     @include text-style(text-secondary-700, text-md, 400, text-md);
+          background-color: var(--bg-primary);
+
     &-error {
       border-color: var(--border-error);
     }

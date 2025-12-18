@@ -2,11 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.12.0] - 2025-12-18
+
+- [756](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/756/) Kesinti Detay - İş Emri Bilgileri alanı eklendi.
+- [776](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/776/) Kesinti Detay - Etkilenen Abone Sayısı - İstek detaydan ayrıldı. Arka planda çalışması sağlandı.
+- [780](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/780/) Bildirimler - Plansız Kesinti Oluştur - başarılı mesajına id eklendi.
+- [781](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/781/) Bildirimler - Bildirimi İptal Et - statusCode 6 ise operasyon disable yapıldı.
+- [782](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/782/) Bildirimler - Bildirimi İptal Et - Dropdown kaldırıldı.
+- [783](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/783/) Bildirimler - Grid - Durum Kodu kolonu eklendi.
+- [787](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/787/) Plansız Kesintiler - Grid - Arşiv Durumu kolonu eklendi.
+- [773](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/787/) Plansız Kesintiler - Plansız SMS Onay Bekleyen - Onaya Sunulma Sebebi - ENUM yazısı düzeltildi.
+- [785](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/785/) Kesintiye Enerji Ver - Drawer butonuna istek gönderilirken loader eklendi ve disable yapıldı.
+- [789](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/789/) Plansız SMS Onay Bekleyen kart tasarımı güncellendi.
+
 ## [1.11.0] - 2025-12-11
 
-- [755](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/745/) Planlı Kesintiler - Kesintiyi Arşivle
+- [755](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/755/) Planlı Kesintiler - Kesintiyi Arşivle
 - Kart backgroundları kaldırıldı.
-- Sayfa dark mode düzenlemeleri yapıldı. Drawerlara da uygulanacak.
+- Sayfa dark mode düzenlemeleri yapıldı. Drawerlara da uygulanacak
 
 ## [1.10.0] - 2025-12-09
 

@@ -1,5 +1,6 @@
 import { enumToOptions } from "../enum-converter";
 import {
+  OutageActivityTypes,
   OutageCauseTypes,
   OutageReasonTypes,
   OutageSourceTypes,
@@ -421,6 +422,39 @@ export const outageColumns = (
           }))}
           placeholder="Seçiniz"
           setValue={(value: any) => onFilterChange?.("cause", "equals", value)}
+          selected={existingFilter?.value as any}
+        />
+      );
+    },
+  },
+  {
+    header: "Arşiv Durumu",
+    accessorKey: "activityStatus", // Dropdown
+    size: 180,
+    cell: ({ row }: any) => {
+      const activityStatus = OutageActivityTypes[row.original.activityStatus];
+      return (
+        <>
+          {activityStatus
+            ? t(`Enum.${activityStatus}`, { defaultValue: activityStatus })
+            : "-"}
+        </>
+      );
+    },
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "activityStatus"
+      );
+      return (
+        <MultiSelectInput
+          options={enumToOptions(OutageActivityTypes).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
+          setValue={(value: any) =>
+            onFilterChange?.("activityStatus", "equals", value)
+          }
           selected={existingFilter?.value as any}
         />
       );

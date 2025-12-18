@@ -101,6 +101,7 @@ export const EnergizeDrawer = ({
       closeBtnText="Vazgeç"
       submitBtnText="Enerji Ver"
       onSubmit={handleSubmit(onSubmit)}
+      isPending={mutation.isPending}
     >
       <form className="energy-drawer" onSubmit={handleSubmit(onSubmit)}>
         {/* Date field */}

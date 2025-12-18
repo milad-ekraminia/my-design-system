@@ -57,7 +57,7 @@
       "OSOSFieldOperationRequests": "OSOS Saha Operasyon Talepleri",
       "Opened": "Açıldı",
       "Assigned": "Atandı",
-      "CrewsDispatched": "Ekip Gönderildi",
+      "CrewsDispatched": "Ekip Yönlendirildi",
       "SMS": "SMS",
       "Mail": "E-posta",
       "PushNotification": "Anlık Bildirim",
@@ -207,6 +207,7 @@
       "NotFoundInCommLayer": "İzleyen cihaz bulunamadı",
       "Cancel": "İptal",
       "SeperateByUser": "Kullanıcı tarafından ayırıldı",
+      "SeparatedByTimeUpdate": "Zaman Güncellenmesi Nedeniyle Ayrıldı",
       "WaitingApprovement": "Onay Bekleniyor",
       "MütabakatBaşladı": "Mutabakat Başladı",
       "MütabakatBitti": "Mutabakat Bitti",
@@ -252,7 +253,8 @@
       "StartDateTimeUpdated": "Başlangıç Tarihi Güncellendi",
       "EndDateTimeUpdated": "Bitiş Tarihi Güncellendi",
       "Merged": "Birleştirildi",
-      "LocationChanged": "Konum Değişti"
+      "LocationChanged": "Konum Değişti",
+      "CUSTOMERLIMIT": "Müşteri Limit Aşımı"
     }
   }
 }

@@ -10,7 +10,7 @@
     display: block;
   }
   &__required {
-    color: var(--color-error);
+    color: var(--color-error,#e53935);
     font-size: 14px;
     line-height: 1;
   }
@@ -22,11 +22,11 @@
     .skeleton {
       height: 40px;
     }
-  
+
     .input {
-      background-color: var(--base-white);
+      background-color: var(--bg-primary);
       height: 40px;
-      @include border-style(var(--gray-light-300), var(--radius-md));
+      @include border-style(var(--border-primary), var(--radius-md));
       width: 100%;
       @include text-style(text-secondary-700, text-md, 400, text-md);
       padding: 10px 14px;

@@ -242,8 +242,12 @@ export const useDrawerFormLogic = ({
             showToast(message, "error");
             return;
           }
-
-          showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+          const outageIds = response?.responseList?.map((item: any) => item.id);
+          const successMessage =
+            outageIds.length === 1
+              ? `${outageIds[0]} numaralı kesinti oluşturuldu.`
+              : `${outageIds.join(", ")} numaralı kesintiler oluşturuldu.`;
+          showToast(successMessage, "success");
           keysToInvalidate.forEach((key) =>
             queryClient.invalidateQueries({ queryKey: key })
           );

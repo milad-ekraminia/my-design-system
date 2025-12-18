@@ -14,6 +14,7 @@ import {
   DetailKeyValueList,
   DetailItem,
 } from "@/components/ui/detail-key-value-list/detail-key-value-list";
+import { DocumentSvg } from "@/assets/icons/document-svg";
 interface DetailsProps {
   notificationId: number;
 }
@@ -32,38 +33,40 @@ const Details = ({ notificationId }: DetailsProps) => {
           <div className="data-details__item">
             <div className="data-details__item-header">
               <div className="icon">
-                <AlertSvg stroke="#1570EF" />
+                <AlertSvg stroke="var(--border-brand)" />
               </div>
               <span className="title">Detay bilgisi</span>
             </div>
             <div className="data-details__item-body">
-              <DetailKeyValueList
-                items={notificationDetailsData?.map((cfg): DetailItem => {
-                  const key = cfg?.value as
-                    | keyof NotificationItemType
-                    | undefined;
-                  let returnedValue = key ? data?.[key] : undefined;
-                  if (returnedValue && cfg?.value === "sourceName") {
-                    returnedValue =
-                      SourceSystems[
-                        returnedValue as unknown as keyof typeof SourceSystems
-                      ];
-                  }
-                  return {
-                    label: cfg?.title ?? "",
-                    value: t(`Enum.${String(returnedValue)}`, {
-                      defaultValue: String(returnedValue ?? "-"),
-                    }),
-                  };
-                })}
-                columns={2}
-              />
+              <div style={{ width: "100%" }}>
+                <DetailKeyValueList
+                  items={notificationDetailsData?.map((cfg): DetailItem => {
+                    const key = cfg?.value as
+                      | keyof NotificationItemType
+                      | undefined;
+                    let returnedValue = key ? data?.[key] : undefined;
+                    if (returnedValue && cfg?.value === "sourceName") {
+                      returnedValue =
+                        SourceSystems[
+                          returnedValue as unknown as keyof typeof SourceSystems
+                        ];
+                    }
+                    return {
+                      label: cfg?.title ?? "",
+                      value: t(`Enum.${String(returnedValue)}`, {
+                        defaultValue: String(returnedValue ?? "-"),
+                      }),
+                    };
+                  })}
+                  columns={2}
+                />
+              </div>
             </div>
           </div>
           <div className="data-details__item">
             <div className="data-details__item-header">
               <div className="icon">
-                <PinSvg stroke="#1570EF" />
+                <PinSvg stroke="var(--border-brand)" />
               </div>
               <span className="title">Lokasyon Detaylar</span>
             </div>
@@ -92,7 +95,7 @@ const Details = ({ notificationId }: DetailsProps) => {
       <div className="data-details__item">
         <div className="data-details__item-header">
           <div className="icon">
-            <PinSvg stroke="#1570EF" />
+            <DocumentSvg stroke="var(--border-brand)" />
           </div>
           <span className="title">Log Detayları</span>
         </div>

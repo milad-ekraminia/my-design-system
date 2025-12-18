@@ -36,7 +36,27 @@ const OGSSHistoricalNetwork = lazy(
 const Login = lazy(() => import("@/pages/login"));
 
 const withLoader = (Component: JSX.Element) => (
-  <Suspense fallback={<Loader />}>{Component}</Suspense>
+  <Suspense
+    fallback={
+      <div
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100vw",
+          height: "100vh",
+          backgroundColor: "var(--bg-primary)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Loader />
+      </div>
+    }
+  >
+    {Component}
+  </Suspense>
 );
 
 // const routes: RouteObject[] = [
@@ -167,8 +187,8 @@ const routes: RouteObject[] = [
       <ProtectedRoute>{withLoader(<OGSSHistoricalNetwork />)}</ProtectedRoute>
     ),
   },
-    { path: "/kesinti-sebeke", element: withLoader(<KesintiSebeke />) },
-    { path: "/simulasyon", element: withLoader(<Simulasyon />) },
+  { path: "/kesinti-sebeke", element: withLoader(<KesintiSebeke />) },
+  { path: "/simulasyon", element: withLoader(<Simulasyon />) },
   // OIDC
   { path: "/signin-oidc", element: <SigninOIDC /> },
   { path: "/signout-callback-oidc", element: <SignoutOIDC /> },

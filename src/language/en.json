@@ -207,6 +207,7 @@
       "NotFoundInCommLayer": "Not Found In Comm Layer",
       "Cancel": "Cancel",
       "SeperateByUser": "Separated By User",
+      "SeparatedByTimeUpdate": "Separated By Time Update",
       "WaitingApprovement": "Waiting Approval",
       "MütabakatBaşladı": "Consensus Started",
       "MütabakatBitti": "Consensus Finished",
@@ -254,7 +255,8 @@
       "Merged": "Merged",
       "LocationChanged": "Location Changed",
       "OutageRelated": "Bağlı",
-      "NotOutageRelated": "Bağlı Değil"
+      "NotOutageRelated": "Bağlı Değil",
+      "CUSTOMERLIMIT": "Exceeded Customer Limit"
     }
   }
 }

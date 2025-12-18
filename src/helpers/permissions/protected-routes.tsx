@@ -14,11 +14,26 @@ export const ProtectedRoute = ({ children }: ProtectedProps) => {
 
   const required = routePermissions.get(location.pathname);
 
-  // Public routes -> no permission required
   if (!required) return <>{children}</>;
 
-  // Optionally show loader during permissions fetch
-  if (isLoading) return <Loader />;
+  if (isLoading)
+    return (
+      <div
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100vw",
+          height: "100vh",
+          backgroundColor: "var(--bg-primary)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Loader />
+      </div>
+    );
 
   // Allow
   if (hasPermission(required)) return <>{children}</>;

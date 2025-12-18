@@ -13,6 +13,7 @@ All notable changes to this project will be documented in this file.
 - [787](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/787/) Plansız Kesintiler - Grid - Arşiv Durumu kolonu eklendi.
 - [773](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/787/) Plansız Kesintiler - Plansız SMS Onay Bekleyen - Onaya Sunulma Sebebi - ENUM yazısı düzeltildi.
 - [785](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/785/) Kesintiye Enerji Ver - Drawer butonuna istek gönderilirken loader eklendi ve disable yapıldı.
+- [789](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/789/) Plansız SMS Onay Bekleyen kart tasarımı güncellendi.
 
 ## [1.11.0] - 2025-12-11
 

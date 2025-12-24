@@ -145,7 +145,7 @@ const OutageOperationSections = ({
           onClose={handleCloseModal}
           title={modalValues.title}
           onCancel={handleCancel}
-          invalidateKeys={[["plannedOutages"], ["allOutages"]]}
+          invalidateKeys={[["approvedPlannedoutages"]]}
           tableName="plannedOutageArchive"
         />
       ) : null}
@@ -157,7 +157,7 @@ const OutageOperationSections = ({
           onClose={handleCloseModal}
           title={modalValues.title}
           onCancel={handleCancel}
-          invalidateKeys={[["plannedOutages"], ["allOutages"]]}
+          invalidateKeys={[["approvedPlannedoutages"]]}
           tableName="plannedOutageArchive"
         />
       ) : null}

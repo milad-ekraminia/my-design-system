@@ -84,7 +84,9 @@ const SharedDetailsDrawer = ({
       {activeTab === "documents" && (
         <DetailListDocuments chosenRows={chosenRows[0]} />
       )}
-      {activeTab === "logs" && <DetailLogs chosenRows={chosenRows[0]} />}
+      {activeTab === "logs" && (
+        <DetailLogs chosenRows={chosenRows[0]} drawerType={drawerType} />
+      )}
       {activeTab === "levels" && (
         <TierLists
           chosenRows={chosenRows[0]}

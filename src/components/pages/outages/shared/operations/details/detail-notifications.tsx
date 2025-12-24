@@ -33,7 +33,6 @@ export const DetailNotifications = ({
   drawerType: "outage" | "plannedOutage";
   detailData: any;
 }) => {
-  console.log("🚀 ~ DetailNotifications ~ detailData:", detailData);
   const { data: outageData, isLoading: outageLoading } =
     useOutageDetailWithOutage({
       outageId: detailData?.data?.outageId,

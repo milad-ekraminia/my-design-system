@@ -117,7 +117,7 @@ export const useOutageDetailNotifications = ({
 }) => {
   return useQuery({
     queryKey: [
-      "GetNotificationsForAnOutage",
+      "NotificationGrid",
       outageId,
       page,
       pageSize,
@@ -158,7 +158,8 @@ export const useOutageDetailLogs = ({
         pageSize,
         appliedFilters,
       }),
-    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
+    staleTime: 0, // ✅ always stale
+    refetchOnMount: "always",
     enabled: !!outageId,
   });
 };

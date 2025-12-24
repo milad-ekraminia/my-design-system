@@ -5,7 +5,7 @@ import { NotificationModal } from "@/components/ui/notification/notification-mod
 import Table from "@/components/ui/Table/table";
 import { outageArchiveTableColumns as outageColumnsConfig } from "@/helpers/data/outage";
 import { useTranslation } from "react-i18next";
-import {  useUnArchiveOutage } from "@/hooks/outage/use-archive-outages";
+import { useUnArchiveOutage } from "@/hooks/outage/use-archive-outages";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
 import { useTableColumns } from "@/hooks/use-table-columns";
@@ -165,7 +165,7 @@ const UnArchiveOutage = ({
       title={title}
       onConfirm={onConfirm}
       onCancel={onCancel}
-      submitButtonText={"Uygun Olan Kesintileri Arşivle"}
+      submitButtonText={"Uygun Olan Kesintileri Arşivden Çıkar"}
       cancelButtonText="Vazgeç"
       footerType="confirmationNotif"
       description={modalValues?.description}

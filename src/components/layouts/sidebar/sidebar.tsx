@@ -170,7 +170,7 @@ const Sidebar = () => {
                               toggleBtn={
                                 <Icon
                                   {...(isActive
-                                    ? { stroke: "var(--brand-600)" }
+                                    ? { stroke: "var(--fg-brand-primary-600)" }
                                     : {})}
                                 />
                               }
@@ -198,7 +198,14 @@ const Sidebar = () => {
                                           rel="noopener noreferrer"
                                           className="pages-sidebar__list-item"
                                         >
-                                          <Icon />
+                                          <Icon
+                                            {...(route === pathname
+                                              ? {
+                                                  stroke:
+                                                    "var(--fg-brand-primary-600)",
+                                                }
+                                              : {})}
+                                          />
                                           <h2 className="title-active">
                                             {title}
                                           </h2>
@@ -212,7 +219,14 @@ const Sidebar = () => {
                                             [[route === pathname, "isActive"]]
                                           )}
                                         >
-                                          <Icon />
+                                          <Icon
+                                            {...(route === pathname
+                                              ? {
+                                                  stroke:
+                                                    "var(--fg-brand-primary-600)",
+                                                }
+                                              : {})}
+                                          />
                                           <h2 className="title-active">
                                             {title}
                                           </h2>

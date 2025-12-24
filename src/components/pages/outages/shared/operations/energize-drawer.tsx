@@ -113,7 +113,6 @@ export const EnergizeDrawer = ({
               label="Kesinti Bitiş Zamanı"
               dateFormat="YYYY/MM/DD HH:mm:ss"
               value={field.value}
-              minDate={new Date()}
               hideSeconds={false}
               hasTime
               minuteStep={1}
@@ -135,8 +134,7 @@ export const EnergizeDrawer = ({
                 field.onChange(formatted);
               }}
               error={errors.energizeTime?.message}
-                          required={true}
-
+              required={true}
             />
           )}
         />
@@ -150,12 +148,12 @@ export const EnergizeDrawer = ({
           },
           {
             name: "outageCause",
-            label: "Kesinti Kaynağı",
+            label: "Kesinti Nedeni",
             options: enumToOptions(OutageCauseTypes),
           },
           {
             name: "outageSource",
-            label: "Kesintinin Nesne Türü",
+            label: "Kesinti Kaynağı",
             options: enumToOptions(OutageSourceTypes),
           },
         ].map(({ name, label, options }) => (
@@ -188,8 +186,7 @@ export const EnergizeDrawer = ({
                       | "energizeTime"
                   ]?.message
                 }
-                            required={true}
-
+                required={true}
               />
             )}
           />

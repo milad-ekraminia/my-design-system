@@ -8,7 +8,7 @@ import { useToast } from "@/providers/toast-provider";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 interface ForwardNotificationProps {
   isOpen: boolean;
   onClose: () => void;
@@ -26,12 +26,15 @@ const ForwardNotification = ({
   notificationId,
   notifData,
 }: ForwardNotificationProps) => {
+  const { isOpen: isDrawerOpen } = useSelector(
+    (state: any) => state?.drawer
+  );
   const { showToast } = useToast();
   const submitForwardNotification = usePostForwardNotification();
   const dispatch = useDispatch();
   const queryClient = useQueryClient();
 
-  const [value, setValue] = useState('');
+  const [value, setValue] = useState("");
 
   const { data, isLoading } = useFetchForwardNotificationOptions({
     enabledFetching: isOpen,
@@ -48,21 +51,23 @@ const ForwardNotification = ({
             queryKey: ["NotificationGrid"],
           });
           showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-          setValue('');
+          setValue("");
           onClose();
         },
       }
     );
   };
   const idClickHandler = (value: any) => {
-    dispatch(
-      openDrawer({
-        title: "TBC524",
-        type: "notification",
-        id: value,
-        rowData: value,
-      })
-    );
+    if (!isDrawerOpen) {
+      dispatch(
+        openDrawer({
+          title: "TBC524",
+          type: "notification",
+          id: value,
+          rowData: value,
+        })
+      );
+    }
   };
   const item = notifData?.find(
     (item: any) => item.notificationId == notificationId

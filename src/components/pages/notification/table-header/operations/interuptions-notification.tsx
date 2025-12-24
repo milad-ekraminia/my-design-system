@@ -86,7 +86,7 @@ const InteruptionsNotification = ({
       ) : inconsistentListHasItems ? (
         <div className="interuptions-notification__disabled">
           <span className="interuptions-disabled-message">
-            <span>Seçtiğiniz</span>
+            <span>Seçtiğiniz </span>
             <span className="interuptions-notification__disabled-items">
               <button
                 className="item-id"
@@ -96,7 +96,7 @@ const InteruptionsNotification = ({
                 {selectedRows?.[0]}
               </button>
             </span>
-            <span>numaralı bildirim ile</span>
+            <span> numaralı bildirim ile </span>
 
             {chosenValue && (
               <>
@@ -111,7 +111,8 @@ const InteruptionsNotification = ({
               </>
             )}
             <span>
-              aynı hiyerarşide değildir. Bu bildirim bu kesintiye bağlanamaz.
+              aynı hiyerarşide değildir. Atamayı yine de gerçekleştirmek
+              isterseniz, lütfen onaylayınız.
             </span>
           </span>
         </div>

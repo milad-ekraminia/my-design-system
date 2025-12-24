@@ -5,7 +5,7 @@ import { Loader } from "@/components/ui/loader/loader";
 import { ClearSvg } from "@/assets/icons/clear-svg";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import InteruptionsNotification from "./interuptions-notification";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { setTableFilters } from "@/store/app/filter-slice";
 import { useTranslation } from "react-i18next";
@@ -33,6 +33,8 @@ export const AssignToInterruption = ({
 }: DrawerProps) => {
   const { t } = useTranslation();
   const tableName = "assignToInterruptionTableDrawer";
+  const { isOpen: isDrawerOpen } = useSelector((state: any) => state?.drawer);
+
   const dispatch = useDispatch();
   const { appliedFilters, ...table } = useAssignToInterruptionTableLogic(
     tableName,
@@ -46,25 +48,30 @@ export const AssignToInterruption = ({
     () => setShowModal(false)
   );
 
-  const handleIdClick = (rowData: OutageItemType) =>
-    dispatch(
-      openDrawer({
-        title: "TBC524",
-        type: "outage",
-        id: rowData?.outageId,
-        rowData,
-      })
-    );
+  const handleIdClick = (rowData: OutageItemType) => {
+    if (!isDrawerOpen) {
+      dispatch(
+        openDrawer({
+          title: "TBC524",
+          type: "outage",
+          id: rowData?.outageId,
+          rowData,
+        })
+      );
+    }
+  };
   const handleIdClickNotification = (type: string, id: number) => {
-    dispatch(
-      openDrawer({
-        title: "TBC524",
-        type,
-        id: id,
-        rowData: id,
-      })
-    );
-    setShowModal(false);
+    if (!isDrawerOpen) {
+      dispatch(
+        openDrawer({
+          title: "TBC524",
+          type,
+          id: id,
+          rowData: id,
+        })
+      );
+      setShowModal(false);
+    }
   };
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName,
@@ -106,10 +113,7 @@ export const AssignToInterruption = ({
     outageId: chosenValue,
   });
 
-  const hasInconsistentList = Array.isArray(assignModalData?.inconsistentList);
 
-  const inconsistentListHasItems =
-    hasInconsistentList && assignModalData.inconsistentList.length > 0;
   return (
     <>
       <Drawer
@@ -179,7 +183,6 @@ export const AssignToInterruption = ({
         submitButtonText={"Onayla"}
         cancelButtonText="Vazgeç"
         disabled={
-          inconsistentListHasItems ||
           assignModalLoading ||
           assignModalPending ||
           mutation.isPending

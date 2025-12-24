@@ -1295,7 +1295,7 @@ export const logTabColumn = (
     header: "Kullanıcı",
     accessorKey: "kullanici",
     flex: "unset",
-    size: 430,
+    size: 200,
     filterComponent: () => {
       // Find existing filter for this column
       const existingFilter = appliedFilters.find((f) => f.key === "kullanici");
@@ -1314,7 +1314,7 @@ export const logTabColumn = (
     accessorKey: "tarih",
     flex: "unset",
     sortType: "numeric", // Sort behavior
-    size: 430,
+    size: 200,
 
     cell: (info: any) => {
       const raw = info.getValue();

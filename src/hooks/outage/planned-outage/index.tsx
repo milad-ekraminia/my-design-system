@@ -3,6 +3,7 @@ import { postPlannedArchiveOutages } from "@/services/outages/planned-outage/arc
 import { fetchPlannedStatusCount } from "@/services/outages/planned-outage/cards";
 import { fetchOutageApprovedGrid } from "@/services/outages/planned-outage/planned-approved-grid";
 import { fetchOutageAwaitingGrid } from "@/services/outages/planned-outage/planned-awaiting-grid";
+import { postUnArchiveOutages } from "@/services/outages/post-archive-outage";
 import { TableFilter } from "@/types/table-filter";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useSelector } from "react-redux";
@@ -131,5 +132,11 @@ export const usePlannedArchiveOutage = () => {
 
   return useMutation({
     mutationFn: postPlannedArchiveOutages,
+  });
+};
+export const usePlannedUnArchiveOutage = () => {
+
+  return useMutation({
+    mutationFn: postUnArchiveOutages,
   });
 };

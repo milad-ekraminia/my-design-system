@@ -299,6 +299,16 @@ export const useOutageActions = (
           text: <></>,
         });
         break;
+      case "un-archive-notif":
+        setIsModalOpen((prev) => !prev);
+        setModalValues({
+          title: "Kesintiyi Arşivden Kaldır",
+          description:
+            "Seçtiğiniz kesinti arşivden kaldırılacaktır. Onaylıyor musunuz?",
+          type: "un-archive-notif",
+          text: <></>,
+        });
+        break;
       case "tree":
         setTreeChartModal((prev) => !prev);
         break;

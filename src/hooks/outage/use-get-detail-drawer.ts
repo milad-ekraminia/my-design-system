@@ -61,8 +61,8 @@ export const useOutageDetailWithOutage = ({
 
       return fetchOutageDetailWithOutage({ outageId: outageId as number });
     },
-
-    staleTime: STALE_TIMES.MEDIUM,
+    staleTime: 0,
+    refetchOnMount: "always",
 
     enabled:
       forceEnabled &&
@@ -107,19 +107,22 @@ export const useOutageDetailNotifications = ({
   page = 1,
   pageSize = 20,
   appliedFilters = [],
+  sorting = null,
 }: {
   outageId: number;
   page?: number;
   pageSize?: number;
   appliedFilters?: TableFilter[];
+  sorting?: { field: string; direction: "Asc" | "Desc" } | null;
 }) => {
   return useQuery({
     queryKey: [
-      "GetNotificationsForAnOutage",
+      "NotificationGrid",
       outageId,
       page,
       pageSize,
       appliedFilters,
+      sorting,
     ],
 
     queryFn: () =>
@@ -128,6 +131,7 @@ export const useOutageDetailNotifications = ({
         page: page + 1,
         pageSize,
         appliedFilters,
+        sorting,
       }),
     staleTime: STALE_TIMES.MEDIUM, // 5 minutes
     enabled: !!outageId,
@@ -154,7 +158,8 @@ export const useOutageDetailLogs = ({
         pageSize,
         appliedFilters,
       }),
-    staleTime: STALE_TIMES.MEDIUM, // 5 minutes
+    staleTime: 0, // ✅ always stale
+    refetchOnMount: "always",
     enabled: !!outageId,
   });
 };

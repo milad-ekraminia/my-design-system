@@ -28,6 +28,7 @@ interface DetailsDrawerProps {
   drawerType: "outage" | "plannedOutage";
   tabs: TabsType[];
   disableTabSwitch?: boolean;
+  refetchOutageDetail: () => Promise<any>;
 }
 
 const SharedDetailsDrawer = ({
@@ -38,6 +39,7 @@ const SharedDetailsDrawer = ({
   drawerType,
   tabs,
   disableTabSwitch = false,
+  refetchOutageDetail,
 }: DetailsDrawerProps) => {
   const [activeTab, setActiveTab] = useState("data");
   const dispatch = useDispatch();
@@ -62,6 +64,7 @@ const SharedDetailsDrawer = ({
           data={detailData}
           isDetailLoading={isDetailLoading}
           drawerType={drawerType}
+          refetchOutageDetail={refetchOutageDetail}
         />
       )}
       {activeTab === "interruptions" && (
@@ -74,8 +77,8 @@ const SharedDetailsDrawer = ({
       {activeTab === "notifications" && (
         <DetailNotifications
           chosenRows={chosenRows[0]}
-          handleRowClick={handleIdClick}
           drawerType={drawerType}
+          detailData={detailData}
         />
       )}
       {activeTab === "devices" && (
@@ -84,7 +87,9 @@ const SharedDetailsDrawer = ({
       {activeTab === "documents" && (
         <DetailListDocuments chosenRows={chosenRows[0]} />
       )}
-      {activeTab === "logs" && <DetailLogs chosenRows={chosenRows[0]} />}
+      {activeTab === "logs" && (
+        <DetailLogs chosenRows={chosenRows[0]} drawerType={drawerType} />
+      )}
       {activeTab === "levels" && (
         <TierLists
           chosenRows={chosenRows[0]}

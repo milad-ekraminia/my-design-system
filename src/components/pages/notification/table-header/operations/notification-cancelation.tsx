@@ -2,7 +2,7 @@ import { TextArea } from "@/components/ui/input/textarea/textarea";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { Fragment } from "react";
 import { Controller } from "react-hook-form";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 interface NotificationCancelationProps {
   selectedRows: number[];
@@ -20,12 +20,17 @@ const NotificationCancelation = ({
   errors,
 }: NotificationCancelationProps) => {
   const dispatch = useDispatch();
-
+ const {
+   isOpen,
+ } = useSelector((state: any) => state?.drawer);
   const handleIdClick = (id: number) => {
-    dispatch(
-      openDrawer({ title: "TBC524", type: "notification", id, rowData: id })
-    );
+    if (!isOpen){
+
+      dispatch(
+        openDrawer({ title: "TBC524", type: "notification", id, rowData: id })
+      );
     handleCancel();
+    }
   };
 
   const renderNotificationList = () => {

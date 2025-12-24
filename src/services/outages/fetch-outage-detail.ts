@@ -77,11 +77,13 @@ export async function fetchOutageDetailNotifications({
   page,
   pageSize,
   appliedFilters,
+  sorting,
 }: {
   outageId: number;
   page: number;
   pageSize: number;
   appliedFilters: TableFilter[] | [];
+  sorting?: { field: string; direction: "Asc" | "Desc" } | null;
 }) {
   const filters = appliedFilters.map((filter) => {
     let normalizedValue = filter.value;
@@ -104,15 +106,25 @@ export async function fetchOutageDetailNotifications({
       value: normalizedValue,
     };
   });
+  const sortingString = sorting
+    ? `${sorting.field} ${sorting.direction}`
+    : "notificationId Desc";
   return await getFormDataPost({
-    endPoint: `check-notifications-for-an-outage/${outageId}`,
+    endPoint: `check-notification-grid`,
     type: "post",
     formData: {
       filtersAndSorting: {
-        filters,
+        filters: [
+          ...filters,
+          {
+            key: "outageId",
+            filterType: "equals",
+            value: `${outageId}`,
+          },
+        ],
         pageNumber: page,
         pageSize: pageSize,
-        sorting: "",
+        sorting: sortingString,
       },
     },
   });

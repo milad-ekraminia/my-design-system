@@ -5,6 +5,7 @@ import { FolderArchiveSvg } from "@/assets/icons/folder-archive-svg";
 import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { NetworkSvg } from "@/assets/icons/network-svg";
 import { OutageEnergySvg } from "@/assets/icons/outage-energy-svg";
+import { UnArchiveSvg } from "@/assets/icons/un-archive-svg";
 import { getClassNames } from "@/helpers/get-class-names";
 import { tooltipHandler } from "@/helpers/outage-tooltip-handler";
 import { PLANNED_APPROVED_OUTAGES_OPERATIONS_PERMISSIONS } from "@/helpers/permissions/outages/planned";
@@ -51,6 +52,35 @@ const ApprovedOutageOperationContent = ({
 
     return status;
   };
+  const showArchive = () => {
+    return (
+      selectedRows?.every((row) => {
+        const outageItem = outageData?.find(
+          (item: any) => row === item.plannedOutageId
+        );
+        if (!outageItem?.outageId || outageItem.activityStatus == null) {
+          return false;
+        }
+
+        return outageItem.activityStatus == 0;
+      }) ?? false
+    );
+  };
+  const showUnArchive = () => {
+    return (
+      selectedRows?.every((row) => {
+        const outageItem = outageData?.find(
+          (item: any) => row === item.plannedOutageId
+        );
+        if (!outageItem?.outageId || outageItem.activityStatus == null) {
+          return false;
+        }
+
+        return outageItem.activityStatus == 5;
+      }) ?? false
+    );
+  };
+
   return (
     <div className="menu-container menu-container-approved ">
       {hasPermission(
@@ -210,26 +240,51 @@ const ApprovedOutageOperationContent = ({
       )}
       {hasPermission(
         PLANNED_APPROVED_OUTAGES_OPERATIONS_PERMISSIONS.ARCHIVE_PLANNED_OUTAGE
-      ) && (
+      ) &&
+        showArchive() && (
+          <button
+            className={getClassNames("menu-item", [
+              [selectedRows?.length < 1 || !canArchive(), "disabled"],
+            ])}
+            disabled={selectedRows?.length < 1 || !canArchive()}
+            onClick={() => {
+              optionsHandler("archive-notif");
+            }}
+          >
+            <div className="menu-item__tooltip">
+              <span>
+                {tooltipHandler("oneOrTwo", selectLength) ??
+                  "İlgili aksiyon sadece tamamlanan kesintilerde yapılabilir."}
+              </span>
+            </div>
+            <div className="menu-item-text">
+              <div className="menu-item-text-title">
+                <FolderArchiveSvg />
+                <span> Kesintiyi Arşivle</span>
+              </div>
+            </div>
+          </button>
+        )}
+      {showUnArchive() && (
         <button
           className={getClassNames("menu-item", [
-            [selectedRows?.length < 1 || !canArchive(), "disabled"],
+            [selectLength < 1 || !canArchive(), "disabled"],
           ])}
-          disabled={selectedRows?.length < 1 || !canArchive()}
+          disabled={selectLength < 1 || !canArchive()}
           onClick={() => {
-            optionsHandler("archive-notif");
+            optionsHandler("un-archive-notif");
           }}
         >
           <div className="menu-item__tooltip">
             <span>
               {tooltipHandler("oneOrTwo", selectLength) ??
-                "İlgili aksiyon sadece tamamlanan kesintilerde yapılabilir."}
+                "İlgili aksiyon yalnızca kapalı kesintiler için yapılabilir."}
             </span>
           </div>
           <div className="menu-item-text">
             <div className="menu-item-text-title">
-              <FolderArchiveSvg />
-              <span> Kesintiyi Arşivle</span>
+              <UnArchiveSvg />
+              <span> Kesintiyi Arşivden Kaldır</span>
             </div>
           </div>
         </button>

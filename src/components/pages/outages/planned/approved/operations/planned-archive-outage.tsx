@@ -45,7 +45,7 @@ export const PlannedArchiveOutage = ({
     plannedOutageIds: selectedRows,
     forceEnabled: isOpen,
   });
-  const tableRows = data?.data?.items
+  const tableRows = data?.data?.items;
   const outageRow = (id: any) => {
     const outageId = tableRows?.find((item: any) => {
       return item["outageId"] == id;
@@ -58,7 +58,7 @@ export const PlannedArchiveOutage = ({
       openDrawer({
         title: "TBC524",
         type,
-        id: rowData['outageId'],
+        id: rowData["outageId"],
         rowData,
       })
     );
@@ -100,15 +100,15 @@ export const PlannedArchiveOutage = ({
     () =>
       tableRows
         ?.filter(
-          (item:any) => !!item?.reason && !!item?.cause && !!item?.outageSource
+          (item: any) => !!item?.reason && !!item?.cause && !!item?.outageSource
         )
-        ?.map((item:any) => item["outageId"]) ?? []
+        ?.map((item: any) => item["outageId"]) ?? []
   );
 
   const selectRowsHandler = (id: number, isAll = false) => {
     const rowData = outageRow(id);
 
-    const rows = tableRows?.filter((item:any) => {
+    const rows = tableRows?.filter((item: any) => {
       if (!item?.reason || !item?.cause || !item?.outageSource) {
         return;
       } else {
@@ -137,7 +137,7 @@ export const PlannedArchiveOutage = ({
   };
 
   const selectAllRows = () => {
-    const rows = tableRows?.filter((item:any) => {
+    const rows = tableRows?.filter((item: any) => {
       if (item?.reason && item?.cause && item?.outageSource) {
         return item;
       }
@@ -154,10 +154,10 @@ export const PlannedArchiveOutage = ({
     allColumns: outageColumns,
   });
   useEffect(() => {
-    if (!isOpen) return; // only when modal is open (optional)
-    if (!tableRows?.length) return; // nothing loaded yet
-    if (selectedArchiveRows?.length) return; // don't override user selections
-selectAllRows()
+    if (!isOpen) return;
+    if (!tableRows?.length) return;
+    if (selectedArchiveRows?.length) return;
+    selectAllRows();
   }, [tableRows, isOpen, selectedArchiveRows.length]);
 
   return (

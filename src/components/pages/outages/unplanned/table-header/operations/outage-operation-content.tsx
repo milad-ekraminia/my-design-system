@@ -13,6 +13,7 @@ import { FolderCheckMarkSvg } from "@/assets/icons/folder-check-mark-svg";
 import { OUTAGES_OPERATIONS_PERMISSIONS } from "@/helpers/permissions/outages/unplanned";
 import { usePermissions } from "@/hooks/permissions/use-permissions";
 import { EmailSvg } from "@/assets/icons/email-svg";
+import { UnArchiveSvg } from "@/assets/icons/un-archive-svg";
 
 interface OperationsProps {
   selectedRows: number[];
@@ -59,6 +60,28 @@ const OutageOperationContent = ({
       );
       if (outageItem?.status != 3) status = false;
       else status = true;
+    });
+
+    return status;
+  };
+  const showArchive = () => {
+    let status = true;
+    selectedRows?.map((row) => {
+      const outageItem = outageData?.find(
+        (item: OutageItemType) => row == item.outageId
+      );
+      if (outageItem?.activityStatus != 0) status = false;
+    });
+
+    return status;
+  };
+  const showUnArchive = () => {
+    let status = true;
+    selectedRows?.map((row) => {
+      const outageItem = outageData?.find(
+        (item: OutageItemType) => row == item.outageId
+      );
+      if (outageItem?.activityStatus != 5) status = false;
     });
 
     return status;
@@ -229,7 +252,6 @@ const OutageOperationContent = ({
           </div>
         </div>
       </button>
-
       {hasPermission(OUTAGES_OPERATIONS_PERMISSIONS.CANCEL_OUTAGE) && (
         <button
           className={getClassNames("menu-item", [
@@ -254,14 +276,39 @@ const OutageOperationContent = ({
           </div>
         </button>
       )}
-      {hasPermission(OUTAGES_OPERATIONS_PERMISSIONS.ARCHIVE_OUTAGE) && (
+      {hasPermission(OUTAGES_OPERATIONS_PERMISSIONS.ARCHIVE_OUTAGE) &&
+        showArchive() && (
+          <button
+            className={getClassNames("menu-item", [
+              [selectLength < 1 || !canArchive(), "disabled"],
+            ])}
+            disabled={selectLength < 1 || !canArchive()}
+            onClick={() => {
+              optionsHandler("archive-notif");
+            }}
+          >
+            <div className="menu-item__tooltip">
+              <span>
+                {tooltipHandler("oneOrTwo", selectLength) ??
+                  "İlgili aksiyon yalnızca kapalı kesintiler için yapılabilir."}
+              </span>
+            </div>
+            <div className="menu-item-text">
+              <div className="menu-item-text-title">
+                <FolderArchiveSvg />
+                <span> Kesintiyi Arşivle</span>
+              </div>
+            </div>
+          </button>
+        )}
+      {showUnArchive() && (
         <button
           className={getClassNames("menu-item", [
             [selectLength < 1 || !canArchive(), "disabled"],
           ])}
           disabled={selectLength < 1 || !canArchive()}
           onClick={() => {
-            optionsHandler("archive-notif");
+            optionsHandler("un-archive-notif");
           }}
         >
           <div className="menu-item__tooltip">
@@ -272,8 +319,8 @@ const OutageOperationContent = ({
           </div>
           <div className="menu-item-text">
             <div className="menu-item-text-title">
-              <FolderArchiveSvg />
-              <span> Kesintiyi Arşivle</span>
+              <UnArchiveSvg />
+              <span> Kesintiyi Arşivden Kaldır</span>
             </div>
           </div>
         </button>

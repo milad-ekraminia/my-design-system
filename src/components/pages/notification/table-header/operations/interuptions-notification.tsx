@@ -111,7 +111,7 @@ const InteruptionsNotification = ({
               </>
             )}
             <span>
-              aynı hiyerarşide değildir. Bu bildirim bu kesintiye bağlanamaz.
+              aynı hiyerarşide değildir.
             </span>
           </span>
         </div>

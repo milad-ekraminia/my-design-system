@@ -113,7 +113,6 @@ export const EnergizeDrawer = ({
               label="Kesinti Bitiş Zamanı"
               dateFormat="YYYY/MM/DD HH:mm:ss"
               value={field.value}
-              minDate={new Date()}
               hideSeconds={false}
               hasTime
               minuteStep={1}

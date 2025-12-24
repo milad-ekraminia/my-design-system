@@ -113,10 +113,7 @@ export const AssignToInterruption = ({
     outageId: chosenValue,
   });
 
-  const hasInconsistentList = Array.isArray(assignModalData?.inconsistentList);
 
-  const inconsistentListHasItems =
-    hasInconsistentList && assignModalData.inconsistentList.length > 0;
   return (
     <>
       <Drawer
@@ -186,7 +183,6 @@ export const AssignToInterruption = ({
         submitButtonText={"Onayla"}
         cancelButtonText="Vazgeç"
         disabled={
-          inconsistentListHasItems ||
           assignModalLoading ||
           assignModalPending ||
           mutation.isPending

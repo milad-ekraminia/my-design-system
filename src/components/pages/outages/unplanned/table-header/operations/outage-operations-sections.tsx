@@ -15,6 +15,7 @@ import * as yup from "yup";
 import { OutageMerge } from "./merge-outage/outage-merge";
 import { CreateRank } from "./create-rank/create-rank";
 import { ManualSmsDrawer } from "./send-manual-sms/manual-sms-drawer";
+import UnArchiveOutage from "../../../shared/operations/un-archive-outage";
 
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -150,6 +151,20 @@ const OutageOperationSections = ({
       {/* archive  */}
       {modalValues?.type == "archive-notif" ? (
         <ArchiveOutage
+          selectedRows={selectedRows}
+          modalValues={modalValues}
+          outageData={outageData}
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+          title={modalValues.title}
+          onCancel={handleCancel}
+          idKey="outageId"
+          invalidateKeys={unPlannedOutageKeys}
+          tableName="unPlannedOutageArchive"
+        />
+      ) : null}
+      {modalValues?.type == "un-archive-notif" ? (
+        <UnArchiveOutage
           selectedRows={selectedRows}
           modalValues={modalValues}
           outageData={outageData}

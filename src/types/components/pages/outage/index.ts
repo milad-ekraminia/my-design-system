@@ -29,6 +29,7 @@ export type OutageItemType = {
   mainStep: string | null;
   step: string | null;
   totalAffectedSubscribers: number;
+  activityStatus: number;
 };
 
 export type OutageData = {

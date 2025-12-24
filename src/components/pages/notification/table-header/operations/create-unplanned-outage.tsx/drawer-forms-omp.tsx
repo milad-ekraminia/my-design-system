@@ -2,7 +2,10 @@ import { TableAlertSvg } from "@/assets/icons/table-alert-svg";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
+import { SubjectTypes } from "@/definitions/enum";
+import { enumToOptions } from "@/helpers/enum-converter";
 import { Controller } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 export const DrawerFormsOmp = ({
   errors,
@@ -13,6 +16,7 @@ export const DrawerFormsOmp = ({
   control: any;
   ompSelectOptions: any;
 }) => {
+  const { t } = useTranslation();
   return (
     <div className="notification-drawer-forms-cotainer__content-omp">
       <Controller
@@ -39,12 +43,14 @@ export const DrawerFormsOmp = ({
             {...field}
             placeholder="Şikayet türü seçiniz"
             label="Şikayet Türü"
-            options={ompSelectOptions?.sikayat ?? []}
+            options={enumToOptions(SubjectTypes).map((o) => ({
+              ...o,
+              displayName: t(`Enum.${o.displayName}`),
+            }))}
             selected={field.value}
             setValue={(val: any) => field.onChange(val)}
             error={errors.complaint?.message}
-                        required={true}
-
+            required={true}
           />
         )}
       />
@@ -60,8 +66,7 @@ export const DrawerFormsOmp = ({
             selected={field.value}
             setValue={(val: any) => field.onChange(val)}
             error={errors.importance?.message}
-                        required={true}
-
+            required={true}
           />
         )}
       />

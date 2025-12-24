@@ -520,11 +520,6 @@ export const createUnplannedOutageSelectOptions = [
       { displayName: "BAH1", value: 2, id: 2 },
       { displayName: "XYZ", value: 3, id: 3 },
     ],
-    sikayat: [
-      { displayName: "YER ALTI KABLOLARI PATLAMIŞ", value: 1, id: 1 },
-      { displayName: "TRAFODAN ATEŞ ÇIKIYOR", value: 2, id: 2 },
-      { displayName: "MAHALLEDE ELEKTRİK YOK", value: 3, id: 3 },
-    ],
     onem: [
       { displayName: "Acil", value: 1, id: 1 },
       { displayName: "Önemli", value: 2, id: 2 },
@@ -533,11 +528,6 @@ export const createUnplannedOutageSelectOptions = [
     ],
   },
   {
-    sikayat: [
-      { displayName: "YER ALTI KABLOLARI PATLAMIŞ", value: 1, id: 1 },
-      { displayName: "TRAFODAN ATEŞ ÇIKIYOR", value: 2, id: 2 },
-      { displayName: "MAHALLEDE ELEKTRİK YOK", value: 3, id: 3 },
-    ],
     onem: [
       { displayName: "Acil", value: 1, id: 1 },
       { displayName: "Önemli", value: 2, id: 2 },

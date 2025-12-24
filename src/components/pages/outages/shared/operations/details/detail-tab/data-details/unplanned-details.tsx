@@ -215,7 +215,7 @@ export const UnplannedDetails = ({
             <span className="title">İş Emri Detayları</span>
           </div>
           {hasWfm ? (
-            <div style={{ width: "100%" }}>
+            <div style={{ width: "100%", padding: "var(--spacing-xl)" }}>
               <DetailKeyValueList
                 columns={1}
                 items={[

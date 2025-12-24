@@ -1,5 +1,10 @@
 import { dateFormater } from "../format-data";
-import { NotificationStatus, PriorityTypes, SourceSystems, SubjectTypes } from "@/definitions/enum";
+import {
+  NotificationStatus,
+  PriorityTypes,
+  SourceSystems,
+  SubjectTypes,
+} from "@/definitions/enum";
 import { TableFilter } from "@/types/table-filter";
 import {
   DateRangeFilter,
@@ -651,6 +656,7 @@ export const notificationDetailsTableColumn = (
     header: "Kullanıcı",
     accessorKey: "kullanici",
     flex: "unset",
+    size: 50,
     filterComponent: () => {
       // Find existing filter for this column
       const existingFilter = appliedFilters.find((f) => f.key === "kullanici");
@@ -669,7 +675,7 @@ export const notificationDetailsTableColumn = (
     accessorKey: "tarih",
     flex: "unset",
     sortType: "numeric", // Sort behavior
-
+    size: 50,
     cell: (info: any) => {
       const raw = info.getValue();
       if (!raw) return "-";

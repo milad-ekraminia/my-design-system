@@ -74,8 +74,8 @@ const SharedDetailsDrawer = ({
       {activeTab === "notifications" && (
         <DetailNotifications
           chosenRows={chosenRows[0]}
-          handleRowClick={handleIdClick}
           drawerType={drawerType}
+          detailData={detailData}
         />
       )}
       {activeTab === "devices" && (

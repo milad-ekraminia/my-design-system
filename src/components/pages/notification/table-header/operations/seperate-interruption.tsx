@@ -1,6 +1,6 @@
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import InteruptionsNotification from "./interuptions-notification";
 import {
   useSeperateInterruption,
@@ -29,6 +29,9 @@ export const SeperateInterruption = ({
   selectedRows,
   outageId,
 }: DrawerProps) => {
+  const { isOpen: isDrawerOpen } = useSelector(
+    (state: any) => state?.drawer
+  );
   const queryClient = useQueryClient();
 
   const { showToast } = useToast();
@@ -55,8 +58,10 @@ export const SeperateInterruption = ({
 
   const dispatch = useDispatch();
   const idClickHandler = (type: string, id: any) => {
-    onClose();
-    dispatch(openDrawer({ title: "TBC524", type, id, rowData: outageId }));
+    if (!isDrawerOpen) {
+      onClose();
+      dispatch(openDrawer({ title: "TBC524", type, id, rowData: outageId }));
+    }
   };
   const {
     data: assignModalData,

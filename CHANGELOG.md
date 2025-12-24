@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.13.0] - 2025-12-24
+
+- [784](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/784/) Plansız Kesintiler - Kesinti Detay - Bildirim Tab - Operasyonlar eklendi.
+- [808](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/808/) Plansız Kesintiler - Kesintiyi Arşivden Kaldır operasyonu eklendi.
+- [810](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/810/) Planlı Kesintiler - Planlı Detay - Güncellenmeme sorunu düzeltildi.
+- [812](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/812/) Planlı Kesintiler - Log Detayı Tab - API'ı değiştirildi.
+- [817](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/817/) Bildirimler - Kesintiye Ata - Aynı hierarşide değilse bile istek gönderilmesi sağlandı.
+- [820](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/820/) Plansız Kesintiler - Kesintiye Enerji Ver - Kesinti Bitiş Zamanı - Tarih sınırlandırılması kaldırıldı.
+- [822](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/822/) Planlı Kesintiler - Tabloya arşiv kolonu eklendi.
+  Kesintiyi Arşivden Kaldır operasyonu eklendi.
+- [826](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/826/) Plansız Kesintiler - Kesintiye Enerji Ver - Label'lar güncellendi. Kaynak yerine kesinti nedeni, kesinti nesne türü yerine kesinti kaynağı
+
 ## [1.12.0] - 2025-12-18
 
 - [756](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/756/) Kesinti Detay - İş Emri Bilgileri alanı eklendi.

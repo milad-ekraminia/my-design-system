@@ -28,6 +28,7 @@ interface DetailsDrawerProps {
   drawerType: "outage" | "plannedOutage";
   tabs: TabsType[];
   disableTabSwitch?: boolean;
+  refetchOutageDetail: () => Promise<any>;
 }
 
 const SharedDetailsDrawer = ({
@@ -38,6 +39,7 @@ const SharedDetailsDrawer = ({
   drawerType,
   tabs,
   disableTabSwitch = false,
+  refetchOutageDetail,
 }: DetailsDrawerProps) => {
   const [activeTab, setActiveTab] = useState("data");
   const dispatch = useDispatch();
@@ -62,6 +64,7 @@ const SharedDetailsDrawer = ({
           data={detailData}
           isDetailLoading={isDetailLoading}
           drawerType={drawerType}
+          refetchOutageDetail={refetchOutageDetail}
         />
       )}
       {activeTab === "interruptions" && (

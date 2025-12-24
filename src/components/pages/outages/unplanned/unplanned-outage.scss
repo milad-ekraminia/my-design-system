@@ -272,6 +272,26 @@
             @include text-style(text-secondary-700, text-md, 400, text-md);
           }
         }
+        .workorder-empty {
+          margin: 0 auto;
+          padding: var(--spacing-2xl);
+          @include flex-center(flex-start, center);
+          flex-direction: column;
+          gap: var(--spacing-xl);
+          border-radius: var(--radius-md);
+          border: 1px solid var(--border-secondary);
+          background: var(--bg-primary);
+          .workorder-empty__timer {
+            @include flex-center(flex-start, center);
+            flex-direction: column;
+            gap: 6px;
+            @include text-style(text-secondary-700, text-lg, 500, text-lg);
+          }
+          .workorder-empty__hint {
+            @include flex-center(flex-start, center);
+            @include text-style(text-secondary-700, text-md, 400, text-md);
+          }
+        }
       }
     }
     .two-grid {

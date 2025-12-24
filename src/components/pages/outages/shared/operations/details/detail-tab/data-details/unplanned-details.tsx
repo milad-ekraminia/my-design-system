@@ -27,21 +27,23 @@ import {
   DetailItem,
 } from "@/components/ui/detail-key-value-list/detail-key-value-list";
 
+import { useCallback } from "react";
+import { WorkOrderNotSent } from "./no-work-order";
+import { useSendOutageWfmNow } from "@/hooks/outage/use-send-outage-wfm-now";
 import { StatusStepper } from "@/components/ui/status-stepper/status-stepper";
-
 const steps = [
   { key: "Opened", label: "Başladı" },
   { key: "Assigned", label: "Yolda" },
   { key: "CrewsDispatched", label: "Çalışıyor" },
   { key: "Completed", label: "Tamamlandı" },
 ];
-
 type Props = {
   data: any;
   addressData: any;
   t: any;
   setShowModal: (v: boolean) => void;
   setOpenDrawer: (v: boolean) => void;
+  refetchOutageDetail: () => Promise<any>;
 };
 
 export const UnplannedDetails = ({
@@ -50,8 +52,23 @@ export const UnplannedDetails = ({
   t,
   setShowModal,
   setOpenDrawer,
+  refetchOutageDetail,
 }: Props) => {
- 
+  const hasWfm = Boolean(data?.wfmExternalId);
+  const sendWorkOrderNow = useSendOutageWfmNow();
+
+  const handleSendNow = useCallback(() => {
+    sendWorkOrderNow.mutate(
+      {
+        outageId: data?.outageId,
+      },
+      {
+        onSuccess: async () => {
+          await refetchOutageDetail();
+        },
+      }
+    );
+  }, [sendWorkOrderNow, data?.outageId]);
   return (
     <div className="data-details">
       <div className="data-details__item">
@@ -198,7 +215,7 @@ export const UnplannedDetails = ({
             </div>
             <span className="title">İş Emri Detayları</span>
           </div>
-          <div className="data-details__item-body">
+          {hasWfm ? (
             <div style={{ width: "100%" }}>
               <DetailKeyValueList
                 columns={1}
@@ -242,7 +259,20 @@ export const UnplannedDetails = ({
                 ]}
               />
             </div>
-          </div>
+          ) : (
+            <div className="data-details__item">
+              <div className="data-details__item-body">
+                <WorkOrderNotSent
+                  sendingDelayedUntilDateTime={
+                    data?.sendingDelayedUntilDateTime
+                  }
+                  onSendNow={handleSendNow}
+                  isSending={sendWorkOrderNow.isPending}
+                  refetchOutageDetail={refetchOutageDetail}
+                />
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

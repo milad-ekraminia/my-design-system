@@ -11,7 +11,7 @@ import { EditDateDrawer } from "../edit-date-drawer/edit-date-drawer";
 import { PlannedDetails } from "./planned-details";
 import { UnplannedDetails } from "./unplanned-details";
 
-const DataDetails = ({ data, isDetailLoading, drawerType }: any) => {
+const DataDetails = ({ data, isDetailLoading, drawerType, refetchOutageDetail }: any) => {
   const [showModal, setShowModal] = useState(false);
   const [openDrawer, setOpenDrawer] = useState(false);
   const { t } = useTranslation();
@@ -354,6 +354,7 @@ const DataDetails = ({ data, isDetailLoading, drawerType }: any) => {
           t={t}
           setShowModal={setShowModal}
           setOpenDrawer={setOpenDrawer}
+          refetchOutageDetail={refetchOutageDetail}
         />
       )}
       <EditDataDetail

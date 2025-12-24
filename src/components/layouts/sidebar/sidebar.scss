@@ -480,12 +480,12 @@
         align-items: center;
         gap: var(--spacing-md);
         flex: 1 0 0;
-        @include text-style(text-primary-900, text-sm, 500, text-sm);
+        @include text-style(text-secondary-700, text-sm, 500, text-sm);
       }
       &-isActive {
-        background: var(--bg-brand-primary);
+        background: var(--bg-sidebar-active);
         .title-active {
-          @include text-style(text-brand-tertiary-600, text-sm, 500, text-sm);
+          @include text-style(text-primary-900, text-sm, 500, text-sm);
         }
       }
     }

@@ -291,6 +291,7 @@
           .workorder-empty__hint {
             @include flex-center(flex-start, center);
             @include text-style(text-secondary-700, text-md, 400, text-md);
+            text-align: center;
           }
         }
       }

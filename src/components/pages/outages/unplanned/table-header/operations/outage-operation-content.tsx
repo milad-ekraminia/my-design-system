@@ -352,15 +352,18 @@ const OutageOperationContent = ({
       {hasPermission(OUTAGES_OPERATIONS_PERMISSIONS.SEND_MANUAL_SMS) && (
         <button
           className={getClassNames("menu-item", [
-            [selectedRows?.length != 1, "disabled"],
+            [selectedRows?.length != 1 || chosenData?.status != 1, "disabled"],
           ])}
-          disabled={selectedRows?.length != 1}
+          disabled={selectedRows?.length != 1 || chosenData?.status != 1}
           onClick={() => {
             optionsHandler("unplanned-sms");
           }}
         >
           <div className="menu-item__tooltip">
-            <span>{tooltipHandler("one", selectLength)}</span>
+            <span>
+              {tooltipHandler("one", selectLength) ??
+                "İlgili aksiyon sadece açık kesintiler için yapılabilir."}
+            </span>
           </div>
           <div className="menu-item-text">
             <div className="menu-item-text-title">

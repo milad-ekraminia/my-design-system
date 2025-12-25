@@ -47,31 +47,44 @@ const SelectInput = ({
   const [selectedOption, setSelectedOption] = useState<
     number | string | undefined
   >();
-  const [search, setSearch] = useState("");
+  const [inputValue, setInputValue] = useState(""); // shows selected label when closed
+  const [query, setQuery] = useState(""); // typed search while open
+  useEffect(() => {
+    const selectedItem = options.find(
+      (o) => o.value === selectedOption || o.id === selectedOption
+    );
 
+    const text = selectedItem?.displayName || selectedItem?.label || "";
+
+    // always keep the selected label in inputValue
+    setInputValue(text);
+
+    // when closing dropdown, also reset query
+    if (!isOpen) setQuery("");
+  }, [selectedOption, isOpen, options]);
   // keep internal selected in sync
   useEffect(() => {
     setSelectedOption(selected);
   }, [selected]);
 
-  // IMPORTANT: don't treat 0 as "empty"
   useEffect(() => {
     if (selected == null) {
       setSelectedOption(undefined);
       setIsOpen(false);
-      setSearch("");
+      setInputValue("");
+      setQuery("");
     }
   }, [selected]);
 
   // when closing, show selected text in input
-  useEffect(() => {
-    if (!isOpen) {
-      const selectedItem = options.find(
-        (o) => o.value === selectedOption || o.id === selectedOption
-      );
-      setSearch(selectedItem?.displayName || selectedItem?.label || "");
-    }
-  }, [selectedOption, isOpen, options]);
+  // useEffect(() => {
+  //   if (!isOpen) {
+  //     const selectedItem = options.find(
+  //       (o) => o.value === selectedOption || o.id === selectedOption
+  //     );
+  //     setSearch(selectedItem?.displayName || selectedItem?.label || "");
+  //   }
+  // }, [selectedOption, isOpen, options]);
 
   // focus input when opened
   useEffect(() => {
@@ -80,20 +93,21 @@ const SelectInput = ({
       requestAnimationFrame(() => inputRef.current?.focus());
     }
   }, [isOpen]);
-
   const filteredOptions = useMemo(() => {
-    const q = search.toLowerCase().trim();
+    const q = query.toLowerCase().trim();
     if (!q) return options;
     return options.filter((o) =>
       (o.displayName || o.label || "").toLowerCase().includes(q)
     );
-  }, [options, search]);
+  }, [options, query]);
 
   const handleSelectOption = (option: DropDownOptionsType) => {
     const next = option.value ?? option.id;
+    const text = option.displayName || option.label || "";
 
     setSelectedOption(next);
-    setSearch(option.displayName || option.label || ""); // be explicit
+    setInputValue(text); // keep selected label
+    setQuery(""); // clear typed query
     setIsOpen(false);
 
     dummySet?.(next);
@@ -115,22 +129,22 @@ const SelectInput = ({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-useEffect(() => {
-  const onPointerDown = (e: PointerEvent) => {
-    const root = selectRef.current;
-    if (!root) return;
+  useEffect(() => {
+    const onPointerDown = (e: PointerEvent) => {
+      const root = selectRef.current;
+      if (!root) return;
 
-    const path = e.composedPath?.() as EventTarget[] | undefined;
-    const clickedInside = path
-      ? path.includes(root)
-      : root.contains(e.target as Node);
+      const path = e.composedPath?.() as EventTarget[] | undefined;
+      const clickedInside = path
+        ? path.includes(root)
+        : root.contains(e.target as Node);
 
-    if (!clickedInside) setIsOpen(false);
-  };
+      if (!clickedInside) setIsOpen(false);
+    };
 
-  window.addEventListener("pointerdown", onPointerDown, true); // ✅ capture
-  return () => window.removeEventListener("pointerdown", onPointerDown, true);
-}, []);
+    window.addEventListener("pointerdown", onPointerDown, true); // ✅ capture
+    return () => window.removeEventListener("pointerdown", onPointerDown, true);
+  }, []);
   return (
     <div
       className={getClassNames("select-input", [[!!isLoading, "loading"]])}
@@ -165,15 +179,16 @@ useEffect(() => {
           <input
             ref={inputRef}
             className="select-input__control"
-            value={search}
+            value={isOpen ? query : inputValue}
             placeholder={placeholder}
             readOnly={!isOpen}
-            onChange={(e) => setSearch(e.target.value)}
-            onFocus={() => !disabled && setIsOpen(true)}
-            onMouseDown={(e) => {
-              // ✅ prevents the wrapper button from "clicking"
-              e.stopPropagation();
+            onChange={(e) => setQuery(e.target.value)}
+            onFocus={() => {
+              if (disabled) return;
+              setIsOpen(true);
+              setQuery(""); // ✅ clear input visually (because isOpen => shows query)
             }}
+            onMouseDown={(e) => e.stopPropagation()}
           />
           {isOpen ? <ChevronUpSvg /> : <ChevronDownSvg />}
         </button>

@@ -28,6 +28,9 @@ import {
 } from "@/components/ui/detail-key-value-list/detail-key-value-list";
 
 import { StatusStepper } from "@/components/ui/status-stepper/status-stepper";
+import { WorkOrderNotSent } from "./no-work-order";
+import { useCallback } from "react";
+import { useSendOutageWfmNow } from "@/hooks/outage/use-send-outage-wfm-now";
 
 const steps = [
   { key: "Opened", label: "Başladı" },
@@ -42,6 +45,7 @@ type Props = {
   addressData: any;
   t: any;
   setShowModal: (v: boolean) => void;
+  refetchOutageDetail: () => Promise<any>;
 };
 export const PlannedDetails = ({
   data,
@@ -49,7 +53,23 @@ export const PlannedDetails = ({
   addressData,
   t,
   setShowModal,
+  refetchOutageDetail,
 }: Props) => {
+  const hasWfm = Boolean(outageData?.wfmExternalId);
+  const sendWorkOrderNow = useSendOutageWfmNow();
+
+  const handleSendNow = useCallback(() => {
+    sendWorkOrderNow.mutate(
+      {
+        outageId: outageData?.outageId,
+      },
+      {
+        onSuccess: async () => {
+          await refetchOutageDetail();
+        },
+      }
+    );
+  }, [sendWorkOrderNow, data?.outageId]);
   return (
     <div className="data-details">
       <div className="data-details__item">
@@ -195,7 +215,7 @@ export const PlannedDetails = ({
           </div>
         </div>
 
-        {outageData ? (
+        {outageData && hasWfm && data?.outageStatusTypeId == 1 ? (
           <div className="data-details__item">
             <div className="data-details__item-header">
               <div className="icon">
@@ -204,49 +224,64 @@ export const PlannedDetails = ({
               <span className="title">İş Emri Detayları</span>
             </div>
             <div className="data-details__item-body">
-              <div style={{ width: "100%" }}>
-                <DetailKeyValueList
-                  columns={1}
-                  items={[
-                    ...(detailsWorkOrdersData?.map((cfg): DetailItem => {
-                      const key = cfg.value as keyof typeof outageData;
-                      const dataValue = outageData?.[key];
-                      let returnedValue = dataValue ?? "-";
-                      if (cfg?.value === "estimatedEnergizationDateTime") {
-                        returnedValue = dateFormater(returnedValue) ?? "-";
-                      }
-                      if (
-                        returnedValue &&
-                        cfg.value === "workForceStatusTypeId"
-                      ) {
-                        returnedValue = WorkForceStatusTypes[
-                          Number(returnedValue)
-                        ] as any;
-                      }
+              {hasWfm ? (
+                <div style={{ width: "100%" }}>
+                  <DetailKeyValueList
+                    columns={1}
+                    items={[
+                      ...(detailsWorkOrdersData?.map((cfg): DetailItem => {
+                        const key = cfg.value as keyof typeof outageData;
+                        const dataValue = outageData?.[key];
+                        let returnedValue = dataValue ?? "-";
+                        if (cfg?.value === "estimatedEnergizationDateTime") {
+                          returnedValue = dateFormater(returnedValue) ?? "-";
+                        }
+                        if (
+                          returnedValue &&
+                          cfg.value === "workForceStatusTypeId"
+                        ) {
+                          returnedValue = WorkForceStatusTypes[
+                            Number(returnedValue)
+                          ] as any;
+                        }
 
-                      return {
-                        label: cfg?.title ?? "",
-                        value: t(`Enum.${returnedValue}`, {
-                          defaultValue: returnedValue ?? "-",
-                        }),
-                      };
-                    }) ?? []),
+                        return {
+                          label: cfg?.title ?? "",
+                          value: t(`Enum.${returnedValue}`, {
+                            defaultValue: returnedValue ?? "-",
+                          }),
+                        };
+                      }) ?? []),
 
-                    {
-                      fullRowSlot: (
-                        <StatusStepper
-                          steps={steps}
-                          activeKey={
-                            WorkForceStatusTypes[
-                              Number(outageData?.workForceStatusTypeId)
-                            ] ?? "started"
-                          }
-                        />
-                      ),
-                    },
-                  ]}
-                />
-              </div>
+                      {
+                        fullRowSlot: (
+                          <StatusStepper
+                            steps={steps}
+                            activeKey={
+                              WorkForceStatusTypes[
+                                Number(outageData?.workForceStatusTypeId)
+                              ] ?? "started"
+                            }
+                          />
+                        ),
+                      },
+                    ]}
+                  />
+                </div>
+              ) : (
+                <div className="data-details__item">
+                  <div className="data-details__item-body">
+                    <WorkOrderNotSent
+                      sendingDelayedUntilDateTime={
+                        outageData?.sendingDelayedUntilDateTime
+                      }
+                      onSendNow={handleSendNow}
+                      isSending={sendWorkOrderNow.isPending}
+                      refetchOutageDetail={refetchOutageDetail}
+                    />
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         ) : null}

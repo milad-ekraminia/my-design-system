@@ -178,23 +178,14 @@ export const PlannedDetails = ({
               </div>
               <button
                 // className="header-action"
-                className={getClassNames("header-action", [
-                  [data?.outageStatusTypeId != 1, "disabled"],
-                ])}
+                className={getClassNames("header-action", [])}
                 onClick={() => {
                   setShowModal(true);
                 }}
                 disabled={data?.outageStatusTypeId != 1}
               >
-                <EditPenSvg
-                  stroke={data?.outageStatusTypeId != 1 ? "#98A2B3" : undefined}
-                />
+                <EditPenSvg />
                 <span>Düzenle</span>
-                <div className="header-action-tooltip">
-                  <span className="text">
-                    Sadece aktif kesintilerin adres bilgisi düzenlenebilir.
-                  </span>
-                </div>
               </button>
             </div>
           </div>

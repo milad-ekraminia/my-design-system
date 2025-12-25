@@ -319,5 +319,6 @@ export const useDrawerFormLogic = ({
     cbsDetail,
     cbsDetailLoading,
     cbsDetailFetching,
+    watch,
   };
 };

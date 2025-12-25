@@ -3,6 +3,7 @@ import DateInput from "@/components/ui/input/date-input/date-input";
 import { Input } from "@/components/ui/input/Input";
 import SelectInput from "@/components/ui/input/select-input/select-input";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
+import { Loader } from "@/components/ui/loader/loader";
 import { PlannedReasonTypes } from "@/definitions/enum";
 import { enumToOptions } from "@/helpers/enum-converter";
 import {
@@ -62,7 +63,7 @@ export const PlannedOutageAddress = ({
     neighbourhood: neighborhood || "",
     stationId: stationId || "",
   });
-  const { data: cbsDetail } = useCbsDetail({
+  const { data: cbsDetail, isLoading: isCbsDetailLoading } = useCbsDetail({
     cbsId: cbsId,
     enabled: !!cbsId, // only while drawer open
   });
@@ -295,22 +296,30 @@ export const PlannedOutageAddress = ({
           />
         )}
       />
-      <div className="info">
-        <div className="info__icon">
-          <TableAlertSvg />
+      {cbsId ? (
+        <div className="info">
+          {isCbsDetailLoading ? (
+            <Loader />
+          ) : (
+            <>
+              <div className="info__icon">
+                <TableAlertSvg />
+              </div>
+              <div className="info__text">
+                <span>Şebekenin Son Versiyonuna Göre;</span>
+                <span>
+                  -‍Etkilenen Abone Sayısı:
+                  {cbsDetail?.responseList[0]?.totalInstallationCount ?? 0}
+                </span>
+                <span>
+                  -Etkilenen Kofre Sayısı:
+                  {cbsDetail?.responseList[0]?.totalKofreCount ?? 0}
+                </span>
+              </div>
+            </>
+          )}
         </div>
-        <div className="info__text">
-          <span>Şebekenin Son Versiyonuna Göre;</span>
-          <span>
-            -‍Etkilenen Abone Sayısı:
-            {cbsDetail?.responseList[0]?.totalInstallationCount ?? 0}
-          </span>
-          <span>
-            -Etkilenen Kofre Sayısı:
-            {cbsDetail?.responseList[0]?.totalKofreCount ?? 0}
-          </span>
-        </div>
-      </div>
+      ) : null}
     </div>
   );
 };

@@ -40,7 +40,9 @@ export const CreateUnplannedOutage = ({
     ompData,
     loadingStates,
     cbsDetail,
-
+    cbsDetailLoading,
+    cbsDetailFetching,
+    watch,
   } = useDrawerFormLogic({ selectedRows, data, onClose, isOpen });
   const addressSelectOptions = createUnplannedOutageSelectOptions[0];
   const ompSelectOptions = createUnplannedOutageSelectOptions[1];
@@ -78,6 +80,9 @@ export const CreateUnplannedOutage = ({
               chosenStationId={chosenStationId}
               {...loadingStates}
               cbsDetail={cbsDetail}
+              cbsDetailLoading={cbsDetailLoading}
+              cbsDetailFetching={cbsDetailFetching}
+              watch={watch}
             />
           ) : (
             <DrawerFormsOmp
@@ -85,6 +90,9 @@ export const CreateUnplannedOutage = ({
               control={control}
               ompSelectOptions={ompSelectOptions}
               cbsDetail={cbsDetail}
+              cbsDetailLoading={cbsDetailLoading}
+              cbsDetailFetching={cbsDetailFetching}
+              watch={watch}
             />
           )}
           <button type="submit" style={{ display: "none" }} />

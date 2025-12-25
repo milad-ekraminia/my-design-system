@@ -115,7 +115,22 @@ const SelectInput = ({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+useEffect(() => {
+  const onPointerDown = (e: PointerEvent) => {
+    const root = selectRef.current;
+    if (!root) return;
 
+    const path = e.composedPath?.() as EventTarget[] | undefined;
+    const clickedInside = path
+      ? path.includes(root)
+      : root.contains(e.target as Node);
+
+    if (!clickedInside) setIsOpen(false);
+  };
+
+  window.addEventListener("pointerdown", onPointerDown, true); // ✅ capture
+  return () => window.removeEventListener("pointerdown", onPointerDown, true);
+}, []);
   return (
     <div
       className={getClassNames("select-input", [[!!isLoading, "loading"]])}

@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.14.0] - 2025-12-25
+
+- [828](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/828) - Plansız kesinti oluştur - Şikayet Türü alanına yeni değerler eklendi ve formda görüntülenmesi sağlandı.
+- [829](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/829) - PlannedReason alanına yeni değerler eklendi.
+- [807](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/807/) Kesintiler - Kesinti Detay - İş Emri Detayları - Hemen Gönder flowu eklendi. Devde wfm id gelmediği içintest edilemedi. Test ortamında test edilecek.
+- [832](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/832/) Planlı Kesintiler - Planlı Kesinti Oluştur - Hata alındığında formun kapatılmaması sağlandı.
+- [825](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/825/) Kesintiler - Kesinti Detay - Lokasyon Detayları - Sadece aktif kesintilerde güncelleme koşulu kaldırıldı. İşlem başarısız mesajı yerine backendden dönen hata gösterimi sağlandı.
+- [831](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/831/) Plansız Kesinti Oluştur - İşlem başarılı olduğunda çıkan hata mesajı sorunu düzeltildi.
+- [833](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/833/) Dashboard - Enerjisiz Abone Sayısı - yüzdeyi 10 ile çarpma işlemi kaldırıldı.
+
 ## [1.13.0] - 2025-12-24
 
 - [784](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/784/) Plansız Kesintiler - Kesinti Detay - Bildirim Tab - Operasyonlar eklendi.

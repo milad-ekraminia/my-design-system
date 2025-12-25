@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { Button } from "@/components/ui/button/button";
-import { useCountdownTo } from "@/hooks/use-count-down-to";
 import { WorkAvatarSvg } from "@/assets/icons/work-avatar-svg";
+import { useCountdownToMinute } from "@/hooks/use-count-down-to";
 
 type Props = {
   sendingDelayedUntilDateTime?: string | null;
@@ -16,27 +16,32 @@ export const WorkOrderNotSent: React.FC<Props> = ({
   isSending,
   refetchOutageDetail,
 }) => {
-  const { justFinished, label } = useCountdownTo(sendingDelayedUntilDateTime);
+  const { justFinished, label, shouldAuto } = useCountdownToMinute(
+    sendingDelayedUntilDateTime
+  );
 
   useEffect(() => {
-    if (justFinished) {
-      refetchOutageDetail(); // ✅ refetch once when timer hits zero
+    if (justFinished && shouldAuto) {
+      refetchOutageDetail();
     }
   }, [justFinished, refetchOutageDetail]);
-        console.log("🚀 ~ WorkOrderNotSent ~ label:", label)
+
   return (
     <div className="workorder-empty">
       <WorkAvatarSvg />
+
       <div className="workorder-empty__timer">
-        <strong>{sendingDelayedUntilDateTime ? label : "-"}</strong>
-      <div className="workorder-empty__hint">
-        Süre tamamlandığında otomatik olarak sahaya gönderilecektir.{" "}
+        <strong>{sendingDelayedUntilDateTime ? label : "00:00:00"}</strong>
+
+        <div className="workorder-empty__hint">
+          Süre tamamlandığında otomatik olarak sahaya gönderilecektir.
+        </div>
       </div>
-      </div>
+
       <Button
         variant="secondary-color"
         onClick={onSendNow}
-        disabled={isSending}
+        disabled={isSending || !shouldAuto}
         isPending={isSending}
       >
         Hemen Sahaya Gönder

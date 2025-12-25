@@ -1,6 +1,7 @@
 @use "/src/assets/styles/mixins" as *;
 
 .detail-box {
+  width: 100%;
   &__columns {
     display: flex;
     gap: var(--spacing-xl);

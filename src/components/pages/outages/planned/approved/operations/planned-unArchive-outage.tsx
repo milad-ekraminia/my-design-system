@@ -27,7 +27,7 @@ interface ArchiveProps {
   invalidateKeys: string[][];
   tableName: string;
 }
-export const UnPlannedArchiveOutage = ({
+export const PlannedUnArchiveOutage = ({
   selectedRows,
   modalValues,
   isOpen,

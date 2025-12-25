@@ -14,7 +14,7 @@ import { useForm } from "react-hook-form";
 import * as yup from "yup";
 import { SendApprovedSms } from "../../awaiting/operations/send-approved-sms";
 import { PlannedArchiveOutage } from "../../approved/operations/planned-archive-outage";
-import { UnPlannedArchiveOutage } from "../../approved/operations/planned-unArchive-outage";
+import { PlannedUnArchiveOutage } from "../../approved/operations/planned-unArchive-outage";
 interface OperationsSectionProps {
   selectedRows: number[];
   isModalOpen: boolean;
@@ -150,7 +150,7 @@ const OutageOperationSections = ({
         />
       ) : null}
       {modalValues?.type == "un-archive-notif" ? (
-        <UnPlannedArchiveOutage
+        <PlannedUnArchiveOutage
           selectedRows={selectedRows}
           modalValues={modalValues}
           isOpen={isModalOpen}

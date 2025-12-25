@@ -281,6 +281,7 @@
           border-radius: var(--radius-md);
           border: 1px solid var(--border-secondary);
           background: var(--bg-primary);
+          width: 100%;
           .workorder-empty__timer {
             @include flex-center(flex-start, center);
             flex-direction: column;
@@ -290,6 +291,7 @@
           .workorder-empty__hint {
             @include flex-center(flex-start, center);
             @include text-style(text-secondary-700, text-md, 400, text-md);
+            text-align: center;
           }
         }
       }

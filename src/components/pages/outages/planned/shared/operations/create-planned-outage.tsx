@@ -225,6 +225,9 @@ export const CreatePlannedOutageForm = ({
             keysToInvalidate.forEach((key) =>
               queryClient.invalidateQueries({ queryKey: key })
             );
+              reset();
+              setActiveStageIndex(0);
+              onClose();
           },
           onError: () => {
             showToast("İşlem Başarısız", "error");
@@ -232,9 +235,7 @@ export const CreatePlannedOutageForm = ({
         }
       );
 
-      reset();
-      setActiveStageIndex(0);
-      onClose();
+    
     } else {
       setShowTableModal(true);
     }

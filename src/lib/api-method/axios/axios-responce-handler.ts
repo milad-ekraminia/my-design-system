@@ -3,8 +3,14 @@ import { AxiosResponse, AxiosError } from "axios";
 
 export const handleResponse = (response: AxiosResponse): any => {
   const status = response.status;
-
-  if (status === 200 || status === 201 || status === 204) {
+  if (status === 204) {
+    return {
+      responseStatusCode: 204,
+      responseMessage: "İşleminiz başarıyla gerçekleştirilmiştir.",
+      responseList: [],
+    };
+  }
+  if (status === 200 || status === 201 ) {
     return response.data;
   }
 

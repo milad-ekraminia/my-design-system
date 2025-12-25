@@ -62,11 +62,6 @@ export const drawerFormsSelectOptions = [
     ],
   },
   {
-    sikayat: [
-      { displayName: "YER ALTI KABLOLARI PATLAMIŞ", value: 1, id: 1 },
-      { displayName: "TRAFODAN ATEŞ ÇIKIYOR", value: 2, id: 2 },
-      { displayName: "MAHALLEDE ELEKTRİK YOK", value: 3, id: 3 },
-    ],
     onem: [
       { displayName: "Acil", value: 1, id: 1 },
       { displayName: "Önemli", value: 2, id: 2 },

@@ -7,6 +7,18 @@
   gap: var(--spacing-md);
   align-self: stretch;
   position: relative;
+  &__control {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font: inherit;
+    cursor: pointer;
+
+    &:read-only {
+      cursor: pointer;
+    }
+  }
   &__label {
     @include text-style(text-secondary-700, text-sm, 500, text-sm);
   }
@@ -18,7 +30,6 @@
   &-loading {
     .skeleton {
       height: 40px;
-      
     }
   }
   &__select {
@@ -91,6 +102,18 @@
           background-color: var(--bg-active);
           justify-content: space-between;
           border-radius: var(--spacing-md);
+        }
+      }
+      &.dropdown-empty {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        height: 100%;
+        width: 100%;
+        padding: 6px 8px;
+
+        .dropdown-empty__text {
+          @include text-style(text-secondary-700, text-md, 400, text-md);
         }
       }
     }

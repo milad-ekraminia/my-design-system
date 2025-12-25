@@ -1,7 +1,11 @@
+import SelectInput from "@/components/ui/input/select-input/select-input";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
+import { NotificationCancelTypes } from "@/definitions/enum";
+import { enumToOptions } from "@/helpers/enum-converter";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { Fragment } from "react";
 import { Controller } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
 interface NotificationCancelationProps {
@@ -20,6 +24,7 @@ const NotificationCancelation = ({
   errors,
 }: NotificationCancelationProps) => {
   const dispatch = useDispatch();
+  const { t } = useTranslation();
  const {
    isOpen,
  } = useSelector((state: any) => state?.drawer);
@@ -77,6 +82,25 @@ const NotificationCancelation = ({
         </p>
       ) : (
         <div className="notification-cancelation__reason">
+          <Controller
+            name="reason"
+            control={control}
+            render={({ field }) => (
+              <SelectInput
+                {...field}
+                placeholder="İptal Nedeni seçiniz"
+                label="İptal Nedeni"
+                options={enumToOptions(NotificationCancelTypes).map((o) => ({
+                  ...o,
+                  displayName: t(`Enum.${o.displayName}`),
+                }))}
+                selected={field.value}
+                setValue={field.onChange}
+                error={errors.reason?.message}
+                required={true}
+              />
+            )}
+          />
           <Controller
             name="description"
             control={control}

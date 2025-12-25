@@ -20,7 +20,7 @@ const DataDetails = ({ data, isDetailLoading, drawerType, refetchOutageDetail }:
     stationId:
       drawerType == "plannedOutage" ? data?.data?.stationId : data?.stationId,
   });
-  const { data: outageData, isLoading: outageLoading } =
+  const { data: outageData, isLoading: outageLoading,refetch } =
     useOutageDetailWithOutage({
       outageId: data?.data?.outageId,
       forceEnabled: !!data?.data?.outageId && drawerType == "plannedOutage",
@@ -346,6 +346,7 @@ const DataDetails = ({ data, isDetailLoading, drawerType, refetchOutageDetail }:
           setShowModal={setShowModal}
           outageData={outageData}
           t={t}
+          refetchOutageDetail={refetch}
         />
       ) : (
         <UnplannedDetails

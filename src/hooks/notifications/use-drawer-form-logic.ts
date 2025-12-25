@@ -16,6 +16,7 @@ import {
 } from "@/validations/notifications/drawer-forms";
 import { useUnplannedOutageAutofill } from "./use-unplanned-outage-autofill";
 import { useAddressData } from "./use-address-data";
+import { useCbsDetail } from "../use-cbs-detail";
 
 export const useDrawerFormLogic = ({
   selectedRows,
@@ -74,6 +75,7 @@ export const useDrawerFormLogic = ({
   const district = watch("district");
   const neighborhood = watch("neighborhood");
   const chosenStationId = watch("stationId");
+  const selectedCbsId = watch("cbsId");
 
   const {
     cities,
@@ -103,7 +105,21 @@ export const useDrawerFormLogic = ({
     stationId: stationIds?.data,
     enabled: isOpen,
   });
+  const {
+    data: cbsDetail,
+    isLoading: cbsDetailLoading,
+    isFetching: cbsDetailFetching,
+    refetch: refetchCbsDetail,
+  } = useCbsDetail({
+    cbsId: selectedCbsId,
+    enabled: isOpen, // only while drawer open
+  });
 
+  useEffect(() => {
+    if (!isOpen) return;
+    if (!selectedCbsId) return;
+    refetchCbsDetail();
+  }, [selectedCbsId, isOpen, refetchCbsDetail]);
   // Auto-fill logic
   useEffect(() => {
     if (!isOpen) return;
@@ -300,5 +316,9 @@ export const useDrawerFormLogic = ({
     fullAddressData,
     ompData,
     loadingStates,
+    cbsDetail,
+    cbsDetailLoading,
+    cbsDetailFetching,
+    watch,
   };
 };

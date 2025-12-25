@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.15.0] - 2025-12-25
+
+- [819](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/819) - Bildirimler - Bildirimi İptal Et - İptal Nedeni
+- [834](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/834) - Plansız/Planlı Kesinti Oluştur - Count Detail
+- [827](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/827) - Dropdownlara filtreleme eklendi.
+
 ## [1.14.0] - 2025-12-25
 
 - [828](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/828) - Plansız kesinti oluştur - Şikayet Türü alanına yeni değerler eklendi ve formda görüntülenmesi sağlandı.

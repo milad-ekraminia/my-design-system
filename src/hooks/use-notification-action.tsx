@@ -25,7 +25,7 @@ interface UseNotificationOperationsReturn {
     formValues,
   }: {
     chosenRows: number[];
-    formValues?: { description?: string };
+    formValues?: { reason: number; description?: string };
   }) => void;
   optionsHandler: (option: string) => void;
   setIsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -68,7 +68,7 @@ export const useNotificationOperations =
       onSuccess,
     }: {
       chosenRows: number[];
-      formValues?: { description?: string };
+      formValues?: { reason: number; description?: string };
       onSuccess?: any;
     }) => {
       if (cancelationStep === 0) {
@@ -76,11 +76,12 @@ export const useNotificationOperations =
         return;
       }
 
-      if (!formValues) return; // guard for safety
+      if (!formValues) return; 
 
       deleteNotificationMutation.mutate(
         {
           list: chosenRows,
+          reason: formValues?.reason ?? -1,
           description: formValues?.description ?? "",
         },
         {

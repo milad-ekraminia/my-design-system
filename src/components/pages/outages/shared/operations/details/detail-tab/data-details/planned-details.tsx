@@ -215,7 +215,7 @@ export const PlannedDetails = ({
           </div>
         </div>
 
-        {outageData && hasWfm && data?.outageStatusTypeId == 1 ? (
+        {outageData && outageData?.outageStatusTypeId == 1 ? (
           <div className="data-details__item">
             <div className="data-details__item-header">
               <div className="icon">

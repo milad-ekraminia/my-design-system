@@ -235,6 +235,7 @@ export const useDrawerFormLogic = ({
       { dataParams },
       {
         onSuccess: (response) => {
+          console.log("🚀 ~ onSubmit ~ response:", response);
           const { responseStatusCode, responseMessage } = response || {};
           const message = responseMessage || "Bilinmeyen hata";
 
@@ -242,12 +243,18 @@ export const useDrawerFormLogic = ({
             showToast(message, "error");
             return;
           }
-          const outageIds = response?.responseList?.map((item: any) => item.id);
-          const successMessage =
-            outageIds.length === 1
-              ? `${outageIds[0]} numaralı kesinti oluşturuldu.`
-              : `${outageIds.join(", ")} numaralı kesintiler oluşturuldu.`;
-          showToast(successMessage, "success");
+          if ([204].includes(responseStatusCode)) {
+            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+          } else {
+            const outageIds = response?.responseList?.map(
+              (item: any) => item.id
+            );
+            const successMessage =
+              outageIds?.length === 1
+                ? `${outageIds[0]} numaralı kesinti oluşturuldu.`
+                : `${outageIds.join(", ")} numaralı kesintiler oluşturuldu.`;
+            showToast(successMessage, "success");
+          }
           keysToInvalidate.forEach((key) =>
             queryClient.invalidateQueries({ queryKey: key })
           );
@@ -255,7 +262,14 @@ export const useDrawerFormLogic = ({
           setAutoFill(false);
           onClose();
         },
-        onError: () => {
+        onError: (err: any) => {
+          console.log(
+            "mutation error",
+            err?.response?.status,
+            err?.response?.data,
+            err
+          );
+
           showToast("İşlem Başarısız", "error");
         },
       }

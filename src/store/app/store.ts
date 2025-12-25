@@ -12,6 +12,7 @@ import refreshReducer from "./refresh-slice";
 import ogssLayoutReducer from "./ogss-layout-slice";
 import permissionsReducer from "./permissions-slice";
 import themeReducer from "./theme-slice";
+import notificationSettingsReducer from "./notification-settings-slice";
 
 const rootReducer = combineReducers({
   drawer: drawerReducer,
@@ -23,6 +24,7 @@ const rootReducer = combineReducers({
   ogssLayout: ogssLayoutReducer,
   permissions: permissionsReducer,
   theme: themeReducer,
+  notificationSettings: notificationSettingsReducer,
 });
 
 const persistConfig = {
@@ -34,6 +36,7 @@ const persistConfig = {
     "outageTabs",
     "refresh",
     "permissions",
+    "notificationSettings",
   ],
 };
 

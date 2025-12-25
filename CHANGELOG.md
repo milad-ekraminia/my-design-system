@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.16.0] - 2025-12-25
+
+- [837](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/837) - Plansız Kesintiler - Manuel SMS Gönder - operasyon sadece aktif statü
+- [839](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/839) - Realtime notification açma kapat ayarı global yapıldı.
+- [838](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/838) - Dropdown filtre iyileştirmesi yapıldı.
+
 ## [1.15.0] - 2025-12-25
 
 - [819](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/819) - Bildirimler - Bildirimi İptal Et - İptal Nedeni

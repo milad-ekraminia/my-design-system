@@ -8,6 +8,8 @@ import { DisabledBellSvg } from "@/assets/icons/disabled-bell-svg";
 
 import { useEffect, useState, useRef, useCallback } from "react";
 import * as signalR from "@microsoft/signalr";
+import { useDispatch, useSelector } from "react-redux";
+import { togglePaused } from "@/store/app/notification-settings-slice";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 
@@ -20,7 +22,8 @@ interface NotificationData {
 }
 
 export const Notification = () => {
-  const [paused, setPaused] = useState(false);
+const dispatch = useDispatch();
+const paused = useSelector((s: any) => s.notificationSettings.paused);
   const [messages, setMessages] = useState<NotificationData[]>([]);
   const connectionRef = useRef<signalR.HubConnection | null>(null);
 
@@ -99,13 +102,17 @@ export const Notification = () => {
     <div className="notification-container">
       <button
         className="notification-container__button"
-        onClick={() => setPaused((p) => !p)}
+        onClick={() => dispatch(togglePaused())}
         title={
           paused ? "Bildirim akışını devam ettir" : "Bildirim akışını durdur"
         }
       >
         {paused ? (
-          <DisabledBellSvg width="24" height="26" stroke="var(--border-error)" />
+          <DisabledBellSvg
+            width="24"
+            height="26"
+            stroke="var(--border-error)"
+          />
         ) : (
           <BellSvg width="24" height="26" stroke="var(--fg-quaternary-500)" />
         )}

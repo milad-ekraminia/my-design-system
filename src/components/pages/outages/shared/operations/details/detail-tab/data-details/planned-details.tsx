@@ -182,7 +182,6 @@ export const PlannedDetails = ({
                 onClick={() => {
                   setShowModal(true);
                 }}
-                disabled={data?.outageStatusTypeId != 1}
               >
                 <EditPenSvg />
                 <span>Düzenle</span>

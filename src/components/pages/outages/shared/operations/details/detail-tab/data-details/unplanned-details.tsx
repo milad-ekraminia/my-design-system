@@ -28,6 +28,9 @@ import {
 } from "@/components/ui/detail-key-value-list/detail-key-value-list";
 
 import { StatusStepper } from "@/components/ui/status-stepper/status-stepper";
+import { useSendOutageWfmNow } from "@/hooks/outage/use-send-outage-wfm-now";
+import { useCallback } from "react";
+import { WorkOrderNotSent } from "./no-work-order";
 const steps = [
   { key: "Opened", label: "Başladı" },
   { key: "Assigned", label: "Yolda" },
@@ -51,23 +54,22 @@ export const UnplannedDetails = ({
   setOpenDrawer,
   refetchOutageDetail,
 }: Props) => {
-  // const hasWfm = Boolean(data?.wfmExternalId);
-  const hasWfm = true;
+  const hasWfm = Boolean(data?.wfmExternalId);
 
-  // const sendWorkOrderNow = useSendOutageWfmNow();
+  const sendWorkOrderNow = useSendOutageWfmNow();
 
-  // const handleSendNow = useCallback(() => {
-  //   sendWorkOrderNow.mutate(
-  //     {
-  //       outageId: data?.outageId,
-  //     },
-  //     {
-  //       onSuccess: async () => {
-  //         await refetchOutageDetail();
-  //       },
-  //     }
-  //   );
-  // }, [sendWorkOrderNow, data?.outageId]);
+  const handleSendNow = useCallback(() => {
+    sendWorkOrderNow.mutate(
+      {
+        outageId: data?.outageId,
+      },
+      {
+        onSuccess: async () => {
+          await refetchOutageDetail();
+        },
+      }
+    );
+  }, [sendWorkOrderNow, data?.outageId]);
   return (
     <div className="data-details">
       <div className="data-details__item">
@@ -261,14 +263,14 @@ export const UnplannedDetails = ({
           ) : (
             <div className="data-details__item">
               <div className="data-details__item-body">
-                {/* <WorkOrderNotSent
+                <WorkOrderNotSent
                   sendingDelayedUntilDateTime={
                     data?.sendingDelayedUntilDateTime
                   }
                   onSendNow={handleSendNow}
                   isSending={sendWorkOrderNow.isPending}
                   refetchOutageDetail={refetchOutageDetail}
-                /> */}
+                />
               </div>
             </div>
           )}

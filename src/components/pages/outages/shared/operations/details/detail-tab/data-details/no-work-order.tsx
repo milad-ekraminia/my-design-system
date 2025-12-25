@@ -20,7 +20,7 @@ export const WorkOrderNotSent: React.FC<Props> = ({
 
   useEffect(() => {
     if (justFinished) {
-      refetchOutageDetail(); // ✅ refetch once when timer hits zero
+      refetchOutageDetail(); 
     }
   }, [justFinished, refetchOutageDetail]);
         console.log("🚀 ~ WorkOrderNotSent ~ label:", label)
@@ -30,7 +30,7 @@ export const WorkOrderNotSent: React.FC<Props> = ({
       <div className="workorder-empty__timer">
         <strong>{sendingDelayedUntilDateTime ? label : "-"}</strong>
       <div className="workorder-empty__hint">
-        Süre tamamlandığında otomatik olarak sahaya gönderilecektir.{" "}
+        Süre tamamlandığında otomatik olarak sahaya gönderilecektir.
       </div>
       </div>
       <Button

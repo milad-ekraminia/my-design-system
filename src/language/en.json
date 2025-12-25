@@ -301,7 +301,10 @@
       "LocationChanged": "Location Changed",
       "OutageRelated": "Bağlı",
       "NotOutageRelated": "Bağlı Değil",
-      "CUSTOMERLIMIT": "Exceeded Customer Limit"
+      "CUSTOMERLIMIT": "Exceeded Customer Limit",
+      "CancellationByUser": "Cancellation By User",
+      "CancellationBySystem": "Cancellation By System",
+      "CancellationByData": "Cancellation By Data"
     }
   }
 }

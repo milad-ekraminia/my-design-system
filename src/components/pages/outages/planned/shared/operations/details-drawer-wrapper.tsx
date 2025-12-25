@@ -12,7 +12,7 @@ export const DetailDrawerWrapper = ({
   isDrawerOpen,
   closeDrawer,
 }: OperationsSectionProps) => {
-  const { data, isLoading, isPending } = usePlannedOutageDetail({
+  const { data, isLoading, isPending,refetch } = usePlannedOutageDetail({
     plannedOutageId: selectedRows[0],
     forceEnabled: isDrawerOpen,
   });
@@ -39,6 +39,7 @@ export const DetailDrawerWrapper = ({
         selectedRows={selectedRows}
         drawerType="plannedOutage"
         tabs={outageDetailsTabs}
+        refetchOutageDetail={refetch}
       />
     </Drawer>
   );

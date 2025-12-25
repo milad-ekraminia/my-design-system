@@ -422,3 +422,8 @@ export enum OutageLogDetailType {
 export enum ApprovalTriggerRuleType {
   CUSTOMERLIMIT = 1,
 }
+export enum NotificationCancelTypes {
+  CancellationByUser = 1,
+  CancellationBySystem = 2,
+  CancellationByData = 3,
+}

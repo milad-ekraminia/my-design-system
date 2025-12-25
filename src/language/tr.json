@@ -299,7 +299,10 @@
       "EndDateTimeUpdated": "Bitiş Tarihi Güncellendi",
       "Merged": "Birleştirildi",
       "LocationChanged": "Konum Değişti",
-      "CUSTOMERLIMIT": "Müşteri Limit Aşımı"
+      "CUSTOMERLIMIT": "Müşteri Limit Aşımı",
+      "CancellationByUser": "Kullanıcı Kaynaklı İşlem",
+      "CancellationBySystem": "Sistem Kaynaklı İşlem",
+      "CancellationByData": "Veri Kaynaklı İşlem"
     }
   }
 }

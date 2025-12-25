@@ -67,11 +67,12 @@ export const useEditDetailFormLogic = ({
     neighborhood,
     stationId: chosenStationId,
   });
-  const { data: cbsAddressData,isLoading:cbsAddressLoading } = useGetAddressCbsId({
-    cbsId: debouncedCbsId,
-    activeTab,
-    initialCbsId,
-  });
+  const { data: cbsAddressData, isLoading: cbsAddressLoading } =
+    useGetAddressCbsId({
+      cbsId: debouncedCbsId,
+      activeTab,
+      initialCbsId,
+    });
   useEffect(() => {
     reset(defaultValues);
   }, [activeTab]);
@@ -127,8 +128,11 @@ export const useEditDetailFormLogic = ({
           setAutoFill(false);
           onClose();
         },
-        onError: () => {
-          showToast("İşlem Başarısız", "error");
+        onError: (error: any) => {
+          const responseMessage =
+            error?.data?.error?.message ?? "İşlem Başarısız"; // Fallback message
+
+          showToast(responseMessage, "error");
         },
       }
     );

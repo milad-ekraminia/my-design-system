@@ -1,10 +1,11 @@
 import { CheckIconSvg } from "@/assets/icons/check-svg";
 import { ChevronDownSvg } from "@/assets/icons/chevron-down-svg";
 import { getClassNames } from "@/helpers/get-class-names";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import "./select-input.scss";
 import SkeletonLoader from "../../skeleton/skeleton-loader";
 import { ChevronUpSvg } from "@/assets/icons/chevron-up-svg";
+
 interface DropDownOptionsType {
   displayName?: string;
   label?: string;
@@ -37,35 +38,70 @@ const SelectInput = ({
   dummySet,
   error,
   isLoading = false,
-  required = false, // ✅ default false
+  required = false,
 }: DropDownProps) => {
   const selectRef = useRef<HTMLDivElement>(null);
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState<
     number | string | undefined
   >();
+  const [search, setSearch] = useState("");
 
+  // keep internal selected in sync
   useEffect(() => {
     setSelectedOption(selected);
   }, [selected]);
+
+  // IMPORTANT: don't treat 0 as "empty"
   useEffect(() => {
-    if (!selected) {
+    if (selected == null) {
       setSelectedOption(undefined);
       setIsOpen(false);
+      setSearch("");
     }
   }, [selected]);
-  const handleOpenDropdown = () => {
-    if (!disabled) setIsOpen(!isOpen);
-  };
+
+  // when closing, show selected text in input
+  useEffect(() => {
+    if (!isOpen) {
+      const selectedItem = options.find(
+        (o) => o.value === selectedOption || o.id === selectedOption
+      );
+      setSearch(selectedItem?.displayName || selectedItem?.label || "");
+    }
+  }, [selectedOption, isOpen, options]);
+
+  // focus input when opened
+  useEffect(() => {
+    if (isOpen) {
+      // make sure input becomes editable and receives focus
+      requestAnimationFrame(() => inputRef.current?.focus());
+    }
+  }, [isOpen]);
+
+  const filteredOptions = useMemo(() => {
+    const q = search.toLowerCase().trim();
+    if (!q) return options;
+    return options.filter((o) =>
+      (o.displayName || o.label || "").toLowerCase().includes(q)
+    );
+  }, [options, search]);
 
   const handleSelectOption = (option: DropDownOptionsType) => {
-    setIsOpen(false);
-    setSelectedOption(option.value || option?.id);
+    const next = option.value ?? option.id;
 
-    if (dummySet) dummySet(option.value);
-    setValue(option.value || option?.id);
+    setSelectedOption(next);
+    setSearch(option.displayName || option.label || ""); // be explicit
+    setIsOpen(false);
+
+    dummySet?.(next);
+    setValue?.(next);
   };
+
   const closeDropdown = () => setIsOpen(false);
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -79,7 +115,6 @@ const SelectInput = ({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-  const value = options?.find((option) => option.value === selectedOption);
 
   return (
     <div
@@ -92,49 +127,76 @@ const SelectInput = ({
           {required && <span className="select-input__required">*</span>}
         </label>
       )}
+
       {isLoading ? (
         <SkeletonLoader label="yükleniyor" />
       ) : (
         <button
-          id="dropdown"
           className={getClassNames("select-input__select", [
-            [!selectedOption, "placeholder"],
             [!!error, "error"],
-            [!!isLoading, "loading"],
+            [!!disabled, "disabled"],
           ])}
-          onClick={handleOpenDropdown}
           type="button"
+          onClick={(e) => {
+            if (disabled) return;
+
+            // if the click came from the input itself, don't toggle
+            const target = e.target as HTMLElement;
+            if (target.tagName.toLowerCase() === "input") return;
+
+            setIsOpen(true);
+          }}
         >
-          {selectedOption && value
-            ? value?.displayName || value?.label
-            : placeholder}
+          <input
+            ref={inputRef}
+            className="select-input__control"
+            value={search}
+            placeholder={placeholder}
+            readOnly={!isOpen}
+            onChange={(e) => setSearch(e.target.value)}
+            onFocus={() => !disabled && setIsOpen(true)}
+            onMouseDown={(e) => {
+              // ✅ prevents the wrapper button from "clicking"
+              e.stopPropagation();
+            }}
+          />
           {isOpen ? <ChevronUpSvg /> : <ChevronDownSvg />}
         </button>
       )}
-      {isOpen && options?.length ? (
+
+      {isOpen && (
         <ul
           className={`select-input__dropdown ${
             openDirection === "up" ? "dropdown-up" : "dropdown-down"
           }`}
         >
-          {options.map((option) => (
-            <li className="dropdown-item" key={option.id}>
-              <button
-                className={`dropdown-option ${
-                  selectedOption === option.value ||
-                  selectedOption === option.id
-                    ? "dropdown-option-selected"
-                    : ""
-                }`}
-                onClick={() => handleSelectOption(option)}
-              >
-                {option.displayName || option?.label}
-                {selectedOption === option.value && <CheckIconSvg />}
-              </button>
+          {filteredOptions.length ? (
+            filteredOptions.map((option) => (
+              <li className="dropdown-item" key={option.id}>
+                <button
+                  type="button"
+                  className={`dropdown-option ${
+                    selectedOption === option.value ||
+                    selectedOption === option.id
+                      ? "dropdown-option-selected"
+                      : ""
+                  }`}
+                  onClick={() => handleSelectOption(option)}
+                >
+                  {option.displayName || option.label}
+                  {(selectedOption === option.value ||
+                    selectedOption === option.id) && <CheckIconSvg />}
+                </button>
+              </li>
+            ))
+          ) : (
+            <li className="dropdown-item dropdown-empty">
+              <span className="dropdown-empty__text">Sonuç bulunamadı</span>
             </li>
-          ))}
+          )}
         </ul>
-      ) : null}
+      )}
+
       {error && <span className="select-input__error-message">{error}</span>}
     </div>
   );

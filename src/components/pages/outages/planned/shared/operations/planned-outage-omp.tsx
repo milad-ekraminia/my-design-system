@@ -5,18 +5,26 @@ import SelectInput from "@/components/ui/input/select-input/select-input";
 import { TextArea } from "@/components/ui/input/textarea/textarea";
 import { PlannedReasonTypes } from "@/definitions/enum";
 import { enumToOptions } from "@/helpers/enum-converter";
+import { useCbsDetail } from "@/hooks/use-cbs-detail";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 export const PlannedOutageOmp = ({
   control,
   errors,
+  watch,
 }: {
   errors: any;
   control: any;
+  watch: any;
 }) => {
   const { t } = useTranslation();
+  const cbsId = watch(`cbsId`);
 
+  const { data: cbsDetail } = useCbsDetail({
+    cbsId: cbsId,
+    enabled: !!cbsId, // only while drawer open
+  });
   return (
     <div className="outage-drawer-forms-cotainer__content-omp">
       <Controller
@@ -106,8 +114,14 @@ export const PlannedOutageOmp = ({
         </div>
         <div className="info__text">
           <span>Şebekenin Son Versiyonuna Göre;</span>
-          <span>-‍Etkilenen Abone Sayısı: 490</span>
-          <span>-Etkilenen Kofre Sayısı:120</span>
+          <span>
+            -‍Etkilenen Abone Sayısı:
+            {cbsDetail?.responseList[0]?.totalInstallationCount ?? 0}
+          </span>
+          <span>
+            -Etkilenen Kofre Sayısı:
+            {cbsDetail?.responseList[0]?.totalKofreCount ?? 0}
+          </span>
         </div>
       </div>
     </div>

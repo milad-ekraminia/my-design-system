@@ -11,6 +11,7 @@ import {
   useNeighborhoodsAddresses,
   useOmpAddresses,
 } from "@/hooks/notifications/use-get-address";
+import { useCbsDetail } from "@/hooks/use-cbs-detail";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -40,6 +41,7 @@ export const PlannedOutageAddress = ({
   const district = watch(`stages.${index}.district`);
   const neighborhood = watch(`stages.${index}.neighborhood`);
   const stationId = watch(`stages.${index}.stationId`);
+  const cbsId = watch(`stages.${index}.cbsId`);
 
   const { data: districts, isLoading: isDistrictsLoading } =
     useDistrictsAddressData({ cityId: city || "" });
@@ -59,6 +61,10 @@ export const PlannedOutageAddress = ({
     districtID: district || "",
     neighbourhood: neighborhood || "",
     stationId: stationId || "",
+  });
+  const { data: cbsDetail } = useCbsDetail({
+    cbsId: cbsId,
+    enabled: !!cbsId, // only while drawer open
   });
   return (
     <div className="outage-drawer-forms-cotainer__content-adress">
@@ -295,8 +301,14 @@ export const PlannedOutageAddress = ({
         </div>
         <div className="info__text">
           <span>Şebekenin Son Versiyonuna Göre;</span>
-          <span>-‍Etkilenen Abone Sayısı: 490</span>
-          <span>-Etkilenen Kofre Sayısı:120</span>
+          <span>
+            -‍Etkilenen Abone Sayısı:
+            {cbsDetail?.responseList[0]?.totalInstallationCount ?? 0}
+          </span>
+          <span>
+            -Etkilenen Kofre Sayısı:
+            {cbsDetail?.responseList[0]?.totalKofreCount ?? 0}
+          </span>
         </div>
       </div>
     </div>

@@ -136,7 +136,7 @@ export const CreatePlannedOutageForm = ({
     });
     return notifItem?.componentGisId;
   });
-  const getAddressFromIds = useStationIdFromCbsId({ cbsIds,enabled:isOpen });
+  const getAddressFromIds = useStationIdFromCbsId({ cbsIds, enabled: isOpen });
   const autoFilledData = useDetailLocation({
     stationId: getAddressFromIds?.data,
     enabled: isOpen,
@@ -225,17 +225,15 @@ export const CreatePlannedOutageForm = ({
             keysToInvalidate.forEach((key) =>
               queryClient.invalidateQueries({ queryKey: key })
             );
-              reset();
-              setActiveStageIndex(0);
-              onClose();
+            reset();
+            setActiveStageIndex(0);
+            onClose();
           },
           onError: () => {
             showToast("İşlem Başarısız", "error");
           },
         }
       );
-
-    
     } else {
       setShowTableModal(true);
     }
@@ -403,7 +401,11 @@ export const CreatePlannedOutageForm = ({
                 )}
               </>
             ) : (
-              <PlannedOutageOmp control={control} errors={errors} />
+              <PlannedOutageOmp
+                control={control}
+                errors={errors}
+                watch={watch}
+              />
             )}
           </div>
         </div>

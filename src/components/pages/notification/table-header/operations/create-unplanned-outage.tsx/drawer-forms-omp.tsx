@@ -11,10 +11,12 @@ export const DrawerFormsOmp = ({
   errors,
   control,
   ompSelectOptions,
+  cbsDetail,
 }: {
   errors: any;
   control: any;
   ompSelectOptions: any;
+  cbsDetail: any;
 }) => {
   const { t } = useTranslation();
   return (
@@ -92,8 +94,14 @@ export const DrawerFormsOmp = ({
         </div>
         <div className="info__text">
           <span>Şebekenin Son Versiyonuna Göre; </span>
-          <span>-‍Etkilenen Abone Sayısı: 490</span>
-          <span>-Etkilenen Kofre Sayısı:120</span>
+          <span>
+            -‍Etkilenen Abone Sayısı:
+            {cbsDetail?.responseList[0]?.totalInstallationCount ?? 0}
+          </span>
+          <span>
+            -Etkilenen Kofre Sayısı:
+            {cbsDetail?.responseList[0]?.totalKofreCount ?? 0}
+          </span>
         </div>
       </div>
     </div>

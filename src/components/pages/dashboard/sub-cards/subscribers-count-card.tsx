@@ -10,7 +10,7 @@ const SubscribersCountCard = () => {
     Number(data?.affectedByTheOutageCount ?? 0),
     Number(data?.totalSubscriberCount ?? 0)
   );
-  const percentage = rawPercentage * 10;
+  const percentage = rawPercentage;
   if (isLoading) {
     return <Loader />;
   }

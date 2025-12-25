@@ -104,6 +104,18 @@
           border-radius: var(--spacing-md);
         }
       }
+      &.dropdown-empty {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        height: 100%;
+        width: 100%;
+        padding: 6px 8px;
+
+        .dropdown-empty__text {
+          @include text-style(text-secondary-700, text-md, 400, text-md);
+        }
+      }
     }
   }
   .multi-select-input__dropdown {

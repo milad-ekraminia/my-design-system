@@ -178,6 +178,20 @@ const PlannedOutageApprovedTable = () => {
                   type={"approved"}
                   appliedFilters={appliedFilters}
                   approvedShowOperations={hasOperationsPermission}
+                  setIsDrawerOpen={setIsDrawerOpen}
+                  isDrawerOpen={isDrawerOpen}
+                  isModalOpen={isModalOpen}
+                  treeChartModal={treeChartModal}
+                  drawerValues={drawerValues}
+                  modalValues={modalValues}
+                  modalSize={modalSize}
+                  handleCloseModal={handleCloseModal}
+                  handleConfirm={handleConfirm}
+                  handleCancel={handleCancel}
+                  modalSizeHanlder={modalSizeHanlder}
+                  closeDrawer={closeDrawer}
+                  cancelationStep={cancelationStep}
+                  optionsHandler={optionsHandler}
                 />
               }
             />

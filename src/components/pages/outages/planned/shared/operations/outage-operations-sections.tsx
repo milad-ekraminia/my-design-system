@@ -86,6 +86,10 @@ const OutageOperationSections = ({
   });
   const [chosenRows, setChosenRows] = useState<number[]>([]);
 
+          console.log(
+            "🚀 ~ OutageOperationSections ~ isModalOpen:",
+            isModalOpen,
+            modalValues);
   return (
     <>
       {/* confirm or delete planned awaiting outage */}

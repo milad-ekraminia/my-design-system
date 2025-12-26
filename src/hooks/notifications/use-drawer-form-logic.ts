@@ -251,7 +251,6 @@ export const useDrawerFormLogic = ({
       { dataParams },
       {
         onSuccess: (response) => {
-          console.log("🚀 ~ onSubmit ~ response:", response);
           const { responseStatusCode, responseMessage } = response || {};
           const message = responseMessage || "Bilinmeyen hata";
 

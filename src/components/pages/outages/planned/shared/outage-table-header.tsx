@@ -61,6 +61,7 @@ interface OutageTableHeaderProps {
   handleCancel: () => void;
   modalSizeHanlder: () => void;
   closeDrawer: () => void;
+  plannedOutageConfirmPending?:boolean;
 }
 const OutageTableHeader = ({
   selectedRows,
@@ -77,7 +78,7 @@ const OutageTableHeader = ({
   awaitingShowOperations = true,
   approvedShowOperations = true,
   optionsHandler,
-  setDrawerValues = ()=>{},
+  setDrawerValues = () => {},
   isModalOpen,
   isDrawerOpen,
   modalSize,
@@ -91,6 +92,7 @@ const OutageTableHeader = ({
   handleCancel,
   modalSizeHanlder,
   closeDrawer,
+  plannedOutageConfirmPending=false,
 }: OutageTableHeaderProps) => {
   return (
     <>
@@ -128,6 +130,7 @@ const OutageTableHeader = ({
               modalSizeHanlder={modalSizeHanlder}
               closeDrawer={closeDrawer}
               cancelationStep={cancelationStep}
+              plannedOutageConfirmPending={plannedOutageConfirmPending}
             />
           )
         : approvedShowOperations && (

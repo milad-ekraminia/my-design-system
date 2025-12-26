@@ -76,6 +76,7 @@ const PlannedOutageWaitingTable = () => {
     optionsHandler,
     setDrawerValues,
     setIsDrawerOpen,
+    plannedOutageConfirmPending,
   } = useOutageActions("awaiting", setSelectedRows);
   const handleIdClick = (rowData: any) => {
     dispatch(
@@ -194,6 +195,7 @@ const PlannedOutageWaitingTable = () => {
                   closeDrawer={closeDrawer}
                   cancelationStep={cancelationStep}
                   optionsHandler={optionsHandler}
+                  plannedOutageConfirmPending={plannedOutageConfirmPending}
                 />
               }
             />
@@ -263,6 +265,7 @@ const PlannedOutageWaitingTable = () => {
         closeDrawer={closeDrawer}
         cancelationStep={cancelationStep}
         outageData={data?.items ?? []}
+        plannedOutageConfirmPending={plannedOutageConfirmPending}
       />
     </>
   );

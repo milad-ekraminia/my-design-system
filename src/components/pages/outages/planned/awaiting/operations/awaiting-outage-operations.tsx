@@ -49,6 +49,7 @@ interface OperationsProps {
   handleCancel: () => void;
   modalSizeHanlder: () => void;
   closeDrawer: () => void;
+  plannedOutageConfirmPending?: boolean;
 }
 export const AwaitingOutageOperations = ({
   selectedRows = [],
@@ -68,6 +69,7 @@ export const AwaitingOutageOperations = ({
   handleCancel,
   modalSizeHanlder,
   closeDrawer,
+  plannedOutageConfirmPending=false,
 }: OperationsProps) => {
   return (
     <>
@@ -112,6 +114,7 @@ export const AwaitingOutageOperations = ({
         closeDrawer={closeDrawer}
         cancelationStep={cancelationStep}
         outageData={outageData}
+        plannedOutageConfirmPending={plannedOutageConfirmPending}
       />
     </>
   );

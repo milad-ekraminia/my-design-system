@@ -72,6 +72,8 @@ export const useOutageActions = (
   const deleteOutageMutation = useDeleteOutage();
   const deletePlannedAwaitingOutageMutation = useDeleteAwaitingPlannedOutage();
   const plannedOutageConfirm = usePlannedOutageConfirm();
+  const plannedOutageConfirmPending = plannedOutageConfirm.isPending;
+
   const plannedOutagePageKeys = [
     ["awaitingPlannedoutages"],
     ["approvedPlannedoutages"],
@@ -528,5 +530,6 @@ export const useOutageActions = (
     handleCloseModal,
     handleConfirm,
     optionsHandler,
+    plannedOutageConfirmPending
   };
 };

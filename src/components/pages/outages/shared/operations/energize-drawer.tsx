@@ -27,7 +27,6 @@ interface EnergyDrawerProps {
   drawerValues: any;
   selectedRows: any[];
   outageData: any[];
-
   idKey: "outageId" | "plannedOutageId";
   useMutationHook: () => any;
   invalidateKeys: string[][];
@@ -87,7 +86,8 @@ export const EnergizeDrawer = ({
       }
     );
   };
-
+  const newDate = new Date()
+  const minDate = idKey == "plannedOutageId" ? newDate : undefined;
   return (
     <Drawer
       isOpen={isDrawerOpen}
@@ -114,6 +114,7 @@ export const EnergizeDrawer = ({
               dateFormat="YYYY/MM/DD HH:mm:ss"
               value={field.value}
               hideSeconds={false}
+              minDate={minDate}
               hasTime
               minuteStep={1}
               onChange={(val: any) => {

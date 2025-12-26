@@ -2,35 +2,75 @@ import { ListSvg } from "@/assets/icons/list-svg";
 import { Button } from "@/components/ui/button/button";
 import { DropdownWrapper } from "@/components/ui/dropdown/dropdown-wrapper/drop-down-wrapper";
 
-import { useOutageActions } from "@/hooks/use-outage-actions";
 import OutageOperationSections from "../../shared/operations/outage-operations-sections";
 import AwaitingOutageOperationContent from "./awaiting-outage-operation-content";
+import { JSX } from "react";
 
 interface OperationsProps {
   selectedRows?: number[];
   outageData: any;
+  optionsHandler: (type: string, selectedRows?: number[]) => void;
+  setIsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setDrawerValues: React.Dispatch<
+    React.SetStateAction<{
+      title: string;
+      type: string;
+      formType: string;
+      description?: string;
+    }>
+  >;
+  isModalOpen: boolean;
+  isDrawerOpen: boolean;
+  treeChartModal: boolean;
+  drawerValues: {
+    title: string;
+    type: string;
+    formType: string;
+  };
+  modalValues: {
+    title: string;
+    type: string;
+    text: JSX.Element | null;
+    description: string;
+    value?: any;
+  };
+  modalSize: "lg" | "full";
+  cancelationStep: number;
+  handleCloseModal: () => void;
+  handleConfirm: ({
+    chosenRows,
+    formValues,
+    onSuccess,
+  }: {
+    chosenRows: number[];
+    formValues?: { reason: number; description?: string };
+    onSuccess?: any;
+  }) => void;
+  handleCancel: () => void;
+  modalSizeHanlder: () => void;
+  closeDrawer: () => void;
+  plannedOutageConfirmPending?: boolean;
 }
 export const AwaitingOutageOperations = ({
   selectedRows = [],
   outageData,
+  optionsHandler,
+  setDrawerValues,
+  isModalOpen,
+  isDrawerOpen,
+  modalSize,
+  drawerValues,
+  modalValues,
+  treeChartModal,
+  cancelationStep,
+  setIsDrawerOpen,
+  handleCloseModal,
+  handleConfirm,
+  handleCancel,
+  modalSizeHanlder,
+  closeDrawer,
+  plannedOutageConfirmPending=false,
 }: OperationsProps) => {
-  const {
-    isModalOpen,
-    treeChartModal,
-    modalSize,
-    cancelationStep,
-    modalValues,
-    isDrawerOpen,
-    drawerValues,
-    closeDrawer,
-    modalSizeHanlder,
-    handleCancel,
-    handleCloseModal,
-    handleConfirm,
-    optionsHandler,
-    setDrawerValues,
-    setIsDrawerOpen,
-  } = useOutageActions();
   return (
     <>
       <DropdownWrapper
@@ -74,6 +114,7 @@ export const AwaitingOutageOperations = ({
         closeDrawer={closeDrawer}
         cancelationStep={cancelationStep}
         outageData={outageData}
+        plannedOutageConfirmPending={plannedOutageConfirmPending}
       />
     </>
   );

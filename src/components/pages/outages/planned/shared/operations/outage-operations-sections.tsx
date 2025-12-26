@@ -30,7 +30,7 @@ interface OperationsSectionProps {
     type: string;
     text: JSX.Element | null;
     description: string;
-    value?:any
+    value?: any;
   };
   modalSize: "lg" | "full";
   cancelationStep: number;
@@ -49,6 +49,7 @@ interface OperationsSectionProps {
   modalSizeHanlder: () => void;
   closeDrawer: () => void;
   outageData: any;
+  plannedOutageConfirmPending: boolean;
 }
 const OutageOperationSections = ({
   selectedRows,
@@ -66,6 +67,7 @@ const OutageOperationSections = ({
   modalSizeHanlder,
   closeDrawer,
   outageData,
+  plannedOutageConfirmPending,
 }: OperationsSectionProps) => {
   const schema = yup.object({
     reason: yup.number().min(0, "İptal nedeni zorunludur"),
@@ -124,6 +126,7 @@ const OutageOperationSections = ({
           cancelButtonText="Vazgeç"
           footerType="confirmationNotif"
           modalSize="md"
+          isPending={plannedOutageConfirmPending}
         >
           <CancelNotification
             modalValues={modalValues}

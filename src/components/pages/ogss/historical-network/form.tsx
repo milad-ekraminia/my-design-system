@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button/button";
 import { Input } from "@/components/ui/input/Input";
 import "./historical-network.scss";
@@ -15,6 +15,19 @@ export const HistoricalNetworkForm = ({
   const [gisNumber, setGisNumber] = useState("");
   const [date, setDate] = useState("");
 
+    const hasGroup1 = useMemo(
+      () => Boolean(ompNumber?.trim() || ompName?.trim() || gisNumber?.trim()),
+      [ompNumber, ompName, gisNumber]
+    );
+
+    // group-2: date/version
+    const hasGroup2 = useMemo(
+      () => Boolean(date || version?.trim()),
+      [date, version]
+    );
+    
+  const isValid = hasGroup1 && hasGroup2;
+  const isDisabled = !isValid;
   // Disable logic for OMP/GIS fields
   const disableOmpId = !!ompName || !!gisNumber;
   const disableGisId = !!ompName || !!ompNumber;
@@ -93,6 +106,8 @@ export const HistoricalNetworkForm = ({
             onClickHandler(params);
           }
         }}
+        disabled={isDisabled}
+        tooltip="Her iki gruptan birer veri girilmesi zorunludur."
       >
         Ara
       </Button>

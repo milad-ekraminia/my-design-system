@@ -27,6 +27,7 @@ interface ModalProps {
   icon?: React.ReactNode;
   disabled?: boolean;
   styles?: any;
+  isPending?: boolean;
 }
 
 export const NotificationModal: React.FC<ModalProps> = ({
@@ -49,6 +50,7 @@ export const NotificationModal: React.FC<ModalProps> = ({
   ),
   disabled = false,
   styles,
+  isPending = false,
 }) => {
   if (!isOpen) return null;
   const footerSection = () => {
@@ -63,7 +65,12 @@ export const NotificationModal: React.FC<ModalProps> = ({
             <Button variant="secondary" onClick={onCancel}>
               {cancelButtonText}
             </Button>
-            <Button variant="primary" onClick={onConfirm} disabled={disabled}>
+            <Button
+              variant="primary"
+              onClick={onConfirm}
+              disabled={disabled}
+              isPending={isPending}
+            >
               {submitButtonText}
             </Button>
           </>
@@ -73,7 +80,7 @@ export const NotificationModal: React.FC<ModalProps> = ({
             <Button variant="secondary" onClick={onClose}>
               {cancelButtonText}
             </Button>
-            <Button variant="danger" onClick={onConfirm}>
+            <Button variant="danger" onClick={onConfirm} isPending={isPending}>
               {submitButtonText}
             </Button>
           </>
@@ -88,7 +95,12 @@ export const NotificationModal: React.FC<ModalProps> = ({
             <Button variant="secondary" onClick={onClose}>
               {cancelButtonText}
             </Button>
-            <Button variant="primary" onClick={onConfirm} disabled={disabled}>
+            <Button
+              variant="primary"
+              onClick={onConfirm}
+              disabled={disabled}
+              isPending={isPending}
+            >
               {submitButtonText}
             </Button>
           </>

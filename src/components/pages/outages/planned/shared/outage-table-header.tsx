@@ -6,6 +6,7 @@ import { AwaitingOutageOperations } from "../awaiting/operations/awaiting-outage
 import { ApprovedOutageOperations } from "../approved/operations/approved-outage-operations";
 import { ColumnSelector } from "@/components/ui/Table/columns-selector/columns-selector";
 import { ClearSvg } from "@/assets/icons/clear-svg";
+import { JSX } from "react";
 interface OutageTableHeaderProps {
   selectedRows: number[];
   selectedColumnKeys: string[];
@@ -20,6 +21,47 @@ interface OutageTableHeaderProps {
   appliedFilters: any;
   awaitingShowOperations?: boolean;
   approvedShowOperations?: boolean;
+  optionsHandler: (type: string, selectedRows?: number[]) => void;
+  setIsDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setDrawerValues?: React.Dispatch<
+    React.SetStateAction<{
+      title: string;
+      type: string;
+      formType: string;
+      description?: string;
+    }>
+  >;
+  isModalOpen: boolean;
+  isDrawerOpen: boolean;
+  treeChartModal: boolean;
+  drawerValues: {
+    title: string;
+    type: string;
+    formType: string;
+  };
+  modalValues: {
+    title: string;
+    type: string;
+    text: JSX.Element | null;
+    description: string;
+    value?: any;
+  };
+  modalSize: "lg" | "full";
+  cancelationStep: number;
+  handleCloseModal: () => void;
+  handleConfirm: ({
+    chosenRows,
+    formValues,
+    onSuccess,
+  }: {
+    chosenRows: number[];
+    formValues?: { reason: number; description?: string };
+    onSuccess?: any;
+  }) => void;
+  handleCancel: () => void;
+  modalSizeHanlder: () => void;
+  closeDrawer: () => void;
+  plannedOutageConfirmPending?:boolean;
 }
 const OutageTableHeader = ({
   selectedRows,
@@ -33,8 +75,24 @@ const OutageTableHeader = ({
   outageColumns,
   type,
   appliedFilters,
-  awaitingShowOperations=true,
-  approvedShowOperations=true,
+  awaitingShowOperations = true,
+  approvedShowOperations = true,
+  optionsHandler,
+  setDrawerValues = () => {},
+  isModalOpen,
+  isDrawerOpen,
+  modalSize,
+  drawerValues,
+  modalValues,
+  treeChartModal,
+  cancelationStep,
+  setIsDrawerOpen,
+  handleCloseModal,
+  handleConfirm,
+  handleCancel,
+  modalSizeHanlder,
+  closeDrawer,
+  plannedOutageConfirmPending=false,
 }: OutageTableHeaderProps) => {
   return (
     <>
@@ -57,12 +115,42 @@ const OutageTableHeader = ({
             <AwaitingOutageOperations
               selectedRows={selectedRows}
               outageData={outageData}
+              optionsHandler={optionsHandler}
+              setDrawerValues={setDrawerValues}
+              isModalOpen={isModalOpen}
+              isDrawerOpen={isDrawerOpen}
+              modalSize={modalSize}
+              drawerValues={drawerValues}
+              modalValues={modalValues}
+              treeChartModal={treeChartModal}
+              setIsDrawerOpen={setIsDrawerOpen}
+              handleCloseModal={handleCloseModal}
+              handleConfirm={handleConfirm}
+              handleCancel={handleCancel}
+              modalSizeHanlder={modalSizeHanlder}
+              closeDrawer={closeDrawer}
+              cancelationStep={cancelationStep}
+              plannedOutageConfirmPending={plannedOutageConfirmPending}
             />
           )
         : approvedShowOperations && (
             <ApprovedOutageOperations
               selectedRows={selectedRows}
               outageData={outageData}
+              optionsHandler={optionsHandler}
+              isModalOpen={isModalOpen}
+              isDrawerOpen={isDrawerOpen}
+              modalSize={modalSize}
+              drawerValues={drawerValues}
+              modalValues={modalValues}
+              treeChartModal={treeChartModal}
+              setIsDrawerOpen={setIsDrawerOpen}
+              handleCloseModal={handleCloseModal}
+              handleConfirm={handleConfirm}
+              handleCancel={handleCancel}
+              modalSizeHanlder={modalSizeHanlder}
+              closeDrawer={closeDrawer}
+              cancelationStep={cancelationStep}
             />
           )}
       <Button

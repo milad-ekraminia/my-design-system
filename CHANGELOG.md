@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.17.0] - 2025-12-26
+
+- [842](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/842) - Planlı Kesintiler - Planlı Kesintiyi Onayla - Menu aksiyondaki hata düzeltildi.
+- [841](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/841) - Planlı Kesintiler - Kesintiyi İptal Et - Menu aksiyondaki hata düzeltildi.
+- [840](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/840) - OGSS - Tarihsel Şebeke - Buton disable özelliği ve tooltip eklendi.
+- [820](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/820) - Kesintiye Enerji Ver - Kesinti Bitiş Zamanı - Plansızda geçmiş seçilebilir, planlıda seçilemez olarak düzeltildi.
+
 ## [1.16.0] - 2025-12-25
 
 - [837](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/837) - Plansız Kesintiler - Manuel SMS Gönder - operasyon sadece aktif statü

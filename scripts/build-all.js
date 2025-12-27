@@ -13,7 +13,7 @@ const packageJson = JSON.parse(
 const version = packageJson.version;
 
 // Ana build klasörünü oluştur
-const buildDir = path.join(__dirname, `../build-${version}`);
+const buildDir = path.join(__dirname, `../dist-${version}`);
 if (!fs.existsSync(buildDir)) {
   fs.mkdirSync(buildDir, { recursive: true });
 }
@@ -106,4 +106,4 @@ environments.forEach((env) => {
 // Orijinal .env'i geri yükle
 fs.writeFileSync(envPath, envContent);
 
-console.log(`\n✨ All builds completed successfully in build-${version}/`);
+console.log(`\n✨ All builds completed successfully in dist-${version}/`);

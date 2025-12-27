@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.18.0] - 2025-12-27
+
+- [848](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/848/) Bildirimi iptal et Açıklama alanının zorunlu hale getirilmesi
+- [849](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/849/) Kesintiyi Arşivden Kaldır popupta Durum kolonunun kaldırılması gerekiyor.
+- [850](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/850/) Lokasyon Güncelleme Ekranındaki "İptal Et" Butonunun Çalışmaması
+- [852](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/852/) Kesinti Bitiş Saati Güncellenemiyor
+- [854](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/854/) Kesinti Detay - Kesinti Kaynak Değeri Yanlış Görüntüleniyor
+- [855](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/855/) Kesintiye Enerji Ver ekranında Gelen Alanların Yer Değiştirmesi
+
 ## [1.17.0] - 2025-12-26
 
 - [842](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/842) - Planlı Kesintiler - Planlı Kesintiyi Onayla - Menu aksiyondaki hata düzeltildi.

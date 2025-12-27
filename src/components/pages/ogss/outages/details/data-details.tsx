@@ -6,6 +6,7 @@ import { Loader } from "@/components/ui/loader/loader";
 import {
   OutageCauseTypes,
   OutageReasonTypes,
+  OutageSourceTypes,
   OutageStatusTypes,
   SubjectTypes,
 } from "@/definitions/enum";
@@ -38,6 +39,9 @@ const DataDetails = ({ data, isDetailLoading }: any) => {
             items={detailsOutageData?.map((cfg): DetailItem => {
               let returnedValue = data?.[cfg?.value];
               if (returnedValue) {
+                if (cfg?.value === "outageSourceTypeId") {
+                  returnedValue = OutageSourceTypes[returnedValue];
+                }
                 if (cfg?.value === "outageStatusTypeId") {
                   returnedValue = OutageStatusTypes[returnedValue];
                 }

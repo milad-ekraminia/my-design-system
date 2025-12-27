@@ -337,7 +337,7 @@ export const detailsOutageData = [
   {
     id: 6,
     title: "Kesinti Kaynağı",
-    value: "parentStationName",
+    value: "outageSourceTypeId",
   },
   {
     id: 11,
@@ -438,7 +438,7 @@ export const detailsOutageDataSimplified = [
   {
     id: 6,
     title: "Kesinti Kaynağı",
-    value: "parentStationName",
+    value: "outageSourceTypeId",
   },
   {
     id: 11,

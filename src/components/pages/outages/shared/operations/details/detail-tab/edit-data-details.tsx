@@ -15,11 +15,13 @@ export const EditDataDetail = ({
   showEdit,
   addressData,
   data,
+  onClose,
 }: {
   showEdit: boolean;
   setShowEdit: any;
   data: any;
   addressData: any;
+  onClose: () => void;
 }) => {
   const {
     control,
@@ -83,7 +85,9 @@ export const EditDataDetail = ({
           )}
         </div>
         <div className="edit-footer">
-          <Button variant="secondary">İptal Et</Button>
+          <Button variant="secondary" onClick={onClose}>
+            İptal Et
+          </Button>
           <Button variant="primary" onClick={handleSubmit(onSubmit)}>
             Kaydet
           </Button>

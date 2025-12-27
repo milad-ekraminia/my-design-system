@@ -3,7 +3,7 @@ import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import Table from "@/components/ui/Table/table";
-import { outageArchiveTableColumns as outageColumnsConfig } from "@/helpers/data/outage";
+import { outageUnArchiveTableColumns as outageColumnsConfig } from "@/helpers/data/outage";
 import { useTranslation } from "react-i18next";
 import { useUnArchiveOutage } from "@/hooks/outage/use-archive-outages";
 import { useQueryClient } from "@tanstack/react-query";

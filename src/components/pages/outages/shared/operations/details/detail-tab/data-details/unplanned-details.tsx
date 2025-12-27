@@ -13,6 +13,7 @@ import {
 import {
   OutageCauseTypes,
   OutageReasonTypes,
+  OutageSourceTypes,
   OutageStatusTypes,
   SubjectTypes,
   WorkForceStatusTypes,
@@ -86,6 +87,9 @@ export const UnplannedDetails = ({
               items={detailsOutageData?.map((cfg): DetailItem => {
                 let returnedValue = data?.[cfg?.value];
                 if (returnedValue) {
+                  if (cfg?.value === "outageSourceTypeId") {
+                    returnedValue = OutageSourceTypes[returnedValue];
+                  }
                   if (cfg?.value === "outageStatusTypeId") {
                     returnedValue = OutageStatusTypes[returnedValue];
                   }

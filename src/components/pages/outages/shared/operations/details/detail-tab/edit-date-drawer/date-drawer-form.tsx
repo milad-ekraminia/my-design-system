@@ -23,7 +23,7 @@ export const DateDrawerForm = ({ onClick, control, errors }: Props) => {
               label="Başlangıç Zamanı"
               value={field.value}
               onChange={(dateStr: any) => {
-                field.onChange(dateStr?.format("YYYY-MM-DD HH:mm:ss"));
+                field.onChange(dateStr?.format("YYYY-MM-DDTHH:mm:ss"));
               }}
               error={errors?.startDateTime?.message}
             />
@@ -40,7 +40,7 @@ export const DateDrawerForm = ({ onClick, control, errors }: Props) => {
               label="Bitiş Zamanı"
               value={field.value}
               onChange={(dateStr: any) => {
-                field.onChange(dateStr?.format("YYYY-MM-DD HH:mm:ss"));
+                field.onChange(dateStr?.format("YYYY-MM-DDTHH:mm:ss"));
               }}
               error={errors?.endDateTime?.message}
             />

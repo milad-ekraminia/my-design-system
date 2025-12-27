@@ -379,6 +379,7 @@ const DataDetails = ({
           setOpenDrawer(false);
         }}
         data={data}
+        refetchOutageDetail={refetchOutageDetail}
       />
     </>
   );

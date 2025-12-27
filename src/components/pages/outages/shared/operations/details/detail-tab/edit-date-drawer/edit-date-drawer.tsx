@@ -30,22 +30,24 @@ interface EditDateDrawerProps {
   data: any;
   isOpen: boolean;
   onClose: () => void;
+  refetchOutageDetail: () => Promise<any>;
 }
 export const EditDateDrawer = ({
   data,
   isOpen,
   onClose,
+  refetchOutageDetail,
 }: EditDateDrawerProps) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { showToast } = useToast();
 
   const tableName = "unPlannedOutageChangeDatess";
-const [formValues, setFormValues] = useState<{
-  startDateTime?: string;
-  endDateTime?: string;
-  description?: string;
-}>({});
+  const [formValues, setFormValues] = useState<{
+    startDateTime?: string;
+    endDateTime?: string;
+    description?: string;
+  }>({});
   const postDateChange = usePostDateChange();
   const {
     control,
@@ -170,16 +172,16 @@ const [formValues, setFormValues] = useState<{
     setSort({ field, direction });
     setPage(0);
   };
-  const submitChanges = () => {
+  const submitChanges = handleSubmit((values) => {
     postDateChange.mutate(
       {
         outageId: data?.outageId,
         dataParams: {
-          ...formValues,
+          ...values,
         },
       },
       {
-        onSuccess: (data) => {
+        onSuccess: async (data) => {
           const { responseMessage, responseStatusCode } = data ?? {};
           if (responseStatusCode === 600) {
             showToast(responseMessage, "success");
@@ -190,6 +192,7 @@ const [formValues, setFormValues] = useState<{
             );
           }
           onClose();
+          await refetchOutageDetail();
         },
         onError: (error: any) => {
           const responseMessage =
@@ -200,7 +203,7 @@ const [formValues, setFormValues] = useState<{
         },
       }
     );
-  };
+  });
 
   return (
     <Drawer

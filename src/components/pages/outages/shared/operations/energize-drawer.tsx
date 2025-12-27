@@ -86,7 +86,7 @@ export const EnergizeDrawer = ({
       }
     );
   };
-  const newDate = new Date()
+  const newDate = new Date();
   const minDate = idKey == "plannedOutageId" ? newDate : undefined;
   return (
     <Drawer
@@ -143,14 +143,14 @@ export const EnergizeDrawer = ({
         {/* Select fields */}
         {[
           {
-            name: "outageReason",
-            label: "Kesinti Sebebi",
-            options: enumToOptions(OutageReasonTypes),
-          },
-          {
             name: "outageCause",
             label: "Kesinti Nedeni",
             options: enumToOptions(OutageCauseTypes),
+          },
+          {
+            name: "outageReason",
+            label: "Kesinti Sebebi",
+            options: enumToOptions(OutageReasonTypes),
           },
           {
             name: "outageSource",

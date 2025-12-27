@@ -11,7 +11,12 @@ import { EditDateDrawer } from "../edit-date-drawer/edit-date-drawer";
 import { PlannedDetails } from "./planned-details";
 import { UnplannedDetails } from "./unplanned-details";
 
-const DataDetails = ({ data, isDetailLoading, drawerType, refetchOutageDetail }: any) => {
+const DataDetails = ({
+  data,
+  isDetailLoading,
+  drawerType,
+  refetchOutageDetail,
+}: any) => {
   const [showModal, setShowModal] = useState(false);
   const [openDrawer, setOpenDrawer] = useState(false);
   const { t } = useTranslation();
@@ -20,11 +25,14 @@ const DataDetails = ({ data, isDetailLoading, drawerType, refetchOutageDetail }:
     stationId:
       drawerType == "plannedOutage" ? data?.data?.stationId : data?.stationId,
   });
-  const { data: outageData, isLoading: outageLoading,refetch } =
-    useOutageDetailWithOutage({
-      outageId: data?.data?.outageId,
-      forceEnabled: !!data?.data?.outageId && drawerType == "plannedOutage",
-    });
+  const {
+    data: outageData,
+    isLoading: outageLoading,
+    refetch,
+  } = useOutageDetailWithOutage({
+    outageId: data?.data?.outageId,
+    forceEnabled: !!data?.data?.outageId && drawerType == "plannedOutage",
+  });
   if (isDetailLoading || outageLoading || isLoading) return <Loader />;
 
   return (
@@ -363,6 +371,7 @@ const DataDetails = ({ data, isDetailLoading, drawerType, refetchOutageDetail }:
         showEdit={showModal}
         data={data}
         addressData={addressData}
+        onClose={() => setShowModal(false)}
       />
       <EditDateDrawer
         isOpen={openDrawer}

@@ -1483,6 +1483,117 @@ export const outageArchiveTableColumns = (
     },
   },
 ];
+
+export const outageUnArchiveTableColumns = (
+  handleRowClick: (rowData: number) => void,
+  t: TFunction
+) => [
+  {
+    header: "Kesinti Numarası ",
+    accessorKey: "outageId",
+    flex: "unset",
+    size: 200,
+    sortType: "numeric",
+
+    cell: ({ row }: any) => {
+      const info = row.original;
+
+      return (
+        <button
+          className="outage-document-cell linked-button"
+          onClick={() => handleRowClick(info)}
+        >
+          <span>{info?.outageId}</span>
+        </button>
+      );
+    },
+  },
+  {
+    header: "İl",
+    accessorKey: "city", // (Dropdown)
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "İlçe",
+    accessorKey: "district", // (Dropdown)
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Mahalle",
+    accessorKey: "neighborhood", // (Input)
+    flex: "unset",
+    size: 150,
+  },
+  {
+    header: "Başlangıç Zamanı",
+    accessorKey: "startTime", // (Datepicker)
+    flex: "unset",
+    size: 250,
+    cell: (info: any) => {
+      const raw = info.getValue();
+      if (!raw) return "-";
+      return dateFormater(raw);
+    },
+  },
+  {
+    header: "Bitiş Zamanı",
+    accessorKey: "endTime", // (Datepicker)
+    flex: "unset",
+    size: 250,
+    cell: (info: any) => {
+      const raw = info.getValue(); // your ISO date string
+
+      // no value?
+      if (!raw) return "-";
+      // otherwise format as normal
+      return dateFormater(raw);
+    },
+  },
+  {
+    header: "Kesinti Sebebi",
+    accessorKey: "cause", // (Dropdown)
+    flex: "unset",
+    size: 150,
+
+    cell: ({ row }: any) => {
+      const cause = OutageCauseTypes[row.original.cause];
+      return <>{cause ? t(`Enum.${cause}`, { defaultValue: cause }) : "-"}</>;
+    },
+  },
+  {
+    header: "Kesinti Kaynağı",
+    accessorKey: "outageSource", // (Dropdown)
+    flex: "unset",
+    size: 150,
+    cell: ({ row }: any) => {
+      const raw = row.original; // your ISO date string
+      const outageSource = OutageSourceTypes[raw?.outageSource]; // e.g., "Planned"
+      const translated = outageSource
+        ? t(`Enum.${outageSource}`, {
+            defaultValue: outageSource,
+          })
+        : "-";
+
+      return <>{translated}</>;
+    },
+  },
+  {
+    header: "Kesinti Nedeni",
+    accessorKey: "reason", // (Dropdown)
+    flex: "unset",
+    size: 150,
+
+    cell: ({ row }: any) => {
+      const reason = OutageReasonTypes[row.original.reason];
+      return (
+        <>{reason ? t(`Enum.${reason}`, { defaultValue: reason }) : "-"}</>
+      );
+    },
+  },
+];
+
 export const outageMergeTableColumns = [
   {
     header: "CBS Numarası",

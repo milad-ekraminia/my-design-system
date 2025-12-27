@@ -3,7 +3,7 @@ import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import Table from "@/components/ui/Table/table";
-import { outageArchiveTableColumns as outageColumnsConfig } from "@/helpers/data/outage";
+import { outageUnArchiveTableColumns as outageColumnsConfig } from "@/helpers/data/outage";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/providers/toast-provider";
@@ -167,7 +167,7 @@ export const PlannedUnArchiveOutage = ({
       title={title}
       onConfirm={onConfirm}
       onCancel={onCancel}
-      submitButtonText={"Uygun Olan Kesintileri Arşivle"}
+      submitButtonText={"Uygun Olan Kesintileri Arşivden Çıkar"}
       cancelButtonText="Vazgeç"
       footerType="confirmationNotif"
       description={modalValues?.description}

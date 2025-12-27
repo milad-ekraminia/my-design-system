@@ -58,7 +58,7 @@ const NotificationOperationsSections = ({
 }: OperationsSectionProps) => {
   const schema = yup.object({
     reason: yup.number().min(0, "İptal nedeni zorunludur"),
-    description: yup.string().optional(),
+    description: yup.string().required("Açıklama zorunludur"),
   });
 
   const {
@@ -101,7 +101,7 @@ const NotificationOperationsSections = ({
                   chosenRows: selectedRows,
                   formValues: values as {
                     reason: number;
-                    description?: string;
+                    description: string;
                   },
                   onSuccess: () => {
                     reset({

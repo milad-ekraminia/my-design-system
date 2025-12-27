@@ -25,16 +25,13 @@ const NotificationCancelation = ({
 }: NotificationCancelationProps) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
- const {
-   isOpen,
- } = useSelector((state: any) => state?.drawer);
+  const { isOpen } = useSelector((state: any) => state?.drawer);
   const handleIdClick = (id: number) => {
-    if (!isOpen){
-
+    if (!isOpen) {
       dispatch(
         openDrawer({ title: "TBC524", type: "notification", id, rowData: id })
       );
-    handleCancel();
+      handleCancel();
     }
   };
 
@@ -110,6 +107,7 @@ const NotificationCancelation = ({
                 label="Açıklama"
                 placeholder="Metin giriniz."
                 error={errors.description?.message}
+                required={true}
               />
             )}
           />

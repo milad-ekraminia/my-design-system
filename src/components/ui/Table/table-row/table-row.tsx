@@ -69,7 +69,9 @@ const TableRowMemo = <T,>({
     <tr
       ref={rowRef}
       data-index={rowIndex}
-      className={`table-row ${isExpanded ? "expanded" : ""}`}
+      className={`table-row ${isExpanded ? "expanded" : ""} ${
+        isChecked ? "table-row--selected" : ""
+      }`}
       id={`row${rowIndex}`}
       onContextMenu={(event) => handleContextMenu?.(event, Number(rowId))}
       tabIndex={0}

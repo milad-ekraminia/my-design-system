@@ -58,6 +58,35 @@ export const notificationColumns = (
   },
   // 3. Kaynak Kodu - Dropdown
   {
+    header: "Kaynak Kodu",
+    accessorKey: "sourceName",
+    cell: ({ row }: any) => {
+      const raw = row.original; // your ISO date string
+      const sourceKey = SourceSystems[raw?.sourceName]; // e.g., "WFM"
+      const translated = sourceKey
+        ? t(`Enum.${sourceKey}`, { defaultValue: sourceKey })
+        : "-";
+      return <>{translated}</>;
+    },
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find((f) => f.key === "sourceName");
+
+      return (
+        <MultiSelectInput
+          options={enumToOptions(SourceSystems).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
+          setValue={(value: any) =>
+            onFilterChange("sourceName", "equals", value)
+          }
+          selected={existingFilter?.value as any}
+        />
+      );
+    },
+  },
+  {
     header: "OSOS Kaynak Kodu",
     accessorKey: "sourceSubSystem",
     size: 200,
@@ -90,36 +119,6 @@ export const notificationColumns = (
       );
     },
   },
-  {
-    header: "Kaynak Kodu",
-    accessorKey: "sourceName",
-    cell: ({ row }: any) => {
-      const raw = row.original; // your ISO date string
-      const sourceKey = SourceSystems[raw?.sourceName]; // e.g., "WFM"
-      const translated = sourceKey
-        ? t(`Enum.${sourceKey}`, { defaultValue: sourceKey })
-        : "-";
-      return <>{translated}</>;
-    },
-    filterComponent: () => {
-      const existingFilter = appliedFilters.find((f) => f.key === "sourceName");
-
-      return (
-        <MultiSelectInput
-          options={enumToOptions(SourceSystems).map((o) => ({
-            ...o,
-            displayName: t(`Enum.${o.displayName}`),
-          }))}
-          placeholder="Seçiniz"
-          setValue={(value: any) =>
-            onFilterChange("sourceName", "equals", value)
-          }
-          selected={existingFilter?.value as any}
-        />
-      );
-    },
-  },
-
   // 5. Crm Dış Id - Dropdown
   {
     header: "Kaynak Sistem Numarası",

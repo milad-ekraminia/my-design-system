@@ -254,7 +254,8 @@ const NotificationOperationsContent = ({
           </div>
         </button>
       )}
-      {canCancelNotifications() &&
+      {selectLength > 0 &&
+        canCancelNotifications() &&
         hasPermission(
           NOTIFICATION_OPERATIONS_PERMISSIONS.CANCEL_NOTIFICATIONS
         ) && (
@@ -282,7 +283,7 @@ const NotificationOperationsContent = ({
           </button>
         )}
 
-      {!canCancelNotifications() && (
+      {selectLength > 0 && !canCancelNotifications() && (
         <button
           className={getClassNames("menu-item", [
             [selectLength < 1 || canCancelNotifications(), "disabled"],
@@ -295,7 +296,7 @@ const NotificationOperationsContent = ({
           <div className="menu-item__tooltip">
             <span>
               {tooltipHandler("oneOrTwo") ??
-                "Yalnızca iptal durumunda olmayan bildirimler iptal edilebilir."}{" "}
+                "Yalnizca iptal durumunda olan bildirimler geri alınabilir."}
             </span>
           </div>
           <div className="menu-item-text">

@@ -73,6 +73,8 @@ export const UnplannedDetails = ({
       }
     );
   }, [sendWorkOrderNow, data?.outageId]);
+  const isAvailable =
+    data?.outageStatusTypeId === 1 || data?.outageStatusTypeId === 3;
   return (
     <div className="data-details">
       <div className="data-details__item">
@@ -87,25 +89,15 @@ export const UnplannedDetails = ({
             <button
               // className="header-action"
               className={getClassNames("header-action", [
-                [
-                  data?.outageStatusTypeId != 1 ||
-                    data?.outageStatusTypeId != 3,
-                  "disabled",
-                ],
+                [!isAvailable, "disabled"],
               ])}
               onClick={() => {
                 setEditShowShowModal(true);
               }}
-              disabled={
-                data?.outageStatusTypeId != 1 || data?.outageStatusTypeId != 3
-              }
+              disabled={!isAvailable}
             >
               <EditPenSvg
-                stroke={
-                  data?.outageStatusTypeId != 1 || data?.outageStatusTypeId != 3
-                    ? "var(--fg-disabled)"
-                    : undefined
-                }
+                stroke={!isAvailable ? "var(--fg-disabled)" : undefined}
               />
               <span>Düzenle</span>
               <div className="header-action-tooltip">

@@ -5,8 +5,16 @@ export async function fetchPlannedOutageDetailWithOutage({
 }: {
   plannedOutageId: number;
 }) {
-  return await getData({
-    endPoint: `planned-outage-detail/${plannedOutageId}`,
-    type: "get",
-  });
+  try {
+    return await getData({
+      endPoint: `planned-outage-detail/${plannedOutageId}`,
+      type: "get",
+    });
+  } catch (err: any) {
+    throw new Error(
+      err?.response?.data?.error?.message ??
+        err?.response?.data?.message ??
+        "Beklenmeyen bir hata oluştu"
+    );
+  }
 }

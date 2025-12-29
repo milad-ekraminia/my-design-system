@@ -28,6 +28,7 @@ interface ModalProps {
   disabled?: boolean;
   styles?: any;
   isPending?: boolean;
+  iconStyle?: any;
 }
 
 export const NotificationModal: React.FC<ModalProps> = ({
@@ -51,6 +52,7 @@ export const NotificationModal: React.FC<ModalProps> = ({
   disabled = false,
   styles,
   isPending = false,
+  iconStyle,
 }) => {
   if (!isOpen) return null;
   const footerSection = () => {
@@ -128,6 +130,7 @@ export const NotificationModal: React.FC<ModalProps> = ({
               [footerType == "addNotif" || footerType == "noFooter", "add"],
               [footerType == "noIcon", "hidden"],
             ])}
+            style={iconStyle}
           >
             {icon}
           </div>

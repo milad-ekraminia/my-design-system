@@ -106,8 +106,8 @@ export const useOutageActions = (
           deletePlannedAwaitingOutageMutation.mutate(
             {
               list: chosenRows,
-              status: formValues?.reason,
               description: formValues?.description,
+              ...(formValues?.reason ? { status: formValues.reason } : {}),
             },
             {
               onSuccess: () => {
@@ -530,6 +530,6 @@ export const useOutageActions = (
     handleCloseModal,
     handleConfirm,
     optionsHandler,
-    plannedOutageConfirmPending
+    plannedOutageConfirmPending,
   };
 };

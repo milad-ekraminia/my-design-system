@@ -84,7 +84,23 @@ const NotificationOperationsContent = ({
       }
     }
   };
+const canAssignToInterruption = () => {
+    let status = true;
+    selectedRows?.map((row) => {
+      const notificationItem = data?.find(
+        (item: any) => item?.notificationId === row
+      );
 
+      if (
+        !!notificationItem?.outageId &&
+        notificationItem?.outageStatus != "NotOutageRelated"
+      )
+        status = false;
+      else status = true;
+    });
+
+    return status;
+}
   return (
     <div className="menu-container">
       {hasPermission(
@@ -121,22 +137,22 @@ const NotificationOperationsContent = ({
         <button
           className={getClassNames("menu-item", [
             [
-              selectLength != 1 ||
-                !!outageId() ||
+              selectLength < 1 ||
+                !canAssignToInterruption() ||
                 singleNotificationItem?.outageStatus != "NotOutageRelated",
               "disabled",
             ],
             [
-              selectLength != 1 ||
-                !!outageId() ||
+              selectLength < 1 ||
+                !canAssignToInterruption() ||
                 singleNotificationItem?.outageStatus != "NotOutageRelated",
 
               "bottom-disabled",
             ],
           ])}
           disabled={
-            selectLength != 1 ||
-            !!outageId() ||
+            selectLength < 1 ||
+            !canAssignToInterruption() ||
             singleNotificationItem?.outageStatus != "NotOutageRelated"
           }
           onClick={() => {
@@ -145,7 +161,7 @@ const NotificationOperationsContent = ({
         >
           <div className="menu-item__tooltip-bottom">
             <span>
-              {tooltipHandler("one") ??
+              {tooltipHandler("oneOrTwo") ??
                 "İlgili aksiyon sadece Bağlı değil statüsünde olan bildirimler için yapılabilir."}
             </span>
           </div>

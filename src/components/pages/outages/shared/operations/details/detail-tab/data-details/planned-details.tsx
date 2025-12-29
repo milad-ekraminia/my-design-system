@@ -46,6 +46,7 @@ type Props = {
   addressData: any;
   t: any;
   setShowModal: (v: boolean) => void;
+  setEditShowShowModal: (v: boolean) => void;
   refetchOutageDetail: () => Promise<any>;
 };
 export const PlannedDetails = ({
@@ -54,6 +55,7 @@ export const PlannedDetails = ({
   addressData,
   t,
   setShowModal,
+  setEditShowShowModal,
   refetchOutageDetail,
 }: Props) => {
   const hasWfm = Boolean(outageData?.wfmExternalId);
@@ -119,10 +121,47 @@ export const PlannedDetails = ({
       {outageData ? (
         <div className="data-details__item">
           <div className="data-details__item-header">
-            <div className="icon">
-              <AlertSvg stroke="#1570EF" />
+            <div className="data-details__item-header-with-action">
+              <div className="header-title">
+                <div className="icon">
+                  <AlertSvg stroke="#1570EF" />
+                </div>
+                <span className="title">Kesinti Detayları</span>
+              </div>
+              <button
+                // className="header-action"
+                className={getClassNames("header-action", [
+                  [
+                    outageData?.outageStatusTypeId != 1 ||
+                      outageData?.outageStatusTypeId != 3,
+                    "disabled",
+                  ],
+                ])}
+                onClick={() => {
+                  setEditShowShowModal(true);
+                }}
+                disabled={
+                  outageData?.outageStatusTypeId != 1 ||
+                  outageData?.outageStatusTypeId != 3
+                }
+              >
+                <EditPenSvg
+                  stroke={
+                    outageData?.outageStatusTypeId != 1 ||
+                    outageData?.outageStatusTypeId != 3
+                      ? "var(--fg-disabled)"
+                      : undefined
+                  }
+                />
+                <span>Düzenle</span>
+                <div className="header-action-tooltip">
+                  <span className="text">
+                    alnızca açık veya kapalı durumundaki kesintiler için
+                    kullanılabilir.
+                  </span>
+                </div>
+              </button>
             </div>
-            <span className="title">Kesinti Detayları</span>
           </div>
           <div className="data-details__item-body">
             <div style={{ width: "100%" }}>

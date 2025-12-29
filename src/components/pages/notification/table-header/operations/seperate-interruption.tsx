@@ -123,6 +123,7 @@ export const SeperateInterruption = ({
         data={assignModalData}
         isLoading={assignModalLoading || assignModalPending}
         drawerValues={drawerValues}
+        selectedRows={selectedRows}
       />
     </NotificationModal>
   );

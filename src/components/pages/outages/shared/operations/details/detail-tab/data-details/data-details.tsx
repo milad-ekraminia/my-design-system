@@ -10,6 +10,7 @@ import { useOutageDetailWithOutage } from "@/hooks/outage/use-get-detail-drawer"
 import { EditDateDrawer } from "../edit-date-drawer/edit-date-drawer";
 import { PlannedDetails } from "./planned-details";
 import { UnplannedDetails } from "./unplanned-details";
+import { EditOutage } from "./edit-outage";
 
 const DataDetails = ({
   data,
@@ -18,6 +19,7 @@ const DataDetails = ({
   refetchOutageDetail,
 }: any) => {
   const [showModal, setShowModal] = useState(false);
+  const [showEditOutageModal, setEditShowShowModal] = useState(false);
   const [openDrawer, setOpenDrawer] = useState(false);
   const { t } = useTranslation();
 
@@ -352,6 +354,7 @@ const DataDetails = ({
           data={data}
           addressData={addressData}
           setShowModal={setShowModal}
+          setEditShowShowModal={setEditShowShowModal}
           outageData={outageData}
           t={t}
           refetchOutageDetail={refetch}
@@ -362,6 +365,7 @@ const DataDetails = ({
           addressData={addressData}
           t={t}
           setShowModal={setShowModal}
+          setEditShowShowModal={setEditShowShowModal}
           setOpenDrawer={setOpenDrawer}
           refetchOutageDetail={refetchOutageDetail}
         />
@@ -380,6 +384,14 @@ const DataDetails = ({
         }}
         data={data}
         refetchOutageDetail={refetchOutageDetail}
+      />
+      <EditOutage
+        data={drawerType === "plannedOutage" ? outageData : data}
+        refetch={
+          drawerType === "plannedOutage" ? refetch : refetchOutageDetail
+        }
+        setEditShowShowModal={setEditShowShowModal}
+        showEdit={showEditOutageModal}
       />
     </>
   );

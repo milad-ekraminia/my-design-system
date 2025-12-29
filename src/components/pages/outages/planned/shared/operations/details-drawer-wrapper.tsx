@@ -2,6 +2,8 @@ import Drawer from "@/components/ui/drawer/drawer";
 import { usePlannedOutageDetail } from "@/hooks/outage/planned-outage/use-get-detail-drawer";
 import SharedDetailsDrawer from "@/components/pages/outages/shared/operations/shared-detail-drawer";
 import { outageDetailsTabs } from "@/helpers/data/outage";
+import { useEffect } from "react";
+import { useToast } from "@/providers/toast-provider";
 interface OperationsSectionProps {
   selectedRows: number[];
   isDrawerOpen: boolean;
@@ -12,10 +14,17 @@ export const DetailDrawerWrapper = ({
   isDrawerOpen,
   closeDrawer,
 }: OperationsSectionProps) => {
-  const { data, isLoading, isPending,refetch } = usePlannedOutageDetail({
-    plannedOutageId: selectedRows[0],
-    forceEnabled: isDrawerOpen,
-  });
+  const { showToast } = useToast();
+  const { data, isLoading, isPending, refetch, isError, error, isFetching } =
+    usePlannedOutageDetail({
+      plannedOutageId: selectedRows[0],
+      forceEnabled: isDrawerOpen,
+    });
+  useEffect(() => {
+    if (isError && !isFetching) {
+      showToast(error.message, "error");
+    }
+  }, [isError, isFetching]);
   return (
     <Drawer
       isOpen={isDrawerOpen}

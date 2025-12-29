@@ -3,6 +3,7 @@ import { CursurSwipeLeftSvg } from "@/assets/icons/cursur-swipe-left-svg";
 import { CursurSwipeRightSvg } from "@/assets/icons/cursur-swipe-right-svg";
 import { DocumentSvg } from "@/assets/icons/document-svg";
 import { EarthLocationSvg } from "@/assets/icons/earth-location-svg";
+import { FlipBackSvg } from "@/assets/icons/flip-back-svg";
 import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
 import { notificationOperationTooltipText as tooltipText } from "@/helpers/data/notification-tooltips";
@@ -84,7 +85,23 @@ const NotificationOperationsContent = ({
       }
     }
   };
+  const canAssignToInterruption = () => {
+    let status = true;
+    selectedRows?.map((row) => {
+      const notificationItem = data?.find(
+        (item: any) => item?.notificationId === row
+      );
 
+      if (
+        !!notificationItem?.outageId &&
+        notificationItem?.outageStatus != "NotOutageRelated"
+      )
+        status = false;
+      else status = true;
+    });
+
+    return status;
+  };
   return (
     <div className="menu-container">
       {hasPermission(
@@ -121,22 +138,22 @@ const NotificationOperationsContent = ({
         <button
           className={getClassNames("menu-item", [
             [
-              selectLength != 1 ||
-                !!outageId() ||
+              selectLength < 1 ||
+                !canAssignToInterruption() ||
                 singleNotificationItem?.outageStatus != "NotOutageRelated",
               "disabled",
             ],
             [
-              selectLength != 1 ||
-                !!outageId() ||
+              selectLength < 1 ||
+                !canAssignToInterruption() ||
                 singleNotificationItem?.outageStatus != "NotOutageRelated",
 
               "bottom-disabled",
             ],
           ])}
           disabled={
-            selectLength != 1 ||
-            !!outageId() ||
+            selectLength < 1 ||
+            !canAssignToInterruption() ||
             singleNotificationItem?.outageStatus != "NotOutageRelated"
           }
           onClick={() => {
@@ -145,7 +162,7 @@ const NotificationOperationsContent = ({
         >
           <div className="menu-item__tooltip-bottom">
             <span>
-              {tooltipHandler("one") ??
+              {tooltipHandler("oneOrTwo") ??
                 "İlgili aksiyon sadece Bağlı değil statüsünde olan bildirimler için yapılabilir."}
             </span>
           </div>
@@ -237,28 +254,55 @@ const NotificationOperationsContent = ({
           </div>
         </button>
       )}
-      {hasPermission(
-        NOTIFICATION_OPERATIONS_PERMISSIONS.CANCEL_NOTIFICATIONS
-      ) && (
+      {selectLength > 0 &&
+        canCancelNotifications() &&
+        hasPermission(
+          NOTIFICATION_OPERATIONS_PERMISSIONS.CANCEL_NOTIFICATIONS
+        ) && (
+          <button
+            className={getClassNames("menu-item", [
+              [selectLength < 1 || !canCancelNotifications(), "disabled"],
+            ])}
+            disabled={selectLength < 1 || !canCancelNotifications()}
+            onClick={() => {
+              optionsHandler("notif");
+            }}
+          >
+            <div className="menu-item__tooltip">
+              <span>
+                {tooltipHandler("oneOrTwo") ??
+                  "Yalnızca iptal durumunda olmayan bildirimler iptal edilebilir."}{" "}
+              </span>
+            </div>
+            <div className="menu-item-text">
+              <div className="menu-item-text-title">
+                <FolderCloseSvg />
+                <span> Bildirimi İptal Et</span>
+              </div>
+            </div>
+          </button>
+        )}
+
+      {selectLength > 0 && !canCancelNotifications() && (
         <button
           className={getClassNames("menu-item", [
-            [selectLength < 1 || !canCancelNotifications(), "disabled"],
+            [selectLength < 1 || canCancelNotifications(), "disabled"],
           ])}
-          disabled={selectLength < 1 || !canCancelNotifications()}
+          disabled={selectLength < 1 || canCancelNotifications()}
           onClick={() => {
-            optionsHandler("notif");
+            optionsHandler("unCancelNotification");
           }}
         >
           <div className="menu-item__tooltip">
             <span>
               {tooltipHandler("oneOrTwo") ??
-                "Yalnızca iptal durumunda olmayan bildirimler iptal edilebilir."}{" "}
+                "Yalnizca iptal durumunda olan bildirimler geri alınabilir."}
             </span>
           </div>
           <div className="menu-item-text">
             <div className="menu-item-text-title">
-              <FolderCloseSvg />
-              <span> Bildirimi İptal Et</span>
+              <FlipBackSvg />
+              <span> Bildirimi İptalden Geri Al</span>
             </div>
           </div>
         </button>

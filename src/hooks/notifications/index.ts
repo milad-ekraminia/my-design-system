@@ -13,7 +13,7 @@ import {
   PostCreateUnplannedOutage,
   createUnplannedOutage,
 } from "@/services/notifications/post-create-unplanned-outage.ts";
-import { PostNotificationCancellation } from "@/services/notifications/post-notification-cancellation";
+import { PostNotificationCancellation, PostNotificationUnCancellation } from "@/services/notifications/post-notification-cancellation";
 import { fetchNotificationGrid } from "@/services/notifications/notification-grid";
 import {
   fetchSeperateInterruption,
@@ -115,6 +115,18 @@ export const useDeleteNotification = () => {
 
   return useMutation({
     mutationFn: PostNotificationCancellation,
+    onSuccess: () => {
+      keysToInvalidate.forEach((key) =>
+        queryClient.invalidateQueries({ queryKey: key })
+      );
+    },
+  });
+};
+export const useUnCancelNotification = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: PostNotificationUnCancellation,
     onSuccess: () => {
       keysToInvalidate.forEach((key) =>
         queryClient.invalidateQueries({ queryKey: key })

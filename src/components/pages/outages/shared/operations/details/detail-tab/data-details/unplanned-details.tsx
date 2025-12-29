@@ -43,6 +43,7 @@ type Props = {
   addressData: any;
   t: any;
   setShowModal: (v: boolean) => void;
+  setEditShowShowModal: (v: boolean) => void;
   setOpenDrawer: (v: boolean) => void;
   refetchOutageDetail: () => Promise<any>;
 };
@@ -53,6 +54,7 @@ export const UnplannedDetails = ({
   t,
   setShowModal,
   setOpenDrawer,
+  setEditShowShowModal,
   refetchOutageDetail,
 }: Props) => {
   const hasWfm = Boolean(data?.wfmExternalId);
@@ -71,14 +73,41 @@ export const UnplannedDetails = ({
       }
     );
   }, [sendWorkOrderNow, data?.outageId]);
+  const isAvailable =
+    data?.outageStatusTypeId === 1 || data?.outageStatusTypeId === 3;
   return (
     <div className="data-details">
       <div className="data-details__item">
         <div className="data-details__item-header">
-          <div className="icon">
-            <AlertSvg stroke="#1570EF" />
+          <div className="data-details__item-header-with-action">
+            <div className="header-title">
+              <div className="icon">
+                <AlertSvg stroke="#1570EF" />
+              </div>
+              <span className="title">Kesinti Detayları</span>
+            </div>
+            <button
+              // className="header-action"
+              className={getClassNames("header-action", [
+                [!isAvailable, "disabled"],
+              ])}
+              onClick={() => {
+                setEditShowShowModal(true);
+              }}
+              disabled={!isAvailable}
+            >
+              <EditPenSvg
+                stroke={!isAvailable ? "var(--fg-disabled)" : undefined}
+              />
+              <span>Düzenle</span>
+              <div className="header-action-tooltip">
+                <span className="text">
+                  Yalnızca açık veya kapalı durumundaki kesintiler için
+                  kullanılabilir.
+                </span>
+              </div>
+            </button>
           </div>
-          <span className="title">Kesinti Detayları</span>
         </div>
         <div className="data-details__item-body">
           <div style={{ width: "100%" }}>

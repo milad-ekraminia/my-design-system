@@ -17,12 +17,14 @@ interface CancelNotificationProps {
   errors: any;
   chosenRows: number[];
   setChosenRows: React.Dispatch<React.SetStateAction<number[]>>;
+  shouldShowReason?: boolean;
 }
 const CancelNotification = ({
   modalValues,
   cancelationStep,
   control,
   errors,
+  shouldShowReason=true,
 }: CancelNotificationProps) => {
   const renderContent = () => {
     if (cancelationStep == 0 || modalValues?.type != "cancel-notif") {
@@ -30,7 +32,7 @@ const CancelNotification = ({
     } else {
       return (
         <div className="outage-cancelation__reason">
-          <Controller
+        { shouldShowReason && <Controller
             name="reason"
             control={control}
             render={({ field }) => (
@@ -45,7 +47,7 @@ const CancelNotification = ({
                 required={true}
               />
             )}
-          />
+          />}
           <Controller
             name="description"
             control={control}

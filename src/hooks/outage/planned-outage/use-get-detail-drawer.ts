@@ -9,6 +9,7 @@ export const usePlannedOutageDetail = ({
   plannedOutageId: number;
   forceEnabled?: boolean; // optional override
 }) => {
+  
   return useQuery({
     queryKey: ["plannedOutageDetail", plannedOutageId],
 
@@ -22,4 +23,5 @@ export const usePlannedOutageDetail = ({
     refetchOnMount: "always",
     enabled: forceEnabled && !!plannedOutageId,
   });
+
 };

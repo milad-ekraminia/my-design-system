@@ -42,7 +42,7 @@ interface OperationsSectionProps {
     onSuccess,
   }: {
     chosenRows: number[];
-    formValues?: { reason: number; description?: string };
+    formValues?: { reason?: number; description?: string };
     onSuccess?: any;
   }) => void;
   handleCancel: () => void;
@@ -70,8 +70,7 @@ const OutageOperationSections = ({
   plannedOutageConfirmPending,
 }: OperationsSectionProps) => {
   const schema = yup.object({
-    reason: yup.number().min(0, "İptal nedeni zorunludur"),
-    description: yup.string().optional(),
+    description: yup.string().required("Açıklama zorunludur"),
   });
 
   const {
@@ -82,7 +81,6 @@ const OutageOperationSections = ({
   } = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      reason: -1,
       description: "",
     },
   });
@@ -105,16 +103,13 @@ const OutageOperationSections = ({
                     formValues: undefined,
                   }) // just move to step 1
               : handleSubmit((values) => {
-                  if (values.reason === undefined) return; // guard
                   handleConfirm({
                     chosenRows: selectedRows,
                     formValues: values as {
-                      reason: number;
-                      description?: string;
+                      description: string;
                     },
                     onSuccess: () => {
                       reset({
-                        reason: -1,
                         description: "",
                       });
                     },
@@ -136,6 +131,7 @@ const OutageOperationSections = ({
             errors={errors}
             chosenRows={chosenRows}
             setChosenRows={setChosenRows}
+            shouldShowReason={false}
           />
         </NotificationModal>
       ) : null}

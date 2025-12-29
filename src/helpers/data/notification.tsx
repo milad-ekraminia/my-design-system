@@ -2,6 +2,7 @@ import { dateFormater } from "../format-data";
 import {
   NotificationStatus,
   PriorityTypes,
+  SourceSubSystemTypes,
   SourceSystems,
   SubjectTypes,
 } from "@/definitions/enum";
@@ -85,7 +86,39 @@ export const notificationColumns = (
       );
     },
   },
+  {
+    header: "OSOS Kaynak Kodu",
+    accessorKey: "sourceSubSystem",
+    size: 200,
 
+    cell: ({ row }: any) => {
+      const raw = row.original; // your ISO date string
+      const sourceKey = SourceSubSystemTypes[raw?.sourceSubSystem]; // e.g., "WFM"
+      const translated = sourceKey
+        ? t(`Enum.${sourceKey}`, { defaultValue: sourceKey })
+        : "-";
+      return <>{translated}</>;
+    },
+    filterComponent: () => {
+      const existingFilter = appliedFilters.find(
+        (f) => f.key === "sourceSubSystem"
+      );
+
+      return (
+        <MultiSelectInput
+          options={enumToOptions(SourceSubSystemTypes).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
+          setValue={(value: any) =>
+            onFilterChange("sourceSubSystem", "equals", value)
+          }
+          selected={existingFilter?.value as any}
+        />
+      );
+    },
+  },
   // 5. Crm Dış Id - Dropdown
   {
     header: "Kaynak Sistem Numarası",

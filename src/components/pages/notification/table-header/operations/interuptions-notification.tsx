@@ -20,7 +20,7 @@ const InteruptionsNotification = ({
   data,
   isLoading,
   drawerValues,
-  selectedRows = [],
+  selectedRows=[] ,
   chosenValue,
   onIdClick,
 }: InteruptionsNotificationProps) => {
@@ -76,7 +76,17 @@ const InteruptionsNotification = ({
   // Show table when data has comparison properties AND inconsistentList is not an empty array
   const shouldShowTable =
     hasComparisonData && !inconsistentListIsEmpty && !inconsistentListHasItems;
-
+  const listItems = selectedRows.map((item, i) => (
+    <span key={item} className="interuptions-notification__disabled-items">
+      <button
+        className="item-id"
+        onClick={() => onIdClick?.("notification", item)}
+      >
+        {item}
+      </button>
+      {i < selectedRows.length - 1 && <span>, </span>}
+    </span>
+  ));
   return (
     <div className="interuptions-notification">
       {isLoading ? (
@@ -87,7 +97,7 @@ const InteruptionsNotification = ({
         <div className="interuptions-notification__disabled">
           <span className="interuptions-disabled-message">
             <span>Seçtiğiniz </span>
-            <span className="interuptions-notification__disabled-items">
+            {/* <span className="interuptions-notification__disabled-items">
               <button
                 className="item-id"
                 onClick={() => onIdClick?.("notification", selectedRows?.[0])}
@@ -95,7 +105,8 @@ const InteruptionsNotification = ({
               >
                 {selectedRows?.[0]}
               </button>
-            </span>
+            </span> */}
+            {listItems}
             <span> numaralı bildirim ile </span>
 
             {chosenValue && (

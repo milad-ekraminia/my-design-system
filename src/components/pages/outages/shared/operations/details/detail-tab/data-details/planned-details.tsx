@@ -46,6 +46,7 @@ type Props = {
   addressData: any;
   t: any;
   setShowModal: (v: boolean) => void;
+  setEditShowShowModal: (v: boolean) => void;
   refetchOutageDetail: () => Promise<any>;
 };
 export const PlannedDetails = ({
@@ -54,6 +55,7 @@ export const PlannedDetails = ({
   addressData,
   t,
   setShowModal,
+  setEditShowShowModal,
   refetchOutageDetail,
 }: Props) => {
   const hasWfm = Boolean(outageData?.wfmExternalId);
@@ -71,6 +73,10 @@ export const PlannedDetails = ({
       }
     );
   }, [sendWorkOrderNow, data?.outageId]);
+
+  const isAvailable =
+    outageData?.outageStatusTypeId === 1 ||
+    outageData?.outageStatusTypeId === 3;
   return (
     <div className="data-details">
       <div className="data-details__item">
@@ -119,10 +125,35 @@ export const PlannedDetails = ({
       {outageData ? (
         <div className="data-details__item">
           <div className="data-details__item-header">
-            <div className="icon">
-              <AlertSvg stroke="#1570EF" />
+            <div className="data-details__item-header-with-action">
+              <div className="header-title">
+                <div className="icon">
+                  <AlertSvg stroke="#1570EF" />
+                </div>
+                <span className="title">Kesinti Detayları</span>
+              </div>
+              <button
+                // className="header-action"
+                className={getClassNames("header-action", [
+                  [!isAvailable, "disabled"],
+                ])}
+                onClick={() => {
+                  setEditShowShowModal(true);
+                }}
+                disabled={!isAvailable}
+              >
+                <EditPenSvg
+                  stroke={!isAvailable ? "var(--fg-disabled)" : undefined}
+                />
+                <span>Düzenle</span>
+                <div className="header-action-tooltip">
+                  <span className="text">
+                    Yalnızca açık veya kapalı durumundaki kesintiler için
+                    kullanılabilir.
+                  </span>
+                </div>
+              </button>
             </div>
-            <span className="title">Kesinti Detayları</span>
           </div>
           <div className="data-details__item-body">
             <div style={{ width: "100%" }}>

@@ -26,14 +26,15 @@ export const EditOutage = ({
   setEditShowShowModal,
   refetch,
 }: Props) => {
+  console.log("🚀 ~ EditOutage ~ data:", data)
   const { showToast } = useToast();
 
   const { t } = useTranslation();
 
   const defaultValues = {
-    reason: data?.reason || "",
-    cause: data?.cayse || "",
-    source: data?.source || "",
+    reason: data?.outageReasonTypeId || "",
+    cause: data?.outageCauseTypeId || "",
+    source: data?.outageSourceTypeId || "",
   };
   const { control, handleSubmit } = useForm({
     resolver: yupResolver(editDetailOutageModalSchema),

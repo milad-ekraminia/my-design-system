@@ -156,7 +156,7 @@ export const PlannedDetails = ({
                 <span>Düzenle</span>
                 <div className="header-action-tooltip">
                   <span className="text">
-                    alnızca açık veya kapalı durumundaki kesintiler için
+                    Yalnızca açık veya kapalı durumundaki kesintiler için
                     kullanılabilir.
                   </span>
                 </div>

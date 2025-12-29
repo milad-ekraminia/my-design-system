@@ -3,6 +3,7 @@ import { CursurSwipeLeftSvg } from "@/assets/icons/cursur-swipe-left-svg";
 import { CursurSwipeRightSvg } from "@/assets/icons/cursur-swipe-right-svg";
 import { DocumentSvg } from "@/assets/icons/document-svg";
 import { EarthLocationSvg } from "@/assets/icons/earth-location-svg";
+import { FlipBackSvg } from "@/assets/icons/flip-back-svg";
 import { FolderCloseSvg } from "@/assets/icons/folder-close-svg";
 import { MinusCalenderSvg } from "@/assets/icons/minus-calender-svg";
 import { notificationOperationTooltipText as tooltipText } from "@/helpers/data/notification-tooltips";
@@ -84,7 +85,7 @@ const NotificationOperationsContent = ({
       }
     }
   };
-const canAssignToInterruption = () => {
+  const canAssignToInterruption = () => {
     let status = true;
     selectedRows?.map((row) => {
       const notificationItem = data?.find(
@@ -100,7 +101,7 @@ const canAssignToInterruption = () => {
     });
 
     return status;
-}
+  };
   return (
     <div className="menu-container">
       {hasPermission(
@@ -253,16 +254,42 @@ const canAssignToInterruption = () => {
           </div>
         </button>
       )}
-      {hasPermission(
-        NOTIFICATION_OPERATIONS_PERMISSIONS.CANCEL_NOTIFICATIONS
-      ) && (
+      {canCancelNotifications() &&
+        hasPermission(
+          NOTIFICATION_OPERATIONS_PERMISSIONS.CANCEL_NOTIFICATIONS
+        ) && (
+          <button
+            className={getClassNames("menu-item", [
+              [selectLength < 1 || !canCancelNotifications(), "disabled"],
+            ])}
+            disabled={selectLength < 1 || !canCancelNotifications()}
+            onClick={() => {
+              optionsHandler("notif");
+            }}
+          >
+            <div className="menu-item__tooltip">
+              <span>
+                {tooltipHandler("oneOrTwo") ??
+                  "Yalnızca iptal durumunda olmayan bildirimler iptal edilebilir."}{" "}
+              </span>
+            </div>
+            <div className="menu-item-text">
+              <div className="menu-item-text-title">
+                <FolderCloseSvg />
+                <span> Bildirimi İptal Et</span>
+              </div>
+            </div>
+          </button>
+        )}
+
+      {!canCancelNotifications() && (
         <button
           className={getClassNames("menu-item", [
-            [selectLength < 1 || !canCancelNotifications(), "disabled"],
+            [selectLength < 1 || canCancelNotifications(), "disabled"],
           ])}
-          disabled={selectLength < 1 || !canCancelNotifications()}
+          disabled={selectLength < 1 || canCancelNotifications()}
           onClick={() => {
-            optionsHandler("notif");
+            optionsHandler("unCancelNotification");
           }}
         >
           <div className="menu-item__tooltip">
@@ -273,8 +300,8 @@ const canAssignToInterruption = () => {
           </div>
           <div className="menu-item-text">
             <div className="menu-item-text-title">
-              <FolderCloseSvg />
-              <span> Bildirimi İptal Et</span>
+              <FlipBackSvg />
+              <span> Bildirimi İptalden Geri Al</span>
             </div>
           </div>
         </button>

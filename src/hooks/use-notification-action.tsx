@@ -2,9 +2,16 @@
 import { useToast } from "@/providers/toast-provider";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { useDeleteNotification } from "./notifications";
+import {
+  useDeleteNotification,
+  useUnCancelNotification,
+} from "./notifications";
 
 interface DrawerValues {
+  title: string;
+  type: string;
+}
+interface ModalValues {
   title: string;
   type: string;
 }
@@ -33,6 +40,7 @@ interface UseNotificationOperationsReturn {
   setTableDrawer: React.Dispatch<React.SetStateAction<boolean>>;
   setForwardDrawer: React.Dispatch<React.SetStateAction<boolean>>;
   setSeperateInterruptionShow: React.Dispatch<React.SetStateAction<boolean>>;
+  modalValues: ModalValues;
 }
 
 export const useNotificationOperations =
@@ -45,6 +53,10 @@ export const useNotificationOperations =
     const { showToast } = useToast();
     const queryClient = useQueryClient();
     const [drawerValues, setDrawerValues] = useState<DrawerValues>({
+      title: "",
+      type: "",
+    });
+    const [modalValues, setModalValues] = useState<any>({
       title: "",
       type: "",
     });
@@ -62,6 +74,7 @@ export const useNotificationOperations =
       setIsModalOpen(false);
     };
     const deleteNotificationMutation = useDeleteNotification();
+    const unCancelNotificationMutation = useUnCancelNotification();
     const handleConfirm = ({
       chosenRows,
       formValues,
@@ -76,24 +89,42 @@ export const useNotificationOperations =
         return;
       }
 
-      if (!formValues) return; 
-
-      deleteNotificationMutation.mutate(
-        {
-          list: chosenRows,
-          reason: formValues?.reason ?? -1,
-          description: formValues?.description ?? "",
-        },
-        {
-          onSuccess: () => {
-            showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
-            queryClient.invalidateQueries({ queryKey: ["NotificationGrid"] });
-            setCancelationStep(0);
-            setIsModalOpen(false);
-            onSuccess?.();
+      if (!formValues) return;
+      if (modalValues.type === "unCancelNotification") {
+        unCancelNotificationMutation.mutate(
+          {
+            list: chosenRows,
+            description: formValues?.description ?? "",
           },
-        }
-      );
+          {
+            onSuccess: () => {
+              showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+              queryClient.invalidateQueries({ queryKey: ["NotificationGrid"] });
+              setCancelationStep(0);
+              setIsModalOpen(false);
+              setModalValues({ title: "", type: "" });
+              onSuccess?.();
+            },
+          }
+        );
+      } else {
+        deleteNotificationMutation.mutate(
+          {
+            list: chosenRows,
+            reason: formValues?.reason ?? -1,
+            description: formValues?.description ?? "",
+          },
+          {
+            onSuccess: () => {
+              showToast("İşleminiz başarıyla gerçekleştirilmiştir.", "success");
+              queryClient.invalidateQueries({ queryKey: ["NotificationGrid"] });
+              setCancelationStep(0);
+              setIsModalOpen(false);
+              onSuccess?.();
+            },
+          }
+        );
+      }
     };
 
     const optionsHandler = (option: string) => {
@@ -114,6 +145,18 @@ export const useNotificationOperations =
           break;
         case "notif":
           setIsModalOpen((prev) => !prev);
+          setModalValues({
+            title: "",
+            type: "",
+          });
+
+          break;
+        case "unCancelNotification":
+          setIsModalOpen((prev) => !prev);
+          setModalValues({
+            title: "Bildirimi İptalden Geri Al",
+            type: "unCancelNotification",
+          });
           break;
         case "ayir":
           setSeperateInterruptionShow((prev) => !prev);
@@ -166,5 +209,6 @@ export const useNotificationOperations =
       setTableDrawer,
       setForwardDrawer,
       setSeperateInterruptionShow,
+      modalValues,
     };
   };

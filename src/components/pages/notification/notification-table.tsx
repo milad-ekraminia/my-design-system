@@ -80,6 +80,7 @@ const NotificationTable = () => {
     setTableDrawer,
     setForwardDrawer,
     setSeperateInterruptionShow,
+    modalValues,
   } = useNotificationOperations();
   const handleIdClick = (rowData: any) => {
     dispatch(
@@ -241,6 +242,7 @@ const NotificationTable = () => {
         seperateInterruptionShow={seperateInterruptionShow}
         setSeperateInterruptionShow={setSeperateInterruptionShow}
         notifData={data?.items ?? []}
+        modalValues={modalValues}
       />
     </>
   );

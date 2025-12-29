@@ -8,6 +8,7 @@ import { AssignToInterruption } from "./assign-to-interruptions";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
+import NotificationUnCancelation from "./notification-unCancelation";
 
 interface OperationsSectionProps {
   selectedRows: number[];
@@ -21,6 +22,10 @@ interface OperationsSectionProps {
     title: string;
     type: string;
   };
+  modalValues: {
+    title: string;
+    type: string;
+  };
   cancelationStep: number;
   setIsDrawerOpen: (value: boolean) => void;
   setIsDetailsDrawerOpen: (value: boolean) => void;
@@ -30,7 +35,7 @@ interface OperationsSectionProps {
   handleCloseModal: () => void;
   handleConfirm: (args: {
     chosenRows: number[];
-    formValues?: { reason: number; description?: string };
+    formValues?: any;
     onSuccess?: any;
   }) => void;
   handleCancel: () => void;
@@ -55,6 +60,7 @@ const NotificationOperationsSections = ({
   setTableDrawer,
   setSeperateInterruptionShow,
   notifData,
+  modalValues,
 }: OperationsSectionProps) => {
   const schema = yup.object({
     reason: yup.number().min(0, "İptal nedeni zorunludur"),
@@ -86,7 +92,7 @@ const NotificationOperationsSections = ({
   return (
     <>
       <NotificationModal
-        isOpen={isModalOpen}
+        isOpen={modalValues?.type != "unCancelNotification" && isModalOpen}
         onClose={handleCloseModal}
         title={"Bildirimi İptal Et"}
         onConfirm={
@@ -126,6 +132,17 @@ const NotificationOperationsSections = ({
           errors={errors}
         />
       </NotificationModal>
+  
+      <NotificationUnCancelation
+        selectedRows={selectedRows}
+        cancelationStep={cancelationStep}
+        handleCancel={handleCancel}
+        control={control}
+        errors={errors}
+        isModalOpen={modalValues?.type == "unCancelNotification" && isModalOpen}
+        handleCloseModal={handleCloseModal}
+        handleConfirm={handleConfirm}
+      />
       <CreateUnplannedOutage
         drawerValues={drawerValues}
         onClose={() => {

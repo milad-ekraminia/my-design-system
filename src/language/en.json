@@ -304,7 +304,11 @@
       "CUSTOMERLIMIT": "Exceeded Customer Limit",
       "CancellationByUser": "Cancellation By User",
       "CancellationBySystem": "Cancellation By System",
-      "CancellationByData": "Cancellation By Data"
+      "CancellationByData": "Cancellation By Data",
+      "Metrum_AG": "Metrum AG",
+      "Metrum_OG": "Metrum OG",
+      "ARIL_AG": "ARIL AG",
+      "ARIL_OG": "ARIL OG"
     }
   }
 }

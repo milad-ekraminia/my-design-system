@@ -302,7 +302,11 @@
       "CUSTOMERLIMIT": "Müşteri Limit Aşımı",
       "CancellationByUser": "Kullanıcı Kaynaklı İşlem",
       "CancellationBySystem": "Sistem Kaynaklı İşlem",
-      "CancellationByData": "Veri Kaynaklı İşlem"
+      "CancellationByData": "Veri Kaynaklı İşlem",
+      "Metrum_AG": "Metrum AG",
+      "Metrum_OG": "Metrum OG",
+      "ARIL_AG": "ARIL AG",
+      "ARIL_OG": "ARIL OG"
     }
   }
 }

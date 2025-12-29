@@ -427,3 +427,9 @@ export enum NotificationCancelTypes {
   CancellationBySystem = 2,
   CancellationByData = 3,
 }
+export enum SourceSubSystemTypes {
+  Metrum_AG = 1,
+  Metrum_OG = 2,
+  ARIL_AG = 3,
+  ARIL_OG = 4,
+}

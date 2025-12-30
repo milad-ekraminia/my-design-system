@@ -1337,6 +1337,25 @@ export const logTabColumn = (
     },
   },
   {
+    header: "Açıklama",
+    accessorKey: "aciklama",
+    flex: "unset",
+    size: 420,
+    sortType: "numeric", // Sort behavior
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "aciklama");
+      return (
+        <TextFilter
+          columnKey="aciklama"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+  {
     header: "Eski Durum",
     accessorKey: "eskiDurum",
     flex: "unset",
@@ -1365,25 +1384,6 @@ export const logTabColumn = (
       return (
         <TextFilter
           columnKey="yeniDurum"
-          value={(existingFilter?.value as string) ?? ""}
-          filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange ?? noop}
-        />
-      );
-    },
-  },
-  {
-    header: "Açıklama",
-    accessorKey: "aciklama",
-    flex: "unset",
-    size: 420,
-    sortType: "numeric", // Sort behavior
-    filterComponent: () => {
-      // Find existing filter for this column
-      const existingFilter = appliedFilters.find((f) => f.key === "aciklama");
-      return (
-        <TextFilter
-          columnKey="aciklama"
           value={(existingFilter?.value as string) ?? ""}
           filterType={existingFilter?.filterType ?? "equals"}
           onFilterChange={onFilterChange ?? noop}

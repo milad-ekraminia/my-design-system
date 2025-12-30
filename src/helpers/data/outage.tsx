@@ -1337,6 +1337,42 @@ export const logTabColumn = (
     },
   },
   {
+    header: "Eski Durum",
+    accessorKey: "eskiDurum",
+    flex: "unset",
+    size: 200,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "eskiDurum");
+      return (
+        <TextFilter
+          columnKey="eskiDurum"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+  {
+    header: "Yeni Durum",
+    accessorKey: "yeniDurum",
+    flex: "unset",
+    size: 200,
+    filterComponent: () => {
+      // Find existing filter for this column
+      const existingFilter = appliedFilters.find((f) => f.key === "yeniDurum");
+      return (
+        <TextFilter
+          columnKey="yeniDurum"
+          value={(existingFilter?.value as string) ?? ""}
+          filterType={existingFilter?.filterType ?? "equals"}
+          onFilterChange={onFilterChange ?? noop}
+        />
+      );
+    },
+  },
+  {
     header: "Açıklama",
     accessorKey: "aciklama",
     flex: "unset",

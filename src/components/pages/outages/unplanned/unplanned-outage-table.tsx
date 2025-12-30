@@ -12,7 +12,6 @@ import OutageOperationSections from "./table-header/operations/outage-operations
 import OutageTableHeader from "./table-header/outage-table-header";
 import { useTranslation } from "react-i18next";
 import { useTableFilters } from "@/hooks/use-table-filters";
-import { setTableFilters } from "@/store/app/filter-slice";
 import { setOrder, setSelected } from "@/store/app/columns-slice";
 import { useContextMenu } from "@/hooks/use-context-menu";
 import { useTableLogic } from "@/hooks/use-table-logic";
@@ -31,7 +30,6 @@ const UnplannedOutageTable = () => {
 
   const {
     filters: appliedFilters,
-    setFilter: onFilterChange,
     clearFilters: onFilterClear,
     removeFilterByKey,
     setRefetchCallback,
@@ -49,18 +47,17 @@ const UnplannedOutageTable = () => {
     setPage,
     pageSize,
     setPageSize,
-    tempFilters,
     setFilter,
-    removeTempFilterByKey,
     sort,
     setSort,
-    tableWholeFilterClear,
+    clearAllFilters,
   } = useTableLogic<OutageItemType>({
     removeFilterByKey,
     onFilterClear,
     appliedFilters,
     fetchHook: useOutages,
     getRowId: (item) => item.outageId,
+    tableName,
   });
 
   useEffect(() => {
@@ -89,7 +86,12 @@ const UnplannedOutageTable = () => {
     effectiveColumns,
   } = useTableColumns({
     tableName: "unplannedOutage",
-    allColumns: outageColumnsConfig(handleIdClick, t, tempFilters, setFilter),
+    allColumns: outageColumnsConfig(
+      handleIdClick,
+      t,
+      appliedFilters,
+      setFilter
+    ),
   });
 
   useEffect(() => {
@@ -103,7 +105,6 @@ const UnplannedOutageTable = () => {
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
     setSelectedRows([]);
-    refetch();
   };
 
   const handleSortChange = (field: string, direction: "Asc" | "Desc") => {
@@ -115,10 +116,7 @@ const UnplannedOutageTable = () => {
     setPageSize(newSize);
   };
 
-  const onFilterSubmit = () => {
-    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-    setPage(0);
-  };
+ 
 
   const {
     isModalOpen,
@@ -170,7 +168,7 @@ const UnplannedOutageTable = () => {
                   columnOrder={columnOrder}
                   setColumnOrder={setColumnOrder}
                   outageData={data?.items ?? []}
-                  onFilterClear={tableWholeFilterClear}
+                  onFilterClear={clearAllFilters}
                   appliedFilters={appliedFilters}
                   showOperations={hasOperationsPermission}
                 />
@@ -187,10 +185,9 @@ const UnplannedOutageTable = () => {
           setCurrentPage={setPage}
           currentPage={page}
           appliedFilters={appliedFilters}
-          onFilterChange={onFilterChange}
-          onFilterSubmit={onFilterSubmit}
-          onFilterClear={onFilterClear}
-          removeFilterByKey={removeTempFilterByKey}
+          onFilterChange={setFilter}
+          removeFilterByKey={removeFilterByKey}
+          onFilterClear={clearAllFilters}
           currentSort={sort}
           onSortChange={handleSortChange}
           totalCount={data?.totalCount}

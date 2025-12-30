@@ -140,10 +140,10 @@
           width: 100%;
           border-bottom: 1px solid var(--border-secondary);
           &--selected {
-            background-color: var(--blue-50) !important;
+            background-color: var(--utility-brand-100) !important;
           }
           &:hover {
-            background-color: var(--gray-light-200) !important;
+            background-color: var(--bg-secondary-hover) !important;
           }
           &:nth-child(odd) {
             background-color: var(--bg-secondary-alt);

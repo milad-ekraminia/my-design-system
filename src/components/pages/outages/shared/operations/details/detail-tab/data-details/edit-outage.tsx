@@ -26,7 +26,6 @@ export const EditOutage = ({
   setEditShowShowModal,
   refetch,
 }: Props) => {
-  console.log("🚀 ~ EditOutage ~ data:", data)
   const { showToast } = useToast();
 
   const { t } = useTranslation();
@@ -109,7 +108,7 @@ export const EditOutage = ({
             render={({ field }) => (
               <SelectInput
                 {...field}
-                label="Kesinti Neden"
+                label="Kesinti Nedeni"
                 placeholder="Kesinti Nedeni Seçin"
                 options={enumToOptions(OutageReasonTypes).map((o) => ({
                   ...o,

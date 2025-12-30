@@ -335,9 +335,10 @@ export const detailsOutageData = [
     value: "outageStatusTypeId",
   },
   {
-    id: 6,
-    title: "Kesinti Kaynağı",
-    value: "outageSourceTypeId",
+    id: 10,
+    title: "Etkilenen Abone Sayısı",
+    value: "affectedCustomerCount",
+    Icon: <AlertSvg width="16" height="16" stroke="#344054" />,
   },
   {
     id: 11,
@@ -348,6 +349,11 @@ export const detailsOutageData = [
     id: 12,
     title: "Kesinti Sebebi",
     value: "outageCauseTypeId",
+  },
+  {
+    id: 6,
+    title: "Kesinti Kaynağı",
+    value: "outageSourceTypeId",
   },
   {
     id: 7,
@@ -363,12 +369,6 @@ export const detailsOutageData = [
     id: 9,
     title: "Şikayet Türü",
     value: "subjectTypeId",
-  },
-  {
-    id: 10,
-    title: "Etkilenen Abone Sayısı",
-    value: "affectedCustomerCount",
-    Icon: <AlertSvg width="16" height="16" stroke="#344054" />,
   },
 ];
 export const plannedDetailsOutageData = [
@@ -389,7 +389,7 @@ export const plannedDetailsOutageData = [
   },
   {
     id: 4,
-    title: "Etkilenen Abone Sayısı",
+    title: "Etkilenen Abone Sayısı6",
     value: "affectedCustomerCount",
   },
   {
@@ -1424,6 +1424,19 @@ export const outageArchiveTableColumns = (
     },
   },
   {
+    header: "Kesinti Nedeni",
+    accessorKey: "reason", // (Dropdown)
+    flex: "unset",
+    size: 150,
+
+    cell: ({ row }: any) => {
+      const reason = OutageReasonTypes[row.original.reason];
+      return (
+        <>{reason ? t(`Enum.${reason}`, { defaultValue: reason }) : "-"}</>
+      );
+    },
+  },
+  {
     header: "Kesinti Sebebi",
     accessorKey: "cause", // (Dropdown)
     flex: "unset",
@@ -1451,19 +1464,7 @@ export const outageArchiveTableColumns = (
       return <>{translated}</>;
     },
   },
-  {
-    header: "Kesinti Nedeni",
-    accessorKey: "reason", // (Dropdown)
-    flex: "unset",
-    size: 150,
 
-    cell: ({ row }: any) => {
-      const reason = OutageReasonTypes[row.original.reason];
-      return (
-        <>{reason ? t(`Enum.${reason}`, { defaultValue: reason }) : "-"}</>
-      );
-    },
-  },
   {
     header: "Durum",
     accessorKey: "", // (Dropdown)

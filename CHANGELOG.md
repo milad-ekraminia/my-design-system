@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.21.0] - 2025-12-30
+
+- [863](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/866/) Kesintiler - Log Detayı - New Columns
+- Planlı Kesintiler - Onaylanmış Planlı Kesinti Sayısı - İstekteki parametre 5 yerine 2 olarak güncellendi.
+- Kesinti Nedeni reason, Kesinti Sebebi cause olarak güncellendi. Sıralama ve kullanımları kontrol edildi.
+- Kesinti Detay - Kesinti Kaynağı ve Etkilenen abone sayısı yerleşimleri güncellendi.
+
 ## [1.20.0] - 2025-12-29
 
 - [865](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/865/) Planlı Kesintiler - Kesinti İptal - İptal nedeni kaldırılacak, açıklama zorunlu olacak.

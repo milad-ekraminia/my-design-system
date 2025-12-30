@@ -23,35 +23,43 @@ const environments = ["dev", "test", "prod"];
 
 // .env dosyasını oku
 const envPath = path.join(__dirname, "../.env");
-const envContent = fs.readFileSync(envPath, "utf-8");
+const originalEnvContent = fs.readFileSync(envPath, "utf-8");
+
+// Common bloğunu ayır (dokunulmaz alan)
+const commonRegex = /# Common\n[\s\S]*$/;
+const commonMatch = originalEnvContent.match(commonRegex);
+const commonBlock = commonMatch ? commonMatch[0] : "";
+
+// Common hariç kısım
+const baseEnvContent = originalEnvContent.replace(commonRegex, "").trim();
 
 environments.forEach((env) => {
-  console.log(`\n🔨 Building for ${env.toUpperCase()}...`);
+  console.log(`\nBuilding for ${env.toUpperCase()}...`);
 
-  // .env dosyasını güncelle
-  let updatedEnv = envContent;
+  let updatedEnv = baseEnvContent;
 
-  // Tüm satırları comment yap
+  // Tüm VITE_ satırlarını comment yap
   updatedEnv = updatedEnv
     .split("\n")
     .map((line) => {
-      if (line.trim().startsWith("VITE_") && !line.trim().startsWith("#")) {
+      if (line.trim().startsWith("VITE_")) {
         return "#" + line;
       }
       return line;
     })
     .join("\n");
 
-  // İlgili ortamın commentlerini kaldır
+  // Ortam blokları
   const envSections = {
-    dev: /# Dev\n((?:.*\n)*?)(?=\n# |$)/,
-    test: /# Test\n((?:.*\n)*?)(?=\n# |$)/,
-    prod: /# Prod\n((?:.*\n)*?)(?=\n# |$)/,
+    dev: /# Dev\n([\s\S]*?)(?=\n# |$)/,
+    test: /# Test\n([\s\S]*?)(?=\n# |$)/,
+    prod: /# Prod\n([\s\S]*?)(?=\n# |$)/,
   };
 
   const match = updatedEnv.match(envSections[env]);
   if (match) {
     const sectionContent = match[1];
+
     const uncommentedSection = sectionContent
       .split("\n")
       .map((line) => {
@@ -62,28 +70,17 @@ environments.forEach((env) => {
       })
       .join("\n");
 
-    updatedEnv = updatedEnv.replace(match[1], uncommentedSection);
+    updatedEnv = updatedEnv.replace(sectionContent, uncommentedSection);
   }
 
-  // Common kısmını uncomment yap
-  updatedEnv = updatedEnv
-    .split("\n")
-    .map((line) => {
-      if (
-        line.includes("# Common") ||
-        (line.trim().startsWith("#VITE_") && line.includes("${VITE_BASE_URL}"))
-      ) {
-        return line.replace(/^#/, "");
-      }
-      return line;
-    })
-    .join("\n");
+  // Common bloğunu aynen geri ekle
+  updatedEnv = `${updatedEnv}\n\n${commonBlock}`;
 
   // Güncellenmiş .env'i yaz
   fs.writeFileSync(envPath, updatedEnv);
 
   try {
-    // Build yap
+    // Build al
     execSync("vite build", { stdio: "inherit" });
 
     // dist klasörünü kopyala
@@ -96,14 +93,14 @@ environments.forEach((env) => {
 
     fs.cpSync(distPath, targetPath, { recursive: true });
 
-    console.log(`✅ ${env.toUpperCase()} build completed!`);
+    console.log(`${env.toUpperCase()} build completed.`);
   } catch (error) {
-    console.error(`❌ Error building ${env}:`, error.message);
+    console.error(`Error building ${env}:`, error.message);
     process.exit(1);
   }
 });
 
 // Orijinal .env'i geri yükle
-fs.writeFileSync(envPath, envContent);
+fs.writeFileSync(envPath, originalEnvContent);
 
-console.log(`\n✨ All builds completed successfully in dist-${version}/`);
+console.log(`\nAll builds completed successfully in dist-${version}/`);

@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.20.0] - 2025-12-29
+
+- [865](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/865/) Planlı Kesintiler - Kesinti İptal - İptal nedeni kaldırılacak, açıklama zorunlu olacak.
+- [868](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/868/) Plansız Kesintiler - Kesinti Detayları - Düzenle modal eklenecek.
+- [866](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/866/) Bildirimler - Bildirimi İptalden Geri Al operasyonu eklenecek.
+- [862](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/862/) Bildirimler - Kesintiye Ata - Çoklu seçime izin verilecek.
+- [861](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/861/) Bildirimler - Kesintiden Ayır - Kesintiye Ata işlem birden fazla yapılınca notificationId gösterilmeme sorunu düzeltildi. İstek hatası test serverinda tekrar kontrol edilecek.
+- [877](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/877/) Bildirimler - Yeni Kolon - OSOS Kaynak Kodu
+- [876](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/876/) Planlı Kesinti Detay - API hatası toast olarak ekranda gösterimi sağlandı.
+
 ## [1.18.0] - 2025-12-27
 
 - [848](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/848/) Bildirimi iptal et Açıklama alanının zorunlu hale getirilmesi

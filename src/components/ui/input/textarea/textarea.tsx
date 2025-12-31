@@ -13,6 +13,7 @@ interface InputProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   placeholderItems?: PlaceholderItem[];
   placeholderItemsHandler?: (item: PlaceholderItem) => void;
   textAreaHandler?: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
+  required?: boolean;
 }
 
 export const TextArea: React.FC<InputProps> = ({
@@ -25,6 +26,8 @@ export const TextArea: React.FC<InputProps> = ({
   textAreaHandler,
   value,
   onChange,
+  required = false, 
+
   ...props
 }) => {
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -34,7 +37,13 @@ export const TextArea: React.FC<InputProps> = ({
 
   return (
     <div className="textarea-container">
-      {label && <label htmlFor={props.id ?? props.name}>{label}</label>}
+      {label && (
+        <label htmlFor={props.id ?? props.name}>
+          {" "}
+          {label}
+          {required && <span className="textarea-container__required">*</span>}
+        </label>
+      )}
       <textarea
         {...props}
         value={value}

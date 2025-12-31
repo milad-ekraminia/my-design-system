@@ -2,7 +2,6 @@
 import React, { useRef, useState } from "react";
 import { flexRender, HeaderGroup } from "@tanstack/react-table";
 import { FilterSvg } from "@/assets/icons/filter-svg";
-import { SortSvg } from "@/assets/icons/sort-svg";
 import { Button } from "@/components/ui/button/button";
 import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
 import { Checkbox } from "@/components/ui/input/check-box/check-box";
@@ -20,6 +19,8 @@ import {
   arrayMove,
 } from "@dnd-kit/sortable";
 import SortableHeaderCell from "../sortable-header-cell/sortable-header-cell";
+import { SortUpSvg } from "@/assets/icons/sort-up-svg";
+import { SortDownSvg } from "@/assets/icons/sort-down-svg";
 interface HeaderProps {
   headerGroups: HeaderGroup<any>[];
   data: any;
@@ -63,7 +64,7 @@ const TableHeaderMemo = ({
 }: HeaderProps) => {
   const thRef = useRef<HTMLTableCellElement>(null);
   const sensors = useSensors(useSensor(PointerSensor));
-const [openFilterColumn, setOpenFilterColumn] = useState<string | null>(null);
+  const [openFilterColumn, setOpenFilterColumn] = useState<string | null>(null);
   const handleDragEnd = (event: any) => {
     const { active, over } = event;
     if (active.id !== over?.id) {
@@ -168,13 +169,41 @@ const [openFilterColumn, setOpenFilterColumn] = useState<string | null>(null);
                             header.getContext()
                           )}
                         </SortableHeaderCell>
-
+                        {canSort && !!onSortChange && (
+                          <div
+                            onClick={() => handleSortClick(columnId)}
+                            style={{
+                              cursor: "pointer",
+                              display: "flex",
+                              alignItems: "center",
+                              flexDirection: "column",
+                              gap: "2px",
+                            }}
+                          >
+                            <SortUpSvg
+                              fill={
+                                currentSort?.field === columnId &&
+                                currentSort.direction === "Asc"
+                                  ? "var(--fg-brand-primary-600)"
+                                  : undefined
+                              }
+                            />
+                            <SortDownSvg
+                              fill={
+                                currentSort?.field === columnId &&
+                                currentSort.direction === "Desc"
+                                  ? "var(--fg-brand-primary-600)"
+                                  : undefined
+                              }
+                            />
+                          </div>
+                        )}
                         {filterComponent && (
                           <PortalDropdownWrapper
                             toggleBtn={
                               <FilterSvg
                                 stroke={
-                                  currentFilter ? "var(--brand-600)" : undefined
+                                  currentFilter ? "var(--fg-brand-primary-600)" : undefined
                                 }
                               />
                             }
@@ -220,24 +249,6 @@ const [openFilterColumn, setOpenFilterColumn] = useState<string | null>(null);
                               currentFilter?.value
                             )}
                           </PortalDropdownWrapper>
-                        )}
-                        {canSort && !!onSortChange && (
-                          <div
-                            onClick={() => handleSortClick(columnId)}
-                            style={{
-                              cursor: "pointer",
-                              display: "flex",
-                              alignItems: "center",
-                            }}
-                          >
-                            <SortSvg
-                              fill={
-                                currentSort?.field === columnId
-                                  ? "var(--brand-600)"
-                                  : undefined
-                              }
-                            />
-                          </div>
                         )}
                       </div>
                     )}

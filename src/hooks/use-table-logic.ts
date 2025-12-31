@@ -1,11 +1,12 @@
 import { useEffect, useState, useMemo } from "react";
-import { FilterItem } from "@/store/app/filter-slice";
+import { FilterItem, setTableFilter } from "@/store/app/filter-slice";
 import { UseQueryResult } from "@tanstack/react-query";
 import {
   NormalizedTableData,
   SortType,
   TableQueryResult,
 } from "@/types/hooks/table-hook";
+import { useDispatch } from "react-redux";
 
 type UseTableLogicProps<T> = {
   removeFilterByKey: (key: string) => void;
@@ -20,6 +21,7 @@ type UseTableLogicProps<T> = {
   ) => UseQueryResult<TableQueryResult<T>, Error>;
   getRowId: (item: T) => number;
   enabledFetch?: boolean;
+  tableName: string;
 };
 
 export const useTableLogic = <T>({
@@ -29,9 +31,10 @@ export const useTableLogic = <T>({
   fetchHook,
   getRowId,
   enabledFetch = true,
+  tableName,
 }: UseTableLogicProps<T>) => {
+  const dispatch = useDispatch();
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
-  const [tempFilters, setTempFilters] = useState<FilterItem[]>([]);
   const [sort, setSort] = useState<SortType | null>(null);
   const [page, setPage] = useState(0);
   const [pageSize, setPageSize] = useState(20);
@@ -100,30 +103,26 @@ export const useTableLogic = <T>({
         !value.start?.trim() &&
         !value.end?.trim());
 
-    setTempFilters((prev) => {
-      const filtered = prev.filter((f) => f.key !== key);
-      return isEmpty ? filtered : [...filtered, { key, filterType, value }];
-    });
-  };
-
-  const removeTempFilterByKey = (key: string) => {
-    setTempFilters((prev) => prev.filter((f) => f.key !== key));
-    removeFilterByKey(key);
-  };
-
-  const tableWholeFilterClear = () => {
-    setTempFilters([]);
-    onFilterClear();
-  };
-
-  // --- Effects ---
-  useEffect(() => {
-    const isEqual =
-      JSON.stringify(tempFilters) === JSON.stringify(appliedFilters);
-    if (!isEqual) {
-      setTempFilters(appliedFilters);
+    if (isEmpty) {
+      removeFilterByKey(key);
+    } else {
+      // THIS is the important part
+      dispatch(
+        setTableFilter({
+          table: tableName,
+          filter: { key, filterType, value },
+        })
+      );
     }
-  }, []);
+
+    setPage(0);
+  };
+
+const clearAllFilters = () => {
+  onFilterClear(); // should dispatch clearTableFilters(tableName)
+  setPage(0);
+};
+
 
   useEffect(() => {
     setSelectedRows([]);
@@ -141,11 +140,8 @@ export const useTableLogic = <T>({
     setPage,
     pageSize,
     setPageSize,
-    tempFilters,
-    setTempFilters,
     setFilter,
-    removeTempFilterByKey,
-    tableWholeFilterClear,
+    clearAllFilters,
     sort,
     setSort,
   };

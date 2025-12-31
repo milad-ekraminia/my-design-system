@@ -8,10 +8,10 @@ import { useOutageDetailNotifications } from "@/hooks/outage/use-get-detail-draw
 import { useTableColumns } from "@/hooks/use-table-columns";
 import { useTableFilters } from "@/hooks/use-table-filters";
 import { useTableLogic } from "@/hooks/use-table-logic";
-import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
+import { FilterItem } from "@/store/app/filter-slice";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useDispatch, useSelector } from "react-redux";
+import {  useSelector } from "react-redux";
 
 export const DetailTreeNotifications = ({
   handleRowClick,
@@ -26,7 +26,6 @@ export const DetailTreeNotifications = ({
   clickedNode?: boolean;
   activeOutageId: any;
 }) => {
-  const dispatch = useDispatch();
 
   const tableName = "ogssDetailTreeNotificationTable";
   const { t } = useTranslation();
@@ -61,16 +60,15 @@ export const DetailTreeNotifications = ({
     setPage,
     pageSize,
     setPageSize,
-    tempFilters,
     setFilter,
-    removeTempFilterByKey,
-    tableWholeFilterClear,
+    clearAllFilters,
   } = useTableLogic({
     removeFilterByKey,
     onFilterClear,
     appliedFilters,
     fetchHook: useFetchOutageDetailCombinedDeductions,
     getRowId: (item: any) => item.id,
+    tableName
   });
 
   const notificationTabColumn = notificationTabColumnConfig(
@@ -78,7 +76,7 @@ export const DetailTreeNotifications = ({
     t,
     NodeElementHandler,
     highlightedNodes?.markedNotification,
-    tempFilters,
+    appliedFilters,
     setFilter
   );
 
@@ -100,10 +98,7 @@ export const DetailTreeNotifications = ({
     setPageSize(newSize);
   };
 
-  const onFilterSubmit = () => {
-    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-    setPage(0);
-  };
+
   return (
     <div className="ogss-detail-tables">
       <Table
@@ -123,9 +118,8 @@ export const DetailTreeNotifications = ({
         pageSize={pageSize}
         appliedFilters={appliedFilters}
         onFilterChange={onFilterChange}
-        onFilterSubmit={onFilterSubmit}
         onFilterClear={onFilterClear}
-        removeFilterByKey={removeTempFilterByKey}
+        removeFilterByKey={removeFilterByKey}
         headerChildren={
           <GlobalTableHeader
             title="BİLDİRİMLER"
@@ -134,7 +128,7 @@ export const DetailTreeNotifications = ({
                 {appliedFilters?.length > 0 ? (
                   <Button
                     variant="secondary-color"
-                    onClick={tableWholeFilterClear}
+                    onClick={clearAllFilters}
                     leftIcon={
                       <ClearSvg
                         stroke={

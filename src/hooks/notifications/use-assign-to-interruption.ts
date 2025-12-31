@@ -22,6 +22,7 @@ export const useAssignToInterruptionTableLogic = (tableName: string, isOpen?:boo
     fetchHook: useOutages,
     getRowId: (item) => item.outageId,
     enabledFetch: isOpen,
+    tableName
   });
 
   useEffect(() => {

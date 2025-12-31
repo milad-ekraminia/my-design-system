@@ -17,7 +17,7 @@ import { useTableColumns } from "@/hooks/use-table-columns";
 import { useTableFilters } from "@/hooks/use-table-filters";
 import { useTableLogic } from "@/hooks/use-table-logic";
 import { setOrder, setSelected } from "@/store/app/columns-slice";
-import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
+import { FilterItem } from "@/store/app/filter-slice";
 import { NotificationItemType } from "@/types/components/pages/notification";
 import { OutageNodeDetail } from "@/types/components/pages/ogss/ogss";
 import { useEffect, useMemo } from "react";
@@ -80,18 +80,18 @@ export const DetailNotifications = ({
     setPage,
     pageSize,
     setPageSize,
-    tempFilters,
     setFilter,
-    removeTempFilterByKey,
+      
     sort,
     setSort,
-    tableWholeFilterClear,
+    clearAllFilters,
   } = useTableLogic<NotificationItemType>({
     removeFilterByKey,
     onFilterClear,
     appliedFilters,
     fetchHook: useFetchOutageDetailCombinedDeductions,
     getRowId: (item) => item.notificationId,
+    tableName
   });
   const { contextMenu, contextMenuRef, openContextMenu, closeContextMenu } =
     useContextMenu({ selectedRows, setSelectedRows });
@@ -115,6 +115,7 @@ export const DetailNotifications = ({
     setTableDrawer,
     setForwardDrawer,
     setSeperateInterruptionShow,
+    modalValues,
   } = useNotificationOperations();
   const {
     selectedColumnKeys,
@@ -124,7 +125,7 @@ export const DetailNotifications = ({
     effectiveColumns,
   } = useTableColumns({
     tableName: "notificationTable",
-    allColumns: notificationColumnsConfig(() => {}, t, tempFilters, setFilter),
+    allColumns: notificationColumnsConfig(() => {}, t, appliedFilters, setFilter),
   });
   useEffect(() => {
     setRefetchCallback(refetch);
@@ -151,10 +152,7 @@ export const DetailNotifications = ({
     setPageSize(newPage);
   };
 
-  const onFilterSubmit = () => {
-    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-    setPage(0); // reset page
-  };
+
 
   const hasOperationsPermission = useMemo(() => {
     // Return false if none of the permissions are granted
@@ -190,7 +188,7 @@ export const DetailNotifications = ({
                   columnOrder={columnOrder}
                   setColumnOrder={setColumnOrder}
                   data={data?.items ?? []}
-                  onFilterClear={tableWholeFilterClear}
+                  onFilterClear={clearAllFilters}
                   appliedFilters={appliedFilters}
                   showOperations={hasOperationsPermission}
                 />
@@ -208,9 +206,8 @@ export const DetailNotifications = ({
           pageChangeHanlder={handlePageChange}
           appliedFilters={appliedFilters}
           onFilterChange={onFilterChange}
-          onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
-          removeFilterByKey={removeTempFilterByKey}
+          removeFilterByKey={removeFilterByKey}
           currentSort={sort}
           onSortChange={handleSortChange}
           totalCount={data?.totalCount}
@@ -261,6 +258,7 @@ export const DetailNotifications = ({
         seperateInterruptionShow={seperateInterruptionShow}
         setSeperateInterruptionShow={setSeperateInterruptionShow}
         notifData={data?.items ?? []}
+        modalValues={modalValues}
       />
     </>
   );

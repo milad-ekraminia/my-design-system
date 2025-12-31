@@ -24,7 +24,7 @@ const CancelNotification = ({
   cancelationStep,
   control,
   errors,
-  shouldShowReason=true,
+  shouldShowReason = true,
 }: CancelNotificationProps) => {
   const renderContent = () => {
     if (cancelationStep == 0 || modalValues?.type != "cancel-notif") {
@@ -32,22 +32,24 @@ const CancelNotification = ({
     } else {
       return (
         <div className="outage-cancelation__reason">
-        { shouldShowReason && <Controller
-            name="reason"
-            control={control}
-            render={({ field }) => (
-              <SelectInput
-                {...field}
-                placeholder="İptal Nedeni seçiniz"
-                label="İptal Nedeni"
-                options={cancelationReasonsOptions ?? []}
-                selected={field.value}
-                setValue={field.onChange}
-                error={errors.reason?.message}
-                required={true}
-              />
-            )}
-          />}
+          {shouldShowReason && (
+            <Controller
+              name="reason"
+              control={control}
+              render={({ field }) => (
+                <SelectInput
+                  {...field}
+                  placeholder="İptal Nedeni seçiniz"
+                  label="İptal Nedeni"
+                  options={cancelationReasonsOptions ?? []}
+                  selected={field.value}
+                  setValue={field.onChange}
+                  error={errors.reason?.message}
+                  required={true}
+                />
+              )}
+            />
+          )}
           <Controller
             name="description"
             control={control}
@@ -57,6 +59,7 @@ const CancelNotification = ({
                 label="Açıklama"
                 placeholder="Metin giriniz."
                 error={errors.description?.message}
+                required={true}
               />
             )}
           />

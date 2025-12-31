@@ -11,14 +11,14 @@ export const createUnplannedOutageSchema = yup.object().shape({
   cbsId: yup.string().required("CBS ID zorunludur"),
   complaint: yup.string().required("Şikayet türü zorunludur"),
   importance: yup.string().required("Önem derecesi zorunludur"),
-  description: yup.string().optional(),
+  description: yup.string().required("Açıklama zorunludur"),
 });
 
 export const cbsSchema = yup.object({
   cbsId: yup.string().required("CBS ID zorunludur"),
   complaint: yup.string().required("Şikayet türü zorunludur"),
   importance: yup.string().required("Önem derecesi zorunludur"),
-  description: yup.string().optional(),
+  description: yup.string().required("Açıklama zorunludur"),
 });
 export type AddressFormValues = yup.InferType<
   typeof createUnplannedOutageSchema
@@ -32,7 +32,7 @@ export const plannedOutageSchema = yup.object().shape({
   stationId: yup.mixed<string | number>().optional(),
   cbsId: yup.string().required("CBS ID zorunludur"),
   reason: yup.string().required("Kesinti nedenini zorunludur"),
-  description: yup.string().optional(),
+  description: yup.string().required("Açıklama zorunludur"),
   startDateTime: yup.string().required("Planlanan Başlangıç Zamanı zorunludur"),
   endDateTime: yup.string().required("Planlanan Bitiş Zamanı zorunludur"),
 });
@@ -47,7 +47,7 @@ export const stageSchema = yup.object().shape({
     .required("İstasyon zorunludur"),
   cbsId: yup.string().required("CBS ID zorunludur"),
   reason: yup.string().required("Kesinti nedeni zorunludur"),
-  description: yup.string().optional(),
+  description: yup.string().required("Açıklama zorunludur"),
   startDateTime: yup.string().required("Planlanan Başlangıç Zamanı zorunludur"),
   endDateTime: yup.string().required("Planlanan Bitiş Zamanı zorunludur"),
 });
@@ -55,7 +55,7 @@ export const stageSchema = yup.object().shape({
 export const ompSchema = yup.object({
   cbsId: yup.string().required("CBS ID zorunludur"),
   reason: yup.string().required("Kesinti nedeni zorunludur"),
-  description: yup.string().optional(),
+  description: yup.string().required("Açıklama zorunludur"),
   startDateTime: yup.string().required("Planlanan Başlangıç Zamanı zorunludur"),
   endDateTime: yup.string().required("Planlanan Bitiş Zamanı zorunludur"),
 });
@@ -67,7 +67,7 @@ export const plannedOutageFormSchema = yup.object({
     .required("Aşamalar zorunludur"),
   cbsId: yup.string().required("CBS ID zorunludur"),
   reason: yup.string().required("Kesinti nedeni zorunludur"),
-  description: yup.string().optional(),
+  description: yup.string().required("Açıklama zorunludur"),
   startDateTime: yup.string().required("Planlanan Başlangıç Zamanı zorunludur"),
   endDateTime: yup.string().required("Planlanan Bitiş Zamanı zorunludur"),
 });

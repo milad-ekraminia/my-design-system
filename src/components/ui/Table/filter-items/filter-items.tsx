@@ -1,7 +1,7 @@
 import { tableFilterOptions } from "@/helpers/data/table-options";
 import DateInput from "../../input/date-input/date-input";
 import { Input } from "../../input/Input";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import SelectInput from "../../input/select-input/select-input";
 interface TextFilterProps {
   columnKey: string; // like "username", "email", etc.
@@ -65,6 +65,8 @@ export const DateRangeFilter = ({
 
 
 
+const DEBOUNCE_MS = 400;
+
 export function TextFilter({
   columnKey,
   value,
@@ -73,32 +75,55 @@ export function TextFilter({
 }: Readonly<TextFilterProps>) {
   const [selectedType, setSelectedType] = useState(filterType || "equals");
   const [inputValue, setInputValue] = useState(value || "");
-  
+
+  const debounceRef = useRef<NodeJS.Timeout | null>(null);
+
+  // sync from parent (reset, clear filters, etc.)
   useEffect(() => {
-    // Sync state with props if parent resets them
     setSelectedType(filterType || "equals");
     setInputValue(value || "");
   }, [filterType, value]);
-  
+
   const handleSelectChange = (newType: string) => {
-    setSelectedType(newType)
+    setSelectedType(newType);
+
+    // cancel pending debounce
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
+    }
+
     if (newType === "isNull" || newType === "isNotNull") {
       onFilterChange(columnKey, newType, " ");
-    } else {
-      onFilterChange(columnKey, newType, value);
+      return;
     }
+
+    // immediately apply current value
+    onFilterChange(columnKey, newType, inputValue);
   };
-  
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = e.target.value;
     setInputValue(newValue);
-    // Send immediately to parent
-    onFilterChange(columnKey, selectedType, newValue);
+
+    // clear previous debounce
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
+    }
+
+    debounceRef.current = setTimeout(() => {
+      onFilterChange(columnKey, selectedType, newValue);
+    }, DEBOUNCE_MS);
   };
+
+  // cleanup on unmount
   useEffect(() => {
-    setSelectedType(filterType || "equals");
-    setInputValue(value || "");
-  }, [filterType, value]);
+    return () => {
+      if (debounceRef.current) {
+        clearTimeout(debounceRef.current);
+      }
+    };
+  }, []);
+
   return (
     <div className="table-header-filter-content">
       <SelectInput

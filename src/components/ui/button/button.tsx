@@ -15,7 +15,8 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     | "full"
     | "danger"
     | "rounded"
-    | "secondary-color";
+    | "secondary-color"
+    | "danger-outline";
   className?: string;
   tooltip?: string;
   isPending?: boolean;

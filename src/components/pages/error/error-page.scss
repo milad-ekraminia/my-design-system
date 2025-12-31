@@ -59,13 +59,13 @@
       }
 
       &__inner {
-          object-fit: contain;
-          width: 450px;
-          display: flex;
-          position: relative;
-          flex-direction: column;
-          gap: var(--spacing-3xl);
-        
+        object-fit: contain;
+        width: 450px;
+        display: flex;
+        position: relative;
+        flex-direction: column;
+        gap: var(--spacing-3xl);
+
         &-background {
           background: url(/images/error-frame.svg);
           background-repeat: no-repeat;
@@ -84,13 +84,10 @@
         }
 
         h1 {
-          font-size: var(--font-size-display-xl);
+          @include text-style(text-primary-900, display-xl, 600, display-xl);
         }
         .desc {
-          font-size: var(--font-size-text-xl);
-          color: #475467;
-          font-weight: 400;
-          word-wrap: normal;
+          @include text-style(text-primary-900, text-xl, 600, text-xl);
         }
       }
 

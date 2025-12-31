@@ -53,3 +53,29 @@
   border-color: var(--border-error) !important;
   background-color: var(--bg-error-light);
 }
+.date-picker-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px;
+  border-top: 1px solid #eee;
+  background: #fff;
+}
+
+.date-btn {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+
+  &.secondary {
+    background: #f2f2f2;
+    border: 1px solid #ccc;
+  }
+
+  &.primary {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+  }
+}

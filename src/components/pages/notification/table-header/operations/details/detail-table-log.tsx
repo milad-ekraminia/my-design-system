@@ -7,16 +7,14 @@ import { useNotificationDetailLogs } from "@/hooks/notifications/use-notificatio
 import { useTableColumns } from "@/hooks/use-table-columns";
 import { useTableFilters } from "@/hooks/use-table-filters";
 import { useTableLogic } from "@/hooks/use-table-logic";
-import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
+import { FilterItem } from "@/store/app/filter-slice";
 import { useEffect } from "react";
-import { useDispatch } from "react-redux";
 
 interface DetailTableLog {
   notificationId: number;
 }
 export const DetailTableLog = ({ notificationId }: DetailTableLog) => {
   const tableName = "notificationDetailsTableLog";
-  const dispatch = useDispatch();
 
   // --- Filters ---
   const {
@@ -50,20 +48,19 @@ export const DetailTableLog = ({ notificationId }: DetailTableLog) => {
     setPage,
     pageSize,
     setPageSize,
-    tempFilters,
     setFilter,
-    removeTempFilterByKey,
-    tableWholeFilterClear,
+    clearAllFilters,
   } = useTableLogic({
     removeFilterByKey,
     onFilterClear,
     appliedFilters,
     fetchHook: useFetchOutageDetailCombinedDeductions,
     getRowId: (item: any) => item.id,
+    tableName
   });
   // --- Columns ---
   const detailInteruptionColumn = notificationDetailsTableColumn(
-    tempFilters,
+    appliedFilters,
     setFilter
   );
 
@@ -85,10 +82,7 @@ export const DetailTableLog = ({ notificationId }: DetailTableLog) => {
     setPageSize(newSize);
   };
 
-  const onFilterSubmit = () => {
-    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-    setPage(0);
-  };
+
   return (
     <div className="notification-detail-logs">
       <Table
@@ -103,7 +97,7 @@ export const DetailTableLog = ({ notificationId }: DetailTableLog) => {
                 {appliedFilters?.length > 0 ? (
                   <Button
                     variant="secondary-color"
-                    onClick={tableWholeFilterClear}
+                    onClick={clearAllFilters}
                     leftIcon={
                       <ClearSvg
                         stroke={
@@ -131,9 +125,8 @@ export const DetailTableLog = ({ notificationId }: DetailTableLog) => {
         pageSize={pageSize}
         appliedFilters={appliedFilters}
         onFilterChange={onFilterChange}
-        onFilterSubmit={onFilterSubmit}
         onFilterClear={onFilterClear}
-        removeFilterByKey={removeTempFilterByKey}
+        removeFilterByKey={removeFilterByKey}
       />
     </div>
   );

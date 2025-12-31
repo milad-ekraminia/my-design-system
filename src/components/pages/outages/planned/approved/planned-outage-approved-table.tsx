@@ -8,7 +8,6 @@ import "../planned-outage.scss";
 
 import { useTranslation } from "react-i18next";
 import { useTableFilters } from "@/hooks/use-table-filters";
-import { setTableFilters } from "@/store/app/filter-slice";
 import { usePlannedApprovedOutages } from "@/hooks/outage/planned-outage";
 import { plannedOutageAwaitingColumns } from "@/helpers/data/outage-awating-planned-outage-column";
 import { setOrder, setSelected } from "@/store/app/columns-slice";
@@ -47,18 +46,17 @@ const PlannedOutageApprovedTable = () => {
     setPage,
     pageSize,
     setPageSize,
-    tempFilters,
     setFilter,
-    removeTempFilterByKey,
     sort,
     setSort,
-    tableWholeFilterClear,
+    clearAllFilters,
   } = useTableLogic<any>({
     removeFilterByKey,
     onFilterClear,
     appliedFilters,
     fetchHook: usePlannedApprovedOutages,
     getRowId: (item) => item.plannedOutageId,
+    tableName
   });
   const {
     isModalOpen,
@@ -95,7 +93,7 @@ const PlannedOutageApprovedTable = () => {
   const allColumns = plannedOutageAwaitingColumns(
     handleRowClick,
     t,
-    tempFilters,
+    appliedFilters,
     setFilter
   );
   const {
@@ -132,10 +130,7 @@ const PlannedOutageApprovedTable = () => {
     setPageSize(newSize);
   };
 
-  const onFilterSubmit = () => {
-    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-    setPage(0); // reset page
-  };
+
 
   const hasOperationsPermission = useMemo(() => {
     // Return false if none of the permissions are granted
@@ -172,7 +167,7 @@ const PlannedOutageApprovedTable = () => {
                   columnOrder={columnOrder}
                   setColumnOrder={setColumnOrder}
                   outageData={data?.items ?? []}
-                  onFilterClear={tableWholeFilterClear}
+                  onFilterClear={clearAllFilters}
                   direction={"up"}
                   outageColumns={allColumns}
                   type={"approved"}
@@ -207,9 +202,8 @@ const PlannedOutageApprovedTable = () => {
           currentPage={page}
           appliedFilters={appliedFilters}
           onFilterChange={onFilterChange}
-          onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
-          removeFilterByKey={removeTempFilterByKey}
+          removeFilterByKey={removeFilterByKey}
           totalCount={data?.totalCount}
           setPageSize={handlePerPageChange}
           pageSize={pageSize}

@@ -8,9 +8,8 @@ import { useOutageDetailCombinedDeductions } from "@/hooks/outage/use-get-detail
 import { useTableColumns } from "@/hooks/use-table-columns";
 import { useTableFilters } from "@/hooks/use-table-filters";
 import { useTableLogic } from "@/hooks/use-table-logic";
-import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
+import { FilterItem } from "@/store/app/filter-slice";
 import { useEffect } from "react";
-import { useDispatch } from "react-redux";
 
 export const DetailInterruptions = ({
   handleRowClick,
@@ -21,7 +20,6 @@ export const DetailInterruptions = ({
   chosenRows: any;
   drawerType: "outage" | "plannedOutage";
 }) => {
-  const dispatch = useDispatch();
 
   const tableName = "unPlannedOutageDetailInterruptionCOlumns";
 
@@ -57,21 +55,20 @@ export const DetailInterruptions = ({
     setPage,
     pageSize,
     setPageSize,
-    tempFilters,
     setFilter,
-    removeTempFilterByKey,
-    tableWholeFilterClear,
+    clearAllFilters,
   } = useTableLogic({
     removeFilterByKey,
     onFilterClear,
     appliedFilters,
     fetchHook: useFetchOutageDetailCombinedDeductions,
     getRowId: (item: any) => item.id,
+    tableName
   });
   // --- Columns ---
   const detailInteruptionColumn = detailInteruptionTabColumnConfig(
     handleRowClick,
-    tempFilters,
+    appliedFilters,
     setFilter,
     drawerType
   );
@@ -93,10 +90,6 @@ export const DetailInterruptions = ({
     setPageSize(newSize);
   };
 
-  const onFilterSubmit = () => {
-    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-    setPage(0);
-  };
 
   return (
     <div className="detail-interruptions">
@@ -117,9 +110,8 @@ export const DetailInterruptions = ({
         pageSize={pageSize}
         appliedFilters={appliedFilters}
         onFilterChange={onFilterChange}
-        onFilterSubmit={onFilterSubmit}
         onFilterClear={onFilterClear}
-        removeFilterByKey={removeTempFilterByKey}
+        removeFilterByKey={removeFilterByKey}
         headerChildren={
           <GlobalTableHeader
             title="BİRLEŞTİRİLMİŞ KESİNTİLER"
@@ -128,7 +120,7 @@ export const DetailInterruptions = ({
                 {appliedFilters?.length > 0 ? (
                   <Button
                     variant="secondary-color"
-                    onClick={tableWholeFilterClear}
+                    onClick={clearAllFilters}
                     leftIcon={
                       <ClearSvg
                         stroke={

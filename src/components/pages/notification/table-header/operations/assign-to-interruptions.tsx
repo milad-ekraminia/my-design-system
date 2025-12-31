@@ -7,7 +7,6 @@ import { NotificationModal } from "@/components/ui/notification/notification-mod
 import InteruptionsNotification from "./interuptions-notification";
 import { useDispatch, useSelector } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { setTableFilters } from "@/store/app/filter-slice";
 import { useTranslation } from "react-i18next";
 import { assignInterupttionColumns } from "@/helpers/data/assign-interruption-columns";
 import { useTableColumns } from "@/hooks/use-table-columns";
@@ -78,7 +77,7 @@ export const AssignToInterruption = ({
     allColumns: assignInterupttionColumns(
       handleIdClick,
       t,
-      table.tempFilters,
+      appliedFilters,
       table.setFilter
     ),
   });
@@ -98,12 +97,6 @@ export const AssignToInterruption = ({
     table?.setPageSize(newSize);
   };
 
-  const onFilterSubmit = () => {
-    dispatch(
-      setTableFilters({ table: tableName, filters: table?.tempFilters })
-    );
-    table?.setPage(0);
-  };
   const {
     data: assignModalData,
     isLoading: assignModalLoading,
@@ -131,7 +124,7 @@ export const AssignToInterruption = ({
             </span>
             <Button
               variant="secondary-color"
-              onClick={table.tableWholeFilterClear}
+              onClick={table.clearFilters}
               leftIcon={
                 <ClearSvg
                   stroke={appliedFilters?.length < 1 ? "#98A2B3" : undefined}
@@ -156,12 +149,11 @@ export const AssignToInterruption = ({
               idKey={drawerValues?.type == "ata" ? "outageId" : undefined}
               columnOrder={columnOrder}
               setColumnOrder={setColumnOrder}
-              onFilterSubmit={onFilterSubmit}
               totalCount={table.data?.totalCount || 0}
               appliedFilters={appliedFilters}
               onFilterChange={table?.setFilter}
               onFilterClear={table?.clearFilters}
-              removeFilterByKey={table?.removeTempFilterByKey}
+              removeFilterByKey={table?.removeFilterByKey}
               onSortChange={handleSortChange}
               currentSort={table?.sort}
               pageSize={table?.pageSize}

@@ -244,6 +244,7 @@ export const DrawerFormsAddress = ({
             value={field.value}
             textAreaHandler={field.onChange}
             error={errors.description?.message}
+            required={true}
           />
         )}
       />

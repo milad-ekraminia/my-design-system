@@ -7,9 +7,8 @@ import { useOutageDetailTierLists } from "@/hooks/outage/use-get-detail-drawer";
 import { useTableColumns } from "@/hooks/use-table-columns";
 import { useTableFilters } from "@/hooks/use-table-filters";
 import { useTableLogic } from "@/hooks/use-table-logic";
-import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
+import { FilterItem } from "@/store/app/filter-slice";
 import { useEffect } from "react";
-import { useDispatch } from "react-redux";
 
 export const TierLists = ({
   handleRowClick,
@@ -20,7 +19,6 @@ export const TierLists = ({
   chosenRows: any;
   drawerType: "outage" | "plannedOutage";
 }) => {
-  const dispatch = useDispatch();
 
   const tableName = "outageDetailTierListsTable";
 
@@ -56,20 +54,19 @@ export const TierLists = ({
     setPage,
     pageSize,
     setPageSize,
-    tempFilters,
     setFilter,
-    removeTempFilterByKey,
-    tableWholeFilterClear,
+    clearAllFilters,
   } = useTableLogic({
     removeFilterByKey,
     onFilterClear,
     appliedFilters,
     fetchHook: useFetchOutageDetailTierLists,
     getRowId: (item: any) => item.id,
+    tableName
   });
   const tierListsTabColumnConfig = tierListsTabColumn(
     handleRowClick,
-    tempFilters,
+    appliedFilters,
     setFilter,
     drawerType
   );
@@ -92,10 +89,6 @@ export const TierLists = ({
     setPageSize(newSize);
   };
 
-  const onFilterSubmit = () => {
-    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-    setPage(0);
-  };
   return (
     <div className="detail-levels">
       <Table
@@ -114,9 +107,8 @@ export const TierLists = ({
         pageSize={pageSize}
         appliedFilters={appliedFilters}
         onFilterChange={onFilterChange}
-        onFilterSubmit={onFilterSubmit}
         onFilterClear={onFilterClear}
-        removeFilterByKey={removeTempFilterByKey}
+        removeFilterByKey={removeFilterByKey}
         headerChildren={
           <GlobalTableHeader
             title="KADEME LİSTESİ"
@@ -125,7 +117,7 @@ export const TierLists = ({
                 {appliedFilters?.length > 0 ? (
                   <Button
                     variant="secondary-color"
-                    onClick={tableWholeFilterClear}
+                    onClick={clearAllFilters}
                     leftIcon={
                       <ClearSvg
                         stroke={

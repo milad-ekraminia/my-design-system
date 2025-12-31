@@ -93,6 +93,7 @@ export const DrawerFormsOmp = ({
             value={field.value}
             textAreaHandler={field.onChange}
             error={errors.description?.message}
+            required={true}
           />
         )}
       />

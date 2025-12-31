@@ -8,9 +8,9 @@ import { useOutageDetailDevices } from "@/hooks/outage/use-get-detail-drawer";
 import { useTableColumns } from "@/hooks/use-table-columns";
 import { useTableFilters } from "@/hooks/use-table-filters";
 import { useTableLogic } from "@/hooks/use-table-logic";
-import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
+import { FilterItem } from "@/store/app/filter-slice";
 import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import {  useSelector } from "react-redux";
 
 export const DetailDevices = ({
   chosenRows,
@@ -20,7 +20,6 @@ export const DetailDevices = ({
   ompId?: any;
 }) => {
   const { rowData } = useSelector((state: any) => state?.drawer);
-  const dispatch = useDispatch();
 
   const tableName = "unPlannedOutageDetailDevicesTable";
 
@@ -57,18 +56,17 @@ export const DetailDevices = ({
     setPage,
     pageSize,
     setPageSize,
-    tempFilters,
     setFilter,
-    removeTempFilterByKey,
-    tableWholeFilterClear,
+    clearAllFilters,
   } = useTableLogic({
     removeFilterByKey,
     onFilterClear,
     appliedFilters,
     fetchHook: useFetchOutageDetailCombinedDeductions,
     getRowId: (item: any) => item.id,
+    tableName
   });
-  const devicesTableColumn = devicesTabColumn(tempFilters, setFilter);
+  const devicesTableColumn = devicesTabColumn(appliedFilters, setFilter);
 
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
     tableName,
@@ -88,10 +86,7 @@ export const DetailDevices = ({
     setPageSize(newSize);
   };
 
-  const onFilterSubmit = () => {
-    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-    setPage(0);
-  };
+ 
   return (
     <div className="detail-devices">
       <Table
@@ -111,9 +106,8 @@ export const DetailDevices = ({
         pageSize={pageSize}
         appliedFilters={appliedFilters}
         onFilterChange={onFilterChange}
-        onFilterSubmit={onFilterSubmit}
         onFilterClear={onFilterClear}
-        removeFilterByKey={removeTempFilterByKey}
+        removeFilterByKey={removeFilterByKey}
         headerChildren={
           <GlobalTableHeader
             title="İZLEYEN CİHAZLAR"
@@ -122,7 +116,7 @@ export const DetailDevices = ({
                 {appliedFilters?.length > 0 ? (
                   <Button
                     variant="secondary-color"
-                    onClick={tableWholeFilterClear}
+                    onClick={clearAllFilters}
                     leftIcon={
                       <ClearSvg
                         stroke={

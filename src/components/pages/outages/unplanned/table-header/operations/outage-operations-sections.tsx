@@ -78,7 +78,7 @@ const OutageOperationSections = ({
 }: OperationsSectionProps) => {
   const schema = yup.object({
     reason: yup.number().min(0, "İptal nedeni zorunludur"),
-    description: yup.string().optional(),
+    description: yup.string().required("Açıklama zorunludur"),
   });
 
   const {

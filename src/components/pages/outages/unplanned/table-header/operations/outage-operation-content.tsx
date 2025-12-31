@@ -72,7 +72,7 @@ const OutageOperationContent = ({
       );
       if (outageItem?.activityStatus != 0) status = false;
     });
-
+    if (selectedRows?.length < 1) status = false;
     return status;
   };
   const showUnArchive = () => {
@@ -83,6 +83,7 @@ const OutageOperationContent = ({
       );
       if (outageItem?.activityStatus != 5) status = false;
     });
+    if (selectedRows?.length < 1) status = false;
 
     return status;
   };

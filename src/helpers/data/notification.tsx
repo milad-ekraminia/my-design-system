@@ -12,7 +12,7 @@ import {
   TextFilter,
 } from "@/components/ui/Table/filter-items/filter-items";
 import { enumToOptions } from "../enum-converter";
-import MultiSelectInput from "@/components/ui/input/multi-select-input/multi-select-input";
+import MultiSelectFilters from "@/components/ui/input/select-input/multi-select-filters/multi-select-filters";
 
 const noop = () => {};
 
@@ -25,7 +25,8 @@ export const notificationColumns = (
     filterType: string,
     value: string | number | { start?: string; end?: string }
   ) => void
-) => [
+) => {
+  return [
   {
     header: "Bildirim Numarası",
     accessorKey: "notificationId",
@@ -72,14 +73,14 @@ export const notificationColumns = (
       const existingFilter = appliedFilters.find((f) => f.key === "sourceName");
 
       return (
-        <MultiSelectInput
+        <MultiSelectFilters
           options={enumToOptions(SourceSystems).map((o) => ({
             ...o,
             displayName: t(`Enum.${o.displayName}`),
           }))}
           placeholder="Seçiniz"
-          setValue={(value: any) =>
-            onFilterChange("sourceName", "equals", value)
+          setValue={(value: any) =>{
+            onFilterChange("sourceName", "equals", value)}
           }
           selected={existingFilter?.value as any}
         />
@@ -105,7 +106,7 @@ export const notificationColumns = (
       );
 
       return (
-        <MultiSelectInput
+        <MultiSelectFilters
           options={enumToOptions(SourceSubSystemTypes).map((o) => ({
             ...o,
             displayName: t(`Enum.${o.displayName}`),
@@ -176,7 +177,7 @@ export const notificationColumns = (
       );
 
       return (
-        <MultiSelectInput
+        <MultiSelectFilters
           options={[
             {
               displayName: "Bağlı",
@@ -213,7 +214,7 @@ export const notificationColumns = (
       const existingFilter = appliedFilters.find((f) => f.key === "statusCode");
 
       return (
-        <MultiSelectInput
+        <MultiSelectFilters
           options={enumToOptions(NotificationStatus).map((o) => ({
             ...o,
             displayName: t(`Enum.${o.displayName}`),
@@ -387,7 +388,7 @@ export const notificationColumns = (
       );
 
       return (
-        <MultiSelectInput
+        <MultiSelectFilters
           options={enumToOptions(SubjectTypes).map((o) => ({
             ...o,
             displayName: t(`Enum.${o.displayName}`),
@@ -418,7 +419,7 @@ export const notificationColumns = (
       const existingFilter = appliedFilters.find((f) => f.key === "priority");
 
       return (
-        <MultiSelectInput
+        <MultiSelectFilters
           options={enumToOptions(PriorityTypes).map((o) => ({
             ...o,
             displayName: t(`Enum.${o.displayName}`),
@@ -516,6 +517,7 @@ export const notificationColumns = (
     },
   },
 ];
+};
 export const createUnplannedOutageSelectOptions = [
   {
     il: [

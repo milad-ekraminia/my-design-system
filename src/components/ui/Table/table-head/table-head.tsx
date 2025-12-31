@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { flexRender, HeaderGroup } from "@tanstack/react-table";
 import { FilterSvg } from "@/assets/icons/filter-svg";
 import { SortSvg } from "@/assets/icons/sort-svg";
@@ -38,9 +38,9 @@ interface HeaderProps {
   currentSort?: { field: string; direction: "Asc" | "Desc" } | null;
   onSortChange?: (field: string, direction: "Asc" | "Desc") => void;
   columnOrder: any;
-  setColumnOrder: any;  columnSizing: any;  onFilterClear?: () => void;
-
-
+  setColumnOrder: any;
+  columnSizing: any;
+  onFilterClear?: () => void;
 }
 
 const TableHeaderMemo = ({
@@ -63,7 +63,7 @@ const TableHeaderMemo = ({
 }: HeaderProps) => {
   const thRef = useRef<HTMLTableCellElement>(null);
   const sensors = useSensors(useSensor(PointerSensor));
-
+const [openFilterColumn, setOpenFilterColumn] = useState<string | null>(null);
   const handleDragEnd = (event: any) => {
     const { active, over } = event;
     if (active.id !== over?.id) {
@@ -180,21 +180,32 @@ const TableHeaderMemo = ({
                             }
                             closeButton={false}
                             leftOffset={-170}
+                            isDropdownOpen={openFilterColumn === columnId}
+                            onOpenChange={(open) =>
+                              setOpenFilterColumn(open ? columnId : null)
+                            }
                             bottomButtons={
-                              <div style={{ display: "flex", gap: "10px" }}>
+                              <div
+                                style={{
+                                  display: "flex",
+                                  width: "100%",
+                                  justifyContent: "space-between",
+                                  gap: "10px",
+                                }}
+                              >
                                 <Button
-                                  variant="primary"
-                                  onClick={onFilterSubmit}
-                                >
-                                  Filtre
-                                </Button>
-                                <Button
-                                  variant="secondary"
+                                  variant="danger-outline"
                                   onClick={() => {
                                     removeFilterByKey?.(accessorKey);
                                   }}
                                 >
-                                  Sil
+                                  Temizle
+                                </Button>
+                                <Button
+                                  variant="secondary"
+                                  onClick={() => setOpenFilterColumn(null)}
+                                >
+                                  Kapat
                                 </Button>
                               </div>
                             }

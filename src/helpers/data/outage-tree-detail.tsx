@@ -6,8 +6,8 @@ import {
   DateRangeFilter,
   TextFilter,
 } from "@/components/ui/Table/filter-items/filter-items";
-import MultiSelectInput from "@/components/ui/input/multi-select-input/multi-select-input";
 import { enumToOptions } from "../enum-converter";
+import MultiSelectFilters from "@/components/ui/input/select-input/multi-select-filters/multi-select-filters";
 const noop = () => {};
 
 export const outageTreeDetailsTabs = [
@@ -387,7 +387,7 @@ export const notificationTabColumn = (
       );
 
       return (
-        <MultiSelectInput
+        <MultiSelectFilters
           options={enumToOptions(SourceSystems).map((o) => ({
             ...o,
             displayName: t(`Enum.${o.displayName}`),

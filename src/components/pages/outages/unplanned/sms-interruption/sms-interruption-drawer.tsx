@@ -6,7 +6,6 @@ import { ClearSvg } from "@/assets/icons/clear-svg";
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
 import { useDispatch } from "react-redux";
 import { openDrawer } from "@/store/app/drawer-slice";
-import { setTableFilters } from "@/store/app/filter-slice";
 import { useTranslation } from "react-i18next";
 import { useTableColumns } from "@/hooks/use-table-columns";
 import { useEffect, useState } from "react";
@@ -53,18 +52,17 @@ export const SmsInterruptionDrawer = ({ isOpen, onClose }: DrawerProps) => {
     setPage,
     pageSize,
     setPageSize,
-    tempFilters,
     setFilter,
-    removeTempFilterByKey,
     sort,
     setSort,
-    tableWholeFilterClear,
+    clearAllFilters,
   } = useTableLogic<any>({
     removeFilterByKey,
     onFilterClear,
     appliedFilters,
     fetchHook: useFetchSmsInterruptioons,
     getRowId: (item: any) => item.outageId,
+    tableName
   });
 
   useEffect(() => {
@@ -86,7 +84,7 @@ export const SmsInterruptionDrawer = ({ isOpen, onClose }: DrawerProps) => {
     allColumns: smsInterupttionColumns(
       handleIdClick,
       t,
-      tempFilters,
+      appliedFilters,
       setFilter
     ),
   });
@@ -106,10 +104,6 @@ export const SmsInterruptionDrawer = ({ isOpen, onClose }: DrawerProps) => {
     setPageSize(newSize);
   };
 
-  const onFilterSubmit = () => {
-    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-    setPage(0);
-  };
   const submitForm = () => {
     postSmsInterruption.mutate(
       {
@@ -159,9 +153,8 @@ export const SmsInterruptionDrawer = ({ isOpen, onClose }: DrawerProps) => {
               setCurrentPage={setPage}
               currentPage={page}
               onFilterChange={onFilterChange}
-              onFilterSubmit={onFilterSubmit}
               onFilterClear={onFilterClear}
-              removeFilterByKey={removeTempFilterByKey}
+              removeFilterByKey={removeFilterByKey}
               currentSort={sort}
               onSortChange={handleSortChange}
               totalCount={data?.totalCount}
@@ -175,7 +168,7 @@ export const SmsInterruptionDrawer = ({ isOpen, onClose }: DrawerProps) => {
                       {appliedFilters?.length > 0 ? (
                         <Button
                           variant="secondary-color"
-                          onClick={tableWholeFilterClear}
+                          onClick={clearAllFilters}
                           leftIcon={
                             <ClearSvg
                               stroke={

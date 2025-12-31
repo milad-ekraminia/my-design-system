@@ -185,3 +185,99 @@
     opacity: 0;
   }
 }
+.multi-select-filters {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+
+  &__trigger {
+    width: 100%;
+    min-height: 44px;
+    // padding: 0 var(--spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+
+    background-color: var(--bg-primary);
+    cursor: pointer;
+
+    // @include border-style(var(--border-secondary), var(--radius-md));
+    @include text-style(text-secondary-700, text-md, 400, text-md);
+
+    &.placeholder {
+      color: var(--text-tertiary-400);
+    }
+
+    .icon {
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+  }
+
+  &__panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xs);
+
+    @include border-style(var(--border-secondary), var(--radius-md));
+    background-color: var(--bg-primary);
+
+    box-shadow: 0px 12px 16px -4px var(--shadow-lg-01),
+      0px 4px 6px -2px var(--shadow-lg-02);
+  }
+
+  &__list {
+    max-height: 153px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    overflow-y: auto;
+  }
+
+  &__item {
+    width: 100%;
+  }
+
+  .item-button {
+    @include text-style(text-tertiary-600, text-md, 400, text-md);
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: var(--spacing-md);
+
+    width: 100%;
+    padding: 10px 10px 10px var(--spacing-md);
+
+    background-color: var(--bg-primary);
+    border: none;
+    text-align: left;
+    cursor: pointer;
+
+    span {
+      display: inline-block;
+      max-width: 200px;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      word-break: break-word;
+    }
+
+    &.selected {
+      background-color: var(--bg-active);
+      border-radius: var(--spacing-md);
+    }
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    padding-top: var(--spacing-xs);
+  }
+}

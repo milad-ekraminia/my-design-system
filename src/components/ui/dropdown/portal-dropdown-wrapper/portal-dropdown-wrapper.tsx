@@ -13,7 +13,11 @@ interface PortalDropdownProps {
   yOffset?: number;
   direction?: "left" | "right" | "up" | "down";
   closeOnClick?: boolean;
-  className?:any;
+  className?: string;
+
+  /** Controlled usage (optional) */
+  isDropdownOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
 export const PortalDropdownWrapper: React.FC<PortalDropdownProps> = ({
@@ -26,9 +30,25 @@ export const PortalDropdownWrapper: React.FC<PortalDropdownProps> = ({
   yOffset = 0,
   direction = "down",
   closeOnClick = false,
-  className=''
+  className = "",
+
+  isDropdownOpen,
+  onOpenChange,
 }) => {
-  const [isOpen, setIsOpen] = useState(false);
+  /** Uncontrolled fallback */
+  const [internalOpen, setInternalOpen] = useState(false);
+
+  const isControlled = typeof isDropdownOpen === "boolean";
+  const isOpen = isControlled ? isDropdownOpen : internalOpen;
+
+  const setOpen = (open: boolean) => {
+    if (isControlled) {
+      onOpenChange?.(open);
+    } else {
+      setInternalOpen(open);
+    }
+  };
+
   const [position, setPosition] = useState<{
     top: number;
     left: number;
@@ -37,49 +57,51 @@ export const PortalDropdownWrapper: React.FC<PortalDropdownProps> = ({
   const dropdownRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
-  const toggleDropdown = () => setIsOpen((prev) => !prev);
+  const toggleDropdown = () => setOpen(!isOpen);
 
   const closeDropdown = () => {
-    setIsOpen(false);
-    setPosition(null); 
+    setOpen(false);
+    setPosition(null);
   };
 
+  /** Position calculation */
   useLayoutEffect(() => {
-    if (isOpen && buttonRef.current) {
-      const buttonRect = buttonRef.current.getBoundingClientRect();
+    if (!isOpen || !buttonRef.current) return;
 
-      let newLeft = buttonRect.left + leftOffset;
-      let newTop =
-        direction === "up"
-          ? buttonRect.top + yOffset
-          : buttonRect.bottom + yOffset;
+    const buttonRect = buttonRef.current.getBoundingClientRect();
 
-      if (dropdownRef.current) {
-        const dropdownRect = dropdownRef.current.getBoundingClientRect();
+    let newLeft = buttonRect.left + leftOffset;
+    let newTop =
+      direction === "up"
+        ? buttonRect.top + yOffset
+        : buttonRect.bottom + yOffset;
 
-        if (newLeft + dropdownRect.width > window.innerWidth) {
-          newLeft = window.innerWidth - dropdownRect.width - 10;
-        } else if (newLeft < 0) {
-          newLeft = 10;
-        }
+    if (dropdownRef.current) {
+      const dropdownRect = dropdownRef.current.getBoundingClientRect();
 
-        if (newTop + dropdownRect.height > window.innerHeight) {
-          newTop = buttonRect.top - dropdownRect.height;
-        } else if (newTop < 0) {
-          newTop = buttonRect.bottom;
-        }
+      if (newLeft + dropdownRect.width > window.innerWidth) {
+        newLeft = window.innerWidth - dropdownRect.width - 10;
+      } else if (newLeft < 0) {
+        newLeft = 10;
       }
 
-      setPosition({ top: newTop, left: newLeft });
+      if (newTop + dropdownRect.height > window.innerHeight) {
+        newTop = buttonRect.top - dropdownRect.height;
+      } else if (newTop < 0) {
+        newTop = buttonRect.bottom;
+      }
     }
-  }, [isOpen, direction, leftOffset]);
 
+    setPosition({ top: newTop, left: newLeft });
+  }, [isOpen, direction, leftOffset, yOffset]);
+
+  /** Outside click */
   useLayoutEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
         dropdownRef.current &&
         !dropdownRef.current.contains(event.target as Node) &&
-        buttonRef.current !== event.target
+        !buttonRef.current?.contains(event.target as Node)
       ) {
         closeDropdown();
       }
@@ -89,54 +111,52 @@ export const PortalDropdownWrapper: React.FC<PortalDropdownProps> = ({
     return () =>
       document.removeEventListener("mousedown", handleClickOutside, true);
   }, []);
+
   const clickHandler = () => {
     if (closeOnClick) {
       closeDropdown();
     }
   };
-  if (!isOpen || !position)
-    return (
-      <div className="dropdown-container">
-        <button ref={buttonRef} onClick={toggleDropdown}>
-          {toggleBtn}
-        </button>
-      </div>
-    );
 
   return (
     <div className="dropdown-container">
       <button ref={buttonRef} onClick={toggleDropdown}>
         {toggleBtn}
       </button>
-      {ReactDOM.createPortal(
-        <div
-          className={`portal-dropdown-content dropdown-${direction} ${className}`}
-          onClick={clickHandler}
-          ref={dropdownRef}
-          style={{
-            position: "absolute",
-            top: `${position.top}px`,
-            left: `${position.left}px`,
-            zIndex: 99999,
-          }}
-        >
-          {(title || closeButton) && (
-            <div className="portal-dropdown-content-header">
-              {title && <div className="dropdown-title">{title}</div>}
-              {closeButton && (
-                <button className="dropdown-close" onClick={closeDropdown}>
-                  <CloseSvg />
-                </button>
-              )}
-            </div>
-          )}
-          <div className="dropdown-body">{children}</div>
-          {bottomButtons && (
-            <div className="dropdown-bottom-buttons">{bottomButtons}</div>
-          )}
-        </div>,
-        document.body
-      )}
+
+      {isOpen &&
+        position &&
+        ReactDOM.createPortal(
+          <div
+            className={`portal-dropdown-content dropdown-${direction} ${className}`}
+            ref={dropdownRef}
+            onClick={clickHandler}
+            style={{
+              position: "absolute",
+              top: position.top,
+              left: position.left,
+              zIndex: 99999,
+            }}
+          >
+            {(title || closeButton) && (
+              <div className="portal-dropdown-content-header">
+                {title && <div className="dropdown-title">{title}</div>}
+                {closeButton && (
+                  <button className="dropdown-close" onClick={closeDropdown}>
+                    <CloseSvg />
+                  </button>
+                )}
+              </div>
+            )}
+
+            <div className="dropdown-body">{children}</div>
+
+            {bottomButtons && (
+              <div className="dropdown-bottom-buttons">{bottomButtons}</div>
+            )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 };

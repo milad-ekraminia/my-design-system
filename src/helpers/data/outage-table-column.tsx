@@ -13,8 +13,8 @@ import {
   DateRangeFilter,
   TextFilter,
 } from "@/components/ui/Table/filter-items/filter-items";
-import MultiSelectInput from "@/components/ui/input/multi-select-input/multi-select-input";
 import { OutageItemType } from "@/types/components/pages/outage";
+import MultiSelectFilters from "@/components/ui/input/select-input/multi-select-filters/multi-select-filters";
 
 const noop = () => {};
 
@@ -257,7 +257,7 @@ export const outageColumns = (
       const existingFilter = appliedFilters.find((f) => f.key === "status");
 
       return (
-        <MultiSelectInput
+        <MultiSelectFilters
           options={enumToOptions(OutageStatusTypes)
             .filter((o) => o.displayName !== "Energized")
             .map((o) => ({
@@ -285,7 +285,7 @@ export const outageColumns = (
       );
 
       return (
-        <MultiSelectInput
+        <MultiSelectFilters
           options={enumToOptions(PlannedReasonTypes).map((o) => ({
             ...o,
             displayName: t(`Enum.${o.displayName}`),
@@ -392,7 +392,7 @@ export const outageColumns = (
     filterComponent: () => {
       const existingFilter = appliedFilters.find((f) => f.key === "reason");
       return (
-        <MultiSelectInput
+        <MultiSelectFilters
           options={enumToOptions(OutageReasonTypes).map((o) => ({
             ...o,
             displayName: t(`Enum.${o.displayName}`),
@@ -415,7 +415,7 @@ export const outageColumns = (
     filterComponent: () => {
       const existingFilter = appliedFilters.find((f) => f.key === "cause");
       return (
-        <MultiSelectInput
+        <MultiSelectFilters
           options={enumToOptions(OutageCauseTypes).map((o) => ({
             ...o,
             displayName: t(`Enum.${o.displayName}`),
@@ -446,7 +446,7 @@ export const outageColumns = (
         (f) => f.key === "activityStatus"
       );
       return (
-        <MultiSelectInput
+        <MultiSelectFilters
           options={enumToOptions(OutageActivityTypes).map((o) => ({
             ...o,
             displayName: t(`Enum.${o.displayName}`),

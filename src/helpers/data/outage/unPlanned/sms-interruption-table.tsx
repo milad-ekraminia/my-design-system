@@ -8,9 +8,9 @@ import {
   DateRangeFilter,
   TextFilter,
 } from "@/components/ui/Table/filter-items/filter-items";
-import MultiSelectInput from "@/components/ui/input/multi-select-input/multi-select-input";
 import { enumToOptions } from "@/helpers/enum-converter";
 import { dateFormater } from "@/helpers/format-data";
+import MultiSelectFilters from "@/components/ui/input/select-input/multi-select-filters/multi-select-filters";
 const noop = () => {};
 
 export const smsInterupttionColumns = (
@@ -73,7 +73,7 @@ export const smsInterupttionColumns = (
         (f) => f.key === "smsCategory"
       );
       return (
-        <MultiSelectInput
+        <MultiSelectFilters
           options={enumToOptions(MessageCategorieses).map((o) => ({
             ...o,
             displayName: t(`Enum.${o.displayName}`),
@@ -137,9 +137,8 @@ export const smsInterupttionColumns = (
         (f) => f.key === "approvalTriggerRule"
       );
       return (
-        <MultiSelectInput
+        <MultiSelectFilters
           options={enumToOptions(ApprovalTriggerRuleType).map((o) => {
-
             return {
               ...o,
               displayName: t(`Enum.${o.displayName}`),

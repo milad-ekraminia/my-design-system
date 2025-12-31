@@ -8,9 +8,9 @@ import { useOutageDetailCombinedDeductions } from "@/hooks/outage/use-get-detail
 import { useTableColumns } from "@/hooks/use-table-columns";
 import { useTableFilters } from "@/hooks/use-table-filters";
 import { useTableLogic } from "@/hooks/use-table-logic";
-import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
+import { FilterItem } from "@/store/app/filter-slice";
 import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 
 export const DetailInterruptions = ({
   handleRowClick,
@@ -25,7 +25,6 @@ export const DetailInterruptions = ({
   clickedNode?: boolean;
   activeOutageId: any;
 }) => {
-  const dispatch = useDispatch();
 
   const tableName = "ogssDetailInterruptionsTable";
   const highlightedNodes = useSelector((state: any) => state.highlightedNodes);
@@ -60,22 +59,21 @@ export const DetailInterruptions = ({
     setPage,
     pageSize,
     setPageSize,
-    tempFilters,
     setFilter,
-    removeTempFilterByKey,
-    tableWholeFilterClear,
+    clearAllFilters,
   } = useTableLogic({
     removeFilterByKey,
     onFilterClear,
     appliedFilters,
     fetchHook: useFetchOutageDetailCombinedDeductions,
     getRowId: (item: any) => item.id,
+    tableName
   });
   const detailInterruptionColumn = detailInteruptionColumnConfig(
     handleRowClick,
     NodeElementHandler,
     highlightedNodes?.markedOutage,
-    tempFilters,
+    appliedFilters,
     setFilter
   );
 
@@ -97,10 +95,6 @@ export const DetailInterruptions = ({
     setPageSize(newSize);
   };
 
-  const onFilterSubmit = () => {
-    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-    setPage(0);
-  };
 
   return (
     <div className="ogss-detail-tables">
@@ -118,9 +112,8 @@ export const DetailInterruptions = ({
         totalCount={data?.totalCount ?? 0}
         appliedFilters={appliedFilters}
         onFilterChange={onFilterChange}
-        onFilterSubmit={onFilterSubmit}
         onFilterClear={onFilterClear}
-        removeFilterByKey={removeTempFilterByKey}
+        removeFilterByKey={removeFilterByKey}
         pageChangeHanlder={handlePageChange}
         setPageSize={handlePerPageChange}
         pageSize={pageSize}
@@ -132,7 +125,7 @@ export const DetailInterruptions = ({
                         {appliedFilters?.length > 0 ? (
                           <Button
                             variant="secondary-color"
-                            onClick={tableWholeFilterClear}
+                            onClick={clearAllFilters}
                             leftIcon={
                               <ClearSvg
                                 stroke={

@@ -11,7 +11,7 @@ import {
   DateRangeFilter,
   TextFilter,
 } from "@/components/ui/Table/filter-items/filter-items";
-import MultiSelectInput from "@/components/ui/input/multi-select-input/multi-select-input";
+import MultiSelectFilters from "@/components/ui/input/select-input/multi-select-filters/multi-select-filters";
 
 const noop = () => {};
 
@@ -216,7 +216,7 @@ export const plannedOutageAwaitingColumns = (
                 displayName: t(`Enum.${o.displayName}`),
               }));
             return (
-              <MultiSelectInput
+              <MultiSelectFilters
                 options={options}
                 placeholder="Seçiniz"
                 setValue={(value: any) =>
@@ -247,7 +247,7 @@ export const plannedOutageAwaitingColumns = (
           (f) => f.key === "activityStatus"
         );
         return (
-          <MultiSelectInput
+          <MultiSelectFilters
             options={enumToOptions(OutageActivityTypes).map((o) => ({
               ...o,
               displayName: t(`Enum.${o.displayName}`),
@@ -275,7 +275,7 @@ export const plannedOutageAwaitingColumns = (
         );
 
         return (
-          <MultiSelectInput
+          <MultiSelectFilters
             options={enumToOptions(PlannedReasonTypes).map((o) => ({
               ...o,
               displayName: t(`Enum.${o.displayName}`),

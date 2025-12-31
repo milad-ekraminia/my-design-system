@@ -7,6 +7,7 @@ interface SharedCheckboxProps {
   checked: boolean;
   onChange: (checked: boolean) => void;
   status?: "semi" | "active" | "deactive";
+  
 }
 
 export const Checkbox: React.FC<SharedCheckboxProps> = ({

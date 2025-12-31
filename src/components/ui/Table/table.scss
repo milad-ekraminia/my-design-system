@@ -141,9 +141,13 @@
           border-bottom: 1px solid var(--border-secondary);
           &--selected {
             background-color: var(--utility-brand-100) !important;
+            border-bottom: 1px solid var(--border-secondary) !important;
+            box-shadow: -1px 0 0 0 var(--border-secondary) inset !important;
           }
           &:hover {
-            background-color: var(--bg-secondary-hover) !important;
+            background-color: var(--utility-gray-200) !important;
+            border-bottom: 1px solid var(--border-secondary) !important;
+            box-shadow: -1px 0 0 0 var(--border-secondary) inset !important;
           }
           &:nth-child(odd) {
             background-color: var(--bg-secondary-alt);

@@ -11,7 +11,7 @@ import {
 } from "@/hooks/outage/unPlanned-outage/use-post-date-change";
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
-import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
+import { FilterItem } from "@/store/app/filter-slice";
 import { useTableFilters } from "@/hooks/use-table-filters";
 import { useTableLogic } from "@/hooks/use-table-logic";
 import { useTableColumns } from "@/hooks/use-table-columns";
@@ -116,10 +116,8 @@ export const EditDateDrawer = ({
     setPage,
     pageSize,
     setPageSize,
-    tempFilters,
     setFilter,
-    removeTempFilterByKey,
-    tableWholeFilterClear,
+    clearAllFilters,
     sort,
     setSort,
   } = useTableLogic({
@@ -128,6 +126,7 @@ export const EditDateDrawer = ({
     appliedFilters,
     fetchHook: useFetchDateChangeNotificationImpact,
     getRowId: (item: any) => item.id,
+    tableName
   });
   const handleIdClick = (rowData: any) => {
     dispatch(
@@ -143,7 +142,7 @@ export const EditDateDrawer = ({
     handleIdClick,
     t,
     setFilter,
-    tempFilters
+    appliedFilters
   );
 
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
@@ -164,10 +163,6 @@ export const EditDateDrawer = ({
     setPageSize(newSize);
   };
 
-  const onFilterSubmit = () => {
-    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-    setPage(0);
-  };
   const handleSortChange = (field: string, direction: "Asc" | "Desc") => {
     setSort({ field, direction });
     setPage(0);
@@ -262,9 +257,8 @@ export const EditDateDrawer = ({
                 pageSize={pageSize}
                 appliedFilters={appliedFilters}
                 onFilterChange={onFilterChange}
-                onFilterSubmit={onFilterSubmit}
                 onFilterClear={onFilterClear}
-                removeFilterByKey={removeTempFilterByKey}
+                removeFilterByKey={removeFilterByKey}
                 headerChildren={
                   <GlobalTableHeader
                     title="Kesintiden Ayırılacak Bildirimler Listesi"
@@ -273,7 +267,7 @@ export const EditDateDrawer = ({
                         {appliedFilters?.length > 0 ? (
                           <Button
                             variant="secondary-color"
-                            onClick={tableWholeFilterClear}
+                            onClick={clearAllFilters}
                             leftIcon={
                               <ClearSvg
                                 stroke={

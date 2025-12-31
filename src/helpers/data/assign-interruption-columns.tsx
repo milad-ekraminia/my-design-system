@@ -7,8 +7,8 @@ import {
   DateRangeFilter,
   TextFilter,
 } from "@/components/ui/Table/filter-items/filter-items";
-import MultiSelectInput from "@/components/ui/input/multi-select-input/multi-select-input";
 import { OutageItemType } from "@/types/components/pages/outage";
+import MultiSelectFilters from "@/components/ui/input/select-input/multi-select-filters/multi-select-filters";
 
 const noop = () => {};
 
@@ -151,7 +151,7 @@ export const assignInterupttionColumns = (
     filterComponent: () => {
       const existingFilter = appliedFilters.find((f) => f.key === "outageType");
       return (
-        <MultiSelectInput
+        <MultiSelectFilters
           options={enumToOptions(OutageTypes).map((o) => ({
             ...o,
             displayName: t(`Enum.${o.displayName}`),

@@ -47,18 +47,17 @@ const PlannedOutageWaitingTable = () => {
     setPage,
     pageSize,
     setPageSize,
-    tempFilters,
     setFilter,
-    removeTempFilterByKey,
     sort,
     setSort,
-    tableWholeFilterClear,
+    clearAllFilters,
   } = useTableLogic<any>({
     removeFilterByKey,
     onFilterClear,
     appliedFilters,
     fetchHook: usePlannedAwaitingOutages,
     getRowId: (item) => item.plannedOutageId,
+    tableName
   });
   const {
     isModalOpen,
@@ -93,7 +92,7 @@ const PlannedOutageWaitingTable = () => {
   const allColumns = plannedOutageAwaitingColumns(
     handleIdClick,
     t,
-    tempFilters,
+    appliedFilters,
     setFilter,
     true
   );
@@ -134,10 +133,7 @@ const PlannedOutageWaitingTable = () => {
     setPageSize(newSize);
   };
 
-  const onFilterSubmit = () => {
-    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-    setPage(0); // reset page
-  };
+
 
   const hasOperationsPermission = useMemo(() => {
     // Return false if none of the permissions are granted
@@ -174,7 +170,7 @@ const PlannedOutageWaitingTable = () => {
                   columnOrder={columnOrder}
                   setColumnOrder={setColumnOrder}
                   outageData={data?.items ?? []}
-                  onFilterClear={tableWholeFilterClear}
+                  onFilterClear={clearAllFilters}
                   direction={"down"}
                   outageColumns={allColumns}
                   type={"awaiting"}
@@ -211,9 +207,8 @@ const PlannedOutageWaitingTable = () => {
           currentPage={page}
           appliedFilters={appliedFilters}
           onFilterChange={onFilterChange}
-          onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
-          removeFilterByKey={removeTempFilterByKey}
+          removeFilterByKey={removeFilterByKey}
           totalCount={data?.totalCount}
           setPageSize={handlePerPageChange}
           pageSize={pageSize}

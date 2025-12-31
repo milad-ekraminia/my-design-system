@@ -11,7 +11,6 @@ import NotificationOperationsContent from "./table-header/operations/notificatio
 import NotificationOperationsSections from "./table-header/operations/notification-operations-sections";
 import { useTranslation } from "react-i18next";
 import { useTableFilters } from "@/hooks/use-table-filters";
-import { setTableFilters } from "@/store/app/filter-slice";
 import { setOrder, setSelected } from "@/store/app/columns-slice";
 import { useContextMenu } from "@/hooks/use-context-menu";
 import { useNotifcation } from "@/hooks/notifications";
@@ -45,18 +44,17 @@ const NotificationTable = () => {
     setPage,
     pageSize,
     setPageSize,
-    tempFilters,
     setFilter,
-    removeTempFilterByKey,
     sort,
     setSort,
-    tableWholeFilterClear,
+    clearAllFilters,
   } = useTableLogic<NotificationItemType>({
     removeFilterByKey,
     onFilterClear,
     appliedFilters,
     fetchHook: useNotifcation,
     getRowId: (item) => item.notificationId,
+    tableName,
   });
   const { contextMenu, contextMenuRef, openContextMenu, closeContextMenu } =
     useContextMenu({ selectedRows, setSelectedRows });
@@ -103,7 +101,7 @@ const NotificationTable = () => {
     allColumns: notificationColumnsConfig(
       handleIdClick,
       t,
-      tempFilters,
+      appliedFilters,
       setFilter
     ),
   });
@@ -130,11 +128,6 @@ const NotificationTable = () => {
   };
   const handlePerPageChange = (newPage: any) => {
     setPageSize(newPage);
-  };
-
-  const onFilterSubmit = () => {
-    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-    setPage(0); // reset page
   };
 
   const hasOperationsPermission = useMemo(() => {
@@ -171,7 +164,7 @@ const NotificationTable = () => {
                   columnOrder={columnOrder}
                   setColumnOrder={setColumnOrder}
                   data={data?.items ?? []}
-                  onFilterClear={tableWholeFilterClear}
+                  onFilterClear={clearAllFilters}
                   appliedFilters={appliedFilters}
                   showOperations={hasOperationsPermission}
                 />
@@ -189,9 +182,8 @@ const NotificationTable = () => {
           pageChangeHanlder={handlePageChange}
           appliedFilters={appliedFilters}
           onFilterChange={onFilterChange}
-          onFilterSubmit={onFilterSubmit}
-          onFilterClear={onFilterClear}
-          removeFilterByKey={removeTempFilterByKey}
+          onFilterClear={clearAllFilters}
+          removeFilterByKey={removeFilterByKey}
           currentSort={sort}
           onSortChange={handleSortChange}
           totalCount={data?.totalCount}

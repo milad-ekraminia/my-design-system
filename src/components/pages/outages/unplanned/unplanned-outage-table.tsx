@@ -22,7 +22,7 @@ import { OUTAGE_OPERATIONS_PERMISSIONS_ARRAY } from "@/helpers/permissions/outag
 import { usePermissions } from "@/hooks/permissions/use-permissions";
 
 const UnplannedOutageTable = () => {
-    const { hasAnyPermission } = usePermissions();
+  const { hasAnyPermission } = usePermissions();
 
   const dispatch = useDispatch();
   const { t } = useTranslation();
@@ -115,8 +115,6 @@ const UnplannedOutageTable = () => {
   const handlePerPageChange = (newSize: any) => {
     setPageSize(newSize);
   };
-
- 
 
   const {
     isModalOpen,

@@ -14,10 +14,9 @@ import { useToast } from "@/providers/toast-provider";
 import { base64ToBlob, downloadBlob } from "@/helpers/base-to-blob";
 import { useTranslation } from "react-i18next";
 import { useTableColumns } from "@/hooks/use-table-columns";
-import { FilterItem, setTableFilters } from "@/store/app/filter-slice";
+import { FilterItem } from "@/store/app/filter-slice";
 import { useTableFilters } from "@/hooks/use-table-filters";
 import { useTableLogic } from "@/hooks/use-table-logic";
-import { useDispatch } from "react-redux";
 import { GlobalTableHeader } from "@/components/ui/global-header/global-header";
 import { Button } from "@/components/ui/button/button";
 import { UploadSvgIcon } from "@/assets/icons/upload-svg-icon";
@@ -25,7 +24,6 @@ import { ClearSvg } from "@/assets/icons/clear-svg";
 
 export const DetailListDocuments = ({ chosenRows }: { chosenRows: any }) => {
   const tableName = "unPlannedOutageDetailListDocumentCOlumn";
-  const dispatch = useDispatch();
 
   const queryClient = useQueryClient();
   const { showToast } = useToast();
@@ -102,22 +100,22 @@ export const DetailListDocuments = ({ chosenRows }: { chosenRows: any }) => {
     isLoading,
     isPending,
     refetch,
-    tempFilters,
+    
     setFilter,
-    removeTempFilterByKey,
-    tableWholeFilterClear,
+   clearAllFilters
   } = useTableLogic({
     removeFilterByKey,
     onFilterClear,
     appliedFilters,
     fetchHook: useFetchOutageDetailListDocuments,
     getRowId: (item: any) => item.id,
+    tableName
   });
   const columns = getOutageDetailsColumns({
     onDelete: handleDelete,
     onDownload: handleDownload,
     t: t,
-    appliedFilters: tempFilters,
+    appliedFilters: appliedFilters,
     onFilterChange: setFilter,
   });
   const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
@@ -128,10 +126,6 @@ export const DetailListDocuments = ({ chosenRows }: { chosenRows: any }) => {
   useEffect(() => {
     setRefetchCallback(refetch);
   }, [refetch]);
-
-  const onFilterSubmit = () => {
-    dispatch(setTableFilters({ table: tableName, filters: tempFilters }));
-  };
 
   return (
     <>
@@ -147,9 +141,8 @@ export const DetailListDocuments = ({ chosenRows }: { chosenRows: any }) => {
           setColumnOrder={setColumnOrder}
           appliedFilters={appliedFilters}
           onFilterChange={onFilterChange}
-          onFilterSubmit={onFilterSubmit}
           onFilterClear={onFilterClear}
-          removeFilterByKey={removeTempFilterByKey}
+          removeFilterByKey={removeFilterByKey}
           headerChildren={
             <GlobalTableHeader
               title="Dokümanlar Listesi"
@@ -158,7 +151,7 @@ export const DetailListDocuments = ({ chosenRows }: { chosenRows: any }) => {
                   {appliedFilters?.length > 0 ? (
                     <Button
                       variant="secondary-color"
-                      onClick={tableWholeFilterClear}
+                      onClick={clearAllFilters}
                       leftIcon={
                         <ClearSvg
                           stroke={

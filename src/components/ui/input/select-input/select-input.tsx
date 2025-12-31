@@ -145,10 +145,16 @@ const SelectInput = ({
     window.addEventListener("pointerdown", onPointerDown, true); // ✅ capture
     return () => window.removeEventListener("pointerdown", onPointerDown, true);
   }, []);
+
+  const toggleOpen = () => {
+    setIsOpen((prev) => !prev);
+  };
+
   return (
     <div
       className={getClassNames("select-input", [[!!isLoading, "loading"]])}
       ref={selectRef}
+   
     >
       {label && (
         <label className="select-input__label" htmlFor="dropdown">
@@ -168,8 +174,6 @@ const SelectInput = ({
           type="button"
           onClick={(e) => {
             if (disabled) return;
-
-            // if the click came from the input itself, don't toggle
             const target = e.target as HTMLElement;
             if (target.tagName.toLowerCase() === "input") return;
 
@@ -190,7 +194,16 @@ const SelectInput = ({
             }}
             onMouseDown={(e) => e.stopPropagation()}
           />
-          {isOpen ? <ChevronUpSvg /> : <ChevronDownSvg />}
+          <span
+            onClick={(e) => {
+              e.stopPropagation();
+              if (disabled) return;
+              toggleOpen();
+            }}
+            style={{ cursor: "pointer", display: "flex", alignItems: "center" }}
+          >
+            {isOpen ? <ChevronUpSvg /> : <ChevronDownSvg />}
+          </span>
         </button>
       )}
 

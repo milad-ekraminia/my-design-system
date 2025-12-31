@@ -2,10 +2,10 @@
   "translation": {
     "Culture": "tr",
     "Enum": {
-      "IM": "Step-down Substation (IM)",
-      "DM": "Distribution Substation (DM)",
-      "TM": "Substation (TM)",
-      "KOK": "ROOT",
+      "IM": "İndirici Merkez (IM)",
+      "DM": "Dağıtım Merkezi (DM)",
+      "TM": "Trafo Merkezi (TM)",
+      "KOK": "Kök",
       "Planned": "Planlı",
       "Unplanned": "Plansız",
       "SubscriberCableFault": "Abone Kablo Arızası",

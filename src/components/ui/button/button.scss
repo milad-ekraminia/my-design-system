@@ -127,6 +127,24 @@
       border: 1px solid var(--border-disabled-subtle);
     }
   }
+   &-danger-outline {
+    border-radius: var(--radius-md);
+    border: 2px solid var(--button-secondary-error-border);
+    background: var(--button-secondary-error-bg);
+    color: var(--button-secondary-error-fg);
+    &:disabled {
+      border: 2px solid var(--bg-disabled-subtle);
+      background: var(--bg-disabled);
+      box-shadow: 0px 1px 2px 0px var(--shadow-xs);
+    }
+    &:not(:disabled):hover {
+      background: var(--button-primary-error-bg-hover);
+      box-shadow: 0px 0px 0px 1px #1018282e inset,
+        0px -2px 0px 0px #1018280d inset, 0px 1px 2px 0px #1018280d;
+            color: var(--fg-white);
+
+    }
+  }
   .icon {
     display: flex;
     @include flex-center(flex-start, center);

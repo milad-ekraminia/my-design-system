@@ -194,7 +194,7 @@ const [openFilterColumn, setOpenFilterColumn] = useState<string | null>(null);
                                 }}
                               >
                                 <Button
-                                  variant="danger"
+                                  variant="danger-outline"
                                   onClick={() => {
                                     removeFilterByKey?.(accessorKey);
                                   }}

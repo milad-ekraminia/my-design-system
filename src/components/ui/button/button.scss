@@ -114,7 +114,7 @@
   }
   &-secondary-color {
     border-radius: var(--radius-md);
-    border: 1px solid #84caff;
+    border: 1px solid var(--button-secondary-color-border);
     background: var(--button-secondary-color-bg);
     @include text-style(button-secondary-color-fg, text-sm, 600, text-sm);
     &:hover:not(:disabled) {

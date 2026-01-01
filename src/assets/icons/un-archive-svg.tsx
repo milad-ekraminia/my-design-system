@@ -4,7 +4,7 @@ export const UnArchiveSvg = ({
   width = "25",
   height = "25",
   fill = "none",
-  stroke = "#475467",
+  stroke = "var(--fg-tertiary-600)",
 }: SvgProps) => {
   return (
     <svg

@@ -4,7 +4,7 @@ export const MergeOutageSvg = ({
   width = "24",
   height = "24",
   fill = "none",
-  stroke = "#475467",
+  stroke = "var(--fg-tertiary-600)",
 }: SvgProps) => {
   return (
     <svg

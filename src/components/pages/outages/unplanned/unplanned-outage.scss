@@ -1022,8 +1022,8 @@
       }
       &-active {
         @include text-style(text-success-primary-600, text-md, 500, text-md);
-        border: 1px solid #17b26a;
-        background: #ecfdf3;
+        border: 1px solid var(--utility-success-500);
+        background: var(--utility-success-50);
       }
       .actions {
         @include flex-center(flex-start, center);

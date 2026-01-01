@@ -108,8 +108,11 @@
           @include flex-center(flex-start, flex-start);
           flex-direction: column;
           gap: var(--spacing-md);
+          .title{
+            @include text-style(text-secondary-700, text-md, 600, text-md);
+          }
           .description {
-            @include text-style(text-tertiary-600, text-sm, 500, text-sm);
+            @include text-style(text-secondary-700, text-xs, 400, text-xs);
           }
         }
         .actions {
@@ -234,7 +237,7 @@
           gap: var(--spacing-md);
 
           &-text {
-            @include text-style(primary-900, display-xs, 600, display-xs);
+            @include text-style(text-secondary-700, display-xs, 600, display-xs);
           }
         }
       }
@@ -257,7 +260,7 @@
             @include flex-center(flex-end, flex-start);
             flex-direction: column;
             width: 60%;
-            bottom: 22%;
+            bottom: 13%;
             left: 13%;
             gap: var(--spacing-md);
             .date {
@@ -277,8 +280,8 @@
               align-items: center;
               gap: 8.091px;
               border-radius: 16.182px;
-              background: #e9e9eb;
-              color: var(--base-black);
+              background: var(--bg-primary-hover);
+              color: var(--text-primary-900);
               font-size: 12.137px;
               font-style: normal;
               font-weight: 400;

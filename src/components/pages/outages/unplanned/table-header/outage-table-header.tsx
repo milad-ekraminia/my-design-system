@@ -55,7 +55,7 @@ const OutageTableHeader = ({
       <Button
         variant="secondary"
         onClick={() => {}}
-        leftIcon={<DownloadSvg stroke="#344054" />}
+        leftIcon={<DownloadSvg stroke="var(--button-secondary-fg)" />}
       />
       <DropdownWrapper
         title="Listelenecek Sütunlar"

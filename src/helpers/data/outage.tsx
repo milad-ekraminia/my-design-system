@@ -1569,7 +1569,13 @@ export const outageArchiveTableColumns = (
         shownText = false;
       }
       return (
-        <span style={{ color: shownText ? "#067647" : "#ce0000" }}>
+        <span
+          style={{
+            color: shownText
+              ? "var(--utility-success-500)"
+              : "var(--utility-error-500)",
+          }}
+        >
           {shownText ? "ARŞİVE UYGUN" : "EKSİK VERİ VAR"}
         </span>
       );
@@ -1676,7 +1682,7 @@ export const outageUnArchiveTableColumns = (
     header: "Kesinti Nedeni",
     accessorKey: "reason", // (Dropdown)
     flex: "unset",
-    size: 150,
+    size: 250,
 
     cell: ({ row }: any) => {
       const reason = OutageReasonTypes[row.original.reason];

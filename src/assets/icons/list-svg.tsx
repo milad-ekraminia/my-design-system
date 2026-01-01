@@ -4,7 +4,7 @@ export const ListSvg = ({
   width = '24',
   height = '24',
   fill = "none",
-  stroke="#344054"
+  stroke="var(--button-secondary-fg)"
 }:SvgProps) => {
   return (
     <svg

@@ -5,8 +5,7 @@
   @include flex-center(space-between, flex-start);
   flex-direction: column;
   padding: var(--spacing-xl);
-  padding-right: 0px;
-  background-color: var(--base-white);
+  background-color: var(--bg-secondary);
   @include border-style(var(--border-primary), var(--radius-2xl));
   box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
   gap: var(--space-3);
@@ -19,11 +18,10 @@
     height: 100%;
     @include flex-center(flex-start, flex-start);
     flex-direction: column;
-    gap: var(--spacing-xl);
     width: 100%;
     border-bottom: 1px solid var(--border-secondary);
     padding-bottom: var(--spacing-lg);
-    overflow-y: scroll;
+    overflow-y: auto;
     .title {
       @include text-style(text-secondary-700, text-md, 600, text-md);
     }
@@ -32,6 +30,7 @@
       flex-direction: column;
       gap: 14px;
       width: 100%;
+
     }
   }
   &__footer {

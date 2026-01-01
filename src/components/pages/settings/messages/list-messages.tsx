@@ -135,7 +135,9 @@ export const ListMessages = ({
             {hasPermission("MessageModule.Board.CreateMessageTemplate") && (
               <Button
                 variant="secondary-color"
-                leftIcon={<AddPlusSvg stroke="#175CD3" />}
+                leftIcon={
+                  <AddPlusSvg stroke="var(--button-secondary-color-fg)" />
+                }
                 onClick={() => setShowAddNewMsg(true)}
               >
                 Yeni Şablon

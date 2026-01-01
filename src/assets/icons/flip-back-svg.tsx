@@ -4,7 +4,7 @@ export const FlipBackSvg = ({
   width = "20",
   height = "15",
   fill = "none",
-  stroke = "#475467",
+  stroke = "var(--fg-tertiary-600)",
 }: SvgProps) => {
   return (
     <svg

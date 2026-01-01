@@ -26,7 +26,6 @@ export const EditOutage = ({
   setEditShowShowModal,
   refetch,
 }: Props) => {
-  console.log("🚀 ~ EditOutage ~ data:", data)
   const { showToast } = useToast();
 
   const { t } = useTranslation();

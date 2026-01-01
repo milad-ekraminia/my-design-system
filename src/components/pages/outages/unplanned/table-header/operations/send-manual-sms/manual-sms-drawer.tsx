@@ -53,10 +53,15 @@ export const ManualSmsDrawer = ({
         onSuccess: (data) => {
           const toastMessage =
             data?.error?.message ?? "İşleminiz başarıyla gerçekleştirilmiştir.";
+    
 
           showToast(
             toastMessage,
-            (String(data?.error?.type).toLowerCase() as any) ?? "success"
+            String(data?.error?.type ?? "success").toLowerCase() as
+              | "success"
+              | "error"
+              | "warning"
+              | "info"
           );
           onClose();
         },

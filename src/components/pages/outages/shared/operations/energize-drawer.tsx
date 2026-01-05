@@ -85,7 +85,6 @@ export const EnergizeDrawer = ({
           setIsDrawerOpen(false);
         },
         onError: (error: any) => {
-          console.log("🚀 ~ onSubmit ~ error:", error);
           const responseMessage =
             error?.data?.error?.message ?? "İşlem Başarısız"; // Fallback message
 

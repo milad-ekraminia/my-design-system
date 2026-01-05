@@ -11,18 +11,25 @@ import {
   OutageSummary,
 } from "@/types/components/pages/dashboard";
 
+/* ------------------ Types ------------------ */
+
+type MapKey = 10 | 1 | 2 | 3 | 4 | 5 | 6;
+
+interface ProvinceMapProps {
+  data: DataProps | CityOutage | any | undefined;
+  setSelectedMap: React.Dispatch<React.SetStateAction<MapKey>>;
+}
+
+/* ------------------ Lazy SVGs ------------------ */
+
 const BatmanSvg = React.lazy(() =>
   import("./map-svg/batman-map").then((m) => ({ default: m.BatmanSvg }))
 );
 const DiyarbakirSvg = React.lazy(() =>
   import("./map-svg/diyarbakir-map").then((m) => ({ default: m.DiyarbakirSvg }))
 );
-// ... repeat for other SVG components
 const MardinSvg = React.lazy(() =>
   import("./map-svg/mardin-map").then((m) => ({ default: m.MardinSvg }))
-);
-const ProvinceMap = React.lazy(() =>
-  import("./map-svg/province-map").then((m) => ({ default: m.ProvinceMap }))
 );
 const SanliurfaSvg = React.lazy(() =>
   import("./map-svg/sanliurfa-map").then((m) => ({ default: m.SanliurfaSvg }))
@@ -33,12 +40,28 @@ const SiirtSvg = React.lazy(() =>
 const SirnakSvg = React.lazy(() =>
   import("./map-svg/sirnak-map").then((m) => ({ default: m.SirnakSvg }))
 );
-const AllDistrictsSvg = React.lazy(() =>
-  import("./map-svg/all-districts-map").then((m) => ({
-    default: m.AllDistrictsSvg,
+
+/* ------------------ Province Maps (interactive) ------------------ */
+
+const OutageProvinceMap = React.lazy<React.FC<ProvinceMapProps>>(() =>
+  import("./map-svg/outage-province").then((m) => ({
+    default: m.ProvinceMap,
   }))
 );
-type MapKey = 10 | 1 | 2 | 3 | 4 | 5 | 6;
+
+const NotificationProvinceMap = React.lazy<React.FC<ProvinceMapProps>>(() =>
+  import("./map-svg/notification-province").then((m) => ({
+    default: m.ProvinceMap,
+  }))
+);
+
+/* ------------------ Overview Map ------------------ */
+
+const ProvinceMap = React.lazy(() =>
+  import("./map-svg/province-map").then((m) => ({ default: m.ProvinceMap }))
+);
+
+/* ------------------ Component ------------------ */
 
 const DashboardMap = ({
   title,
@@ -49,6 +72,7 @@ const DashboardMap = ({
   const { activeTab } = useTabContext() ?? { activeTab: "overview" };
 
   const [selectedMap, setSelectedMap] = useState<MapKey>(10);
+
   const cityNames: Record<MapKey, string> = {
     10: "TÜMÜ",
     1: "ŞANLIURFA",
@@ -58,11 +82,9 @@ const DashboardMap = ({
     5: "SİİRT",
     6: "ŞIRNAK",
   };
-  const mapComponents: Record<
-    MapKey,
-    React.FC<{ data: DataProps | CityOutage | any | undefined }>
-  > = {
-    10: AllDistrictsSvg,
+
+  const mapComponents: Record<MapKey, React.FC<any>> = {
+    10: activeTab === "outages" ? OutageProvinceMap : NotificationProvinceMap,
     1: SanliurfaSvg,
     2: DiyarbakirSvg,
     3: MardinSvg,
@@ -70,7 +92,9 @@ const DashboardMap = ({
     5: SiirtSvg,
     6: SirnakSvg,
   };
-  const SelectedMapComponent = mapComponents[selectedMap ?? 1];
+
+  const SelectedMapComponent = mapComponents[selectedMap];
+
   return (
     <div className="dashboard-map-container">
       <div className="dashboard-map-container__main">
@@ -78,36 +102,38 @@ const DashboardMap = ({
           <div className="dashboard-map-container__subject">
             <h1>{title}</h1>
           </div>
-          {isLoading
-            ? null
-            : activeTab !== "overview" && (
-                <div className="dashboard-map-container__select">
-                  <SelectInput
-                    selected={10}
-                    dummySet={setSelectedMap}
-                    options={districts}
-                  />
-                </div>
-              )}
+
+          {!isLoading && activeTab !== "overview" && (
+            <div className="dashboard-map-container__select">
+              <SelectInput
+                selected={selectedMap}
+                dummySet={setSelectedMap}
+                options={districts}
+              />
+            </div>
+          )}
         </div>
-        {isLoading ? null : (
+
+        {!isLoading && (
           <Suspense fallback={<Loader />}>
             {activeTab === "overview" ? (
               <ProvinceMap data={data as OutageSummary} />
             ) : (
               <SelectedMapComponent
+                setSelectedMap={setSelectedMap}
                 data={
                   selectedMap === 10
-                    ? (data as any) // all cities data
-                    : (data?.find(
+                    ? data
+                    : data?.find(
                         (elem: any) => elem?.city === cityNames[selectedMap]
-                      ) as DataProps | CityOutage)
+                      )
                 }
               />
             )}
           </Suspense>
         )}
       </div>
+
       {isLoading ? <Loader /> : <MapGraphCustomLegend items={legendItems} />}
     </div>
   );

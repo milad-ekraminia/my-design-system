@@ -195,9 +195,9 @@
           @include flex-center(center, center);
           gap: var(--radius-xl);
           flex-direction: column;
-          span {
+         & > span {
             @include text-style(
-              text-text-quaternary-500,
+              text-quaternary-500,
               text-sm,
               500,
               text-sm

@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 - [835](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/835/) Planlı Kesintiler - Planlı Kesintiyi Onayla - SMS Gönderimini Onayla - SMS onaylanacak kesintiler için kullanıcıya seçim alanı eklendi. Öncesinde hepsini onaylamak onaylıyordu.
 - [884](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/884/) Plansız Kesintiler - Manuel SMS - Başarılı modal stili düzeltildi.
 - [888](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/888/) Kesintiye Enerji Ver - Hata mesajı gösterimi sağlandı.
+- [733](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/733/) OGSS sayfası dışında dark mode stilleri düzenlendi ve kontrolü sağlandı. OGSS ağaç stillendirmesi için tasarımdan dönüş bekleniyor.
 
 ## [1.23.0] - 2025-12-31
 

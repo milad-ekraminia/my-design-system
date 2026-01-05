@@ -426,13 +426,17 @@ export const outageColumns = (
       const existingFilter = appliedFilters.find(
         (f) => f.key === "outageSource"
       );
-
       return (
-        <TextFilter
-          columnKey="outageSource"
-          value={(existingFilter?.value as string) ?? ""}
-          filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange ?? noop}
+        <MultiSelectFilters
+          options={enumToOptions(OutageSourceTypes).map((o) => ({
+            ...o,
+            displayName: t(`Enum.${o.displayName}`),
+          }))}
+          placeholder="Seçiniz"
+          setValue={(value: any) =>
+            onFilterChange?.("outageSource", "equals", value)
+          }
+          selected={existingFilter?.value as any}
         />
       );
     },

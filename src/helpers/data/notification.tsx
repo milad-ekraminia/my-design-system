@@ -15,7 +15,7 @@ import { enumToOptions } from "../enum-converter";
 import MultiSelectFilters from "@/components/ui/input/select-input/multi-select-filters/multi-select-filters";
 import { useSelector } from "react-redux";
 import { type Province, type District } from "@/store/app/address-slice";
-
+import { ForwardNotificationOption } from "@/store/app/forward-notification-slice";
 const noop = () => {};
 
 // City Filter Component using Redux province data
@@ -49,6 +49,44 @@ const CityFilter = ({
       placeholder="Şehir Seçiniz"
       setValue={(values: (string | number)[]) =>
         onFilterChange?.("city", "equals", values as any)
+      }
+      selected={(existingFilter?.value as (string | number)[]) ?? []}
+    />
+  );
+};
+
+// Operation Center Filter Component using Redux forward notification options
+const OperationCenterFilter = ({
+  appliedFilters,
+  onFilterChange,
+}: {
+  appliedFilters: TableFilter[];
+  onFilterChange: (
+    key: string,
+    filterType: string,
+    value: string | number | { start?: string; end?: string }
+  ) => void;
+}) => {
+  const existingFilter = appliedFilters.find(
+    (f) => f.key === "operationCenterName"
+  );
+  const forwardNotificationOptions = useSelector(
+    (state: any) => state?.forwardNotification?.options
+  ) as ForwardNotificationOption[];
+
+  // Transform forward notification options to MultiSelectFilters format
+  const operationCenterOptions = forwardNotificationOptions.map((option) => ({
+    id: option.id,
+    displayName: option.operationCenterName,
+    value: option.operationCenterName,
+  }));
+
+  return (
+    <MultiSelectFilters
+      options={operationCenterOptions}
+      placeholder="Seçiniz"
+      setValue={(values: (string | number)[]) =>
+        onFilterChange?.("operationCenterName", "equals", values as any)
       }
       selected={(existingFilter?.value as (string | number)[]) ?? []}
     />
@@ -572,21 +610,12 @@ export const notificationColumns = (
 
         return <>{raw ?? "-"}</>;
       },
-      filterComponent: () => {
-        // Find existing filter for this column
-        const existingFilter = appliedFilters.find(
-          (f) => f.key === "operationCenterName"
-        );
-
-        return (
-          <TextFilter
-            columnKey="operationCenterName"
-            value={(existingFilter?.value as string) ?? ""}
-            filterType={existingFilter?.filterType ?? "equals"}
-            onFilterChange={onFilterChange ?? noop}
-          />
-        );
-      },
+      filterComponent: () => (
+        <OperationCenterFilter
+          appliedFilters={appliedFilters}
+          onFilterChange={onFilterChange}
+        />
+      ),
     },
   ];
 };

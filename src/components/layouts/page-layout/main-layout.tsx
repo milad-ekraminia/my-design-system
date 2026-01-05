@@ -12,6 +12,11 @@ import {
   type Province,
   type District,
 } from "@/store/app/address-slice";
+import {
+  setForwardNotificationOptions,
+  setForwardNotificationLoading,
+  setForwardNotificationError,
+} from "@/store/app/forward-notification-slice";
 import Details from "@/components/pages/notification/table-header/operations/details/details";
 import { ToastProvider } from "@/providers/toast-provider";
 import { DetailDrawerWrapper } from "@/components/pages/outages/unplanned/table-header/operations/details/details-drawer-wrapper";
@@ -19,6 +24,7 @@ import { DetailDrawerWrapper as PlannedDetailDrawer } from "@/components/pages/o
 import { getClassNames } from "@/helpers/get-class-names";
 import { useGetAllAddress } from "@/hooks/use-get-all-address";
 import { useEffect } from "react";
+import { useFetchForwardNotificationOptions } from "@/hooks/notifications/use-forward-notification";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -52,7 +58,9 @@ const MainLayout = ({
     isLoading: isAddressLoading,
     error: addressError,
   } = useGetAllAddress();
-
+  const { data, isLoading, error } = useFetchForwardNotificationOptions({
+    enabledFetching: true,
+  });
   useEffect(() => {
     if (isAddressLoading) {
       dispatch(setAddressLoading(true));
@@ -66,7 +74,7 @@ const MainLayout = ({
       );
     } else if (addressData) {
       const addressArray = addressData?.data?.items || [];
-      
+
       // Transform data into separate province and district lists
       const provinceList: Province[] = addressArray.map((item: any) => ({
         ilAdi: item.ilAdi,
@@ -85,6 +93,28 @@ const MainLayout = ({
       dispatch(setAddressData({ provinceList, districtList }));
     }
   }, [addressData, isAddressLoading, addressError, dispatch]);
+
+  // Fetch and save forward notification options data to Redux
+  useEffect(() => {
+    if (isLoading) {
+      dispatch(setForwardNotificationLoading(true));
+    } else if (error) {
+      dispatch(
+        setForwardNotificationError(
+          error instanceof Error
+            ? error.message
+            : "Failed to fetch forward notification options"
+        )
+      );
+    } else if (data) {
+      const options =
+        data?.data?.items?.map((item: any) => ({
+          id: item.id,
+          operationCenterName: item.operationCenterName,
+        })) || [];
+      dispatch(setForwardNotificationOptions(options));
+    }
+  }, [data, isLoading, error, dispatch]);
   return (
     <ToastProvider>
       <div className="layout">

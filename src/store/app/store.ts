@@ -14,6 +14,7 @@ import permissionsReducer from "./permissions-slice";
 import themeReducer from "./theme-slice";
 import notificationSettingsReducer from "./notification-settings-slice";
 import addressReducer from "./address-slice";
+import forwardNotificationReducer from "./forward-notification-slice";
 
 const rootReducer = combineReducers({
   drawer: drawerReducer,
@@ -27,6 +28,7 @@ const rootReducer = combineReducers({
   theme: themeReducer,
   notificationSettings: notificationSettingsReducer,
   address: addressReducer,
+  forwardNotification: forwardNotificationReducer,
 });
 
 const persistConfig = {

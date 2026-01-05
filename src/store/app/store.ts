@@ -13,6 +13,7 @@ import ogssLayoutReducer from "./ogss-layout-slice";
 import permissionsReducer from "./permissions-slice";
 import themeReducer from "./theme-slice";
 import notificationSettingsReducer from "./notification-settings-slice";
+import addressReducer from "./address-slice";
 
 const rootReducer = combineReducers({
   drawer: drawerReducer,
@@ -25,6 +26,7 @@ const rootReducer = combineReducers({
   permissions: permissionsReducer,
   theme: themeReducer,
   notificationSettings: notificationSettingsReducer,
+  address: addressReducer,
 });
 
 const persistConfig = {

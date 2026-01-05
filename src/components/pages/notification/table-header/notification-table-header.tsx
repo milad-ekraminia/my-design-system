@@ -59,13 +59,13 @@ const NotificationTableHeader = ({
           {appliedFilters?.length < 1 ? "" : "Tüm Filtreleri Temizle"}
         </Button>
       ) : null}
-     { showOperations && (
-      <NotificationOperations selectedRows={selectedRows} data={data} />
-     )}
+      {showOperations && (
+        <NotificationOperations selectedRows={selectedRows} data={data} />
+      )}
       <Button
         variant="secondary"
         onClick={() => {}}
-        leftIcon={<DownloadSvg stroke="#344054" />}
+        leftIcon={<DownloadSvg stroke="var(--button-secondary-fg)" />}
       />
       <DropdownWrapper
         title="Listelenecek Sütunlar"

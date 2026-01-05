@@ -1,8 +1,8 @@
 import { tableFilterOptions } from "@/helpers/data/table-options";
-import DateInput from "../../input/date-input/date-input";
 import { Input } from "../../input/Input";
 import { useEffect, useRef, useState } from "react";
 import SelectInput from "../../input/select-input/select-input";
+import FilterDateInput from "../../input/date-input/filter-date-input";
 interface TextFilterProps {
   columnKey: string; // like "username", "email", etc.
   value: string; // current filter value
@@ -45,14 +45,14 @@ export const DateRangeFilter = ({
 
   return (
     <div className="table-header-filter-content">
-      <DateInput
+      <FilterDateInput
         value={value.start}
         onChange={handleStartChange}
         hasTime
         dateFormat="YYYY-MM-DD HH:mm:ss"
         hideSeconds={false}
       />
-      <DateInput
+      <FilterDateInput
         value={value.end}
         onChange={handleEndChange}
         hasTime

@@ -116,7 +116,13 @@ const MemoPagination = ({
             disabled={currentPage == 1}
             onClick={() => handlePageChange(currentPage - 1)}
           >
-            <ArrowLeftSvg />
+            <ArrowLeftSvg
+              stroke={
+                currentPage == 1
+                  ? "var(--fg-disabled)"
+                  : "var(--button-secondary-fg)"
+              }
+            />
           </Button>
         )}
         {isFullWidth && (
@@ -131,7 +137,15 @@ const MemoPagination = ({
                   style={{ rotate: "180deg", background: "unset" }}
                   onClick={() => handlePageChange(0)}
                 >
-                  <ChevronRighDoubletSvg width="20" height="20" />
+                  <ChevronRighDoubletSvg
+                    width="20"
+                    height="20"
+                    stroke={
+                      totalPages === 1 || currentPage == 0
+                        ? "var(--fg-disabled)"
+                        : "var(--button-secondary-fg)"
+                    }
+                  />
                 </span>
               }
             />
@@ -144,7 +158,13 @@ const MemoPagination = ({
                   className="arrow-btns"
                   style={{ rotate: "180deg", background: "unset" }}
                 >
-                  <ChevronRightSvg stroke="#475467" />
+                  <ChevronRightSvg
+                    stroke={
+                      currentPage == 0
+                        ? "var(--fg-disabled)"
+                        : "var(--button-secondary-fg)"
+                    }
+                  />
                 </span>
               }
             />
@@ -171,7 +191,13 @@ const MemoPagination = ({
               onClick={() => handlePageChange(currentPage + 1)}
               leftIcon={
                 <span className="arrow-btns" style={{ background: "unset" }}>
-                  <ChevronRightSvg stroke="#475467" />{" "}
+                  <ChevronRightSvg
+                    stroke={
+                      currentPage === totalPages - 1
+                        ? "var(--fg-disabled)"
+                        : "var(--button-secondary-fg)"
+                    }
+                  />{" "}
                 </span>
               }
             />
@@ -181,7 +207,13 @@ const MemoPagination = ({
               onClick={() => handlePageChange(totalPages - 1)}
               leftIcon={
                 <span className="arrow-btns" style={{ background: "unset" }}>
-                  <ChevronRighDoubletSvg />{" "}
+                  <ChevronRighDoubletSvg
+                    stroke={
+                      totalPages === 1 || currentPage === totalPages - 1
+                        ? "var(--fg-disabled)"
+                        : "var(--button-secondary-fg)"
+                    }
+                  />{" "}
                 </span>
               }
             />
@@ -200,7 +232,13 @@ const MemoPagination = ({
             disabled={currentPage === totalPages}
             onClick={() => handlePageChange(currentPage + 1)}
           >
-            <ArrowRightSvg />
+            <ArrowRightSvg
+              stroke={
+                currentPage === totalPages
+                  ? "var(--fg-disabled)"
+                  : "var(--button-secondary-fg)"
+              }
+            />
           </Button>
         )}
       </div>

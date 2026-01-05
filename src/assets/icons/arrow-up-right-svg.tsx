@@ -4,6 +4,7 @@ export const ArrowUpRight = ({
   width = "24",
   height = "24",
   fill = "none",
+  stroke = "var(--fg-tertiary-600)",
 }: SvgProps) => {
   return (
     <svg
@@ -15,7 +16,7 @@ export const ArrowUpRight = ({
     >
       <path
         d="M7 17L17 7M17 7H7M17 7V17"
-        stroke="#475467"
+        stroke={stroke}
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"

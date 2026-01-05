@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.26.0] - 2025-01-05
+
+- [867](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/867/) Grid Filtre - Gün seçimi altına kapatma butonu eklendi.
+- [879](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/879/) Grid Filtre - İl, İlçe filtrelerine seçenekler eklendi.
+- [881](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/881/) Plansız/Planlı Kesintiler - Kesintiye Enerji Ver - Kesinti Bitiş Zamanı - Son bildirim tarihinden önce seçim yapılması engellendi.
+- [835](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/835/) Planlı Kesintiler - Planlı Kesintiyi Onayla - SMS Gönderimini Onayla - SMS onaylanacak kesintiler için kullanıcıya seçim alanı eklendi. Öncesinde hepsini onaylamak onaylıyordu.
+- [884](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/884/) Plansız Kesintiler - Manuel SMS - Başarılı modal stili düzeltildi.
+- [888](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/888/) Kesintiye Enerji Ver - Hata mesajı gösterimi sağlandı.
+- [733](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/733/) OGSS sayfası dışında dark mode stilleri düzenlendi ve kontrolü sağlandı. OGSS ağaç stillendirmesi için tasarımdan dönüş bekleniyor.
+
 ## [1.23.0] - 2025-12-31
 
 - Grid filtreleri güncellendi.

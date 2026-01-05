@@ -50,7 +50,7 @@ const AssignToInterruption = ({
       </div>
       <div className="menu-item-text">
         <div className="menu-item-text-title">
-          <AddCalenderSvg stroke="#475467" />
+          <AddCalenderSvg stroke="var(--fg-tertiary-600)" />
           <span>Planlı Kesinti Oluştur</span>
         </div>
       </div>

@@ -8,8 +8,82 @@ import {
 } from "@/components/ui/Table/filter-items/filter-items";
 import { enumToOptions } from "../enum-converter";
 import MultiSelectFilters from "@/components/ui/input/select-input/multi-select-filters/multi-select-filters";
+import { useSelector } from "react-redux";
+import { type Province, type District } from "@/store/app/address-slice";
+
 const noop = () => {};
 
+// City Filter Component using Redux province data
+const CityFilter = ({
+  appliedFilters,
+  onFilterChange,
+}: {
+  appliedFilters: TableFilter[];
+  onFilterChange: (
+    key: string,
+    filterType: string,
+    value: string | number | { start?: string; end?: string }
+  ) => void;
+}) => {
+  const existingFilter = appliedFilters.find((f) => f.key === "city");
+  const provinceList = useSelector(
+    (state: any) => state?.address?.provinceList
+  ) as Province[];
+
+  // Transform province data to MultiSelectFilters format
+  const provinceOptions = provinceList.map((province) => ({
+    id: province.ilKodu,
+    displayName: province.ilAdi,
+    value: province.ilAdi,
+  }));
+
+  return (
+    <MultiSelectFilters
+      options={provinceOptions}
+      placeholder="Şehir Seçiniz"
+      setValue={(values: (string | number)[]) =>
+        onFilterChange?.("city", "equals", values as any)
+      }
+      selected={(existingFilter?.value as (string | number)[]) ?? []}
+    />
+  );
+};
+
+// District Filter Component using Redux district data
+const DistrictFilter = ({
+  appliedFilters,
+  onFilterChange,
+}: {
+  appliedFilters: TableFilter[];
+  onFilterChange: (
+    key: string,
+    filterType: string,
+    value: string | number | { start?: string; end?: string }
+  ) => void;
+}) => {
+  const existingFilter = appliedFilters.find((f) => f.key === "district");
+  const districtList = useSelector(
+    (state: any) => state?.address?.districtList
+  ) as District[];
+
+  // Transform district data to MultiSelectFilters format
+  const districtOptions = districtList.map((district) => ({
+    id: district.ilceKodu,
+    displayName: district.ilceAdi,
+    value: district.ilceAdi,
+  }));
+
+  return (
+    <MultiSelectFilters
+      options={districtOptions}
+      placeholder="İlçe Seçiniz"
+      setValue={(values: (string | number)[]) =>
+        onFilterChange?.("district", "equals", values as any)
+      }
+      selected={(existingFilter?.value as (string | number)[]) ?? []}
+    />
+  );
+};
 export const outageTreeDetailsTabs = [
   {
     title: "DETAY",
@@ -501,42 +575,25 @@ export const notificationTabColumn = (
     },
   },
   {
-    header: "İl",
+    header: "Şehir",
     accessorKey: "city",
-    flex: "unset",
-    size: 150,
-    filterComponent: () => {
-      // Find existing filter for this column
-      const existingFilter = appliedFilters.find((f) => f.key === "city");
-
-      return (
-        <TextFilter
-          columnKey="city"
-          value={(existingFilter?.value as string) ?? ""}
-          filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange ?? noop}
-        />
-      );
-    },
+    filterComponent: () => (
+      <CityFilter
+        appliedFilters={appliedFilters}
+        onFilterChange={onFilterChange ?? noop}
+      />
+    ),
   },
+  // 1. İlçe - Multi-Select Dropdown
   {
     header: "İlçe",
     accessorKey: "district",
-    flex: "unset",
-    size: 150,
-    filterComponent: () => {
-      // Find existing filter for this column
-      const existingFilter = appliedFilters.find((f) => f.key === "district");
-
-      return (
-        <TextFilter
-          columnKey="district"
-          value={(existingFilter?.value as string) ?? ""}
-          filterType={existingFilter?.filterType ?? "equals"}
-          onFilterChange={onFilterChange ?? noop}
-        />
-      );
-    },
+    filterComponent: () => (
+      <DistrictFilter
+        appliedFilters={appliedFilters}
+        onFilterChange={onFilterChange ?? noop}
+      />
+    ),
   },
   {
     header: "Mahalle",

@@ -105,7 +105,7 @@ const ApprovedOutageOperationContent = ({
           </div>
           <div className="menu-item-text">
             <div className="menu-item-text-title">
-              <NetworkSvg stroke="#475467" />
+              <NetworkSvg stroke="var(--fg-tertiary-600)" />
               <span>Kesintiyi Ağaçta Göster</span>
             </div>
           </div>

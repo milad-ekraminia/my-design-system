@@ -13,6 +13,8 @@ import {
 } from "@/definitions/enum";
 import { enumToOptions } from "@/helpers/enum-converter";
 import { useTranslation } from "react-i18next";
+import { useEnergyTimeLimit } from "@/hooks/outage/use-energy-time-limit";
+import { Loader } from "@/components/ui/loader/loader";
 
 const schema = yup.object().shape({
   outageReason: yup.string().required("Kesinti sebebi zorunludur."),
@@ -51,6 +53,8 @@ export const EnergizeDrawer = ({
   );
   const mutation = useMutationHook();
 
+  const { data: energyTimeLimit, isLoading: isLoadingEnergyTimeLimit } =
+    useEnergyTimeLimit({ outageId: chosenData?.outageId });
   const {
     control,
     handleSubmit,
@@ -80,14 +84,17 @@ export const EnergizeDrawer = ({
           reset();
           setIsDrawerOpen(false);
         },
-        onError: () => {
-          showToast("İşlem Başarısız", "error");
+        onError: (error: any) => {
+          console.log("🚀 ~ onSubmit ~ error:", error);
+          const responseMessage =
+            error?.data?.error?.message ?? "İşlem Başarısız"; // Fallback message
+
+          showToast(responseMessage, "error");
         },
       }
     );
   };
-  const newDate = new Date();
-  const minDate = idKey == "plannedOutageId" ? newDate : undefined;
+  const minDate = energyTimeLimit?.data?.items?.[0]?.createdAt ?? undefined;
   return (
     <Drawer
       isOpen={isDrawerOpen}
@@ -103,97 +110,100 @@ export const EnergizeDrawer = ({
       onSubmit={handleSubmit(onSubmit)}
       isPending={mutation.isPending}
     >
-      <form className="energy-drawer" onSubmit={handleSubmit(onSubmit)}>
-        {/* Date field */}
-        <Controller
-          control={control}
-          name="energizeTime"
-          render={({ field }) => (
-            <DateInput
-              label="Kesinti Bitiş Zamanı"
-              dateFormat="YYYY/MM/DD HH:mm:ss"
-              value={field.value}
-              hideSeconds={false}
-              minDate={minDate}
-              hasTime
-              minuteStep={1}
-              onChange={(val: any) => {
-                let formatted = "";
-                if (val?.format && typeof val.format === "function") {
-                  const hasTime =
-                    val.hour !== undefined &&
-                    val.minute !== undefined &&
-                    val.second !== undefined;
-                  formatted = hasTime
-                    ? val.format("YYYY-MM-DD HH:mm:ss")
-                    : val.format("YYYY-MM-DD") + " 00:00:00";
-                } else if (typeof val === "string") {
-                  formatted = val.includes(" ") ? val : val + " 00:00:00";
-                } else {
-                  formatted = val;
-                }
-                field.onChange(formatted);
-              }}
-              error={errors.energizeTime?.message}
-              required={true}
-            />
-          )}
-        />
-
-        {/* Select fields */}
-        {[
-          {
-            name: "outageReason",
-            label: "Kesinti Nedeni",
-            options: enumToOptions(OutageReasonTypes),
-          },
-          {
-            name: "outageCause",
-            label: "Kesinti Sebebi",
-
-            options: enumToOptions(OutageCauseTypes),
-          },
-          {
-            name: "outageSource",
-            label: "Kesinti Kaynağı",
-            options: enumToOptions(OutageSourceTypes),
-          },
-        ].map(({ name, label, options }) => (
+      {!isLoadingEnergyTimeLimit ? (
+        <form className="energy-drawer" onSubmit={handleSubmit(onSubmit)}>
+          {/* Date field */}
           <Controller
-            key={name}
             control={control}
-            name={
-              name as
-                | "outageReason"
-                | "outageCause"
-                | "outageSource"
-                | "energizeTime"
-            }
+            name="energizeTime"
             render={({ field }) => (
-              <SelectInput
-                placeholder={`${label} seçiniz`}
-                label={label}
-                options={options.map((o) => ({
-                  ...o,
-                  displayName: t(`Enum.${o.displayName}`),
-                }))}
-                setValue={field.onChange}
-                selected={field.value}
-                error={
-                  errors[
-                    name as
-                      | "outageReason"
-                      | "outageCause"
-                      | "outageSource"
-                      | "energizeTime"
-                  ]?.message
-                }
+              <DateInput
+                label="Kesinti Bitiş Zamanı"
+                dateFormat="YYYY/MM/DD HH:mm:ss"
+                value={field.value}
+                hideSeconds={false}
+                minDate={new Date(minDate)}
+                hasTime
+                minuteStep={1}
+                onChange={(val: any) => {
+                  let formatted = "";
+                  if (val?.format && typeof val.format === "function") {
+                    const hasTime =
+                      val.hour !== undefined &&
+                      val.minute !== undefined &&
+                      val.second !== undefined;
+                    formatted = hasTime
+                      ? val.format("YYYY-MM-DD HH:mm:ss")
+                      : val.format("YYYY-MM-DD") + " 00:00:00";
+                  } else if (typeof val === "string") {
+                    formatted = val.includes(" ") ? val : val + " 00:00:00";
+                  } else {
+                    formatted = val;
+                  }
+                  field.onChange(formatted);
+                }}
+                error={errors.energizeTime?.message}
                 required={true}
               />
             )}
           />
-        ))}
-      </form>
+
+          {/* Select fields */}
+          {[
+            {
+              name: "outageReason",
+              label: "Kesinti Nedeni",
+              options: enumToOptions(OutageReasonTypes),
+            },
+            {
+              name: "outageCause",
+              label: "Kesinti Sebebi",
+              options: enumToOptions(OutageCauseTypes),
+            },
+            {
+              name: "outageSource",
+              label: "Kesinti Kaynağı",
+              options: enumToOptions(OutageSourceTypes),
+            },
+          ].map(({ name, label, options }) => (
+            <Controller
+              key={name}
+              control={control}
+              name={
+                name as
+                  | "outageReason"
+                  | "outageCause"
+                  | "outageSource"
+                  | "energizeTime"
+              }
+              render={({ field }) => (
+                <SelectInput
+                  placeholder={`${label} seçiniz`}
+                  label={label}
+                  options={options.map((o) => ({
+                    ...o,
+                    displayName: t(`Enum.${o.displayName}`),
+                  }))}
+                  setValue={field.onChange}
+                  selected={field.value}
+                  error={
+                    errors[
+                      name as
+                        | "outageReason"
+                        | "outageCause"
+                        | "outageSource"
+                        | "energizeTime"
+                    ]?.message
+                  }
+                  required={true}
+                />
+              )}
+            />
+          ))}
+        </form>
+      ) : (
+        <Loader />
+      )}
     </Drawer>
   );
 };

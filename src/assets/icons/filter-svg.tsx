@@ -1,10 +1,10 @@
 import { SvgProps } from "@/types/icons/types";
 
 export const FilterSvg = ({
-  width = "12",
-  height = "12",
+  width = "10",
+  height = "10",
   fill = "",
-  stroke = "#98A2B3",
+  stroke = "var(--fg-senary-300)",
 }: SvgProps) => {
   return (
     <svg

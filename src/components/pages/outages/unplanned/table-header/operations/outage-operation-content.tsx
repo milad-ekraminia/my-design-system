@@ -120,7 +120,7 @@ const OutageOperationContent = ({
           </div>
           <div className="menu-item-text">
             <div className="menu-item-text-title">
-              <MinusCalenderSvg />
+              <MinusCalenderSvg stroke="var(--fg-tertiary-600)" />
               <span>Plansız Kesinti Oluştur</span>
             </div>
           </div>
@@ -144,7 +144,7 @@ const OutageOperationContent = ({
           </div>
           <div className="menu-item-text">
             <div className="menu-item-text-title">
-              <NetworkSvg stroke="#475467" />
+              <NetworkSvg stroke="var(--fg-tertiary-600)" />
               <span>Kesintiyi Ağaçta Göster</span>
             </div>
           </div>

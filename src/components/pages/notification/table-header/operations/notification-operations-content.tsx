@@ -125,7 +125,7 @@ const NotificationOperationsContent = ({
           </div>
           <div className="menu-item-text">
             <div className="menu-item-text-title">
-              <MinusCalenderSvg />
+              <MinusCalenderSvg stroke="var(--fg-tertiary-600)" />
               <span>Plansız Kesinti Oluştur</span>
             </div>
           </div>
@@ -168,7 +168,7 @@ const NotificationOperationsContent = ({
           </div>
           <div className="menu-item-text">
             <div className="menu-item-text-title">
-              <CursurSwipeRightSvg />
+              <CursurSwipeRightSvg stroke="var(--fg-tertiary-600)" />
               <span>Kesintiye Ata</span>
             </div>
           </div>

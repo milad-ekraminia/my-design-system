@@ -3,6 +3,8 @@ import TimePicker from "react-multi-date-picker/plugins/time_picker";
 import "./date-input.scss";
 import { CalendarSvg } from "@/assets/icons/calendar-svg";
 import { ClockSvg } from "@/assets/icons/clock-svg";
+import { useSelector } from "react-redux";
+import "react-multi-date-picker/styles/backgrounds/bg-dark.css";
 
 const DateInput = ({
   periodType = "",
@@ -51,6 +53,8 @@ const DateInput = ({
   hasClearBtn?: boolean;
   required?: boolean;
 }) => {
+    const theme = useSelector((state: any) => state.theme?.mode || "light");
+
   const periodTypeDataValue = hasAllOption
     ? parseInt(periodType)
     : parseInt(periodType) + 1;
@@ -93,7 +97,7 @@ const DateInput = ({
         </label>
       )}
       <DatePicker
-        className="test"
+        className={`test ${theme === "dark" ? "bg-dark" : ""}`}
         onlyMonthPicker={onlyMonthPicker}
         disableDayPicker={disableDayPicker}
         onlyYearPicker={onlyYearPicker}

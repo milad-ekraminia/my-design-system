@@ -5,11 +5,20 @@ import "./main-layout.scss";
 import Drawer from "@/components/ui/drawer/drawer";
 import { useDispatch, useSelector } from "react-redux";
 import { closeDrawer } from "@/store/app/drawer-slice";
+import {
+  setAddressData,
+  setAddressLoading,
+  setAddressError,
+  type Province,
+  type District,
+} from "@/store/app/address-slice";
 import Details from "@/components/pages/notification/table-header/operations/details/details";
 import { ToastProvider } from "@/providers/toast-provider";
 import { DetailDrawerWrapper } from "@/components/pages/outages/unplanned/table-header/operations/details/details-drawer-wrapper";
 import { DetailDrawerWrapper as PlannedDetailDrawer } from "@/components/pages/outages/planned/shared/operations/details-drawer-wrapper";
 import { getClassNames } from "@/helpers/get-class-names";
+import { useGetAllAddress } from "@/hooks/use-get-all-address";
+import { useEffect } from "react";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -36,6 +45,46 @@ const MainLayout = ({
     id,
   } = useSelector((state: any) => state?.drawer);
   const fullscreen = useSelector((state: any) => state?.ogssLayout?.fullscreen);
+
+  // Fetch and save address data to Redux
+  const {
+    data: addressData,
+    isLoading: isAddressLoading,
+    error: addressError,
+  } = useGetAllAddress();
+
+  useEffect(() => {
+    if (isAddressLoading) {
+      dispatch(setAddressLoading(true));
+    } else if (addressError) {
+      dispatch(
+        setAddressError(
+          addressError instanceof Error
+            ? addressError.message
+            : "Failed to fetch address data"
+        )
+      );
+    } else if (addressData) {
+      const addressArray = addressData?.data?.items || [];
+      
+      // Transform data into separate province and district lists
+      const provinceList: Province[] = addressArray.map((item: any) => ({
+        ilAdi: item.ilAdi,
+        ilKodu: item.ilKodu,
+      }));
+
+      // Flatten all districts from all items into one list
+      const districtList: District[] = addressArray.flatMap((item: any) =>
+        (item.ilceler || []).map((ilce: any) => ({
+          ilceAdi: ilce.ilceAdi,
+          ilceKodu: ilce.ilceKodu,
+          ilKodu: item.ilKodu, // Optionally track which province this district belongs to
+        }))
+      );
+
+      dispatch(setAddressData({ provinceList, districtList }));
+    }
+  }, [addressData, isAddressLoading, addressError, dispatch]);
   return (
     <ToastProvider>
       <div className="layout">
@@ -69,7 +118,7 @@ const MainLayout = ({
         hasFooter={false}
       >
         <div className="outage-details-drawer">
-          <Details notificationId={id}  />
+          <Details notificationId={id} />
         </div>
       </Drawer>
       <DetailDrawerWrapper

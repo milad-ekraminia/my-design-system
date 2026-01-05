@@ -32,6 +32,7 @@ export const NotificationOperations = ({
     setTableDrawer,
     setForwardDrawer,
     setSeperateInterruptionShow,
+    modalValues,
   } = useNotificationOperations();
   return (
     <>
@@ -77,6 +78,7 @@ export const NotificationOperations = ({
         notifData={data}
         seperateInterruptionShow={seperateInterruptionShow}
         setSeperateInterruptionShow={setSeperateInterruptionShow}
+        modalValues={modalValues}
       />
     </>
   );

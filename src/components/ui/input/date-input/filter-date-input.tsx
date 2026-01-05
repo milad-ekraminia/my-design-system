@@ -1,158 +1,91 @@
-import React, { useRef, useState, useMemo } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useSelector } from "react-redux";
 import DatePicker, { DateObject } from "react-multi-date-picker";
 import TimePicker from "react-multi-date-picker/plugins/time_picker";
-import type { Plugin } from "react-multi-date-picker";
 import "./date-input.scss";
-
 import { CalendarSvg } from "@/assets/icons/calendar-svg";
 import { ClockSvg } from "@/assets/icons/clock-svg";
+import { Button } from "../../button/button";
+import "react-multi-date-picker/styles/backgrounds/bg-dark.css";
 
 const FilterDateInput = ({
-  periodType = "",
-  dateFormat = "YYYY-MM-DD HH:mm",
   label,
-  minDate = new Date("1900-01-01"),
   value,
-  name,
   onChange,
-  hasAllOption = true,
-  hasMax = false,
-  disableDayPicker = false,
+  dateFormat = "YYYY-MM-DD HH:mm",
+  minDate = new Date("1900-01-01"),
   hasTime = true,
-  placeHolder = "Tarih seçiniz",
-  onlyMonthPicker,
-  onlyYearPicker,
-  range = false,
-  calendarPosition = "bottom-left",
-  error,
+  disableDayPicker = false,
   hideSeconds = false,
   minuteStep = 5,
+  placeHolder = "Tarih seçiniz",
   disabled = false,
   hasClearBtn = false,
+  error,
   required = false,
 }: {
-  periodType?: string;
-  dateFormat?: string;
   label?: string;
+  value?: Date | DateObject | string | null;
+  onChange: (value: DateObject | null) => void;
+  dateFormat?: string;
   minDate?: Date;
-  value?: Date | string | DateObject | DateObject[];
-  name?: string;
-  onChange: (value: any) => void;
-  hasAllOption?: boolean;
-  hasMax?: boolean;
-  disableDayPicker?: boolean;
   hasTime?: boolean;
-  onlyMonthPicker?: boolean;
-  onlyYearPicker?: boolean;
-  range?: boolean;
+  disableDayPicker?: boolean;
   hideSeconds?: boolean;
-  placeHolder?: string;
-  calendarPosition?: string;
-  error?: string;
   minuteStep?: number;
+  placeHolder?: string;
   disabled?: boolean;
   hasClearBtn?: boolean;
+  error?: string;
   required?: boolean;
 }) => {
   const pickerRef = useRef<any>(null);
-  const [tempValue, setTempValue] = useState(value);
+  const shouldCloseRef = useRef(false);
+  const theme = useSelector((state: any) => state.theme?.mode || "light");
 
-  const periodTypeDataValue = hasAllOption
-    ? Number.parseInt(periodType)
-    : Number.parseInt(periodType) + 1;
-
-  const months = [
-    "Ocak",
-    "Şubat",
-    "Mart",
-    "Nisan",
-    "Mayıs",
-    "Haziran",
-    "Temmuz",
-    "Ağustos",
-    "Eylül",
-    "Ekim",
-    "Kasım",
-    "Aralık",
-  ];
-
-  const weekDays = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
-
-  const getDateValue = () => {
-    if (typeof tempValue === "string" && tempValue.includes("T")) {
-      if (periodTypeDataValue === 1) {
-        return new Date(new Date(tempValue).setMinutes(0));
-      }
-      return new Date(tempValue);
-    }
-    return tempValue;
-  };
-
-  // ---------- FOOTER PLUGIN ----------
-  const FooterPlugin: Plugin = useMemo(
-    () =>
-      ({
-        position: "bottom",
-        element: (
-          <div className="date-picker-footer">
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => pickerRef.current?.closeCalendar()}
-            >
-              Kapat
-            </button>
-
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => {
-                onChange(tempValue);
-                pickerRef.current?.closeCalendar();
-              }}
-            >
-              Uygula
-            </button>
-          </div>
-        ),
-        disabled: false,
-      } as unknown as Plugin),
-    [tempValue, onChange]
+  const [tempValue, setTempValue] = useState<DateObject | null>(
+    value ? new DateObject(value as any) : null
   );
-
-  // Build plugins array - ensure proper structure and filter out any undefined
-  const plugins = useMemo(() => {
-    const pluginArray: (Plugin | React.ReactElement)[] = [];
-
-    if (!onlyMonthPicker && !onlyYearPicker && (disableDayPicker || hasTime)) {
-      pluginArray.push(
-        <TimePicker
-          key="time"
-          position="bottom"
-          hideSeconds={hideSeconds}
-          mStep={minuteStep}
-        />
-      );
-    }
-
-    pluginArray.push(FooterPlugin);
-
-    // Filter out any undefined/null values
-    return pluginArray.filter((plugin) => plugin != null);
-  }, [
-    onlyMonthPicker,
-    onlyYearPicker,
-    disableDayPicker,
-    hasTime,
-    hideSeconds,
-    minuteStep,
-    FooterPlugin,
-  ]);
-
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const FooterButtons = ({ position }: { position?: string }) => (
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        padding: "8px",
+        gap: "10px",
+        backgroundColor: "transparent",
+      }}
+    >
+      <Button
+        variant="secondary"
+        onClick={() => {
+          shouldCloseRef.current = true;
+          setTempValue(value ? new DateObject(value as any) : null);
+          pickerRef.current?.closeCalendar();
+        }}
+      >
+        Kapat
+      </Button>
+      <Button
+        variant="primary"
+        onClick={() => {
+          shouldCloseRef.current = true;
+          onChange(tempValue);
+          pickerRef.current?.closeCalendar();
+        }}
+      >
+        Seç
+      </Button>
+    </div>
+  );
+useEffect(() => {
+setTempValue(value ? new DateObject(value as any) : null);
+}, [value]);
   return (
     <div className="date-input">
       {label && (
-        <label htmlFor={name} className="date-input__label">
+        <label className="date-input__label">
           {label}
           {required && <span className="date-input__required">*</span>}
         </label>
@@ -160,42 +93,55 @@ const FilterDateInput = ({
 
       <DatePicker
         ref={pickerRef}
-        months={months}
-        weekDays={weekDays}
-        minDate={minDate}
-        maxDate={hasMax ? new Date() : undefined}
-        value={getDateValue()}
+        value={tempValue}
+        className={theme === "dark" ? "bg-dark" : ""}
         onChange={(date) => {
-          setTempValue(
-            date as Date | string | DateObject | DateObject[] | undefined
-          );
+          setTempValue(date as DateObject | null);
+        }}
+        onOpen={() => {
+          shouldCloseRef.current = false;
+        }}
+        onClose={() => {
+          // Prevent closing if not triggered by button click
+          if (!shouldCloseRef.current) {
+            return false; // Prevent calendar from closing
+          }
+          // Allow closing if triggered by button
+          shouldCloseRef.current = false;
         }}
         format={dateFormat}
-        range={range}
-        onlyMonthPicker={onlyMonthPicker}
-        onlyYearPicker={onlyYearPicker}
+        minDate={minDate}
         disableDayPicker={disableDayPicker}
-        calendarPosition={calendarPosition}
-        disabled={disabled}
-        style={{ width: "100%" }}
-        plugins={plugins}
+        plugins={
+          hasTime
+            ? [
+                <TimePicker
+                  key="time"
+                  position="bottom"
+                  hideSeconds={hideSeconds}
+                  mStep={minuteStep}
+                />,
+                <FooterButtons key="footer" position="bottom" />,
+              ]
+            : [<FooterButtons key="footer" position="bottom" />]
+        }
         render={(value, openCalendar) => (
           <div className={`custom-date-input ${error ? "has-error" : ""}`}>
             <input
               placeholder={placeHolder}
               onClick={openCalendar}
-              readOnly
               value={value}
+              readOnly
               disabled={disabled}
             />
 
-            {value && !disabled && hasClearBtn && (
+            {hasClearBtn && value && !disabled && (
               <button
                 type="button"
                 className="date-clear-button"
                 onClick={(e) => {
                   e.stopPropagation();
-                  setTempValue(undefined);
+                  setTempValue(null);
                   onChange(null);
                 }}
               >

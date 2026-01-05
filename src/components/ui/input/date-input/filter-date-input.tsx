@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import DatePicker, { DateObject } from "react-multi-date-picker";
 import TimePicker from "react-multi-date-picker/plugins/time_picker";
@@ -58,17 +58,6 @@ const FilterDateInput = ({
       }}
     >
       <Button
-        variant="primary"
-        onClick={() => {
-          shouldCloseRef.current = true;
-          onChange(tempValue);
-          pickerRef.current?.closeCalendar();
-        }}
-      >
-        Onayla
-      </Button>
-
-      <Button
         variant="secondary"
         onClick={() => {
           shouldCloseRef.current = true;
@@ -78,9 +67,21 @@ const FilterDateInput = ({
       >
         Kapat
       </Button>
+      <Button
+        variant="primary"
+        onClick={() => {
+          shouldCloseRef.current = true;
+          onChange(tempValue);
+          pickerRef.current?.closeCalendar();
+        }}
+      >
+        Seç
+      </Button>
     </div>
   );
-
+useEffect(() => {
+setTempValue(value ? new DateObject(value as any) : null);
+}, [value]);
   return (
     <div className="date-input">
       {label && (

@@ -118,7 +118,7 @@ export const EnergizeDrawer = ({
                 dateFormat="YYYY/MM/DD HH:mm:ss"
                 value={field.value}
                 hideSeconds={false}
-                minDate={minDate}
+                minDate={new Date(minDate)}
                 hasTime
                 minuteStep={1}
                 onChange={(val: any) => {

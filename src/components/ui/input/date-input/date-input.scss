@@ -79,3 +79,24 @@
     border: none;
   }
 }
+.bg-dark.rmdp-wrapper,
+.bg-dark .rmdp-month-picker,
+.bg-dark .rmdp-year-picker,
+.bg-dark .rmdp-time-picker div input,
+.rmdp-container .bg-dark.ep-arrow::after {
+  color: #c4c7ca;
+  background-color: var(--bg-primary) !important;
+}
+.rmdp-shadow {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2) !important;
+  border: solid 1px var(--border-secondary) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.rmdp-ep-shadow:after {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid var(--border-secondary) !important;
+}
+.rmdp-border-bottom {
+    border-bottom: 1px solid var(--border-secondary) !important;
+}

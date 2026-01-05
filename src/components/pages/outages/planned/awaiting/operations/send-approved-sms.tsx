@@ -1,7 +1,10 @@
 import { NotificationModal } from "@/components/ui/notification/notification-modal/notification-modal";
+import Table from "@/components/ui/Table/table";
+import { sendApprovedTableColumns } from "@/helpers/data/outage/planned/send-approved-table";
 import { useSendApprovedSms } from "@/hooks/outage/planned-outage/use-send-approved-sms";
+import { useTableColumns } from "@/hooks/use-table-columns";
 import { useToast } from "@/providers/toast-provider";
-import {  JSX } from "react";
+import { JSX, useState } from "react";
 
 interface SendApprovedSmsProps {
   modalValues?: {
@@ -9,7 +12,7 @@ interface SendApprovedSmsProps {
     type: string;
     text?: JSX.Element | null;
     description: string;
-    values?:any;
+    values?: any;
   };
   isOpen: boolean;
   onClose: () => void;
@@ -23,13 +26,38 @@ export const SendApprovedSms = ({
   title,
   onCancel,
 }: SendApprovedSmsProps) => {
+  const tableName = "send-approved-sms";
   const { showToast } = useToast();
   const sendSmsMutation = useSendApprovedSms();
+
+  const [selectedRows, setSelectedRows] = useState<number[]>(() =>
+    Array.isArray(modalValues?.values?.[1]) ? modalValues.values[1] : []
+  );
+
+  const selectRowsHandler = (id: number, isAll = false) => {
+    if (isAll) {
+      if (selectedRows.length === modalValues?.values?.[1]?.length) {
+        setSelectedRows([]);
+      } else {
+        setSelectedRows(modalValues?.values?.[1]?.map((r: any) => r));
+      }
+      return;
+    }
+
+    setSelectedRows((prev) =>
+      prev.includes(id) ? prev.filter((rowId) => rowId !== id) : [...prev, id]
+    );
+  };
+
+  const { columnOrder, setColumnOrder, effectiveColumns } = useTableColumns({
+    tableName,
+    allColumns: sendApprovedTableColumns,
+  });
 
   const onConfirm = () => {
     sendSmsMutation.mutate(
       {
-        list: modalValues?.values?.[1],
+        list: selectedRows,
       },
       {
         onSuccess: (data) => {
@@ -62,38 +90,26 @@ export const SendApprovedSms = ({
       cancelButtonText="Vazgeç"
       footerType="confirmationNotif"
       description={modalValues?.description}
-      disabled={modalValues?.values?.[1]?.length < 1}
+      disabled={modalValues?.values?.[1]?.length < 1 || selectedRows?.length < 1}
       modalSize="md"
     >
       <div className="operation-send-approved-sms-body">
         <div className="operation-send-approved-sms-body__button-list">
-          {/* {modalValues?.values?.[1]?.map((row: any, index: any) => (
-            <Fragment key={row}>
-              <span
-                className="operation-send-approved-sms-body__item-id"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  dispatch(
-                    openDrawer({
-                      title: "TBC524",
-                      type: "plannedOutage",
-                      id: row,
-                      rowData: row,
-                    })
-                  );
-                  onClose();
-                }}
-              >
-                {row}
-              </span>
-              {index !== modalValues?.values?.[1]?.length - 1 && <>, </>}
-            </Fragment>
-          ))}
-          {` numaralı planlı kesintiyi onayladınız.SMS gönderilsin mi?`} */}
-          {modalValues?.text}
+          <Table
+            data={modalValues?.values?.[0]?.items ?? []}
+            columns={effectiveColumns}
+            idKey={"id"}
+            hasPagination={false}
+            selectRowsHandler={selectRowsHandler}
+            hasCheckbox
+            selectedRows={selectedRows}
+            columnOrder={columnOrder}
+            setColumnOrder={setColumnOrder}
+          />
+
+          {/* {modalValues?.text} */}
         </div>
       </div>
     </NotificationModal>
   );
 };
-{/* {` numaralı planlı kesintiyi onayladınız.Bu kesintiden 1000 abone etkilenecektir. SMS gönderilsin mi?`} */}

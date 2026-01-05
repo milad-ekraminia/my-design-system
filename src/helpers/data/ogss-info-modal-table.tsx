@@ -96,6 +96,7 @@ export const thirdColumns = {
           style={{
             borderRadius: "100%",
             fontSize: "8px",
+            color:'var(--text-secondary-700)'
           }}
         >
           SC
@@ -111,6 +112,7 @@ export const thirdColumns = {
           style={{
             borderRadius: "100%",
             fontSize: "8px",
+            color:'var(--text-secondary-700)'
           }}
         >
           OS
@@ -258,32 +260,32 @@ export const fifthColumns = {
     {
       title: "Ağaç İçersinde Arama",
       id: 1,
-      bg: "#FEE4E2",
-      color: "#B42318",
+      bg: "var(--utility-error-100)",
+      color: "var(--utility-error-700)",
     },
     {
       title: "İzleme Sistemleri",
       id: 2,
-      bg: "#D1E9FF",
-      color: "#175CD3",
+      bg: "var(--utility-brand-100)",
+      color: "var(--utility-brand-700)",
     },
     {
       title: "İşaretlenmiş Bildirim",
       id: 3,
-      bg: "#DCFAE6",
-      color: "#079455",
+      bg: "var(--utility-success-100)",
+      color: "var(--utility-success-700)",
     },
     {
       title: "İşaretlenmiş Bildirim",
       id: 4,
-      bg: "#FFE6D5",
-      color: "#E62E05",
+      bg: "var(--utility-error-100)",
+      color: "var(--utility-error-700)",
     },
     {
       title: "İşaretlenmiş İzlenen Cihaz",
       id: 5,
-      bg: "#D5D9EB",
-      color: "#363F72",
+      bg: "var(--utility-gray-blue-200)",
+      color: "var(--utility-gray-blue-700)",
     },
   ],
 };

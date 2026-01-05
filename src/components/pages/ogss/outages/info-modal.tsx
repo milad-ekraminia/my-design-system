@@ -21,7 +21,7 @@ export const InfoModal = ({
       <div className="modal-info-container">
         <div className="modal-info-container__header">
           <div className="icon">
-            <AlertSvg stroke="#079455" />
+            <AlertSvg stroke="var(--utility-success-700)" />
           </div>
           <span className="title">Hücre Gösterim Bilgileri</span>
         </div>

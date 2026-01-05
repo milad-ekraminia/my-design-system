@@ -147,14 +147,14 @@ export const EnergizeDrawer = ({
           {/* Select fields */}
           {[
             {
-              name: "outageCause",
+              name: "outageReason",
               label: "Kesinti Nedeni",
-              options: enumToOptions(OutageCauseTypes),
+              options: enumToOptions(OutageReasonTypes),
             },
             {
-              name: "outageReason",
+              name: "outageCause",
               label: "Kesinti Sebebi",
-              options: enumToOptions(OutageReasonTypes),
+              options: enumToOptions(OutageCauseTypes),
             },
             {
               name: "outageSource",

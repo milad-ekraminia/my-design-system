@@ -43,8 +43,8 @@ export const ListSideBar = () => {
   const [activeTab, setActiveTab] = useState("active");
   const [chosenValue, setChosenValue] = useState(selectOptions[0].value);
   const [inputValue, setInputValue] = useState("");
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
@@ -60,17 +60,17 @@ export const ListSideBar = () => {
     [activeTab]
   );
   useEffect(() => {
-      const noSearchFilters =
-        !inputValue && !startDate && !endDate && !hasSearched;
-          if (noSearchFilters) {
-
-    applyFilter.mutate({
-      appliedFilters: defaultFilters,
-      page: 1,
-      pageSize: 20,
-      isActive: activeTab === "active",
-      sorting:'id'
-    })}
+    const noSearchFilters =
+      !inputValue && !startDate && !endDate && !hasSearched;
+    if (noSearchFilters) {
+      applyFilter.mutate({
+        appliedFilters: defaultFilters,
+        page: 1,
+        pageSize: 20,
+        isActive: activeTab === "active",
+        sorting: "id",
+      });
+    }
   }, [activeTab]);
   const handleSelectChange = (value: string) => {
     const numericValue = Number(value);
@@ -230,13 +230,13 @@ export const ListSideBar = () => {
         </Button>
       </div>
       <div className="list-sidebar__list">
-        {isPending && <div>Loading...</div>}
+        {isPending && <div className="list-sidebar__empty">Yükleniyor...</div>}
         {isSuccess &&
           data?.data?.items?.map((item: any) => (
             <ListItem key={item.id} data={item} />
           ))}
         {isSuccess && data?.data?.items?.length === 0 && (
-          <div>sonuç bulunamadı</div>
+          <div className="list-sidebar__empty">Sonuç bulunamadı</div>
         )}
       </div>
       {isSuccess && data?.data?.items?.length > 0 && (

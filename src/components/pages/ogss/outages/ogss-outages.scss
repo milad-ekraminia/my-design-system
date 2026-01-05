@@ -93,20 +93,7 @@
         // max-height: 100%;
         flex: 1 1 0; // grow to fill remaining space
         min-height: 0; // key for flexbox scroll
-        &::-webkit-scrollbar {
-          width: 16px;
-        }
 
-        &::-webkit-scrollbar-track {
-          background-color: white;
-        }
-
-        &::-webkit-scrollbar-thumb {
-          background-color: #e9eef5;
-          border-radius: 15px;
-          border: 5px solid white;
-          background-clip: padding-box;
-        }
         &-item {
           @include flex-center(flex-start, flex-start);
           padding: var(--spacing-xl);
@@ -185,6 +172,12 @@
             gap: 0;
           }
         }
+      }
+      &__empty {
+        @include flex-center(center, center);
+        color: var(--text-secondary-700);
+        font-size: var(--font-size-text-sm);
+        height: 100%;
       }
     }
     .outage-tree-wrapper {

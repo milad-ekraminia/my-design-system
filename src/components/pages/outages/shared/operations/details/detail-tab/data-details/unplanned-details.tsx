@@ -73,8 +73,11 @@ export const UnplannedDetails = ({
       }
     );
   }, [sendWorkOrderNow, data?.outageId]);
-  const isAvailable =
+
+  const isOutageDetailChangeAvailable =
     data?.outageStatusTypeId === 1 || data?.outageStatusTypeId === 3;
+
+  const isTimeChangeAvailable = data?.outageStatusTypeId === 3;
   return (
     <div className="data-details">
       <div className="data-details__item">
@@ -89,15 +92,19 @@ export const UnplannedDetails = ({
             <button
               // className="header-action"
               className={getClassNames("header-action", [
-                [!isAvailable, "disabled"],
+                [!isOutageDetailChangeAvailable, "disabled"],
               ])}
               onClick={() => {
                 setEditShowShowModal(true);
               }}
-              disabled={!isAvailable}
+              disabled={!isOutageDetailChangeAvailable}
             >
               <EditPenSvg
-                stroke={!isAvailable ? "var(--fg-disabled)" : undefined}
+                stroke={
+                  !isOutageDetailChangeAvailable
+                    ? "var(--fg-disabled)"
+                    : undefined
+                }
               />
               <span>Düzenle</span>
               <div className="header-action-tooltip">
@@ -196,16 +203,29 @@ export const UnplannedDetails = ({
                 <div className="icon">
                   <ClockSvg stroke="#1570EF" />
                 </div>
-                <span className="title">Zaman Detayları </span>
+                <span className="title">Zaman Detayları</span>
               </div>
+
               <button
-                className={getClassNames("header-action", [])}
+                className={getClassNames("header-action", [
+                  [!isTimeChangeAvailable, "disabled"],
+                ])}
                 onClick={() => {
                   setOpenDrawer(true);
                 }}
+                disabled={!isTimeChangeAvailable}
               >
-                <EditPenSvg />
+                <EditPenSvg
+                  stroke={
+                    !isTimeChangeAvailable ? "var(--fg-disabled)" : undefined
+                  }
+                />
                 <span>Düzenle</span>
+                <div className="header-action-tooltip">
+                  <span className="text">
+                    Yalnızca kapalı durumundaki kesintiler için kullanılabilir.
+                  </span>
+                </div>
               </button>
             </div>
           </div>

@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.23.0] - 2025-12-31
+
+- Grid filtreleri güncellendi.
+- Tüm projede Açıklama alanları zorunlu hale getirildi.
+- Plansız Kesintiler - Zaman Detayları - Düzenle - Sadece kapalı kesintiler için aktif hale getirildi.
+
+## [1.22.0] - 2025-12-31
+
+- Haritalar - Context menu added to map objects.
+- Haritalar - Bookmark bar added to right side and search results can be bookmarked.
+- Haritalar - Layer visibility settings are persisted in local storage.
+- Haritalar - New home button placed above zoom buttons.
+- Haritalar - Topology buttons row (Upstream, Downstream, +, -, x) and stream results will now only appear for:
+- Haritalar - transformer, separator, circuitbreaker, distribution_box, lv_breaker, outage, notification.
+- Haritalar - Component-detail API will now only be called for topology layers in feature popup.
+- Haritalar - Layer clusters will show "1" instead of an empty circle.
+- Haritalar - Made cluster icons unclickable to prevent popup.
+- Haritalar - Made rekortman thumbnail in the layer tree green line.
+
+## [1.21.0] - 2025-12-30
+
+- [863](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/866/) Kesintiler - Log Detayı - New Columns
+- Planlı Kesintiler - Onaylanmış Planlı Kesinti Sayısı - İstekteki parametre 5 yerine 2 olarak güncellendi.
+- Kesinti Nedeni reason, Kesinti Sebebi cause olarak güncellendi. Sıralama ve kullanımları kontrol edildi.
+- Kesinti Detay - Kesinti Kaynağı ve Etkilenen abone sayısı yerleşimleri güncellendi.
+
 ## [1.20.0] - 2025-12-29
 
 - [865](https://dev.azure.com/AtollaSOMS/SomsPM/_workitems/edit/865/) Planlı Kesintiler - Kesinti İptal - İptal nedeni kaldırılacak, açıklama zorunlu olacak.

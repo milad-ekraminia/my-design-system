@@ -8,7 +8,7 @@ import { TimedPlannedOutageCardSvg } from "@/assets/icons/timed-planned-outage-c
 
 const PlannedOutageCards = () => {
   const response = usePlannedOutageCards({
-    status: [1, 5, 3],
+    status: [1, 2, 3],
   });
 
   const cardConfigs = [

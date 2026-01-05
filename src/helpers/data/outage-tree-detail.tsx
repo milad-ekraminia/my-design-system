@@ -34,7 +34,7 @@ const CityFilter = ({
   const provinceOptions = provinceList.map((province) => ({
     id: province.ilKodu,
     displayName: province.ilAdi,
-    value: province.ilKodu,
+    value: province.ilAdi,
   }));
 
   return (
@@ -70,7 +70,7 @@ const DistrictFilter = ({
   const districtOptions = districtList.map((district) => ({
     id: district.ilceKodu,
     displayName: district.ilceAdi,
-    value: district.ilceKodu,
+    value: district.ilceAdi,
   }));
 
   return (

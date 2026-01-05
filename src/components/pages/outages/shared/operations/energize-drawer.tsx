@@ -17,10 +17,10 @@ import { useEnergyTimeLimit } from "@/hooks/outage/use-energy-time-limit";
 import { Loader } from "@/components/ui/loader/loader";
 
 const schema = yup.object().shape({
-  outageReason: yup.string().required("Kesinti sebebi zorunludur."),
-  outageCause: yup.string().required("Kesinti kaynağı zorunludur."),
-  outageSource: yup.string().required("Kesintinin nesne türü zorunludur."),
-  energizeTime: yup.string().required("Kesinti Bitiş Zamanı zorunludur."),
+  outageReason: yup.string().required("Kesinti nedeni zorunludur."),
+  outageCause: yup.string().required("Kesinti sebebi zorunludur."),
+  outageSource: yup.string().required("Kesinti kaynağı zorunludur."),
+  energizeTime: yup.string().required("Kesinti bitiş zamanı zorunludur."),
 });
 
 interface EnergyDrawerProps {

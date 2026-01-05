@@ -70,7 +70,7 @@ const FilterBox = ({ setOutageNumber, outageNumber }: FilterBoxProps) => {
             label={selectOptions[chosenValue - 1]?.displayName}
             placeholder={`${
               selectOptions[chosenValue - 1]?.displayName
-            }si giriniz`}
+            } giriniz`}
           />
         )}
         <Button variant="primary">Ara</Button>

@@ -84,8 +84,12 @@ export const EnergizeDrawer = ({
           reset();
           setIsDrawerOpen(false);
         },
-        onError: () => {
-          showToast("İşlem Başarısız", "error");
+        onError: (error: any) => {
+          console.log("🚀 ~ onSubmit ~ error:", error);
+          const responseMessage =
+            error?.data?.error?.message ?? "İşlem Başarısız"; // Fallback message
+
+          showToast(responseMessage, "error");
         },
       }
     );

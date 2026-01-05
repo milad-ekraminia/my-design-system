@@ -61,7 +61,6 @@ const SimulationTree = ({
         error?.data?.error?.message,
         (String(error?.data?.error?.type).toLowerCase() as any) ?? "success"
       );
-      console.log(error);
     }
   };
 

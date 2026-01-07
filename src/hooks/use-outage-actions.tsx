@@ -93,7 +93,7 @@ export const useOutageActions = (
     onSuccess,
   }: {
     chosenRows: number[];
-    formValues?: { reason: number; description?: string };
+    formValues?: { reason?: number; description?: string };
     onSuccess?: any;
   }) => {
     if (modalValues.type === "cancel-notif") {
@@ -133,7 +133,7 @@ export const useOutageActions = (
           deleteOutageMutation.mutate(
             {
               list: chosenRows,
-              status: formValues?.reason,
+              status: formValues?.reason as number,
               description: formValues?.description,
             },
             {

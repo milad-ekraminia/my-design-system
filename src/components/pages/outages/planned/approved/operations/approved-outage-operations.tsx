@@ -35,12 +35,13 @@ interface OperationsProps {
     onSuccess,
   }: {
     chosenRows: number[];
-    formValues?: { reason: number; description?: string };
+    formValues?: { reason?: number; description?: string };
     onSuccess?: any;
   }) => void;
   handleCancel: () => void;
   modalSizeHanlder: () => void;
   closeDrawer: () => void;
+  plannedOutageConfirmPending: boolean;
 }
 export const ApprovedOutageOperations = ({
   selectedRows = [],
@@ -59,8 +60,8 @@ export const ApprovedOutageOperations = ({
   handleCancel,
   modalSizeHanlder,
   closeDrawer,
+  plannedOutageConfirmPending,
 }: OperationsProps) => {
-
   return (
     <>
       <DropdownWrapper
@@ -88,6 +89,7 @@ export const ApprovedOutageOperations = ({
         />
       </DropdownWrapper>
       <OutageOperationSections
+        plannedOutageConfirmPending={plannedOutageConfirmPending}
         selectedRows={selectedRows}
         isModalOpen={isModalOpen}
         isDrawerOpen={isDrawerOpen}

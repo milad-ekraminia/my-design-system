@@ -73,6 +73,7 @@ const PlannedOutageApprovedTable = () => {
     handleConfirm,
     optionsHandler,
     setIsDrawerOpen,
+    plannedOutageConfirmPending,
   } = useOutageActions("approved", setSelectedRows);
   useEffect(() => {
     setRefetchCallback(refetch);
@@ -253,6 +254,7 @@ const PlannedOutageApprovedTable = () => {
         closeDrawer={closeDrawer}
         cancelationStep={cancelationStep}
         outageData={data?.items ?? []}
+        plannedOutageConfirmPending={plannedOutageConfirmPending}
       />
     </>
   );

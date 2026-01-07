@@ -55,7 +55,7 @@ interface OutageTableHeaderProps {
     onSuccess,
   }: {
     chosenRows: number[];
-    formValues?: { reason: number; description?: string };
+    formValues?: { reason?: number; description?: string };
     onSuccess?: any;
   }) => void;
   handleCancel: () => void;
@@ -135,6 +135,7 @@ const OutageTableHeader = ({
           )
         : approvedShowOperations && (
             <ApprovedOutageOperations
+              plannedOutageConfirmPending={plannedOutageConfirmPending}
               selectedRows={selectedRows}
               outageData={outageData}
               optionsHandler={optionsHandler}

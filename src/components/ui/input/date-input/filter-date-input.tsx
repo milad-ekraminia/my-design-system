@@ -47,41 +47,44 @@ const FilterDateInput = ({
     value ? new DateObject(value as any) : null
   );
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const FooterButtons = ({ position }: { position?: string }) => (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        padding: "8px",
-        gap: "10px",
-        backgroundColor: "transparent",
-      }}
-    >
-      <Button
-        variant="secondary"
-        onClick={() => {
-          shouldCloseRef.current = true;
-          setTempValue(value ? new DateObject(value as any) : null);
-          pickerRef.current?.closeCalendar();
+  const FooterButtons = ({ position }: { position?: string }) => {
+    console.log("🚀 ~ FooterButtons ~ position:", position)
+    return (
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          padding: "8px",
+          gap: "10px",
+          backgroundColor: "transparent",
         }}
       >
-        Kapat
-      </Button>
-      <Button
-        variant="primary"
-        onClick={() => {
-          shouldCloseRef.current = true;
-          onChange(tempValue);
-          pickerRef.current?.closeCalendar();
-        }}
-      >
-        Seç
-      </Button>
-    </div>
-  );
-useEffect(() => {
-setTempValue(value ? new DateObject(value as any) : null);
-}, [value]);
+        <Button
+          variant="secondary"
+          onClick={() => {
+            shouldCloseRef.current = true;
+            setTempValue(value ? new DateObject(value as any) : null);
+            pickerRef.current?.closeCalendar();
+          }}
+        >
+          Kapat
+        </Button>
+        <Button
+          variant="primary"
+          onClick={() => {
+            shouldCloseRef.current = true;
+            onChange(tempValue);
+            pickerRef.current?.closeCalendar();
+          }}
+        >
+          Seç
+        </Button>
+      </div>
+    );
+  };
+  useEffect(() => {
+    setTempValue(value ? new DateObject(value as any) : null);
+  }, [value]);
   return (
     <div className="date-input">
       {label && (

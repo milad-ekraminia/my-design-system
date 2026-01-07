@@ -53,7 +53,7 @@ const TableHeaderMemo = ({
   hasRadio,
   appliedFilters = [],
   onFilterChange,
-  onFilterSubmit,
+  onFilterSubmit: _onFilterSubmit,
   removeFilterByKey,
   currentSort,
   onSortChange,
@@ -203,7 +203,9 @@ const TableHeaderMemo = ({
                             toggleBtn={
                               <FilterSvg
                                 stroke={
-                                  currentFilter ? "var(--fg-brand-primary-600)" : undefined
+                                  currentFilter
+                                    ? "var(--fg-brand-primary-600)"
+                                    : undefined
                                 }
                               />
                             }

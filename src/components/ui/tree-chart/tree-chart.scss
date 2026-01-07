@@ -31,6 +31,8 @@
     align-items: center;
     display: flex;
     height: 100%;
+    color: var(--text-secondary-700);
+    font-size: var(--font-size-text-sm);
   }
   & > .container {
     height: 90%;

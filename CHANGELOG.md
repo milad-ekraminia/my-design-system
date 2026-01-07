@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.27.0] - 2025-01-06
+
+- Dashboard - Kesintiler/Bildirimler Tab - Tüm ilçe görünümü il ile değiştirildi. Tıklandığında ilgili ilçe seçimi yapılması sağlandı. (Backend kesintiler tabi için güncelleme yapacak. Şu an il tooltipinde aktif planlı ve aktif plansız sayıları 0 görünüyor.)
+- Bildirimler - Grid - Operasyon Merkezi kolon filtresi seçilebilir olarak güncellendi.
+- Planlı Kesintiler - Grid - Kesinti Kaynağı - Filter - Enum seçenekleri seçilebilir olarak güncellendi.
+
 ## [1.26.0] - 2025-01-05
 
 - [867](https://dev.azure.com/AtollaSOMS/AtollaSomsFrontend/_workitems/edit/867/) Grid Filtre - Gün seçimi altına kapatma butonu eklendi.

@@ -96,7 +96,7 @@ export const thirdColumns = {
           style={{
             borderRadius: "100%",
             fontSize: "8px",
-            color:'var(--text-secondary-700)'
+            color: "var(--text-secondary-700)",
           }}
         >
           SC
@@ -112,7 +112,7 @@ export const thirdColumns = {
           style={{
             borderRadius: "100%",
             fontSize: "8px",
-            color:'var(--text-secondary-700)'
+            color: "var(--text-secondary-700)",
           }}
         >
           OS
@@ -260,32 +260,32 @@ export const fifthColumns = {
     {
       title: "Ağaç İçersinde Arama",
       id: 1,
-      bg: "var(--utility-error-100)",
-      color: "var(--utility-error-700)",
+      bg: "var(--utility-error-50)",
+      border: "var(--utility-error-200)",
     },
     {
       title: "İzleme Sistemleri",
       id: 2,
-      bg: "var(--utility-brand-100)",
-      color: "var(--utility-brand-700)",
+      bg: "var(--utility-brand-50)",
+      border: "var(--utility-brand-200)",
     },
     {
       title: "İşaretlenmiş Bildirim",
       id: 3,
-      bg: "var(--utility-success-100)",
-      color: "var(--utility-success-700)",
+      bg: "var(--utility-success-50)",
+      border: "var(--utility-success-200)",
     },
     {
-      title: "İşaretlenmiş Bildirim",
+      title: "İşaretlenmiş Kesinti",
       id: 4,
-      bg: "var(--utility-error-100)",
-      color: "var(--utility-error-700)",
+      bg: "var(--utility-warning-50)",
+      border: "var(--utility-warning-200)",
     },
     {
       title: "İşaretlenmiş İzlenen Cihaz",
       id: 5,
-      bg: "var(--utility-gray-blue-200)",
-      color: "var(--utility-gray-blue-700)",
+      bg: "var(--utility-gray-blue-100)",
+      border: "var(--utility-gray-blue-200)",
     },
   ],
 };

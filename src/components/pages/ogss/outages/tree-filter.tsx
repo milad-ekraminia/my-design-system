@@ -54,14 +54,15 @@ export const TreeFilter = ({
             onClick={() => {
               dispatch(popLastTreeSearch());
             }}
-          >
-            <CornerUpLeftSvg />
-          </Button>
+            leftIcon={<CornerUpLeftSvg stroke="var(--button-secondary-fg)" />}
+          />
         ) : null}
         {hasAnyHighlights() ? (
-          <Button variant="secondary" onClick={onClearSearch}>
-            <TrashSvg stroke="#344054" />
-          </Button>
+          <Button
+            variant="secondary"
+            onClick={onClearSearch}
+            leftIcon={<TrashSvg stroke="var(--button-secondary-fg)" />}
+          />
         ) : null}
       </div>
       <div className="action-groups">

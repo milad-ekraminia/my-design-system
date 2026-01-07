@@ -34,7 +34,7 @@ export const ActionRows = ({
         <Button
           type="button"
           variant="secondary"
-          leftIcon={<AlertSvg width="20" height="20" stroke="#344054" />}
+          leftIcon={<AlertSvg width="20" height="20" stroke="var(--button-secondary-fg)" />}
           onClick={() => setShowInformation(true)}
         />
       </Tooltip>
@@ -42,7 +42,7 @@ export const ActionRows = ({
         <Button
           type="button"
           variant="secondary"
-          leftIcon={<ExpandSvg stroke="#344054" />}
+          leftIcon={<ExpandSvg stroke="var(--button-secondary-fg)" />}
           onClick={() => setShhowFull(!showFull)}
         />
       </Tooltip>
@@ -50,7 +50,7 @@ export const ActionRows = ({
         <Button
           type="button"
           variant="secondary"
-          leftIcon={<RotateTreeSVG stroke="#344054" />}
+          leftIcon={<RotateTreeSVG stroke="var(--button-secondary-fg)" />}
           onClick={() =>
             setRotate((prev) =>
               prev === "vertical" ? "horizontal" : "vertical"
@@ -62,7 +62,7 @@ export const ActionRows = ({
         <Button
           type="button"
           variant="secondary"
-          leftIcon={<ArrowCircleBrokenSVG stroke="#344054" />}
+          leftIcon={<ArrowCircleBrokenSVG stroke="var(--button-secondary-fg)" />}
           onClick={() => setGoUp(!goUp)}
         />
       </Tooltip>
@@ -72,7 +72,7 @@ export const ActionRows = ({
         <Button
           type="button"
           variant="secondary"
-          leftIcon={showUnWatched ? <EyeSvg /> : <EyeOffSvg />}
+          leftIcon={showUnWatched ? <EyeSvg stroke="var(--button-secondary-fg)"/> : <EyeOffSvg stroke="var(--button-secondary-fg)"/>}
           onClick={() => setShowUnWatched(!showUnWatched)}
         />
       </Tooltip>

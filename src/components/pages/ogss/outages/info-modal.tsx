@@ -136,9 +136,10 @@ export const InfoModal = ({
                     key={item.title}
                     style={{
                       background: item.bg,
-                      color: item.color,
+                      border: `1px solid ${item.border}`,
                       padding: "8px 12px",
                       borderRadius: "4px",
+                      color: "var(--text-primary-900)",
                     }}
                   >
                     <span className="title">{item.title}</span>

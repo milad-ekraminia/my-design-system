@@ -92,23 +92,23 @@
         width: 100%;
         height: 100%;
         .node-tree-search {
-          background-color: #fbcfcb;
+          background-color: var(--utility-error-50);
         }
 
         .node-monitoring {
-          background-color: #bfdef8;
+          background-color: var(--utility-brand-50);
         }
 
         .node-notification {
-          background-color: #bee3ab;
+          background-color: var(--utility-success-50);
         }
 
         .node-outage {
-          background-color: #fad1a3;
+          background-color: var(--utility-error-50);
         }
 
         .node-device {
-          background-color: #e4cef7;
+          background-color: var(--utility-gray-blue-100);
         }
       }
     }

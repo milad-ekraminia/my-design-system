@@ -6,7 +6,7 @@
 
   .tooltip {
     display: none;
-    background-color: var(--base-black);
+    background-color: var(--bg-primary-solid);
     padding: var(--spacing-md) var(--spacing-md);
     border-radius: var(--radius-md);
     position: absolute;
@@ -14,7 +14,7 @@
     left: 50%;
     transform: translateX(-50%);
     width: fit-content;
-    @include text-style(base-white, text-xs, 400, text-xs);
+    @include text-style(text-white, text-xs, 600, text-xs);
     text-align: center;
     white-space: nowrap;
     z-index: 1000;
@@ -28,7 +28,7 @@
       rotate: 180deg;
       border-width: 6px;
       border-style: solid;
-      border-color: var(--base-black) transparent transparent transparent;
+      border-color: var(--bg-primary-solid) transparent transparent transparent;
     }
 
   }

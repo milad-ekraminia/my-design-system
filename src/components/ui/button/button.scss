@@ -151,9 +151,9 @@
     right: 0;
     width: 160px;
     padding: var(--spacing-md);
-    background-color: var(--base-black);
+    background-color: var(--bg-primary-solid);
     border-radius: var(--radius-md);
-    @include text-style(base-white, text-xs, 400, text-xs);
+    @include text-style(text-white, text-xs, 400, text-xs);
     text-align: center;
     z-index: 10;
     pointer-events: none;
@@ -166,7 +166,7 @@
       transform: translateX(-50%);
       border-width: 6px;
       border-style: solid;
-      border-color: var(--base-black) transparent transparent transparent;
+      border-color: var(--bg-primary-solid) transparent transparent transparent;
     }
   }
 

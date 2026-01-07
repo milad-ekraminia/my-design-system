@@ -75,13 +75,24 @@ export function energyColors(energyDataDatum: { mainOrSubOutage: number }) {
 
 export function PowerIconCreator(energyState: string) {
   if (energyState == "Alt Kesinti") {
-    return "var(--color-tree-warning)";
+    return "var(--utility-orange-100)";
   } else if (energyState === "Ana Kesinti") {
-    return "var(--color-tree-error)";
+    return "var(--utility-error-100)";
   } else if (energyState === "Etkilenen Nokta") {
-    return "var(--color-tree-error-light_2)";
+    return "var(--utility-warning-100)";
   } else if (energyState === "Enerji Var") {
-    return "var(--color-tree-success)";
+    return "var(--utility-success-100)";
+  }
+}
+export function PowerIconStrokeCreator(energyState: string) {
+  if (energyState == "Alt Kesinti") {
+    return "var(--utility-orange-700)";
+  } else if (energyState === "Ana Kesinti") {
+    return "var(--utility-error-700)";
+  } else if (energyState === "Etkilenen Nokta") {
+    return "var(--utility-warning-500)";
+  } else if (energyState === "Enerji Var") {
+    return "var(--utility-success-700)";
   }
 }
 export function lightenColor(varName: string, percent: number) {
@@ -103,7 +114,12 @@ export function lightenColor(varName: string, percent: number) {
 
   return (
     "#" +
-    ((1 << 24) + (Math?.round(r) << 16) + (Math?.round(g) << 8) + Math?.round(b))
+    (
+      (1 << 24) +
+      (Math?.round(r) << 16) +
+      (Math?.round(g) << 8) +
+      Math?.round(b)
+    )
       .toString(16)
       .slice(1)
   );

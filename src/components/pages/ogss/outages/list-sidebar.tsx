@@ -10,6 +10,7 @@ import Pagination from "@/components/ui/Table/pagination/Pagination";
 import { useOutageByFilter } from "@/hooks/ogss/outage/use-outage-by-filter";
 import DateInput from "@/components/ui/input/date-input/date-input";
 import { getTodayRange } from "@/helpers/get-today-range";
+import { Spinner } from "@/components/ui/loader/spinner/spinner";
 
 const tabs = [
   { id: 0, title: "Aktif Kesintiler", active: true, value: "active" },
@@ -43,8 +44,8 @@ export const ListSideBar = () => {
   const [activeTab, setActiveTab] = useState("active");
   const [chosenValue, setChosenValue] = useState(selectOptions[0].value);
   const [inputValue, setInputValue] = useState("");
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
@@ -60,17 +61,17 @@ export const ListSideBar = () => {
     [activeTab]
   );
   useEffect(() => {
-      const noSearchFilters =
-        !inputValue && !startDate && !endDate && !hasSearched;
-          if (noSearchFilters) {
-
-    applyFilter.mutate({
-      appliedFilters: defaultFilters,
-      page: 1,
-      pageSize: 20,
-      isActive: activeTab === "active",
-      sorting:'id'
-    })}
+    const noSearchFilters =
+      !inputValue && !startDate && !endDate && !hasSearched;
+    if (noSearchFilters) {
+      applyFilter.mutate({
+        appliedFilters: defaultFilters,
+        page: 1,
+        pageSize: 20,
+        isActive: activeTab === "active",
+        sorting: "id",
+      });
+    }
   }, [activeTab]);
   const handleSelectChange = (value: string) => {
     const numericValue = Number(value);
@@ -223,20 +224,22 @@ export const ListSideBar = () => {
       </div>
       <div className="list-sidebar__actions">
         <Button variant="secondary">
-          <DownloadSvg stroke="#344054" />
+          <DownloadSvg stroke="var(--button-secondary-fg)" />
         </Button>
         <Button variant="secondary">
-          <RefreshSvg stroke="#344054" />
+          <RefreshSvg stroke="var(--button-secondary-fg)" />
         </Button>
       </div>
       <div className="list-sidebar__list">
-        {isPending && <div>Loading...</div>}
+        {isPending && (
+          <div className="list-sidebar__list-empty"><Spinner /></div>
+        )}
         {isSuccess &&
           data?.data?.items?.map((item: any) => (
             <ListItem key={item.id} data={item} />
           ))}
         {isSuccess && data?.data?.items?.length === 0 && (
-          <div>sonuç bulunamadı</div>
+          <div className="list-sidebar__list-empty">sonuç bulunamadı</div>
         )}
       </div>
       {isSuccess && data?.data?.items?.length > 0 && (

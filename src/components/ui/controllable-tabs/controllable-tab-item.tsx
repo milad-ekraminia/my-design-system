@@ -40,7 +40,7 @@ export const ControllableTabItem = ({
           }
         }}
       >
-        <RefreshSvg stroke={isActive ? "#344054" : undefined} />
+        <RefreshSvg stroke={isActive ? "var(--fg-secondary-700)" : undefined} />
       </button>
       <button
         type="button"
@@ -48,7 +48,7 @@ export const ControllableTabItem = ({
           deleteHandler();
         }}
       >
-        <CloseSvg stroke={isActive ? "#344054" : undefined} />
+        <CloseSvg stroke={isActive ? "var(--fg-secondary-700)" : undefined} />
       </button>
     </div>
   );

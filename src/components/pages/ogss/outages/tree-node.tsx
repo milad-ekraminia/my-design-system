@@ -4,6 +4,7 @@ import { getClassNames } from "@/helpers/get-class-names";
 import {
   energyColors,
   PowerIconCreator,
+  PowerIconStrokeCreator,
   stationTypeColors,
 } from "@/helpers/tree-utils";
 import { Orientation } from "react-d3-tree";
@@ -84,7 +85,7 @@ export const renderOutageNode = ({
                 background: PowerIconCreator(energyColors(nodeDatum)),
               }}
             >
-              <ZapSvg fill="white" stroke="white" />
+              <ZapSvg fill="white" stroke={PowerIconStrokeCreator(energyColors(nodeDatum))} />
             </span>
             <h3 className="node-secondary-title">{energyColors(nodeDatum)}</h3>
           </div>

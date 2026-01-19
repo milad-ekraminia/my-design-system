@@ -3,7 +3,8 @@ import {
   PostDateChangeNotificationImpact,
 } from "@/services/outages/unplanned-outage/post-date-change";
 import { TableFilter } from "@/types/table-filter";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
+import { useApiMutation } from "@/hooks/use-api-handler";
 interface DataParams {
   startDateTime?: string;
   endDateTime?: string;
@@ -57,7 +58,9 @@ export const useDateChangeNotificationImpact = ({
   });
 };
 export const usePostDateChange = () => {
-  return useMutation({
+  return useApiMutation({
     mutationFn: PostDateChange,
+    defaultSuccessMessage: "İşleminiz başarıyla gerçekleştirilmiştir.",
+    defaultErrorMessage: "İşlem Başarısız",
   });
 };

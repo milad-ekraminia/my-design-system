@@ -34,24 +34,19 @@ export const axiosInstance = axios.create({
 
 axiosInstance.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    // treat incoming config as CustomAxiosConfig inside interceptor
     const custom = config as CustomAxiosConfig;
 
-    // choose baseURL by custom.baseUrlKey
     if (custom.baseUrlKey && baseUrls[custom.baseUrlKey]) {
       custom.baseURL = baseUrls[custom.baseUrlKey];
     } else {
       custom.baseURL = baseUrls.main;
     }
 
-    // ensure headers object exists
     custom.headers =
       custom.headers ?? ({} as InternalAxiosRequestConfig["headers"]);
 
-    // token priority: custom.default_token -> getTokenFromStorage()
     const token = custom.default_token ?? getTokenFromStorage();
     if (token) {
-      // headers typing can be awkward — cast to any for assignment
       (custom.headers as any).Authorization = `Bearer ${token}`;
     }
 
@@ -71,7 +66,6 @@ axiosInstance.interceptors.request.use(
       if (tenantId) (custom.headers as any)["X-Tenant-ID"] = tenantId;
     }
 
-    // return as InternalAxiosRequestConfig (CustomAxiosConfig is compatible)
     return custom as InternalAxiosRequestConfig;
   },
   (error: AxiosError) => Promise.reject(error)

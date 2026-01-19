@@ -10,7 +10,7 @@ export const handleResponse = (response: AxiosResponse): any => {
       responseList: [],
     };
   }
-  if (status === 200 || status === 201 ) {
+  if (status === 200 || status === 201) {
     return response.data;
   }
 
@@ -41,12 +41,20 @@ export const handleResponse = (response: AxiosResponse): any => {
 // Handles axios errors as well
 export const handleError = (error: AxiosError): never => {
   if (error.response) {
-    console.error("API Error:", error.response.status, error.response.data);
-    handleResponse(error.response); // Reuse the same handler
+    const status = error.response.status;
+    const data = error.response.data;
+
+    console.error("API Error:", status, data);
+
+    if (status >= 400) {
+      throw error;
+    }
+
+    handleResponse(error.response);
   } else if (error.request) {
     console.error("No response received from server.");
   } else {
     console.error("Request setup error:", error.message);
   }
-  throw error; // propagate error to be handled by caller if needed
+  throw error;
 };

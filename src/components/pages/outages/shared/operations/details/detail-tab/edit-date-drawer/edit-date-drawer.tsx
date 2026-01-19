@@ -189,11 +189,7 @@ export const EditDateDrawer = ({
           onClose();
           await refetchOutageDetail();
         },
-        onError: (error: any) => {
-          const responseMessage =
-            error?.response?.data?.responseMessage ?? "İşlem Başarısız"; // Fallback message
-
-          showToast(responseMessage, "error");
+        onError: () => {
           onClose();
         },
       }

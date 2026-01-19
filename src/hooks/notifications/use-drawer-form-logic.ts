@@ -251,6 +251,7 @@ export const useDrawerFormLogic = ({
       { dataParams },
       {
         onSuccess: (response) => {
+          console.log("🚀 ~ onSubmit ~ response:", response)
           const { responseStatusCode, responseMessage } = response || {};
           const message = responseMessage || "Bilinmeyen hata";
 
@@ -278,6 +279,7 @@ export const useDrawerFormLogic = ({
           onClose();
         },
         onError: (err: any) => {
+          console.log("🚀 ~ onSubmit ~ err:", err)
           console.log(
             "mutation error",
             err?.response?.status,

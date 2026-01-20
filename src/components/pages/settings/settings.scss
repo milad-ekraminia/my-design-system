@@ -116,7 +116,7 @@
           }
         }
         .actions {
-          width: 40%;
+          width: 45%;
           @include flex-center(flex-end, flex-start);
           gap: var(--spacing-2xl);
           @include respond-to("xl") {

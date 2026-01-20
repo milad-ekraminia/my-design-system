@@ -115,7 +115,7 @@ const NotificationOperationsContent = ({
           onClick={() => {
             optionsHandler("Plansız");
           }}
-          // disabled={selectLength < 1 || !createDeduxtionStatus()}
+          disabled={selectLength < 1 || !createDeduxtionStatus()}
         >
           <div className="menu-item__tooltip-bottom">
             <span>

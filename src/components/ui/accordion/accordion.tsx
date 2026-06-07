@@ -107,4 +107,4 @@ const Accordion = ({ data, setOutageNumber, isSelected }: AccordionProps) => {
   );
 };
 
-export default Accordion;
+export { Accordion };

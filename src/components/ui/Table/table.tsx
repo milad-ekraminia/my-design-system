@@ -243,4 +243,4 @@ const Table = <T,>({
   );
 };
 
-export default Table;
+export {Table};

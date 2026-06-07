@@ -9,7 +9,7 @@ interface StepperProps {
   onClick: (index: number) => void;
 }
 
-const Stepper: React.FC<StepperProps> = ({
+export const Stepper: React.FC<StepperProps> = ({
   steps,
   activeStep = -1,
   outageNumber,
@@ -67,4 +67,3 @@ const Stepper: React.FC<StepperProps> = ({
   );
 };
 
-export default Stepper;

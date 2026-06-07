@@ -194,7 +194,8 @@ cd Soms-Front
 pnpm install
 
 # Set up environment variables
-# Create .env file with required variables:
+# Copy `.env.example` to `.env` and fill in your values:
+# cp .env.example .env
 # VITE_API_BASE_URL=<your-api-url>
 # VITE_SIGNALR_URL=<your-signalr-url>
 ```
@@ -229,14 +230,21 @@ pnpm lint
 
 ### Environment Variables
 
-Create a `.env` file in the root directory:
+Create a `.env` file in the root directory by copying `.env.example`:
+
+```bash
+cp .env.example .env
+```
+
+Then update the values as needed:
 
 ```env
-# API Configuration
-VITE_API_BASE_URL=http://your-api-url.com
-
-# SignalR Configuration
-VITE_SIGNALR_URL=http://your-signalr-url.com
+VITE_BASE_URL=http://your-base-url.com
+VITE_AUTH_SERVER_URL=https://your-auth-server.com
+VITE_CLIENT_ID=YOUR_CLIENT_ID
+VITE_FRONTEND_URL=http://localhost:5173
+VITE_GEO_BASE_URL=https://your-geoserver-url.com
+VITE_EMBEDDED_BI_URL=https://your-embedded-bi-url.com
 ```
 
 ---
@@ -434,12 +442,101 @@ Page Component (src/pages/)
 
 ### UI Components (`src/components/ui/`)
 
+Use the central UI library entrypoint for shared imports whenever possible:
+
+```tsx
+import { Button, Input, SelectInput, Modal, Table } from "@/components/ui";
+```
+
+#### Component API at a glance
+
+- `Button`
+  - `variant`: "primary" | "secondary" | "tertiary" | "full" | "danger" | "rounded" | "secondary-color" | "danger-outline"
+  - `leftIcon`, `rightIcon`: ReactNode
+  - `disabled`: boolean
+  - `isPending`: boolean
+  - `tooltip`: string
+
+- `Input`
+  - `label`: string
+  - `error`: string
+  - `leftIcon`, `rightIcon`: ReactNode
+  - `placeholder`: string
+  - `disabled`: boolean
+  - `required`: boolean
+  - `isLoading`: boolean
+  - `onChange`: (e: ChangeEvent<HTMLInputElement>) => void
+
+- `SelectInput`
+  - `label`: string
+  - `placeholder`: string
+  - `options`: Array<{ value: string | number; id: string | number; label?: string; displayName?: string }>
+  - `selected`: string | number
+  - `setValue`: (value: string | number) => void
+  - `disabled`: boolean
+  - `error`: string
+  - `isLoading`: boolean
+  - `required`: boolean
+
+- `Modal`
+  - `isOpen`: boolean
+  - `onClose`: () => void
+  - `children`: ReactNode
+  - `modalSize`: "sm" | "md" | "lg" | "full"
+  - `styles`: CSSProperties
+  - `zIndex`: number
+
+- `Table`
+  - `data`: any[]
+  - `columns`: ColumnDef[]
+  - `isLoading`: boolean
+  - `hasCheckbox`: boolean
+  - `hasPagination`: boolean
+  - `selectedRows`: any[]
+  - `selectRowsHandler`: (rows: any[]) => void
+  - `currentPage`: number
+  - `setCurrentPage`: (page: number) => void
+  - `pageSize`: number
+  - `setPageSize`: (size: number) => void
+  - `totalPagesProp`: number
+  - `totalCount`: number
+  - `currentSort`: { field: string; direction: "Asc" | "Desc" } | null
+  - `onSortChange`: (field: string, direction: "Asc" | "Desc") => void
+  - `appliedFilters`: any
+  - `onFilterChange`: (filters: any) => void
+  - `noDataPlaceHolder`: string
+
+- `Toast`
+  - use the shared toast system for success, warning, error, and info notifications
+
+- `Loader` / `SkeletonLoader`
+  - use for page loading and placeholder content
+
+#### Usage patterns
+
+- Prefer the central UI import path: `@/components/ui`.
+- Keep UI components dumb and reusable: pass data and callbacks, avoid app state inside the component.
+- Use app-specific containers or feature components for Redux and domain logic.
+- Compose generic UI primitives into feature-level pages, rather than placing domain-specific logic inside `src/components/ui/`.
+- Document any component that is intended to be reused across screens.
+
+#### Recommended component separation
+
+- `src/components/ui/` should contain generic, reusable components like buttons, inputs, modals, tooltips, and loaders.
+- App-specific components such as map views, exported tables, and state-aware widgets should live elsewhere in a feature or domain folder.
+- This separation makes the design system cleaner and easier to publish later.
+
+#### Future documentation
+
+- Start with README usage examples now.
+- Add Storybook or a dedicated docs site later to provide interactive component examples.
+
 #### 1. **Inputs**
 
 ##### Text Input
 
 ```tsx
-import { Input } from "@/components/ui/input/Input";
+import { Input } from "@/components/ui";
 
 <Input
   label="Username"
@@ -901,34 +998,28 @@ function MyComponent() {
 #### Redux Slices
 
 1. **Drawer Slice** (`drawer-slice.ts`)
-
    - Manages drawer open/close state
    - Stores drawer type, title, and ID
    - Used for notification details, outage details
 
 2. **Filter Slice** (`filter-slice.ts`)
-
    - Persists table filter states per page
    - Stores applied filters
    - Whitelisted for persistence
 
 3. **Columns Slice** (`columns-slice.ts`)
-
    - Manages table column visibility and order
    - Persists column preferences
    - Whitelisted for persistence
 
 4. **Outage Tabs Slice** (`outage-tabs-slice.ts`)
-
    - Tracks active tab in outage pages
    - Whitelisted for persistence
 
 5. **Highlighted Nodes Slice** (`highlighted-nodes-slice.ts`)
-
    - Stores highlighted nodes in tree visualizations
 
 6. **Refresh Slice** (`refresh-slice.ts`)
-
    - Manages auto-refresh intervals
    - Whitelisted for persistence
 
@@ -1073,11 +1164,11 @@ export const createNotification = async (data: Partial<Notification>) => {
 // PUT update
 export const updateNotification = async (
   id: number,
-  data: Partial<Notification>
+  data: Partial<Notification>,
 ) => {
   const response = await axios.put<Notification>(
     `/api/notifications/${id}`,
-    data
+    data,
   );
   return response.data;
 };
@@ -1639,7 +1730,7 @@ export interface NewReport {
 export const fetchNewReports = async (params: NewReportParams) => {
   const response = await axios.get<{ items: NewReport[]; totalCount: number }>(
     "/api/reports/new",
-    { params }
+    { params },
   );
   return response.data;
 };

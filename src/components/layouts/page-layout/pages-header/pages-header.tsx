@@ -1,11 +1,8 @@
-import { dashboardTabs, dashboardTabsOverall } from "@/helpers/data/dashboard";
+import { dashboardTabs } from "@/helpers/data/dashboard";
 import "./pages-header.scss";
 import { useTabContext } from "@/providers/dashboard-tabs/tabs-context";
 import { getClassNames } from "@/helpers/get-class-names";
 import { Notification } from "@/components/ui/notification/notification";
-import Tabs from "@/components/ui/tabs/tabs";
-import SelectInput from "@/components/ui/input/select-input/select-input";
-import YearDateInput from "@/components/ui/input/date-input/year-date-input/year-date-input";
 import { Refresh } from "./refresh";
 import { usePermissions } from "@/hooks/permissions/use-permissions";
 import { useMemo, useEffect } from "react";
@@ -56,39 +53,6 @@ const PagesHeader = ({
         {hasRefresh && <Refresh pageKey={pageKey} />}
         {hasNotification && <Notification />}
       </div>
-      {context && (
-        <div className="dashboard-header">
-          <Tabs
-            tabs={filteredDashboardTabs}
-            activeTab={context.activeTab}
-            onTabClick={context.setActiveTab}
-          />
-          <div className="dashboard-header__select-container">
-            {context?.activeTab == "overview" ? (
-              <>
-                {" "}
-                {context?.activePeriod == 2 ? (
-                  <YearDateInput type="month" />
-                ) : null}
-                {context?.activePeriod == 3 ? (
-                  <YearDateInput type="year" />
-                ) : null}
-                <SelectInput
-                  selected={
-                    context?.activePeriod || dashboardTabsOverall[0].value
-                  }
-                  options={dashboardTabsOverall}
-                  setValue={context?.setActivePeriod}
-                />
-              </>
-            ) : (
-              <span className="dashboard-header__select-container-moment">
-                Anlık
-              </span>
-            )}
-          </div>
-        </div>
-      )}
     </div>
   );
 };

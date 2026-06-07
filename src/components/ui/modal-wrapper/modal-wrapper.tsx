@@ -12,7 +12,7 @@ interface ModalProps {
   zIndex?: number;
 }
 
-const Modal: React.FC<ModalProps> = ({
+export const Modal: React.FC<ModalProps> = ({
   isOpen,
   onClose,
   children,
@@ -51,4 +51,3 @@ const Modal: React.FC<ModalProps> = ({
   );
 };
 
-export default Modal;

@@ -5,7 +5,7 @@ interface TooltipProps {
   children: ReactNode;
 }
 
-const Tooltip = ({ text, children }: TooltipProps) => {
+export const Tooltip = ({ text, children }: TooltipProps) => {
   return (
     <div className="tooltip-wrapper">
       {children}
@@ -14,4 +14,3 @@ const Tooltip = ({ text, children }: TooltipProps) => {
   );
 };
 
-export default Tooltip;

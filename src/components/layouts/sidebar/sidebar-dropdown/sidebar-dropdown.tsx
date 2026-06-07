@@ -1,17 +1,15 @@
 import { LightSvg } from "@/assets/icons/light-svg";
 import { NightSvg } from "@/assets/icons/night-svg";
 import { SingleUserSvg } from "@/assets/icons/single-user-svg";
-import Tabs from "@/components/ui/tabs/tabs";
-import { useContext, useEffect, useState } from "react";
+import { Tabs } from "@/components/ui/tabs/tabs";
+import {  useEffect, useState } from "react";
 import { SignOutSvg } from "@/assets/icons/sign-out-svg";
 import UserAvatar from "@/components/ui/user-avatar/user-avatar";
 import { PortalDropdownWrapper } from "@/components/ui/dropdown/portal-dropdown-wrapper/portal-dropdown-wrapper";
 import "../sidebar.scss";
-import ProfileModal from "./profile-modal";
-import Drawer from "@/components/ui/drawer/drawer";
+import { Drawer } from "@/components/ui/drawer/drawer";
 import { Button } from "@/components/ui/button/button";
 import { useNavigate } from "react-router-dom";
-import { AuthContext } from "react-oauth2-code-pkce";
 import { getInitials } from "@/helpers/get-initialls";
 import { useDispatch, useSelector } from "react-redux";
 import { setTheme, ThemeMode } from "@/store/app/theme-slice";
@@ -20,7 +18,6 @@ interface SibdeBarDropdownProps {
   isExpanded: boolean;
 }
 export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
-  const { tokenData } = useContext(AuthContext);
   const dispatch = useDispatch();
 
   const theme = useSelector((state: any) => state.theme.mode);
@@ -37,8 +34,8 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
       title: "Profili görüntüle",
     },
   ];
-  const firstName = tokenData?.given_name ?? "";
-  const lastName = tokenData?.family_name ?? "";
+  const firstName = "test";
+  const lastName = "test";
   const initials = getInitials(`${firstName} ${lastName}`);
 
   const logout = () => {
@@ -66,7 +63,7 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
             active: tab.value === theme, // ✅ mark active tab based on state
           }))}
           activeTab={theme}
-          onTabClick={(value:any) => {
+          onTabClick={(value: any) => {
             // value is "light" | "dark" in your Tabs component
             dispatch(setTheme(value as ThemeMode));
           }}
@@ -80,7 +77,7 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
                 <div className="workspace-item-content__avatar">{initials}</div>
                 <div className="workspace-item-details">
                   <span className="workspace-name">SOMS</span>
-                  <span className="workspace-email">{tokenData?.email}</span>
+                  <span className="workspace-email">{"test@test.com"}</span>
                 </div>
               </div>
             </div>
@@ -102,7 +99,7 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
         <PortalDropdownWrapper
           toggleBtn={
             <UserAvatar
-              tokenData={tokenData}
+              tokenData={{}}
               initials={initials}
               isExpanded={isExpanded}
             />
@@ -127,7 +124,7 @@ export const SibdeBarDropdown = ({ isExpanded }: SibdeBarDropdownProps) => {
         closeBtnText="Vazgeç"
         hasFooter={false}
       >
-        <ProfileModal tokenData={tokenData} />
+        <></>{" "}
       </Drawer>
     </>
   );

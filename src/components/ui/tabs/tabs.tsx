@@ -13,7 +13,7 @@ interface TabsProps {
   activeTab: string | number;
   onTabClick: any;
 }
-const Tabs = ({ activeTab, onTabClick, tabs }: TabsProps) => {
+ export const Tabs = ({ activeTab, onTabClick, tabs }: TabsProps) => {
   return (
     <ul className="tabs">
       {tabs?.map((tab: TabsType) => (
@@ -32,4 +32,3 @@ const Tabs = ({ activeTab, onTabClick, tabs }: TabsProps) => {
   );
 };
 
-export default Tabs;

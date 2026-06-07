@@ -21,7 +21,7 @@ interface DrawerProps {
   isPending?: boolean;
 }
 
-const Drawer: React.FC<DrawerProps> = ({
+ export const Drawer: React.FC<DrawerProps> = ({
   isOpen,
   onClose,
   children,
@@ -116,4 +116,3 @@ const Drawer: React.FC<DrawerProps> = ({
   );
 };
 
-export default Drawer;
